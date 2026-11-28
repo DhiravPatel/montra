@@ -65,7 +65,7 @@ export function RankedChart({ label, summary, nameColumn, amountColumn, rows }: 
         rows={rows.map((row) => ({
           key: row.key,
           label: (
-            <Link to={row.to} className="font-medium underline-offset-4 hover:underline">
+            <Link to={row.to} className="font-semibold underline-offset-4 hover:underline">
               {row.name}
             </Link>
           ),

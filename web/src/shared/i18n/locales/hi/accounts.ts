@@ -22,6 +22,13 @@ const messages = {
   'accounts.list.emptyArchived': 'कोई खाता नहीं',
   'accounts.list.showArchived': 'संग्रहित और बंद खाते दिखाएँ',
   'accounts.list.trackedNote': 'ट्रैक किया गया बैलेंस, बैंक से सत्यापित नहीं।',
+  'accounts.held.line': {
+    one: 'दूसरों के लिए रखा: {count} किटी में {amount}',
+    other: 'दूसरों के लिए रखा: {count} किटियों में {amount}',
+  },
+  'accounts.held.title': 'दूसरों के लिए रखा',
+  'accounts.held.description':
+    'किटी का पैसा जो आप बिना खाता चुने रखते हैं। किटी में खाता चुनें ताकि यह उस खाते के नीचे दिखे। यह कभी आपकी आय नहीं है।',
   'accounts.totals.title': 'कुल',
   'accounts.totals.description':
     'आपके रिकॉर्ड से ट्रैक किया गया, बैंक से सत्यापित नहीं। हर मुद्रा अलग दिखाई जाती है।',

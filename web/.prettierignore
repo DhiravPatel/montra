@@ -5,3 +5,4 @@ test-results
 node_modules
 pnpm-lock.yaml
 src/shared/api/schema.d.ts
+public/landing/app

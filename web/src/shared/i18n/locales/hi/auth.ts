@@ -20,6 +20,12 @@ const messages = {
   'auth.password.ruleMet': '(पूरा)',
   'auth.password.ruleNotMet': '(अभी नहीं)',
   'auth.retryIn': 'आप {wait} बाद फिर से प्रयास कर सकते हैं।',
+  'auth.aside.title': 'आपका पैसा, साफ़-साफ़।',
+  'auth.aside.body':
+    'क्या ख़र्च हुआ, आगे क्या आने वाला है और साझा ख़र्च कैसे बँटे, सब कुछ अपने हाथ से दर्ज करें।',
+  'auth.aside.free': 'सबके लिए मुफ़्त, बिना विज्ञापन के',
+  'auth.aside.private': 'न बैंक लिंकिंग, न बैंक पासवर्ड',
+  'auth.aside.yours': 'अपना डेटा जब चाहें निर्यात करें या हटाएँ',
   'auth.signIn.title': 'साइन इन करें',
   'auth.signIn.description': 'फिर से स्वागत है। अपने Montra खाते में साइन इन करें।',
   'auth.signIn.submit': 'साइन इन करें',

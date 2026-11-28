@@ -331,7 +331,7 @@ function BillDetailView({ bill, onReload }: { bill: BillDetail; onReload: () => 
                     </div>
                   </div>
                   {occurrence.amount ? (
-                    <MoneyText money={occurrence.amount} className="font-medium text-fg" />
+                    <MoneyText money={occurrence.amount} className="font-semibold text-fg" />
                   ) : (
                     <span className="text-sm text-fg-muted">{t('bills.amountVaries')}</span>
                   )}

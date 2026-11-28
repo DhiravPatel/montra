@@ -13,6 +13,10 @@ const groupRules: Readonly<Record<string, MessageKey>> = {
   transfer_ownership_first: 'groups.rule.transfer_ownership_first',
   group_archived: 'groups.rule.group_archived',
   currency_locked: 'groups.rule.currency_locked',
+  // Kitty — Group Pool (leaving, removing someone, archiving).
+  kitty_position_open: 'groups.rule.kitty_position_open',
+  hand_over_first: 'groups.rule.hand_over_first',
+  kitty_active: 'groups.rule.kitty_active',
 };
 
 /**

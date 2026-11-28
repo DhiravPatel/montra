@@ -85,6 +85,29 @@ launch and after any provider is enabled.
 | API role escaping RLS | App role has no DDL, no BYPASSRLS, no PUBLIC grants; SECURITY DEFINER helpers have fixed `search_path`, narrow inputs and outputs, and require an identity | `TestEveryTableHasRLSAndNoPublicAccess` |
 | Worker misuse | The worker processes only queued work; user-scoped report reads go through the RLS-enforcing app pool | reports suite |
 
+## Money Map & Trusted Contact
+
+Assets: the map's content (where accounts, policies, lockers and papers
+are, who to call, the letter), the release state and copies held by
+contacts (§3.40, ADR-054).
+
+| Threat | Mitigations | Evidence |
+|---|---|---|
+| Secrets typed into the map | Every free-text field and the letter are checked after folding look-alike digits, spaces, dashes and invisible characters (`domain/moneymap.Secret`: card numbers, labelled CVV/PIN/OTP/passwords, Aadhaar with Verhoeff check, PAN, labelled account/policy/customer numbers, net-banking IDs, 9+ digit runs except +-prefixed phones, dates and amounts grouped like amounts, Hindi labels too); references keep 4 characters; refused with `contains_secret` and the field, including request notes and edits | `TestMoneyMapRefusesSecrets`, `TestMoneyMapVersionsLimitsAndSecrets`, `TestMoneyMapRefusesDisguisedSecrets`, `internal/domain/moneymap` (`TestSecretsCannotBeDisguised`) and `textsafe` unit tests (true and false positives) |
+| A secret inside a record pulled from Montra (an account named with its full number) reaching a contact | Every preview, snapshot and PDF masks matching text with `domain/moneymap.Mask` (last 4 kept), stored copies again on read; the owner's preview says something was masked | `TestMoneyMapMasksPulledRecords`, `TestMask` |
+| Contact learns content before release, or whether the map has entries | No table access for contacts; narrow definer functions return only the caller's contact row state (never sections or content-derived fields); responses are byte-identical for an empty and a full map | `TestMoneyMapContactCannotTellEmptyFromFull`, `TestMoneyMapContactCannotTellEmptyFromFullEverywhere` (every contact-facing endpoint, every state), `TestMoneyMapIsOwnerOnly`, `TestMoneyMapNarrowFunctionsDoNotOverReturn` |
+| Premature or malicious release (a contact or attacker pushing it) | Release only after inactivity (no sign-in, session use or check-in answer), three check-ins over 14 days, a request, and a waiting period; any sign-in (auth hook) or check-in cancels; no release within 24 hours of any owner activity (session use, sign-in, check-in, rules save); the narrow functions themselves refuse a request within 30 days of a denial and a waiting period without the caller's own request; the release re-checks the state machine in the committing transaction; once per cycle per contact; a denied contact is blocked 30 days; two-contact mode | `TestMoneyMapCancelsAndRequestRules`, `TestMoneyMapTwoContactMode`, `domain/moneymap` state-machine tests |
+| Release blocked forever (two-contact mode left with one contact, or contacts not scanned) | Fewer than two contacts who can ask switches who can ask to any one contact, audited and told to the owner (accepted weakening, ADR-054 amendment; every other safeguard stays); the scan and review reminders go through every map in batches | `TestMoneyMapTwoContactsFallBackToAnyOne`, `TestMoneyMapScanBatches`, `TestMoneyMapReviewRemindersBatched` |
+| Hijacked owner session changing contacts or rules | Recent re-authentication (with two-step verification when it is on) for adding, changing or removing contacts, release rules, sharing now and denying; contacts must be friends (404 otherwise); every change is audited and in the access log | `TestAuthorizationInventory` (`reauthOps`), `TestMoneyMapShareNowAndSafety` |
+| Content at rest (database dump, backups, operators) | AES-256-GCM under the derived `money_map` key purpose with row-bound AAD; revoked copies wiped; idempotency keeps a keyed fingerprint only; never in staff/admin endpoints | `TestMoneyMapEncryptedAndNeverLogged` (raw rows read as the owner role), `TestMoneyMapCiphertextBoundToRow`, `TestMoneyMapKeyRotation`, `TestKeyringDeriveRotation` |
+| Content in logs, notifications or audit | Routes and codes only in logs; fixed safe notification texts (§8.8); audit changes without values | `TestMoneyMapEncryptedAndNeverLogged` (production logger at debug), apitest notification guard |
+| Silent access by a contact | Every view and download is logged (in the same transaction as the read) and shown to the owner; revoke removes access at once | `TestMoneyMapReleaseJourney` |
+| Leaked or forwarded PDFs | Watermarked with the contact's name and date, streamed (no public link), rate limited as an export; residual: a download cannot be recalled, and the screens say so before release | `TestMoneyMapReleaseJourney` |
+
+Residual risks: a contact who downloads a copy keeps it; the owner's own
+data export contains the decrypted map (it is theirs, behind
+re-authentication, and expires like every export).
+
 ## Residual risks and owner actions
 
 - **Before launch:** load tests against a staging environment, a

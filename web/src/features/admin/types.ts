@@ -20,3 +20,15 @@ export interface JobFilters {
   from: string;
   to: string;
 }
+
+/** Product analytics staff view (PA-001): daily counts, small buckets hidden by the API. */
+export type ProductAnalyticsReport = Schemas['ProductAnalyticsReport'];
+export type ProductAnalyticsRow = Schemas['ProductAnalyticsRow'];
+export type ProductAnalyticsEvent = ProductAnalyticsRow['event'];
+
+/** GET /admin/product-analytics query. */
+export interface ProductAnalyticsFilters {
+  days: number;
+  event: ProductAnalyticsEvent | '';
+  split: boolean;
+}

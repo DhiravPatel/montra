@@ -65,3 +65,51 @@ final class SignInNeedsMfa extends SignInOutcome {
   /// Short-lived challenge token (5 minutes, 5 attempts).
   final String mfaToken;
 }
+
+/// Result of finishing a Google flow (`POST /auth/google/callback`).
+sealed class GoogleOutcome {
+  const GoogleOutcome();
+}
+
+/// Signed in; routing moves on automatically.
+final class GoogleSignedIn extends GoogleOutcome {
+  /// Creates the outcome.
+  const GoogleSignedIn();
+}
+
+/// The account has two-step verification: finish with `verifyMfa`.
+final class GoogleNeedsMfa extends GoogleOutcome {
+  /// Creates the outcome.
+  const GoogleNeedsMfa(this.mfaToken);
+
+  /// Short-lived challenge token.
+  final String mfaToken;
+}
+
+/// An account with this email exists but is not linked: sign in with the
+/// password once and connect Google from Security.
+final class GoogleLinkRequired extends GoogleOutcome {
+  /// Creates the outcome.
+  const GoogleLinkRequired(this.email);
+
+  /// The verified email Google reported.
+  final String email;
+}
+
+/// No account for this Google email: sign up (with Google) first.
+final class GoogleRegistrationRequired extends GoogleOutcome {
+  /// Creates the outcome.
+  const GoogleRegistrationRequired(this.email);
+
+  /// The verified email Google reported.
+  final String email;
+}
+
+/// Google was linked to the signed-in account.
+final class GoogleLinked extends GoogleOutcome {
+  /// Creates the outcome.
+  const GoogleLinked(this.email);
+
+  /// The linked Google email.
+  final String email;
+}

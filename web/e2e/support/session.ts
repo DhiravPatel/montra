@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { type APIResponse, expect, type Locator, type Page } from '@playwright/test';
 
 /**
@@ -69,6 +70,50 @@ export async function api<T = unknown>(
   const text = await response.text();
   expect(response.ok(), `${method} ${path} → ${response.status()} ${text}`).toBe(true);
   return (text ? (JSON.parse(text) as { data: T }).data : undefined) as T;
+}
+
+/**
+ * Uploads bytes through the API the way the web client does (intent, content
+ * with the single-use token and checksum, complete) and returns the ready
+ * file's id, for setup that needs a file (a receipt, a statement import).
+ */
+export async function apiUpload(
+  page: Page,
+  purpose: string,
+  file: { name: string; mimeType: string; buffer: Buffer },
+): Promise<string> {
+  const checksum = createHash('sha256').update(file.buffer).digest('hex');
+  const intent = await api<{ file: { id: string }; headers: Record<string, string> }>(
+    page,
+    'POST',
+    '/files/upload-intent',
+    {
+      purpose,
+      filename: file.name,
+      content_type: file.mimeType,
+      size_bytes: file.buffer.length,
+      checksum_sha256: checksum,
+    },
+  );
+  const fileId = intent.file.id;
+  const response = await honourRateLimit(async () =>
+    page.request.fetch(`/api/v1/files/${fileId}/content`, {
+      method: 'PUT',
+      headers: {
+        'X-Montra-Client': 'web',
+        'X-CSRF-Token': await csrfToken(page),
+        'X-Upload-Token': intent.headers['X-Upload-Token'] ?? '',
+        'X-Upload-Checksum': checksum,
+        'Content-Type': 'application/octet-stream',
+      },
+      data: file.buffer,
+    }),
+  );
+  expect(response.ok(), `PUT file content → ${response.status()} ${await response.text()}`).toBe(
+    true,
+  );
+  await api(page, 'POST', `/files/${fileId}/complete`);
+  return fileId;
 }
 
 interface NewUserOptions {
@@ -168,7 +213,7 @@ export async function signInWithForm(page: Page, user: Pick<TestUser, 'email' | 
   await password.fill(user.password);
   await submitHonouringRateLimit(
     page,
-    page.getByRole('button', { name: 'Sign in' }),
+    page.getByRole('button', { name: 'Sign in', exact: true }),
     '/api/v1/auth/login',
     () => password.fill(user.password),
   );

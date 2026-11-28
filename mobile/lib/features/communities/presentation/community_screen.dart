@@ -16,6 +16,7 @@ import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/features/communities/application/communities_providers.dart';
 import 'package:montra_mobile/features/communities/data/communities_api.dart';
 import 'package:montra_mobile/features/communities/domain/community_display.dart';
+import 'package:montra_mobile/features/communities/presentation/community_images.dart';
 import 'package:montra_mobile/features/communities/presentation/community_paths.dart';
 import 'package:montra_mobile/features/communities/presentation/community_widgets.dart';
 import 'package:montra_mobile/features/labels/application/paged_list.dart';
@@ -338,6 +339,9 @@ class _Header extends StatelessWidget {
               communityVisibilityLabel(l10n, c.visibility.json),
               l10n.communityMemberCount(c.memberCount),
             ].join(' · '),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: Insets.sm),
           Wrap(
@@ -366,12 +370,17 @@ class _Header extends StatelessWidget {
             ],
           ),
           if (c.description case final String d when d.isNotEmpty) ...<Widget>[
-            const SizedBox(height: Insets.sm),
-            Text(d),
+            const SizedBox(height: Insets.sm + Insets.xs),
+            Text(d, style: theme.textTheme.bodyMedium?.copyWith(height: 1.45)),
           ],
           if (c.topics.isNotEmpty) ...<Widget>[
             const SizedBox(height: Insets.sm),
-            Text(l10n.communityTopicsLine(c.topics.join(', '))),
+            Text(
+              l10n.communityTopicsLine(c.topics.join(', ')),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
           if (c.rules case final String rules when rules.isNotEmpty)
             ExpansionTile(
@@ -521,7 +530,8 @@ class SectionHeadingRow extends StatelessWidget {
 }
 
 /// A post in a feed: kind and label, title, an excerpt (plain text), its
-/// state for moderators and the author, comments and reactions.
+/// images (tap to view full screen), its state for moderators and the
+/// author, comments and reactions.
 class PostCard extends StatelessWidget {
   /// Creates the card.
   const PostCard({required this.post, required this.canReact, super.key});
@@ -554,30 +564,66 @@ class PostCard extends StatelessWidget {
                   postKindLabel(l10n, p.kind.json),
                   postLabelText(l10n, p.label.json),
                 ].join(' · '),
-                style: theme.textTheme.labelMedium,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
               ),
               const SizedBox(height: Insets.xs),
               Semantics(
                 header: true,
                 child: Text(p.title, style: theme.textTheme.titleMedium),
               ),
-              const SizedBox(height: Insets.xs),
+              const SizedBox(height: Insets.sm + Insets.xs),
               AuthorLine(
                 author: p.author,
                 createdAt: p.createdAt,
                 edited: p.editedAt != null,
               ),
               if (p.body.isNotEmpty) ...<Widget>[
+                const SizedBox(height: Insets.sm + Insets.xs),
+                Text(
+                  p.body,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                ),
+              ],
+              if (p.images.isNotEmpty || p.imageCount > 0) ...<Widget>[
                 const SizedBox(height: Insets.sm),
-                Text(p.body, maxLines: 3, overflow: TextOverflow.ellipsis),
+                PostImageGallery(
+                  images: p.images,
+                  imageCount: p.imageCount,
+                  status: p.status.json,
+                ),
               ],
               PostStateLabels(
                 pinned: p.pinned,
                 locked: p.locked,
                 status: p.status.json,
               ),
+              const SizedBox(height: Insets.sm + Insets.xs),
+              const Divider(),
               const SizedBox(height: Insets.sm),
-              Text(l10n.postCommentCount(p.commentCount)),
+              Row(
+                children: <Widget>[
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.mode_comment_outlined,
+                      size: 18,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(width: Insets.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.postCommentCount(p.commentCount),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: Insets.xs),
               ReactionBar(
                 target: ReactionTarget.post,

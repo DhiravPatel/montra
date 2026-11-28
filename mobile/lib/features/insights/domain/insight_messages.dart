@@ -351,6 +351,158 @@ InsightText? _coded(
         title: l10n.insightMsgOverspendTitle(budget, over, periods),
         body: l10n.insightMsgOverspendBody(periods, average, limit, overspend),
       );
+    case 'overlapping_subscriptions':
+      final int? count = p.integer('count');
+      final String? category = p.text('category_name');
+      final String? total = money('monthly_total');
+      final String? cheapest = p.text('cheapest_name');
+      final String? monthly = money('monthly');
+      final String? year = money('twelve_months');
+      if (count == null ||
+          category == null ||
+          total == null ||
+          cheapest == null ||
+          monthly == null ||
+          year == null) {
+        return null;
+      }
+      return (
+        title: l10n.insightMsgOverlappingTitle(count, category),
+        body: l10n.insightMsgOverlappingBody(
+          count,
+          category,
+          total,
+          cheapest,
+          monthly,
+          year,
+        ),
+      );
+    case 'category_above_median':
+      final String? category = p.text('category_name');
+      final String? when = month('month');
+      final String? total = money('month_total');
+      final String? usual = money('usual_month');
+      final String? percent = number('percent');
+      final String? monthly = money('monthly');
+      final String? year = money('twelve_months');
+      final int months = p.integer('months_compared') ?? 3;
+      if (category == null ||
+          when == null ||
+          total == null ||
+          usual == null ||
+          percent == null ||
+          monthly == null ||
+          year == null) {
+        return null;
+      }
+      return (
+        title: l10n.insightMsgAboveMedianTitle(category),
+        body: l10n.insightMsgAboveMedianBody(
+          when,
+          total,
+          category,
+          percent,
+          usual,
+          months,
+          monthly,
+          year,
+        ),
+      );
+    case 'recurring_bill_increase':
+      final String? name = p.text('name');
+      final String? amount = money('amount');
+      final String? on = date('local_date');
+      final String? previous = money('previous_amount');
+      final String? previousOn = date('previous_date');
+      final String? percent = number('percent');
+      final String? monthly = money('monthly');
+      final String? year = money('twelve_months');
+      if (name == null ||
+          amount == null ||
+          on == null ||
+          previous == null ||
+          previousOn == null ||
+          percent == null ||
+          monthly == null ||
+          year == null) {
+        return null;
+      }
+      return (
+        title: l10n.insightMsgBillIncreaseTitle(name),
+        body: l10n.insightMsgBillIncreaseBody(
+          name,
+          amount,
+          on,
+          previous,
+          previousOn,
+          percent,
+          monthly,
+          year,
+        ),
+      );
+    case 'fees_paid':
+      final int? count = p.integer('count');
+      final String? category = p.text('category_name');
+      final String? total = money('total');
+      final String? monthly = money('monthly');
+      final String? year = money('twelve_months');
+      final int months = p.integer('months_compared') ?? 3;
+      if (count == null ||
+          category == null ||
+          total == null ||
+          monthly == null ||
+          year == null) {
+        return null;
+      }
+      return (
+        title: l10n.insightMsgFeesPaidTitle(total, category, months),
+        body: l10n.insightMsgFeesPaidBody(
+          count,
+          category,
+          total,
+          months,
+          monthly,
+          year,
+        ),
+      );
+    case 'price_above_usual':
+      // My Price Book: a bought price at least the user's threshold above
+      // the median per-unit price of their last 5 bought prices.
+      final String? product = p.text('product_name');
+      final String? unit = switch (p.text('unit')) {
+        'piece' => l10n.pbUnitPiece,
+        'pack' => l10n.pbUnitPack,
+        'hour' => l10n.pbUnitHour,
+        'visit' => l10n.pbUnitVisit,
+        'month' => l10n.pbUnitMonth,
+        final String? other => other,
+      };
+      final String? perUnit = money('per_unit');
+      final String? usual = money('usual');
+      final String? percent = p.text('percent');
+      final String? on = date('local_date');
+      final int? count = p.integer('basis_count');
+      if (product == null ||
+          unit == null ||
+          perUnit == null ||
+          usual == null ||
+          percent == null ||
+          on == null ||
+          count == null) {
+        return null;
+      }
+      return (
+        title: l10n.insightMsgPriceAboveUsualTitle(product),
+        body: l10n.insightMsgPriceAboveUsualBody(
+          usual,
+          unit,
+          product,
+          on,
+          perUnit,
+          percent,
+          count,
+        ),
+      );
     default:
       return null;
   }
@@ -380,6 +532,12 @@ String? insightRuleText(AppLocalizations l10n, String ruleCode) =>
       '4_in_7_days_and_3x_weekly_average' => l10n.insightRuleFrequency,
       'latest_differs_10_from_median_of_6' => l10n.insightRuleRecurringChange,
       'over_limit_2_of_last_3_periods' => l10n.insightRuleOverspend,
+      '2_renewing_subscriptions_same_category' => l10n.insightRuleOverlapping,
+      'last_month_30_above_3_month_median' => l10n.insightRuleAboveMedian,
+      'latest_payment_5_above_previous' => l10n.insightRuleBillIncrease,
+      'fees_category_last_3_months' => l10n.insightRuleFeesPaid,
+      'per_unit_above_median_of_last_5_by_threshold' =>
+        l10n.insightRulePriceAboveUsual,
       _ => null,
     };
 
@@ -397,6 +555,11 @@ String insightSubtypeLabel(AppLocalizations l10n, String subtype) =>
       'unusual_frequency' => l10n.insightSubtypeFrequency,
       'recurring_amount_change' => l10n.insightSubtypeRecurringChange,
       'repeated_budget_overspend' => l10n.insightSubtypeOverspend,
+      'overlapping_subscriptions' => l10n.insightSubtypeOverlapping,
+      'category_above_median' => l10n.insightSubtypeAboveMedian,
+      'recurring_bill_increase' => l10n.insightSubtypeBillIncrease,
+      'fees_paid' => l10n.insightSubtypeFeesPaid,
+      'price_above_usual' => l10n.insightSubtypePriceAboveUsual,
       _ => subtype.replaceAll('_', ' '),
     };
 
@@ -447,7 +610,8 @@ String insightFeedbackLabel(AppLocalizations l10n, FeedbackDtoFeedback f) =>
 /// Names of evidence amounts (`evidence.amounts` keys).
 String insightAmountLabel(AppLocalizations l10n, String key) => switch (key) {
   'amount' => l10n.insightAmountAmount,
-  'baseline_median' || 'usual_amount' => l10n.insightAmountUsual,
+  'baseline_median' || 'usual_amount' || 'usual' => l10n.insightAmountUsual,
+  'per_unit' => l10n.insightAmountPerUnit,
   'baseline_p95' => l10n.insightAmountP95,
   'typical_expense' => l10n.insightAmountTypical,
   'so_far' => l10n.insightAmountSoFar,
@@ -463,5 +627,11 @@ String insightAmountLabel(AppLocalizations l10n, String key) => switch (key) {
   'average_spent' => l10n.insightAmountAverageSpent,
   'average_overspend' => l10n.insightAmountAverageOverspend,
   'limit' => l10n.insightAmountLimit,
+  'month_total' => l10n.insightAmountMonthTotal,
+  'usual_month' => l10n.insightAmountUsualMonth,
+  'monthly_total' => l10n.insightAmountMonthlyTotal,
+  'total' => l10n.insightAmountTotal,
+  'previous_amount' => l10n.insightAmountPrevious,
+  'increase' => l10n.insightAmountIncrease,
   _ => key.replaceAll('_', ' '),
 };

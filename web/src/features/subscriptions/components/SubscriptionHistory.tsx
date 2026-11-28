@@ -266,11 +266,11 @@ export function TimelineCard({ subscription }: { subscription: SubscriptionDetai
             const note = eventNote(event, t);
             return (
               <li key={event.id} className="flex gap-3">
-                <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
                   <Icon name={eventIcon(event)} className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium text-fg">{eventLabel(event, t)}</p>
+                  <p className="font-semibold text-fg">{eventLabel(event, t)}</p>
                   <p className="text-sm text-fg-muted">
                     {formatLocalDate(event.occurred_on, formatLocale, 'long')}
                   </p>

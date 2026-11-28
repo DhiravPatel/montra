@@ -24,7 +24,7 @@ export function TextField({
 }: TextFieldProps) {
   const { inputId, helpId, errorId, describedBy } = useFieldIds(id, Boolean(help), Boolean(error));
   return (
-    <div className={cx('space-y-1.5', className)}>
+    <div className={cx('max-w-full space-y-1.5', className)}>
       <FieldLabel htmlFor={inputId} optional={optional}>
         {label}
       </FieldLabel>

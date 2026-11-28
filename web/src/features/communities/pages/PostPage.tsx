@@ -25,16 +25,20 @@ import { BackToCommunities, BackToCommunity } from '../components/CommunityGate'
 import { CommunityNotices } from '../components/CommunityNotices';
 import { type ActionTarget, ActionDialog } from '../components/moderation/ActionDialog';
 import { PollView } from '../components/PollView';
+import { PostImages } from '../components/PostImages';
+import { PostImagesEditor } from '../components/PostImagesEditor';
 import { AuthorLine, ContentNotice, PostBadges } from '../components/PostParts';
 import { ReactionBar } from '../components/ReactionBar';
 import { ReportDialog } from '../components/ReportDialog';
+import { draftsToInput, imagesChanged, useImageDrafts } from '../components/useImageDrafts';
 import { ResourceLink, UserText } from '../components/UserText';
 import { fieldProblems, splitFieldProblems, useCommunityError } from '../errors';
 import { BODY_MAX, TITLE_MAX, validatePostText, validateResourceLink } from '../text/postRules';
 import { communitiesKeys, patchPost, refreshContent } from '../keys';
+import { mediaRefusal, splitImageProblems } from '../media';
 import type { Community, PostDetail, PostInput } from '../types';
 
-type EditField = 'title' | 'body' | 'link';
+type EditField = 'title' | 'body' | 'link' | 'images';
 
 function PostEditForm({ post, onDone }: { post: PostDetail; onDone: () => void }) {
   const t = useT();
@@ -47,6 +51,7 @@ function PostEditForm({ post, onDone }: { post: PostDetail; onDone: () => void }
   const [link, setLink] = useState(post.link_url ?? '');
   const [errors, setErrors] = useState<Partial<Record<EditField, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const images = useImageDrafts(post.images);
   const resource = post.kind === 'resource';
   const update = useMutation({
     mutationFn: (input: PostInput) => communitiesApi.updatePost(post.id, input),
@@ -58,24 +63,38 @@ function PostEditForm({ post, onDone }: { post: PostDetail; onDone: () => void }
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (update.isPending) return;
+    if (update.isPending || images.uploading) return;
     setFormError(null);
+    images.clearProblems();
     const next: Partial<Record<EditField, string>> = validatePostText(title, body, t);
     if (resource) {
       const problem = validateResourceLink(link, t);
       if (problem) next.link = problem;
     }
+    if (images.failed) next.images = t('communities.media.fixFailed');
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    // The label stays as it is (verified guidance is set by moderators).
+    const sentImages = images.drafts.filter((draft) => draft.state === 'ready' && draft.fileId);
+    const imageInput = draftsToInput(sentImages);
+    // The label stays as it is (verified guidance is set by moderators). Images are sent
+    // only when they changed: the list replaces the post's images ([] removes them all).
     const input: PostInput = {
       title: title.trim(),
       body: body.trim(),
       label: post.label,
       ...(resource ? { link_url: link.trim() } : {}),
+      ...(imagesChanged(post.images, imageInput) ? { images: imageInput } : {}),
     };
     update.mutate(input, {
       onSuccess: (updated) => {
+        images.claim();
+        // Images taken off the post were deleted: forget their cached copies.
+        const kept = new Set(updated.images.map((image) => image.file_id));
+        for (const image of post.images) {
+          if (!kept.has(image.file_id)) {
+            queryClient.removeQueries({ queryKey: communitiesKeys.image(image.file_id) });
+          }
+        }
         queryClient.setQueryData<PostDetail>(communitiesKeys.post(post.id), (old) =>
           old ? { ...old, ...updated, comments: old.comments } : old,
         );
@@ -86,15 +105,22 @@ function PostEditForm({ post, onDone }: { post: PostDetail; onDone: () => void }
       onError: (error) => {
         const problems = fieldProblems(error, t);
         if (problems.length > 0) {
-          const { byField, rest } = splitFieldProblems(problems, {
+          const split = splitImageProblems(problems, t);
+          images.showProblems(
+            split.images,
+            sentImages.map((draft) => draft.key),
+          );
+          const { byField, rest } = splitFieldProblems(split.others, {
             title: 'title',
             body: 'body',
             link_url: 'link',
           } as const);
-          setErrors(byField);
+          setErrors(split.images.list ? { ...byField, images: split.images.list } : byField);
           setFormError(rest.length > 0 ? rest.join(' ') : null);
           return;
         }
+        const refusal = mediaRefusal(error, t);
+        if (refusal?.fileId) images.refuseFile(refusal.fileId, refusal.message);
         setFormError(describe(error));
         if (hasErrorCode(error, 'DOMAIN_RULE_VIOLATION') || hasErrorCode(error, 'FORBIDDEN')) {
           void queryClient.invalidateQueries({ queryKey: communitiesKeys.post(post.id) });
@@ -144,14 +170,18 @@ function PostEditForm({ post, onDone }: { post: PostDetail; onDone: () => void }
           setBody(event.target.value);
         }}
       />
+      <PostImagesEditor images={images} error={errors.images} disabled={update.isPending} />
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <Button variant="ghost" disabled={update.isPending} onClick={onDone}>
           {t('common.cancel')}
         </Button>
-        <Button type="submit" loading={update.isPending}>
+        <Button type="submit" loading={update.isPending} disabled={images.uploading}>
           {t('communities.post.save')}
         </Button>
       </div>
+      {images.uploading ? (
+        <p className="text-end text-sm text-fg-muted">{t('communities.media.waitUploads')}</p>
+      ) : null}
     </form>
   );
 }
@@ -303,8 +333,9 @@ function PostView({ post }: { post: PostDetail }) {
               />
             ) : (
               <>
-                {post.body ? <UserText text={post.body} /> : null}
+                {post.body ? <UserText text={post.body} className="max-w-prose" /> : null}
                 {post.kind === 'resource' ? <ResourceLink url={post.link_url} /> : null}
+                <PostImages post={post} />
               </>
             )}
             {post.poll && !deleted ? (

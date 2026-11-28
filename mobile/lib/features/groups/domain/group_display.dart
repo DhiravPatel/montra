@@ -216,6 +216,21 @@ String activitySentence(
       l10n.groupActivityRecurringStopped(actor, name),
     GroupActivityDtoKind.recurringExpenseSkipped =>
       l10n.groupActivityRecurringSkipped(actor, name),
+    GroupActivityDtoKind.kittyStarted => l10n.groupActivityKittyStarted(
+      actor,
+      s.kittyName ?? '',
+    ),
+    GroupActivityDtoKind.kittyClosed => l10n.groupActivityKittyClosed(
+      s.kittyName ?? '',
+    ),
+    GroupActivityDtoKind.kittyPositionMoved => l10n.groupActivityKittyMoved(
+      actor,
+      s.kittyName ?? '',
+    ),
+    GroupActivityDtoKind.splitwiseImported =>
+      l10n.groupActivitySplitwiseImported(actor, s.count ?? 0),
+    GroupActivityDtoKind.splitwiseImportUndone =>
+      l10n.groupActivitySplitwiseUndone(actor, s.count ?? 0),
     GroupActivityDtoKind.unrecognized => l10n.groupActivityOther(actor),
   };
 }
@@ -251,6 +266,9 @@ String? activityLink(String groupId, GroupActivityDto event) {
     ),
     GroupActivityDtoEntityType.groupRecurringExpense =>
       AppRoutes.groupRecurringDetail(groupId, id),
+    GroupActivityDtoEntityType.kitty => AppRoutes.groupKitty(groupId, id),
+    GroupActivityDtoEntityType.splitwiseImport =>
+      AppRoutes.groupSplitwiseImportBatch(groupId, id),
     _ => null,
   };
 }

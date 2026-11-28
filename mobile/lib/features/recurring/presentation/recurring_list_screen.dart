@@ -234,6 +234,8 @@ class RecurringRuleTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       leading: CircleAvatar(
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+        foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
         child: Icon(
           recurringKindIcon(kind),
           semanticLabel: recurringKindLabel(l10n, kind),
@@ -258,9 +260,22 @@ class RecurringRuleTile extends StatelessWidget {
             ),
         ],
       ),
-      trailing: amount != null && !rule.amountIsVariable
-          ? MoneyText(amount)
-          : Text(l10n.recurringVaries),
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+        ),
+        child: amount != null && !rule.amountIsVariable
+            ? MoneyText(
+                amount,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.end,
+              )
+            : Text(
+                l10n.recurringVaries,
+                style: Theme.of(context).textTheme.titleSmall,
+                textAlign: TextAlign.end,
+              ),
+      ),
     );
   }
 }

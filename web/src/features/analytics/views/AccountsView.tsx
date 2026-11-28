@@ -122,6 +122,53 @@ export function AccountsView({ filters, onChange }: ViewProps) {
           />
         ) : null}
         {content}
+        {report.data && report.data.recorded.length > 0 ? (
+          <section aria-labelledby="analytics-recorded" className="mt-8 space-y-4">
+            <div className="space-y-1">
+              <h3 id="analytics-recorded" className="font-semibold text-fg">
+                {t('analytics.accounts.recordedTitle')}
+              </h3>
+              <p className="text-sm text-fg-muted">{t('analytics.accounts.recordedLabel')}</p>
+            </div>
+            {report.data.recorded.map((recorded) => (
+              <section
+                key={recorded.currency}
+                aria-label={t('analytics.accounts.recordedIn', { currency: recorded.currency })}
+                className="space-y-2"
+              >
+                {report.data.recorded.length > 1 ? (
+                  <h4 className="text-sm font-semibold text-fg-muted">{recorded.currency}</h4>
+                ) : null}
+                <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <StatTile label={t('analytics.accounts.owedToMe')}>
+                    <MoneyText money={recorded.owed_to_me} />
+                  </StatTile>
+                  <StatTile label={t('analytics.accounts.iOwe')}>
+                    <MoneyText money={recorded.i_owe} />
+                  </StatTile>
+                  {recorded.owed_by_employers && recorded.owed_by_employers.amount_minor !== 0 ? (
+                    <StatTile label={t('analytics.accounts.owedByEmployers')}>
+                      <MoneyText money={recorded.owed_by_employers} />
+                    </StatTile>
+                  ) : null}
+                  <StatTile label={t('analytics.accounts.netWorthWithRecorded')}>
+                    <MoneyText money={recorded.net_worth_with_recorded} signDisplay="exceptZero" />
+                  </StatTile>
+                </dl>
+              </section>
+            ))}
+            <div className="flex flex-wrap gap-2">
+              <ButtonLink to={paths.lendBorrow} variant="ghost" size="sm">
+                {t('analytics.accounts.openLendBorrow')}
+                <Icon name="arrow-right" className="size-4" />
+              </ButtonLink>
+              <ButtonLink to={paths.claims} variant="ghost" size="sm">
+                {t('analytics.accounts.openClaims')}
+                <Icon name="arrow-right" className="size-4" />
+              </ButtonLink>
+            </div>
+          </section>
+        ) : null}
       </Card>
     </>
   );

@@ -62,7 +62,7 @@ function LineItemsTable({ items }: { items: readonly ReceiptLineItem[] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[32rem] text-sm">
-        <caption className="mb-2 text-start font-medium text-fg">
+        <caption className="mb-2 text-start font-semibold text-fg">
           {t('receipts.fields.lineItems')}
         </caption>
         <thead>

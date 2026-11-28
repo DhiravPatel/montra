@@ -168,14 +168,14 @@ export function GoalContributionsCard({
               >
                 <span
                   className={cx(
-                    'inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted',
+                    'inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted',
                     contribution.voided && 'opacity-60',
                   )}
                 >
                   <Icon name={contributionKindIcon[contribution.kind]} className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1 space-y-1">
-                  <p className={cx('font-medium text-fg', contribution.voided && 'line-through')}>
+                  <p className={cx('font-semibold text-fg', contribution.voided && 'line-through')}>
                     {t(contributionKindLabel[contribution.kind])}
                     <span className="font-normal text-fg-muted"> · {who}</span>
                   </p>

@@ -57,6 +57,27 @@ type Service struct {
 	Integrations interface {
 		RevokeAllForUser(ctx context.Context, uid uuid.UUID) error
 	}
+	// ExportExtra adds sections a feature builds itself (for example Money
+	// Map, whose content is decrypted for its owner's own export).
+	ExportExtra []ExportSection
+	// DeletionSteps resolve shared records a feature keeps for other people
+	// (for example kitty settlements only the deleted person could confirm,
+	// ADR-056). They run during account deletion after the group
+	// memberships ended ("Deleted member") and before personal records go,
+	// each in its own system transaction recorded as a step.
+	DeletionSteps []DeletionStep
+}
+
+// DeletionStep is one feature's part of account deletion.
+type DeletionStep struct {
+	Name string
+	Run  func(ctx context.Context, tx pgx.Tx, uid uuid.UUID) error
+}
+
+// ExportSection is one JSON file of the data export built by a feature.
+type ExportSection struct {
+	Name string
+	Rows func(ctx context.Context, tx pgx.Tx, uid uuid.UUID) ([]json.RawMessage, error)
 }
 
 // ExportDTO is a data export request.
@@ -178,6 +199,8 @@ var exportSections = []struct{ name, sql string }{
 	{"transactions", `select to_jsonb(t) from transactions t where user_id = $1`},
 	{"transaction_tags", `select to_jsonb(t) from transaction_tags t where user_id = $1`},
 	{"transfers", `select to_jsonb(t) from transfers t where user_id = $1`},
+	{"transfer_conversions", `select to_jsonb(c) from transfer_conversions c where user_id = $1`},
+	{"transfer_pair_dismissals", `select to_jsonb(d) from transfer_pair_dismissals d where user_id = $1`},
 	{"ledger_entries", `select to_jsonb(l) from account_ledger_entries l where user_id = $1`},
 	{"transaction_audit", `select to_jsonb(a) from transaction_audit_events a where user_id = $1`},
 	{"saved_filters", `select to_jsonb(f) from saved_filters f where user_id = $1`},
@@ -189,6 +212,16 @@ var exportSections = []struct{ name, sql string }{
 	{"imports", `select to_jsonb(b) from import_batches b where user_id = $1`},
 	{"import_rows", `select to_jsonb(r) - 'raw' from import_rows r where user_id = $1`},
 	{"reconciliations", `select to_jsonb(r) from account_reconciliations r where user_id = $1`},
+	// Cash Drawer: counts with their denomination lines and recorded transactions, envelopes, their moves
+	// and the envelope chosen per cash transaction, reminder settings and your own denominations.
+	{"cash_counts", `select to_jsonb(c) || jsonb_build_object('lines', coalesce((select jsonb_agg(to_jsonb(l) - 'user_id' order by l.position)
+		from cash_count_lines l where l.count_id = c.id), '[]'::jsonb), 'transactions', coalesce((select jsonb_agg(to_jsonb(x) - 'user_id')
+		from cash_count_transactions x where x.count_id = c.id), '[]'::jsonb)) from cash_counts c where user_id = $1`},
+	{"cash_envelopes", `select to_jsonb(e) from cash_envelopes e where user_id = $1`},
+	{"cash_envelope_moves", `select to_jsonb(m) from cash_envelope_moves m where user_id = $1`},
+	{"cash_envelope_assignments", `select to_jsonb(a) from cash_envelope_assignments a where user_id = $1`},
+	{"cash_drawer_settings", `select to_jsonb(s) from cash_drawer_settings s where user_id = $1`},
+	{"cash_denominations", `select to_jsonb(d) from cash_denomination_prefs d where user_id = $1`},
 	{"budgets", `select to_jsonb(b) from budgets b where owner_user_id = $1`},
 	{"budget_alerts", `select to_jsonb(a) from budget_alerts a where user_id = $1`},
 	{"recurring_rules", `select to_jsonb(r) from recurring_rules r where user_id = $1`},
@@ -199,15 +232,211 @@ var exportSections = []struct{ name, sql string }{
 	{"subscription_payments", `select to_jsonb(p) from subscription_payments p where user_id = $1`},
 	{"goals", `select to_jsonb(g) from goals g where owner_user_id = $1`},
 	{"goal_contributions", `select to_jsonb(c) from goal_contributions c where user_id = $1`},
+	// Think Twice: your wishlist, its price history, the possible purchases
+	// found for it, your cooling-off rules, the opinions you asked for (with
+	// the answers) and the answers you gave (without the other person's item).
+	{"wishlist_items", `select to_jsonb(i) from wishlist_items i where user_id = $1`},
+	{"wishlist_price_history", `select to_jsonb(p) from wishlist_price_points p where user_id = $1`},
+	{"wishlist_purchase_matches", `select to_jsonb(m) from wishlist_purchase_matches m where user_id = $1`},
+	{"wishlist_settings", `select to_jsonb(w) || jsonb_build_object('tiers', coalesce((select jsonb_agg(to_jsonb(t) - 'user_id' order by t.min_amount_minor)
+		from wishlist_wait_tiers t where t.user_id = w.user_id), '[]'::jsonb)) from wishlist_settings w where user_id = $1`},
+	{"wishlist_category_waits", `select to_jsonb(c) from wishlist_category_waits c where user_id = $1`},
+	{"wishlist_buddy_requests", `select to_jsonb(r) from wishlist_buddy_requests r where owner_user_id = $1`},
+	{"wishlist_buddy_answers", `select jsonb_build_object('request_id', r.id, 'owner_user_id', r.owner_user_id, 'status', r.status, 'answer', r.answer,
+		'comment', r.comment, 'asked_at', r.asked_at, 'answered_at', r.answered_at) from wishlist_buddy_requests r where buddy_user_id = $1`},
+	// Lend & Borrow: your IOUs and item loans (your own and those shared with you), with their repayments, proposals,
+	// forgiven amounts, reminders and timelines, and your private notes. The other person's notes and their own
+	// account links are never included, nor what they did with their own transfer of a declined loan, their Gift
+	// Register record of a forgiven amount or their Things I Own item.
+	{"lend_borrow_ious", `select to_jsonb(i) - case when (i.direction = 'lent') = (i.owner_user_id = $1) then 'borrower_transaction_id'
+		else 'lender_transaction_id' end - case when i.owner_user_id = $1 then '' else 'declined_transfer_kept_at' end from ious i where i.owner_user_id = $1 or (i.visibility = 'shared' and i.status <> 'draft' and i.counterpart_user_id = $1)`},
+	{"lend_borrow_repayments", `select to_jsonb(r) - case when (i.direction = 'lent') = (i.owner_user_id = $1) then 'borrower_transaction_id'
+		else 'lender_transaction_id' end from iou_repayments r join ious i on i.id = r.iou_id
+		where i.owner_user_id = $1 or (i.visibility = 'shared' and i.status <> 'draft' and i.counterpart_user_id = $1)`},
+	{"lend_borrow_change_proposals", `select to_jsonb(p) from iou_change_proposals p join ious i on i.id = p.iou_id
+		where i.owner_user_id = $1 or (i.visibility = 'shared' and i.status <> 'draft' and i.counterpart_user_id = $1)`},
+	{"lend_borrow_forgiven", `select to_jsonb(f) - case when f.forgiven_by = $1 then '' else 'gift_record_id' end from iou_forgivenesses f join ious i on i.id = f.iou_id
+		where i.owner_user_id = $1 or (i.visibility = 'shared' and i.status <> 'draft' and i.counterpart_user_id = $1)`},
+	{"lend_borrow_reminders", `select to_jsonb(r) from iou_reminders r where r.sender_id = $1 or r.recipient_id = $1`},
+	{"lend_borrow_item_loans", `select to_jsonb(l) - case when l.owner_user_id = $1 then '' else 'owned_item_id' end from item_loans l where l.owner_user_id = $1 or (l.visibility = 'shared' and l.counterpart_user_id = $1)`},
+	{"lend_borrow_events", `select to_jsonb(e) from lend_borrow_events e where (exists (select 1 from ious i where i.id = e.iou_id
+		and (i.owner_user_id = $1 or (i.visibility = 'shared' and i.status <> 'draft' and i.counterpart_user_id = $1)))
+		or exists (select 1 from item_loans l where l.id = e.item_loan_id and (l.owner_user_id = $1 or (l.visibility = 'shared' and l.counterpart_user_id = $1))))
+		and (e.kind not in ('declined_transfer_voided','declined_transfer_kept') or e.actor_user_id = $1)`},
+	{"lend_borrow_notes", `select to_jsonb(n) from lend_borrow_notes n where author_user_id = $1`},
+	{"lend_borrow_item_change_proposals", `select to_jsonb(p) from item_loan_change_proposals p join item_loans l on l.id = p.item_loan_id
+		where l.owner_user_id = $1 or (l.visibility = 'shared' and l.counterpart_user_id = $1)`},
+	// Things I Own: your items with their coverages, documents (the files are listed in files.json), service schedules, services and
+	// repairs, readings and check-ins, claims, claim packs, end-of-life records, status history and sent reminders; your settings and
+	// the "Track warranty?" prompts you dismissed.
+	{"owned_items", `select to_jsonb(i) from owned_items i where user_id = $1`},
+	{"owned_item_coverages", `select to_jsonb(c) from owned_item_coverages c where user_id = $1`},
+	{"owned_item_documents", `select to_jsonb(d) from owned_item_documents d where user_id = $1`},
+	{"owned_item_service_schedules", `select to_jsonb(s) from owned_item_service_schedules s where user_id = $1`},
+	{"owned_item_services", `select to_jsonb(s) from owned_item_services s where user_id = $1`},
+	{"owned_item_usage", `select to_jsonb(u) from owned_item_usage u where user_id = $1`},
+	{"owned_item_claims", `select to_jsonb(c) from owned_item_claims c where user_id = $1`},
+	{"owned_item_claim_packs", `select to_jsonb(p) from owned_item_claim_packs p where user_id = $1`},
+	{"owned_item_disposals", `select to_jsonb(d) from owned_item_disposals d where user_id = $1`},
+	{"owned_item_events", `select to_jsonb(e) from owned_item_events e where user_id = $1`},
+	{"owned_item_reminders", `select to_jsonb(r) from owned_item_reminders r where user_id = $1`},
+	{"ownership_settings", `select to_jsonb(s) from ownership_settings s where user_id = $1`},
+	{"owned_item_prompt_dismissals", `select to_jsonb(d) from owned_item_prompt_dismissals d where user_id = $1`},
+	// Credit Card Manager: the cards you manage (settings, APR and minimum-due rule), every statement you recorded (voided ones
+	// included) with every revision, fee tags (removed ones included), card EMIs and sent reminders.
+	{"credit_cards", `select to_jsonb(c) from credit_cards c where user_id = $1`},
+	{"card_statements", `select to_jsonb(s) from card_statements s where user_id = $1`},
+	{"card_statement_revisions", `select to_jsonb(r) from card_statement_revisions r where user_id = $1`},
+	{"card_fees", `select to_jsonb(f) from card_fees f where user_id = $1`},
+	{"card_emis", `select to_jsonb(e) from card_emis e where user_id = $1`},
+	{"card_reminders", `select to_jsonb(r) from card_reminders r where user_id = $1`},
+	// Loans & EMI Planner: your loans with their events (planned, recorded and voided), the current schedule, the lender tables you
+	// entered (every revision), the payments you linked (removed links included), the timeline, sent reminders and planner settings.
+	{"loans", `select to_jsonb(l) from loans l where user_id = $1`},
+	{"loan_events", `select to_jsonb(e) from loan_events e where user_id = $1`},
+	{"loan_installments", `select to_jsonb(i) from loan_installments i where user_id = $1`},
+	{"loan_lender_rows", `select to_jsonb(r) from loan_lender_rows r where user_id = $1`},
+	{"loan_installment_links", `select to_jsonb(k) from loan_installment_links k where user_id = $1`},
+	{"loan_timeline", `select to_jsonb(t) from loan_timeline t where user_id = $1`},
+	{"loan_reminders", `select to_jsonb(r) from loan_reminders r where user_id = $1`},
+	{"loan_planner_presets", `select to_jsonb(p) from loan_planner_presets p where user_id = $1`},
+	// Reimbursement Claims: your claims with their items (and the rates you entered), payments (removed ones included), timeline,
+	// claim packs and sent reminders; the expenses you marked reimbursable, your payer labels and your settings.
+	{"reimbursement_claims", `select to_jsonb(c) from reimbursement_claims c where user_id = $1`},
+	{"reimbursement_claim_items", `select to_jsonb(i) from reimbursement_claim_items i where user_id = $1`},
+	{"reimbursement_claim_payments", `select to_jsonb(x) from reimbursement_claim_payments x where user_id = $1`},
+	{"reimbursement_claim_events", `select to_jsonb(e) from reimbursement_claim_events e where user_id = $1`},
+	{"reimbursement_claim_packs", `select to_jsonb(k) from reimbursement_claim_packs k where user_id = $1`},
+	{"reimbursement_claim_reminders", `select to_jsonb(r) from reimbursement_claim_reminders r where user_id = $1`},
+	{"reimbursable_expenses", `select to_jsonb(m) from reimbursable_expenses m where user_id = $1`},
+	{"reimbursement_payers", `select to_jsonb(p) from reimbursement_payers p where user_id = $1`},
+	{"reimbursement_settings", `select to_jsonb(s) from reimbursement_settings s where user_id = $1`},
+	// My Price Book: your tracked products with their auto-capture rules, every price point (fuel fill-ups carry their odometer
+	// reading and full-tank flag), your settings, the official figures you typed in and the My inflation figures you saved.
+	{"price_book_products", `select to_jsonb(p) || jsonb_build_object('capture_rules', coalesce((select jsonb_agg(to_jsonb(r) - 'user_id'
+		order by r.position) from price_book_capture_rules r where r.product_id = p.id), '[]'::jsonb)) from price_book_products p where user_id = $1`},
+	{"price_book_points", `select to_jsonb(p) || coalesce((select jsonb_build_object('fuel', to_jsonb(f) - 'user_id' - 'point_id')
+		from price_book_fuel_fills f where f.point_id = p.id), '{}'::jsonb) from price_book_points p where user_id = $1`},
+	{"price_book_settings", `select to_jsonb(s) from price_book_settings s where user_id = $1`},
+	{"price_book_benchmarks", `select to_jsonb(b) from price_book_benchmarks b where user_id = $1`},
+	{"price_book_inflation_snapshots", `select to_jsonb(x) from price_book_inflation_snapshots x where user_id = $1`},
+	// Investments & Net Worth: your holdings (labels and at most the last 4 characters of a number), cash flows and values
+	// (voided ones included), settings, sent reminder markers and daily net-worth snapshots.
+	{"investment_holdings", `select to_jsonb(h) from investment_holdings h where user_id = $1`},
+	{"investment_flows", `select to_jsonb(f) from investment_flows f where user_id = $1`},
+	{"investment_values", `select to_jsonb(v) from investment_values v where user_id = $1`},
+	{"investment_settings", `select to_jsonb(s) from investment_settings s where user_id = $1`},
+	{"investment_reminders", `select to_jsonb(r) from investment_reminders r where user_id = $1`},
+	{"net_worth_snapshots", `select to_jsonb(n) from net_worth_snapshots n where user_id = $1`},
+	// Insurance Tracker: your policies (labels and at most the last 4 characters of the policy number), their terms, premium
+	// payments (removed ones included), document links, claims with their document links, your own cover targets, reminder
+	// settings and sent reminder markers.
+	{"insurance_policies", `select to_jsonb(p) from insurance_policies p where user_id = $1`},
+	{"insurance_policy_terms", `select to_jsonb(t) from insurance_policy_terms t where user_id = $1`},
+	{"insurance_premium_payments", `select to_jsonb(p) from insurance_premium_payments p where user_id = $1`},
+	{"insurance_policy_documents", `select to_jsonb(d) from insurance_policy_documents d where user_id = $1`},
+	{"insurance_claims", `select to_jsonb(c) from insurance_claims c where user_id = $1`},
+	{"insurance_claim_documents", `select to_jsonb(d) from insurance_claim_documents d where user_id = $1`},
+	{"insurance_cover_targets", `select to_jsonb(t) from insurance_cover_targets t where user_id = $1`},
+	{"insurance_settings", `select to_jsonb(s) from insurance_settings s where user_id = $1`},
+	{"insurance_reminders", `select to_jsonb(r) from insurance_reminders r where user_id = $1`},
+	// Cash-flow Forecast: your settings (horizon, pending, alerts), per-account options (spending account, buffer, default
+	// account), planned items (done and removed ones included), and the low-balance alert markers.
+	{"forecast_settings", `select to_jsonb(s) from forecast_settings s where user_id = $1`},
+	{"forecast_account_settings", `select to_jsonb(s) from forecast_account_settings s where user_id = $1`},
+	{"forecast_planned_items", `select to_jsonb(p) from forecast_planned_items p where user_id = $1`},
+	{"forecast_low_alerts", `select to_jsonb(a) from forecast_low_alerts a where user_id = $1`},
+	{"forecast_alert_runs", `select to_jsonb(r) from forecast_alert_runs r where user_id = $1`},
+	// Money Health Check: your settings (changed thresholds, liquid-account source, hidden measures, the monthly notice), the
+	// accounts you chose as liquid, the categories you chose as essential, when you first and last opened it, and every snapshot
+	// (figures, bands and thresholds; never the records behind them).
+	{"health_check_settings", `select to_jsonb(s) from health_check_settings s where user_id = $1`},
+	{"health_check_liquid_accounts", `select to_jsonb(l) from health_check_liquid_accounts l where user_id = $1`},
+	{"health_check_essential_categories", `select to_jsonb(e) from health_check_essential_categories e where user_id = $1`},
+	{"health_check_activity", `select to_jsonb(a) from health_check_activity a where user_id = $1`},
+	{"health_check_snapshots", `select to_jsonb(x) from health_check_snapshots x where user_id = $1`},
+	// Tax Saver: your settings, financial years (senior choices, lock and its snapshot), entries (removed ones included, with at
+	// most the last 4 characters of a reference), proof attachments (the files are in "files"), decisions on pulled sources,
+	// generated rent receipts and proof packs, and sent reminder markers.
+	{"tax_saver_settings", `select to_jsonb(x) from tax_saver_settings x where user_id = $1`},
+	{"tax_saver_years", `select to_jsonb(y) from tax_saver_years y where user_id = $1`},
+	{"tax_saver_entries", `select to_jsonb(e) from tax_saver_entries e where user_id = $1`},
+	{"tax_saver_entry_proofs", `select to_jsonb(p) from tax_saver_entry_proofs p where user_id = $1`},
+	{"tax_saver_sources", `select to_jsonb(x) from tax_saver_sources x where user_id = $1`},
+	{"tax_saver_documents", `select to_jsonb(d) from tax_saver_documents d where user_id = $1`},
+	{"tax_saver_reminders", `select to_jsonb(r) from tax_saver_reminders r where user_id = $1`},
+	// Year in Review: your settings and the recap notifications already sent. The recaps themselves are computed from your
+	// records on request and never stored, so the records above already hold everything they show.
+	{"year_review_settings", `select to_jsonb(x) from year_review_settings x where user_id = $1`},
+	{"year_review_notifications", `select to_jsonb(n) from year_review_notifications n where user_id = $1`},
+	// Quick Add: your templates (their references are IDs of your own accounts, categories, merchants, payment methods and tags,
+	// all exported above; the usage count and last-used time), the version of your pinned list and the suggestions you dismissed.
+	{"quick_add_templates", `select to_jsonb(t) from quick_add_templates t where user_id = $1`},
+	{"quick_add_settings", `select to_jsonb(x) from quick_add_settings x where user_id = $1`},
+	{"quick_add_suggestion_dismissals", `select to_jsonb(d) from quick_add_suggestion_dismissals d where user_id = $1`},
+	// Gift Register: your own register (settings, relation amounts, co-editor), its family cards, events, gifts, envelope
+	// counts and seasons with their budgets and alerts. Entries you added to a register you co-edit belong to its owner.
+	{"gift_register", `select to_jsonb(r) || jsonb_build_object('relation_amounts', coalesce((select jsonb_agg(to_jsonb(a) - 'register_id'
+		order by a.relation, a.currency) from gift_relation_amounts a where a.register_id = r.id), '[]'::jsonb))
+		from gift_registers r where r.owner_user_id = $1`},
+	{"gift_families", `select to_jsonb(f) from gift_families f join gift_registers r on r.id = f.register_id where r.owner_user_id = $1`},
+	{"gift_events", `select to_jsonb(e) from gift_events e join gift_registers r on r.id = e.register_id where r.owner_user_id = $1`},
+	// A co-editor's own links (their transaction, forgiveness or owned item) are theirs, not in the owner's export.
+	{"gifts", `select to_jsonb(g)
+		- case when g.linked_transaction_id is null or exists (select 1 from transactions t where t.id = g.linked_transaction_id and t.user_id = $1)
+		       then '' else 'linked_transaction_id' end
+		- case when g.added_by_user_id = $1 then '' else 'iou_forgiveness_id' end
+		- case when g.added_by_user_id = $1 then '' else 'owned_item_id' end
+		from gifts g join gift_registers r on r.id = g.register_id where r.owner_user_id = $1`},
+	{"gift_envelope_counts", `select to_jsonb(c) from gift_event_counts c join gift_registers r on r.id = c.register_id where r.owner_user_id = $1`},
+	{"gift_seasons", `select to_jsonb(s) || jsonb_build_object('budgets', coalesce((select jsonb_agg(jsonb_build_object('currency', b.currency,
+		'amount_minor', b.amount_minor) order by b.currency) from gift_season_budgets b where b.season_id = s.id), '[]'::jsonb))
+		from gift_seasons s join gift_registers r on r.id = s.register_id where r.owner_user_id = $1`},
+	// Co-editor invitations you sent (from your register) or received. Season alerts are in budget_alerts.
+	{"gift_register_invitations", `select to_jsonb(i) from gift_register_invitations i where i.invitee_user_id = $1
+		or i.register_id in (select id from gift_registers where owner_user_id = $1)`},
+	// Kitty — Group Pool: kitties you hold, created or are in, your pledges, your contributions (with your own links), close-plan
+	// settlements you pay or receive, positions you moved into group balances and your ledger entries.
+	{"kitties", `select to_jsonb(k) - 'close_plan' from kitties k where k.holder_user_id = $1 or k.created_by = $1
+		or exists (select 1 from kitty_members m where m.kitty_id = k.id and m.user_id = $1)`},
+	{"kitty_pledges", `select to_jsonb(p) from kitty_pledges p where user_id = $1`},
+	{"kitty_contributions", `select to_jsonb(c) || jsonb_build_object('my_transaction_ids', coalesce((select jsonb_agg(l.transaction_id)
+		from kitty_transaction_links l where l.contribution_id = c.id and l.user_id = $1), '[]'::jsonb))
+		from kitty_contributions c where c.contributor_user_id = $1 or c.recorded_by = $1`},
+	{"kitty_settlements", `select to_jsonb(s) || jsonb_build_object('my_transaction_ids', coalesce((select jsonb_agg(l.transaction_id)
+		from kitty_transaction_links l where l.settlement_id = s.id and l.user_id = $1), '[]'::jsonb))
+		from kitty_settlements s where s.payer_user_id = $1 or s.payee_user_id = $1`},
+	{"kitty_position_moves", `select to_jsonb(m) from kitty_position_moves m where m.user_id = $1 or m.holder_user_id = $1`},
+	{"kitty_entries", `select to_jsonb(e) from kitty_entries e where e.user_id = $1`},
+	// Your answers to donate/treat closes (approved or declined, every close round).
+	{"kitty_close_approvals", `select to_jsonb(a) from kitty_close_approvals a where a.user_id = $1`},
+	{"kitty_holder_accounts", `select to_jsonb(a) from kitty_holder_accounts a where a.user_id = $1`},
+	// Automation Rules: your rules (deleted ones too, as history names them) with every saved version, apply-to-past runs, each time a
+	// rule matched a transaction with the fields it changed (old and new values and undo state), group proposals, and the fields of your
+	// transactions you set by hand.
+	{"automation_rules", `select to_jsonb(r) || jsonb_build_object('versions', coalesce((select jsonb_agg(to_jsonb(v) - 'user_id' order by v.version)
+		from automation_rule_versions v where v.rule_id = r.id), '[]'::jsonb)) from automation_rules r where r.user_id = $1`},
+	{"automation_runs", `select to_jsonb(r) from automation_runs r where r.user_id = $1`},
+	{"automation_applications", `select to_jsonb(a) || jsonb_build_object('changes', coalesce((select jsonb_agg(to_jsonb(c) - 'user_id' order by c.id)
+		from automation_changes c where c.application_id = a.id), '[]'::jsonb)) from automation_applications a where a.user_id = $1`},
+	{"automation_suggestions", `select to_jsonb(s) from automation_suggestions s where s.user_id = $1`},
+	{"automation_manual_fields", `select to_jsonb(m) from automation_manual_fields m where m.user_id = $1`},
 	{"group_memberships", `select jsonb_build_object('group_id', m.group_id, 'group_name', g.name, 'role', m.role, 'status', m.status,
 		'joined_at', m.joined_at) from group_members m join groups g on g.id = m.group_id where m.user_id = $1`},
 	{"group_expense_shares", `select to_jsonb(s) from group_expense_shares s where user_id = $1`},
 	{"group_expense_payments", `select to_jsonb(p) from group_expense_payers p where user_id = $1`},
 	{"settlements", `select to_jsonb(s) from settlements s where payer_user_id = $1 or payee_user_id = $1`},
+	// Import from Splitwise: imports you started, confirmed or undid (a draft keeps its parsed file). The records they created are
+	// group records, exported above with your shares, payments and settlements.
+	{"splitwise_imports", `select to_jsonb(b) from splitwise_import_batches b where created_by = $1 or imported_by = $1 or undone_by = $1`},
 	{"friends", `select jsonb_build_object('friend_id', friend_id, 'since', created_at) from user_connections where user_id = $1`},
 	{"blocks", `select to_jsonb(b) from user_blocks b where blocker_id = $1`},
+	// Contact discovery: which of your identifiers are stored as hashes and since when (the phone number itself is in profile.json).
+	{"contact_discovery", `select jsonb_build_object('kind', kind, 'created_at', created_at) from user_contact_hashes where user_id = $1`},
 	{"community_posts", `select to_jsonb(p) from community_posts p where author_id = $1`},
 	{"community_comments", `select to_jsonb(c) from community_comments c where author_id = $1`},
+	// Images on your posts: order and alt text; the image files are listed in files.json.
+	{"community_post_media", `select to_jsonb(m) from community_post_media m join community_posts p on p.id = m.post_id where p.author_id = $1`},
 	{"challenge_participation", `select to_jsonb(c) from challenge_participants c where user_id = $1`},
 	{"challenge_progress", `select to_jsonb(c) from challenge_progress_events c where user_id = $1`},
 	{"notifications", `select to_jsonb(n) from notifications n where user_id = $1`},
@@ -277,6 +506,22 @@ func (s *Service) runExport(ctx context.Context, exportID uuid.UUID) error {
 				return err
 			}
 			manifest["sections"] = append(manifest["sections"].([]string), sec.name)
+		}
+		for _, sec := range s.ExportExtra {
+			items, err := sec.Rows(ctx, tx, uid)
+			if err != nil {
+				return fmt.Errorf("export %s: %w", sec.Name, err)
+			}
+			w, err := zw.Create(sec.Name + ".json")
+			if err != nil {
+				return err
+			}
+			enc := json.NewEncoder(w)
+			enc.SetIndent("", "  ")
+			if err := enc.Encode(items); err != nil {
+				return err
+			}
+			manifest["sections"] = append(manifest["sections"].([]string), sec.Name)
 		}
 		return nil
 	})
@@ -666,6 +911,13 @@ func (s *Service) deleteAccount(ctx context.Context, requestID uuid.UUID) error 
 	}); err != nil {
 		return err
 	}
+	// 3b. Shared records other features resolve for the people who stay.
+	for _, d := range s.DeletionSteps {
+		d := d
+		if err := step(d.Name, func(tx pgx.Tx) error { return d.Run(ctx, tx, uid) }); err != nil {
+			return err
+		}
+	}
 	// 4. Delete personal records (children cascade) and anonymize community content.
 	if err := step("personal_data", func(tx pgx.Tx) error {
 		for _, q := range []string{
@@ -681,9 +933,171 @@ func (s *Service) deleteAccount(ctx context.Context, requestID uuid.UUID) error 
 			`update recurring_occurrences o set user_id = r.user_id from recurring_rules r where o.rule_id = r.id and o.user_id = $1 and r.user_id <> $1`,
 			`update subscriptions s set user_id = m.user_id, payment_account_id = null, payment_method_id = null, merchant_id = null, category_id = null
 				from group_members m where s.user_id = $1 and s.group_id is not null and m.group_id = s.group_id and m.role = 'owner' and m.status = 'active' and m.user_id <> $1`,
+			`delete from reconciliation_candidate_sets where user_id = $1`,
+			// Cash Drawer is private: counts (lines and links cascade), envelopes, moves, choices and settings go.
+			`delete from cash_count_transactions where user_id = $1`,
+			`delete from cash_counts where user_id = $1`,
+			`delete from cash_envelope_assignments where user_id = $1`,
+			`delete from cash_envelope_moves where user_id = $1`,
+			`delete from cash_envelopes where user_id = $1`,
+			`delete from cash_drawer_settings where user_id = $1`,
+			`delete from cash_denomination_prefs where user_id = $1`,
 			`delete from reconciliation_matches where user_id = $1`,
 			`delete from import_batches where user_id = $1`,
+			// Import from Splitwise: drafts you started go; imported batches stay with the group (its records follow the group rules)
+			// without your name on them or the file name you uploaded.
+			`delete from splitwise_import_batches where created_by = $1 and status in ('draft','discarded')`,
+			`update splitwise_import_batches set created_by = null, file_name = null, file_id = null where created_by = $1`,
+			`update splitwise_import_batches set imported_by = null where imported_by = $1`,
+			`update splitwise_import_batches set undone_by = null where undone_by = $1`,
 			`delete from receipts where user_id = $1`,
+			// Think Twice is private: items (price history, possible purchases and
+			// the requests you made cascade) and rules are deleted. Requests others
+			// sent you are closed and your comments cleared; an answer you already
+			// gave stays with its owner, shown as from "Deleted member"
+			// (buddy_deleted: party_kind deleted); sharing the decision with you ends.
+			`update wishlist_buddy_requests set status = 'withdrawn', withdrawn_at = coalesce(withdrawn_at, now()) where buddy_user_id = $1 and status = 'pending'`,
+			`update wishlist_buddy_requests set comment = null where buddy_user_id = $1 and comment is not null`,
+			`update wishlist_buddy_requests set buddy_deleted = true, share_decision = false where buddy_user_id = $1 and (not buddy_deleted or share_decision)`,
+			`delete from wishlist_items where user_id = $1`,
+			`delete from wishlist_settings where user_id = $1`,
+			// My Price Book is private: products go (auto-capture rules, price points and fuel fill-ups cascade), with the settings,
+			// official figures and saved inflation figures. Before Things I Own, whose vehicles fuel products link to.
+			`delete from price_book_products where user_id = $1`,
+			`delete from price_book_settings where user_id = $1`,
+			`delete from price_book_benchmarks where user_id = $1`,
+			`delete from price_book_inflation_snapshots where user_id = $1`,
+			// Investments & Net Worth is private: flows and values, then holdings (renewals cascade), settings, reminder
+			// markers and net-worth snapshots. Before transactions and accounts, which flows and holdings link to.
+			`delete from investment_flows where user_id = $1`,
+			`delete from investment_values where user_id = $1`,
+			`delete from investment_holdings where user_id = $1`,
+			`delete from investment_settings where user_id = $1`,
+			`delete from investment_reminders where user_id = $1`,
+			`delete from net_worth_snapshots where user_id = $1`,
+			// The Insurance Tracker is private: policies go (terms, premium payments, document links and claims cascade), with the
+			// cover targets, settings and reminder markers. Before transactions and Things I Own, which payments, claims and motor
+			// policies link to.
+			`delete from insurance_policies where user_id = $1`,
+			`delete from insurance_cover_targets where user_id = $1`,
+			`delete from insurance_settings where user_id = $1`,
+			`delete from insurance_reminders where user_id = $1`,
+			// The Cash-flow Forecast is private: planned items, per-account options, settings and alert markers. Before
+			// transactions and accounts, which planned items and options link to.
+			`delete from forecast_planned_items where user_id = $1`,
+			`delete from forecast_account_settings where user_id = $1`,
+			`delete from forecast_settings where user_id = $1`,
+			`delete from forecast_low_alerts where user_id = $1`,
+			`delete from forecast_alert_runs where user_id = $1`,
+			// The Money Health Check is private: snapshots, liquid-account and essential-category choices, settings and the
+			// opened marker. Before accounts and categories, which the choices link to.
+			`delete from health_check_snapshots where user_id = $1`,
+			`delete from health_check_liquid_accounts where user_id = $1`,
+			`delete from health_check_essential_categories where user_id = $1`,
+			`delete from health_check_settings where user_id = $1`,
+			`delete from health_check_activity where user_id = $1`,
+			// Things I Own is private: items go (coverages, documents, schedules, services, usage, claims, claim packs, end-of-life
+			// records, history and reminder markers cascade; links from item loans and wishlist items are cleared), with the settings
+			// and dismissed prompts.
+			`delete from owned_items where user_id = $1`,
+			`delete from ownership_settings where user_id = $1`,
+			`delete from owned_item_prompt_dismissals where user_id = $1`,
+			// Tax Saver is private: proofs, entries, years, source decisions, generated documents, reminder markers and settings
+			// go. Before transactions and files, which entries and documents link to.
+			`delete from tax_saver_entry_proofs where user_id = $1`,
+			`delete from tax_saver_entries where user_id = $1`,
+			`delete from tax_saver_years where user_id = $1`,
+			`delete from tax_saver_sources where user_id = $1`,
+			`delete from tax_saver_documents where user_id = $1`,
+			`delete from tax_saver_reminders where user_id = $1`,
+			`delete from tax_saver_settings where user_id = $1`,
+			// Year in Review keeps only settings and notification sent-markers (recaps are never stored).
+			`delete from year_review_notifications where user_id = $1`,
+			`delete from year_review_settings where user_id = $1`,
+			// Quick Add is private: templates, the pinned list's version and dismissed suggestions go. Before accounts, which
+			// templates point at.
+			`delete from quick_add_templates where user_id = $1`,
+			`delete from quick_add_settings where user_id = $1`,
+			`delete from quick_add_suggestion_dismissals where user_id = $1`,
+			// Credit Card Manager is private: cards go (statements and their revisions, fee tags, card EMIs and reminder markers
+			// cascade). Before loans, transactions and accounts, which they link to.
+			`delete from credit_cards where user_id = $1`,
+			// Loans & EMI Planner is private: loans go (events, schedules, lender tables, links, timeline and reminder markers
+			// cascade), with the planner settings. Before transactions and accounts, which loans link to.
+			`delete from loans where user_id = $1`,
+			`delete from loan_planner_presets where user_id = $1`,
+			// Reimbursement Claims is private: claims go (items, payments, timeline, claim packs and reminder markers cascade), then
+			// the reimbursable marks, payer labels and settings. Before transactions, which claims link to.
+			`delete from reimbursement_claims where user_id = $1`,
+			`delete from reimbursable_expenses where user_id = $1`,
+			`delete from reimbursement_payers where user_id = $1`,
+			`delete from reimbursement_settings where user_id = $1`,
+			// Lend & Borrow: private records, drafts and loans still waiting for the other person's answer are deleted.
+			// Shared records stay with the other person as their private record, with you shown as "Deleted member"
+			// (spec §2.6, §9); your notes go and open proposals close. Your linked transactions go below.
+			// Kitty: shared kitty records stay for the other members, with you shown as "Deleted member" (spec §9). Your
+			// private links (accounts, transactions) go; contributions you reported that were never confirmed are voided,
+			// handovers waiting on you are cancelled and drafts you created that never started are cancelled.
+			`delete from kitty_transaction_links where user_id = $1`,
+			`delete from kitty_holder_accounts where user_id = $1`,
+			`update kitty_contributions set status = 'voided', voided_at = now(), void_reason = 'Account deleted', version = version + 1
+				where contributor_user_id = $1 and status in ('reported','disputed')`,
+			`update kitty_handovers set status = 'cancelled', decided_at = now(), version = version + 1
+				where status = 'pending' and $1 in (from_user_id, to_user_id)`,
+			`update kitties set state = 'cancelled', cancelled_at = now(), version = version + 1 where state = 'draft' and (created_by = $1 or holder_user_id = $1)`,
+			`delete from lend_borrow_notes where author_user_id = $1`,
+			`delete from ious where owner_user_id = $1 and (visibility = 'private' or status in ('draft','pending_confirmation'))`,
+			`update ious set owner_user_id = counterpart_user_id, counterpart_user_id = null, counterpart_name = 'Deleted member', counterpart_deleted = true,
+				visibility = 'private', direction = case direction when 'lent' then 'borrowed' else 'lent' end, reminders_muted_at = null
+				where owner_user_id = $1 and visibility = 'shared'`,
+			// A group balance move still waiting for you to confirm is withdrawn, not opened: the group settlement is only
+			// recorded on confirmation, so opening it would count the same debt in the group and in Lend & Borrow. The group
+			// balance stays as it was; the other person sees the move declined with a conversion_cancelled timeline entry.
+			`insert into lend_borrow_events (iou_id, actor_user_id, kind, params)
+				select id, null, 'conversion_cancelled', '{"reason":"counterpart_deleted"}'::jsonb from ious
+				where counterpart_user_id = $1 and origin = 'group_conversion' and status = 'pending_confirmation'`,
+			`update ious set status = 'declined', declined_at = now() where counterpart_user_id = $1 and origin = 'group_conversion'
+				and status = 'pending_confirmation'`,
+			`update ious set counterpart_user_id = null, counterpart_name = 'Deleted member', counterpart_deleted = true, visibility = 'private',
+				status = case when status in ('draft','pending_confirmation') then 'open' else status end, reminders_muted_at = null
+				where counterpart_user_id = $1`,
+			`update iou_change_proposals p set status = 'withdrawn', decided_at = now() from ious i
+				where p.iou_id = i.id and p.status = 'pending' and i.counterpart_deleted and $1::uuid is not null`,
+			`update item_loans set photo_file_id = null where photo_file_id in (select id from files where owner_user_id = $1)`,
+			`update item_loan_change_proposals set photo_file_id = null where photo_file_id in (select id from files where owner_user_id = $1)`,
+			`delete from item_loans where owner_user_id = $1 and visibility = 'private'`,
+			`update item_loans set owner_user_id = counterpart_user_id, counterpart_user_id = null, counterpart_name = 'Deleted member', counterpart_deleted = true,
+				visibility = 'private', direction = case direction when 'lent' then 'borrowed' else 'lent' end,
+				acknowledgement = case when acknowledgement = 'pending' then 'not_needed' else acknowledgement end
+				where owner_user_id = $1 and visibility = 'shared'`,
+			`update item_loans set counterpart_user_id = null, counterpart_name = 'Deleted member', counterpart_deleted = true, visibility = 'private',
+				acknowledgement = case when acknowledgement = 'pending' then 'not_needed' else acknowledgement end where counterpart_user_id = $1`,
+			`update item_loan_change_proposals p set status = 'withdrawn', decided_at = now() from item_loans l
+				where p.item_loan_id = l.id and p.status = 'pending' and l.counterpart_deleted and $1::uuid is not null`,
+			// Gift Register is private: your register (cards, events, gifts, counts and seasons cascade) is deleted. A register
+			// you co-edit loses you as co-editor at once; your entries there stay with its owner, shown as added by a former editor.
+			`update gift_registers set co_editor_user_id = null, co_editor_since = null, version = version + 1 where co_editor_user_id = $1`,
+			`delete from gift_register_invitations where invitee_user_id = $1`,
+			`delete from gift_registers where owner_user_id = $1`,
+			// Money Map (spec §8.6 F): a map released when the account is deleted stays available to its contacts as the
+			// released copies only, for 90 days (purged by money_map.purge); everything else of the map goes. As a contact:
+			// your copies go and you are removed from other people's maps.
+			`update money_map_snapshots set purge_after = now() + interval '90 days', contact_id = null where owner_user_id = $1
+				and kind = 'release' and revoked_at is null and exists (select 1 from money_maps m where m.user_id = $1 and m.state = 'released')`,
+			`delete from money_map_snapshots where owner_user_id = $1 and purge_after is null`,
+			`delete from money_map_access_log where owner_user_id = $1 and (snapshot_id is null
+				or snapshot_id not in (select id from money_map_snapshots where owner_user_id = $1 and purge_after is not null))`,
+			`delete from money_maps where user_id = $1`,
+			`delete from money_map_snapshots where contact_user_id = $1`,
+			`update money_map_requests r set status = 'cancelled', decided_at = now() from money_map_contacts c
+				where c.id = r.contact_id and c.contact_user_id = $1 and r.status = 'pending'`,
+			`update money_map_contacts set status = 'removed', removed_at = now(), version = version + 1
+				where contact_user_id = $1 and status in ('invited','accepted')`,
+			// Automation Rules are private: proposals, runs, rules (versions, matches and changes cascade) and the fields set by hand go.
+			`delete from automation_suggestions where user_id = $1`,
+			`delete from automation_manual_fields where user_id = $1`,
+			`delete from automation_runs where user_id = $1`,
+			`delete from automation_rules where user_id = $1`,
 			`delete from goals where owner_user_id = $1`,
 			`delete from budget_alerts where user_id = $1`,
 			`delete from budgets where owner_user_id = $1`,
@@ -722,11 +1136,14 @@ func (s *Service) deleteAccount(ctx context.Context, requestID uuid.UUID) error 
 			`delete from friend_requests where requester_id = $1 or addressee_id = $1`,
 			`delete from user_blocks where blocker_id = $1 or blocked_id = $1`,
 			`delete from user_mutes where muter_id = $1 or muted_id = $1`,
+			`delete from user_contact_hashes where user_id = $1`,
 			`delete from community_reactions where user_id = $1`,
 			`delete from community_poll_votes where user_id = $1`,
 			`delete from challenge_progress_events where user_id = $1`,
 			`delete from challenge_participants where user_id = $1`,
 			`update community_members set status = 'left' where user_id = $1`,
+			// Post images: the files were purged in step 2; the links (alt text) go with the posts.
+			`delete from community_post_media m using community_posts p where p.id = m.post_id and p.author_id = $1`,
 			`update community_posts set author_id = null, title = '[deleted]', body = '[deleted by user]', link_url = null, status = 'deleted' where author_id = $1`,
 			`update community_comments set author_id = null, body = '[deleted by user]', status = 'deleted' where author_id = $1`,
 			`delete from mfa_recovery_codes where user_id = $1`,
@@ -756,7 +1173,8 @@ func (s *Service) deleteAccount(ctx context.Context, requestID uuid.UUID) error 
 			return err
 		}
 		if _, err := tx.Exec(ctx, `update profiles set display_name = 'Deleted member', username = null, bio = null, interests = '{}',
-			coarse_location = null, avatar_file_id = null, profile_visibility = 'private', discoverable_by_username = false where user_id = $1`, uid); err != nil {
+			coarse_location = null, avatar_file_id = null, phone_number = null, profile_visibility = 'private', discoverable_by_username = false
+			where user_id = $1`, uid); err != nil {
 			return err
 		}
 		if _, err := tx.Exec(ctx, `delete from user_consents where user_id = $1`, uid); err != nil {

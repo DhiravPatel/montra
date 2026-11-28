@@ -146,6 +146,7 @@ func (s *Service) Routes(api huma.API) {
 			}
 			return httpx.Page(ctx, l, next), nil
 		})
+	s.contactRoutes(api)
 }
 
 func describe(op huma.Operation, description string) huma.Operation {

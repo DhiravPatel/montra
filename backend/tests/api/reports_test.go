@@ -157,7 +157,7 @@ func TestReportsFormatsIsolationExpiryAndSchedules(t *testing.T) {
 		t.Fatalf("xlsx = %v %v", xl["status"], err)
 	}
 	pdf := reportOf(t, s, c, map[string]any{"report_type": "cash_flow", "format": "pdf", "title": "Cash flow (PDF)"})
-	if pb := download(t, s, c, pdf["id"].(string)); !bytes.HasPrefix(pb, []byte("%PDF-1.4")) || !bytes.Contains(pb, []byte("Cash flow \\(PDF\\)")) {
+	if pb := download(t, s, c, pdf["id"].(string)); !bytes.HasPrefix(pb, []byte("%PDF-1.4")) || !strings.Contains(pdfText(t, pb), "Cash flow (PDF)") {
 		t.Fatalf("pdf = %q", pb[:min(len(pb), 80)])
 	}
 	js := reportOf(t, s, c, map[string]any{"report_type": "category", "format": "json"})

@@ -1,0 +1,18 @@
+# OWASP ZAP alert allowlist for the DAST job in .github/workflows/e2e.yml (SEC-008).
+#
+# Format (read by zap-baseline.py / zap-api-scan.py through -c):
+#   <plugin id> TAB <IGNORE|WARN|FAIL> TAB <alert name: justification>
+#
+# Every rule not listed here stays WARN. The job's verdict does not come from
+# this file but from scripts/ci/zap-gate.py, which fails on any High-risk
+# alert and warns on Medium; an IGNORE here only silences a documented false
+# positive or an informational rule and is skipped by the gate as well.
+# Review each entry when the API or the web build changes; remove it when the
+# rule no longer fires. Never add a High- or Medium-risk rule without a
+# linked issue and the owner's sign-off (docs/PENTEST_PLAN.md §8).
+10096	IGNORE	Timestamp Disclosure - Unix: API money fields (minor units), version counters and IDs are large integers that ZAP mistakes for epoch timestamps; real timestamps are ISO-8601 strings everywhere.
+10049	IGNORE	Non-Storable Content (informational): API responses are deliberately Cache-Control: no-store (docs/SECURITY.md, "Transport and HTTP hardening").
+10015	IGNORE	Re-examine Cache-control Directives (informational): same design; the web build's hashed assets are immutable and the API is no-store.
+10109	IGNORE	Modern Web Application (informational): notes that the portal is a JavaScript single-page app; not a weakness.
+10112	IGNORE	Session Management Response Identified (informational): the bearer token in /auth/login is the designed mobile-client flow (ADR-002); web clients receive HttpOnly cookies.
+10104	IGNORE	User Agent Fuzzer (informational): reports that responses do not vary by User-Agent, which is intended.

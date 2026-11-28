@@ -33,7 +33,7 @@ export function DateRangeFields({
         label={label ?? t('finance.range.label')}
         options={options}
         value={value.range}
-        className="min-w-44 flex-1 sm:flex-none"
+        className="min-w-[min(11rem,100%)] flex-1 sm:flex-none"
         onChange={(event) => {
           const range = parseRangeChoice(event.target.value, allowAll);
           if (range) onChange({ ...value, range });
@@ -46,7 +46,7 @@ export function DateRangeFields({
             type="date"
             value={value.from}
             max={value.to || undefined}
-            className="min-w-40 flex-1 sm:flex-none"
+            className="min-w-[min(10rem,100%)] flex-1 sm:flex-none"
             onChange={(event) => {
               onChange({ ...value, from: event.target.value });
             }}
@@ -57,7 +57,7 @@ export function DateRangeFields({
             type="date"
             value={value.to}
             min={value.from || undefined}
-            className="min-w-40 flex-1 sm:flex-none"
+            className="min-w-[min(10rem,100%)] flex-1 sm:flex-none"
             onChange={(event) => {
               onChange({ ...value, to: event.target.value });
             }}

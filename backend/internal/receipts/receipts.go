@@ -25,6 +25,7 @@ import (
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/audit"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/idempotency"
 	"montra/backend/internal/platform/identity"
@@ -349,6 +350,9 @@ func (s *Service) create(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Recei
 		if err != nil || f.OwnerID != uid || f.Purpose != "receipt" {
 			return nil, apperr.FieldError("body.file_ids", "Upload receipt pages with purpose receipt first.")
 		}
+		if err := filescan.Gate(ctx, tx, fid); err != nil {
+			return nil, err // still being checked, or blocked as malware
+		}
 		if f.Status != "ready" {
 			return nil, apperr.ConflictCode("page_not_ready", "A receipt page upload is not complete yet.",
 				map[string]string{"file_id": fid.String(), "status": f.Status})
@@ -460,6 +464,19 @@ type receiptCursor struct {
 	ID uuid.UUID  `json:"i"`
 }
 
+// listWhere selects the receipts GET /receipts lists: $1 the owner, $2 the
+// status filter (empty: every status except discarded).
+const listWhere = `user_id = $1 and (($2 = '' and status <> 'discarded') or status = $2)`
+
+// CountInTx counts the receipts GET /receipts lists for uid with the status
+// filter (every page), inside tx (their RLS transaction). The Weekly
+// Review's "receipts to review" task links to /receipts?status=needs_review.
+func CountInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, status string) (int, error) {
+	var n int
+	err := tx.QueryRow(ctx, `select count(*) from receipts where `+listWhere, uid, status).Scan(&n)
+	return n, err
+}
+
 // List returns a page of the receipt inbox, newest first, and the cursor of
 // the next page ("" on the last page).
 func (s *Service) List(ctx context.Context, status, cursor string, limit int) ([]ReceiptDTO, string, error) {
@@ -481,7 +498,7 @@ func (s *Service) List(ctx context.Context, status, cursor string, limit int) ([
 			id uuid.UUID
 			at time.Time
 		}
-		rows, err := tx.Query(ctx, `select id, created_at from receipts where user_id = $1 and (($2 = '' and status <> 'discarded') or status = $2)
+		rows, err := tx.Query(ctx, `select id, created_at from receipts where `+listWhere+`
 			and ($3::timestamptz is null or (created_at, id) < ($3, $4)) order by created_at desc, id desc limit $5`,
 			uid, status, cur.At, cur.ID, limit+1)
 		if err != nil {

@@ -9,6 +9,9 @@ export type GroupDetail = Schemas['GroupDetail'];
 export type GroupMember = Schemas['GroupMemberDTO'];
 
 export type GroupExpense = Schemas['GroupExpenseDTO'];
+/** Kitties that can pay an expense (GET /groups/{id}/kitties, /kitties/{id}). */
+export type KittyCard = Schemas['KittyDTO'];
+export type KittyDetail = Schemas['KittyDetailDTO'];
 export type GroupExpenseDetail = Schemas['GroupExpenseDetail'];
 export type GroupExpenseInput = Schemas['GroupExpenseInput'];
 export type ExpenseParticipantInput = Schemas['ExpenseParticipantInput'];
@@ -53,6 +56,8 @@ export type ExpenseRecordInput = Schemas['ExpenseRecordInput'];
 export type GroupBalances = Schemas['GroupBalancesDTO'];
 export type MemberBalance = Schemas['GroupMemberBalance'];
 export type GroupTransfer = Schemas['GroupTransferDTO'];
+/** Moving a pair's balance to Lend & Borrow (POST /lend-borrow/group-conversions). */
+export type GroupConversionInput = Schemas['LendBorrowGroupConversionInput'];
 export type GroupSuggestions = Schemas['GroupSuggestionsDTO'];
 
 export type Settlement = Schemas['SettlementDTO'];

@@ -7,6 +7,7 @@ import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/help/help_guide.dart';
 import 'package:montra_mobile/core/help/help_guide_button.dart';
+import 'package:montra_mobile/core/widgets/filter_notice.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/goals/application/goals_providers.dart';
 import 'package:montra_mobile/features/goals/domain/goal_display.dart';
@@ -14,8 +15,12 @@ import 'package:montra_mobile/features/goals/presentation/goal_widgets.dart';
 
 /// Savings goals with their progress, filtered by status.
 class GoalsScreen extends ConsumerStatefulWidget {
-  /// Creates the screen.
-  const GoalsScreen({super.key});
+  /// Creates the screen; [behind] (a link's `pace=behind`) shows only goals
+  /// behind their pace.
+  const GoalsScreen({this.behind = false, super.key});
+
+  /// Only active goals with a target date that are not on track.
+  final bool behind;
 
   @override
   ConsumerState<GoalsScreen> createState() => _GoalsScreenState();
@@ -24,11 +29,16 @@ class GoalsScreen extends ConsumerStatefulWidget {
 class _GoalsScreenState extends ConsumerState<GoalsScreen> {
   /// Null: every goal except archived ones.
   String? _status;
+  late bool _behind = widget.behind;
 
   Future<void> _refresh() async {
-    ref.invalidate(goalsProvider(_status));
+    ref
+      ..invalidate(goalsProvider(_status))
+      ..invalidate(goalsBehindProvider);
     try {
-      await ref.read(goalsProvider(_status).future);
+      await ref.read(
+        _behind ? goalsBehindProvider.future : goalsProvider(_status).future,
+      );
     } on Object {
       // Shown by the list state.
     }
@@ -37,7 +47,9 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    final AsyncValue<List<GoalDto>> goals = ref.watch(goalsProvider(_status));
+    final AsyncValue<List<GoalDto>> goals = ref.watch(
+      _behind ? goalsBehindProvider : goalsProvider(_status),
+    );
     return Scaffold(
       appBar: AppBar(
         actions: const <Widget>[HelpGuideButton(HelpGuide.goals)],
@@ -58,10 +70,24 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _StatusFilter(
-            selected: _status,
-            onChanged: (String? status) => setState(() => _status = status),
-          ),
+          if (_behind)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Insets.md,
+                Insets.sm,
+                Insets.md,
+                0,
+              ),
+              child: FilterNotice(
+                label: l10n.goalsFilterBehind,
+                onShowAll: () => setState(() => _behind = false),
+              ),
+            )
+          else
+            _StatusFilter(
+              selected: _status,
+              onChanged: (String? status) => setState(() => _status = status),
+            ),
           Expanded(
             child: AsyncValueView<List<GoalDto>>(
               value: goals,
@@ -74,7 +100,12 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
                         children: <Widget>[
                           Padding(
                             padding: const EdgeInsets.only(top: Insets.lg),
-                            child: _status == null
+                            child: _behind
+                                ? MessageStateView(
+                                    icon: Icons.savings_outlined,
+                                    title: l10n.goalsBehindEmpty,
+                                  )
+                                : _status == null
                                 ? MessageStateView(
                                     icon: Icons.savings_outlined,
                                     title: l10n.goalsEmptyTitle,

@@ -197,6 +197,7 @@ const messages = {
   'groups.detail.settleUp': 'Settle up',
   'groups.detail.recurring': 'Recurring bills',
   'groups.detail.reports': 'Reports',
+  'groups.detail.splitwiseImport': 'Import from Splitwise',
   'groups.archived.title': 'This group is archived',
   'groups.archived.body':
     'Its history stays available, but nothing can be added or changed until the owner restores it.',
@@ -304,6 +305,30 @@ const messages = {
   'groups.activity.settlement_voided': '{actor} voided a settlement',
   'groups.activity.settlement_corrected': '{actor} corrected a settlement',
   'groups.activity.other': '{actor} made a change',
+  // Import from Splitwise: one entry per import, never one per row.
+  'groups.activity.splitwise_imported': {
+    one: '{actor} imported {count} record from Splitwise',
+    other: '{actor} imported {count} records from Splitwise',
+  },
+  'groups.activity.splitwise_imported_generic': '{actor} imported records from Splitwise',
+  'groups.activity.splitwise_import_undone': {
+    one: '{actor} undid a Splitwise import ({count} record)',
+    other: '{actor} undid a Splitwise import ({count} records)',
+  },
+  'groups.activity.splitwise_import_undone_generic': '{actor} undid a Splitwise import',
+  'groups.activity.kitty_started': '{actor} started a kitty',
+  'groups.activity.kitty_started_named': '{actor} started the kitty “{name}”',
+  'groups.activity.kitty_closed': 'A kitty closed',
+  'groups.activity.kitty_closed_named': 'The kitty “{name}” closed',
+  'groups.activity.kitty_position_moved': '{actor} moved a kitty position into group balances',
+  'groups.activity.kitty_position_moved_named':
+    '{actor} moved a position in the kitty “{name}” into group balances',
+  'groups.activity.kitty_closed_rule': '{closed} · {rule}',
+  'groups.activity.kittyRule.return_by_usage': 'Returned by usage',
+  'groups.activity.kittyRule.return_equally': 'Returned equally',
+  'groups.activity.kittyRule.return_by_contribution': 'Returned by contribution',
+  'groups.activity.kittyRule.roll_over': 'Rolled over',
+  'groups.activity.kittyRule.donate': 'Spent on a treat',
   'groups.settings.title': 'Group settings',
   'groups.settings.yourRole': 'Your role: {role}',
   'groups.settings.details.title': 'Group details',
@@ -491,6 +516,10 @@ const messages = {
   'groups.rule.balances_open': 'Settle all balances before deleting the group.',
   'groups.rule.transfer_ownership_first': 'Transfer ownership to another member before you leave.',
   'groups.rule.group_archived': 'This group is archived. Restore it to make changes.',
+  'groups.rule.kitty_position_open':
+    'Settle your kitty position, or move it into group balances, before leaving.',
+  'groups.rule.hand_over_first': 'Hand your kitty over to another member before leaving.',
+  'groups.rule.kitty_active': 'Close the group’s active kitties first.',
   'groups.rule.currency_locked':
     'The group currency can’t change after expenses, payments or recurring bills were added.',
   'groups.conflict.join_request_pending': 'A request to join is already waiting for the admins.',

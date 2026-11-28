@@ -83,7 +83,9 @@ class _SettingsBody extends ConsumerWidget {
         const Divider(height: Insets.xl),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.people_outline),
+          leading: const CircleAvatar(
+            child: Icon(Icons.people_outline, size: 20),
+          ),
           title: Text(l10n.communityMembersTitle),
           subtitle: Text(l10n.communityMembersSettingsHelp),
           trailing: const Icon(Icons.chevron_right),
@@ -91,7 +93,9 @@ class _SettingsBody extends ConsumerWidget {
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.shield_outlined),
+          leading: const CircleAvatar(
+            child: Icon(Icons.shield_outlined, size: 20),
+          ),
           title: Text(l10n.communityModerationTitle),
           subtitle: Text(l10n.communityModerationSettingsHelp),
           trailing: const Icon(Icons.chevron_right),
@@ -526,7 +530,12 @@ class _InvitationsSectionState extends ConsumerState<_InvitationsSection> {
           isEmpty: (List<CommunityInvitationDto> data) => data.isEmpty,
           empty: Padding(
             padding: const EdgeInsets.symmetric(vertical: Insets.sm),
-            child: Text(l10n.communityInvitationsNone),
+            child: Text(
+              l10n.communityInvitationsNone,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
           data: (List<CommunityInvitationDto> data) => Column(
             children: <Widget>[

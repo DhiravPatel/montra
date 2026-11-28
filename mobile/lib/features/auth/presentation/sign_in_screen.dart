@@ -9,6 +9,7 @@ import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/auth/auth_controller.dart';
 import 'package:montra_mobile/core/auth/auth_state.dart';
+import 'package:montra_mobile/core/auth/google_flow.dart';
 import 'package:montra_mobile/core/auth/session_tokens.dart';
 import 'package:montra_mobile/core/formatting/relative_time.dart';
 import 'package:montra_mobile/core/widgets/banners.dart';
@@ -18,7 +19,22 @@ import 'package:montra_mobile/core/widgets/form_errors.dart';
 import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/core/widgets/text_fields.dart';
 import 'package:montra_mobile/features/auth/presentation/widgets/auth_scaffold.dart';
+import 'package:montra_mobile/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:montra_mobile/features/auth/presentation/widgets/resend_verification_button.dart';
+
+/// What another screen hands to sign-in: the second step of a Google
+/// sign-in ([mfaToken]) or the email of an account to sign in to ([email]).
+@immutable
+class SignInHandoff {
+  /// Creates the hand-off.
+  const SignInHandoff({this.mfaToken, this.email});
+
+  /// Two-step challenge from `POST /auth/google/callback`.
+  final String? mfaToken;
+
+  /// Email to prefill (an existing account Google found).
+  final String? email;
+}
 
 /// Email + password sign-in, followed by a two-step verification step when
 /// the account requires it (`status: mfa_required`).
@@ -27,11 +43,14 @@ import 'package:montra_mobile/features/auth/presentation/widgets/resend_verifica
 /// screen, so it never navigates on success itself.
 class SignInScreen extends ConsumerStatefulWidget {
   /// Creates the screen.
-  const SignInScreen({this.next, super.key});
+  const SignInScreen({this.next, this.handoff, super.key});
 
   /// Where to go after signing in (a safe in-app path); the router opens it
   /// once the session starts.
   final String? next;
+
+  /// State handed over by the Google callback, if any.
+  final SignInHandoff? handoff;
 
   /// Widget keys used by tests and UI automation.
   static const Key emailKey = Key('signIn.email');
@@ -68,6 +87,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
     'code': 'code',
     'recovery_code': 'recoveryCode',
   };
+
+  @override
+  void initState() {
+    super.initState();
+    final SignInHandoff? handoff = widget.handoff;
+    _mfaToken = handoff?.mfaToken;
+    final String? email = handoff?.email;
+    if (email != null && email.isNotEmpty) {
+      _email.text = email;
+    }
+  }
 
   @override
   void dispose() {
@@ -316,6 +346,19 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
           ? l10n.retryIn(formatWaitShort(l10n, countdownSeconds))
           : l10n.signInButton,
       onPressed: isCountingDown ? null : _submitCredentials,
+    ),
+    const SizedBox(height: Insets.md),
+    GoogleSignInButton(
+      intent: GoogleIntent.signIn,
+      request: () => GoogleStartBody(
+        intent: GoogleStartBodyIntent.signIn,
+        loginHint: _email.text.trim().isEmpty ? null : _email.text.trim(),
+      ),
+      onProblem: (String? message) => setState(
+        () => _errors = message == null
+            ? ServerFormErrors.none
+            : ServerFormErrors(general: message),
+      ),
     ),
     const SizedBox(height: Insets.lg),
     Wrap(

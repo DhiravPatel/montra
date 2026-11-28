@@ -6,17 +6,30 @@ import { Icon, type IconName } from '@/shared/components/Icon';
 import { MoneyText } from '@/shared/components/MoneyText';
 import { StatusBadge } from '@/shared/components/StatusBadge';
 import { TextLink } from '@/shared/components/TextLink';
+import { VirtualList } from '@/shared/components/VirtualList';
 import {
   accountPath,
   billPath,
   budgetPath,
+  cardPath,
+  claimPath,
   goalPath,
   groupPath,
+  iouPath,
+  loanPath,
   merchantPath,
+  ownedItemPath,
+  priceBookProductPath,
   paths,
   postPath,
   recurringPath,
   subscriptionPath,
+  taxEntryPath,
+  thinkTwiceItemPath,
+  giftEventPath,
+  giftFamilyPath,
+  holdingPath,
+  policyPath,
   transactionPath,
   withQuery,
 } from '@/shared/config/paths';
@@ -31,18 +44,39 @@ import type { TransactionType } from '@/shared/finance/types';
 import { formatDate, formatLocalDate, parseTimestamp } from '@/shared/formatting/dates';
 import { useI18n } from '@/shared/i18n/I18nContext';
 import { sectionHeadingId } from '../ids';
-import { hitKindLabel, scopeLabel, sectionIcon } from '../labels';
+import {
+  claimStatusLabel,
+  hitKindLabel,
+  iouStatusLabel,
+  loanStateLabel,
+  loanTypeLabel,
+  ownedStatusLabel,
+  scopeLabel,
+  sectionIcon,
+  taxCategoryLabel,
+} from '../labels';
 import { ALL_SECTIONS_LIMIT, ONE_SECTION_LIMIT, SEARCH_SECTIONS } from '../query';
 import type {
+  CardHit,
+  ClaimHit,
+  IOUHit,
+  LoanHit,
   NamedHit,
   NamedSection,
+  OwnedItemHit,
+  TrackedProductHit,
+  HoldingHit,
+  PolicyHit,
   PostHit,
   SearchResults,
   SearchScope,
   SearchSection,
   TransactionHit,
   UserHit,
+  TaxEntryHit,
 } from '../types';
+import { holdingTypeLabel, statusLabel as holdingStatusLabel } from '@/features/investments/labels';
+import { policyKindLabel, policyStatusLook } from '@/features/insurance/labels';
 import { Highlight } from './Highlight';
 
 const rowClasses = 'flex min-h-11 items-center gap-3 rounded-md px-2 py-2.5 hover:bg-surface-muted';
@@ -53,7 +87,7 @@ function isTransactionType(value: string): value is TransactionType {
 
 function RowIcon({ name }: { name: IconName }) {
   return (
-    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
       <Icon name={name} className="size-4" />
     </span>
   );
@@ -62,7 +96,7 @@ function RowIcon({ name }: { name: IconName }) {
 function RowText({ title, details }: { title: ReactNode; details?: ReactNode }) {
   return (
     <span className="min-w-0 flex-1">
-      <span className="block truncate font-medium text-fg">{title}</span>
+      <span className="block truncate font-semibold text-fg">{title}</span>
       {details ? <span className="block text-sm text-fg-muted">{details}</span> : null}
     </span>
   );
@@ -96,7 +130,7 @@ function TransactionRow({ hit, query }: { hit: TransactionHit; query: string }) 
           </>
         }
       />
-      <MoneyText money={hit.amount} className="shrink-0 font-medium text-fg" />
+      <MoneyText money={hit.amount} className="shrink-0 font-semibold text-fg" />
     </Link>
   );
 }
@@ -114,6 +148,9 @@ const namedPath: Readonly<Record<NamedSection, (id: string) => string>> = {
   subscriptions: subscriptionPath,
   recurring_rules: recurringPath,
   goals: goalPath,
+  wishlist_items: thinkTwiceItemPath,
+  gift_families: giftFamilyPath,
+  gift_events: giftEventPath,
   groups: groupPath,
 };
 
@@ -139,6 +176,154 @@ function NamedRow({
         title={<Highlight text={hit.name} query={query} />}
         details={kind ? t(kind) : null}
       />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** An IOU found by the other person's name; the API sends a code, never display text, for a deleted or hidden person. */
+function IouRow({ hit, query }: { hit: IOUHit; query: string }) {
+  const { t } = useI18n();
+  const title =
+    hit.party_kind === 'named' && hit.name ? (
+      <Highlight text={hit.name} query={query} />
+    ) : (
+      t(hit.party_kind === 'deleted' ? 'search.iou.deleted' : 'search.iou.montraUser')
+    );
+  return (
+    <Link to={iouPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.ious} />
+      <RowText title={title} details={t(iouStatusLabel[hit.status])} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** A Things I Own item found by name, model or serial number (the serial is never shown here). */
+function OwnedItemRow({ hit, query }: { hit: OwnedItemHit; query: string }) {
+  const { t } = useI18n();
+  const details = [hit.model, t(ownedStatusLabel[hit.status])].filter(Boolean).join(' · ');
+  return (
+    <Link to={ownedItemPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.owned_items} />
+      <RowText title={<Highlight text={hit.name} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** A reimbursement claim found by title, payer or reference. */
+function ClaimRow({ hit, query }: { hit: ClaimHit; query: string }) {
+  const { t } = useI18n();
+  const details = [hit.payer_name, t(claimStatusLabel[hit.status])].join(' · ');
+  return (
+    <Link to={claimPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.claims} />
+      <RowText title={<Highlight text={hit.title} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** A loan found by its lender label (closed and archived ones included). */
+function LoanRow({ hit, query }: { hit: LoanHit; query: string }) {
+  const { t } = useI18n();
+  const details = [t(loanTypeLabel[hit.loan_type]), t(loanStateLabel[hit.state])].join(' · ');
+  return (
+    <Link to={loanPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.loans} />
+      <RowText title={<Highlight text={hit.lender_label} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** A Tax Saver entry found by its description (removed ones included), with its year and category. */
+function TaxEntryRow({ hit, query }: { hit: TaxEntryHit; query: string }) {
+  const { t } = useI18n();
+  const fy = `${hit.start_year}-${String((hit.start_year + 1) % 100).padStart(2, '0')}`;
+  const details = [
+    t('search.kind.tax.fy', { fy }),
+    t(taxCategoryLabel[hit.category]),
+    hit.removed ? t('search.kind.tax.removed') : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Link to={taxEntryPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.tax_entries} />
+      <RowText title={<Highlight text={hit.description} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** A managed credit card found by its name (archived ones included). */
+function CardRow({ hit, query }: { hit: CardHit; query: string }) {
+  const { t } = useI18n();
+  const details = [
+    hit.last4 ? t('search.kind.card.last4', { last4: hit.last4 }) : null,
+    hit.archived ? t('search.kind.card.archived') : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Link to={cardPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.cards} />
+      <RowText title={<Highlight text={hit.name} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** A My Price Book product found by name or group (archived ones included). */
+function TrackedProductRow({ hit, query }: { hit: TrackedProductHit; query: string }) {
+  const { t } = useI18n();
+  const details = [hit.group, hit.archived ? t('search.kind.tracked.archived') : null]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Link to={priceBookProductPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.tracked_products} />
+      <RowText title={<Highlight text={hit.name} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** An Insurance Tracker policy found by label or insurer label (ended ones included). */
+function PolicyRow({ hit, query }: { hit: PolicyHit; query: string }) {
+  const { t } = useI18n();
+  const details = [
+    t(policyKindLabel[hit.kind]),
+    hit.insurer_label,
+    hit.status === 'active' ? null : t(policyStatusLook[hit.status].label),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Link to={policyPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.policies} />
+      <RowText title={<Highlight text={hit.label} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
+/** An Investments holding found by label or institution (ended ones included). */
+function HoldingRow({ hit, query }: { hit: HoldingHit; query: string }) {
+  const { t } = useI18n();
+  const details = [
+    t(holdingTypeLabel[hit.holding_type]),
+    hit.institution_label,
+    hit.status === 'active' ? null : t(holdingStatusLabel[hit.status]),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Link to={holdingPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.holdings} />
+      <RowText title={<Highlight text={hit.label} query={query} />} details={details} />
       <Icon name="chevron-right" className="text-fg-muted" />
     </Link>
   );
@@ -180,32 +365,78 @@ function UserRow({ hit, query }: { hit: UserHit; query: string }) {
   );
 }
 
-function sectionRows(section: SearchSection, results: SearchResults, query: string): ReactNode[] {
+interface ResultRow {
+  key: string;
+  node: ReactNode;
+}
+
+function sectionRows(section: SearchSection, results: SearchResults, query: string): ResultRow[] {
   switch (section) {
     case 'transactions':
-      return results.transactions.map((hit) => (
-        <li key={hit.id}>
-          <TransactionRow hit={hit} query={query} />
-        </li>
-      ));
+      return results.transactions.map((hit) => ({
+        key: hit.id,
+        node: <TransactionRow hit={hit} query={query} />,
+      }));
     case 'posts':
-      return results.posts.map((hit) => (
-        <li key={hit.id}>
-          <PostRow hit={hit} query={query} />
-        </li>
-      ));
+      return results.posts.map((hit) => ({
+        key: hit.id,
+        node: <PostRow hit={hit} query={query} />,
+      }));
     case 'users':
-      return results.users.map((hit) => (
-        <li key={hit.user_id}>
-          <UserRow hit={hit} query={query} />
-        </li>
-      ));
+      return results.users.map((hit) => ({
+        key: hit.user_id,
+        node: <UserRow hit={hit} query={query} />,
+      }));
+    case 'ious':
+      return results.ious.map((hit) => ({
+        key: hit.id,
+        node: <IouRow hit={hit} query={query} />,
+      }));
+    case 'owned_items':
+      return results.owned_items.map((hit) => ({
+        key: hit.id,
+        node: <OwnedItemRow hit={hit} query={query} />,
+      }));
+    case 'claims':
+      return results.claims.map((hit) => ({
+        key: hit.id,
+        node: <ClaimRow hit={hit} query={query} />,
+      }));
+    case 'loans':
+      return results.loans.map((hit) => ({
+        key: hit.id,
+        node: <LoanRow hit={hit} query={query} />,
+      }));
+    case 'cards':
+      return results.cards.map((hit) => ({
+        key: hit.id,
+        node: <CardRow hit={hit} query={query} />,
+      }));
+    case 'policies':
+      return results.policies.map((hit) => ({
+        key: hit.id,
+        node: <PolicyRow hit={hit} query={query} />,
+      }));
+    case 'tax_entries':
+      return results.tax_entries.map((hit) => ({
+        key: hit.id,
+        node: <TaxEntryRow hit={hit} query={query} />,
+      }));
+    case 'holdings':
+      return results.holdings.map((hit) => ({
+        key: hit.id,
+        node: <HoldingRow hit={hit} query={query} />,
+      }));
+    case 'tracked_products':
+      return results.tracked_products.map((hit) => ({
+        key: hit.id,
+        node: <TrackedProductRow hit={hit} query={query} />,
+      }));
     default:
-      return results[section].map((hit) => (
-        <li key={hit.id}>
-          <NamedRow hit={hit} section={section} query={query} />
-        </li>
-      ));
+      return results[section].map((hit) => ({
+        key: hit.id,
+        node: <NamedRow hit={hit} section={section} query={query} />,
+      }));
   }
 }
 
@@ -229,14 +460,14 @@ export function SearchResultSections({ results, scope, onShowMore }: SearchResul
           <section
             key={section}
             aria-labelledby={headingId}
-            className="rounded-xl border border-line bg-surface p-5 shadow-card sm:p-6"
+            className="rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
           >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <h2
                   id={headingId}
                   tabIndex={-1}
-                  className="flex items-center gap-2 text-lg font-semibold text-fg outline-none"
+                  className="flex items-center gap-2 text-lg font-bold tracking-tight text-fg outline-none"
                 >
                   <Icon name={sectionIcon[section]} className="text-fg-muted" />
                   {label}
@@ -255,7 +486,14 @@ export function SearchResultSections({ results, scope, onShowMore }: SearchResul
                 </Button>
               ) : null}
             </div>
-            <ul className="divide-y divide-line">{sectionRows(section, results, results.query)}</ul>
+            <VirtualList
+              items={sectionRows(section, results, results.query)}
+              getKey={(row) => row.key}
+              estimateSize={64}
+              spacing="none"
+              aria-labelledby={headingId}
+              renderItem={(row) => row.node}
+            />
             {scope === section && count >= ONE_SECTION_LIMIT ? (
               <p className="mt-3 text-sm text-fg-muted">
                 {t('search.section.limitReached', { count })}

@@ -9,7 +9,7 @@ export const MenuTrigger = DropdownMenu.Trigger;
 export const MenuRadioGroup = DropdownMenu.RadioGroup;
 
 const itemClasses =
-  'flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-md px-3 py-2 text-sm text-fg outline-none ' +
+  'flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium text-fg outline-none ' +
   'data-[highlighted]:bg-surface-muted data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60';
 
 export function MenuContent({
@@ -28,7 +28,9 @@ export function MenuContent({
         sideOffset={6}
         collisionPadding={8}
         aria-label={label}
-        className="z-50 min-w-56 rounded-lg border border-line bg-surface p-1 shadow-overlay"
+        // Long menus (the phone "More" menu lists every section) never grow past
+        // the space Radix reports; they scroll instead of running off screen.
+        className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[min(14rem,var(--radix-dropdown-menu-content-available-width))] max-w-[var(--radix-dropdown-menu-content-available-width)] overflow-y-auto overscroll-contain rounded-xl border border-line bg-surface p-1.5 shadow-overlay"
       >
         {children}
       </DropdownMenu.Content>

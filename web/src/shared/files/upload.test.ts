@@ -109,10 +109,11 @@ describe('uploadFile', () => {
     expect((error as ApiError).status).toBe(422);
   });
 
-  it('offers CSV, XLSX and OFX for statements, never PDF', () => {
+  it('offers CSV, XLSX, OFX and text-based PDF statements', () => {
     expect(filePolicies.statement_import.accept).toContain('.csv');
     expect(filePolicies.statement_import.accept).toContain('.xlsx');
     expect(filePolicies.statement_import.accept).toContain('.ofx');
-    expect(filePolicies.statement_import.accept).not.toContain('pdf');
+    expect(filePolicies.statement_import.accept).toContain('application/pdf');
+    expect(filePolicies.statement_import.accept).toContain('.pdf');
   });
 });

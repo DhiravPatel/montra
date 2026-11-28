@@ -8,11 +8,13 @@ import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/help/help_guide.dart';
 import 'package:montra_mobile/core/help/help_guide_button.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/accounts/application/accounts_providers.dart';
 import 'package:montra_mobile/features/accounts/domain/account_types.dart';
 import 'package:montra_mobile/features/accounts/presentation/account_widgets.dart';
+import 'package:montra_mobile/features/kitty/presentation/kitty_held_line.dart';
 
 /// Accounts list: grouped by type with ledger balances, server totals per
 /// currency, and an option to include archived and closed accounts.
@@ -92,13 +94,14 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
                 )
               else ...<Widget>[
                 const _TotalsCard(),
+                const KittyHeldLine(accountId: null),
                 for (final AccountGroup group in groupAccounts(
                   list,
                 )) ...<Widget>[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
                       Insets.md,
-                      Insets.md,
+                      Insets.lg,
                       Insets.md,
                       Insets.xs,
                     ),
@@ -109,16 +112,19 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
                           accountTypeLabel(l10n, group.type),
                           group.accounts.length,
                         ),
-                        style: Theme.of(context).textTheme.titleSmall,
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
                   ),
-                  for (final AccountDto account in group.accounts)
+                  for (final AccountDto account in group.accounts) ...<Widget>[
                     AccountTile(
                       account: account,
                       onTap: () =>
                           context.push(AppRoutes.accountDetail(account.id)),
                     ),
+                    // Kitty money kept here is not the user's own.
+                    KittyHeldLine(accountId: account.id),
+                  ],
                 ],
               ],
             ],
@@ -161,20 +167,14 @@ class _TotalsCard extends ConsumerWidget {
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
               ),
-            DetailRow(
-              label: l10n.netWorthLabel,
-              semanticsValue: formatMoney(context, ref, t.netWorth),
-              child: MoneyText(t.netWorth),
-            ),
-            DetailRow(
-              label: l10n.assetsLabel,
-              semanticsValue: formatMoney(context, ref, t.assets),
-              child: MoneyText(t.assets),
-            ),
-            DetailRow(
-              label: l10n.liabilitiesLabel,
-              semanticsValue: formatMoney(context, ref, t.liabilities),
-              child: MoneyText(t.liabilities),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Insets.md,
+                Insets.sm,
+                Insets.md,
+                Insets.sm,
+              ),
+              child: HeroSurface(child: _TotalsHero(totals: t)),
             ),
           ],
           Padding(
@@ -186,11 +186,68 @@ class _TotalsCard extends ConsumerWidget {
             ),
             child: Text(
               l10n.trackedBalanceNote,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// One currency's totals on the hero surface: net worth as the headline,
+/// then what you have and what you owe. A widget of its own so the theme it
+/// reads is the hero's.
+class _TotalsHero extends ConsumerWidget {
+  const _TotalsHero({required this.totals});
+
+  final BalanceTotals totals;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
+    final ThemeData theme = Theme.of(context);
+    final TextStyle? muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    Widget figure(String label, Money money, {required bool headline}) =>
+        MergeSemantics(
+          child: Semantics(
+            label: '$label: ${formatMoney(context, ref, money)}',
+            excludeSemantics: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(label, style: muted),
+                const SizedBox(height: Insets.xs),
+                MoneyText(
+                  money,
+                  style: headline
+                      ? theme.textTheme.headlineLarge
+                      : theme.textTheme.titleMedium,
+                ),
+              ],
+            ),
+          ),
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        figure(l10n.netWorthLabel, totals.netWorth, headline: true),
+        const SizedBox(height: Insets.md),
+        const Divider(),
+        const SizedBox(height: Insets.md),
+        Wrap(
+          spacing: Insets.xl,
+          runSpacing: Insets.sm + Insets.xs,
+          children: <Widget>[
+            figure(l10n.assetsLabel, totals.assets, headline: false),
+            figure(l10n.liabilitiesLabel, totals.liabilities, headline: false),
+          ],
+        ),
+      ],
     );
   }
 }

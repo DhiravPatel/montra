@@ -134,11 +134,13 @@ type Filters struct {
 	Types           []string    `json:"types,omitempty" maxItems:"9" doc:"Transaction types. Income reports accept only income and expense reports only expense, group_expense, refund and reimbursement (422 otherwise); without types they cover that whole set"`
 	IncludePending  bool        `json:"include_pending,omitempty"`
 	DisplayCurrency string      `json:"display_currency,omitempty" pattern:"^[A-Z]{3}$" doc:"Adds converted totals with disclosed rates"`
+	Reimbursements  string      `json:"reimbursements,omitempty" enum:"net,gross" doc:"net: what employers paid back through reimbursement claims is taken out of spending; gross: it stays in. Default: your setting when the report is built (net unless you turned it off), the same view as Dashboard and Analytics"`
 }
 
 func (f Filters) analytics() analytics.Filter {
 	return analytics.Filter{Range: f.Range, From: f.From, To: f.To, AccountIDs: f.AccountIDs, CategoryIDs: f.CategoryIDs, MerchantIDs: f.MerchantIDs,
-		Tags: f.Tags, Currency: f.Currency, Types: f.Types, IncludePending: f.IncludePending, DisplayCurrency: f.DisplayCurrency}
+		Tags: f.Tags, Currency: f.Currency, Types: f.Types, IncludePending: f.IncludePending, DisplayCurrency: f.DisplayCurrency,
+		Reimbursements: f.Reimbursements}
 }
 
 // ReportInput requests a report.
@@ -377,7 +379,7 @@ func (s *Service) Download(ctx context.Context, id uuid.UUID) (*files.Access, er
 	if status != "completed" || fileID == nil {
 		return nil, apperr.Conflict("The report is not ready yet.")
 	}
-	return s.Files.IssueAccess(ctx, *fileID)
+	return s.Files.IssueAccess(ctx, *fileID, "")
 }
 
 // Delete removes one of the caller's reports in any status. A queued or

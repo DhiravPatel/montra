@@ -136,7 +136,12 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
                 const SizedBox(height: Insets.sm),
                 Text(l10n.integrationConsentDays(provider.consentDays)),
                 const SizedBox(height: Insets.sm),
-                Text(l10n.integrationNoCredentials),
+                Text(
+                  l10n.integrationNoCredentials,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
                 const SizedBox(height: Insets.sm),
                 CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
@@ -209,7 +214,12 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
                         horizontal: Insets.md,
                         vertical: Insets.xs,
                       ),
-                      child: Text(l10n.integrationNoConnections),
+                      child: Text(
+                        l10n.integrationNoConnections,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                   for (final ConnectionDto c in o.connections)
                     _ConnectionTile(
@@ -230,7 +240,12 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
                         horizontal: Insets.md,
                         vertical: Insets.xs,
                       ),
-                      child: Text(l10n.integrationNoProviders),
+                      child: Text(
+                        l10n.integrationNoProviders,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                   for (final ProviderInfo p in o.providers)
                     _ProviderTile(

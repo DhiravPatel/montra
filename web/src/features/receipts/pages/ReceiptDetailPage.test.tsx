@@ -47,6 +47,11 @@ describe('ReceiptDetailPage', () => {
     renderRoute(path, { user: signedIn() });
     await findPageHeading('Cafe Uno');
     expect(screen.getByText('Reviewed')).toBeInTheDocument();
+    // Things I own: the receipt's pages become the new item's invoice.
+    expect(screen.getByRole('link', { name: 'Track this item' })).toHaveAttribute(
+      'href',
+      `/things-i-own/new?receipt_id=${RECEIPT_ID}`,
+    );
 
     const image = await screen.findByRole('img', { name: 'Receipt image' });
     expect(image.getAttribute('src')).toMatch(/^data:image\/png;base64,/);

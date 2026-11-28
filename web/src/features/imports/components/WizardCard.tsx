@@ -16,13 +16,13 @@ export function WizardCard({
   return (
     <section
       aria-labelledby={STEP_HEADING_ID}
-      className="rounded-xl border border-line bg-surface p-5 shadow-card sm:p-6"
+      className="rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
     >
       <div className="mb-5 space-y-1">
         <h2
           id={STEP_HEADING_ID}
           tabIndex={-1}
-          className="text-lg font-semibold text-fg outline-none"
+          className="text-lg font-bold tracking-tight text-fg outline-none"
         >
           {title}
         </h2>

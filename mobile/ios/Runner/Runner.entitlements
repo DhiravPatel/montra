@@ -10,6 +10,11 @@
 -->
 <plist version="1.0">
 <dict>
+	<!-- Push notifications (MOB-005): "development" for debug builds; Xcode
+	     switches it to "production" when archiving. Needs the Push
+	     Notifications capability on the Runner target. -->
+	<key>aps-environment</key>
+	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:montra.example</string>

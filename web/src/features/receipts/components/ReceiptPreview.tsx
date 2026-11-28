@@ -62,9 +62,9 @@ function PageView({ page, number, count }: { page: ReceiptPage; number: number; 
   let body;
   if (kind === 'pdf') {
     body = (
-      <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-line px-4 py-10 text-center">
+      <div className="flex flex-col items-center gap-2 rounded-lg bg-surface-muted px-4 py-10 text-center">
         <Icon name="file-text" className="size-8 text-fg-muted" />
-        <p className="font-medium text-fg">{t('receipts.preview.pdf')}</p>
+        <p className="font-semibold text-fg">{t('receipts.preview.pdf')}</p>
         <p className="text-sm text-fg-muted">{t('receipts.preview.pdfHelp')}</p>
       </div>
     );
@@ -88,7 +88,7 @@ function PageView({ page, number, count }: { page: ReceiptPage; number: number; 
     );
   } else if (!preview.data.src || broken) {
     body = (
-      <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-line px-4 py-10 text-center">
+      <div className="flex flex-col items-center gap-2 rounded-lg bg-surface-muted px-4 py-10 text-center">
         <Icon name="image" className="size-8 text-fg-muted" />
         <p className="text-sm text-fg-muted">{t('receipts.preview.unavailable')}</p>
       </div>
@@ -98,7 +98,7 @@ function PageView({ page, number, count }: { page: ReceiptPage; number: number; 
       <img
         src={preview.data.src}
         alt={name}
-        className="mx-auto max-h-[70vh] w-auto max-w-full rounded-lg border border-line bg-surface-muted object-contain"
+        className="mx-auto max-h-[70vh] w-auto max-w-full rounded-lg bg-surface-muted object-contain"
         onError={() => {
           setBroken(true);
         }}

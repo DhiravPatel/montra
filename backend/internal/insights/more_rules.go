@@ -8,6 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
+	"montra/backend/internal/budgets"
 	"montra/backend/internal/finance"
 )
 
@@ -132,7 +133,9 @@ func recurringAmountChange(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today 
 
 // repeatedOverspend suggests acting on a budget exceeded in at least two of
 // its last three closed periods, showing the numbers, assumptions and
-// trade-offs. It never promises savings.
+// trade-offs. The projection is the average amount over the limit per
+// period (across every period compared) as a monthly figure; it never
+// promises savings.
 func (s *Service) repeatedOverspend(ctx context.Context, tx pgx.Tx, uid uuid.UUID, _ time.Time) ([]candidate, error) {
 	if s.Budgets == nil {
 		return nil, nil
@@ -142,26 +145,28 @@ func (s *Service) repeatedOverspend(ctx context.Context, tx pgx.Tx, uid uuid.UUI
 		return nil, err
 	}
 	type agg struct {
-		name, cur        string
-		periods, over    int
-		spent, overTotal int64
-		limit            int64
-		latest           time.Time
-		history          []map[string]any
-		first            time.Time
+		name, cur, period string
+		periods, over     int
+		spent, overTotal  int64
+		limit             int64
+		latest            time.Time
+		history           []map[string]any
+		outcomes          []budgets.PeriodOutcome
+		first             time.Time
 	}
 	byBudget := map[uuid.UUID]*agg{}
 	var order []uuid.UUID
 	for _, o := range outcomes {
 		a := byBudget[o.BudgetID]
 		if a == nil {
-			a = &agg{name: o.Name, cur: o.Currency, limit: o.Limit, latest: o.End}
+			a = &agg{name: o.Name, cur: o.Currency, period: o.Period, limit: o.Limit, latest: o.End}
 			byBudget[o.BudgetID] = a
 			order = append(order, o.BudgetID)
 		}
 		a.periods++
 		a.spent += o.Spent
 		a.first = o.Start
+		a.outcomes = append(a.outcomes, o)
 		if o.Limit > 0 && o.Spent > o.Limit {
 			a.over++
 			a.overTotal += o.Spent - o.Limit
@@ -181,6 +186,10 @@ func (s *Service) repeatedOverspend(ctx context.Context, tx pgx.Tx, uid uuid.UUI
 		if a.over == a.periods && a.periods >= 3 {
 			conf = 0.85
 		}
+		sv, err := overspendSavings(id, a.cur, a.period, a.outcomes)
+		if err != nil {
+			return nil, err
+		}
 		start, end := a.first, a.latest
 		out = append(out, candidate{kind: "savings", subtype: "repeated_budget_overspend", severity: "info", confidence: conf, scope: id.String(),
 			title: fmt.Sprintf("%s budget exceeded in %d of the last %d periods", a.name, a.over, a.periods),
@@ -190,10 +199,57 @@ func (s *Service) repeatedOverspend(ctx context.Context, tx pgx.Tx, uid uuid.UUI
 				a.periods, fmtMoney(avgSpent, a.cur), fmtMoney(a.limit, a.cur), fmtMoney(avgOver, a.cur), fmtMoney(avgSpent, a.cur)),
 			evidence: map[string]any{"budget_id": id, "periods": a.history, "over_count": a.over, "average_spent": fmtMoney(avgSpent, a.cur),
 				"average_overspend": fmtMoney(avgOver, a.cur), "assumption": "Past periods only; future spending may differ.",
-				"rule": "spent above the limit in at least 2 of the last 3 closed periods"},
+				"rule": "spent above the limit in at least 2 of the last 3 closed periods", "savings": sv},
 			params: map[string]any{"budget_id": id, "budget_name": a.name, "periods": a.periods, "over_count": a.over, "average_spent": moneyOf(avgSpent, a.cur),
 				"limit": moneyOf(a.limit, a.cur), "average_overspend": moneyOf(avgOver, a.cur)},
 			fingerprint: fmt.Sprintf("repeated_budget_overspend:%s:%s", id, finance.LocalDateString(a.latest)), start: &start, end: &end})
 	}
 	return out, nil
+}
+
+// budgetMonthlyFactor converts one budget period to a month.
+func budgetMonthlyFactor(period string) (int64, int64) {
+	switch period {
+	case "weekly":
+		return 52, 12
+	case "annual":
+		return 1, 12
+	}
+	return 1, 1
+}
+
+// overspendSavings: the amount over the limit in each period (0 when
+// within it), their sum, the average per period across every period
+// compared, and that average as a monthly figure from the budget period.
+func overspendSavings(budget uuid.UUID, cur, period string, outcomes []budgets.PeriodOutcome) (SavingsDTO, error) {
+	b := newSavings(cur, ProjectionSaving)
+	r := ref("budget", budget)
+	overs := make([]int64, 0, len(outcomes))
+	for _, o := range outcomes {
+		over := max(o.Spent-o.Limit, 0)
+		if o.Limit <= 0 {
+			over = 0
+		}
+		b.input("period_overspend", over, r, map[string]any{"period_start": finance.LocalDateString(o.Start), "period_end": finance.LocalDateString(o.End),
+			"limit": moneyOf(o.Limit, cur), "spent": moneyOf(o.Spent, cur)})
+		overs = append(overs, over)
+	}
+	total := b.sum("total_overspend", overs)
+	n := int64(len(outcomes))
+	if _, err := b.ratio("per_period_average", total, 1, n, map[string]any{"periods": n}); err != nil {
+		return SavingsDTO{}, err
+	}
+	// The monthly figure comes from the total in one step (total × num ÷
+	// (den × periods)), so the 6- and 12-month horizons carry no rounding
+	// from the per-period average.
+	num, den := budgetMonthlyFactor(period)
+	if _, err := b.ratio("monthly_equivalent", total, num, den*n, map[string]any{"budget_period": period, "periods": n}); err != nil {
+		return SavingsDTO{}, err
+	}
+	b.rate(total, num, den*n, r)
+	b.assume("future_periods_like_average", map[string]any{"periods": len(outcomes)}).
+		assume("monthly_equivalent_from_budget_period", map[string]any{"budget_period": period}).
+		assume("spending_kept_within_limit", nil)
+	b.tradeOff("spending_less_means_doing_without", nil).tradeOff("raising_limit_instead_removes_prompt", nil)
+	return b.build()
 }

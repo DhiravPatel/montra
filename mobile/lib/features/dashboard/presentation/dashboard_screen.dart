@@ -18,7 +18,10 @@ import 'package:montra_mobile/features/dashboard/domain/widget_info.dart';
 import 'package:montra_mobile/features/dashboard/presentation/dashboard_widgets.dart';
 import 'package:montra_mobile/features/dashboard/presentation/planning_cards.dart';
 import 'package:montra_mobile/features/notifications/presentation/notification_bell.dart';
+import 'package:montra_mobile/features/quick_add/presentation/quick_add_row.dart';
 import 'package:montra_mobile/features/transactions/presentation/transactions_screen.dart';
+import 'package:montra_mobile/features/weekly_review/presentation/weekly_review_cards.dart';
+import 'package:montra_mobile/features/year_in_review/presentation/year_review_dashboard_card.dart';
 
 /// Home: the server-computed dashboard for a period, drawn in the user's
 /// widget order. Amounts in different currencies are never added together;
@@ -211,6 +214,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             const SizedBox(height: Insets.sm),
           ],
           const BudgetAlertsBanner(padding: EdgeInsets.only(bottom: Insets.sm)),
+          const QuickAddFavouritesRow(),
+          const YearReviewDashboardCard(),
+          const WeeklyReviewHomeCard(),
           if (firstUse) ...<Widget>[
             const _GetStarted(),
             const SizedBox(height: Insets.md),
@@ -261,7 +267,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 }
 
 /// Shortcuts to the planning screens (budgets, goals, bills,
-/// subscriptions, recurring payments and the calendar).
+/// subscriptions, recurring payments, the calendar and Think Twice).
 class PlanningShortcuts extends StatelessWidget {
   /// Creates the shortcuts.
   const PlanningShortcuts({super.key});
@@ -290,6 +296,29 @@ class PlanningShortcuts extends StatelessWidget {
           l10n.homePlanCalendar,
           AppRoutes.calendar,
         ),
+        (
+          Icons.hourglass_top_outlined,
+          l10n.homePlanThinkTwice,
+          AppRoutes.thinkTwice,
+        ),
+        (Icons.redeem_outlined, l10n.homePlanGifts, AppRoutes.gifts),
+        (
+          Icons.inventory_2_outlined,
+          l10n.homePlanThingsIOwn,
+          AppRoutes.thingsIOwn,
+        ),
+        (Icons.sell_outlined, l10n.homePlanPriceBook, AppRoutes.priceBook),
+        (Icons.checklist, l10n.homePlanShopping, AppRoutes.shopping),
+        (Icons.account_balance_outlined, l10n.homePlanLoans, AppRoutes.loans),
+        (Icons.credit_card_outlined, l10n.homePlanCards, AppRoutes.creditCards),
+        (Icons.waterfall_chart, l10n.forecastHomeShortcut, AppRoutes.forecast),
+        (Icons.show_chart, l10n.homePlanInvestments, AppRoutes.investments),
+        (Icons.shield_outlined, l10n.homePlanInsurance, AppRoutes.insurance),
+        (
+          Icons.receipt_long_outlined,
+          l10n.homePlanTaxSaver,
+          AppRoutes.taxSaver,
+        ),
       ],
     );
   }
@@ -307,6 +336,7 @@ class ReviewShortcuts extends StatelessWidget {
     return ShortcutRow(
       title: l10n.homeToolsTitle,
       items: <(IconData, String, String)>[
+        (Icons.fact_check_outlined, l10n.wrShortcut, AppRoutes.weeklyReview),
         (Icons.receipt_outlined, l10n.entryReceipts, AppRoutes.receipts),
         (
           Icons.upload_file_outlined,
@@ -314,7 +344,13 @@ class ReviewShortcuts extends StatelessWidget {
           AppRoutes.newImport,
         ),
         (Icons.insights_outlined, l10n.entryAnalytics, AppRoutes.analytics),
+        (Icons.monitor_heart_outlined, l10n.hcShortcut, AppRoutes.healthCheck),
         (Icons.summarize_outlined, l10n.entryReports, AppRoutes.reports),
+        (
+          Icons.auto_stories_outlined,
+          l10n.homeYearInReview,
+          AppRoutes.yearInReview,
+        ),
       ],
     );
   }

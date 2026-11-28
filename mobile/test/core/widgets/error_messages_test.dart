@@ -174,7 +174,7 @@ void main() {
           UploadPurpose.statementImport,
         ),
       ),
-      "This file type isn't accepted here. Use CSV, XLSX, OFX.",
+      "This file type isn't accepted here. Use CSV, XLSX, OFX, PDF.",
     );
   });
 

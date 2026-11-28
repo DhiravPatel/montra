@@ -4,4 +4,5 @@ export const adminKeys = {
   usage: (days: number) => ['admin', 'usage', days] as const,
   jobs: (filters: object) => ['admin', 'jobs', 'list', filters] as const,
   job: (id: string) => ['admin', 'jobs', 'detail', id] as const,
+  productAnalytics: (filters: object) => ['admin', 'product-analytics', filters] as const,
 };

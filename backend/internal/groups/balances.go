@@ -14,8 +14,10 @@ import (
 )
 
 // GroupMemberBalance is one member's derived position in the group
-// currency. Balances are recomputed from expense payers/shares and
-// confirmed settlements on every read (no cached source of truth).
+// currency. Balances are recomputed from expense payers/shares, confirmed
+// settlements and kitty positions moved into group balances on every read
+// (no cached source of truth). Kitty-paid expenses are not part of group
+// balances: they change kitty positions instead (ADR-055).
 type GroupMemberBalance struct {
 	UserID       uuid.UUID      `json:"user_id"`
 	DisplayName  string         `json:"display_name"`
@@ -24,6 +26,7 @@ type GroupMemberBalance struct {
 	Share        apitypes.Money `json:"share" doc:"Total of this member's shares"`
 	Sent         apitypes.Money `json:"settlements_sent" doc:"Confirmed settlements this member paid"`
 	Received     apitypes.Money `json:"settlements_received" doc:"Confirmed settlements this member received"`
+	KittyMoved   apitypes.Money `json:"kitty_moved" doc:"Kitty positions moved into group balances (positive: the holder owes this member)"`
 	Net          apitypes.Money `json:"net" doc:"Positive: is owed; negative: owes"`
 	PendingOut   apitypes.Money `json:"pending_out" doc:"Reported payments awaiting the payee's confirmation (not counted yet)"`
 	PendingIn    apitypes.Money `json:"pending_in" doc:"Reported payments to this member awaiting their confirmation"`
@@ -78,10 +81,10 @@ func (s *Service) balances(ctx context.Context, tx pgx.Tx, g *GroupDTO) (*GroupB
 		return e
 	}
 	rows, err := tx.Query(ctx, `select p.expense_id, p.user_id, p.amount_minor, true from group_expense_payers p
-		join group_expenses e on e.id = p.expense_id where e.group_id = $1 and e.status <> 'deleted'
+		join group_expenses e on e.id = p.expense_id where e.group_id = $1 and e.status <> 'deleted' and e.payer_kitty_id is null
 		union all
 		select sh.expense_id, sh.user_id, sh.share_minor, false from group_expense_shares sh
-		join group_expenses e on e.id = sh.expense_id where e.group_id = $1 and e.status <> 'deleted'
+		join group_expenses e on e.id = sh.expense_id where e.group_id = $1 and e.status <> 'deleted' and e.payer_kitty_id is null
 		order by 1, 4 desc, 2`, g.ID)
 	if err != nil {
 		return nil, err
@@ -135,6 +138,36 @@ func (s *Service) balances(ctx context.Context, tx pgx.Tx, g *GroupDTO) (*GroupB
 	if err := srows.Err(); err != nil {
 		return nil, err
 	}
+	// A kitty position moved into group balances is a debt between the
+	// member and the holder: it counts like a confirmed payment from the
+	// creditor's side (net up for the member when the holder owes them),
+	// and is reported in kitty_moved rather than in settlements.
+	kitty, kSent, kRecv := map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}
+	krows, err := tx.Query(ctx, `select user_id, holder_user_id, amount_minor from kitty_position_moves where group_id = $1 order by created_at, id`, g.ID)
+	if err != nil {
+		return nil, err
+	}
+	for krows.Next() {
+		var member, holder uuid.UUID
+		var amt int64
+		if err := krows.Scan(&member, &holder, &amt); err != nil {
+			krows.Close()
+			return nil, err
+		}
+		kitty[member] += amt
+		kitty[holder] -= amt
+		p := settlement.Payment{Payer: member, Payee: holder, Amount: amt}
+		if amt < 0 {
+			p = settlement.Payment{Payer: holder, Payee: member, Amount: -amt}
+		}
+		payments = append(payments, p)
+		kSent[p.Payer] += p.Amount
+		kRecv[p.Payee] += p.Amount
+	}
+	krows.Close()
+	if err := krows.Err(); err != nil {
+		return nil, err
+	}
 	out := &GroupBalancesDTO{GroupID: g.ID, Currency: g.BaseCurrency, SimplifyEnabled: g.SimplifyDebts, ComputedAt: s.now().UTC(),
 		Balances: []GroupMemberBalance{}, OriginalDebts: []GroupTransferDTO{}, Simplified: []GroupTransferDTO{}}
 	if err := tx.QueryRow(ctx, `select count(*) from group_expenses where group_id = $1 and status = 'disputed'`, g.ID).Scan(&out.DisputedExpenses); err != nil {
@@ -149,18 +182,24 @@ func (s *Service) balances(ctx context.Context, tx pgx.Tx, g *GroupDTO) (*GroupB
 	}
 	bals := settlement.Compute(ids, expenses, payments)
 	var myNet int64
+	for i := range bals {
+		// Moved kitty positions were passed as payments; show them apart.
+		bals[i].SentSet -= kSent[bals[i].UserID]
+		bals[i].RecvSet -= kRecv[bals[i].UserID]
+	}
 	for _, b := range bals {
 		st := statuses[b.UserID]
 		if st == "" {
 			st = "removed"
 		}
 		// Former members with nothing outstanding are omitted.
-		if st != "active" && b.NetMinor == 0 && b.Paid == 0 && b.Share == 0 && pendingIn[b.UserID] == 0 && pendingOut[b.UserID] == 0 {
+		if st != "active" && b.NetMinor == 0 && b.Paid == 0 && b.Share == 0 && pendingIn[b.UserID] == 0 && pendingOut[b.UserID] == 0 &&
+			kitty[b.UserID] == 0 {
 			continue
 		}
 		out.Balances = append(out.Balances, GroupMemberBalance{UserID: b.UserID, DisplayName: name(b.UserID), MemberStatus: st,
 			Paid: apitypes.M(b.Paid, cur), Share: apitypes.M(b.Share, cur), Sent: apitypes.M(b.SentSet, cur), Received: apitypes.M(b.RecvSet, cur),
-			Net: apitypes.M(b.NetMinor, cur), PendingOut: apitypes.M(pendingOut[b.UserID], cur), PendingIn: apitypes.M(pendingIn[b.UserID], cur)})
+			KittyMoved: apitypes.M(kitty[b.UserID], cur), Net: apitypes.M(b.NetMinor, cur), PendingOut: apitypes.M(pendingOut[b.UserID], cur), PendingIn: apitypes.M(pendingIn[b.UserID], cur)})
 		if b.UserID == me {
 			myNet = b.NetMinor
 		}

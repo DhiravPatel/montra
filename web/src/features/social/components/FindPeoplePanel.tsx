@@ -25,6 +25,7 @@ import {
   pendingRequestWith,
 } from '../people';
 import type { PublicProfile, SendFriendRequestInput } from '../types';
+import { ContactDiscoveryCard } from './ContactDiscoveryCard';
 import { PersonActionsMenu } from './PersonActionsMenu';
 import { PersonSummary } from './PersonSummary';
 
@@ -175,7 +176,7 @@ function FoundPerson({
   return (
     <article
       aria-label={t('social.find.resultLabel', { name })}
-      className="space-y-4 rounded-lg border border-line p-4"
+      className="space-y-4 rounded-lg bg-surface-muted p-4"
     >
       <div className="flex items-start justify-between gap-3">
         <PersonSummary person={person}>{status}</PersonSummary>
@@ -349,35 +350,38 @@ export function FindPeoplePanel({ onShowRequests }: { onShowRequests: () => void
   }
 
   return (
-    <Card title={t('social.find.title')} description={t('social.find.description')}>
-      <form
-        role="search"
-        aria-label={t('social.find.title')}
-        noValidate
-        onSubmit={onSubmit}
-        className="flex flex-col gap-3 sm:flex-row sm:items-start"
-      >
-        <TextField
-          ref={inputRef}
-          className="min-w-0 flex-1"
-          label={t('social.find.label')}
-          help={t('social.find.help')}
-          error={fieldError}
-          value={value}
-          maxLength={31}
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          onChange={(event) => {
-            setValue(event.target.value);
-          }}
-        />
-        <Button type="submit" loading={searching} className="sm:mt-7">
-          <Icon name="search" className="size-4" />
-          {t('social.find.submit')}
-        </Button>
-      </form>
-      {result ? <div className="mt-6">{result}</div> : null}
-    </Card>
+    <div className="space-y-6">
+      <Card title={t('social.find.title')} description={t('social.find.description')}>
+        <form
+          role="search"
+          aria-label={t('social.find.title')}
+          noValidate
+          onSubmit={onSubmit}
+          className="flex flex-col gap-3 sm:flex-row sm:items-start"
+        >
+          <TextField
+            ref={inputRef}
+            className="min-w-0 flex-1"
+            label={t('social.find.label')}
+            help={t('social.find.help')}
+            error={fieldError}
+            value={value}
+            maxLength={31}
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            onChange={(event) => {
+              setValue(event.target.value);
+            }}
+          />
+          <Button type="submit" loading={searching} className="sm:mt-7">
+            <Icon name="search" className="size-4" />
+            {t('social.find.submit')}
+          </Button>
+        </form>
+        {result ? <div className="mt-6">{result}</div> : null}
+      </Card>
+      <ContactDiscoveryCard onShowRequests={onShowRequests} />
+    </div>
   );
 }

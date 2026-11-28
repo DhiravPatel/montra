@@ -23,7 +23,7 @@ function MilestoneItem({ milestone }: { milestone: Milestone }) {
         className={milestone.reached ? 'mt-0.5 text-success' : 'mt-0.5 text-fg-muted'}
       />
       <div className="min-w-0">
-        <p className="font-medium text-fg">{milestone.label}</p>
+        <p className="font-semibold text-fg">{milestone.label}</p>
         <p className="text-sm text-fg-muted">{milestone.detail}</p>
       </div>
     </li>
@@ -86,22 +86,25 @@ export function ProgressCard({
     >
       <div className="space-y-6">
         <ChallengeProgressSummary challenge={challenge} me={me} />
-        <dl className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-line p-3">
-            <dt className="text-sm text-fg-muted">{t('challenges.streak.current')}</dt>
-            <dd className="text-lg font-semibold text-fg">
+        <dl className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg bg-surface-muted p-4">
+            <dt className="text-sm font-medium text-fg-muted">{t('challenges.streak.current')}</dt>
+            <dd className="mt-1.5 text-2xl font-bold tracking-tight text-fg">
               {t('challenges.streak.days', { count: me.current_streak })}
             </dd>
           </div>
-          <div className="rounded-lg border border-line p-3">
-            <dt className="text-sm text-fg-muted">{t('challenges.streak.best')}</dt>
-            <dd className="text-lg font-semibold text-fg">
+          <div className="rounded-lg bg-surface-muted p-4">
+            <dt className="text-sm font-medium text-fg-muted">{t('challenges.streak.best')}</dt>
+            <dd className="mt-1.5 text-2xl font-bold tracking-tight text-fg">
               {t('challenges.streak.days', { count: me.best_streak })}
             </dd>
           </div>
         </dl>
         <section aria-labelledby={`milestones-${challenge.id}`}>
-          <h3 id={`milestones-${challenge.id}`} className="mb-3 text-base font-semibold text-fg">
+          <h3
+            id={`milestones-${challenge.id}`}
+            className="mb-3 text-base font-bold tracking-tight text-fg"
+          >
             {t('challenges.milestones.title')}
           </h3>
           <ul className="divide-y divide-line">

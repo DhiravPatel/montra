@@ -354,7 +354,7 @@ export function ExportCard({ downloadDays }: ExportCardProps) {
       description={t('privacySettings.export.description')}
     >
       <div className="space-y-4">
-        <ul className="list-disc space-y-1 ps-5 text-sm text-fg-muted">
+        <ul className="list-disc space-y-1.5 ps-5 text-sm text-fg-muted">
           <li>{t('privacySettings.export.contents')}</li>
           <li>{t('privacySettings.export.secrets')}</li>
           <li>

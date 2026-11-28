@@ -19,7 +19,12 @@ import type { Account, AdjustmentInput } from '@/shared/finance/types';
 import { applyServerErrors } from '@/shared/forms/applyServerErrors';
 import { checkAmount } from '@/shared/forms/decimalField';
 import { FormAlert } from '@/shared/forms/FormAlert';
-import { compareDecimal, negateDecimal, normalizeDecimalInput } from '@/shared/formatting/decimal';
+import {
+  compareDecimal,
+  decimalToInput,
+  negateDecimal,
+  normalizeDecimalInput,
+} from '@/shared/formatting/decimal';
 import { isLocalDate, todayInTimeZone } from '@/shared/formatting/dates';
 import { describeError } from '@/shared/i18n/describeError';
 import { useI18n } from '@/shared/i18n/I18nContext';
@@ -40,13 +45,25 @@ interface AdjustBalanceDialogProps {
   account: Account;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /**
+   * Prefills "set the balance to" (the API's target_balance, a decimal
+   * string; negative for a liability that owes) and the reason, e.g. when
+   * a loan offers to match its account to the schedule. The person still
+   * reviews and submits it.
+   */
+  initial?: { targetBalance: string; reason: string };
 }
 
 /**
  * Manual balance correction (spec §20B.4): recorded by the API as an
  * auditable adjustment transaction with a reason, never an overwrite.
  */
-export function AdjustBalanceDialog({ account, open, onOpenChange }: AdjustBalanceDialogProps) {
+export function AdjustBalanceDialog({
+  account,
+  open,
+  onOpenChange,
+  initial,
+}: AdjustBalanceDialogProps) {
   const { t } = useI18n();
   const [pending, setPending] = useState(false);
   return (
@@ -61,6 +78,7 @@ export function AdjustBalanceDialog({ account, open, onOpenChange }: AdjustBalan
       {open ? (
         <AdjustForm
           account={account}
+          initial={initial}
           onPendingChange={setPending}
           onDone={() => {
             onOpenChange(false);
@@ -73,10 +91,12 @@ export function AdjustBalanceDialog({ account, open, onOpenChange }: AdjustBalan
 
 function AdjustForm({
   account,
+  initial,
   onDone,
   onPendingChange,
 }: {
   account: Account;
+  initial: AdjustBalanceDialogProps['initial'];
   onDone: () => void;
   onPendingChange: (pending: boolean) => void;
 }) {
@@ -130,8 +150,14 @@ function AdjustForm({
     resolver: zodResolver(schema),
     defaultValues: {
       mode: 'target',
-      amount: '',
-      reason: '',
+      // A liability's target is entered as what is owed (a positive number).
+      amount: initial
+        ? decimalToInput(
+            owes ? negateDecimal(initial.targetBalance) : initial.targetBalance,
+            formatLocale,
+          )
+        : '',
+      reason: initial?.reason ?? '',
       effectiveDate: todayInTimeZone(user.timezone),
     },
   });
@@ -200,8 +226,8 @@ function AdjustForm({
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <FormAlert message={formError} />
-      <div className="rounded-lg border border-line bg-surface-muted p-4">
-        <p className="text-sm text-fg-muted">{t('accounts.adjust.current')}</p>
+      <div className="rounded-lg bg-surface-muted p-4">
+        <p className="text-sm font-medium text-fg-muted">{t('accounts.adjust.current')}</p>
         <AccountBalance account={account} align="start" />
       </div>
       <Controller

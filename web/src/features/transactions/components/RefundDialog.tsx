@@ -209,7 +209,7 @@ function RefundForm({
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <FormAlert message={formError} />
-      <Facts className="rounded-lg border border-line p-4">
+      <Facts className="rounded-lg bg-surface-muted p-4">
         <Fact label={t('transactions.refund.original')}>
           <MoneyText money={original.amount} />
         </Fact>

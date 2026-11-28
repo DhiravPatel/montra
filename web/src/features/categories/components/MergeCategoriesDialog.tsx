@@ -169,13 +169,13 @@ function MergeForm({
         className="space-y-2"
         aria-describedby={sourcesError ? `${sourcesId}-error` : undefined}
       >
-        <legend className="mb-1.5 text-sm font-medium text-fg">
+        <legend className="mb-1.5 text-sm font-semibold text-fg">
           {t('organize.merge.sources')}
         </legend>
         {targetId ? null : (
           <p className="text-sm text-fg-muted">{t('organize.merge.chooseTargetFirst')}</p>
         )}
-        <ul className="max-h-64 space-y-1 overflow-y-auto rounded-md border border-line p-2">
+        <ul className="max-h-64 space-y-1 overflow-y-auto rounded-lg border border-line p-2">
           {sources.map((option) => (
             <li key={option.value}>
               <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-sm text-fg hover:bg-surface-muted">
@@ -209,7 +209,7 @@ function MergeForm({
         <section
           role="status"
           aria-label={t('organize.merge.previewTitle')}
-          className="space-y-3 rounded-lg border border-line bg-surface-muted p-4 text-sm"
+          className="space-y-3 rounded-lg bg-surface-muted p-4 text-sm"
         >
           <h3 className="font-semibold text-fg">{t('organize.merge.previewTitle')}</h3>
           {impact.length > 0 ? (

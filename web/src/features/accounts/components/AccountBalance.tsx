@@ -36,7 +36,12 @@ export function AccountBalance({ account, size = 'md', align = 'end' }: AccountB
     <div className={cx('shrink-0', align === 'end' ? 'text-end' : 'text-start')}>
       <MoneyText
         money={money}
-        className={cx('block font-semibold text-fg', size === 'lg' ? 'text-3xl' : 'text-base')}
+        className={cx(
+          'block text-fg',
+          size === 'lg'
+            ? 'text-4xl font-extrabold tracking-tight sm:text-5xl'
+            : 'text-base font-semibold',
+        )}
       />
       {note ? <span className="block text-sm text-fg-muted">{note}</span> : null}
     </div>

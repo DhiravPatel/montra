@@ -43,6 +43,8 @@ const RATE = /^\d+(\.\d{1,12})?$/;
 interface TransferFormProps {
   accounts: readonly Account[];
   initialFromId: string;
+  /** Start values from a Quick Add template ("Open in the full form"); amount as typed input. */
+  initial?: Partial<Pick<TransferValues, 'toAccountId' | 'amount' | 'description' | 'notes'>>;
   today: string;
   onSubmit: (body: TransferInput) => Promise<void>;
   submitting: boolean;
@@ -57,6 +59,7 @@ interface TransferFormProps {
 export function TransferForm({
   accounts,
   initialFromId,
+  initial,
   today,
   onSubmit,
   submitting,
@@ -146,15 +149,15 @@ export function TransferForm({
     resolver: zodResolver(schema),
     defaultValues: {
       fromAccountId: initialFromId,
-      toAccountId: '',
-      amount: '',
+      toAccountId: initial?.toAccountId ?? '',
+      amount: initial?.amount ?? '',
       fxMode: 'amount',
       toAmount: '',
       fxRate: '',
       fee: '',
       localDate: today,
-      description: '',
-      notes: '',
+      description: initial?.description ?? '',
+      notes: initial?.notes ?? '',
     },
   });
   const [fromId, toId, fxMode] = useWatch({
@@ -272,7 +275,7 @@ export function TransferForm({
         />
       </div>
       {crossCurrency && from && to ? (
-        <div className="space-y-4 rounded-lg border border-line p-4">
+        <div className="space-y-4 rounded-lg bg-surface-muted p-4">
           <p className="text-sm text-fg">
             {t('transfers.form.crossCurrency', { from: from.currency, to: to.currency })}
           </p>

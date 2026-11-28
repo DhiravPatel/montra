@@ -6,6 +6,7 @@ import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/finance/number_locale.dart';
+import 'package:montra_mobile/core/finance/reimbursement_view.dart';
 import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/widgets/charts.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
@@ -136,6 +137,32 @@ class _Accounts extends StatelessWidget {
                   money: t.liabilities,
                 ),
                 AnalyticsNote(l10n.dashboardAccountCount(t.accountCount)),
+                const SizedBox(height: Insets.sm),
+              ],
+            ),
+            const SizedBox(height: Insets.md),
+          ],
+          // Lend & Borrow, kept apart from account balances: owed to me is
+          // an asset and I owe a liability, recorded but not guaranteed.
+          for (final RecordedTotals r in report.recorded) ...<Widget>[
+            SectionCard(
+              title: l10n.lbRecordedHeading(r.currency),
+              children: <Widget>[
+                AnalyticsMoneyRow(label: l10n.lbOwedToMe, money: r.owedToMe),
+                AnalyticsMoneyRow(label: l10n.lbIOwe, money: r.iOwe),
+                // Reimbursement Claims: hidden when the server did not send
+                // it (never shown as zero owed) or nothing is owed.
+                if (owedByEmployersShown(r.owedByEmployers)
+                    case final Money owed)
+                  AnalyticsMoneyRow(
+                    label: l10n.claimsOwedByEmployers,
+                    money: owed,
+                  ),
+                AnalyticsMoneyRow(
+                  label: l10n.lbNetWorthWithRecorded,
+                  money: r.netWorthWithRecorded,
+                ),
+                AnalyticsNote(l10n.lbRecordedNotGuaranteed),
                 const SizedBox(height: Insets.sm),
               ],
             ),
@@ -428,7 +455,16 @@ class _Subscriptions extends ConsumerWidget {
     Widget tile(SubscriptionDto s, String when) => ListTile(
       title: Text(s.name),
       subtitle: Text(when),
-      trailing: MoneyText(s.amount),
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+        ),
+        child: MoneyText(
+          s.amount,
+          style: Theme.of(context).textTheme.titleMedium,
+          textAlign: TextAlign.end,
+        ),
+      ),
       onTap: () => context.push(AppRoutes.subscriptionDetail(s.id)),
     );
     return Column(
@@ -461,7 +497,17 @@ class _Subscriptions extends ConsumerWidget {
         if (report.pendingDetections > 0) ...<Widget>[
           Card(
             child: ListTile(
-              leading: const ExcludeSemantics(child: Icon(Icons.search)),
+              leading: ExcludeSemantics(
+                child: CircleAvatar(
+                  backgroundColor: Theme.of(context)
+                      .colorScheme
+                      .surfaceContainerHigh,
+                  foregroundColor: Theme.of(context)
+                      .colorScheme
+                      .onSurfaceVariant,
+                  child: const Icon(Icons.search),
+                ),
+              ),
               title: Text(
                 l10n.subscriptionDetectionsPending(report.pendingDetections),
               ),

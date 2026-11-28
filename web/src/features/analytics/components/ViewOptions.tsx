@@ -8,7 +8,11 @@ import { granularityLabel } from '../labels';
 /** Options for one section (how a chart is grouped, what else to show). */
 export function ViewOptions({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="mb-6 flex flex-wrap items-end gap-3">
+    <div
+      role="group"
+      aria-label={label}
+      className="mb-6 flex flex-wrap items-start gap-x-4 gap-y-3"
+    >
       {children}
     </div>
   );
@@ -34,7 +38,7 @@ export function GroupBySelect({ filters, onChange }: FilterControlProps) {
           label: t(granularityLabel[granularity]),
         })),
       ]}
-      className="min-w-44"
+      className="min-w-[min(11rem,100%)]"
       onChange={(event) => {
         const value = event.target.value;
         const next = allowed.find((granularity) => granularity === value);
@@ -56,7 +60,7 @@ export function DisplayCurrencySelect({ filters, onChange }: FilterControlProps)
       placeholder={t('analytics.converted.none')}
       options={currencyOptions(currencies.data, formatLocale, filters.display || undefined)}
       help={t('analytics.converted.help')}
-      className="min-w-56"
+      className="min-w-[min(14rem,100%)]"
       onChange={(event) => {
         onChange({ ...filters, display: event.target.value });
       }}

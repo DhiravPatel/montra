@@ -126,11 +126,11 @@ export function PaymentMethodsPage() {
               className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 flex-1 gap-3">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <Icon name={paymentKindIcon[method.kind]} />
                 </span>
                 <div className="min-w-0 space-y-1">
-                  <p className="font-medium text-fg">{method.label}</p>
+                  <p className="font-semibold text-fg">{method.label}</p>
                   <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
                   {account ? (
                     <p className="text-sm text-fg-muted">
@@ -151,7 +151,7 @@ export function PaymentMethodsPage() {
                   </div>
                 </div>
               </div>
-              <div className="flex shrink-0 gap-2">
+              <div className="flex max-w-full shrink-0 flex-wrap gap-2">
                 <Button
                   variant="secondary"
                   size="sm"

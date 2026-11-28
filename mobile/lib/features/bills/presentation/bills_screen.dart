@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/app/router/app_routes.dart';
@@ -8,6 +9,7 @@ import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/help/help_guide.dart';
 import 'package:montra_mobile/core/help/help_guide_button.dart';
+import 'package:montra_mobile/core/widgets/filter_notice.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
@@ -17,8 +19,12 @@ import 'package:montra_mobile/features/bills/domain/bill_display.dart';
 /// Bills with their payment state (overdue, due today, due soon, paid,
 /// upcoming…), filtered by status.
 class BillsScreen extends ConsumerStatefulWidget {
-  /// Creates the screen.
-  const BillsScreen({super.key});
+  /// Creates the screen; [dueWithinDays] (from a link's `due_within_days`)
+  /// shows only active bills due within that many days or overdue.
+  const BillsScreen({this.dueWithinDays, super.key});
+
+  /// Only bills due within this many days (overdue included); null: all.
+  final int? dueWithinDays;
 
   @override
   ConsumerState<BillsScreen> createState() => _BillsScreenState();
@@ -26,11 +32,22 @@ class BillsScreen extends ConsumerStatefulWidget {
 
 class _BillsScreenState extends ConsumerState<BillsScreen> {
   String _status = 'active';
+  late int? _dueWithin = widget.dueWithinDays;
+
+  ProviderListenable<AsyncValue<List<BillDto>>> get _list => _dueWithin == null
+      ? billsProvider(_status)
+      : billsDueWithinProvider(_dueWithin!);
 
   Future<void> _refresh() async {
-    ref.invalidate(billsProvider(_status));
+    ref
+      ..invalidate(billsProvider(_status))
+      ..invalidate(billsDueWithinProvider(_dueWithin ?? 0));
     try {
-      await ref.read(billsProvider(_status).future);
+      await ref.read(
+        _dueWithin == null
+            ? billsProvider(_status).future
+            : billsDueWithinProvider(_dueWithin!).future,
+      );
     } on Object {
       // Shown by the list state.
     }
@@ -46,7 +63,7 @@ class _BillsScreenState extends ConsumerState<BillsScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    final AsyncValue<List<BillDto>> bills = ref.watch(billsProvider(_status));
+    final AsyncValue<List<BillDto>> bills = ref.watch(_list);
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.billsTitle),
@@ -74,26 +91,40 @@ class _BillsScreenState extends ConsumerState<BillsScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Insets.md,
-              Insets.sm,
-              Insets.md,
-              Insets.xs,
+          if (_dueWithin != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Insets.md,
+                Insets.sm,
+                Insets.md,
+                0,
+              ),
+              child: FilterNotice(
+                label: l10n.billsFilterDueWithin(_dueWithin!),
+                onShowAll: () => setState(() => _dueWithin = null),
+              ),
             ),
-            child: Wrap(
-              spacing: Insets.sm,
-              runSpacing: Insets.xs,
-              children: <Widget>[
-                for (final String s in billStatusFilters)
-                  ChoiceChip(
-                    label: Text(_chip(l10n, s)),
-                    selected: _status == s,
-                    onSelected: (_) => setState(() => _status = s),
-                  ),
-              ],
+          if (_dueWithin == null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Insets.md,
+                Insets.sm,
+                Insets.md,
+                Insets.xs,
+              ),
+              child: Wrap(
+                spacing: Insets.sm,
+                runSpacing: Insets.xs,
+                children: <Widget>[
+                  for (final String s in billStatusFilters)
+                    ChoiceChip(
+                      label: Text(_chip(l10n, s)),
+                      selected: _status == s,
+                      onSelected: (_) => setState(() => _status = s),
+                    ),
+                ],
+              ),
             ),
-          ),
           Expanded(
             child: AsyncValueView<List<BillDto>>(
               value: bills,
@@ -107,7 +138,9 @@ class _BillsScreenState extends ConsumerState<BillsScreen> {
                     if (list.isEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: Insets.lg),
-                        child: _status == 'active' || _status == 'all'
+                        child:
+                            _dueWithin == null &&
+                                (_status == 'active' || _status == 'all')
                             ? MessageStateView(
                                 icon: Icons.receipt_long_outlined,
                                 title: l10n.billsEmptyTitle,
@@ -166,8 +199,12 @@ class BillTile extends StatelessWidget {
     final String? provider = bill.providerName;
     return ListTile(
       onTap: onTap,
-      leading: const CircleAvatar(
-        child: ExcludeSemantics(child: Icon(Icons.receipt_long_outlined)),
+      leading: ExcludeSemantics(
+        child: CircleAvatar(
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+          foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+          child: const Icon(Icons.receipt_long_outlined),
+        ),
       ),
       title: Text(bill.name),
       subtitle: Column(
@@ -197,9 +234,22 @@ class BillTile extends StatelessWidget {
           ),
         ],
       ),
-      trailing: amount != null && !bill.amountIsVariable
-          ? MoneyText(amount)
-          : Text(l10n.billVaries),
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+        ),
+        child: amount != null && !bill.amountIsVariable
+            ? MoneyText(
+                amount,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.end,
+              )
+            : Text(
+                l10n.billVaries,
+                style: Theme.of(context).textTheme.titleSmall,
+                textAlign: TextAlign.end,
+              ),
+      ),
     );
   }
 }

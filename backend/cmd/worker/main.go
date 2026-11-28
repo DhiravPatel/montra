@@ -22,6 +22,7 @@ import (
 	"montra/backend/internal/platform/logging"
 	"montra/backend/internal/platform/observability"
 	"montra/backend/internal/platform/outbox"
+	"montra/backend/internal/platform/tracing"
 )
 
 func main() {
@@ -53,6 +54,18 @@ func run() error {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+
+	// Tracing (OPS-004) starts before any client is built so outbound HTTP
+	// is traced; the deferred shutdown flushes buffered spans last.
+	stopTracing, err := tracing.Setup(ctx, cfg.Tracing.Enabled, tracing.Options{ServiceName: cfg.ServiceName, Version: cfg.Version,
+		Environment: cfg.Env, SampleRatio: cfg.Tracing.SampleRatio})
+	if err != nil {
+		return err
+	}
+	defer flushTracing(stopTracing)
+	if cfg.Tracing.Enabled {
+		slog.Info("tracing enabled", slog.Float64("sample_ratio", cfg.Tracing.SampleRatio))
+	}
 
 	dbx, err := database.Open(ctx, database.Options{
 		URL: cfg.Database.URL, AppName: "montra-worker", MaxConns: cfg.Database.MaxConns, MinConns: 1,
@@ -148,4 +161,13 @@ func run() error {
 	wg.Wait()
 	slog.Info("worker stopped")
 	return nil
+}
+
+// flushTracing exports buffered spans on shutdown (bounded wait).
+func flushTracing(stop func(context.Context) error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := stop(ctx); err != nil {
+		slog.Warn("tracing flush failed", slog.Any("error", err))
+	}
 }

@@ -27,7 +27,7 @@ export function PasswordField({
   const [visible, setVisible] = useState(false);
   const { inputId, helpId, errorId, describedBy } = useFieldIds(id, Boolean(help), Boolean(error));
   return (
-    <div className={cx('space-y-1.5', className)}>
+    <div className={cx('max-w-full space-y-1.5', className)}>
       <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
       <div className="relative">
         <input

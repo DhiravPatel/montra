@@ -87,7 +87,7 @@ vuln: ## Dependency vulnerability scan (requires govulncheck)
 	cd backend && go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
 
 # --------------------------------------------------------------------- web
-.PHONY: web web-test web-build web-lint gen-web-api
+.PHONY: web web-test web-build web-lint web-bundle-scan gen-web-api
 web: ## Run the React portal on :5173 (proxies /api to :8080)
 	cd web && pnpm dev
 
@@ -102,6 +102,9 @@ web-lint: ## Web typecheck + lint
 
 web-build: ## Production build of the web portal (no deploy)
 	cd web && pnpm build
+
+web-bundle-scan: web-build ## Fail if the built web bundle contains secrets, DB URLs or server-only env names (AUTHZ-011)
+	cd web && pnpm check:bundle
 
 .PHONY: e2e e2e-mobile
 e2e: ## Playwright journeys, all three projects (starts Vite on :5199; API via MONTRA_API_PROXY_TARGET, default :8080)
@@ -131,4 +134,4 @@ mobile-imports: ## Mobile module boundaries: lib/features and lib/core import ru
 .PHONY: test check
 test: test-backend test-integration web-test mobile-test ## All test suites
 
-check: contract-check docs-check lint test web-lint web-build mobile-analyze mobile-imports ## Everything CI runs
+check: contract-check docs-check lint test web-lint web-build web-bundle-scan mobile-analyze mobile-imports ## Everything CI runs

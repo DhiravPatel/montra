@@ -199,7 +199,7 @@ function MappingFields({
       />
 
       <fieldset className="space-y-4">
-        <legend className="text-base font-semibold text-fg">
+        <legend className="text-base font-bold tracking-tight text-fg">
           {t('imports.mapping.dateSection')}
         </legend>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -222,7 +222,7 @@ function MappingFields({
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-base font-semibold text-fg">
+        <legend className="text-base font-bold tracking-tight text-fg">
           {t('imports.mapping.amountSection')}
         </legend>
         <Controller
@@ -319,11 +319,11 @@ function MappingFields({
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-base font-semibold text-fg">
+        <legend className="text-base font-bold tracking-tight text-fg">
           {t('imports.mapping.detailsSection')}
         </legend>
         <fieldset className="space-y-2" aria-describedby="description-columns-help">
-          <legend className="text-sm font-medium text-fg">
+          <legend className="text-sm font-semibold text-fg">
             {t('imports.mapping.descriptionColumns')}{' '}
             <span className="font-normal text-fg-muted">({t('common.optional')})</span>
           </legend>
@@ -394,7 +394,7 @@ function MappingFields({
       </fieldset>
 
       <section aria-labelledby="mapping-sample-title" className="space-y-2">
-        <h3 id="mapping-sample-title" className="text-base font-semibold text-fg">
+        <h3 id="mapping-sample-title" className="text-base font-bold tracking-tight text-fg">
           {t('imports.mapping.sampleTitle')}
         </h3>
         <p className="text-sm text-fg-muted">{t('imports.mapping.sampleHelp')}</p>

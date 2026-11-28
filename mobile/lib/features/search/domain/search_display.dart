@@ -7,6 +7,7 @@ import 'package:montra_mobile/features/accounts/domain/account_types.dart';
 import 'package:montra_mobile/features/budgets/domain/budget_display.dart';
 import 'package:montra_mobile/features/goals/domain/goal_display.dart';
 import 'package:montra_mobile/features/labels/domain/organize_display.dart';
+import 'package:montra_mobile/features/loans/domain/loans_display.dart';
 
 /// A section of the search results (also a `scope` value).
 enum SearchSection {
@@ -36,6 +37,42 @@ enum SearchSection {
 
   /// Recurring payments.
   recurringRules('recurring_rules', Icons.event_repeat),
+
+  /// Think Twice items (not removed), by name or shop.
+  wishlistItems('wishlist_items', Icons.hourglass_top_outlined),
+
+  /// Lend & Borrow IOUs, by the other person's name.
+  ious('ious', Icons.handshake_outlined),
+
+  /// Gift Register family cards (name, city or a member's name).
+  giftFamilies('gift_families', Icons.family_restroom),
+
+  /// Gift Register events (title or host family).
+  giftEvents('gift_events', Icons.redeem_outlined),
+
+  /// Things I Own items (name, model or serial number).
+  ownedItems('owned_items', Icons.inventory_2_outlined),
+
+  /// My Price Book tracked products (name or group).
+  trackedProducts('tracked_products', Icons.sell_outlined),
+
+  /// Loans (lender label).
+  loans('loans', Icons.account_balance_outlined),
+
+  /// Reimbursement claims (title, payer or reference).
+  claims('claims', Icons.receipt_long_outlined),
+
+  /// Investments holdings (label or institution).
+  holdings('holdings', Icons.show_chart),
+
+  /// Credit Card Manager cards (by label).
+  cards('cards', Icons.credit_card_outlined),
+
+  /// Tax Saver entries (description), with their financial year.
+  taxEntries('tax_entries', Icons.receipt_long_outlined),
+
+  /// Insurance Tracker policies (label or insurer label, never a number).
+  policies('policies', Icons.shield_outlined),
 
   /// Groups.
   groups('groups', Icons.group_outlined),
@@ -67,6 +104,18 @@ String searchSectionLabel(AppLocalizations l10n, SearchSection s) =>
       SearchSection.bills => l10n.searchSectionBills,
       SearchSection.subscriptions => l10n.searchSectionSubscriptions,
       SearchSection.recurringRules => l10n.searchSectionRecurring,
+      SearchSection.wishlistItems => l10n.searchSectionWishlist,
+      SearchSection.ious => l10n.searchSectionIous,
+      SearchSection.giftFamilies => l10n.searchSectionGiftFamilies,
+      SearchSection.giftEvents => l10n.searchSectionGiftEvents,
+      SearchSection.ownedItems => l10n.searchSectionOwnedItems,
+      SearchSection.trackedProducts => l10n.searchSectionTrackedProducts,
+      SearchSection.loans => l10n.searchSectionLoans,
+      SearchSection.claims => l10n.searchSectionClaims,
+      SearchSection.holdings => l10n.searchSectionHoldings,
+      SearchSection.cards => l10n.searchSectionCards,
+      SearchSection.taxEntries => l10n.searchSectionTaxEntries,
+      SearchSection.policies => l10n.searchSectionPolicies,
       SearchSection.groups => l10n.searchSectionGroups,
       SearchSection.posts => l10n.searchSectionPosts,
       SearchSection.users => l10n.searchSectionPeople,
@@ -101,6 +150,9 @@ List<NamedHit> namedHits(Results results, SearchSection section) =>
       SearchSection.bills => results.bills,
       SearchSection.subscriptions => results.subscriptions,
       SearchSection.recurringRules => results.recurringRules,
+      SearchSection.wishlistItems => results.wishlistItems,
+      SearchSection.giftFamilies => results.giftFamilies,
+      SearchSection.giftEvents => results.giftEvents,
       SearchSection.groups => results.groups,
       _ => const <NamedHit>[],
     };
@@ -110,6 +162,15 @@ int hitCount(Results results, SearchSection section) => switch (section) {
   SearchSection.transactions => results.transactions.length,
   SearchSection.posts => results.posts.length,
   SearchSection.users => results.users.length,
+  SearchSection.ious => results.ious.length,
+  SearchSection.ownedItems => results.ownedItems.length,
+  SearchSection.trackedProducts => results.trackedProducts.length,
+  SearchSection.loans => results.loans.length,
+  SearchSection.claims => results.claims.length,
+  SearchSection.holdings => results.holdings.length,
+  SearchSection.cards => results.cards.length,
+  SearchSection.taxEntries => results.taxEntries.length,
+  SearchSection.policies => results.policies.length,
   _ => namedHits(results, section).length,
 };
 
@@ -146,6 +207,44 @@ String? namedHitKind(AppLocalizations l10n, SearchSection s, String? kind) {
       'transfer' => l10n.searchKindTransfer,
       _ => kind.replaceAll('_', ' '),
     },
+    // A Think Twice item's kind is its status.
+    SearchSection.wishlistItems => switch (kind) {
+      'waiting' => l10n.ttStatusWaiting,
+      'ready_to_decide' => l10n.ttStatusReady,
+      'bought' => l10n.ttStatusBought,
+      'skipped' => l10n.ttStatusSkipped,
+      'reviewed' => l10n.ttStatusReviewed,
+      _ => kind.replaceAll('_', ' '),
+    },
+    // An IOU's kind is its status.
+    SearchSection.ious => switch (kind) {
+      'draft' => l10n.lbStatusDraft,
+      'pending_confirmation' => l10n.lbStatusPending,
+      'open' => l10n.lbStatusOpen,
+      'settled' => l10n.lbStatusSettled,
+      'declined' => l10n.lbStatusDeclined,
+      'forgiven' => l10n.lbStatusForgiven,
+      _ => kind.replaceAll('_', ' '),
+    },
+    // A gift family's kind is its relation; a gift event's its type.
+    SearchSection.giftFamilies => switch (kind) {
+      'close_family' => l10n.giftRelationCloseFamily,
+      'relative' => l10n.giftRelationRelative,
+      'friend' => l10n.giftRelationFriend,
+      'colleague' => l10n.giftRelationColleague,
+      'neighbour' => l10n.giftRelationNeighbour,
+      _ => l10n.giftRelationOther,
+    },
+    SearchSection.giftEvents => switch (kind) {
+      'wedding' => l10n.giftTypeWedding,
+      'engagement' => l10n.giftTypeEngagement,
+      'housewarming' => l10n.giftTypeHousewarming,
+      'birthday' => l10n.giftTypeBirthday,
+      'festival' => l10n.giftTypeFestival,
+      'naming_ceremony' => l10n.giftTypeNamingCeremony,
+      'condolence' => l10n.giftTypeCondolence,
+      _ => l10n.giftTypeOther,
+    },
     SearchSection.groups => switch (kind) {
       'household' => l10n.searchGroupHousehold,
       'roommates' => l10n.searchGroupRoommates,
@@ -158,6 +257,38 @@ String? namedHitKind(AppLocalizations l10n, SearchSection s, String? kind) {
     _ => kind.replaceAll('_', ' '),
   };
 }
+
+/// The other person of an IOU hit in words: the API sends a code, never
+/// display text, for a deleted member or a name the caller may not see.
+String iouHitName(AppLocalizations l10n, IouHit hit) => switch (hit.partyKind) {
+  IouHitPartyKind.named => hit.name ?? l10n.lbMontraMember,
+  IouHitPartyKind.deleted => l10n.lbDeletedMember,
+  _ => l10n.lbMontraMember,
+};
+
+/// An owned item hit's second line: its model and, unless it is owned, its
+/// status.
+String ownedItemHitSubtitle(AppLocalizations l10n, OwnedItemHit hit) =>
+    <String>[
+      ?hit.model,
+      if (hit.status != OwnedItemHitStatus.owned)
+        switch (hit.status) {
+          OwnedItemHitStatus.lent => l10n.tioStatusLent,
+          OwnedItemHitStatus.inRepair => l10n.tioStatusInRepair,
+          OwnedItemHitStatus.sold => l10n.tioStatusSold,
+          OwnedItemHitStatus.givenAway => l10n.tioStatusGivenAway,
+          OwnedItemHitStatus.discarded => l10n.tioStatusDiscarded,
+          OwnedItemHitStatus.lost => l10n.tioStatusLost,
+          OwnedItemHitStatus.stolen => l10n.tioStatusStolen,
+          _ => l10n.tioStatusUnknown,
+        },
+    ].join(' · ');
+
+/// A loan hit's second line: its type and, unless it is active, its state.
+String loanHitSubtitle(AppLocalizations l10n, LoanHit hit) => <String>[
+  loanTypeLabel(l10n, hit.loanType.json),
+  if (hit.state != LoanHitState.active) loanStateLabel(l10n, hit.state.json).$1,
+].join(' · ');
 
 /// Where a named hit opens.
 String namedHitRoute(SearchSection s, NamedHit hit) => switch (s) {
@@ -172,6 +303,10 @@ String namedHitRoute(SearchSection s, NamedHit hit) => switch (s) {
   SearchSection.bills => AppRoutes.billDetail(hit.id),
   SearchSection.subscriptions => AppRoutes.subscriptionDetail(hit.id),
   SearchSection.recurringRules => AppRoutes.recurringDetail(hit.id),
+  SearchSection.wishlistItems => AppRoutes.thinkTwiceItem(hit.id),
+  SearchSection.ious => AppRoutes.lendBorrowIou(hit.id),
+  SearchSection.giftFamilies => AppRoutes.giftFamily(hit.id),
+  SearchSection.giftEvents => AppRoutes.giftEvent(hit.id),
   SearchSection.groups => AppRoutes.groupDetail(hit.id),
   _ => AppRoutes.search,
 };

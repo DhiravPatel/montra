@@ -111,7 +111,7 @@ export function ReportItem({
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start">
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="font-medium break-words text-fg">{report.title}</p>
+          <p className="font-semibold break-words text-fg">{report.title}</p>
           <StatusBadge tone={status.tone} icon={status.icon}>
             {t(status.label)}
           </StatusBadge>
@@ -149,7 +149,7 @@ export function ReportItem({
         ) : null}
         {stalled ? <p className="text-sm text-fg">{t('reports.item.stalled')}</p> : null}
       </div>
-      <div className="flex shrink-0 flex-wrap gap-2">
+      <div className="flex max-w-full shrink-0 flex-wrap gap-2">
         {state === 'completed' ? (
           <Button
             size="sm"

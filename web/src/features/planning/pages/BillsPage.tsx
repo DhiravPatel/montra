@@ -7,6 +7,7 @@ import { Icon } from '@/shared/components/Icon';
 import { MoneyText } from '@/shared/components/MoneyText';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { Select } from '@/shared/components/Select';
+import { FilterNotice } from '@/shared/components/FilterNotice';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { billPath, paths } from '@/shared/config/paths';
 import type { Bill } from '@/shared/finance/types';
@@ -41,13 +42,21 @@ function parseFilter(value: string | null): BillStatusFilter {
   return FILTERS.find((filter) => filter === value) ?? '';
 }
 
+/** `?due_within_days=N` (0–60) from a link such as a Weekly Review task. */
+function parseDueWithin(value: string | null): number | undefined {
+  if (value === null || !/^\d{1,2}$/.test(value)) return undefined;
+  const days = Number(value);
+  return days <= 60 ? days : undefined;
+}
+
 /** Bills with their payment state; the ones due now come first. */
 export function BillsPage() {
   const { t } = useI18n();
   useDocumentTitle(t('bills.title'));
   const [params, setParams] = useSearchParams();
   const status = parseFilter(params.get('status'));
-  const bills = useBills(status);
+  const dueWithin = parseDueWithin(params.get('due_within_days'));
+  const bills = useBills(status, dueWithin);
   const [paying, setPaying] = useState<Bill | null>(null);
 
   let content;
@@ -69,7 +78,7 @@ export function BillsPage() {
     );
   } else if (bills.data.length === 0) {
     content =
-      status === '' ? (
+      status === '' && dueWithin === undefined ? (
         <EmptyState
           titleAs="p"
           icon="receipt"
@@ -118,18 +127,26 @@ export function BillsPage() {
         }
       />
       <PlanningSubNav />
+      {dueWithin === undefined ? null : (
+        <FilterNotice
+          label={t('bills.filter.dueWithin', { count: dueWithin })}
+          clearTo={status ? `${paths.bills}?status=${status}` : paths.bills}
+        />
+      )}
       <Card
         title={t('bills.list.title')}
         actions={
           <Select
             label={t('bills.filter.label')}
             hideLabel
-            className="min-w-48"
+            className="min-w-[min(12rem,100%)]"
             value={status}
             options={FILTERS.map((value) => ({ value, label: t(filterLabel[value]) }))}
             onChange={(event) => {
               const next = parseFilter(event.target.value);
-              setParams(next ? { status: next } : {}, { replace: true });
+              const query: Record<string, string> = next ? { status: next } : {};
+              if (dueWithin !== undefined) query.due_within_days = String(dueWithin);
+              setParams(query, { replace: true });
             }}
           />
         }
@@ -161,7 +178,10 @@ function BillGroup({
   const headingId = useId();
   return (
     <section aria-labelledby={headingId}>
-      <h3 id={headingId} className="mb-2 text-sm font-semibold text-fg-muted">
+      <h3
+        id={headingId}
+        className="mb-2 text-xs font-bold tracking-[0.08em] text-fg-muted uppercase"
+      >
         {title}
       </h3>
       <ul className="divide-y divide-line">
@@ -183,13 +203,13 @@ function BillRow({ bill, onPay }: { bill: Bill; onPay: (bill: Bill) => void }) {
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 gap-3">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
           <Icon name="receipt" />
         </span>
         <div className="min-w-0 space-y-1">
           <Link
             to={billPath(bill.id)}
-            className="font-medium text-fg underline-offset-4 hover:underline"
+            className="font-semibold text-fg underline-offset-4 hover:underline"
           >
             {bill.name}
           </Link>
@@ -214,7 +234,7 @@ function BillRow({ bill, onPay }: { bill: Bill; onPay: (bill: Bill) => void }) {
       </div>
       <div className="flex shrink-0 items-center gap-3 sm:justify-end">
         {amount ? (
-          <MoneyText money={amount} className="font-medium text-fg" />
+          <MoneyText money={amount} className="font-semibold text-fg" />
         ) : (
           <span className="text-sm text-fg-muted">{t('bills.amountVaries')}</span>
         )}

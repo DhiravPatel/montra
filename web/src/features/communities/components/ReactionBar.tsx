@@ -91,10 +91,11 @@ export function ReactionBar({
             }}
             className={cx(
               'inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm',
+              'transition-colors motion-reduce:transition-none',
               'disabled:cursor-not-allowed disabled:opacity-60',
               pressed
                 ? 'border-accent bg-accent-soft font-semibold text-fg'
-                : 'border-line-strong bg-surface text-fg hover:bg-surface-muted',
+                : 'border-line bg-surface-muted font-medium text-fg hover:border-line-strong',
             )}
           >
             {busy ? (

@@ -154,6 +154,7 @@ function memberBalance(
     net: money(values.net),
     pending_in: money('0.00'),
     pending_out: money('0.00'),
+    kitty_moved: money('0.00'),
   };
 }
 
@@ -210,6 +211,7 @@ export function makeSettlement(overrides: Partial<Settlement> = {}): Settlement 
     proposed_by: MEERA,
     settled_on: '2026-11-05',
     counted: false,
+    converted_to_iou: false,
     version: 1,
     created_at: '2026-11-05T10:00:00Z',
     ...overrides,

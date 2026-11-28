@@ -12,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"montra/backend/internal/apitypes"
+	"montra/backend/internal/domain/forecast"
 	"montra/backend/internal/finance"
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/audit"
@@ -188,40 +189,9 @@ type SubscriptionPaymentCandidate struct {
 	DaysFromRenewal *int           `json:"days_from_renewal,omitempty" doc:"Transaction date minus expected_date, in days (negative = before)"`
 }
 
-// addMonths moves a date by whole months, clamping to the month's end (Mar
-// 31 minus one month is Feb 28).
-func addMonths(d time.Time, months int) time.Time {
-	first := time.Date(d.Year(), d.Month()+time.Month(months), 1, 0, 0, 0, 0, time.UTC)
-	last := first.AddDate(0, 1, -1).Day()
-	return time.Date(first.Year(), first.Month(), min(d.Day(), last), 0, 0, 0, 0, time.UTC)
-}
-
 // previousRenewal steps one billing period back from a renewal date.
 func previousRenewal(freq string, interval int16, unit *string, next time.Time) time.Time {
-	n := int(max(interval, 1))
-	switch freq {
-	case "weekly":
-		return next.AddDate(0, 0, -7)
-	case "monthly":
-		return addMonths(next, -1)
-	case "quarterly":
-		return addMonths(next, -3)
-	case "semiannual":
-		return addMonths(next, -6)
-	case "yearly":
-		return addMonths(next, -12)
-	}
-	if unit != nil {
-		switch *unit {
-		case "day":
-			return next.AddDate(0, 0, -n)
-		case "week":
-			return next.AddDate(0, 0, -7*n)
-		case "year":
-			return addMonths(next, -12*n)
-		}
-	}
-	return addMonths(next, -n)
+	return forecast.PreviousRenewal(billing(freq, interval, unit), next)
 }
 
 func absInt(v int) int {

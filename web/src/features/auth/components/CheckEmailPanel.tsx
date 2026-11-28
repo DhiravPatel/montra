@@ -14,7 +14,7 @@ export function CheckEmailPanel({ email, onUseDifferentEmail }: CheckEmailPanelP
   const t = useT();
   return (
     <div className="space-y-5">
-      <div className="flex gap-3 rounded-lg border border-info/40 bg-info-soft p-4 text-sm text-fg">
+      <div className="flex gap-3 rounded-xl border border-info/25 bg-info-soft p-4 text-sm text-fg">
         <Icon name="mail" className="mt-0.5 text-info" />
         <div className="space-y-2">
           <p>{t('auth.checkEmail.body', { email })}</p>

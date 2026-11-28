@@ -9,7 +9,11 @@ import type { CalendarItem } from '@/shared/finance/types';
 import { formatLocalDate } from '@/shared/formatting/dates';
 import { useI18n } from '@/shared/i18n/I18nContext';
 import { calendarItemPath } from '@/features/planning/calendarMonth';
-import { calendarKindLook, calendarStatusLook } from '@/features/planning/labels';
+import {
+  calendarItemTitle,
+  calendarKindLook,
+  calendarStatusLook,
+} from '@/features/planning/labels';
 import { PlanningWidgetCard, type PlanningWidgetProps } from '../components/PlanningWidgetCard';
 
 /** Where an item lives: its bill, rule, subscription or goal, or the group's shared recurring expenses. */
@@ -28,20 +32,20 @@ function UpcomingRow({ item, today }: { item: CalendarItem; today: string }) {
   const href = itemPath(item);
   const date = formatLocalDate(item.date, formatLocale);
   return (
-    <li className="flex items-start gap-3 py-3 first:pt-0">
-      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex items-start gap-3 py-3.5 first:pt-0 last:pb-0">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
         <Icon name={kind.icon} className="size-4" />
       </span>
       <div className="min-w-0 flex-1 space-y-1">
         {href ? (
           <Link
             to={href}
-            className="font-medium break-words text-fg underline-offset-4 hover:underline"
+            className="font-semibold break-words text-fg underline-offset-4 hover:underline"
           >
-            {item.title}
+            {calendarItemTitle(item, t)}
           </Link>
         ) : (
-          <p className="font-medium break-words text-fg">{item.title}</p>
+          <p className="font-semibold break-words text-fg">{calendarItemTitle(item, t)}</p>
         )}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
           <time dateTime={item.date}>
@@ -66,7 +70,7 @@ function UpcomingRow({ item, today }: { item: CalendarItem; today: string }) {
         </div>
       </div>
       {item.amount ? (
-        <MoneyText money={item.amount} className="shrink-0 font-medium text-fg" />
+        <MoneyText money={item.amount} className="shrink-0 pt-0.5 font-semibold text-fg" />
       ) : null}
     </li>
   );
@@ -118,7 +122,7 @@ export function UpcomingWidget({ title, planning }: PlanningWidgetProps) {
       {(data) => (
         <>
           {data.overdue_count > 0 ? (
-            <p className="mb-4 flex items-start gap-2 rounded-lg border border-warning/40 bg-warning-soft p-3 text-sm text-fg">
+            <p className="mb-4 flex items-start gap-2 rounded-lg border border-warning/25 bg-warning-soft px-4 py-3 text-sm text-fg">
               <Icon name="clock" className="mt-0.5 size-4 shrink-0 text-warning" />
               <span>{t('dashboard.upcoming.overdueNote', { count: data.overdue_count })}</span>
             </p>

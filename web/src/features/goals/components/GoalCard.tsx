@@ -17,13 +17,13 @@ export function GoalCard({ goal }: { goal: Goal }) {
       : t('goals.card.noDate'),
   ];
   return (
-    <article className="flex h-full flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-card">
+    <article className="flex h-full flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card">
       <div className="flex items-start gap-3">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
           <Icon name={goalTypeIcon(goal.goal_type)} />
         </span>
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="text-base font-semibold text-fg">
+          <h3 className="text-base font-bold tracking-tight text-fg">
             <Link
               to={goalPath(goal.id)}
               className="underline-offset-4 hover:underline focus-visible:underline"

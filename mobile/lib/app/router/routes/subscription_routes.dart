@@ -12,8 +12,19 @@ import 'package:montra_mobile/features/subscriptions/presentation/subscriptions_
 List<RouteBase> subscriptionRoutes() => <RouteBase>[
   GoRoute(
     path: AppRoutes.subscriptions,
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        routePage(state, const SubscriptionsScreen()),
+    // `?renews_from=…&renews_to=…`: the Weekly Review's "renewing this
+    // week" task.
+    pageBuilder: (BuildContext context, GoRouterState state) {
+      final RegExp day = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+      final String from = state.uri.queryParameters['renews_from'] ?? '';
+      final String to = state.uri.queryParameters['renews_to'] ?? '';
+      final bool ranged =
+          day.hasMatch(from) && day.hasMatch(to) && from.compareTo(to) <= 0;
+      return routePage(
+        state,
+        SubscriptionsScreen(renewing: ranged ? (from: from, to: to) : null),
+      );
+    },
   ),
   GoRoute(
     path: AppRoutes.newSubscription,

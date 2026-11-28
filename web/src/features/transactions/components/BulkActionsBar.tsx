@@ -1,4 +1,7 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api } from '@/shared/api/client';
+import { apiData } from '@/shared/api/request';
+import { TextField } from '@/shared/components/TextField';
 import { useState } from 'react';
 import { hasErrorCode } from '@/shared/api/errors';
 import { Alert } from '@/shared/components/Alert';
@@ -17,7 +20,14 @@ import { useI18n } from '@/shared/i18n/I18nContext';
 import { transactionsApi } from '../api';
 import { domainRuleMessage } from '@/shared/finance/domainErrors';
 
-type BulkAction = 'category' | 'clearCategory' | 'addTag' | 'removeTag' | 'account';
+type BulkAction =
+  | 'category'
+  | 'clearCategory'
+  | 'addTag'
+  | 'removeTag'
+  | 'account'
+  | 'markReimbursable'
+  | 'unmarkReimbursable';
 
 const ACTIONS: readonly BulkAction[] = [
   'category',
@@ -25,7 +35,12 @@ const ACTIONS: readonly BulkAction[] = [
   'addTag',
   'removeTag',
   'account',
+  'markReimbursable',
+  'unmarkReimbursable',
 ];
+
+/** A new payer typed instead of one of the person's payer labels. */
+const NEW_PAYER = '__new__';
 
 function isBulkAction(value: string): value is BulkAction {
   return (ACTIONS as readonly string[]).includes(value);
@@ -52,8 +67,33 @@ export function BulkActionsBar({ selectedIds, onClear }: BulkActionsBarProps) {
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const count = selectedIds.length;
 
+  const [payerName, setPayerName] = useState('');
   const update = useMutation({
     mutationFn: (body: BulkUpdateInput) => transactionsApi.bulkUpdate(body),
+    onSettled: () => invalidateFinance(queryClient),
+  });
+  // Reimbursement Claims marks (WAVE3 §4): the person's payer labels, and
+  // marking or unmarking the selection all or nothing.
+  const payers = useQuery({
+    queryKey: ['finance', 'claims', 'payers'],
+    queryFn: ({ signal }) => apiData(api.GET('/claims/payers', { signal })),
+    enabled: action === 'markReimbursable',
+  });
+  const marks = useMutation({
+    mutationFn: (input: { ids: string[]; mark: boolean; payerId?: string; payerName?: string }) =>
+      input.mark
+        ? apiData(
+            api.POST('/claims/reimbursables', {
+              body: {
+                transaction_ids: input.ids,
+                ...(input.payerId ? { payer_id: input.payerId } : {}),
+                ...(input.payerName ? { payer_name: input.payerName } : {}),
+              },
+            }),
+          )
+        : apiData(
+            api.POST('/claims/reimbursables/remove', { body: { transaction_ids: input.ids } }),
+          ),
     onSettled: () => invalidateFinance(queryClient),
   });
   const remove = useMutation({
@@ -61,9 +101,43 @@ export function BulkActionsBar({ selectedIds, onClear }: BulkActionsBarProps) {
     onSettled: () => invalidateFinance(queryClient),
   });
 
-  const needsTarget = action !== '' && action !== 'clearCategory';
+  const needsTarget =
+    action !== '' &&
+    action !== 'clearCategory' &&
+    action !== 'unmarkReimbursable' &&
+    action !== 'markReimbursable';
   let targetSelect = null;
-  if (action === 'category') {
+  if (action === 'markReimbursable') {
+    targetSelect = (
+      <>
+        <Select
+          label={t('transactions.bulk.payer')}
+          placeholder={t('transactions.bulk.choose')}
+          value={target}
+          help={t('transactions.bulk.payerHelp')}
+          options={[
+            ...(payers.data ?? [])
+              .filter((payer) => !payer.archived)
+              .map((payer) => ({ value: payer.id, label: payer.name })),
+            { value: NEW_PAYER, label: t('transactions.bulk.newPayer') },
+          ]}
+          onChange={(event) => {
+            setTarget(event.target.value);
+          }}
+        />
+        {target === NEW_PAYER ? (
+          <TextField
+            label={t('transactions.bulk.newPayer')}
+            value={payerName}
+            maxLength={80}
+            onChange={(event) => {
+              setPayerName(event.target.value);
+            }}
+          />
+        ) : null}
+      </>
+    );
+  } else if (action === 'category') {
     targetSelect = (
       <Select
         label={t('transactions.bulk.category')}
@@ -104,7 +178,49 @@ export function BulkActionsBar({ selectedIds, onClear }: BulkActionsBarProps) {
     );
   }
 
+  const applyMarks = () => {
+    if (marks.isPending) return;
+    const mark = action === 'markReimbursable';
+    if (mark && (!target || (target === NEW_PAYER && !payerName.trim()))) {
+      setError(t('transactions.bulk.chooseFirst'));
+      return;
+    }
+    setError(null);
+    marks.mutate(
+      {
+        ids: [...selectedIds],
+        mark,
+        ...(mark && target !== NEW_PAYER ? { payerId: target } : {}),
+        ...(mark && target === NEW_PAYER ? { payerName: payerName.trim() } : {}),
+      },
+      {
+        onSuccess: (result) => {
+          const message = t(mark ? 'transactions.bulk.marked' : 'transactions.bulk.unmarked', {
+            count: result.updated,
+          });
+          toast.show({ tone: 'success', title: message });
+          announce(message);
+          setAction('');
+          setTarget('');
+          setPayerName('');
+          onClear();
+        },
+        onError: (failure) => {
+          setError(
+            hasErrorCode(failure, 'DOMAIN_RULE_VIOLATION')
+              ? (domainRuleMessage(failure, t, formatLocale) ?? t('transactions.bulk.notAllowed'))
+              : describeError(failure, t),
+          );
+        },
+      },
+    );
+  };
+
   const apply = () => {
+    if (action === 'markReimbursable' || action === 'unmarkReimbursable') {
+      applyMarks();
+      return;
+    }
     if (update.isPending || action === '') return;
     if (needsTarget && !target) {
       setError(t('transactions.bulk.chooseFirst'));
@@ -158,7 +274,7 @@ export function BulkActionsBar({ selectedIds, onClear }: BulkActionsBarProps) {
   return (
     <section
       aria-label={t('transactions.bulk.label')}
-      className="mb-4 rounded-xl border border-accent bg-accent-soft p-4"
+      className="mb-4 rounded-2xl border border-accent bg-accent-soft p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-end gap-3">
         <p className="me-auto self-center font-semibold text-fg" aria-live="polite">
@@ -180,7 +296,11 @@ export function BulkActionsBar({ selectedIds, onClear }: BulkActionsBarProps) {
           }}
         />
         {targetSelect}
-        <Button onClick={apply} loading={update.isPending} disabled={action === ''}>
+        <Button
+          onClick={apply}
+          loading={update.isPending || marks.isPending}
+          disabled={action === ''}
+        >
           {t('common.apply')}
         </Button>
         <Button

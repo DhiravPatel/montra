@@ -78,12 +78,12 @@ export function StandingCard({
 
   return (
     <Card title={t('moderation.standing.title')} description={t('moderation.standing.description')}>
-      <ul className="space-y-4">
+      <ul className="space-y-3">
         {lines.map((line) => (
-          <li key={line.id} className="flex items-start gap-3">
+          <li key={line.id} className="flex items-start gap-3 rounded-lg bg-surface-muted p-4">
             <Icon name={line.icon} className={cx('mt-0.5', toneText[line.tone])} />
             <div className="min-w-0">
-              <p className="font-medium text-fg">{line.title}</p>
+              <p className="font-semibold text-fg">{line.title}</p>
               <p className="text-sm text-fg-muted">{line.body}</p>
             </div>
           </li>

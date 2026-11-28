@@ -139,17 +139,17 @@ function ActionItem({
 
   return (
     <li className="flex items-start gap-3 py-4 first:pt-0 last:pb-0">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
         <Icon name={actionIcons[action.action] ?? 'shield'} />
       </span>
       <div className="min-w-0 flex-1 space-y-2">
         <div className="space-y-1">
-          <h3 className="font-medium text-fg">{t(affectedTitle(action))}</h3>
+          <h3 className="font-semibold text-fg">{t(affectedTitle(action))}</h3>
           <p className="text-sm text-fg-muted">{created ? `${where} · ${created}` : where}</p>
         </div>
         {action.reason ? (
           <p className="text-sm text-fg">
-            <span className="font-medium">{t('moderation.mine.reason')}</span>{' '}
+            <span className="font-semibold">{t('moderation.mine.reason')}</span>{' '}
             <span className="whitespace-pre-line">{action.reason}</span>
           </p>
         ) : null}

@@ -22,6 +22,10 @@ export const groupMoneyKeys = {
   expense: (groupId: string, expenseId: string) =>
     [...base, groupId, 'expense', expenseId] as const,
   balances: (groupId: string) => [...base, groupId, 'balances'] as const,
+  /** Open kitties that can pay an expense (collecting or active). */
+  kitties: (groupId: string) => [...base, groupId, 'kitties'] as const,
+  /** One kitty; the Kitty screens' own key, so both share it. */
+  kitty: (kittyId: string) => ['finance', 'kitty', 'detail', kittyId] as const,
   suggestions: (groupId: string, mine: boolean) =>
     [...base, groupId, 'suggestions', { mine }] as const,
   settlements: (groupId: string, includeVoided: boolean) =>

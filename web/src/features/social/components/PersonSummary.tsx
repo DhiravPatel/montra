@@ -20,12 +20,12 @@ export function PersonSummary({
     <div className="flex min-w-0 items-start gap-3">
       <span
         aria-hidden="true"
-        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-fg"
+        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent"
       >
         {initials(person.display_name, formatLocale)}
       </span>
       <div className="min-w-0 space-y-0.5">
-        <p className="font-medium break-words text-fg">{person.display_name}</p>
+        <p className="font-semibold break-words text-fg">{person.display_name}</p>
         {person.username ? (
           <p className="text-sm break-all text-fg-muted">@{person.username}</p>
         ) : null}

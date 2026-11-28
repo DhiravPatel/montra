@@ -15,8 +15,11 @@ import 'package:montra_mobile/features/goals/presentation/goals_screen.dart';
 List<RouteBase> goalRoutes() => <RouteBase>[
   GoRoute(
     path: AppRoutes.goals,
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        routePage(state, const GoalsScreen()),
+    // `?pace=behind`: the Weekly Review's "goals behind their pace" task.
+    pageBuilder: (BuildContext context, GoRouterState state) => routePage(
+      state,
+      GoalsScreen(behind: state.uri.queryParameters['pace'] == 'behind'),
+    ),
   ),
   GoRoute(
     path: AppRoutes.newGoal,

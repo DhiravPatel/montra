@@ -10,7 +10,7 @@ func TestClassifyExcludesTransfersAndCountsGroupShare(t *testing.T) {
 	if c := Classify(TypeGroupExpense, 3000, &share); c.ExpenseMinor != 1000 {
 		t.Fatalf("group expense should count only the payer's share, got %d", c.ExpenseMinor)
 	}
-	for _, typ := range []string{TypeTransfer, TypeAdjustment, TypeOpeningBalance, TypeSettlement} {
+	for _, typ := range []string{TypeTransfer, TypeAdjustment, TypeOpeningBalance, TypeSettlement, TypeLendingTransfer, TypeKittyTransfer} {
 		if c := Classify(typ, 500, nil); !c.Excluded || c.ExpenseMinor != 0 || c.IncomeMinor != 0 {
 			t.Errorf("%s must be excluded from income/expense", typ)
 		}
@@ -47,5 +47,29 @@ func TestRefundCap(t *testing.T) {
 	}
 	if err := CheckRefundCap(1000, 600, 401, true); err != nil {
 		t.Fatal("explicit correction must bypass the cap")
+	}
+}
+
+func TestClassifyClaimsCountsEmployerMoneyOnce(t *testing.T) {
+	// A payment settling claims in full is neither income nor spending.
+	if c := ClassifyClaims(TypeReimbursement, 10000, nil, ClaimFigures{Settled: 10000}, true); !c.Excluded || c.IncomeMinor != 0 || c.RefundMinor != 0 {
+		t.Fatalf("settled payment = %+v", c)
+	}
+	// The part above the claims is other income, in both views.
+	for _, net := range []bool{true, false} {
+		if c := ClassifyClaims(TypeReimbursement, 10500, nil, ClaimFigures{Settled: 10000}, net); c.IncomeMinor != 500 || c.RefundMinor != 0 {
+			t.Fatalf("payment with extra (net %v) = %+v", net, c)
+		}
+	}
+	// A reimbursement linked to its original expense (no claim) still reduces spending.
+	if c := ClassifyClaims(TypeReimbursement, 700, nil, ClaimFigures{}, true); c.RefundMinor != 700 || c.IncomeMinor != 0 {
+		t.Fatalf("plain reimbursement = %+v", c)
+	}
+	// The reimbursed part of an expense leaves spending only in the net view.
+	if c := ClassifyClaims(TypeExpense, 4000, nil, ClaimFigures{Reimbursed: 2500}, true); c.ExpenseMinor != 4000 || c.RefundMinor != 2500 {
+		t.Fatalf("net expense = %+v", c)
+	}
+	if c := ClassifyClaims(TypeExpense, 4000, nil, ClaimFigures{Reimbursed: 2500}, false); c.ExpenseMinor != 4000 || c.RefundMinor != 0 {
+		t.Fatalf("gross expense = %+v", c)
 	}
 }

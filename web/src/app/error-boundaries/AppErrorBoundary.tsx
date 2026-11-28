@@ -26,18 +26,22 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, State> 
     const lang = detectLanguage(browserLocales());
     const t = createTranslator(lang, resolveFormatLocale(lang, browserLocales()));
     return (
-      <main id="main" className="mx-auto max-w-lg px-4 py-20 text-center">
-        <h1 className="text-2xl font-semibold text-fg">{t('states.crash.title')}</h1>
-        <p className="mt-3 text-fg-muted">{t('states.crash.description')}</p>
-        <button
-          type="button"
-          className="mt-6 inline-flex min-h-11 items-center rounded-md border border-transparent bg-accent px-4 text-sm font-medium text-on-accent hover:bg-accent-hover"
-          onClick={() => {
-            window.location.reload();
-          }}
-        >
-          {t('states.crash.reload')}
-        </button>
+      <main id="main" className="brand-backdrop min-h-dvh px-4 py-16 sm:py-24">
+        <div className="mx-auto max-w-lg rounded-2xl border border-line bg-surface p-6 text-center shadow-card sm:p-10">
+          <h1 className="text-3xl font-extrabold tracking-tight text-fg">
+            {t('states.crash.title')}
+          </h1>
+          <p className="mt-3 text-fg-muted">{t('states.crash.description')}</p>
+          <button
+            type="button"
+            className="mt-6 inline-flex min-h-11 max-w-full items-center justify-center rounded-md border border-transparent bg-accent px-5 py-2 text-sm font-semibold text-on-accent shadow-card transition-colors duration-150 hover:bg-accent-hover motion-reduce:transition-none"
+            onClick={() => {
+              window.location.reload();
+            }}
+          >
+            {t('states.crash.reload')}
+          </button>
+        </div>
       </main>
     );
   }

@@ -82,17 +82,17 @@ const messages = {
   'imports.account.currencyHelp': 'पंक्तियाँ खाते की मुद्रा {currency} में आयात होंगी।',
   'imports.file.title': 'स्टेटमेंट अपलोड करें',
   'imports.file.description':
-    'अपने बैंक की वेबसाइट या ऐप से स्टेटमेंट CSV, Excel (XLSX) या OFX/QFX में डाउनलोड करें, फिर फ़ाइल चुनें।',
+    'अपने बैंक की वेबसाइट या ऐप से स्टेटमेंट CSV, Excel (XLSX), OFX/QFX या PDF में डाउनलोड करें, फिर फ़ाइल चुनें।',
   'imports.file.account': 'खाता: {name} ({currency})',
   'imports.file.changeAccount': 'बदलें',
   'imports.file.label': 'स्टेटमेंट फ़ाइल',
-  'imports.file.help': 'CSV, XLSX, OFX या QFX, {max} MB तक।',
-  'imports.file.noPdf':
-    'PDF स्टेटमेंट आयात नहीं हो सकते, क्योंकि उन्हें पढ़ने के लिए AI चाहिए, जिसका Montra यहाँ उपयोग नहीं करता। इसकी जगह अपने बैंक से CSV, Excel या OFX डाउनलोड करें।',
+  'imports.file.help': 'CSV, XLSX, OFX, QFX या टेक्स्ट वाली PDF, {max} MB तक।',
+  'imports.file.pdfHint':
+    'नेट बैंकिंग से डाउनलोड किए PDF स्टेटमेंट काम करते हैं: Montra PDF के भीतर का टेक्स्ट ही पढ़ता है, बिना AI के। स्कैन या फ़ोटो वाली PDF में टेक्स्ट नहीं होता, वे नहीं पढ़ी जा सकतीं; पासवर्ड वाली PDF भी नहीं।',
   'imports.file.privacy': 'फ़ाइल निजी रूप से रखी जाती है और केवल इस आयात के लिए उपयोग होती है।',
   'imports.file.required': 'स्टेटमेंट फ़ाइल चुनें।',
-  'imports.file.pdf': 'PDF स्टेटमेंट आयात नहीं हो सकते। CSV, XLSX या OFX फ़ाइल चुनें।',
-  'imports.file.type': 'इस प्रकार की फ़ाइल आयात नहीं हो सकती। CSV, XLSX, OFX या QFX फ़ाइल चुनें।',
+  'imports.file.type':
+    'इस प्रकार की फ़ाइल आयात नहीं हो सकती। CSV, XLSX, OFX, QFX या PDF फ़ाइल चुनें।',
   'imports.file.empty': 'यह फ़ाइल खाली है।',
   'imports.file.tooLarge': 'यह फ़ाइल {max} MB से बड़ी है। कम अवधि का स्टेटमेंट निकालें।',
   'imports.file.submit': 'अपलोड करें और पढ़ें',
@@ -111,9 +111,19 @@ const messages = {
     'फ़ाइल पढ़ी नहीं जा सकी। जाँचें कि यह स्टेटमेंट एक्सपोर्ट है और फिर से कोशिश करें।',
   'imports.failed.tryAnother': 'दूसरी फ़ाइल चुनें',
   'imports.batchReason.unsupported_format':
-    'इस प्रकार की फ़ाइल आयात नहीं हो सकती। CSV, XLSX या OFX/QFX स्टेटमेंट इस्तेमाल करें।',
-  'imports.batchReason.pdf':
-    'PDF स्टेटमेंट यहाँ नहीं पढ़े जा सकते। इसकी जगह अपने बैंक से CSV, XLSX या OFX स्टेटमेंट डाउनलोड करें।',
+    'इस प्रकार की फ़ाइल आयात नहीं हो सकती। CSV, XLSX, OFX/QFX या टेक्स्ट वाली PDF स्टेटमेंट इस्तेमाल करें।',
+  'imports.batchReason.pdf_no_text_layer':
+    'इस PDF में टेक्स्ट नहीं है (यह स्कैन की गई छवि है), इसलिए इसकी पंक्तियाँ नहीं पढ़ी जा सकतीं। अपने बैंक की नेट बैंकिंग से टेक्स्ट वाला स्टेटमेंट डाउनलोड करें, या CSV या XLSX निकालें।',
+  'imports.batchReason.pdf_encrypted':
+    'यह PDF पासवर्ड से सुरक्षित है। Montra PDF पासवर्ड नहीं लेता: किसी PDF व्यूअर से बिना सुरक्षा वाली कॉपी सहेजें, या नेट बैंकिंग से बिना पासवर्ड का स्टेटमेंट डाउनलोड करें।',
+  'imports.batchReason.pdf_table_not_found':
+    'PDF के टेक्स्ट में लेन-देन की तालिका नहीं मिली: कॉलम के शीर्षक (तारीख, विवरण, निकासी या डेबिट, जमा या क्रेडिट, बैलेंस) पहचाने नहीं गए। इसके बदले अपने बैंक से CSV या XLSX निकालें।',
+  'imports.batchReason.pdf_too_many_pages':
+    'PDF में बहुत ज़्यादा पेज हैं। कम अवधि का स्टेटमेंट निकालें (60 पेज तक के स्टेटमेंट पढ़े जाते हैं)।',
+  'imports.batchReason.pdf_needs_ai':
+    'PDF का टेक्स्ट पढ़ा नहीं जा सका, और AI से पढ़ना बंद है, इसलिए Montra से कुछ भी बाहर नहीं गया। अपने बैंक से टेक्स्ट वाला स्टेटमेंट या CSV/XLSX डाउनलोड करें।',
+  'imports.batchReason.pdf_unreadable':
+    'यह PDF भरोसे से पढ़ी नहीं जा सकी। इसके बदले अपने बैंक से CSV, XLSX या OFX स्टेटमेंट डाउनलोड करें।',
   'imports.batchReason.empty': 'फ़ाइल में आयात के लिए कोई पंक्ति नहीं है।',
   'imports.batchReason.too_large': 'फ़ाइल पढ़ने के लिए बहुत बड़ी है। कम अवधि का स्टेटमेंट निकालें।',
   'imports.batchReason.too_many_rows':
@@ -167,6 +177,21 @@ const messages = {
   'imports.note.unknownDateFormat': 'तारीख का फ़ॉर्मेट पहचाना नहीं गया। नीचे चुनें।',
   'imports.note.ambiguousDates':
     'तारीखें दिन-पहले या महीना-पहले हो सकती हैं। दिन-पहले ({format}) माना गया है; गलत हो तो बदलें।',
+  'imports.note.pdfTextLayer':
+    'PDF के भीतर के टेक्स्ट से पढ़ा गया, बिना AI के। पुष्टि करने से पहले हर तारीख और राशि जाँचें।',
+  'imports.note.pdfReadByAi':
+    'AI से पढ़ा गया, क्योंकि PDF का टेक्स्ट नहीं पढ़ा जा सका। पुष्टि करने से पहले हर पंक्ति, तारीख और राशि जाँचें।',
+  'imports.note.pdfTableDetected': 'लेन-देन की तालिका उसके कॉलम शीर्षकों से पहचानी गई।',
+  'imports.note.pdfRowsJoined': {
+    one: '{count} लिपटी पंक्ति ऊपर की पंक्ति से जोड़ी गई; लंबे विवरण जाँचें।',
+    other: '{count} लिपटी पंक्तियाँ ऊपर की पंक्तियों से जोड़ी गईं; लंबे विवरण जाँचें।',
+  },
+  'imports.note.pdfBalanceSign':
+    'राशियों पर Dr/Cr चिह्न नहीं हैं, इसलिए बाहर गया पैसा चलते बैलेंस से निकाला गया। जिन पंक्तियों की पुष्टि बैलेंस से नहीं हो सकी, उन्हें जाँचें।',
+  'imports.note.pdfCreditSuffix':
+    'Cr चिह्नित राशियों को आया पैसा और बाकी सभी को गया पैसा माना गया।',
+  'imports.readPath.text': 'PDF के टेक्स्ट से पढ़ा गया, बिना AI के।',
+  'imports.readPath.ai': 'आपकी अनुमति से PDF को AI ने पढ़ा।',
   'imports.mapping.title': 'कॉलम जाँचें',
   'imports.mapping.description':
     'Montra को बताएँ कि किस कॉलम में क्या है। नीचे अपनी फ़ाइल की पहली पंक्तियों से मिलाएँ।',

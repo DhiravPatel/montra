@@ -14,7 +14,7 @@ export function FieldLabel({
 }) {
   const t = useT();
   return (
-    <label htmlFor={htmlFor} className="block text-sm font-medium text-fg">
+    <label htmlFor={htmlFor} className="block text-sm font-semibold text-fg">
       {children}
       {optional ? (
         <span className="font-normal text-fg-muted"> ({t('common.optional')})</span>

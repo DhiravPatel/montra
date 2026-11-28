@@ -214,8 +214,10 @@ export function ChallengeCreateForm({
         {...form.register('description')}
       />
 
-      <fieldset className="space-y-5 rounded-lg border border-line p-4">
-        <legend className="px-1 text-sm font-semibold text-fg">{t('challenges.form.goal')}</legend>
+      <fieldset className="space-y-5 rounded-lg bg-surface-muted p-4 [&>legend+*]:clear-both">
+        <legend className="float-start mb-3 w-full text-sm font-semibold text-fg">
+          {t('challenges.form.goal')}
+        </legend>
         <Controller
           control={form.control}
           name="metric"
@@ -273,8 +275,8 @@ export function ChallengeCreateForm({
         />
       </fieldset>
 
-      <fieldset className="space-y-5 rounded-lg border border-line p-4">
-        <legend className="px-1 text-sm font-semibold text-fg">
+      <fieldset className="space-y-5 rounded-lg bg-surface-muted p-4 [&>legend+*]:clear-both">
+        <legend className="float-start mb-3 w-full text-sm font-semibold text-fg">
           {t('challenges.form.privacy')}
         </legend>
         <Controller
@@ -304,8 +306,8 @@ export function ChallengeCreateForm({
               error={errors.leaderboard?.message}
               {...form.register('leaderboard')}
             />
-            <div className="space-y-4 rounded-md bg-surface-muted p-4">
-              <p className="text-sm font-medium text-fg">{t('challenges.form.yourProgress')}</p>
+            <div className="space-y-4 rounded-md bg-surface p-4">
+              <p className="text-sm font-semibold text-fg">{t('challenges.form.yourProgress')}</p>
               <Checkbox
                 label={t('challenges.sharing.share')}
                 description={t('challenges.sharing.shareHelp')}

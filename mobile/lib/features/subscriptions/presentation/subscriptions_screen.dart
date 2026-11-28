@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
+import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/help/help_guide.dart';
 import 'package:montra_mobile/core/help/help_guide_button.dart';
 import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
+import 'package:montra_mobile/core/widgets/filter_notice.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/subscriptions/application/subscriptions_providers.dart';
 import 'package:montra_mobile/features/subscriptions/data/subscriptions_api.dart';
@@ -19,8 +22,12 @@ import 'package:montra_mobile/features/subscriptions/presentation/subscription_w
 /// Subscriptions overview: cost per currency, trials ending soon, upcoming
 /// renewals, possible subscriptions to review and the list by status.
 class SubscriptionsScreen extends ConsumerStatefulWidget {
-  /// Creates the screen.
-  const SubscriptionsScreen({super.key});
+  /// Creates the screen; [renewing] (a link's `renews_from` and
+  /// `renews_to`) shows only trial and active subscriptions renewing then.
+  const SubscriptionsScreen({this.renewing, super.key});
+
+  /// Only subscriptions renewing in this range; null: all.
+  final RenewalRange? renewing;
 
   @override
   ConsumerState<SubscriptionsScreen> createState() =>
@@ -29,13 +36,26 @@ class SubscriptionsScreen extends ConsumerStatefulWidget {
 
 class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
   String _filter = '';
+  late RenewalRange? _renewing = widget.renewing;
+
+  ProviderListenable<AsyncValue<List<SubscriptionDto>>> get _source =>
+      _renewing == null
+      ? subscriptionsProvider(_filter)
+      : subscriptionsRenewingProvider(_renewing!);
 
   Future<void> _refresh() async {
     ref
       ..invalidate(subscriptionSummaryProvider)
       ..invalidate(subscriptionsProvider(_filter));
+    if (_renewing != null) {
+      ref.invalidate(subscriptionsRenewingProvider(_renewing!));
+    }
     try {
-      await ref.read(subscriptionsProvider(_filter).future);
+      await ref.read(
+        _renewing == null
+            ? subscriptionsProvider(_filter).future
+            : subscriptionsRenewingProvider(_renewing!).future,
+      );
     } on Object {
       // Shown by the screen state.
     }
@@ -49,9 +69,8 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
     final AsyncValue<SubscriptionSummary> summary = ref.watch(
       subscriptionSummaryProvider,
     );
-    final AsyncValue<List<SubscriptionDto>> list = ref.watch(
-      subscriptionsProvider(_filter),
-    );
+    final AsyncValue<List<SubscriptionDto>> list = ref.watch(_source);
+    final String locale = Localizations.localeOf(context).toString();
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.subscriptionsTitle),
@@ -92,21 +111,33 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-              child: Wrap(
-                spacing: Insets.sm,
-                runSpacing: Insets.xs,
-                children: <Widget>[
-                  for (final String f in subscriptionListFilters)
-                    ChoiceChip(
-                      label: Text(subscriptionFilterLabel(l10n, f)),
-                      selected: _filter == f,
-                      onSelected: (_) => setState(() => _filter = f),
-                    ),
-                ],
+            if (_renewing != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+                child: FilterNotice(
+                  label: l10n.subscriptionsFilterRenewing(
+                    LocalDates.display(_renewing!.from, locale: locale),
+                    LocalDates.display(_renewing!.to, locale: locale),
+                  ),
+                  onShowAll: () => setState(() => _renewing = null),
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+                child: Wrap(
+                  spacing: Insets.sm,
+                  runSpacing: Insets.xs,
+                  children: <Widget>[
+                    for (final String f in subscriptionListFilters)
+                      ChoiceChip(
+                        label: Text(subscriptionFilterLabel(l10n, f)),
+                        selected: _filter == f,
+                        onSelected: (_) => setState(() => _filter = f),
+                      ),
+                  ],
+                ),
               ),
-            ),
             const SizedBox(height: Insets.sm),
             ..._list(context, list),
           ],
@@ -131,7 +162,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
             message: describeError(l10n, error),
             requestId: requestIdOf(error),
             action: TextButton(
-              onPressed: () => ref.invalidate(subscriptionsProvider(_filter)),
+              onPressed: _refresh,
               child: Text(l10n.actionRetry),
             ),
           ),
@@ -144,7 +175,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
     }
     if (data.isEmpty) {
       return <Widget>[
-        if (_filter.isEmpty)
+        if (_filter.isEmpty && _renewing == null)
           _InlineMessage(
             icon: Icons.subscriptions_outlined,
             title: l10n.subscriptionEmptyTitle,
@@ -203,13 +234,22 @@ class _InlineMessage extends StatelessWidget {
       child: Column(
         children: <Widget>[
           ExcludeSemantics(
-            child: Icon(
-              icon,
-              size: 48,
-              color: theme.colorScheme.onSurfaceVariant,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Icon(
+                  icon,
+                  size: 34,
+                  color: theme.colorScheme.onPrimaryContainer,
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: Insets.md),
+          const SizedBox(height: Insets.md + Insets.xs),
           Semantics(
             header: true,
             child: Text(
@@ -276,9 +316,13 @@ class _SummarySection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          if (totals.isNotEmpty) SubscriptionTotalsCard(totals: totals),
+          if (totals.isNotEmpty) ...<Widget>[
+            SubscriptionTotalsCard(totals: totals),
+            const SizedBox(height: Insets.md),
+          ],
           _DetectionsCard(pending: data.pendingDetections),
-          if (trials.isNotEmpty)
+          if (trials.isNotEmpty) ...<Widget>[
+            const SizedBox(height: Insets.md),
             SectionCard(
               title: l10n.subscriptionTrialsTitle,
               children: <Widget>[
@@ -286,7 +330,9 @@ class _SummarySection extends StatelessWidget {
                   SubscriptionTile(subscription: t, onTap: () => onOpen(t.id)),
               ],
             ),
-          if (renewals.isNotEmpty)
+          ],
+          if (renewals.isNotEmpty) ...<Widget>[
+            const SizedBox(height: Insets.md),
             SectionCard(
               title: l10n.subscriptionRenewalsTitle,
               children: <Widget>[
@@ -294,6 +340,7 @@ class _SummarySection extends StatelessWidget {
                   SubscriptionTile(subscription: r, onTap: () => onOpen(r.id)),
               ],
             ),
+          ],
         ],
       ),
     );
@@ -308,9 +355,16 @@ class _DetectionsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
     return Card(
       child: ListTile(
-        leading: const Icon(Icons.manage_search),
+        leading: ExcludeSemantics(
+          child: CircleAvatar(
+            backgroundColor: scheme.primaryContainer,
+            foregroundColor: scheme.onPrimaryContainer,
+            child: const Icon(Icons.manage_search),
+          ),
+        ),
         title: Text(
           pending > 0
               ? l10n.subscriptionDetectionsPending(pending)

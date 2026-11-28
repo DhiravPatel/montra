@@ -20,6 +20,7 @@ for the before and after measurements.
 | 5b | Group balances (`groups.Balances`) | **OK** |
 | 6a | Budget list (`budgets.List`, the id query) | **Fixed (R-B, R3).** It seq scanned all budgets and called `budget_access()` per row; now 11 instead of 1,222 buffers |
 | 6b | Budget progress (load, spend, snapshots, alerts) | **OK per budget.** It is N+1 across budgets (R-E) |
+| 7 | Analytics series over long windows (`analytics.series`) | **Rollups added (2026-11-16).** Windows over 62 days read `analytics_daily` when current: 14 + 5 instead of 74 buffers for a 12-month series on the demo user; see [Applied (2026-11-16)](#applied-2026-11-16-analytics-daily-rollups-job-001-round-10) |
 
 ## Method
 
@@ -337,6 +338,43 @@ same session as the new; for 5a, "before" is the pass taken just before the migr
 - 6a with R-B alone (before R3) was 10 buffers: the members arm used a skip scan of `budget_members_pkey`. Asha has no budget memberships, so
   R3 shows no gain here; it bounds that arm by `user_id` at scale.
 - 4 is OK either way at dev volume. The fix matters for deep pages once pgx settles on the generic plan (R5 is still open).
+
+## Applied (2026-11-16): analytics daily rollups (JOB-001, round 10)
+
+**What changed.** `analytics.rollup` (`backend/internal/analytics/rollups.go`, migration
+`supabase/migrations/20261114000039_file_variants_rollups.sql`) maintains `analytics_daily (user_id, day, account_id, currency)`
+with per-day sums of posted transactions, recomputed from the ledger for every affected day. The dashboard trend and the
+cash-flow, income and expenses series read it **only for windows longer than 62 days**, only for filters the rollups answer
+exactly, and only when `analytics_rollup_state.rolled_through` is newer than every transaction of the user (one extra probe on
+the new `transactions_user_updated_idx (user_id, updated_at)`). Shorter windows and every other filter keep the live query
+unchanged. `TestAnalyticsRollupsMatchLiveSeries` asserts both paths return identical series (day, week with a Sunday week
+start, month; account, currency and overview filters; income and spending views) and that edits, voids, restores and moved
+dates invalidate exactly.
+
+**Method.** As above: `montra_app` under RLS, `begin read only; … rollback;`, the SQL copied from `liveSeries` and
+`rollupSeries` (`analytics.go`, `rollups.go`) prepared and run with `EXPLAIN (ANALYZE, BUFFERS)`, 9 executions each, the first
+one being the warm-up. Buffers are the top node's `shared hit`; times are the median of runs 2–9. Postgres 18.3, `montra_dev`
+after the demo seed, migrations through `20261114000039`, rollups built by the worker's hourly sweep. The 12-month window is
+`2025-12-01..2026-11-30` (month buckets by default), user Asha (63 posted transactions in the window, 3 accounts, 1 currency).
+
+| Query (Asha, 12 months) | Buffers | Exec (median) | Plan |
+|---|---:|---:|---|
+| Live series (`transactions` ⋈ `financial_accounts`, group by month and currency, zero-filled) | 74 (80 on the first run) | 0.26 ms (6.9 ms first run) | `transactions_user_category_idx` range on `user_id` and `local_date` → join to the 3 accounts → HashAggregate → generate_series join |
+| Rollup series (`analytics_daily` ⋈ `financial_accounts`) | **14** (23 first run) | 0.19 ms (6.8 ms first run) | `analytics_daily_pkey` range on `user_id` and `day` (61 rows) → `financial_accounts_pkey` → HashAggregate → generate_series join |
+| Freshness probe (`analytics_rollup_state` plus `not exists` on `transactions_user_updated_idx`) | 5 | 0.15 ms | two index lookups |
+
+- **Reading.** At demo volume the live query is already cheap (one index range over the user's rows), so the gain is
+  modest: 74 → 14 + 5 buffers for a 12-month series. The point is the shape: the rollup read scales with
+  *days × accounts × currencies* (at most 365 × a handful per year) instead of with the number of transactions in the
+  window, and the heavy aggregation moves to the worker, where it runs once per changed day instead of once per request.
+  Re-check at staging with ≥ 10k transactions per heavy user (R6), where the live path's HashAggregate over the year's rows
+  is what grows.
+- **Exactness over speed.** The freshness probe means a user whose transaction changed in the last seconds (before the
+  30-second debounced sweep ran) is answered live, never from a stale rollup; `series_source`/`trend_source` in the
+  response say which path answered.
+- **Not done.** The totals, previous-period and coverage queries still run live for every window (they are single
+  aggregates, not series, and the review found them cheap); categories and merchants have no rollup (their dimensions
+  would multiply the table).
 
 ## How to re-run
 

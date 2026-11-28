@@ -17,6 +17,8 @@ export const SHARED_BUDGET_ID = 'b0b0b0b0-0000-4000-8000-000000000002';
 export const ALLOCATION_ID = 'b1b1b1b1-0000-4000-8000-000000000001';
 export const ALERT_ID = 'a1a1a1a1-0000-4000-8000-000000000001';
 export const OTHER_ALERT_ID = 'a1a1a1a1-0000-4000-8000-000000000002';
+export const SEASON_ALERT_ID = 'a1a1a1a1-0000-4000-8000-000000000003';
+export const GIFT_SEASON_ID = 'e5e5e5e5-0000-4000-8000-000000000001';
 /** makeUser()'s ID: the signed-in user. */
 export const ME = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
 export const OTHER_OWNER = 'c0c0c0c0-0000-4000-8000-000000000009';
@@ -174,11 +176,29 @@ export function makeSharedBudget(overrides: Partial<Budget> = {}): Budget {
 export function makeBudgetAlert(overrides: Partial<BudgetAlert> = {}): BudgetAlert {
   return {
     id: ALERT_ID,
+    source: 'budget',
     budget_id: BUDGET_ID,
     budget_name: 'Food',
     period_start: '2026-11-01',
     kind: 'threshold',
     threshold: 75,
+    status: 'active',
+    triggered_at: '2026-11-04T06:39:00Z',
+    ...overrides,
+  };
+}
+
+/** A Gift Register season budget's 80 % alert (a budget alert with source gift_season). */
+export function makeSeasonAlert(overrides: Partial<BudgetAlert> = {}): BudgetAlert {
+  return {
+    id: SEASON_ALERT_ID,
+    source: 'gift_season',
+    gift_season_id: GIFT_SEASON_ID,
+    currency: 'INR',
+    budget_name: 'Wedding season',
+    period_start: '2026-11-01',
+    kind: 'threshold',
+    threshold: 80,
     status: 'active',
     triggered_at: '2026-11-04T06:39:00Z',
     ...overrides,

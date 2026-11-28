@@ -260,12 +260,12 @@ export function AttachmentsCard({ transactionId, editable }: AttachmentsCardProp
           return (
             <li
               key={attachment.file_id}
-              className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <Icon name="file" className="mt-0.5 text-fg-muted" />
                 <div className="min-w-0">
-                  <p className="break-words font-medium text-fg">{name}</p>
+                  <p className="font-semibold break-words text-fg">{name}</p>
                   <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
                 </div>
               </div>
@@ -344,7 +344,7 @@ export function AttachmentsCard({ transactionId, editable }: AttachmentsCardProp
       {editable ? (
         <div className="mb-4 space-y-3 empty:hidden">
           {upload ? (
-            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface-muted px-3 py-2 text-sm">
+            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-surface-muted px-4 py-3 text-sm">
               <Spinner size="sm" />
               <span className="min-w-0 flex-1 break-all text-fg">
                 {t('transactions.attachments.uploading', {

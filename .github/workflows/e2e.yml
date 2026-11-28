@@ -28,7 +28,7 @@ jobs:
         uses: dorny/paths-filter@v3
         with:
           filters: |
-            web: ['web/**', 'backend/**', 'supabase/**', 'contracts/**', 'scripts/ci/**', '.github/actions/e2e-backend/**', '.github/workflows/e2e.yml']
+            web: ['web/**', 'backend/**', 'supabase/**', 'contracts/**', 'scripts/ci/**', 'ops/zap/**', '.github/actions/e2e-backend/**', '.github/workflows/e2e.yml']
             mobile: ['mobile/**', 'backend/**', 'supabase/**', 'contracts/**', 'scripts/ci/**', '.github/actions/e2e-backend/**', '.github/workflows/e2e.yml']
 
   # Playwright journeys (web/e2e) on all three projects: desktop, phone and
@@ -94,6 +94,147 @@ jobs:
       - name: Stop API + worker
         if: always()
         run: scripts/ci/e2e-stack.sh stop
+
+  # Dynamic application security testing with OWASP ZAP (SEC-008): a baseline
+  # scan (spider + AJAX spider + passive rules) of the built web app served
+  # on 127.0.0.1:5199, and an API scan driven by contracts/openapi/montra.v1.json
+  # against the throwaway API on 127.0.0.1:8080. Both run authenticated as a
+  # throwaway user registered through the API in this job (the stack
+  # auto-verifies email, AUTH_DEV_AUTO_VERIFY_EMAIL=true); the token travels
+  # in ZAP's ZAP_AUTH_HEADER_* environment variables, never on the command
+  # line. The ZAP actions run the container with --network host, so the
+  # loopback targets are reachable; nothing outside localhost is ever scanned.
+  # scripts/ci/zap-gate.py fails the job on High alerts and warns on Medium;
+  # ops/zap/rules.tsv documents every ignored rule.
+  dast:
+    needs: changes
+    if: needs.changes.outputs.web == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: ci-only-password
+      # The scan user's access token must outlive both scans (default 15m).
+      AUTH_ACCESS_TOKEN_TTL: 2h
+      WEB_ORIGIN: http://127.0.0.1:5199
+      API_ORIGIN: http://127.0.0.1:8080
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start throwaway API + worker
+        uses: ./.github/actions/e2e-backend
+        with:
+          api-port: '8080'
+          web-origin: http://127.0.0.1:5199
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: web/pnpm-lock.yaml }
+      - name: Build the web app
+        working-directory: web
+        run: pnpm install --frozen-lockfile && pnpm build
+      - name: Serve the web build on 127.0.0.1:5199 (proxies /api to the API)
+        working-directory: web
+        env:
+          MONTRA_API_PROXY_TARGET: http://127.0.0.1:8080
+        run: |
+          set -euo pipefail
+          nohup pnpm exec vite preview --host 127.0.0.1 --port 5199 --strictPort > "$E2E_STATE_DIR/web.log" 2>&1 &
+          echo $! > "$E2E_STATE_DIR/web.pid"
+          for _ in $(seq 1 60); do
+            curl -fsS -o /dev/null "$WEB_ORIGIN/" && exit 0
+            sleep 1
+          done
+          echo "web preview did not start"; tail -n 50 "$E2E_STATE_DIR/web.log"; exit 1
+      - name: Register a throwaway scan user and sign in
+        id: scanuser
+        run: |
+          set -euo pipefail
+          api="$API_ORIGIN/api/v1"
+          email="zap.$(openssl rand -hex 4)@example.com"
+          password="Zap-Scan-$(openssl rand -hex 8)!"
+          echo "::add-mask::$password"
+          # terms/privacy versions: backend/internal/auth/service.go (TermsVersion, PrivacyVersion)
+          curl -fsS -o /dev/null -X POST "$api/auth/register" -H 'Content-Type: application/json' -H 'X-Montra-Client: android' \
+            -d "$(jq -cn --arg e "$email" --arg p "$password" '{email:$e,password:$p,display_name:"ZAP Scanner",accept_terms:true,confirm_adult:true,
+                  terms_version:"2026-11-01",privacy_version:"2026-11-01",timezone:"Asia/Kolkata",currency:"INR"}')"
+          token="$(curl -fsS -X POST "$api/auth/login" -H 'Content-Type: application/json' -H 'X-Montra-Client: android' \
+            -d "$(jq -cn --arg e "$email" --arg p "$password" '{email:$e,password:$p}')" | jq -r '.data.access_token // empty')"
+          [ -n "$token" ] || { echo "login returned no access token"; exit 1; }
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+          # A little data so list/detail endpoints have something to return.
+          curl -fsS -o /dev/null -X POST "$api/accounts" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' \
+            -H 'X-Montra-Client: android' -H "Idempotency-Key: zap-$(openssl rand -hex 8)" \
+            -d '{"name":"ZAP checking","type":"bank","currency":"INR","opening_balance":"1000.00"}' || echo "::notice::seed account not created (optional)"
+          echo "scan user ready: $email"
+      - name: ZAP baseline scan (web app, authenticated)
+        uses: zaproxy/action-baseline@v0.15.0
+        env:
+          ZAP_AUTH_HEADER: Authorization
+          ZAP_AUTH_HEADER_VALUE: Bearer ${{ steps.scanuser.outputs.token }}
+          ZAP_AUTH_HEADER_SITE: 127.0.0.1
+        with:
+          target: http://127.0.0.1:5199
+          rules_file_name: ops/zap/rules.tsv
+          # -j AJAX spider (SPA), -m spider minutes, -T max minutes, -I never fail here (the gate decides).
+          cmd_options: '-j -m 3 -T 12 -I'
+          fail_action: false
+          allow_issue_writing: false
+          artifact_name: zap-web-baseline-raw
+      - name: Keep the baseline reports
+        run: |
+          mkdir -p .data/zap
+          for ext in html json md; do mv -f "report_$ext.$ext" ".data/zap/web-baseline.$ext" 2>/dev/null || mv -f "report_$ext" ".data/zap/web-baseline.$ext" 2>/dev/null || true; done
+          ls -la .data/zap
+      - name: ZAP API scan (OpenAPI contract, authenticated)
+        uses: zaproxy/action-api-scan@v0.10.0
+        env:
+          ZAP_AUTH_HEADER: Authorization
+          ZAP_AUTH_HEADER_VALUE: Bearer ${{ steps.scanuser.outputs.token }}
+          ZAP_AUTH_HEADER_SITE: 127.0.0.1
+        with:
+          # The contract's server is the relative /api/v1; -O points it at the throwaway API.
+          target: contracts/openapi/montra.v1.json
+          format: openapi
+          rules_file_name: ops/zap/rules.tsv
+          cmd_options: '-O http://127.0.0.1:8080/api/v1 -T 20 -I'
+          fail_action: false
+          allow_issue_writing: false
+          artifact_name: zap-api-scan-raw
+      - name: Keep the API scan reports
+        run: |
+          mkdir -p .data/zap
+          for ext in html json md; do mv -f "report_$ext.$ext" ".data/zap/api-scan.$ext" 2>/dev/null || mv -f "report_$ext" ".data/zap/api-scan.$ext" 2>/dev/null || true; done
+          ls -la .data/zap
+      - name: Fail on High alerts, warn on Medium
+        run: python3 scripts/ci/zap-gate.py --rules ops/zap/rules.tsv .data/zap/web-baseline.json .data/zap/api-scan.json
+      - name: Upload ZAP reports (HTML, JSON, Markdown)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-reports
+          path: .data/zap/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Upload API, worker and web logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dast-backend-logs
+          path: .data/e2e-stack/*.log
+          retention-days: 14
+      - name: Stop web preview, API + worker
+        if: always()
+        run: |
+          [ -f "$E2E_STATE_DIR/web.pid" ] && kill "$(cat "$E2E_STATE_DIR/web.pid")" 2>/dev/null || true
+          scripts/ci/e2e-stack.sh stop
 
   # Flutter integration_test journeys on an Android emulator. The emulator
   # reaches the runner's loopback (where the API listens) at 10.0.2.2.

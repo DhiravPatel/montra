@@ -28,7 +28,9 @@ export function MoneyText({ money, emphasis = 'none', className, ...options }: M
     <data
       value={money.amount}
       className={cx(
-        'tabular-nums',
+        // A figure too long for its line (large text, narrow screen) breaks
+        // rather than pushing the page sideways.
+        'tabular-nums break-words',
         emphasis === 'signed' && sign === -1 && 'text-danger',
         emphasis === 'signed' && sign === 1 && 'text-success',
         className,

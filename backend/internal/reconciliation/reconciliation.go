@@ -24,6 +24,7 @@ import (
 	"montra/backend/internal/platform/database"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/identity"
+	"montra/backend/internal/platform/outbox"
 )
 
 // Service implements reconciliation.
@@ -112,7 +113,7 @@ func statementRows(ctx context.Context, tx pgx.Tx, acct uuid.UUID, batch *uuid.U
 	rows, err := tx.Query(ctx, `select r.id, r.posted_date, r.amount_minor, r.direction, r.description, r.reference, r.status
 		from import_rows r join import_batches b on b.id = r.batch_id
 		where b.account_id = $1 and ($2::uuid is null or b.id = $2) and `+unmatchedLine+`
-		order by r.posted_date limit 2000`, acct, batch)
+		order by r.posted_date, r.id limit `+strconv.Itoa(statementRowLimit), acct, batch)
 	if err != nil {
 		return nil, err
 	}
@@ -149,7 +150,7 @@ func ledgerRows(ctx context.Context, tx pgx.Tx, acct uuid.UUID, cur, where strin
 		where t.account_id = $1 and t.deleted_at is null and t.reconciliation_state = 'unreconciled'
 		and t.type not in ('opening_balance','adjustment')
 		and not exists (select 1 from reconciliation_match_items i where i.transaction_id = t.id and i.active) and `+where+`
-		order by t.local_date limit 5000`, acct)
+		order by t.local_date, t.id limit `+strconv.Itoa(ledgerRowLimit), acct)
 	if err != nil {
 		return nil, err
 	}
@@ -204,82 +205,11 @@ func toCandidate(kind string, c reconcile.Candidate, left, right map[string]item
 	return rc
 }
 
-// Candidates suggests matches for an account.
-func (s *Service) Candidates(ctx context.Context, acct uuid.UUID, kind string, batch *uuid.UUID) ([]ReconCandidate, error) {
-	uid, err := identity.UserID(ctx)
-	if err != nil {
-		return nil, err
-	}
-	out := []ReconCandidate{}
-	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
-		cur, _, err := ownAccount(ctx, tx, uid, acct)
-		if err != nil {
-			return err
-		}
-		if kind == "" || kind == "statement_to_ledger" {
-			left, err := statementRows(ctx, tx, acct, batch, cur)
-			if err != nil {
-				return err
-			}
-			right, err := ledgerRows(ctx, tx, acct, cur, "t.status <> 'voided'")
-			if err != nil {
-				return err
-			}
-			lm, rm := byID(left), byID(right)
-			pairs := reconcile.BestOneToOne(recItems(left), recItems(right), reconcile.MinConfidenceMilli)
-			used := map[string]bool{}
-			for _, p := range pairs {
-				used[p.Left.ID], used[p.Right[0].ID] = true, true
-				out = append(out, toCandidate("statement_to_ledger", p, lm, rm))
-			}
-			var free []reconcile.Item
-			for _, r := range right {
-				if !used[r.rec.ID] {
-					free = append(free, r.rec)
-				}
-			}
-			for _, l := range left {
-				if used[l.rec.ID] {
-					continue
-				}
-				if c, ok := reconcile.OneToMany(l.rec, free, 3); ok {
-					out = append(out, toCandidate("statement_to_ledger", c, lm, rm))
-				}
-			}
-		}
-		if kind == "" || kind == "pending_to_posted" {
-			pending, err := ledgerRows(ctx, tx, acct, cur, "t.status = 'pending'")
-			if err != nil {
-				return err
-			}
-			if len(pending) > 0 {
-				posted, err := ledgerRows(ctx, tx, acct, cur, "t.status = 'posted'")
-				if err != nil {
-					return err
-				}
-				pm, qm := byID(pending), byID(posted)
-				for _, p := range reconcile.BestOneToOne(recItems(pending), recItems(posted), reconcile.MinConfidenceMilli) {
-					out = append(out, toCandidate("pending_to_posted", p, pm, qm))
-				}
-			}
-		}
-		if kind == "" || kind == "manual_to_imported" {
-			manual, err := ledgerRows(ctx, tx, acct, cur, "t.status = 'posted' and t.source <> 'import'")
-			if err != nil {
-				return err
-			}
-			imported, err := ledgerRows(ctx, tx, acct, cur, "t.status = 'posted' and t.source = 'import'")
-			if err != nil {
-				return err
-			}
-			mm, im := byID(manual), byID(imported)
-			for _, p := range reconcile.BestOneToOne(recItems(manual), recItems(imported), 600) {
-				out = append(out, toCandidate("manual_to_imported", p, mm, im))
-			}
-		}
-		return nil
-	})
-	return out, database.MapError(err)
+// emitChanged tells the candidates job that a match was confirmed or
+// undone (ids only in the payload).
+func emitChanged(ctx context.Context, tx pgx.Tx, uid, acct, matchID uuid.UUID) error {
+	return outbox.Emit(ctx, tx, outbox.Event{Type: EventChanged, AggregateType: "reconciliation_match", AggregateID: matchID, UserID: &uid,
+		Payload: map[string]any{"account_id": acct}})
 }
 
 // ReconMatchInput confirms a match.
@@ -568,6 +498,9 @@ func (s *Service) Confirm(ctx context.Context, in ReconMatchInput) (*ReconMatchD
 				}
 			}
 		}
+		if err := emitChanged(ctx, tx, uid, in.AccountID, matchID); err != nil {
+			return err
+		}
 		if err := audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "reconciliation_match", EntityID: &matchID,
 			Action: "confirmed", Changes: map[string]any{"kind": in.Kind, "cardinality": cardinality, "statement_row_ids": in.StatementRowIDs,
 				"transaction_ids": in.TransactionIDs, "reason_codes": reconcile.Codes(reasons)}}); err != nil {
@@ -819,6 +752,9 @@ func (s *Service) Unmatch(ctx context.Context, id uuid.UUID) (*ReconMatchDTO, er
 			}
 		}
 		if _, err := tx.Exec(ctx, `update reconciliation_matches set status = 'unmatched', unmatched_at = now() where id = $1`, id); err != nil {
+			return err
+		}
+		if err := emitChanged(ctx, tx, uid, acct, id); err != nil {
 			return err
 		}
 		if err := audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "reconciliation_match", EntityID: &id, Action: "unmatched"}); err != nil {

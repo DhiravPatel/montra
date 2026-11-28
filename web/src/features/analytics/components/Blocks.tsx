@@ -20,9 +20,9 @@ export function StatTile({
   note?: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-line p-4">
-      <dt className="text-sm text-fg-muted">{label}</dt>
-      <dd className="mt-1 text-2xl font-semibold text-fg">{children}</dd>
+    <div className="rounded-lg bg-surface-muted p-4 sm:p-5">
+      <dt className="text-sm font-medium text-fg-muted">{label}</dt>
+      <dd className="mt-1.5 text-2xl font-bold tracking-tight text-fg">{children}</dd>
       {note ? <dd className="mt-1 text-sm text-fg-muted">{note}</dd> : null}
     </div>
   );
@@ -46,7 +46,7 @@ export function CurrencySection({
   return (
     <section aria-label={label} className="space-y-4">
       {showHeading ? (
-        <h3 className="text-sm font-semibold tracking-wide text-fg-muted uppercase">{label}</h3>
+        <h3 className="text-xs font-bold tracking-[0.08em] text-fg-muted uppercase">{label}</h3>
       ) : null}
       {children}
     </section>

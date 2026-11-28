@@ -102,7 +102,13 @@ class _RuleTile extends ConsumerWidget {
       },
     );
     return ListTile(
-      leading: Icon(rule.enabled ? Icons.rule : Icons.pause_circle_outline),
+      leading: ExcludeSemantics(
+        child: CircleAvatar(
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+          foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+          child: Icon(rule.enabled ? Icons.rule : Icons.pause_circle_outline),
+        ),
+      ),
       title: Text(rule.name),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

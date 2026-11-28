@@ -33,6 +33,7 @@ const communityRules: Readonly<Record<string, MessageKey>> = {
   not_appealable: 'communities.rule.not_appealable',
   appeal_window_passed: 'communities.rule.appeal_window_passed',
   appeal_needs_other_moderator: 'communities.rule.appeal_needs_other_moderator',
+  media_file_invalid: 'communities.media.errors.invalid',
 };
 
 /** Coded 409 CONFLICT answers (docs/API.md "409 CONFLICT"). */
@@ -42,6 +43,11 @@ const conflictRules: Readonly<Record<string, MessageKey>> = {
   invitation_inactive: 'communities.conflict.invitation_inactive',
   slug_taken: 'communities.field.slugTaken',
   already_reported: 'communities.report.already',
+  media_not_ready: 'communities.media.errors.notReady',
+  media_in_use: 'communities.media.errors.inUse',
+  file_scan_pending: 'communities.media.errors.scanPending',
+  file_infected: 'communities.media.errors.infected',
+  file_scan_failed: 'communities.media.errors.scanFailed',
 };
 
 /** The reason code of a 409 CONFLICT, when the API gave one. */

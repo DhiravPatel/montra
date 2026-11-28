@@ -39,9 +39,9 @@ export function CommitmentList({ commitments, noteCode }: CommitmentListProps) {
         {sorted.map((commitment) => (
           <li
             key={`${commitment.kind}-${commitment.currency}`}
-            className="space-y-2 py-3 first:pt-0 last:pb-0"
+            className="space-y-2 py-4 first:pt-0 last:pb-0"
           >
-            <p className="font-medium text-fg">
+            <p className="font-semibold text-fg">
               {t(commitmentKindLabel[commitment.kind])}{' '}
               <span className="font-normal text-fg-muted">
                 ({t('calendar.commitments.count', { count: commitment.rule_count })})
@@ -53,14 +53,17 @@ export function CommitmentList({ commitments, noteCode }: CommitmentListProps) {
                 <dd>
                   <MoneyText
                     money={commitment.monthly_equivalent}
-                    className="font-medium text-fg"
+                    className="text-base font-bold text-fg"
                   />
                 </dd>
               </div>
               <div>
                 <dt className="text-fg-muted">{t('calendar.commitments.next30')}</dt>
                 <dd>
-                  <MoneyText money={commitment.next_30_days} className="font-medium text-fg" />
+                  <MoneyText
+                    money={commitment.next_30_days}
+                    className="text-base font-bold text-fg"
+                  />
                 </dd>
               </div>
             </dl>

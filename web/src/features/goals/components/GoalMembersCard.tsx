@@ -61,7 +61,7 @@ function SaveableSelect<T extends string>({
     <div className="flex min-w-0 flex-1 flex-wrap items-end gap-2">
       <Select
         label={label}
-        className="min-w-40 flex-1"
+        className="min-w-[min(10rem,100%)] flex-1"
         value={draft}
         options={options}
         onChange={(event) => {
@@ -370,11 +370,11 @@ export function GoalMembersCard({ goal }: { goal: Goal }) {
             return (
               <li key={member.user_id} className="space-y-3 py-3 first:pt-0 last:pb-0">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
                     <Icon name={isOwnerRow ? 'shield' : 'user'} className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1 space-y-0.5">
-                    <p className="font-medium text-fg">{name}</p>
+                    <p className="font-semibold text-fg">{name}</p>
                     <p className="text-sm text-fg-muted">
                       {[
                         t(memberRoleLabel[member.role]),
@@ -392,7 +392,7 @@ export function GoalMembersCard({ goal }: { goal: Goal }) {
                 </div>
                 {/* The owner's role is fixed and the owner cannot leave or be removed. */}
                 {owner && !isOwnerRow && isMemberRole(member.role) ? (
-                  <div className="flex flex-wrap items-end gap-3 ps-12">
+                  <div className="flex flex-wrap items-end gap-3 ps-13">
                     <SaveableSelect
                       // Starts again from the saved role whenever it changes.
                       key={`${member.user_id}:${member.role}`}

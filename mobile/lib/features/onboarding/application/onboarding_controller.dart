@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:montra_mobile/core/analytics/product_analytics.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/auth/auth_controller.dart';
 import 'package:montra_mobile/core/settings/app_preferences.dart';
@@ -21,6 +22,16 @@ abstract final class OnboardingSteps {
   /// The region page covers three server steps (its week and month start
   /// fields are saved as preferences with them).
   static const List<String> region = <String>[country, currency, timezone];
+
+  /// The onboarding page a step ID belongs to, as product analytics names
+  /// it (the three region steps are one page); null for unknown IDs.
+  static AnalyticsEventInputStep? pageOf(String step) {
+    if (region.contains(step)) {
+      return AnalyticsEventInputStep.region;
+    }
+    final AnalyticsEventInputStep page = AnalyticsEventInputStep.fromJson(step);
+    return page == AnalyticsEventInputStep.unrecognized ? null : page;
+  }
 }
 
 /// Steps completed and skipped so far. The server merges what each call
@@ -101,10 +112,46 @@ class OnboardingController extends Notifier<OnboardingProgress> {
   }
 
   /// Records [steps] as completed.
-  void complete(Iterable<String> steps) => state = state.complete(steps);
+  void complete(Iterable<String> steps) => _move(state.complete(steps));
 
   /// Records [steps] as skipped.
-  void skip(Iterable<String> steps) => state = state.skip(steps);
+  void skip(Iterable<String> steps) => _move(state.skip(steps));
+
+  void _move(OnboardingProgress next) {
+    final OnboardingProgress before = state;
+    state = next;
+    _report(before, next);
+  }
+
+  /// Reports each page newly completed or skipped to product analytics (a
+  /// no-op unless the user opted in). Resuming reports nothing.
+  void _report(OnboardingProgress before, OnboardingProgress after) {
+    try {
+      final ProductAnalytics analytics = ref.read(productAnalyticsProvider);
+      void report(
+        List<String> now,
+        List<String> earlier,
+        AnalyticsEventInputOutcome outcome,
+      ) {
+        final Set<AnalyticsEventInputStep> pages = <AnalyticsEventInputStep>{
+          for (final String step in now)
+            if (!earlier.contains(step)) ?OnboardingSteps.pageOf(step),
+        };
+        for (final AnalyticsEventInputStep page in pages) {
+          analytics.onboardingStep(page, outcome);
+        }
+      }
+
+      report(
+        after.completed,
+        before.completed,
+        AnalyticsEventInputOutcome.completed,
+      );
+      report(after.skipped, before.skipped, AnalyticsEventInputOutcome.skipped);
+    } on Object {
+      // Analytics never affects onboarding.
+    }
+  }
 
   /// Saves preference changes, applies them app wide at once (so a new
   /// first day of the week or date format is used by the next steps) and
@@ -141,7 +188,7 @@ class OnboardingController extends Notifier<OnboardingProgress> {
     if (!ref.mounted) {
       return;
     }
-    state = last;
+    _move(last);
     ref
         .read(authControllerProvider.notifier)
         .updateUser(

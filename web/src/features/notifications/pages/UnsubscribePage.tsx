@@ -121,11 +121,11 @@ export function UnsubscribePage() {
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
-      <div className="rounded-xl border border-line bg-surface p-6 shadow-card sm:p-8">
+      <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
         <h1
           tabIndex={-1}
           data-page-heading=""
-          className="text-2xl font-semibold tracking-tight text-fg outline-none"
+          className="text-2xl font-extrabold tracking-tight text-fg outline-none"
         >
           {t('notifications.unsubscribe.title')}
         </h1>

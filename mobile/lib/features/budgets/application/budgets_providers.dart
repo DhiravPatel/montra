@@ -39,6 +39,16 @@ final FutureProviderFamily<List<BudgetDto>, bool> budgetsProvider =
           .list(includeArchived: includeArchived);
     });
 
+/// Active budgets that used 80 % or more of this period's limit (a link's
+/// `near_limit=true`, e.g. from the Weekly Review).
+final FutureProvider<List<BudgetDto>> budgetsNearLimitProvider =
+    FutureProvider.autoDispose<List<BudgetDto>>((Ref ref) {
+      ref
+        ..watch(financeRevisionProvider)
+        ..watch(budgetRevisionProvider);
+      return ref.read(budgetsApiProvider).list(nearLimit: true);
+    });
+
 /// One budget with its lifecycle and sharing actions.
 final AsyncNotifierProviderFamily<BudgetDetailController, BudgetDto, String>
 budgetDetailProvider = AsyncNotifierProvider.autoDispose

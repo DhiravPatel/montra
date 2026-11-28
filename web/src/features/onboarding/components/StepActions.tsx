@@ -24,7 +24,7 @@ export function StepActions({
 }: StepActionsProps) {
   const t = useT();
   return (
-    <div className="flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
         {onBack ? (
           <Button variant="ghost" onClick={onBack} disabled={pending}>

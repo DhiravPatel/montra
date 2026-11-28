@@ -113,14 +113,14 @@ function WidgetSettingsForm({
           {error}
         </Alert>
       ) : null}
-      <ol className="divide-y divide-line rounded-lg border border-line">
+      <ol className="divide-y divide-line">
         {items.map((item, index) => {
           const label = name(item.key);
           const description = isKnownWidget(item.key)
             ? t(widgetLabels[item.key].description)
             : null;
           return (
-            <li key={item.key} className="flex items-center gap-3 p-3">
+            <li key={item.key} className="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
               <input
                 id={`widget-${item.key}`}
                 type="checkbox"
@@ -137,7 +137,7 @@ function WidgetSettingsForm({
               <div className="min-w-0 flex-1">
                 <label
                   htmlFor={`widget-${item.key}`}
-                  className="cursor-pointer font-medium text-fg"
+                  className="cursor-pointer font-semibold text-fg"
                 >
                   {t('dashboard.settings.show', { name: label })}
                 </label>

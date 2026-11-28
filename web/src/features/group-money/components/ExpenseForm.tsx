@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { type ReactNode, useCallback, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type FieldPath, FormProvider, useForm, useFormContext, useWatch } from 'react-hook-form';
 import { hasErrorCode } from '@/shared/api/errors';
 import { Alert } from '@/shared/components/Alert';
@@ -36,12 +36,14 @@ import {
   toExpenseInput,
 } from '../expenseForm';
 import { groupMoneyKeys } from '../keys';
+import { type KittyShortfall, kittyIdOf, kittyPayerValue, kittyShortfall } from '../kittyPayer';
 import { SPLIT_METHODS, categoryKeyOptions } from '../labels';
 import type { People } from '../people';
 import { type SplitContext, paysAnything, serverFieldPath } from '../splitForm';
 import type { Conversion, GroupDetail, GroupExpenseDetail, GroupExpenseInput } from '../types';
 import { AttachmentField } from './AttachmentField';
 import { type ConversionState, ForeignCurrencyFields } from './ForeignCurrencyFields';
+import { KittyShortfallDialog } from './KittyShortfallDialog';
 import { PayerFields } from './PayerFields';
 import { SplitFields } from './SplitFields';
 
@@ -110,6 +112,12 @@ function ExpenseFormFields({
   const [busy, setBusy] = useState(false);
   // A file already uploaded for this draft is reused when the save is retried.
   const uploaded = useRef<{ file: File; id: string } | null>(null);
+  // The kitty was short: the body to resend once the holder confirms an advance.
+  const [shortfall, setShortfall] = useState<{
+    info: KittyShortfall;
+    body: GroupExpenseInput;
+  } | null>(null);
+  const [shortfallError, setShortfallError] = useState<string | null>(null);
 
   // Montra's rate answers live in the query cache, keyed by the lookup.
   const saved = useMemo(() => (expense ? savedRateOf(expense) : null), [expense]);
@@ -223,6 +231,63 @@ function ExpenseFormFields({
   };
   const iPay = paysAnything({ payerMode, singlePayer, payers }, people.meId, context);
 
+  // Open kitties can pay instead of a person (create only: who paid is fixed after).
+  const kittiesQuery = useQuery({
+    queryKey: groupMoneyKeys.kitties(group.id),
+    queryFn: ({ signal }) => groupMoneyApi.openKitties(group.id, signal),
+    enabled: mode === 'create',
+  });
+  const kitties = (kittiesQuery.data ?? [])
+    // Only kitties I am in can pay (the server refuses others: kitty_member_required).
+    .filter(
+      (kitty) =>
+        (kitty.state === 'collecting' || kitty.state === 'active') && kitty.my_role !== 'viewer',
+    )
+    .map((kitty) => ({ id: kitty.id, name: kitty.name }));
+  const fixedKitty =
+    mode === 'edit' && expense?.paid_by_kitty ? { name: expense.paid_by_kitty.name } : null;
+  const payingKitty = payerMode === 'one' ? kittyIdOf(singlePayer) : null;
+  // A kitty chosen before the kitties loaded (?kitty=): show it once its
+  // option exists, or fall back to me when that kitty cannot pay.
+  const kittiesLoaded = kittiesQuery.isSuccess || kittiesQuery.isError;
+  const payable = payingKitty !== null && kitties.some((kitty) => kitty.id === payingKitty);
+  useEffect(() => {
+    if (mode !== 'create' || !kittiesLoaded || !payingKitty) return;
+    form.setValue('singlePayer', payable ? kittyPayerValue(payingKitty) : people.meId);
+  }, [mode, kittiesLoaded, payingKitty, payable, form, people.meId]);
+  // Choosing a kitty makes its members the participants (spec §1.6 C2).
+  const appliedKitty = useRef<string | null>(null);
+  useEffect(() => {
+    if (mode !== 'create' || !payingKitty || appliedKitty.current === payingKitty) return;
+    appliedKitty.current = payingKitty;
+    let cancelled = false;
+    void queryClient
+      .query({
+        queryKey: groupMoneyKeys.kitty(payingKitty),
+        queryFn: ({ signal }) => groupMoneyApi.kitty(payingKitty, signal),
+      })
+      .then((kitty) => {
+        if (cancelled) return;
+        const members = new Set(
+          kitty.members
+            .filter((member) => member.in_kitty && member.member_status === 'active')
+            .map((member) => member.person.user_id),
+        );
+        form.setValue(
+          'participants',
+          form
+            .getValues('participants')
+            .map((row) => ({ ...row, included: members.has(row.userId) })),
+        );
+      })
+      .catch(() => {
+        // The participants stay as they are; the server re-checks them.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, payingKitty, queryClient, form]);
+
   const showServerError = (error: unknown, values: ExpenseFormValues, rows: RequestRows) => {
     if (hasErrorCode(error, 'VALIDATION_ERROR')) {
       const plain = expenseFieldMap(values);
@@ -231,6 +296,16 @@ function ExpenseFormFields({
       for (const detail of error.details) {
         if (detail.field === 'body.receipt_file_id') {
           setFileError(detail.message);
+          continue;
+        }
+        if (detail.code === 'kitty_member_required' || detail.code === 'kitty_currency') {
+          unmatched.push(
+            t(
+              detail.code === 'kitty_currency'
+                ? 'groupMoney.kitty.currency'
+                : 'groupMoney.kitty.memberRequired',
+            ),
+          );
           continue;
         }
         const path = detail.field
@@ -318,6 +393,12 @@ function ExpenseFormFields({
         try {
           await onSubmit(body);
         } catch (error) {
+          const short = kittyShortfall(error);
+          if (short) {
+            setShortfallError(null);
+            setShortfall({ info: short, body });
+            return;
+          }
           if (onError?.(error)) return;
           showServerError(error, values, rows);
         }
@@ -336,7 +417,7 @@ function ExpenseFormFields({
         <FormAlert message={formError} />
         {notice}
         <fieldset className="space-y-5">
-          <legend className="mb-1 text-base font-semibold text-fg">
+          <legend className="mb-3 text-base font-bold tracking-tight text-fg">
             {t('groupMoney.form.details')}
           </legend>
           <TextField
@@ -399,7 +480,13 @@ function ExpenseFormFields({
           />
         </fieldset>
 
-        <PayerFields people={people} total={total} context={context} />
+        <PayerFields
+          people={people}
+          total={total}
+          context={context}
+          kitties={kitties}
+          fixedKitty={fixedKitty}
+        />
         {mode === 'create' && iPay ? (
           <PayerAccountField currency={groupCurrency} error={errors.payerAccountId?.message} />
         ) : null}
@@ -444,6 +531,36 @@ function ExpenseFormFields({
           </Button>
         </div>
       </form>
+      <KittyShortfallDialog
+        shortfall={shortfall?.info ?? null}
+        groupId={group.id}
+        kittyId={payingKitty ?? expense?.paid_by_kitty?.kitty_id ?? ''}
+        pending={busy}
+        error={shortfallError}
+        onClose={() => {
+          setShortfall(null);
+        }}
+        onAdvance={() => {
+          if (!shortfall || busy) return;
+          setBusy(true);
+          setShortfallError(null);
+          onSubmit({ ...shortfall.body, kitty_advance: true })
+            .then(() => {
+              setShortfall(null);
+            })
+            .catch((error: unknown) => {
+              setShortfallError(
+                groupMoneyErrorMessage(error, t, formatLocale, {
+                  conflict: t('groupMoney.form.deleted'),
+                  notFound: t('groupMoney.form.notFound'),
+                }),
+              );
+            })
+            .finally(() => {
+              setBusy(false);
+            });
+        }}
+      />
     </FormProvider>
   );
 }

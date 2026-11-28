@@ -6,6 +6,7 @@ import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
+import 'package:montra_mobile/core/widgets/filter_notice.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/insights/application/insights_providers.dart';
 import 'package:montra_mobile/features/insights/domain/insight_messages.dart';
@@ -19,8 +20,11 @@ import 'package:montra_mobile/features/labels/presentation/load_more_footer.dart
 /// dismissed, expected, resolved and muted ones; filter by kind. Shortcuts
 /// lead to analytics and reports. No AI is used.
 class InsightsScreen extends ConsumerStatefulWidget {
-  /// Creates the screen.
-  const InsightsScreen({super.key});
+  /// Creates the screen; [subtype] (a link's `subtype`) shows one rule only.
+  const InsightsScreen({this.subtype = '', super.key});
+
+  /// Only insights of this rule (`''`: every rule).
+  final String subtype;
 
   @override
   ConsumerState<InsightsScreen> createState() => _InsightsScreenState();
@@ -29,8 +33,18 @@ class InsightsScreen extends ConsumerStatefulWidget {
 class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   bool _all = false;
   String _kind = '';
+  late String _subtype = widget.subtype;
 
-  InsightFilter get _filter => (all: _all, kind: _kind);
+  InsightFilter get _filter => (all: _all, kind: _kind, subtype: _subtype);
+
+  @override
+  void didUpdateWidget(InsightsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The tab is reused: a new link with another rule narrows it again.
+    if (widget.subtype != oldWidget.subtype) {
+      _subtype = widget.subtype;
+    }
+  }
 
   Future<void> _refresh() async {
     ref.invalidate(insightsProvider(_filter));
@@ -96,6 +110,19 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
             ],
           ),
         ),
+        if (_subtype.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Insets.md,
+              Insets.sm,
+              Insets.md,
+              0,
+            ),
+            child: FilterNotice(
+              label: insightSubtypeLabel(l10n, _subtype),
+              onShowAll: () => setState(() => _subtype = ''),
+            ),
+          ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(

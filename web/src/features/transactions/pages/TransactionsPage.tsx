@@ -8,6 +8,7 @@ import { Card } from '@/shared/components/Card';
 import { Icon } from '@/shared/components/Icon';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { Skeleton } from '@/shared/components/Skeleton';
+import { VirtualList } from '@/shared/components/VirtualList';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { paths } from '@/shared/config/paths';
 import { categoriesById } from '@/shared/finance/categories';
@@ -205,12 +206,17 @@ export function TransactionsPage() {
             </Button>
           ) : null}
         </div>
-        <ul className="divide-y divide-line">
-          {items.map((transaction) => {
+        <VirtualList
+          items={items}
+          getKey={(transaction) => transaction.id}
+          estimateSize={76}
+          spacing="sm"
+          aria-label={t('transactions.title')}
+          renderItem={(transaction) => {
             const canSelect = transaction.owned && transaction.status !== 'voided';
             return (
               <TransactionListItem
-                key={transaction.id}
+                as="div"
                 transaction={transaction}
                 categories={byId}
                 leading={
@@ -232,8 +238,8 @@ export function TransactionsPage() {
                 }
               />
             );
-          })}
-        </ul>
+          }}
+        />
         {list.hasNextPage ? (
           <div className="mt-6 flex justify-center">
             <Button
@@ -265,6 +271,10 @@ export function TransactionsPage() {
             <ButtonLink to={paths.transferNew} variant="secondary">
               <Icon name="arrow-left-right" className="size-4" />
               {t('transfers.add')}
+            </ButtonLink>
+            <ButtonLink to={paths.transferSuggestions} variant="secondary">
+              <Icon name="git-merge" className="size-4" />
+              {t('transactions.suggestions.link')}
             </ButtonLink>
           </>
         }

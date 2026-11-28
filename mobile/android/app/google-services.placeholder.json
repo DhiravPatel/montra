@@ -1,0 +1,30 @@
+{
+  "_comment": "PLACEHOLDER (not a real Firebase project). Lets the app build without the owner's credentials; the app detects project_id montra-placeholder at runtime and does not initialise push. Replace by dropping the owner's google-services.json next to this file (it is git-ignored). See google-services.json.README.md.",
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "montra-placeholder",
+    "storage_bucket": "montra-placeholder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+        "android_client_info": {
+          "package_name": "app.montra.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "PLACEHOLDER-NOT-A-REAL-KEY-0000000000000000"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

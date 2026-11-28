@@ -47,17 +47,17 @@ export function LeaderboardCard({ challenge }: { challenge: Challenge }) {
         <table className="w-full text-start text-sm">
           <caption className="sr-only">{t('challenges.leaderboard.caption')}</caption>
           <thead>
-            <tr className="border-b border-line text-fg-muted">
-              <th scope="col" className="py-2 pe-3 text-start font-medium">
+            <tr className="border-b border-line text-xs tracking-[0.08em] text-fg-muted uppercase">
+              <th scope="col" className="py-2.5 pe-3 text-start font-bold">
                 {t('challenges.leaderboard.rank')}
               </th>
-              <th scope="col" className="py-2 pe-3 text-start font-medium">
+              <th scope="col" className="py-2.5 pe-3 text-start font-bold">
                 {t('challenges.leaderboard.person')}
               </th>
-              <th scope="col" className="py-2 pe-3 text-start font-medium">
+              <th scope="col" className="py-2.5 pe-3 text-start font-bold">
                 {t('challenges.leaderboard.progress')}
               </th>
-              <th scope="col" className="py-2 text-start font-medium">
+              <th scope="col" className="py-2.5 text-start font-bold">
                 {t('challenges.leaderboard.streak')}
               </th>
             </tr>
@@ -65,8 +65,10 @@ export function LeaderboardCard({ challenge }: { challenge: Challenge }) {
           <tbody className="divide-y divide-line">
             {board.data.map((entry) => (
               <tr key={entry.rank}>
-                <td className="py-3 pe-3 align-top text-fg">{entry.rank}</td>
-                <th scope="row" className="py-3 pe-3 text-start align-top font-normal">
+                <td className="py-3.5 pe-3 align-top font-semibold text-fg tabular-nums">
+                  {entry.rank}
+                </td>
+                <th scope="row" className="py-3.5 pe-3 text-start align-top font-normal">
                   <span className={entry.is_me ? 'font-semibold text-fg' : 'text-fg'}>
                     {entry.display_name}
                   </span>
@@ -77,7 +79,7 @@ export function LeaderboardCard({ challenge }: { challenge: Challenge }) {
                     <span className="block text-fg-muted">{t('challenges.leaderboard.you')}</span>
                   ) : null}
                 </th>
-                <td className="py-3 pe-3 align-top">
+                <td className="py-3.5 pe-3 align-top">
                   <span className="block text-fg">
                     {t('challenges.progress.percentComplete', { percent: entry.percent_complete })}
                   </span>
@@ -89,7 +91,7 @@ export function LeaderboardCard({ challenge }: { challenge: Challenge }) {
                     </span>
                   ) : null}
                 </td>
-                <td className="py-3 align-top text-fg">
+                <td className="py-3.5 align-top text-fg">
                   {t('challenges.streak.days', { count: entry.current_streak })}
                 </td>
               </tr>

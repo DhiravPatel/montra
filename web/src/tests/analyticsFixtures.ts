@@ -59,6 +59,7 @@ export function totals(
     net_cash_flow: money(values.flow, currency),
     ...(values.rate === undefined ? {} : { savings_rate_bp: values.rate }),
     transaction_count: values.count,
+    claims_reimbursed: money(currency === 'JPY' ? '0' : '0.00', currency),
   };
 }
 
@@ -76,6 +77,7 @@ function point(bucket: string, currency: string, income: string, spent: string, 
 export function makeCashFlowReport(overrides: Partial<CashFlowReport> = {}): CashFlowReport {
   return {
     window: NOVEMBER,
+    reimbursement_view: 'net',
     totals: [
       totals('INR', {
         income: '50000.00',
@@ -108,6 +110,7 @@ export function makeCashFlowReport(overrides: Partial<CashFlowReport> = {}): Cas
       point('2026-11-09', 'USD', '0.00', '0.00', '0.00'),
     ],
     series_granularity: 'week',
+    series_source: 'live',
     coverage: {
       transaction_count: 6,
       earliest_transaction: '2026-11-01',
@@ -151,6 +154,7 @@ export function makeConverted(overrides: Partial<ConvertedTotals> = {}): Convert
 export function makeCategoryReport(overrides: Partial<CategoryReport> = {}): CategoryReport {
   return {
     window: NOVEMBER,
+    reimbursement_view: 'net',
     kind: 'expense',
     categories: [
       {
@@ -255,6 +259,7 @@ export function makeIncomeReport(overrides: Partial<CashFlowReport> = {}): CashF
 export function makeMerchantReport(overrides: Partial<MerchantReport> = {}): MerchantReport {
   return {
     window: NOVEMBER,
+    reimbursement_view: 'net',
     merchants: [
       {
         merchant_id: MERCHANT_BAZAAR,

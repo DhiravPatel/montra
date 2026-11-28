@@ -346,6 +346,8 @@ class Schema:
                 return self.create_function(s, i + 1)
             if kind == "trigger":
                 return self.create_trigger(s, i + 1)
+            if kind == "constraint" and words(s, i + 1, "trigger"):
+                return self.create_trigger(s, i + 2)  # deferrable constraint trigger
             if kind in ("schema", "extension"):
                 return
             raise SQLError("unsupported create: " + render(s[:6]))
@@ -908,9 +910,13 @@ class Schema:
                         then = matching_paren(toks, then)
                     then += 1
                 end = self.block_end(toks, then + 1, "if")
-                if self.condition(toks[i + 1:then], env):
+                if self.condition(toks[i + 1:then], env, self.primary_key_guard):
                     self.exec_block(toks[then + 1:end], env)
                 i = end + 3  # end if ;
+                continue
+            body = self.append_check_values(toks, i) if words(toks, i, "for") else None
+            if body is not None:
+                i = self.block_end(toks, body, "loop") + 3  # end loop ;
                 continue
             if words(toks, i, "foreach"):
                 var = ident(toks[i + 1])
@@ -954,6 +960,44 @@ class Schema:
                 raise SQLError("plpgsql assignment in a DDL helper is not supported")
             self.statement(stmt)
 
+    def append_check_values(self, toks, i):
+        """`for t in select * from (values ('tbl', 'con', 'val'), ...) as v(tbl, con, val) loop ... end loop`:
+        the loop appends val to the in-list of check constraint con on tbl,
+        keeping the values earlier migrations added (the body reads
+        pg_get_constraintdef, so it is not replayed statement by statement).
+        Returns the index of the loop body, or None for another kind of loop."""
+        if not words(toks, i + 2, "in", "select") or toks[i + 4].text != "*" or not words(toks, i + 5, "from") or toks[i + 6].text != "(":
+            return None
+        close = matching_paren(toks, i + 6)
+        inner = toks[i + 7:close]
+        if not words(inner, 0, "values"):
+            return None
+        if not (words(toks, close + 1, "as") and toks[close + 3].text == "("):
+            raise SQLError("unsupported for loop over values")
+        cols_close = matching_paren(toks, close + 3)
+        cols = [ident(p[0]) for p in split_top(toks[close + 4:cols_close])]
+        if cols != ["tbl", "con", "val"] or not words(toks, cols_close + 1, "loop"):
+            raise SQLError("unsupported for loop over values: columns must be (tbl, con, val)")
+        j = 1
+        while j < len(inner):
+            if inner[j].text == ",":
+                j += 1
+                continue
+            end = matching_paren(inner, j)
+            tbl, con, val = [self.literal(p) for p in split_top(inner[j + 1:end])]
+            t = self.table(tbl.split(".")[-1])
+            if con not in t.constraints or t.constraints[con].kind != "CHECK":
+                raise SQLError(f"{t.name}: no check constraint {con} to extend")
+            c = t.constraints[con]
+            lit = "'" + val.replace("'", "''") + "'"
+            if lit not in c.definition:
+                if not c.definition.endswith(")") or " in (" not in c.definition:
+                    raise SQLError(f"{t.name}.{con}: not an in-list check")
+                c.definition = c.definition[:-1] + ", " + lit + ")"
+                c.migration = self.migration
+            j = end + 1
+        return cols_close + 2
+
     @staticmethod
     def block_end(toks, i, kind):
         """Index of the `end` that closes an if/loop body starting at i."""
@@ -973,14 +1017,63 @@ class Schema:
             i += 1
         raise SQLError(f"unterminated {kind}")
 
+    def primary_key_guard(self, toks):
+        """`[not] exists (select … from pg_constraint c join pg_attribute a … where
+        c.conrelid = 'montra.t'::regclass and c.contype = 'p' group by c.oid
+        having [not] bool_or(a.attname = 'col'))`: whether t's primary key
+        (does not) include col, evaluated on the schema replayed so far (the
+        guard around re-keying a table). None for any other condition."""
+        neg = words(toks, 0, "not")
+        k = 1 if neg else 0
+        if not words(toks, k, "exists") or len(toks) <= k + 1 or toks[k + 1].text != "(":
+            return None
+        close = matching_paren(toks, k + 1)
+        if close != len(toks) - 1:
+            return None
+        inner = toks[k + 2:close]
+        if not any(t.kind == "word" and t.low == "pg_constraint" for t in inner):
+            return None
+        if not any(words(inner, j, "contype") and inner[j + 1].text == "=" and inner[j + 2].text == "'p'"
+                   for j in range(len(inner) - 2)):
+            return None
+        table = next((unquote(inner[j].text) for j in range(len(inner) - 2)
+                      if inner[j].kind == "str" and inner[j + 1].text == "::" and words(inner, j + 2, "regclass")), None)
+        having = next((j for j in range(len(inner)) if words(inner, j, "having")), None)
+        if table is None or having is None:
+            raise SQLError("unsupported primary key guard: " + render(toks))
+        h = having + 1
+        includes = not words(inner, h, "not")
+        if not includes:
+            h += 1
+        # bool_or ( alias . attname = 'col' )
+        if not (words(inner, h, "bool_or") and inner[h + 1].text == "(" and words(inner, h + 4, "attname")
+                and inner[h + 5].text == "=" and inner[h + 6].kind == "str" and inner[h + 7].text == ")"
+                and h + 8 == len(inner)):
+            raise SQLError("unsupported primary key guard: " + render(toks))
+        col = unquote(inner[h + 6].text)
+        t = self.table(table.split(".")[-1])
+        pk = next((c for c in t.constraints.values() if c.kind == "PRIMARY KEY"), None)
+        found = pk is not None and (col in pk.cols) == includes
+        return not found if neg else found
+
     @staticmethod
-    def condition(toks, env):
+    def condition(toks, env, primary_key_guard=None):
+        # A guard on a table's primary key columns is evaluated, not assumed.
+        if primary_key_guard is not None:
+            result = primary_key_guard(toks)
+            if result is not None:
+                return result
         # Existence guards (`if not exists (select … from pg_policies …)`) are
         # true on a fresh database, which is what the dictionary describes.
         if words(toks, 0, "not", "exists"):
             return True
         if words(toks, 0, "exists"):
             return False
+        # "Not applied yet" guards around redefining a constraint
+        # (`if def is null or position('value' in def) = 0 then`) are true
+        # on a fresh database as well.
+        if len(toks) > 4 and toks[0].kind == "word" and words(toks, 1, "is", "null", "or", "position"):
+            return True
         neg = words(toks, 0, "not")
         rest = toks[1:] if neg else toks
         if len(rest) == 1 and rest[0].kind == "word" and rest[0].low in env:
@@ -1044,6 +1137,23 @@ class Schema:
         elif kind == "function":
             name, _ = qualified(s, j)
             self.functions.pop(name, None)
+        elif kind == "table":
+            name, _ = qualified(s, j)
+            t = self.tables.pop(name, None)
+            if t is None:
+                if not if_exists:
+                    raise SQLError(f"drop of unknown table {name}")
+                return
+            for other in self.tables.values():
+                for c in other.constraints.values():
+                    if c.kind == "FOREIGN KEY" and re.search(r"→ " + re.escape(name) + r"\(", c.definition):
+                        raise SQLError(f"drop table {name}: still referenced by {other.name}.{c.name}")
+            self.relation_names.discard(name)
+            for cname, c in t.constraints.items():
+                self.constraint_names.discard(cname)
+                self.relation_names.discard(cname)
+            for iname in t.indexes:
+                self.relation_names.discard(iname)
         else:
             raise SQLError("unsupported drop: " + render(s[:5]))
 

@@ -32,11 +32,19 @@ class GoalsApi {
   ///
   /// [status] is one contract status, `all` (archived included) or null
   /// for every goal except archived ones.
-  Future<List<GoalDto>> list({String? status}) => _client.send(
-    ApiEndpoints.listGoals,
-    query: <String, Object?>{'status': status},
-    decode: (Map<String, Object?> json) => decodeEnvelopeListGoalDto(json).data,
-  );
+  ///
+  /// [behind] keeps only active goals with a target date whose forecast
+  /// says they are not on track (the Weekly Review's "goals behind" task).
+  Future<List<GoalDto>> list({String? status, bool behind = false}) =>
+      _client.send(
+        ApiEndpoints.listGoals,
+        query: <String, Object?>{
+          'status': status,
+          if (behind) 'pace': 'behind',
+        },
+        decode: (Map<String, Object?> json) =>
+            decodeEnvelopeListGoalDto(json).data,
+      );
 
   /// `GET /goals/{id}`.
   Future<GoalDto> get(String id) => _goal(ApiEndpoints.getGoal, id);

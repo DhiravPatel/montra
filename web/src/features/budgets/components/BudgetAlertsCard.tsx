@@ -5,19 +5,20 @@ import { Card } from '@/shared/components/Card';
 import { Icon } from '@/shared/components/Icon';
 import { RadioGroup } from '@/shared/components/RadioGroup';
 import { ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
-import { budgetPath } from '@/shared/config/paths';
 import { LoadMoreButton } from '@/shared/finance/components/LoadMoreButton';
 import { formatDateTime, formatRelativeTime, parseTimestamp } from '@/shared/formatting/dates';
 import { useI18n } from '@/shared/i18n/I18nContext';
-import { alertMessage, useBudgetAlertActions } from '../alertActions';
+import { alertMessage, alertPath, useBudgetAlertActions } from '../alertActions';
 import { type AlertStatus, useBudgetAlerts } from '../api';
 import { alertStatusLabel } from '../labels';
 import { BudgetAlertButtons } from './BudgetAlertButtons';
 
 /**
  * Budget alerts (thresholds reached, possible overspend) with dismiss,
- * snooze and reactivate, in cursor pages ("Load more"). Pass `budgetId` to
- * show one budget's alerts (the server filters by `budget_id`).
+ * snooze and reactivate, in cursor pages ("Load more"). Gift Register
+ * season budgets raise them too (source gift_season, linking to the
+ * season). Pass `budgetId` to show one budget's alerts (the server filters
+ * by `budget_id`).
  */
 export function BudgetAlertsCard({ budgetId }: { budgetId?: string }) {
   const { t, formatLocale } = useI18n();
@@ -57,32 +58,38 @@ export function BudgetAlertsCard({ budgetId }: { budgetId?: string }) {
         <ul className="divide-y divide-line">
           {shown.map((alert) => {
             const message = alertMessage(alert, t, formatLocale);
+            const to = budgetId ? null : alertPath(alert);
             const raised = parseTimestamp(alert.triggered_at);
             const until = parseTimestamp(alert.snoozed_until);
             return (
               <li
                 key={alert.id}
-                className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
+                className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 flex-1 gap-3">
-                  <Icon
-                    name={alert.kind === 'threshold' ? 'bell' : 'trending-up'}
-                    className="mt-0.5 text-warning"
-                  />
-                  <div className="min-w-0 space-y-1">
-                    <p className="text-sm font-medium text-fg">
-                      {budgetId ? (
-                        message
-                      ) : (
-                        <Link
-                          to={budgetPath(alert.budget_id)}
-                          className="underline-offset-4 hover:underline"
-                        >
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-warning-soft text-warning">
+                    <Icon
+                      name={
+                        alert.source === 'gift_season'
+                          ? 'gift'
+                          : alert.kind === 'threshold'
+                            ? 'bell'
+                            : 'trending-up'
+                      }
+                      className="size-5"
+                    />
+                  </span>
+                  <div className="min-w-0 space-y-0.5 self-center">
+                    <p className="font-semibold text-fg">
+                      {to ? (
+                        <Link to={to} className="underline-offset-4 hover:underline">
                           {message}
                         </Link>
+                      ) : (
+                        message
                       )}
                     </p>
-                    <p className="text-xs text-fg-muted">
+                    <p className="text-sm text-fg-muted">
                       {alert.status === 'snoozed' && until
                         ? t('budgets.alerts.snoozedLabel', {
                             when: formatDateTime(until, formatLocale),

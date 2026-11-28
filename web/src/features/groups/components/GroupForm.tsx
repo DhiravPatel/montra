@@ -235,8 +235,8 @@ function GroupFormInner({
         error={errors.groupType?.message}
       />
       {trip ? (
-        <fieldset className="space-y-5 rounded-lg border border-line p-4">
-          <legend className="px-1 text-sm font-medium text-fg">
+        <fieldset className="space-y-5 rounded-lg bg-surface-muted p-4 [&>legend+*]:clear-both">
+          <legend className="float-start mb-3 w-full text-sm font-semibold text-fg">
             {t('groups.form.tripDetails')}
           </legend>
           <p className="text-sm text-fg-muted">{t('groups.form.tripReminders')}</p>

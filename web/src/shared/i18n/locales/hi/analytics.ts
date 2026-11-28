@@ -66,6 +66,11 @@ const messages = {
     one: 'रिफ़ंड से पहले खर्च {gross}; रिफ़ंड {refunds}; {count} लेन-देन से।',
     other: 'रिफ़ंड से पहले खर्च {gross}; रिफ़ंड {refunds}; {count} लेन-देन से।',
   },
+  'analytics.unexplained.title': 'अस्पष्ट नकदी',
+  'analytics.unexplained.missing': '{amount} कम',
+  'analytics.unexplained.extra': '{amount} ज़्यादा',
+  'analytics.unexplained.note':
+    'नकदी की गिनती में कम या ज़्यादा मिली नकदी, जिसका कोई कारण दर्ज नहीं। यह खर्च नहीं है और किसी श्रेणी में नहीं है।',
   'analytics.converted.label': 'बदला हुआ कुल',
   'analytics.converted.none': 'न बदलें',
   'analytics.converted.help': 'दिखाई गई विनिमय दरों से इस मुद्रा में एक कुल जोड़ता है।',
@@ -214,6 +219,14 @@ const messages = {
   'analytics.accounts.liabilities': 'आपका बकाया',
   'analytics.accounts.netWorth': 'कुल संपत्ति',
   'analytics.accounts.count': 'खाते',
+  'analytics.accounts.recordedTitle': 'उधार लेन-देन',
+  'analytics.accounts.recordedIn': '{currency} में उधार लेन-देन',
+  'analytics.accounts.recordedLabel':
+    'दर्ज किया गया, गारंटी नहीं: लोगों से आपको जो मिलना है वह संपत्ति और आपको जो देना है वह देनदारी गिना जाता है, खातों के बैलेंस से अलग।',
+  'analytics.accounts.owedToMe': 'मुझे मिलना है (संपत्ति)',
+  'analytics.accounts.iOwe': 'मुझे देना है (देनदारी)',
+  'analytics.accounts.netWorthWithRecorded': 'इनके साथ कुल संपत्ति',
+  'analytics.accounts.openLendBorrow': 'उधार लेन-देन खोलें',
   'analytics.accounts.viewAccounts': 'खाते देखें',
   'analytics.accounts.empty': 'अभी कोई खाता नहीं',
   'analytics.accounts.emptyBody':
@@ -281,6 +294,21 @@ const messages = {
   },
   'analytics.recurring.note.fixed_amounts_expectations':
     'महीने की राशियों में सिर्फ़ तय राशि वाले नियम गिने जाते हैं। बिल और आय अपेक्षित राशियाँ हैं, दर्ज किया हुआ पैसा नहीं।',
+  'analytics.accounts.owedByEmployers': 'नियोक्ताओं पर बकाया',
+  'analytics.accounts.openClaims': 'प्रतिपूर्ति दावे खोलें',
+  'analytics.reimbursements.net': 'प्रतिपूर्ति घटाकर खर्च',
+  'analytics.reimbursements.netHelp':
+    'दावों से नियोक्ता द्वारा लौटाई रकम हर खर्च की अपनी तारीख पर खर्च से घटाई जाती है। यही दृश्य डैशबोर्ड और रिपोर्ट में भी लागू होता है।',
+  'analytics.reimbursements.viewNet':
+    'यहाँ खर्च में से वह रकम घटाई गई है जो नियोक्ताओं ने प्रतिपूर्ति दावों से लौटाई।',
+  'analytics.reimbursements.viewGross':
+    'यहाँ खर्च सकल है: नियोक्ताओं द्वारा प्रतिपूर्ति दावों से लौटाई रकम इसमें शामिल है।',
+  'analytics.reimbursements.paidBackNet':
+    'नियोक्ताओं द्वारा दावों से लौटाए गए {amount} खर्च से घटाए गए हैं।',
+  'analytics.reimbursements.paidBackGross':
+    'नियोक्ताओं द्वारा दावों से लौटाए गए {amount} अब भी खर्च में गिने गए हैं।',
+  'analytics.reimbursements.saveError':
+    'हम यह सेटिंग सहेज नहीं सके। हमने इसे फिर से लोड किया है; दोबारा कोशिश करें।',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

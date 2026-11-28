@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { setAnalyticsOptIn } from '@/shared/analytics/instance';
 import { Checkbox } from '@/shared/components/Checkbox';
 import { FormAlert } from '@/shared/forms/FormAlert';
 import { describeError } from '@/shared/i18n/describeError';
@@ -30,10 +31,13 @@ export function PrivacyStep({ preferences, onNext, onBack, advancing }: StepProp
       return;
     }
     setError(null);
+    // Turning product analytics off stops sending now, before the API answers.
+    if (!analytics) setAnalyticsOptIn(false);
     patch.mutate(
       { analytics_opt_in: analytics },
       {
         onSuccess: () => {
+          setAnalyticsOptIn(analytics);
           onNext('completed');
         },
         onError: (failure) => {
@@ -51,7 +55,7 @@ export function PrivacyStep({ preferences, onNext, onBack, advancing }: StepProp
           <li key={fact}>{t(fact)}</li>
         ))}
       </ul>
-      <div className="rounded-lg border border-line p-4">
+      <div className="rounded-lg bg-surface-muted p-4">
         <Checkbox
           label={t('onboarding.privacy.analytics')}
           description={t('onboarding.privacy.analyticsHelp')}

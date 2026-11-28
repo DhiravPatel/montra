@@ -33,6 +33,12 @@ import (
 type Service struct {
 	DB  *database.DB
 	Now func() time.Time
+	// CashEnvelope records the Cash Drawer envelope of a cash expense
+	// created with cash_envelope (wired by the app; nil refuses it).
+	CashEnvelope CashEnvelopeFunc
+	// Automation runs Automation Rules on new and edited transactions
+	// (wired by the app, ADR-058; nil runs none).
+	Automation AutomationHook
 }
 
 func (s *Service) now() time.Time {
@@ -136,6 +142,19 @@ func NormalizeName(s string) string {
 		b.WriteRune(unicode.ToLower(r))
 	}
 	return b.String()
+}
+
+// trimKeep trims like trimPtr but keeps an empty result, so a partial
+// update can tell "clear" ("") from "unchanged" (nil).
+func trimKeep(s *string, max int) *string {
+	if s == nil {
+		return nil
+	}
+	v := strings.TrimSpace(*s)
+	if r := []rune(v); len(r) > max {
+		v = string(r[:max])
+	}
+	return &v
 }
 
 func trimPtr(s *string, max int) *string {

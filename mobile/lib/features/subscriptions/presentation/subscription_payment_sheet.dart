@@ -124,7 +124,12 @@ class _PaymentSheet extends ConsumerWidget {
                 ? <Widget>[
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: Insets.sm),
-                      child: Text(l10n.subscriptionCandidatesEmpty),
+                      child: Text(
+                        l10n.subscriptionCandidatesEmpty,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                   ]
                 : <Widget>[
@@ -175,7 +180,16 @@ class _CandidateTile extends StatelessWidget {
             ),
         ].join(' · '),
       ),
-      trailing: MoneyText(c.amount),
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+        ),
+        child: MoneyText(
+          c.amount,
+          style: Theme.of(context).textTheme.titleMedium,
+          textAlign: TextAlign.end,
+        ),
+      ),
       onTap: () => Navigator.of(context).pop(
         PickedCharge(
           ChargeChoice(

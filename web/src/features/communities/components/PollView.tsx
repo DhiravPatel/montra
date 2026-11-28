@@ -111,9 +111,11 @@ function PollForm({
       : null;
 
   return (
-    <form noValidate onSubmit={submit} className="space-y-4 rounded-lg border border-line p-4">
+    <form noValidate onSubmit={submit} className="space-y-4 rounded-lg bg-surface-muted p-4 sm:p-5">
       <fieldset aria-describedby={`${legendId}-status`} className="space-y-3">
-        <legend className="mb-1 font-semibold break-words text-fg">{poll.question}</legend>
+        <legend className="mb-1 font-bold tracking-tight break-words text-fg">
+          {poll.question}
+        </legend>
         <p id={`${legendId}-status`} className="text-sm text-fg-muted">
           {[
             multiple ? t('communities.poll.multiple') : t('communities.poll.single'),
@@ -170,7 +172,7 @@ function PollForm({
                 </div>
                 <div
                   aria-hidden="true"
-                  className="ms-7 h-2 overflow-hidden rounded-full bg-surface-muted"
+                  className="ms-7 h-2 overflow-hidden rounded-full bg-surface ring-1 ring-line ring-inset"
                 >
                   <div className="h-full rounded-full bg-accent" style={{ width: `${percent}%` }} />
                 </div>

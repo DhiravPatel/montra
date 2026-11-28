@@ -8,6 +8,7 @@ import { paths, subscriptionPath } from '@/shared/config/paths';
 import type { Subscription, SubscriptionCostTotal } from '@/shared/finance/types';
 import { formatLocalDate } from '@/shared/formatting/dates';
 import { useI18n } from '@/shared/i18n/I18nContext';
+import { cx } from '@/shared/utils/cx';
 import { useSubscriptionSummary } from '../api';
 
 /**
@@ -94,22 +95,22 @@ function Totals({ totals }: { totals: readonly SubscriptionCostTotal[] }) {
     return <p className="text-sm text-fg-muted">{t('subscriptions.summary.noTotals')}</p>;
   }
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={cx('grid gap-4', totals.length > 1 && 'lg:grid-cols-2')}>
       {totals.map((total) => (
-        <li key={total.currency} className="rounded-lg border border-line p-4">
+        <li key={total.currency} className="hero-surface rounded-2xl p-5 sm:p-7">
           <p className="text-sm font-medium text-fg-muted">
             {t('subscriptions.summary.currency', {
               currency: total.currency,
               count: total.count,
             })}
           </p>
-          <p className="mt-2 text-2xl font-semibold text-fg">
+          <p className="mt-2 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">
             <MoneyText money={total.monthly} />
-            <span className="ms-1 text-sm font-normal text-fg-muted">
+            <span className="ms-2 text-base font-medium tracking-normal text-fg-muted">
               {t('subscriptions.summary.perMonth')}
             </span>
           </p>
-          <p className="text-sm text-fg-muted">
+          <p className="mt-5 border-t border-line pt-4 text-sm text-fg-muted">
             <MoneyText money={total.annual} /> {t('subscriptions.summary.perYear')}
           </p>
         </li>
@@ -132,7 +133,7 @@ function UpcomingList({
   const { formatLocale } = useI18n();
   return (
     <section className="space-y-3">
-      <h3 className="text-sm font-semibold text-fg">{title}</h3>
+      <h3 className="text-xs font-bold tracking-[0.08em] text-fg-muted uppercase">{title}</h3>
       {items.length === 0 ? (
         <p className="text-sm text-fg-muted">{empty}</p>
       ) : (
@@ -140,11 +141,11 @@ function UpcomingList({
           {items.map((item) => {
             const when = date(item);
             return (
-              <li key={item.id} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
+              <li key={item.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
                 <div className="min-w-0 flex-1">
                   <Link
                     to={subscriptionPath(item.id)}
-                    className="font-medium text-fg underline-offset-4 hover:underline"
+                    className="font-semibold text-fg underline-offset-4 hover:underline"
                   >
                     {item.name}
                   </Link>
@@ -154,7 +155,7 @@ function UpcomingList({
                     </p>
                   ) : null}
                 </div>
-                <MoneyText money={item.amount} className="shrink-0 text-sm font-medium" />
+                <MoneyText money={item.amount} className="shrink-0 font-semibold text-fg" />
               </li>
             );
           })}

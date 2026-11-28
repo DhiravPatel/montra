@@ -112,6 +112,10 @@ func setup() (*Env, error) {
 		return nil, fmt.Errorf("waiting for the test database: %w", err)
 	}
 	suiteLock = lockConn
+	// The reset and migrations get their own deadline, started once it is this
+	// process's turn: time spent queued behind other test runs must not count.
+	ctx, cancel = context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
 	if err := r.Reset(ctx, target.Database); err != nil {
 		return nil, err
 	}

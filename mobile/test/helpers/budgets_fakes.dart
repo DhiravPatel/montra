@@ -299,7 +299,8 @@ BudgetDto budget({
   ),
 );
 
-/// An `AlertDTO`.
+/// An `AlertDTO`: a budget's, or with [giftSeasonId] a gift season's
+/// (`source` `gift_season`, no budget, the season's name and currency).
 AlertDto budgetAlert({
   String id = 'alert-1',
   String budgetId = 'bud-1',
@@ -308,9 +309,14 @@ AlertDto budgetAlert({
   int threshold = 90,
   String status = 'active',
   String? snoozedUntil,
+  String? giftSeasonId,
+  String? currency,
 }) => AlertDto.fromJson(<String, Object?>{
   'id': id,
-  'budget_id': budgetId,
+  'source': giftSeasonId == null ? 'budget' : 'gift_season',
+  if (giftSeasonId == null) 'budget_id': budgetId,
+  'gift_season_id': ?giftSeasonId,
+  'currency': ?currency,
   'budget_name': budgetName,
   'kind': kind,
   'threshold': threshold,

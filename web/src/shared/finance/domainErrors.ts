@@ -15,6 +15,10 @@ const simpleCodes: Readonly<Record<string, MessageKey>> = {
   account_inactive: 'finance.rule.account_inactive',
   group_linked: 'finance.rule.group_linked',
   has_linked_refunds: 'finance.rule.has_linked_refunds',
+  claim_linked: 'finance.rule.claim_linked',
+  not_reimbursable: 'finance.rule.not_reimbursable',
+  expense_in_claim: 'finance.rule.expense_in_claim',
+  payer_archived: 'finance.rule.payer_archived',
 };
 
 /** Lifecycle statuses named by `invalid_status_transition` (from / to). */
@@ -111,6 +115,7 @@ const limitMessages: Readonly<Record<string, MessageKey>> = {
   recurring_rules: 'finance.rule.record_limit_reached.recurring_rules',
   subscriptions: 'finance.rule.record_limit_reached.subscriptions',
   goals: 'finance.rule.record_limit_reached.goals',
+  reimbursement_payers: 'finance.rule.record_limit_reached.reimbursement_payers',
 };
 
 export interface CodedDetail {

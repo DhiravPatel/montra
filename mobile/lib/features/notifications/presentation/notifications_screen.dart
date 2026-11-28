@@ -362,16 +362,24 @@ class NotificationTile extends StatelessWidget {
           child: Badge(
             isLabelVisible: unread,
             smallSize: 10,
-            child: Icon(notificationCategoryIcon(n.category)),
+            child: CircleAvatar(
+              backgroundColor: unread
+                  ? null
+                  : theme.colorScheme.surfaceContainerHighest,
+              foregroundColor: unread
+                  ? null
+                  : theme.colorScheme.onSurfaceVariant,
+              child: Icon(notificationCategoryIcon(n.category), size: 20),
+            ),
           ),
         ),
         title: Text(
           n.title,
           style: unread
-              ? theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                )
-              : theme.textTheme.titleMedium,
+              ? theme.textTheme.titleMedium
+              : theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
         ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -383,7 +391,12 @@ class NotificationTile extends StatelessWidget {
               ),
             Padding(
               padding: const EdgeInsets.only(top: Insets.xs),
-              child: Text(meta, style: theme.textTheme.bodySmall),
+              child: Text(
+                meta,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
             if (priority != null || unread)
               Padding(

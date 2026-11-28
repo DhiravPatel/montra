@@ -18,6 +18,8 @@ interface TransactionListItemProps {
   showAccount?: boolean;
   /** e.g. a selection checkbox. */
   leading?: ReactNode;
+  /** `div` inside a VirtualList, which supplies the `<li>` and row spacing. */
+  as?: 'li' | 'div';
 }
 
 export function TransactionListItem({
@@ -25,6 +27,7 @@ export function TransactionListItem({
   categories,
   showAccount = true,
   leading,
+  as: Row = 'li',
 }: TransactionListItemProps) {
   const { t, formatLocale } = useI18n();
   const voided = transaction.status === 'voided';
@@ -41,54 +44,75 @@ export function TransactionListItem({
   ].filter(Boolean);
 
   return (
-    <li className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+    <Row
+      className={cx(
+        'flex flex-wrap items-start gap-3',
+        Row === 'li' && 'py-3.5 first:pt-0 last:pb-0',
+      )}
+    >
       {leading}
       <span
         className={cx(
-          'mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted',
+          'inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted',
           voided && 'opacity-60',
         )}
       >
-        <Icon name={transactionIcon(transaction.type)} className="size-4" />
+        <Icon name={transactionIcon(transaction.type)} className="size-4.5" />
       </span>
-      <div className="min-w-0 flex-1 space-y-1">
-        <Link
-          to={transactionPath(transaction.id)}
-          className={cx(
-            'font-medium text-fg underline-offset-4 hover:underline',
-            voided && 'line-through',
-          )}
-        >
-          {transactionTitle(transaction, t)}
-        </Link>
-        <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
-        <div className="flex flex-wrap gap-1.5">
-          {typeShown ? (
-            <StatusBadge tone="neutral" icon={transactionIcon(transaction.type)}>
-              {t(transactionTypeLabel[transaction.type])}
-            </StatusBadge>
-          ) : null}
-          {transaction.status !== 'posted' ? (
-            <StatusBadge
-              tone={voided ? 'neutral' : 'warning'}
-              icon={voided ? 'ban' : transaction.status === 'draft' ? 'file-text' : 'clock'}
-            >
-              {t(transactionStatusLabel[transaction.status])}
-            </StatusBadge>
-          ) : null}
-          {transaction.tags.map((tag) => (
-            <StatusBadge key={tag.id} tone="neutral" icon="tag">
-              {tag.name}
-            </StatusBadge>
-          ))}
-          {transaction.attachment_count > 0 ? (
-            <StatusBadge tone="neutral" icon="paperclip">
-              {t('transactions.attachmentsCount', { count: transaction.attachment_count })}
-            </StatusBadge>
-          ) : null}
+      {/* With large text on a phone the details move under the icon, and the
+          amount under the details (end-aligned), instead of overflowing. */}
+      <div className="flex min-w-[min(12rem,100%)] flex-1 flex-wrap items-start gap-x-3 gap-y-1">
+        <div className="min-w-[min(7rem,100%)] flex-1 space-y-1">
+          <Link
+            to={transactionPath(transaction.id)}
+            className={cx(
+              'font-semibold text-fg underline-offset-4 hover:underline',
+              voided && 'line-through',
+            )}
+          >
+            {transactionTitle(transaction, t)}
+          </Link>
+          <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {typeShown ? (
+              <StatusBadge tone="neutral" icon={transactionIcon(transaction.type)}>
+                {t(transactionTypeLabel[transaction.type])}
+              </StatusBadge>
+            ) : null}
+            {transaction.status !== 'posted' ? (
+              <StatusBadge
+                tone={voided ? 'neutral' : 'warning'}
+                icon={voided ? 'ban' : transaction.status === 'draft' ? 'file-text' : 'clock'}
+              >
+                {t(transactionStatusLabel[transaction.status])}
+              </StatusBadge>
+            ) : null}
+            {transaction.tags.map((tag) => (
+              <StatusBadge key={tag.id} tone="neutral" icon="tag">
+                {tag.name}
+              </StatusBadge>
+            ))}
+            {transaction.reimbursable ? (
+              <StatusBadge
+                tone={transaction.reimbursable.status === 'reimbursed' ? 'success' : 'neutral'}
+                icon="receipt"
+              >
+                {t('transactions.reimbursable.chip', {
+                  payer: transaction.reimbursable.payer_name,
+                })}
+                {' · '}
+                {t(`transactions.reimbursable.status.${transaction.reimbursable.status}`)}
+              </StatusBadge>
+            ) : null}
+            {transaction.attachment_count > 0 ? (
+              <StatusBadge tone="neutral" icon="paperclip">
+                {t('transactions.attachmentsCount', { count: transaction.attachment_count })}
+              </StatusBadge>
+            ) : null}
+          </div>
         </div>
+        <TransactionAmount transaction={transaction} className="ms-auto pt-0.5 text-end" />
       </div>
-      <TransactionAmount transaction={transaction} className="pt-0.5 text-end" />
-    </li>
+    </Row>
   );
 }

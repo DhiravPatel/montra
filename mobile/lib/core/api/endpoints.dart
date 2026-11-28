@@ -143,6 +143,54 @@ abstract final class ApiEndpoints {
     '/me/sessions/{sessionId}',
     requiresAuth: true,
   );
+  // Passkeys and linked identities (AUTH-014). Sign-in with a passkey on
+  // mobile waits on the owner's domain (assetlinks / app-site-association),
+  // so only management endpoints are called here.
+  static const ApiEndpoint listPasskeys = ApiEndpoint(
+    'GET',
+    '/me/passkeys',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint renamePasskey = ApiEndpoint(
+    'PATCH',
+    '/me/passkeys/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint deletePasskey = ApiEndpoint(
+    'DELETE',
+    '/me/passkeys/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint listIdentities = ApiEndpoint(
+    'GET',
+    '/me/identities',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint googleLinkStart = ApiEndpoint(
+    'POST',
+    '/me/identities/google/start',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint unlinkIdentity = ApiEndpoint(
+    'DELETE',
+    '/me/identities/{provider}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint authProviders = ApiEndpoint(
+    'GET',
+    '/auth/providers',
+    requiresAuth: false,
+  );
+  static const ApiEndpoint googleStart = ApiEndpoint(
+    'POST',
+    '/auth/google/start',
+    requiresAuth: false,
+  );
+  static const ApiEndpoint googleCallback = ApiEndpoint(
+    'POST',
+    '/auth/google/callback',
+    requiresAuth: false,
+  );
   static const ApiEndpoint totpSetup = ApiEndpoint(
     'POST',
     '/me/mfa/totp/setup',
@@ -205,6 +253,13 @@ abstract final class ApiEndpoints {
   static const ApiEndpoint dashboardPlanning = ApiEndpoint(
     'GET',
     '/dashboard/planning',
+    requiresAuth: true,
+  );
+
+  /// `POST /analytics/events`: anonymous usage counts (204, no body).
+  static const ApiEndpoint recordAnalyticsEvents = ApiEndpoint(
+    'POST',
+    '/analytics/events',
     requiresAuth: true,
   );
   static const ApiEndpoint analyticsAccounts = ApiEndpoint(
@@ -415,6 +470,34 @@ abstract final class ApiEndpoints {
   static const ApiEndpoint restoreTransfer = ApiEndpoint(
     'POST',
     '/transactions/transfers/{id}/restore',
+    requiresAuth: true,
+  );
+
+  // Convert to transfer (spec §20B.11, ADR-051): bookkeeping only.
+  static const ApiEndpoint transferSuggestions = ApiEndpoint(
+    'GET',
+    '/transactions/transfer-suggestions',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint dismissTransferSuggestion = ApiEndpoint(
+    'POST',
+    '/transactions/transfer-suggestions/dismissals',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint transferCounterparts = ApiEndpoint(
+    'GET',
+    '/transactions/{id}/transfer-counterparts',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint convertToTransfer = ApiEndpoint(
+    'POST',
+    '/transactions/transfers/convert',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint undoTransferConversion = ApiEndpoint(
+    'POST',
+    '/transactions/transfers/{id}/undo-conversion',
     requiresAuth: true,
   );
 
@@ -1136,6 +1219,217 @@ abstract final class ApiEndpoints {
     requiresAuth: true,
   );
 
+  // Cash Drawer: counts, envelopes, ATM shortcuts and the cash leak.
+  static const ApiEndpoint cashDrawerList = ApiEndpoint(
+    'GET',
+    '/cash-drawer',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashDrawerGet = ApiEndpoint(
+    'GET',
+    '/cash-drawer/accounts/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashDrawerSettingsUpdate = ApiEndpoint(
+    'PATCH',
+    '/cash-drawer/accounts/{id}/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashDenominationsGet = ApiEndpoint(
+    'GET',
+    '/cash-denominations',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashDenominationsUpdate = ApiEndpoint(
+    'PUT',
+    '/cash-denominations/{currency}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashCountsCreate = ApiEndpoint(
+    'POST',
+    '/cash-drawer/accounts/{id}/counts',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashCountsList = ApiEndpoint(
+    'GET',
+    '/cash-drawer/accounts/{id}/counts',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashCountsGet = ApiEndpoint(
+    'GET',
+    '/cash-drawer/counts/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashCountsResolve = ApiEndpoint(
+    'POST',
+    '/cash-drawer/counts/{id}/resolve',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashEnvelopesBoard = ApiEndpoint(
+    'GET',
+    '/cash-drawer/accounts/{id}/envelopes',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashEnvelopesCreate = ApiEndpoint(
+    'POST',
+    '/cash-drawer/accounts/{id}/envelopes',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashEnvelopesUpdate = ApiEndpoint(
+    'PATCH',
+    '/cash-drawer/envelopes/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashEnvelopesArchive = ApiEndpoint(
+    'POST',
+    '/cash-drawer/envelopes/{id}/archive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashEnvelopesSplit = ApiEndpoint(
+    'POST',
+    '/cash-drawer/accounts/{id}/envelopes/split',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashEnvelopeMovesCreate = ApiEndpoint(
+    'POST',
+    '/cash-drawer/accounts/{id}/envelope-moves',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashDrawerExpensesCreate = ApiEndpoint(
+    'POST',
+    '/cash-drawer/accounts/{id}/expenses',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashDrawerTransactionEnvelope = ApiEndpoint(
+    'PUT',
+    '/cash-drawer/transactions/{id}/envelope',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashDrawerEnvelopeTransactions = ApiEndpoint(
+    'GET',
+    '/cash-drawer/accounts/{id}/envelope-transactions',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cashDrawerWithdraw = ApiEndpoint(
+    'POST',
+    '/cash-drawer/accounts/{id}/atm-withdrawals',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashDrawerDeposit = ApiEndpoint(
+    'POST',
+    '/cash-drawer/accounts/{id}/deposits',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cashDrawerLeak = ApiEndpoint(
+    'GET',
+    '/cash-drawer/leak',
+    requiresAuth: true,
+  );
+
+  // Automation Rules: rules, preview, apply-to-past runs, history and undo,
+  // and group proposals.
+  static const ApiEndpoint automationRulesList = ApiEndpoint(
+    'GET',
+    '/automation/rules',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRulesCreate = ApiEndpoint(
+    'POST',
+    '/automation/rules',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint automationRulesGet = ApiEndpoint(
+    'GET',
+    '/automation/rules/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRulesUpdate = ApiEndpoint(
+    'PATCH',
+    '/automation/rules/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRulesDelete = ApiEndpoint(
+    'DELETE',
+    '/automation/rules/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRulesDuplicate = ApiEndpoint(
+    'POST',
+    '/automation/rules/{id}/duplicate',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint automationRulesReorder = ApiEndpoint(
+    'POST',
+    '/automation/rules/reorder',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationPreview = ApiEndpoint(
+    'POST',
+    '/automation/preview',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRunsCreate = ApiEndpoint(
+    'POST',
+    '/automation/rules/{id}/runs',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint automationRunsList = ApiEndpoint(
+    'GET',
+    '/automation/runs',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRunsGet = ApiEndpoint(
+    'GET',
+    '/automation/runs/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRunsCancel = ApiEndpoint(
+    'POST',
+    '/automation/runs/{id}/cancel',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationRunsUndo = ApiEndpoint(
+    'POST',
+    '/automation/runs/{id}/undo',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationHistory = ApiEndpoint(
+    'GET',
+    '/automation/transactions/{id}/history',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationUndoTransaction = ApiEndpoint(
+    'POST',
+    '/automation/transactions/{id}/undo',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationSuggestionsList = ApiEndpoint(
+    'GET',
+    '/automation/suggestions',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationSuggestionsConfirm = ApiEndpoint(
+    'POST',
+    '/automation/suggestions/{id}/confirm',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint automationSuggestionsDismiss = ApiEndpoint(
+    'POST',
+    '/automation/suggestions/{id}/dismiss',
+    requiresAuth: true,
+  );
+
   // Round 3: analytics (one currency at a time; never summed across currencies).
   static const ApiEndpoint analyticsCashFlow = ApiEndpoint(
     'GET',
@@ -1281,6 +1575,18 @@ abstract final class ApiEndpoints {
   static const ApiEndpoint updateReportSchedule = ApiEndpoint(
     'PATCH',
     '/reports/schedules/{id}',
+    requiresAuth: true,
+  );
+
+  // Contact discovery (FRND-003): hashed matching, consent both ways.
+  static const ApiEndpoint contactDiscoveryStatus = ApiEndpoint(
+    'GET',
+    '/social/contacts/discovery',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint matchContacts = ApiEndpoint(
+    'POST',
+    '/social/contacts/match',
     requiresAuth: true,
   );
 
@@ -1916,7 +2222,7 @@ abstract final class ApiEndpoints {
     requiresAuth: true,
   );
 
-  // Round 5: notifications (in-app center and preferences; no push SDK).
+  // Round 5: notifications (in-app center and preferences).
   static const ApiEndpoint listNotifications = ApiEndpoint(
     'GET',
     '/notifications',
@@ -1945,6 +2251,29 @@ abstract final class ApiEndpoints {
   static const ApiEndpoint updateNotificationPreferences = ApiEndpoint(
     'PATCH',
     '/notifications/preferences',
+    requiresAuth: true,
+  );
+
+  // Mobile push (MOB-005): which channels the server can send, and this
+  // account's registered phones and browsers (`core/push`).
+  static const ApiEndpoint pushConfig = ApiEndpoint(
+    'GET',
+    '/notifications/push-config',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint listPushEndpoints = ApiEndpoint(
+    'GET',
+    '/me/push-endpoints',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint registerPushEndpoint = ApiEndpoint(
+    'POST',
+    '/me/push-endpoints',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint deletePushEndpoint = ApiEndpoint(
+    'DELETE',
+    '/me/push-endpoints/{endpointId}',
     requiresAuth: true,
   );
 
@@ -2128,13 +2457,2293 @@ abstract final class ApiEndpoints {
     requiresAuth: true,
   );
 
+  // Think Twice: the cooling-off wishlist (items, decisions, buddy,
+  // rules, stats and the dashboard summary).
+  static const ApiEndpoint thinkTwiceList = ApiEndpoint(
+    'GET',
+    '/think-twice/items',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceCreate = ApiEndpoint(
+    'POST',
+    '/think-twice/items',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint thinkTwiceGet = ApiEndpoint(
+    'GET',
+    '/think-twice/items/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceUpdate = ApiEndpoint(
+    'PATCH',
+    '/think-twice/items/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceRemove = ApiEndpoint(
+    'DELETE',
+    '/think-twice/items/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceDecision = ApiEndpoint(
+    'GET',
+    '/think-twice/items/{id}/decision',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceBuy = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/buy',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceSkip = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/skip',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwicePlan = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/plan',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceReopen = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/reopen',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceWait = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/wait',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceReview = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/review',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwicePurchaseMatches = ApiEndpoint(
+    'GET',
+    '/think-twice/items/{id}/purchase-matches',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceLink = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/link',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceUnlink = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/unlink',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwicePurchase = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/purchase',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint thinkTwiceBuddyAsk = ApiEndpoint(
+    'POST',
+    '/think-twice/items/{id}/buddy',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceBuddyWithdraw = ApiEndpoint(
+    'DELETE',
+    '/think-twice/items/{id}/buddy',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceBuddyShareDecision = ApiEndpoint(
+    'PUT',
+    '/think-twice/items/{id}/buddy/share-decision',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceBuddyRequests = ApiEndpoint(
+    'GET',
+    '/think-twice/buddy-requests',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceBuddyRequest = ApiEndpoint(
+    'GET',
+    '/think-twice/buddy-requests/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceBuddyAnswer = ApiEndpoint(
+    'POST',
+    '/think-twice/buddy-requests/{id}/answer',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceSettings = ApiEndpoint(
+    'GET',
+    '/think-twice/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/think-twice/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceCategoryWaitSet = ApiEndpoint(
+    'PUT',
+    '/think-twice/settings/category-waits/{categoryId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceCategoryWaitDelete = ApiEndpoint(
+    'DELETE',
+    '/think-twice/settings/category-waits/{categoryId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceWaitPreview = ApiEndpoint(
+    'GET',
+    '/think-twice/wait-preview',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceStats = ApiEndpoint(
+    'GET',
+    '/think-twice/stats',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint thinkTwiceSummary = ApiEndpoint(
+    'GET',
+    '/think-twice/summary',
+    requiresAuth: true,
+  );
+
+  // Lend & Borrow: one-to-one IOUs for money and things, confirmed by
+  // both people (summary, IOUs, repayments, proposals, item loans, the
+  // person view and moving a group balance). Montra never moves money.
+  static const ApiEndpoint lendBorrowSummary = ApiEndpoint(
+    'GET',
+    '/lend-borrow/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIous = ApiEndpoint(
+    'GET',
+    '/lend-borrow/ious',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouCreate = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint lendBorrowIouGet = ApiEndpoint(
+    'GET',
+    '/lend-borrow/ious/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouUpdate = ApiEndpoint(
+    'PATCH',
+    '/lend-borrow/ious/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouSend = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/send',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouKeepPrivate = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/keep-private',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouConfirm = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/confirm',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouDecline = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/decline',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouPropose = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/proposals',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowProposalAccept = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/proposals/{proposalId}/accept',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowProposalReject = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/proposals/{proposalId}/reject',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowProposalWithdraw = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/proposals/{proposalId}/withdraw',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowRepaymentCreate = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/repayments',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint lendBorrowRepaymentConfirm = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/repayments/{repaymentId}/confirm',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowRepaymentReject = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/repayments/{repaymentId}/reject',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowRepaymentLinkAccount = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/repayments/{repaymentId}/link-account',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouLinkAccount = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/link-account',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouForgive = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/forgive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouRemind = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/reminders',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouMute = ApiEndpoint(
+    'PUT',
+    '/lend-borrow/ious/{id}/reminder-mute',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouNote = ApiEndpoint(
+    'PUT',
+    '/lend-borrow/ious/{id}/note',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowGroupConversion = ApiEndpoint(
+    'POST',
+    '/lend-borrow/group-conversions',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint lendBorrowPerson = ApiEndpoint(
+    'GET',
+    '/lend-borrow/person',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItems = ApiEndpoint(
+    'GET',
+    '/lend-borrow/items',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemCreate = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint lendBorrowItemGet = ApiEndpoint(
+    'GET',
+    '/lend-borrow/items/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemUpdate = ApiEndpoint(
+    'PATCH',
+    '/lend-borrow/items/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemAcknowledge = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/acknowledge',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemReturn = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/return',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemClose = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/close',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemGiveAway = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/give-away',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemNote = ApiEndpoint(
+    'PUT',
+    '/lend-borrow/items/{id}/note',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouDeclinedTransfer = ApiEndpoint(
+    'POST',
+    '/lend-borrow/ious/{id}/declined-transfer',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowIouLinkCandidates = ApiEndpoint(
+    'GET',
+    '/lend-borrow/ious/{id}/link-candidates',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemPropose = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/proposals',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemProposalAccept = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/proposals/{proposalId}/accept',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemProposalReject = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/proposals/{proposalId}/reject',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint lendBorrowItemProposalWithdraw = ApiEndpoint(
+    'POST',
+    '/lend-borrow/items/{id}/proposals/{proposalId}/withdraw',
+    requiresAuth: true,
+  );
+
   /// All endpoints, for contract tests.
+  // Gift Register (§3.37): the private Shagun & Gift Register.
+  static const ApiEndpoint giftRegisters = ApiEndpoint(
+    'GET',
+    '/gift-register/registers',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftRegisterGet = ApiEndpoint(
+    'GET',
+    '/gift-register',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftRegisterUpdate = ApiEndpoint(
+    'PATCH',
+    '/gift-register',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftCoEditorSet = ApiEndpoint(
+    'PUT',
+    '/gift-register/co-editor',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftCoEditorRemove = ApiEndpoint(
+    'DELETE',
+    '/gift-register/co-editor',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftRegisterLeave = ApiEndpoint(
+    'POST',
+    '/gift-register/registers/{id}/leave',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftCoEditorInvitationCancel = ApiEndpoint(
+    'DELETE',
+    '/gift-register/co-editor/invitation',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftInvitations = ApiEndpoint(
+    'GET',
+    '/gift-register/invitations',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftInvitationAccept = ApiEndpoint(
+    'POST',
+    '/gift-register/invitations/{id}/accept',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftInvitationDecline = ApiEndpoint(
+    'POST',
+    '/gift-register/invitations/{id}/decline',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftFamilies = ApiEndpoint(
+    'GET',
+    '/gift-register/families',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftFamilyCreate = ApiEndpoint(
+    'POST',
+    '/gift-register/families',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftFamilyGet = ApiEndpoint(
+    'GET',
+    '/gift-register/families/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftFamilyUpdate = ApiEndpoint(
+    'PATCH',
+    '/gift-register/families/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftFamilyDelete = ApiEndpoint(
+    'DELETE',
+    '/gift-register/families/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftFamilyArchive = ApiEndpoint(
+    'POST',
+    '/gift-register/families/{id}/archive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftFamilyUnarchive = ApiEndpoint(
+    'POST',
+    '/gift-register/families/{id}/unarchive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftEvents = ApiEndpoint(
+    'GET',
+    '/gift-register/events',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftEventCreate = ApiEndpoint(
+    'POST',
+    '/gift-register/events',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftEventGet = ApiEndpoint(
+    'GET',
+    '/gift-register/events/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftEventUpdate = ApiEndpoint(
+    'PATCH',
+    '/gift-register/events/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftEventDelete = ApiEndpoint(
+    'DELETE',
+    '/gift-register/events/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftEventMarkGiven = ApiEndpoint(
+    'POST',
+    '/gift-register/events/{id}/mark-given',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftEnvelopes = ApiEndpoint(
+    'GET',
+    '/gift-register/events/{id}/envelopes',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftEnvelopeAdd = ApiEndpoint(
+    'POST',
+    '/gift-register/events/{id}/envelopes',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftEnvelopeCount = ApiEndpoint(
+    'POST',
+    '/gift-register/events/{id}/envelopes/count',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftEnvelopeDeposit = ApiEndpoint(
+    'POST',
+    '/gift-register/events/{id}/envelopes/deposit',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftsList = ApiEndpoint(
+    'GET',
+    '/gift-register/gifts',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftCreate = ApiEndpoint(
+    'POST',
+    '/gift-register/gifts',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftGet = ApiEndpoint(
+    'GET',
+    '/gift-register/gifts/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftUpdate = ApiEndpoint(
+    'PATCH',
+    '/gift-register/gifts/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftDelete = ApiEndpoint(
+    'DELETE',
+    '/gift-register/gifts/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftVoid = ApiEndpoint(
+    'POST',
+    '/gift-register/gifts/{id}/void',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftRestore = ApiEndpoint(
+    'POST',
+    '/gift-register/gifts/{id}/restore',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftSeasons = ApiEndpoint(
+    'GET',
+    '/gift-register/seasons',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftSeasonCreate = ApiEndpoint(
+    'POST',
+    '/gift-register/seasons',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint giftSeasonGet = ApiEndpoint(
+    'GET',
+    '/gift-register/seasons/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftSeasonUpdate = ApiEndpoint(
+    'PATCH',
+    '/gift-register/seasons/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftSeasonDelete = ApiEndpoint(
+    'DELETE',
+    '/gift-register/seasons/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftSuggestion = ApiEndpoint(
+    'GET',
+    '/gift-register/suggestion',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftUpcoming = ApiEndpoint(
+    'GET',
+    '/gift-register/upcoming',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint giftExport = ApiEndpoint(
+    'GET',
+    '/gift-register/export',
+    requiresAuth: true,
+  );
+
+  // Kitty — Group Pool: a group collects money into a pool held by one
+  // member, spends from it and closes it fairly (cards, detail,
+  // contributions, top-ups, cash counts, handovers, the close plan and
+  // kitty settlements). Montra never holds or moves the money.
+  static const ApiEndpoint kittiesMine = ApiEndpoint(
+    'GET',
+    '/kitties',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittiesHeld = ApiEndpoint(
+    'GET',
+    '/kitties/held',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint groupKitties = ApiEndpoint(
+    'GET',
+    '/groups/{id}/kitties',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint groupKittyCreate = ApiEndpoint(
+    'POST',
+    '/groups/{id}/kitties',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint kittyGet = ApiEndpoint(
+    'GET',
+    '/kitties/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyUpdate = ApiEndpoint(
+    'PATCH',
+    '/kitties/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyStart = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/start',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyAcceptHolding = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/accept-holding',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyDeclineHolding = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/decline-holding',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyStartSpending = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/start-spending',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyCancel = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/cancel',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyApproveTreat = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/approve-treat',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyDeclineTreat = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/decline-treat',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyMovePosition = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/move-position',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyAddMember = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/members',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyHolderAccount = ApiEndpoint(
+    'PUT',
+    '/kitties/{id}/holder-account',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyContributionCreate = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/contributions',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint kittyContributionConfirm = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/contributions/{contributionId}/confirm',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyContributionDispute = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/contributions/{contributionId}/dispute',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyContributionVoid = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/contributions/{contributionId}/void',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyTopUpPreview = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/top-ups/preview',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyTopUpCreate = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/top-ups',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint kittyCashCountCreate = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/cash-counts',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint kittyHandoverCreate = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/handovers',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint kittyHandoverAccept = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/handovers/{handoverId}/accept',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyHandoverDecline = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/handovers/{handoverId}/decline',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyHandoverCancel = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/handovers/{handoverId}/cancel',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyClosePlan = ApiEndpoint(
+    'GET',
+    '/kitties/{id}/close-plan',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittyClose = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/close',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittySettlementReport = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/settlements/{settlementId}/report',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittySettlementConfirm = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/settlements/{settlementId}/confirm',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittySettlementDispute = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/settlements/{settlementId}/dispute',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittySettlementWaive = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/settlements/{settlementId}/waive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint kittySettlementMove = ApiEndpoint(
+    'POST',
+    '/kitties/{id}/settlements/{settlementId}/move',
+    requiresAuth: true,
+  );
+
+  // Import from Splitwise: a group admin reads a Splitwise group export
+  // into a draft, maps its names to members, previews and confirms it (all
+  // or nothing), and may undo it while nobody changed an imported record.
+  static const ApiEndpoint groupSplitwiseImports = ApiEndpoint(
+    'GET',
+    '/groups/{id}/splitwise-imports',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint groupSplitwiseImportCreate = ApiEndpoint(
+    'POST',
+    '/groups/{id}/splitwise-imports',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint groupSplitwiseImportGet = ApiEndpoint(
+    'GET',
+    '/groups/{id}/splitwise-imports/{batchId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint groupSplitwiseImportUpdate = ApiEndpoint(
+    'PATCH',
+    '/groups/{id}/splitwise-imports/{batchId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint groupSplitwiseImportConfirm = ApiEndpoint(
+    'POST',
+    '/groups/{id}/splitwise-imports/{batchId}/confirm',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint groupSplitwiseImportUndo = ApiEndpoint(
+    'POST',
+    '/groups/{id}/splitwise-imports/{batchId}/undo',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint groupSplitwiseImportDiscard = ApiEndpoint(
+    'POST',
+    '/groups/{id}/splitwise-imports/{batchId}/discard',
+    requiresAuth: true,
+  );
+  // Things I Own (§3.38): warranty, service and cost of ownership.
+  static const ApiEndpoint ownedItems = ApiEndpoint(
+    'GET',
+    '/owned-items',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemCreate = ApiEndpoint(
+    'POST',
+    '/owned-items',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemInventory = ApiEndpoint(
+    'GET',
+    '/owned-items/inventory',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemInventoryExport = ApiEndpoint(
+    'POST',
+    '/owned-items/inventory/exports',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemInventoryExportAccess = ApiEndpoint(
+    'POST',
+    '/owned-items/inventory/exports/{file_id}/access',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemPrefill = ApiEndpoint(
+    'GET',
+    '/owned-items/prefill',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemRooms = ApiEndpoint(
+    'GET',
+    '/owned-items/rooms',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemSettings = ApiEndpoint(
+    'GET',
+    '/owned-items/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/owned-items/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemSummary = ApiEndpoint(
+    'GET',
+    '/owned-items/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemTrackPrompt = ApiEndpoint(
+    'GET',
+    '/owned-items/track-prompt',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemTrackPromptDismiss = ApiEndpoint(
+    'POST',
+    '/owned-items/track-prompt/dismissals',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemGet = ApiEndpoint(
+    'GET',
+    '/owned-items/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemUpdate = ApiEndpoint(
+    'PATCH',
+    '/owned-items/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemRepair = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/repair',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemBack = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/back',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemEnd = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/end',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemCoverageAdd = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/coverages',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemCoverageUpdate = ApiEndpoint(
+    'PUT',
+    '/owned-items/{id}/coverages/{coverage_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemCoverageRemove = ApiEndpoint(
+    'DELETE',
+    '/owned-items/{id}/coverages/{coverage_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemDocumentAdd = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/documents',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemDocumentRemove = ApiEndpoint(
+    'DELETE',
+    '/owned-items/{id}/documents/{file_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemScheduleAdd = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/schedules',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemScheduleUpdate = ApiEndpoint(
+    'PUT',
+    '/owned-items/{id}/schedules/{schedule_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemScheduleRemove = ApiEndpoint(
+    'DELETE',
+    '/owned-items/{id}/schedules/{schedule_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemServiceAdd = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/services',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemServiceVoid = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/services/{service_id}/void',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemReadingAdd = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/readings',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemCheckIn = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/check-ins',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemUsageRemove = ApiEndpoint(
+    'DELETE',
+    '/owned-items/{id}/usage/{usage_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemClaimOpen = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/claims',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemClaimUpdate = ApiEndpoint(
+    'PATCH',
+    '/owned-items/{id}/claims/{claim_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint ownedItemClaimReplace = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/claims/{claim_id}/replacement',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemClaimPackCreate = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/claim-packs',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint ownedItemClaimPackAccess = ApiEndpoint(
+    'POST',
+    '/owned-items/{id}/claim-packs/{pack_id}/access',
+    requiresAuth: true,
+  );
+  // Shopping Lists (shopping-*).
+  static const ApiEndpoint shoppingLists = ApiEndpoint(
+    'GET',
+    '/shopping/lists',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListCreate = ApiEndpoint(
+    'POST',
+    '/shopping/lists',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint shoppingSuggestions = ApiEndpoint(
+    'GET',
+    '/shopping/suggestions',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListGet = ApiEndpoint(
+    'GET',
+    '/shopping/lists/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListUpdate = ApiEndpoint(
+    'PATCH',
+    '/shopping/lists/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListDelete = ApiEndpoint(
+    'DELETE',
+    '/shopping/lists/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListStart = ApiEndpoint(
+    'POST',
+    '/shopping/lists/{id}/start',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListReopen = ApiEndpoint(
+    'POST',
+    '/shopping/lists/{id}/reopen',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListArchive = ApiEndpoint(
+    'POST',
+    '/shopping/lists/{id}/archive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListRestore = ApiEndpoint(
+    'POST',
+    '/shopping/lists/{id}/restore',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingListFinish = ApiEndpoint(
+    'POST',
+    '/shopping/lists/{id}/finish',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingItemCreate = ApiEndpoint(
+    'POST',
+    '/shopping/lists/{id}/items',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint shoppingItemUpdate = ApiEndpoint(
+    'PATCH',
+    '/shopping/lists/{id}/items/{itemId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingItemDelete = ApiEndpoint(
+    'DELETE',
+    '/shopping/lists/{id}/items/{itemId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingItemTick = ApiEndpoint(
+    'POST',
+    '/shopping/lists/{id}/items/{itemId}/tick',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingMemberAdd = ApiEndpoint(
+    'PUT',
+    '/shopping/lists/{id}/members/{userId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingMemberRemove = ApiEndpoint(
+    'DELETE',
+    '/shopping/lists/{id}/members/{userId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingGroupShare = ApiEndpoint(
+    'PUT',
+    '/shopping/lists/{id}/group',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint shoppingGroupUnshare = ApiEndpoint(
+    'DELETE',
+    '/shopping/lists/{id}/group',
+    requiresAuth: true,
+  );
+  // Cash-flow Forecast & Safe to Spend (forecast-*).
+  static const ApiEndpoint forecastGet = ApiEndpoint(
+    'GET',
+    '/forecast',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastWhatIf = ApiEndpoint(
+    'POST',
+    '/forecast/what-if',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastSafeToSpend = ApiEndpoint(
+    'GET',
+    '/forecast/safe-to-spend',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastPlannedList = ApiEndpoint(
+    'GET',
+    '/forecast/planned',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastPlannedCreate = ApiEndpoint(
+    'POST',
+    '/forecast/planned',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint forecastPlannedGet = ApiEndpoint(
+    'GET',
+    '/forecast/planned/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastPlannedUpdate = ApiEndpoint(
+    'PATCH',
+    '/forecast/planned/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastPlannedDone = ApiEndpoint(
+    'POST',
+    '/forecast/planned/{id}/done',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastPlannedReopen = ApiEndpoint(
+    'POST',
+    '/forecast/planned/{id}/reopen',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastPlannedRemove = ApiEndpoint(
+    'DELETE',
+    '/forecast/planned/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastPlannedLinkCandidates = ApiEndpoint(
+    'GET',
+    '/forecast/planned/{id}/link-candidates',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastSettings = ApiEndpoint(
+    'GET',
+    '/forecast/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint forecastSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/forecast/settings',
+    requiresAuth: true,
+  );
+  // Investments & Net Worth (investments-*, net-worth-*).
+  static const ApiEndpoint investmentsPortfolio = ApiEndpoint(
+    'GET',
+    '/investments/portfolio',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldings = ApiEndpoint(
+    'GET',
+    '/investments/holdings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldingCreate = ApiEndpoint(
+    'POST',
+    '/investments/holdings',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint investmentsCalculate = ApiEndpoint(
+    'POST',
+    '/investments/calculate',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldingGet = ApiEndpoint(
+    'GET',
+    '/investments/holdings/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldingUpdate = ApiEndpoint(
+    'PATCH',
+    '/investments/holdings/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldingArchive = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/archive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldingRestore = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/restore',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldingClose = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/close',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsHoldingMature = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/mature',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsFlowCreate = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/flows',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint investmentsFlowVoid = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/flows/{flowId}/void',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsValueCreate = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/values',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint investmentsValueVoid = ApiEndpoint(
+    'POST',
+    '/investments/holdings/{id}/values/{valueId}/void',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsLinkCandidates = ApiEndpoint(
+    'GET',
+    '/investments/holdings/{id}/link-candidates',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsSipSuggestions = ApiEndpoint(
+    'GET',
+    '/investments/holdings/{id}/sip-suggestions',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsSettings = ApiEndpoint(
+    'GET',
+    '/investments/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint investmentsSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/investments/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint netWorthTimeline = ApiEndpoint(
+    'GET',
+    '/net-worth',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint netWorthBreakdown = ApiEndpoint(
+    'GET',
+    '/net-worth/breakdown',
+    requiresAuth: true,
+  );
+  // Insurance Tracker (insurance-*).
+  static const ApiEndpoint insuranceOverview = ApiEndpoint(
+    'GET',
+    '/insurance/overview',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceSummary = ApiEndpoint(
+    'GET',
+    '/insurance/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceCoverTargetSet = ApiEndpoint(
+    'PUT',
+    '/insurance/cover-targets',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicies = ApiEndpoint(
+    'GET',
+    '/insurance/policies',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicyCreate = ApiEndpoint(
+    'POST',
+    '/insurance/policies',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint insurancePolicyGet = ApiEndpoint(
+    'GET',
+    '/insurance/policies/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicyUpdate = ApiEndpoint(
+    'PATCH',
+    '/insurance/policies/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicyDelete = ApiEndpoint(
+    'DELETE',
+    '/insurance/policies/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicyReinstate = ApiEndpoint(
+    'POST',
+    '/insurance/policies/{id}/reinstate',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicyEnd = ApiEndpoint(
+    'POST',
+    '/insurance/policies/{id}/end',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicyReopen = ApiEndpoint(
+    'POST',
+    '/insurance/policies/{id}/reopen',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePolicyRenew = ApiEndpoint(
+    'POST',
+    '/insurance/policies/{id}/renew',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint insurancePremiumPay = ApiEndpoint(
+    'POST',
+    '/insurance/policies/{id}/premiums',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint insurancePremiumRemove = ApiEndpoint(
+    'DELETE',
+    '/insurance/policies/{id}/premiums/{paymentId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insurancePremiumCandidates = ApiEndpoint(
+    'GET',
+    '/insurance/policies/{id}/premium-candidates',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceDocumentAttach = ApiEndpoint(
+    'POST',
+    '/insurance/policies/{id}/documents',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceDocumentDetach = ApiEndpoint(
+    'DELETE',
+    '/insurance/policies/{id}/documents/{fileId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceClaimCreate = ApiEndpoint(
+    'POST',
+    '/insurance/policies/{id}/claims',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint insuranceClaimUpdate = ApiEndpoint(
+    'PATCH',
+    '/insurance/claims/{claimId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceClaimDelete = ApiEndpoint(
+    'DELETE',
+    '/insurance/claims/{claimId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceClaimDocumentAttach = ApiEndpoint(
+    'POST',
+    '/insurance/claims/{claimId}/documents',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceClaimDocumentDetach = ApiEndpoint(
+    'DELETE',
+    '/insurance/claims/{claimId}/documents/{fileId}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceSettings = ApiEndpoint(
+    'GET',
+    '/insurance/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint insuranceSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/insurance/settings',
+    requiresAuth: true,
+  );
+  // Money Health Check (health-check-*).
+  static const ApiEndpoint healthCheck = ApiEndpoint(
+    'GET',
+    '/health-check',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint healthCheckSummary = ApiEndpoint(
+    'GET',
+    '/health-check/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint healthCheckMeasureHistory = ApiEndpoint(
+    'GET',
+    '/health-check/measures/{key}/history',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint healthCheckSnapshots = ApiEndpoint(
+    'GET',
+    '/health-check/snapshots',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint healthCheckSnapshotCreate = ApiEndpoint(
+    'POST',
+    '/health-check/snapshots',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint healthCheckSnapshotGet = ApiEndpoint(
+    'GET',
+    '/health-check/snapshots/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint healthCheckSettings = ApiEndpoint(
+    'GET',
+    '/health-check/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint healthCheckSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/health-check/settings',
+    requiresAuth: true,
+  );
+  // Weekly Review (weekly-review-*).
+  static const ApiEndpoint weeklyReview = ApiEndpoint(
+    'GET',
+    '/weekly-review',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewSummary = ApiEndpoint(
+    'GET',
+    '/weekly-review/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewTaskSkip = ApiEndpoint(
+    'POST',
+    '/weekly-review/tasks/{code}/skip',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewTaskUnskip = ApiEndpoint(
+    'POST',
+    '/weekly-review/tasks/{code}/unskip',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewFinish = ApiEndpoint(
+    'POST',
+    '/weekly-review/finish',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint weeklyReviewHistory = ApiEndpoint(
+    'GET',
+    '/weekly-review/history',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewRecord = ApiEndpoint(
+    'GET',
+    '/weekly-review/history/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewNoteUpdate = ApiEndpoint(
+    'PATCH',
+    '/weekly-review/history/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewSettings = ApiEndpoint(
+    'GET',
+    '/weekly-review/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint weeklyReviewSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/weekly-review/settings',
+    requiresAuth: true,
+  );
+  // My Price Book (price-book-*).
+  static const ApiEndpoint priceBookProducts = ApiEndpoint(
+    'GET',
+    '/price-book/products',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookProductCreate = ApiEndpoint(
+    'POST',
+    '/price-book/products',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint priceBookProductGet = ApiEndpoint(
+    'GET',
+    '/price-book/products/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookProductUpdate = ApiEndpoint(
+    'PUT',
+    '/price-book/products/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookProductArchive = ApiEndpoint(
+    'POST',
+    '/price-book/products/{id}/archive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookPointsList = ApiEndpoint(
+    'GET',
+    '/price-book/products/{id}/points',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookProductRestore = ApiEndpoint(
+    'POST',
+    '/price-book/products/{id}/restore',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookPointCreate = ApiEndpoint(
+    'POST',
+    '/price-book/products/{id}/points',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint priceBookFuelFillCreate = ApiEndpoint(
+    'POST',
+    '/price-book/products/{id}/fuel-fills',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint priceBookPointUpdate = ApiEndpoint(
+    'PATCH',
+    '/price-book/points/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookPointDelete = ApiEndpoint(
+    'DELETE',
+    '/price-book/points/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookReceiptSuggestions = ApiEndpoint(
+    'GET',
+    '/price-book/receipts/{id}/suggestions',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookReceiptPoints = ApiEndpoint(
+    'POST',
+    '/price-book/receipts/{id}/points',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint priceBookInflation = ApiEndpoint(
+    'GET',
+    '/price-book/inflation',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookBenchmarkSet = ApiEndpoint(
+    'PUT',
+    '/price-book/inflation/benchmarks/{currency}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookBenchmarkDelete = ApiEndpoint(
+    'DELETE',
+    '/price-book/inflation/benchmarks/{currency}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookSnapshots = ApiEndpoint(
+    'GET',
+    '/price-book/inflation/snapshots',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookSnapshotCreate = ApiEndpoint(
+    'POST',
+    '/price-book/inflation/snapshots',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint priceBookSettings = ApiEndpoint(
+    'GET',
+    '/price-book/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/price-book/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookVehicles = ApiEndpoint(
+    'GET',
+    '/price-book/vehicles',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint priceBookVehicleFuel = ApiEndpoint(
+    'GET',
+    '/price-book/vehicles/{id}/fuel',
+    requiresAuth: true,
+  );
+  // Money Map & Trusted Contact (§3.40).
+  static const ApiEndpoint moneyMapGet = ApiEndpoint(
+    'GET',
+    '/money-map',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapStart = ApiEndpoint(
+    'POST',
+    '/money-map/start',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapSection = ApiEndpoint(
+    'GET',
+    '/money-map/sections/{section}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapSectionUpdate = ApiEndpoint(
+    'PATCH',
+    '/money-map/sections/{section}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapLetter = ApiEndpoint(
+    'GET',
+    '/money-map/letter',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapLetterUpdate = ApiEndpoint(
+    'PUT',
+    '/money-map/letter',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapReview = ApiEndpoint(
+    'POST',
+    '/money-map/review',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapCheckIn = ApiEndpoint(
+    'POST',
+    '/money-map/check-in',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapSources = ApiEndpoint(
+    'GET',
+    '/money-map/sources',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapEntryCreate = ApiEndpoint(
+    'POST',
+    '/money-map/entries',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint moneyMapEntryUpdate = ApiEndpoint(
+    'PATCH',
+    '/money-map/entries/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapEntryDelete = ApiEndpoint(
+    'DELETE',
+    '/money-map/entries/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapReleaseSettings = ApiEndpoint(
+    'PUT',
+    '/money-map/release-settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapContactCreate = ApiEndpoint(
+    'POST',
+    '/money-map/contacts',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint moneyMapContactUpdate = ApiEndpoint(
+    'PATCH',
+    '/money-map/contacts/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapContactRemove = ApiEndpoint(
+    'DELETE',
+    '/money-map/contacts/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapContactPreview = ApiEndpoint(
+    'GET',
+    '/money-map/contacts/{id}/preview',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapContactShare = ApiEndpoint(
+    'POST',
+    '/money-map/contacts/{id}/share',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapContactUnshare = ApiEndpoint(
+    'DELETE',
+    '/money-map/contacts/{id}/share',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapRequestDeny = ApiEndpoint(
+    'POST',
+    '/money-map/requests/{id}/deny',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapRevoke = ApiEndpoint(
+    'POST',
+    '/money-map/revoke',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapAccessLog = ApiEndpoint(
+    'GET',
+    '/money-map/access-log',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapTrusted = ApiEndpoint(
+    'GET',
+    '/money-map/trusted',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapTrustedAccept = ApiEndpoint(
+    'POST',
+    '/money-map/trusted/{id}/accept',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapTrustedDecline = ApiEndpoint(
+    'POST',
+    '/money-map/trusted/{id}/decline',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapTrustedRequest = ApiEndpoint(
+    'POST',
+    '/money-map/trusted/{id}/request',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint moneyMapSnapshot = ApiEndpoint(
+    'GET',
+    '/money-map/snapshots/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint moneyMapSnapshotPdf = ApiEndpoint(
+    'GET',
+    '/money-map/snapshots/{id}/pdf',
+    requiresAuth: true,
+  );
+  // Loans & EMI Planner (Wave 3 §1): loans, schedules, events, links,
+  // the lender table and the debt-free planner.
+  static const ApiEndpoint loansList = ApiEndpoint(
+    'GET',
+    '/loans',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansCreate = ApiEndpoint(
+    'POST',
+    '/loans',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint loansSummary = ApiEndpoint(
+    'GET',
+    '/loans/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansPreview = ApiEndpoint(
+    'POST',
+    '/loans/preview',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansPlanner = ApiEndpoint(
+    'GET',
+    '/loans/planner',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansPlannerSimulate = ApiEndpoint(
+    'POST',
+    '/loans/planner/simulate',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansPlannerPreset = ApiEndpoint(
+    'PUT',
+    '/loans/planner/preset',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansLenderParse = ApiEndpoint(
+    'POST',
+    '/loans/lender-schedule/parse',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansGet = ApiEndpoint(
+    'GET',
+    '/loans/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansUpdate = ApiEndpoint(
+    'PATCH',
+    '/loans/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansArchive = ApiEndpoint(
+    'POST',
+    '/loans/{id}/archive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansUnarchive = ApiEndpoint(
+    'POST',
+    '/loans/{id}/unarchive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansSchedule = ApiEndpoint(
+    'GET',
+    '/loans/{id}/schedule',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansWhatIf = ApiEndpoint(
+    'POST',
+    '/loans/{id}/what-if',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansEventCreate = ApiEndpoint(
+    'POST',
+    '/loans/{id}/events',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint loansEventConfirm = ApiEndpoint(
+    'POST',
+    '/loans/{id}/events/{event_id}/confirm',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansEventVoid = ApiEndpoint(
+    'POST',
+    '/loans/{id}/events/{event_id}/void',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansTimeline = ApiEndpoint(
+    'GET',
+    '/loans/{id}/timeline',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansFinancialYears = ApiEndpoint(
+    'GET',
+    '/loans/{id}/financial-years',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansSuggestions = ApiEndpoint(
+    'GET',
+    '/loans/{id}/suggestions',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansLinksCreate = ApiEndpoint(
+    'POST',
+    '/loans/{id}/links',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint loansLinkRemove = ApiEndpoint(
+    'DELETE',
+    '/loans/{id}/links/{link_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansLenderReplace = ApiEndpoint(
+    'PUT',
+    '/loans/{id}/lender-schedule',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint loansUseFormula = ApiEndpoint(
+    'POST',
+    '/loans/{id}/use-formula',
+    requiresAuth: true,
+  );
+  // Credit Card Manager (Wave 3 §2): cards, cycles, statements, fees and
+  // card EMIs. Payments use the existing transfer endpoint.
+  static const ApiEndpoint cardsList = ApiEndpoint(
+    'GET',
+    '/cards',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsManage = ApiEndpoint(
+    'POST',
+    '/cards',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cardsSummary = ApiEndpoint(
+    'GET',
+    '/cards/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsGet = ApiEndpoint(
+    'GET',
+    '/cards/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsUpdate = ApiEndpoint(
+    'PATCH',
+    '/cards/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsArchive = ApiEndpoint(
+    'POST',
+    '/cards/{id}/archive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsUnarchive = ApiEndpoint(
+    'POST',
+    '/cards/{id}/unarchive',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsCycle = ApiEndpoint(
+    'GET',
+    '/cards/{id}/cycles/{statement_date}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsStatementRecord = ApiEndpoint(
+    'POST',
+    '/cards/{id}/statements',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cardsStatementUpdate = ApiEndpoint(
+    'PATCH',
+    '/cards/{id}/statements/{statement_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsStatementVoid = ApiEndpoint(
+    'POST',
+    '/cards/{id}/statements/{statement_id}/void',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsStatementHistory = ApiEndpoint(
+    'GET',
+    '/cards/{id}/statements/{statement_id}/history',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsFeeRecord = ApiEndpoint(
+    'POST',
+    '/cards/{id}/fees',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint cardsFeeRemove = ApiEndpoint(
+    'DELETE',
+    '/cards/{id}/fees/{fee_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint cardsEmiCreate = ApiEndpoint(
+    'POST',
+    '/cards/{id}/emis',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  // Reimbursement Claims (Wave 3 §4): marks, payers, claims, payments and packs.
+  static const ApiEndpoint claimsSettings = ApiEndpoint(
+    'GET',
+    '/claims/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsSettingsUpdate = ApiEndpoint(
+    'PATCH',
+    '/claims/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsPayers = ApiEndpoint(
+    'GET',
+    '/claims/payers',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsPayersCreate = ApiEndpoint(
+    'POST',
+    '/claims/payers',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint claimsPayersUpdate = ApiEndpoint(
+    'PATCH',
+    '/claims/payers/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsReimbursables = ApiEndpoint(
+    'GET',
+    '/claims/reimbursables',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsReimbursablesMark = ApiEndpoint(
+    'POST',
+    '/claims/reimbursables',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsReimbursablesUnmark = ApiEndpoint(
+    'POST',
+    '/claims/reimbursables/remove',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsSummary = ApiEndpoint(
+    'GET',
+    '/claims/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsList = ApiEndpoint(
+    'GET',
+    '/claims',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsCreate = ApiEndpoint(
+    'POST',
+    '/claims',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint claimsGet = ApiEndpoint(
+    'GET',
+    '/claims/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsUpdate = ApiEndpoint(
+    'PATCH',
+    '/claims/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsItemsAdd = ApiEndpoint(
+    'POST',
+    '/claims/{id}/items',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsItemsRemove = ApiEndpoint(
+    'DELETE',
+    '/claims/{id}/items/{item_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsSubmit = ApiEndpoint(
+    'POST',
+    '/claims/{id}/submit',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsApprove = ApiEndpoint(
+    'POST',
+    '/claims/{id}/approve',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsPaymentCandidates = ApiEndpoint(
+    'GET',
+    '/claims/{id}/payment-candidates',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsPaymentsCreate = ApiEndpoint(
+    'POST',
+    '/claims/{id}/payments',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint claimsPaymentsRemove = ApiEndpoint(
+    'DELETE',
+    '/claims/{id}/payments/{payment_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsClose = ApiEndpoint(
+    'POST',
+    '/claims/{id}/close',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsCancel = ApiEndpoint(
+    'POST',
+    '/claims/{id}/cancel',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint claimsPacksCreate = ApiEndpoint(
+    'POST',
+    '/claims/{id}/packs',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint claimsPacksAccess = ApiEndpoint(
+    'POST',
+    '/claims/{id}/packs/{pack_id}/access',
+    requiresAuth: true,
+  );
+  // Tax Saver Tracker (Wave 3 §6): financial years, entries, proofs,
+  // rent receipts, proof packs, the dashboard widget and settings.
+  static const ApiEndpoint taxSaverYears = ApiEndpoint(
+    'GET',
+    '/tax-saver/years',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverYearGet = ApiEndpoint(
+    'GET',
+    '/tax-saver/years/{year}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverYearUpdate = ApiEndpoint(
+    'PATCH',
+    '/tax-saver/years/{year}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverYearLock = ApiEndpoint(
+    'POST',
+    '/tax-saver/years/{year}/lock',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverYearUnlock = ApiEndpoint(
+    'POST',
+    '/tax-saver/years/{year}/unlock',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverSourceDecide = ApiEndpoint(
+    'PUT',
+    '/tax-saver/years/{year}/sources/{kind}/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverEntriesList = ApiEndpoint(
+    'GET',
+    '/tax-saver/years/{year}/entries',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverEntriesCreate = ApiEndpoint(
+    'POST',
+    '/tax-saver/years/{year}/entries',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint taxSaverEntryGet = ApiEndpoint(
+    'GET',
+    '/tax-saver/entries/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverEntryUpdate = ApiEndpoint(
+    'PATCH',
+    '/tax-saver/entries/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverEntryRemove = ApiEndpoint(
+    'POST',
+    '/tax-saver/entries/{id}/remove',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverProofAttach = ApiEndpoint(
+    'POST',
+    '/tax-saver/entries/{id}/proofs',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverProofDetach = ApiEndpoint(
+    'DELETE',
+    '/tax-saver/entries/{id}/proofs/{file_id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverRentReceipts = ApiEndpoint(
+    'POST',
+    '/tax-saver/years/{year}/rent-receipts',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint taxSaverProofPack = ApiEndpoint(
+    'POST',
+    '/tax-saver/years/{year}/proof-pack',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint taxSaverDocuments = ApiEndpoint(
+    'GET',
+    '/tax-saver/years/{year}/documents',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverDocumentAccess = ApiEndpoint(
+    'POST',
+    '/tax-saver/documents/{id}/access',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverSummary = ApiEndpoint(
+    'GET',
+    '/tax-saver/summary',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverSettings = ApiEndpoint(
+    'GET',
+    '/tax-saver/settings',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint taxSaverSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/tax-saver/settings',
+    requiresAuth: true,
+  );
+
+  // Year in Review (Wave 3 §8).
+  static const ApiEndpoint yearReviewOverview = ApiEndpoint(
+    'GET',
+    '/year-in-review',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint yearReviewRecap = ApiEndpoint(
+    'GET',
+    '/year-in-review/recaps/{period}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint yearReviewSettingsUpdate = ApiEndpoint(
+    'PUT',
+    '/year-in-review/settings',
+    requiresAuth: true,
+  );
+  // Quick Add (quick-add-*): templates, pinned favourites and suggestions.
+  static const ApiEndpoint quickAddFavourites = ApiEndpoint(
+    'GET',
+    '/quick-add/favourites',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddTemplates = ApiEndpoint(
+    'GET',
+    '/quick-add/templates',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddTemplateCreate = ApiEndpoint(
+    'POST',
+    '/quick-add/templates',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint quickAddTemplateFromTransaction = ApiEndpoint(
+    'POST',
+    '/quick-add/templates/from-transaction',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint quickAddTemplateGet = ApiEndpoint(
+    'GET',
+    '/quick-add/templates/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddTemplateUpdate = ApiEndpoint(
+    'PATCH',
+    '/quick-add/templates/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddTemplateDelete = ApiEndpoint(
+    'DELETE',
+    '/quick-add/templates/{id}',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddTemplateUse = ApiEndpoint(
+    'POST',
+    '/quick-add/templates/{id}/use',
+    requiresAuth: true,
+    idempotent: true,
+  );
+  static const ApiEndpoint quickAddPinsSet = ApiEndpoint(
+    'PUT',
+    '/quick-add/pins',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddTemplatePin = ApiEndpoint(
+    'POST',
+    '/quick-add/templates/{id}/pin',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddTemplateUnpin = ApiEndpoint(
+    'POST',
+    '/quick-add/templates/{id}/unpin',
+    requiresAuth: true,
+  );
+  static const ApiEndpoint quickAddSuggestionDismiss = ApiEndpoint(
+    'POST',
+    '/quick-add/suggestions/dismissals',
+    requiresAuth: true,
+  );
+
   static const List<ApiEndpoint> all = <ApiEndpoint>[
+    thinkTwiceList,
+    thinkTwiceCreate,
+    thinkTwiceGet,
+    thinkTwiceUpdate,
+    thinkTwiceRemove,
+    thinkTwiceDecision,
+    thinkTwiceBuy,
+    thinkTwiceSkip,
+    thinkTwicePlan,
+    thinkTwiceReopen,
+    thinkTwiceWait,
+    thinkTwiceReview,
+    thinkTwicePurchaseMatches,
+    thinkTwiceLink,
+    thinkTwiceUnlink,
+    thinkTwicePurchase,
+    thinkTwiceBuddyAsk,
+    thinkTwiceBuddyWithdraw,
+    thinkTwiceBuddyShareDecision,
+    thinkTwiceBuddyRequests,
+    thinkTwiceBuddyRequest,
+    thinkTwiceBuddyAnswer,
+    thinkTwiceSettings,
+    thinkTwiceSettingsUpdate,
+    thinkTwiceCategoryWaitSet,
+    thinkTwiceCategoryWaitDelete,
+    thinkTwiceWaitPreview,
+    thinkTwiceStats,
+    thinkTwiceSummary,
     register,
     login,
     verifyMfa,
     refresh,
     forgotPassword,
+    listPasskeys,
+    renamePasskey,
+    deletePasskey,
+    listIdentities,
+    googleLinkStart,
+    unlinkIdentity,
+    authProviders,
+    googleStart,
+    googleCallback,
     resetPassword,
     verifyEmail,
     resendVerification,
@@ -2158,6 +4767,7 @@ abstract final class ApiEndpoints {
     dashboardWidgets,
     updateDashboardWidgets,
     dashboardPlanning,
+    recordAnalyticsEvents,
     analyticsAccounts,
     listAccounts,
     createAccount,
@@ -2197,6 +4807,11 @@ abstract final class ApiEndpoints {
     getOnboarding,
     deleteTransfer,
     restoreTransfer,
+    transferSuggestions,
+    dismissTransferSuggestion,
+    transferCounterparts,
+    convertToTransfer,
+    undoTransferConversion,
     createCategory,
     mergeCategories,
     deleteCategory,
@@ -2331,6 +4946,45 @@ abstract final class ApiEndpoints {
     listReconciliationMatches,
     createReconciliationMatch,
     deleteReconciliationMatch,
+    cashDrawerList,
+    cashDrawerGet,
+    cashDrawerSettingsUpdate,
+    cashDenominationsGet,
+    cashDenominationsUpdate,
+    cashCountsCreate,
+    cashCountsList,
+    cashCountsGet,
+    cashCountsResolve,
+    cashEnvelopesBoard,
+    cashEnvelopesCreate,
+    cashEnvelopesUpdate,
+    cashEnvelopesArchive,
+    cashEnvelopesSplit,
+    cashEnvelopeMovesCreate,
+    cashDrawerExpensesCreate,
+    cashDrawerTransactionEnvelope,
+    cashDrawerEnvelopeTransactions,
+    cashDrawerWithdraw,
+    cashDrawerDeposit,
+    cashDrawerLeak,
+    automationRulesList,
+    automationRulesCreate,
+    automationRulesGet,
+    automationRulesUpdate,
+    automationRulesDelete,
+    automationRulesDuplicate,
+    automationRulesReorder,
+    automationPreview,
+    automationRunsCreate,
+    automationRunsList,
+    automationRunsGet,
+    automationRunsCancel,
+    automationRunsUndo,
+    automationHistory,
+    automationUndoTransaction,
+    automationSuggestionsList,
+    automationSuggestionsConfirm,
+    automationSuggestionsDismiss,
     analyticsCashFlow,
     analyticsCategories,
     analyticsExpenses,
@@ -2360,6 +5014,8 @@ abstract final class ApiEndpoints {
     accountStatementLines,
     deleteReport,
     updateReportSchedule,
+    contactDiscoveryStatus,
+    matchContacts,
     searchUsers,
     listFriendRequests,
     sendFriendRequest,
@@ -2489,6 +5145,10 @@ abstract final class ApiEndpoints {
     unreadNotificationCount,
     notificationPreferences,
     updateNotificationPreferences,
+    pushConfig,
+    listPushEndpoints,
+    registerPushEndpoint,
+    deletePushEndpoint,
     listIntegrations,
     connectIntegration,
     integrationStatus,
@@ -2523,5 +5183,404 @@ abstract final class ApiEndpoints {
     requestDeletion,
     deletionStatus,
     cancelDeletion,
+    lendBorrowSummary,
+    lendBorrowIous,
+    lendBorrowIouCreate,
+    lendBorrowIouGet,
+    lendBorrowIouUpdate,
+    lendBorrowIouSend,
+    lendBorrowIouKeepPrivate,
+    lendBorrowIouConfirm,
+    lendBorrowIouDecline,
+    lendBorrowIouPropose,
+    lendBorrowProposalAccept,
+    lendBorrowProposalReject,
+    lendBorrowProposalWithdraw,
+    lendBorrowRepaymentCreate,
+    lendBorrowRepaymentConfirm,
+    lendBorrowRepaymentReject,
+    lendBorrowRepaymentLinkAccount,
+    lendBorrowIouLinkAccount,
+    lendBorrowIouForgive,
+    lendBorrowIouRemind,
+    lendBorrowIouMute,
+    lendBorrowIouNote,
+    lendBorrowGroupConversion,
+    lendBorrowPerson,
+    lendBorrowItems,
+    lendBorrowItemCreate,
+    lendBorrowItemGet,
+    lendBorrowItemUpdate,
+    lendBorrowItemAcknowledge,
+    lendBorrowItemReturn,
+    lendBorrowItemClose,
+    lendBorrowItemGiveAway,
+    lendBorrowItemNote,
+    lendBorrowIouDeclinedTransfer,
+    lendBorrowIouLinkCandidates,
+    lendBorrowItemPropose,
+    lendBorrowItemProposalAccept,
+    lendBorrowItemProposalReject,
+    lendBorrowItemProposalWithdraw,
+    giftRegisters,
+    giftRegisterGet,
+    giftRegisterUpdate,
+    giftCoEditorSet,
+    giftCoEditorRemove,
+    giftRegisterLeave,
+    giftCoEditorInvitationCancel,
+    giftInvitations,
+    giftInvitationAccept,
+    giftInvitationDecline,
+    giftFamilies,
+    giftFamilyCreate,
+    giftFamilyGet,
+    giftFamilyUpdate,
+    giftFamilyDelete,
+    giftFamilyArchive,
+    giftFamilyUnarchive,
+    giftEvents,
+    giftEventCreate,
+    giftEventGet,
+    giftEventUpdate,
+    giftEventDelete,
+    giftEventMarkGiven,
+    giftEnvelopes,
+    giftEnvelopeAdd,
+    giftEnvelopeCount,
+    giftEnvelopeDeposit,
+    giftsList,
+    giftCreate,
+    giftGet,
+    giftUpdate,
+    giftDelete,
+    giftVoid,
+    giftRestore,
+    giftSeasons,
+    giftSeasonCreate,
+    giftSeasonGet,
+    giftSeasonUpdate,
+    giftSeasonDelete,
+    giftSuggestion,
+    giftUpcoming,
+    giftExport,
+    kittiesMine,
+    kittiesHeld,
+    groupKitties,
+    groupKittyCreate,
+    kittyGet,
+    kittyUpdate,
+    kittyStart,
+    kittyAcceptHolding,
+    kittyDeclineHolding,
+    kittyStartSpending,
+    kittyCancel,
+    kittyApproveTreat,
+    kittyDeclineTreat,
+    kittyMovePosition,
+    kittyAddMember,
+    kittyHolderAccount,
+    kittyContributionCreate,
+    kittyContributionConfirm,
+    kittyContributionDispute,
+    kittyContributionVoid,
+    kittyTopUpPreview,
+    kittyTopUpCreate,
+    kittyCashCountCreate,
+    kittyHandoverCreate,
+    kittyHandoverAccept,
+    kittyHandoverDecline,
+    kittyHandoverCancel,
+    kittyClosePlan,
+    kittyClose,
+    kittySettlementReport,
+    kittySettlementConfirm,
+    kittySettlementDispute,
+    kittySettlementWaive,
+    kittySettlementMove,
+    groupSplitwiseImports,
+    groupSplitwiseImportCreate,
+    groupSplitwiseImportGet,
+    groupSplitwiseImportUpdate,
+    groupSplitwiseImportConfirm,
+    groupSplitwiseImportUndo,
+    groupSplitwiseImportDiscard,
+    ownedItems,
+    ownedItemCreate,
+    ownedItemInventory,
+    ownedItemInventoryExport,
+    ownedItemInventoryExportAccess,
+    ownedItemPrefill,
+    ownedItemRooms,
+    ownedItemSettings,
+    ownedItemSettingsUpdate,
+    ownedItemSummary,
+    ownedItemTrackPrompt,
+    ownedItemTrackPromptDismiss,
+    ownedItemGet,
+    ownedItemUpdate,
+    ownedItemRepair,
+    ownedItemBack,
+    ownedItemEnd,
+    ownedItemCoverageAdd,
+    ownedItemCoverageUpdate,
+    ownedItemCoverageRemove,
+    ownedItemDocumentAdd,
+    ownedItemDocumentRemove,
+    ownedItemScheduleAdd,
+    ownedItemScheduleUpdate,
+    ownedItemScheduleRemove,
+    ownedItemServiceAdd,
+    ownedItemServiceVoid,
+    ownedItemReadingAdd,
+    ownedItemCheckIn,
+    ownedItemUsageRemove,
+    ownedItemClaimOpen,
+    ownedItemClaimUpdate,
+    ownedItemClaimReplace,
+    ownedItemClaimPackCreate,
+    ownedItemClaimPackAccess,
+    investmentsPortfolio,
+    investmentsHoldings,
+    investmentsHoldingCreate,
+    investmentsCalculate,
+    investmentsHoldingGet,
+    investmentsHoldingUpdate,
+    investmentsHoldingArchive,
+    investmentsHoldingRestore,
+    investmentsHoldingClose,
+    investmentsHoldingMature,
+    investmentsFlowCreate,
+    investmentsFlowVoid,
+    investmentsValueCreate,
+    investmentsValueVoid,
+    investmentsLinkCandidates,
+    investmentsSipSuggestions,
+    investmentsSettings,
+    investmentsSettingsUpdate,
+    netWorthTimeline,
+    netWorthBreakdown,
+    forecastGet,
+    forecastWhatIf,
+    forecastSafeToSpend,
+    forecastPlannedList,
+    forecastPlannedCreate,
+    forecastPlannedGet,
+    forecastPlannedUpdate,
+    forecastPlannedDone,
+    forecastPlannedReopen,
+    forecastPlannedRemove,
+    forecastPlannedLinkCandidates,
+    forecastSettings,
+    forecastSettingsUpdate,
+    insuranceOverview,
+    insuranceSummary,
+    insuranceCoverTargetSet,
+    insurancePolicies,
+    insurancePolicyCreate,
+    insurancePolicyGet,
+    insurancePolicyUpdate,
+    insurancePolicyDelete,
+    insurancePolicyReinstate,
+    insurancePolicyEnd,
+    insurancePolicyReopen,
+    insurancePolicyRenew,
+    insurancePremiumPay,
+    insurancePremiumRemove,
+    insurancePremiumCandidates,
+    insuranceDocumentAttach,
+    insuranceDocumentDetach,
+    insuranceClaimCreate,
+    insuranceClaimUpdate,
+    insuranceClaimDelete,
+    insuranceClaimDocumentAttach,
+    insuranceClaimDocumentDetach,
+    insuranceSettings,
+    insuranceSettingsUpdate,
+    healthCheck,
+    healthCheckSummary,
+    healthCheckMeasureHistory,
+    healthCheckSnapshots,
+    healthCheckSnapshotCreate,
+    healthCheckSnapshotGet,
+    healthCheckSettings,
+    healthCheckSettingsUpdate,
+    weeklyReview,
+    weeklyReviewSummary,
+    weeklyReviewTaskSkip,
+    weeklyReviewTaskUnskip,
+    weeklyReviewFinish,
+    weeklyReviewHistory,
+    weeklyReviewRecord,
+    weeklyReviewNoteUpdate,
+    weeklyReviewSettings,
+    weeklyReviewSettingsUpdate,
+    shoppingLists,
+    shoppingListCreate,
+    shoppingSuggestions,
+    shoppingListGet,
+    shoppingListUpdate,
+    shoppingListDelete,
+    shoppingListStart,
+    shoppingListReopen,
+    shoppingListArchive,
+    shoppingListRestore,
+    shoppingListFinish,
+    shoppingItemCreate,
+    shoppingItemUpdate,
+    shoppingItemDelete,
+    shoppingItemTick,
+    shoppingMemberAdd,
+    shoppingMemberRemove,
+    shoppingGroupShare,
+    shoppingGroupUnshare,
+    priceBookProducts,
+    priceBookProductCreate,
+    priceBookProductGet,
+    priceBookProductUpdate,
+    priceBookProductArchive,
+    priceBookProductRestore,
+    priceBookPointsList,
+    priceBookPointCreate,
+    priceBookFuelFillCreate,
+    priceBookPointUpdate,
+    priceBookPointDelete,
+    priceBookReceiptSuggestions,
+    priceBookReceiptPoints,
+    priceBookInflation,
+    priceBookBenchmarkSet,
+    priceBookBenchmarkDelete,
+    priceBookSnapshots,
+    priceBookSnapshotCreate,
+    priceBookSettings,
+    priceBookSettingsUpdate,
+    priceBookVehicles,
+    priceBookVehicleFuel,
+    moneyMapGet,
+    moneyMapStart,
+    moneyMapSection,
+    moneyMapSectionUpdate,
+    moneyMapLetter,
+    moneyMapLetterUpdate,
+    moneyMapReview,
+    moneyMapCheckIn,
+    moneyMapSources,
+    moneyMapEntryCreate,
+    moneyMapEntryUpdate,
+    moneyMapEntryDelete,
+    moneyMapReleaseSettings,
+    moneyMapContactCreate,
+    moneyMapContactUpdate,
+    moneyMapContactRemove,
+    moneyMapContactPreview,
+    moneyMapContactShare,
+    moneyMapContactUnshare,
+    moneyMapRequestDeny,
+    moneyMapRevoke,
+    moneyMapAccessLog,
+    moneyMapTrusted,
+    moneyMapTrustedAccept,
+    moneyMapTrustedDecline,
+    moneyMapTrustedRequest,
+    moneyMapSnapshot,
+    moneyMapSnapshotPdf,
+    loansList,
+    loansCreate,
+    loansSummary,
+    loansPreview,
+    loansPlanner,
+    loansPlannerSimulate,
+    loansPlannerPreset,
+    loansLenderParse,
+    loansGet,
+    loansUpdate,
+    loansArchive,
+    loansUnarchive,
+    loansSchedule,
+    loansWhatIf,
+    loansEventCreate,
+    loansEventConfirm,
+    loansEventVoid,
+    loansTimeline,
+    loansFinancialYears,
+    loansSuggestions,
+    loansLinksCreate,
+    loansLinkRemove,
+    loansLenderReplace,
+    loansUseFormula,
+    cardsList,
+    cardsManage,
+    cardsSummary,
+    cardsGet,
+    cardsUpdate,
+    cardsArchive,
+    cardsUnarchive,
+    cardsCycle,
+    cardsStatementRecord,
+    cardsStatementUpdate,
+    cardsStatementVoid,
+    cardsStatementHistory,
+    cardsFeeRecord,
+    cardsFeeRemove,
+    cardsEmiCreate,
+    claimsSettings,
+    claimsSettingsUpdate,
+    claimsPayers,
+    claimsPayersCreate,
+    claimsPayersUpdate,
+    claimsReimbursables,
+    claimsReimbursablesMark,
+    claimsReimbursablesUnmark,
+    claimsSummary,
+    claimsList,
+    claimsCreate,
+    claimsGet,
+    claimsUpdate,
+    claimsItemsAdd,
+    claimsItemsRemove,
+    claimsSubmit,
+    claimsApprove,
+    claimsPaymentCandidates,
+    claimsPaymentsCreate,
+    claimsPaymentsRemove,
+    claimsClose,
+    claimsCancel,
+    claimsPacksCreate,
+    claimsPacksAccess,
+    taxSaverYears,
+    taxSaverYearGet,
+    taxSaverYearUpdate,
+    taxSaverYearLock,
+    taxSaverYearUnlock,
+    taxSaverSourceDecide,
+    taxSaverEntriesList,
+    taxSaverEntriesCreate,
+    taxSaverEntryGet,
+    taxSaverEntryUpdate,
+    taxSaverEntryRemove,
+    taxSaverProofAttach,
+    taxSaverProofDetach,
+    taxSaverRentReceipts,
+    taxSaverProofPack,
+    taxSaverDocuments,
+    taxSaverDocumentAccess,
+    taxSaverSummary,
+    taxSaverSettings,
+    taxSaverSettingsUpdate,
+    yearReviewOverview,
+    yearReviewRecap,
+    yearReviewSettingsUpdate,
+    quickAddFavourites,
+    quickAddTemplates,
+    quickAddTemplateCreate,
+    quickAddTemplateFromTransaction,
+    quickAddTemplateGet,
+    quickAddTemplateUpdate,
+    quickAddTemplateDelete,
+    quickAddTemplateUse,
+    quickAddPinsSet,
+    quickAddTemplatePin,
+    quickAddTemplateUnpin,
+    quickAddSuggestionDismiss,
   ];
 }

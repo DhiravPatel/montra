@@ -306,7 +306,7 @@ func TestAICategorizeReceiptsPDFAndInsights(t *testing.T) {
 	rd := c.Do(t, http.MethodGet, "/receipts/"+rc["id"].(string), nil).Expect(t, http.StatusOK).Data()
 	ex := rd["current"].(map[string]any)
 	if rd["status"] != "needs_review" || ex["merchant_name"] != "Cafe Blue" || ex["total"].(map[string]any)["amount"] != "1420.00" ||
-		strings.Contains(fmt.Sprint(ex), "4111") {
+		cardNumber.MatchString(fmt.Sprint(ex)) {
 		t.Fatalf("receipt extraction = %v", rd)
 	}
 	// Withdrawing the receipt consent stops anything from being sent, even
@@ -336,11 +336,16 @@ func TestAICategorizeReceiptsPDFAndInsights(t *testing.T) {
 			{"date":"` + today.AddDate(0, 0, -1).Format(day) + `","description":"Salary","amount":"50000","balance":""},
 			{"date":"not a date","description":"junk","amount":"x","balance":""}],"warnings":[]}`, nil
 	}
+	// This PDF has no readable text layer (no cross-reference table), so the
+	// text path fails; without the per-import opt-in nothing is sent to AI.
 	pdf := []byte("%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n")
 	pf := uploadFile(t, c, "statement_import", "statement.pdf", "application/pdf", pdf)
-	if b := c.Do(t, http.MethodPost, "/imports", map[string]any{"account_id": acct, "file_id": pf}, "Idempotency-Key", key()).
-		Expect(t, http.StatusCreated).Data(); b["error_code"] != "pdf_needs_ai" {
-		t.Fatalf("pdf without opt-in = %v", b)
+	noOpt := c.Do(t, http.MethodPost, "/imports", map[string]any{"account_id": acct, "file_id": pf}, "Idempotency-Key", key()).
+		Expect(t, http.StatusCreated).Data()
+	s.RunJobs(t)
+	if b := c.Do(t, http.MethodGet, "/imports/"+noOpt["id"].(string), nil).Expect(t, http.StatusOK).Data(); b["status"] != "failed" ||
+		b["error_code"] != "malformed" || fake.calls["statement"] != 0 {
+		t.Fatalf("pdf without opt-in = %v calls %d", b, fake.calls["statement"])
 	}
 	b := c.Do(t, http.MethodPost, "/imports", map[string]any{"account_id": acct, "file_id": pf, "allow_ai_extraction": true},
 		"Idempotency-Key", key()).Expect(t, http.StatusCreated).Data()
@@ -495,3 +500,7 @@ func TestInsightRulesThresholdsRefundsCurrenciesAndIncome(t *testing.T) {
 		t.Fatalf("insight after the snooze = %v", l)
 	}
 }
+
+// cardNumber matches the test card number however it is spaced, but not a
+// random UUID that happens to contain "4111".
+var cardNumber = regexp.MustCompile(`4111[ -]?1111`)

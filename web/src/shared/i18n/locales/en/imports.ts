@@ -85,17 +85,17 @@ const messages = {
   'imports.account.currencyHelp': 'Rows are imported in {currency}, the account’s currency.',
   'imports.file.title': 'Upload the statement',
   'imports.file.description':
-    'Download the statement from your bank’s website or app as CSV, Excel (XLSX) or OFX/QFX, then choose the file.',
+    'Download the statement from your bank’s website or app as CSV, Excel (XLSX), OFX/QFX or PDF, then choose the file.',
   'imports.file.account': 'Account: {name} ({currency})',
   'imports.file.changeAccount': 'Change',
   'imports.file.label': 'Statement file',
-  'imports.file.help': 'CSV, XLSX, OFX or QFX, up to {max} MB.',
-  'imports.file.noPdf':
-    'PDF statements can’t be imported, because reading them needs AI, which Montra doesn’t use here. Download CSV, Excel or OFX from your bank instead.',
+  'imports.file.help': 'CSV, XLSX, OFX, QFX or a text-based PDF, up to {max} MB.',
+  'imports.file.pdfHint':
+    'PDF statements downloaded from net banking work: Montra reads the text in the PDF itself, without AI. Scanned or photographed PDFs have no text and can’t be read; nor can password-protected PDFs.',
   'imports.file.privacy': 'The file is stored privately and used only for this import.',
   'imports.file.required': 'Choose a statement file.',
-  'imports.file.pdf': 'PDF statements can’t be imported. Choose a CSV, XLSX or OFX file.',
-  'imports.file.type': 'This file type can’t be imported. Choose a CSV, XLSX, OFX or QFX file.',
+  'imports.file.type':
+    'This file type can’t be imported. Choose a CSV, XLSX, OFX, QFX or PDF file.',
   'imports.file.empty': 'This file is empty.',
   'imports.file.tooLarge': 'This file is larger than {max} MB. Export a shorter period.',
   'imports.file.submit': 'Upload and read',
@@ -114,9 +114,19 @@ const messages = {
     'The file couldn’t be read. Check that it’s a statement export and try again.',
   'imports.failed.tryAnother': 'Choose another file',
   'imports.batchReason.unsupported_format':
-    'This file type can’t be imported. Use a CSV, XLSX or OFX/QFX statement.',
-  'imports.batchReason.pdf':
-    'PDF statements can’t be read here. Download a CSV, XLSX or OFX statement from your bank instead.',
+    'This file type can’t be imported. Use a CSV, XLSX, OFX/QFX or text-based PDF statement.',
+  'imports.batchReason.pdf_no_text_layer':
+    'This PDF has no text layer (it’s a scanned image), so its rows can’t be read. Download a text-based statement from your bank’s net banking, or export CSV or XLSX.',
+  'imports.batchReason.pdf_encrypted':
+    'This PDF is password-protected. Montra doesn’t take PDF passwords: save an unprotected copy from a PDF viewer, or download the statement without a password from net banking.',
+  'imports.batchReason.pdf_table_not_found':
+    'No transaction table was found in the PDF’s text: the column headings (date, description, withdrawal or debit, deposit or credit, balance) weren’t recognised. Export CSV or XLSX from your bank instead.',
+  'imports.batchReason.pdf_too_many_pages':
+    'The PDF has too many pages. Export a shorter period (statements of up to 60 pages are read).',
+  'imports.batchReason.pdf_needs_ai':
+    'The PDF’s text couldn’t be read, and AI reading is off, so nothing left Montra. Download a text-based statement or CSV/XLSX from your bank.',
+  'imports.batchReason.pdf_unreadable':
+    'This PDF couldn’t be read reliably. Download a CSV, XLSX or OFX statement from your bank instead.',
   'imports.batchReason.empty': 'The file has no rows to import.',
   'imports.batchReason.too_large': 'The file is too large to read. Export a shorter period.',
   'imports.batchReason.too_many_rows': 'The file has too many rows. Export a shorter period.',
@@ -171,6 +181,21 @@ const messages = {
   'imports.note.unknownDateFormat': 'The date format wasn’t recognized. Choose it below.',
   'imports.note.ambiguousDates':
     'Dates could be day-first or month-first. Day-first ({format}) was assumed; change it if that’s wrong.',
+  'imports.note.pdfTextLayer':
+    'Read from the text in the PDF itself, without AI. Check every date and amount before confirming.',
+  'imports.note.pdfReadByAi':
+    'Read by AI because the PDF’s text couldn’t be read. Check every row, date and amount before confirming.',
+  'imports.note.pdfTableDetected': 'The transaction table was recognised by its column headings.',
+  'imports.note.pdfRowsJoined': {
+    one: '{count} wrapped line was joined onto the row above; check long descriptions.',
+    other: '{count} wrapped lines were joined onto the rows above; check long descriptions.',
+  },
+  'imports.note.pdfBalanceSign':
+    'Amounts carry no Dr/Cr marks, so money out was worked out from the running balance. Check rows the balance couldn’t confirm.',
+  'imports.note.pdfCreditSuffix':
+    'Amounts marked Cr were treated as money in and all other amounts as money out.',
+  'imports.readPath.text': 'Read from the PDF’s text, without AI.',
+  'imports.readPath.ai': 'Read from the PDF by AI, as you allowed.',
   'imports.mapping.title': 'Check the columns',
   'imports.mapping.description':
     'Tell Montra which column holds what. Compare with the first rows of your file below.',

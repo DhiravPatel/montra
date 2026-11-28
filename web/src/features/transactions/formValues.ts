@@ -26,11 +26,16 @@ export interface TransactionFormValues {
   originalCurrency: string;
 }
 
+/** The Cash Drawer envelope a new cash expense is paid from (POST /transactions). */
+export type CashEnvelopeChoice = NonNullable<TransactionInput['cash_envelope']>;
+
 /** Canonical amounts after validation. */
 export interface TransactionFormResult {
   values: TransactionFormValues;
   amount: string;
   originalAmount: string | null;
+  /** New expense on your own cash account with envelopes: the one chosen (as shown). */
+  cashEnvelope?: CashEnvelopeChoice;
 }
 
 /**
@@ -44,6 +49,8 @@ export const METADATA_ONLY_TYPES: ReadonlySet<TransactionType> = new Set([
   'adjustment',
   'group_expense',
   'settlement',
+  'lending_transfer',
+  'kitty_transfer',
 ]);
 
 export function isEntryStatus(value: string): value is EntryStatus {
@@ -121,6 +128,7 @@ export function toTransactionInput(result: TransactionFormResult): TransactionIn
     body.original_amount = result.originalAmount;
     body.original_currency = values.originalCurrency;
   }
+  if (result.cashEnvelope && values.type === 'expense') body.cash_envelope = result.cashEnvelope;
   return body;
 }
 

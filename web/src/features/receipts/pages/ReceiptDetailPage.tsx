@@ -14,12 +14,13 @@ import { Skeleton } from '@/shared/components/Skeleton';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { TextLink } from '@/shared/components/TextLink';
 import { useToast } from '@/shared/components/toast/ToastContext';
-import { paths, receiptPath } from '@/shared/config/paths';
+import { paths, receiptPath, withQuery } from '@/shared/config/paths';
 import { invalidateFinance } from '@/shared/finance/keys';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useI18n } from '@/shared/i18n/I18nContext';
 import { receiptsApi, useReceipt } from '../api';
 import { MatchTransactionDialog } from '../components/MatchTransactionDialog';
+import { PriceBookCard } from '../components/PriceBookCard';
 import { ReceiptHistoryCard } from '../components/ReceiptHistoryCard';
 import { ReceiptLinkCard } from '../components/ReceiptLinkCard';
 import { ReceiptPreview } from '../components/ReceiptPreview';
@@ -220,6 +221,17 @@ export function ReceiptDetailPage() {
       <PageHeader
         title={reviewed?.merchant_name ?? t('receipts.detail.title')}
         description={summary.join(' · ')}
+        actions={
+          receipt.status !== 'discarded' ? (
+            <ButtonLink
+              to={withQuery(paths.thingsIOwnNew, { receipt_id: receipt.id })}
+              variant="secondary"
+            >
+              <Icon name="package" className="size-4" />
+              {t('receipts.detail.trackItem')}
+            </ButtonLink>
+          ) : undefined
+        }
       />
       <div className="mb-6 flex flex-wrap gap-2">
         <ReceiptStatusBadge status={receipt.status} />
@@ -279,6 +291,9 @@ export function ReceiptDetailPage() {
               <LockedDetails receipt={receipt} />
             )}
           </Card>
+          {receipt.status === 'reviewed' || receipt.status === 'matched' ? (
+            <PriceBookCard receiptId={receipt.id} />
+          ) : null}
         </div>
         <div className="space-y-6">
           <ReceiptLinkCard

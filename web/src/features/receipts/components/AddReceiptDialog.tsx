@@ -464,10 +464,10 @@ function AddReceiptForm({
 
       {files.length > 0 ? (
         <section aria-labelledby={`${helpId}-files`} className="space-y-2">
-          <h3 id={`${helpId}-files`} className="text-sm font-semibold text-fg">
+          <h3 id={`${helpId}-files`} className="text-sm font-bold text-fg">
             {t('receipts.add.files', { count: files.length })}
           </h3>
-          <ol className="divide-y divide-line rounded-lg border border-line px-3">
+          <ol className="divide-y divide-line border-y border-line">
             {files.map((item, index) => {
               const label = item.file.name;
               const status = t(stateLabel[item.state]);
@@ -489,7 +489,7 @@ function AddReceiptForm({
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="break-all text-sm font-medium text-fg">
+                    <p className="break-all text-sm font-semibold text-fg">
                       {mode === 'pages' && files.length > 1
                         ? t('receipts.add.pageName', { page: index + 1, name: label })
                         : label}

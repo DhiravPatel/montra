@@ -18,15 +18,21 @@ import 'package:montra_mobile/features/receipts/domain/receipt_display.dart';
 /// pages of one receipt (in order) or separate receipts, created for manual
 /// entry. Nothing is read automatically.
 class ReceiptsScreen extends ConsumerStatefulWidget {
-  /// Creates the screen.
-  const ReceiptsScreen({super.key});
+  /// Creates the screen; [status] (a link's `status`, e.g.
+  /// `needs_review` from the Weekly Review) is the first filter shown.
+  const ReceiptsScreen({this.status = '', super.key});
+
+  /// The status filter to start with (`''`: every status but discarded).
+  final String status;
 
   @override
   ConsumerState<ReceiptsScreen> createState() => _ReceiptsScreenState();
 }
 
 class _ReceiptsScreenState extends ConsumerState<ReceiptsScreen> {
-  String _filter = '';
+  late String _filter = receiptFilters.contains(widget.status)
+      ? widget.status
+      : '';
 
   Future<void> _refresh() async {
     ref.invalidate(receiptsProvider(_filter));

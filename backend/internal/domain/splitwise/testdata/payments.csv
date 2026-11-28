@@ -1,0 +1,9 @@
+﻿Date,Description,Category,Cost,Currency,Asha Rao,Bilal Khan,Chen Wei
+
+2026-03-01,Asha R. paid Bilal K.,Payment,500.00,INR,500.00,-500.00,0.00
+2026-03-02,Bilal K. paid Asha R.,Payment,200.00,INR,-200.00,200.00,0.00
+2026-03-03,Chen W. paid Asha R.,Payment,75.25,INR,-75.25,0.00,75.25
+2026-03-04,Dinner,Dining out,300.00,INR,200.00,-100.00,-100.00
+2026-03-05,Asha R. paid Chen W.,Payment,"1,000.00",INR,"1,000.00",0.00,"-1,000.00"
+
+2026-11-19,Total balance, , ,INR,1424.75,-400.00,-1024.75

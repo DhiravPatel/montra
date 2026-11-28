@@ -34,12 +34,13 @@ func (s *Service) Routes(api huma.API) {
 	httpx.Protected(api, httpx.Op("insights-list", http.MethodGet, "/insights",
 		"Unusual activity and savings opportunities with their evidence (active by default; warnings first, then newest first)", tag),
 		func(ctx context.Context, in *struct {
-			All    bool   `query:"all" doc:"Include dismissed, expected, resolved and muted"`
-			Kind   string `query:"kind" enum:"anomaly,savings,summary,forecast,budget,subscription,recurring,"`
-			Cursor string `query:"cursor" maxLength:"512"`
-			Limit  int    `query:"limit" minimum:"1" maximum:"200" default:"50"`
+			All     bool   `query:"all" doc:"Include dismissed, expected, resolved and muted"`
+			Kind    string `query:"kind" enum:"anomaly,savings,summary,forecast,budget,subscription,recurring,"`
+			Subtype string `query:"subtype" maxLength:"60" pattern:"^[a-z_]*$" doc:"Only insights of this subtype, for example possible_duplicate"`
+			Cursor  string `query:"cursor" maxLength:"512"`
+			Limit   int    `query:"limit" minimum:"1" maximum:"200" default:"50"`
 		}) (*httpx.Response[[]InsightDTO], error) {
-			l, next, err := s.List(ctx, in.All, in.Kind, in.Cursor, in.Limit)
+			l, next, err := s.List(ctx, in.All, in.Kind, in.Subtype, in.Cursor, in.Limit)
 			if err != nil {
 				return nil, err
 			}

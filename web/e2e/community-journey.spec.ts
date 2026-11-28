@@ -347,10 +347,18 @@ test('a community challenge: join privately, check in, then opt in to the leader
   // B finds it among challenges open to join and joins with sharing left off.
   await navigateTo(peer, 'Challenges');
   await expect(pageHeading(peer, 'Challenges')).toBeVisible();
-  await peer
-    .getByRole('region', { name: 'Open to join' })
-    .getByRole('link', { name: title })
-    .click();
+  // The list pages (soonest ending first); on a long-lived dev database earlier
+  // runs' challenges fill the first pages, so load more like a person would.
+  const open = peer.getByRole('region', { name: 'Open to join' });
+  const link = open.getByRole('link', { name: title });
+  const more = peer.getByRole('button', { name: 'Load more challenges' });
+  await expect(link.or(more).first()).toBeVisible(); // the first page has loaded
+  for (let round = 0; round < 20 && !(await link.isVisible()); round += 1) {
+    const shown = await open.getByRole('link').count();
+    await more.click();
+    await expect.poll(() => open.getByRole('link').count()).toBeGreaterThan(shown);
+  }
+  await link.click();
   await expect(pageHeading(peer, title)).toBeVisible();
   await expect(
     peer.getByText(

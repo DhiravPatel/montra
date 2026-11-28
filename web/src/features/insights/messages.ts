@@ -14,8 +14,16 @@ import type { Insight } from './types';
  * title and body from the server are shown unchanged.
  */
 
-type ParamType =
-  'money' | 'text' | 'count' | 'decimal' | 'signedDecimal' | 'date' | 'month' | 'frequency';
+export type ParamType =
+  | 'money'
+  | 'text'
+  | 'count'
+  | 'decimal'
+  | 'signedDecimal'
+  | 'date'
+  | 'month'
+  | 'frequency'
+  | 'priceUnit';
 
 interface MessagePart {
   key: MessageKey;
@@ -205,6 +213,122 @@ const SPECS: Readonly<Record<string, MessageSpec>> = {
       },
     },
   },
+  overlapping_subscriptions: {
+    title: {
+      key: 'insights.message.overlapping_subscriptions.title',
+      params: { count: 'count', category_name: 'text' },
+    },
+    body: {
+      key: 'insights.message.overlapping_subscriptions.body',
+      params: {
+        count: 'count',
+        category_name: 'text',
+        monthly_total: 'money',
+        cheapest_name: 'text',
+        monthly: 'money',
+        twelve_months: 'money',
+      },
+    },
+  },
+  category_above_median: {
+    title: {
+      key: 'insights.message.category_above_median.title',
+      params: { category_name: 'text' },
+    },
+    body: {
+      key: 'insights.message.category_above_median.body',
+      params: {
+        month: 'month',
+        month_total: 'money',
+        category_name: 'text',
+        percent: 'decimal',
+        usual_month: 'money',
+        months_compared: 'count',
+        monthly: 'money',
+        twelve_months: 'money',
+      },
+    },
+  },
+  recurring_bill_increase: {
+    title: { key: 'insights.message.recurring_bill_increase.title', params: { name: 'text' } },
+    body: {
+      key: 'insights.message.recurring_bill_increase.body',
+      params: {
+        name: 'text',
+        amount: 'money',
+        local_date: 'date',
+        previous_amount: 'money',
+        previous_date: 'date',
+        percent: 'decimal',
+        monthly: 'money',
+        twelve_months: 'money',
+      },
+    },
+  },
+  price_above_usual: {
+    title: {
+      key: 'insights.message.price_above_usual.title',
+      params: { product_name: 'text' },
+    },
+    body: {
+      key: 'insights.message.price_above_usual.body',
+      params: {
+        usual: 'money',
+        unit: 'priceUnit',
+        product_name: 'text',
+        local_date: 'date',
+        store: 'text',
+        per_unit: 'money',
+        percent: 'decimal',
+        basis_count: 'count',
+        threshold_pct: 'count',
+      },
+    },
+    bodyFallback: {
+      key: 'insights.message.price_above_usual.bodyNoStore',
+      params: {
+        usual: 'money',
+        unit: 'priceUnit',
+        product_name: 'text',
+        local_date: 'date',
+        per_unit: 'money',
+        percent: 'decimal',
+        basis_count: 'count',
+        threshold_pct: 'count',
+      },
+    },
+  },
+  fees_paid: {
+    title: {
+      key: 'insights.message.fees_paid.title',
+      params: { total: 'money', category_name: 'text', months_compared: 'count' },
+    },
+    body: {
+      key: 'insights.message.fees_paid.body',
+      params: {
+        count: 'count',
+        category_name: 'text',
+        total: 'money',
+        months_compared: 'count',
+        monthly: 'money',
+        twelve_months: 'money',
+      },
+    },
+  },
+};
+
+/** My Price Book units ("kg", "L", "visit"…), named in the interface language. */
+const priceUnitLabel: Readonly<Record<string, MessageKey>> = {
+  kg: 'insights.priceUnit.kg',
+  g: 'insights.priceUnit.g',
+  L: 'insights.priceUnit.L',
+  ml: 'insights.priceUnit.ml',
+  piece: 'insights.priceUnit.piece',
+  pack: 'insights.priceUnit.pack',
+  km: 'insights.priceUnit.km',
+  hour: 'insights.priceUnit.hour',
+  visit: 'insights.priceUnit.visit',
+  month: 'insights.priceUnit.month',
 };
 
 const frequencyLabel: Readonly<Record<string, MessageKey>> = {
@@ -239,13 +363,17 @@ function decimalOf(raw: unknown): number | null {
   return null;
 }
 
-interface Context {
+export interface Context {
   t: Translate;
   locale: string;
 }
 
 /** One placeholder value in the interface language; null when the param is unusable. */
-function readParam(raw: unknown, type: ParamType, { t, locale }: Context): string | number | null {
+export function readParam(
+  raw: unknown,
+  type: ParamType,
+  { t, locale }: Context,
+): string | number | null {
   switch (type) {
     case 'money': {
       const value = readMoney(raw) ?? parseMoneyText(raw);
@@ -275,6 +403,10 @@ function readParam(raw: unknown, type: ParamType, { t, locale }: Context): strin
       return typeof raw === 'string' ? formatMonth(raw, locale) : null;
     case 'frequency': {
       const key = typeof raw === 'string' ? frequencyLabel[raw] : undefined;
+      return key ? t(key) : null;
+    }
+    case 'priceUnit': {
+      const key = typeof raw === 'string' ? priceUnitLabel[raw] : undefined;
       return key ? t(key) : null;
     }
   }

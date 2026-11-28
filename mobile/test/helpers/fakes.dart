@@ -101,6 +101,8 @@ Map<String, Object?> userJson({
   'timezone': 'Asia/Kolkata',
   'base_currency': 'INR',
   'mfa_enabled': mfaEnabled,
+  'has_password': true,
+  'passkey_count': 0,
   'onboarding_completed': onboardingCompleted,
   'platform_role': 'user',
   'created_at': '2026-11-01T08:00:00Z',

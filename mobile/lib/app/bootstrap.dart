@@ -4,12 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:montra_mobile/app/theme/theme_mode_controller.dart';
 import 'package:montra_mobile/core/config/app_config.dart';
+import 'package:montra_mobile/core/push/firebase_push_messaging.dart';
+import 'package:montra_mobile/core/push/push_messaging.dart';
 import 'package:montra_mobile/core/storage/preferences_store.dart';
 import 'package:montra_mobile/core/storage/secure_store.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// Startup work that must finish before the first frame: configuration,
-/// app version, device model and stored preferences.
+/// app version, device model, stored preferences and which push plugin the
+/// build uses (the Firebase one only with `--dart-define=PUSH_ENABLED=true`;
+/// `PushService.start()` then still refuses the placeholder project).
 abstract final class Bootstrap {
   /// Loads everything and returns the provider overrides for the app.
   ///
@@ -45,6 +49,11 @@ abstract final class Bootstrap {
       preferencesStoreProvider.overrideWithValue(preferences),
       secureStoreProvider.overrideWithValue(secureStore),
       initialThemeModeProvider.overrideWithValue(themeMode),
+      pushMessagingProvider.overrideWithValue(
+        PushBuild.enabled
+            ? FirebasePushMessaging()
+            : const UnavailablePushMessaging(),
+      ),
     ];
   }
 

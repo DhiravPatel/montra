@@ -62,6 +62,15 @@ final FutureProvider<MeDto> myProfileProvider =
       return ref.read(socialApiProvider).me();
     });
 
+/// The user's contact discovery state (`GET /social/contacts/discovery`):
+/// availability, consent, phone number and which identifiers can match.
+/// Reading it also refreshes the user's own stored hashes server-side.
+final FutureProvider<ContactDiscoveryDto> contactDiscoveryProvider =
+    FutureProvider.autoDispose<ContactDiscoveryDto>((Ref ref) {
+      ref.watch(currentUserIdProvider);
+      return ref.read(socialApiProvider).contactDiscovery();
+    });
+
 /// People the user blocked, newest first, page by page.
 final AsyncNotifierProvider<BlocksController, PagedList<BlockDto>>
 blocksProvider =

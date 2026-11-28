@@ -90,7 +90,7 @@ export function AppealsSection({ community }: { community: Community }) {
           const mineAction = moderatorOf.get(appeal.action_id) === user.id && !isStaff(user);
           return (
             <li key={appeal.id} className="space-y-3 py-4 first:pt-0 last:pb-0">
-              <p className="font-medium text-fg">
+              <p className="font-semibold text-fg">
                 {t('communities.mod.appeals.against', { what })}
               </p>
               <p className="text-sm text-fg-muted">
@@ -117,7 +117,7 @@ export function AppealsSection({ community }: { community: Community }) {
                   {t('communities.mod.log.reason', { reason: action.reason })}
                 </p>
               ) : null}
-              <blockquote className="border-s-4 border-line ps-3">
+              <blockquote className="rounded-lg bg-surface-muted px-4 py-3">
                 <p className="text-sm font-medium text-fg-muted">
                   {t('communities.mod.appeals.statement')}
                 </p>

@@ -37,7 +37,7 @@ export function SplitFields({ people, total, context, methods, onMethodChange }:
 
   return (
     <fieldset className="space-y-4" aria-describedby={sectionError ? errorId : undefined}>
-      <legend className="mb-1 text-base font-semibold text-fg">
+      <legend className="mb-3 text-base font-bold tracking-tight text-fg">
         {t('groupMoney.form.split.legend')}
       </legend>
       <Controller
@@ -61,7 +61,7 @@ export function SplitFields({ people, total, context, methods, onMethodChange }:
         <ItemsFields people={people} total={total} context={context} />
       ) : (
         <>
-          <ul className="divide-y divide-line rounded-lg border border-line px-4">
+          <ul className="divide-y divide-line rounded-lg bg-surface-muted px-4 py-1">
             {participants.map((row, index) => {
               const member = people.active.find((item) => item.user_id === row.userId);
               const name = member ? people.optionLabel(member) : people.name(row.userId);

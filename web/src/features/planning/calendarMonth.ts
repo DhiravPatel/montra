@@ -1,5 +1,20 @@
 import type { CalendarItem } from '@/shared/finance/types';
-import { billPath, goalPath, recurringPath, subscriptionPath } from '@/shared/config/paths';
+import {
+  billPath,
+  cardPath,
+  goalPath,
+  iouPath,
+  giftEventPath,
+  holdingPath,
+  itemLoanPath,
+  loanPath,
+  ownedItemPath,
+  paths,
+  policyPath,
+  recurringPath,
+  subscriptionPath,
+  thinkTwiceItemPath,
+} from '@/shared/config/paths';
 
 /*
  * Month arithmetic for the planning calendar on "YYYY-MM" strings (calendar
@@ -84,6 +99,29 @@ export function calendarItemPath(item: CalendarItem): string | null {
       return subscriptionPath(item.entity_id);
     case 'goal':
       return goalPath(item.entity_id);
+    case 'wishlist_item':
+      return thinkTwiceItemPath(item.entity_id);
+    case 'iou':
+      return iouPath(item.entity_id);
+    case 'item_loan':
+      return itemLoanPath(item.entity_id);
+    case 'gift_event':
+      return giftEventPath(item.entity_id);
+    case 'owned_item':
+      return ownedItemPath(item.entity_id);
+    case 'money_map':
+      return paths.moneyMap;
+    case 'holding':
+      return holdingPath(item.entity_id);
+    case 'loan':
+      return loanPath(item.entity_id);
+    case 'credit_card':
+      return cardPath(item.entity_id);
+    case 'insurance_policy':
+      return policyPath(item.entity_id);
+    case 'account':
+      // Low balance ahead (Cash-flow Forecast): the forecast shows the projected days.
+      return paths.forecast;
     case 'group_recurring_expense':
       return null;
   }

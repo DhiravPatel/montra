@@ -7,42 +7,60 @@
 import accountMessages from './account';
 import accountsMessages from './accounts';
 import adminJobsMessages from './adminJobs';
+import adminProductAnalyticsMessages from './adminProductAnalytics';
 import adminUsageMessages from './adminUsage';
 import analyticsMessages from './analytics';
 import authMessages from './auth';
+import automationMessages from './automation';
 import billsMessages from './bills';
 import budgetsMessages from './budgets';
 import calendarMessages from './calendar';
+import cashCounterMessages from './cashCounter';
+import cashDrawerMessages from './cashDrawer';
 import categoriesMessages from './categories';
 import categoryRulesMessages from './categoryRules';
 import challengesMessages from './challenges';
 import chartsMessages from './charts';
+import claimsMessages from './claims';
 import communitiesMessages from './communities';
 import coreMessages from './core';
+import creditCardsMessages from './creditCards';
 import currencyMessages from './currency';
 import dashboardMessages from './dashboard';
 import financeMessages from './finance';
+import forecastMessages from './forecast';
 import fxMessages from './fx';
+import giftsMessages from './gifts';
 import goalsMessages from './goals';
 import groupMoneyMessages from './groupMoney';
 import groupNavMessages from './groupNav';
 import groupsMessages from './groups';
+import healthCheckMessages from './healthCheck';
 import helpContentMessages from './helpContent';
 import helpGuidesMessages from './helpGuides';
 import importsMessages from './imports';
 import insightsMessages from './insights';
+import insuranceMessages from './insurance';
 import integrationsMessages from './integrations';
+import investmentsMessages from './investments';
+import kittyMessages from './kitty';
+import landingMessages from './landing';
+import lendBorrowMessages from './lendBorrow';
+import loansMessages from './loans';
 import merchantsMessages from './merchants';
 import moderationMessages from './moderation';
+import moneyMapMessages from './moneyMap';
 import notificationsMessages from './notifications';
 import onboardingMessages from './onboarding';
 import organizeMessages from './organize';
 import paymentMethodsMessages from './paymentMethods';
 import pickerMessages from './picker';
 import planningMessages from './planning';
+import priceBookMessages from './priceBook';
 import privacyMessages from './privacy';
 import privacySettingsMessages from './privacySettings';
 import profileSettingsMessages from './profileSettings';
+import quickAddMessages from './quickAdd';
 import reauthMessages from './reauth';
 import receiptsMessages from './receipts';
 import reconciliationMessages from './reconciliation';
@@ -54,54 +72,79 @@ import searchMessages from './search';
 import securityInfoMessages from './securityInfo';
 import settingsMessages from './settings';
 import sharingMessages from './sharing';
+import shoppingMessages from './shopping';
 import socialMessages from './social';
+import splitwiseMessages from './splitwise';
 import subscriptionsMessages from './subscriptions';
 import supportMessages from './support';
 import tagsMessages from './tags';
+import taxSaverMessages from './taxSaver';
 import termsMessages from './terms';
+import thingsIOwnMessages from './thingsIOwn';
+import thinkTwiceMessages from './thinkTwice';
 import transactionsMessages from './transactions';
 import transfersMessages from './transfers';
+import weeklyReviewMessages from './weeklyReview';
+import yearInReviewMessages from './yearInReview';
 
 export const en = {
   ...accountMessages,
   ...accountsMessages,
   ...adminJobsMessages,
+  ...adminProductAnalyticsMessages,
   ...adminUsageMessages,
   ...analyticsMessages,
   ...authMessages,
+  ...automationMessages,
   ...billsMessages,
   ...budgetsMessages,
   ...calendarMessages,
+  ...cashCounterMessages,
+  ...cashDrawerMessages,
   ...categoriesMessages,
   ...categoryRulesMessages,
   ...challengesMessages,
   ...chartsMessages,
+  ...claimsMessages,
   ...communitiesMessages,
   ...coreMessages,
+  ...creditCardsMessages,
   ...currencyMessages,
   ...dashboardMessages,
   ...financeMessages,
+  ...forecastMessages,
   ...fxMessages,
+  ...giftsMessages,
   ...goalsMessages,
   ...groupMoneyMessages,
   ...groupNavMessages,
   ...groupsMessages,
+  ...healthCheckMessages,
   ...helpContentMessages,
   ...helpGuidesMessages,
   ...importsMessages,
   ...insightsMessages,
+  ...insuranceMessages,
   ...integrationsMessages,
+  ...investmentsMessages,
+  ...kittyMessages,
+  ...landingMessages,
+  ...lendBorrowMessages,
+  ...loansMessages,
   ...merchantsMessages,
   ...moderationMessages,
+  ...moneyMapMessages,
   ...notificationsMessages,
   ...onboardingMessages,
   ...organizeMessages,
   ...paymentMethodsMessages,
   ...pickerMessages,
   ...planningMessages,
+  ...priceBookMessages,
   ...privacyMessages,
   ...privacySettingsMessages,
   ...profileSettingsMessages,
+  ...quickAddMessages,
   ...reauthMessages,
   ...receiptsMessages,
   ...reconciliationMessages,
@@ -113,11 +156,18 @@ export const en = {
   ...securityInfoMessages,
   ...settingsMessages,
   ...sharingMessages,
+  ...shoppingMessages,
   ...socialMessages,
+  ...splitwiseMessages,
   ...subscriptionsMessages,
   ...supportMessages,
   ...tagsMessages,
+  ...taxSaverMessages,
   ...termsMessages,
+  ...thingsIOwnMessages,
+  ...thinkTwiceMessages,
   ...transactionsMessages,
   ...transfersMessages,
+  ...weeklyReviewMessages,
+  ...yearInReviewMessages,
 } as const;

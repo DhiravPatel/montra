@@ -223,7 +223,7 @@ function RecurringForm({
       <form onSubmit={submit} noValidate className="space-y-8">
         <FormAlert message={formError} />
         <fieldset className="space-y-5">
-          <legend className="mb-1 text-base font-semibold text-fg">
+          <legend className="mb-3 text-base font-bold tracking-tight text-fg">
             {t('groupMoney.form.details')}
           </legend>
           <TextField

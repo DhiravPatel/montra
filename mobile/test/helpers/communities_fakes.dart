@@ -101,6 +101,8 @@ Map<String, Object?> postJson({
   String? linkUrl,
   Map<String, Object?>? poll,
   String? removedReason,
+  List<Map<String, Object?>> images = const <Map<String, Object?>>[],
+  int? imageCount,
 }) => <String, Object?>{
   'id': id,
   'community_id': 'com-1',
@@ -121,7 +123,26 @@ Map<String, Object?> postJson({
   'reactions': _reactions(helpful: helpful),
   'my_reactions': myReactions,
   'mine': mine,
+  'images': images,
+  'image_count': imageCount ?? images.length,
   'created_at': '2026-11-04T09:00:00Z',
+};
+
+/// A `CommunityPostImageDTO` as JSON (a 1600×1200 JPEG unless [width] /
+/// [height] say otherwise).
+Map<String, Object?> postImageJson(
+  String fileId,
+  int position, {
+  String? alt,
+  int? width = 1600,
+  int? height = 1200,
+}) => <String, Object?>{
+  'file_id': fileId,
+  'position': position,
+  'alt_text': ?alt,
+  'content_type': 'image/jpeg',
+  'width': ?width,
+  'height': ?height,
 };
 
 /// A `CommunityPostDTO`.

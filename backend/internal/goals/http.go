@@ -47,8 +47,9 @@ func (s *Service) Routes(api huma.API) {
 			"rest; by priority, target date and name; at most 200."),
 		func(ctx context.Context, in *struct {
 			Status string `query:"status" enum:"active,paused,achieved,cancelled,archived,all," doc:"Default (empty): all except archived; all: every status"`
+			Pace   string `query:"pace" enum:"behind," doc:"behind: only active goals with a target date whose forecast (GET /goals/{id}/forecast) says they are not on track"`
 		}) (*httpx.Response[[]GoalDTO], error) {
-			l, err := s.List(ctx, in.Status)
+			l, err := s.ListFiltered(ctx, GoalListFilter{Status: in.Status, Behind: in.Pace == "behind"})
 			if err != nil {
 				return nil, err
 			}

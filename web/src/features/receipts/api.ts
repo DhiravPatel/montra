@@ -145,7 +145,8 @@ export type PagePreview = FilePreview;
 export function usePagePreview(fileId: string, enabled = true) {
   return useQuery({
     queryKey: receiptsKeys.preview(fileId),
-    queryFn: ({ signal }) => loadFilePreview(fileId, signal),
+    // The 1024 px preview variant: enough for the page view, a fraction of a photo's bytes.
+    queryFn: ({ signal }) => loadFilePreview(fileId, signal, 'preview'),
     enabled,
     staleTime: Number.POSITIVE_INFINITY,
     refetchOnWindowFocus: false,

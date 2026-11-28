@@ -59,7 +59,13 @@ void main() {
       await pump(tester, '/groups/$gid/balances');
       expect(find.text('You are owed ₹7,754.43'), findsWidgets);
       expect(find.text('Meera Iyer pays You'), findsWidgets);
-      await tester.tap(find.widgetWithText(ChoiceChip, 'As recorded'));
+      // The page scrolls: the suggestions (with their Lend & Borrow
+      // buttons) come first, so the chip starts below the fold, behind the
+      // floating button; bring it into view before tapping.
+      final Finder asRecorded = find.widgetWithText(ChoiceChip, 'As recorded');
+      await tester.ensureVisible(asRecorded);
+      await tester.pumpAndSettle();
+      await tester.tap(asRecorded);
       await tester.pumpAndSettle();
       expect(find.text('Meera Iyer pays Ravi Kumar'), findsOneWidget);
       await scrollTo(tester, find.text('Old Friend'));
@@ -129,6 +135,29 @@ void main() {
       await tester.tap(find.widgetWithText(FilterChip, 'Show voided'));
       await tester.pumpAndSettle();
       verify(() => api.settlements(gid, includeVoided: true)).called(1);
+    });
+
+    testWidgets('payments imported from Splitwise carry the label in the '
+        'list and the detail', (WidgetTester tester) async {
+      final SettlementDto imported = SettlementDto.fromJson(<String, Object?>{
+        ...settlement(status: 'confirmed').toJson(),
+        'import': <String, Object?>{
+          'source': 'splitwise',
+          'batch_id': 'swb-1',
+          'net': false,
+        },
+      });
+      when(
+        () =>
+            api.settlements(any(), includeVoided: any(named: 'includeVoided')),
+      ).thenAnswer((_) async => <SettlementDto>[imported]);
+      when(() => api.settlement(any(), any()))
+          .thenAnswer((_) async => imported);
+      await pump(tester, '/groups/$gid/settlements');
+      expect(find.text('Imported from Splitwise'), findsOneWidget);
+      expect(find.text('Imported (net)'), findsNothing);
+      await pump(tester, '/groups/$gid/settlements/st-1');
+      expect(find.text('Imported from Splitwise'), findsOneWidget);
     });
 
     testWidgets('empty list', (WidgetTester tester) async {

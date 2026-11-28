@@ -823,6 +823,95 @@ const messages = {
   'communities.mod.reports.author': 'Written by {name}',
   'communities.mod.log.appeal': 'Appeal: {status}',
   'communities.mod.log.appealNote': 'Note: {note}',
+  // STOR-010: images on posts
+  'communities.media.legend': 'Images',
+  'communities.media.help':
+    'Up to {max} images: JPG, PNG or WebP, up to {size} each. Photos are resized and their camera details and location are removed before upload.',
+  'communities.media.add': 'Add images',
+  'communities.media.addMore': 'Add more images',
+  'communities.media.count': '{count} of {max} images added',
+  'communities.media.listLabel': { one: '{count} image added', other: '{count} images added' },
+  'communities.media.image': 'Image',
+  'communities.media.imageOf': 'Image {number} of {count}',
+  'communities.media.ref': 'image {number} of {count}',
+  'communities.media.refSingle': 'the image',
+  'communities.media.rejectedTitle': 'Some images weren’t added',
+  'communities.media.rejected': '{name}: {reason}',
+  'communities.media.tooMany': {
+    one: 'Add up to {count} image.',
+    other: 'Add up to {count} images.',
+  },
+  'communities.media.state.uploading': 'Uploading…',
+  'communities.media.state.uploaded': 'Uploaded',
+  'communities.media.state.failed': 'Not uploaded',
+  'communities.media.state.onPost': 'On the post',
+  'communities.media.moveEarlier': 'Move image {number} earlier',
+  'communities.media.moveLater': 'Move image {number} later',
+  'communities.media.remove': 'Remove image {number}',
+  'communities.media.moved': 'Image moved to position {position} of {count}.',
+  'communities.media.removed': 'Image {number} removed.',
+  'communities.media.retryNamed': 'Try uploading image {number} again',
+  'communities.media.altLabel': 'Alt text for image {number}',
+  'communities.media.altHelp':
+    'Describe what the image shows for people who can’t see it. Plain text, up to {max} characters.',
+  'communities.media.altPrompt':
+    'This image has no description yet. A short one (for example “Pie chart of my monthly budget”) lets people using screen readers know what it shows.',
+  'communities.media.fixFailed': 'Remove the images that didn’t upload, or try them again.',
+  'communities.media.waitUploads': 'Images are still uploading. You can post once they’re done.',
+  'communities.media.errors.type': 'Use a JPG, PNG or WebP image.',
+  'communities.media.errors.location':
+    'This image still contains a location (GPS). Save a copy without location details, or take a screenshot of it, then add that instead.',
+  'communities.media.errors.duplicate': 'This image is already in the post.',
+  'communities.media.errors.invalid':
+    'One of the images can’t be used. Remove it and add it again.',
+  'communities.media.errors.notReady':
+    'An image hasn’t finished uploading yet. Wait a moment, then try again.',
+  'communities.media.errors.inUse':
+    'One of the images is already on another post. Remove it and add it again from your device.',
+  'communities.media.errors.scanPending':
+    'Still checking this image for safety; try again in a moment.',
+  'communities.media.errors.infected':
+    'This image was blocked because it contains malware. Remove it and upload a different one.',
+  'communities.media.errors.scanFailed':
+    'We couldn’t check this image. Remove it and upload it again.',
+  'communities.media.tileScanPending': 'Still being checked for safety',
+  'communities.media.tileBlocked': 'Blocked for safety',
+  'communities.media.tileScanFailed': 'Couldn’t be checked for safety',
+  'communities.media.galleryLabel': { one: '{count} image', other: '{count} images' },
+  'communities.media.open': 'View {image} full size',
+  'communities.media.loadingNamed': 'Loading {image}…',
+  'communities.media.tileError': 'Couldn’t load',
+  'communities.media.retryLoad': 'Load {image} again',
+  'communities.media.loading': 'Loading the image…',
+  'communities.media.error': 'We couldn’t load this image',
+  'communities.media.noAlt': 'The author didn’t describe this image.',
+  'communities.media.previous': 'Previous image',
+  'communities.media.next': 'Next image',
+  'communities.media.keysHint': 'Arrow keys move between images',
+  'communities.media.hiddenMine': {
+    one: 'Hidden by moderators: only you and the moderators can see this image.',
+    other: 'Hidden by moderators: only you and the moderators can see these images.',
+  },
+  'communities.media.hiddenOthers': {
+    one: 'Hidden by moderators: only the author and moderators can see this image.',
+    other: 'Hidden by moderators: only the author and moderators can see these images.',
+  },
+  'communities.media.removedVisible': {
+    one: 'Removed by moderators: only moderators can see this image.',
+    other: 'Removed by moderators: only moderators can see these images.',
+  },
+  'communities.media.withheldHidden': {
+    one: '{count} image hidden by moderators',
+    other: '{count} images hidden by moderators',
+  },
+  'communities.media.withheldRemoved': {
+    one: '{count} image removed by moderators',
+    other: '{count} images removed by moderators',
+  },
+  'communities.mod.reports.images': {
+    one: '{count} image in the reported post',
+    other: '{count} images in the reported post',
+  },
 } as const satisfies Record<string, Message>;
 
 export default messages;

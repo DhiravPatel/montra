@@ -60,9 +60,7 @@ function MessageList({
           <li
             key={message.id}
             className={
-              fromSupport
-                ? 'rounded-lg border border-line bg-surface-muted p-3'
-                : 'rounded-lg border border-line bg-surface p-3'
+              fromSupport ? 'rounded-lg bg-accent-soft p-4' : 'rounded-lg bg-surface-muted p-4'
             }
           >
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">

@@ -68,14 +68,16 @@ export function ActivityCard({ group }: { group: GroupDetail }) {
               });
               const when = parseTimestamp(event.created_at);
               return (
-                <li key={event.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
-                  <Icon name={line.icon} className="mt-0.5 size-4 shrink-0 text-fg-muted" />
+                <li key={event.id} className="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
+                    <Icon name={line.icon} className="size-4" />
+                  </span>
                   <div className="min-w-0 space-y-0.5">
-                    <p className="text-sm break-words text-fg">
+                    <p className="text-sm font-medium break-words text-fg">
                       {line.to ? <TextLink to={line.to}>{line.text}</TextLink> : line.text}
                     </p>
                     {when ? (
-                      <p className="text-xs text-fg-muted">
+                      <p className="text-sm text-fg-muted">
                         <time dateTime={event.created_at}>
                           {formatDateTime(when, formatLocale, me.timezone)}
                         </time>

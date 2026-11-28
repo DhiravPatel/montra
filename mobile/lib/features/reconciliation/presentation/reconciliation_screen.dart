@@ -526,7 +526,17 @@ class _ItemRow extends ConsumerWidget {
       ),
       title: Text(reconItemRole(l10n, item)),
       subtitle: Text(_itemSummary(context, item)),
-      trailing: MoneyText(item.amount, flow: flow),
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+        ),
+        child: MoneyText(
+          item.amount,
+          flow: flow,
+          style: Theme.of(context).textTheme.titleMedium,
+          textAlign: TextAlign.end,
+        ),
+      ),
     );
   }
 }
@@ -668,11 +678,18 @@ class ReconMatchCard extends ConsumerWidget {
                 ?reconEffectLabel(l10n, i.effect),
               ].join(' · '),
             ),
-            trailing: MoneyText(
-              i.amount,
-              flow: i.direction == ReconMatchItemDtoDirection.inflow
-                  ? MoneyFlow.inflow
-                  : MoneyFlow.outflow,
+            trailing: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+              ),
+              child: MoneyText(
+                i.amount,
+                flow: i.direction == ReconMatchItemDtoDirection.inflow
+                    ? MoneyFlow.inflow
+                    : MoneyFlow.outflow,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.end,
+              ),
             ),
           ),
         if (m.total case final Money total)

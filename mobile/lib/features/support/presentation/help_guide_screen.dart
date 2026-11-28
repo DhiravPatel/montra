@@ -83,7 +83,9 @@ class HelpGuideScreen extends StatelessWidget {
           const Divider(),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.support_agent_outlined),
+            leading: const CircleAvatar(
+              child: Icon(Icons.support_agent_outlined, size: 20),
+            ),
             title: Text(l10n.helpGuidesContact),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(AppRoutes.newSupportRequest),
@@ -91,7 +93,9 @@ class HelpGuideScreen extends StatelessWidget {
           if (guide == HelpGuide.troubleshooting) const ServiceStatusLink(),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.menu_book_outlined),
+            leading: const CircleAvatar(
+              child: Icon(Icons.menu_book_outlined, size: 20),
+            ),
             title: Text(l10n.helpGuidesBack),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(AppRoutes.helpGuides),

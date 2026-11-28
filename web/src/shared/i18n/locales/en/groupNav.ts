@@ -6,6 +6,7 @@ const messages = {
   'groupNav.label': 'Group pages',
   'groupNav.overview': 'Overview',
   'groupNav.expenses': 'Expenses',
+  'groupNav.kitty': 'Kitty',
   'groupNav.balances': 'Balances',
   'groupNav.recurring': 'Recurring',
   'groupNav.reports': 'Reports',

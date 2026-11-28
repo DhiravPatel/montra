@@ -47,7 +47,7 @@ class BudgetProgressBar extends StatelessWidget {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return ExcludeSemantics(
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(999),
         child: LinearProgressIndicator(
           value: budgetBarFraction(basisPoints),
           minHeight: 8,
@@ -79,10 +79,17 @@ class BudgetPaceLabel extends StatelessWidget {
 /// far over the limit it is) and the pace — all server figures.
 class BudgetProgressSummary extends ConsumerWidget {
   /// Creates the summary.
-  const BudgetProgressSummary({required this.progress, super.key});
+  const BudgetProgressSummary({
+    required this.progress,
+    this.headline = false,
+    super.key,
+  });
 
   /// The period's progress.
   final ProgressDto progress;
+
+  /// Show "spent of limit" as the screen's headline figure.
+  final bool headline;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -103,9 +110,9 @@ class BudgetProgressSummary extends ConsumerWidget {
         Text(
           l10n.budgetSpentOf(spent.text, limit.text),
           semanticsLabel: l10n.budgetSpentOf(spent.spoken, limit.spoken),
-          style: text.titleMedium,
+          style: headline ? text.headlineSmall : text.titleMedium,
         ),
-        const SizedBox(height: Insets.sm),
+        const SizedBox(height: Insets.sm + Insets.xs),
         BudgetProgressBar(basisPoints: progress.percentBp, over: over),
         const SizedBox(height: Insets.sm),
         Wrap(
@@ -163,6 +170,10 @@ class BudgetTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final TextTheme text = Theme.of(context).textTheme;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TextStyle? muted = text.bodyMedium?.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
     final ProgressDto? progress = budget.progress;
     final String? groupId = budget.groupId;
     final String? groupName = groupId == null
@@ -172,7 +183,7 @@ class BudgetTile extends ConsumerWidget {
       child: MergeSemantics(
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(20),
           child: Padding(
             padding: const EdgeInsets.all(Insets.md),
             child: Column(
@@ -181,20 +192,24 @@ class BudgetTile extends ConsumerWidget {
                 Row(
                   children: <Widget>[
                     ExcludeSemantics(
-                      child: Icon(
-                        budgetTypeIcon(budgetInputType(budget.budgetType)),
+                      child: CircleAvatar(
+                        backgroundColor: scheme.surfaceContainerHigh,
+                        foregroundColor: scheme.onSurfaceVariant,
+                        child: Icon(
+                          budgetTypeIcon(budgetInputType(budget.budgetType)),
+                        ),
                       ),
                     ),
-                    const SizedBox(width: Insets.sm),
+                    const SizedBox(width: Insets.sm + Insets.xs),
                     Expanded(child: Text(budget.name, style: text.titleMedium)),
                   ],
                 ),
-                const SizedBox(height: Insets.xs),
+                const SizedBox(height: Insets.sm),
                 Text(
                   budgetSubtitle(l10n, budget, groupName: groupName),
-                  style: text.bodySmall,
+                  style: muted,
                 ),
-                const SizedBox(height: Insets.sm),
+                const SizedBox(height: Insets.sm + Insets.xs),
                 if (budget.status != BudgetDtoStatus.active)
                   Wrap(
                     spacing: Insets.sm,
@@ -211,7 +226,7 @@ class BudgetTile extends ConsumerWidget {
                         budget.status == BudgetDtoStatus.paused
                             ? l10n.budgetNoProgressPaused
                             : l10n.budgetNoProgressArchived,
-                        style: text.bodySmall,
+                        style: muted,
                       ),
                     ],
                   )

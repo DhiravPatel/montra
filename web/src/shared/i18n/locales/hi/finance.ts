@@ -37,6 +37,12 @@ const messages = {
   'finance.txType.opening_balance': 'शुरुआती बैलेंस',
   'finance.txType.group_expense': 'समूह खर्च',
   'finance.txType.settlement': 'हिसाब चुकता',
+  'finance.txType.lending_transfer': 'उधार ट्रांसफ़र',
+  'finance.txType.kitty_transfer': 'किटी ट्रांसफ़र',
+  'finance.descCode.atm_withdrawal': 'ATM निकासी',
+  'finance.descCode.cash_deposit': 'नकदी जमा',
+  'finance.descCode.atm_fee': 'ATM शुल्क',
+  'finance.descCode.cash_count_unexplained': 'नकदी का अस्पष्ट अंतर',
   'finance.txStatus.draft': 'ड्राफ़्ट',
   'finance.txStatus.pending': 'लंबित',
   'finance.txStatus.posted': 'दर्ज',
@@ -130,6 +136,7 @@ const messages = {
   'finance.rule.account_inactive': 'यह खाता संग्रहित या बंद है। पहले इसे फिर से सक्रिय करें।',
   'finance.rule.group_linked': 'यह किसी समूह रिकॉर्ड से जुड़ा है। इसे समूह से बदलें।',
   'finance.rule.has_linked_refunds': 'पहले इसके रिफ़ंड या प्रतिपूर्ति हटाएँ।',
+  'finance.rule.claim_linked': 'यह एक प्रतिपूर्ति दावे का हिस्सा है। पहले इसे दावे से हटाएँ।',
   'finance.rule.invalid_status_transition':
     'यह {from} से {to} में नहीं बदल सकता। हो सकता है इसकी स्थिति कहीं और बदली गई हो, इसलिए हमने नया संस्करण लोड कर दिया है।',
   'finance.rule.invalid_status_transition_generic':
@@ -169,6 +176,11 @@ const messages = {
     one: 'आप ज़्यादा से ज़्यादा {count} खुला लक्ष्य रख सकते हैं। जिन लक्ष्यों की ज़रूरत नहीं, उन्हें संग्रहित करें, फिर से कोशिश करें।',
     other:
       'आप ज़्यादा से ज़्यादा {count} खुले लक्ष्य रख सकते हैं। जिन लक्ष्यों की ज़रूरत नहीं, उन्हें संग्रहित करें, फिर से कोशिश करें।',
+  },
+  'finance.rule.record_limit_reached.reimbursement_payers': {
+    one: 'आप ज़्यादा से ज़्यादा {count} भुगतानकर्ता लेबल रख सकते हैं, संग्रहित लेबल मिलाकर। इसके बजाय कोई मौजूदा भुगतानकर्ता चुनें।',
+    other:
+      'आप ज़्यादा से ज़्यादा {count} भुगतानकर्ता लेबल रख सकते हैं, संग्रहित लेबल मिलाकर। इसके बजाय कोई मौजूदा भुगतानकर्ता चुनें।',
   },
   'finance.rule.record_limit_reached.generic': {
     one: 'आप इनमें से ज़्यादा से ज़्यादा {count} रख सकते हैं। जिनकी ज़रूरत नहीं, उन्हें खत्म करें, संग्रहित करें या हटाएँ।',
@@ -237,6 +249,11 @@ const messages = {
     other: 'आप आज की {count} की सीमा तक पहुँच गए हैं। कल फिर से कोशिश करें।',
   },
   'finance.rateLimit.tryAgainAt': 'बहुत ज़्यादा अनुरोध। आप {time} पर फिर से कोशिश कर सकते हैं।',
+  'finance.rule.not_reimbursable':
+    'केवल आपके पोस्ट किए गए खर्च ही प्रतिपूर्ति योग्य चिह्नित या दावे में जोड़े जा सकते हैं।',
+  'finance.rule.expense_in_claim':
+    'यह खर्च पहले से एक दावे में है। एक खर्च केवल एक खुले दावे में हो सकता है।',
+  'finance.rule.payer_archived': 'यह भुगतानकर्ता संग्रहीत है। इसे बहाल करें या कोई दूसरा चुनें।',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

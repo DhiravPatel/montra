@@ -313,11 +313,11 @@ export function SearchPage() {
         role="search"
         aria-label={t('search.form.label')}
         onSubmit={submit}
-        className="mb-6 rounded-xl border border-line bg-surface p-4 shadow-card sm:p-5"
+        className="mb-6 rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5"
       >
-        <div className="flex flex-col gap-3 md:flex-row md:items-end">
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <label htmlFor={SEARCH_PAGE_INPUT_ID} className="block text-sm font-medium text-fg">
+        <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
+          <div className="min-w-[min(12rem,100%)] flex-1 space-y-1.5">
+            <label htmlFor={SEARCH_PAGE_INPUT_ID} className="block text-sm font-semibold text-fg">
               {t('search.field.label')}
             </label>
             <div className="relative">

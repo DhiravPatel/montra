@@ -155,10 +155,10 @@ export function Feed({
   return (
     <section aria-labelledby={headingId} className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id={headingId} className="text-lg font-semibold text-fg">
+        <h2 id={headingId} className="text-lg font-bold tracking-tight text-fg">
           {t('communities.feed.title')}
         </h2>
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex min-w-0 flex-wrap items-end gap-3">
           <TextField
             type="search"
             className="w-full sm:w-64"

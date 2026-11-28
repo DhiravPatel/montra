@@ -451,6 +451,8 @@ void main() {
     await pump(tester, '/subscriptions/sub-1');
 
     expect(find.text('Being cancelled'), findsOneWidget);
+    // The cancellation card sits below the summary: scroll it into view.
+    await reveal(tester, find.textContaining("You've started cancelling"));
     expect(find.textContaining("You've started cancelling"), findsOneWidget);
     expect(find.text('Cancel from the account page.'), findsOneWidget);
     await reveal(tester, find.text('Download history'));

@@ -49,10 +49,10 @@ function UsageView({ usage }: { usage: Usage }) {
   return (
     <div className="space-y-6">
       <section aria-labelledby={nowId} className="space-y-3">
-        <h2 id={nowId} className="text-lg font-semibold text-fg">
+        <h2 id={nowId} className="text-lg font-bold tracking-tight text-fg">
           {t('adminUsage.now.title')}
         </h2>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatTile
             label={t('adminUsage.activeAccounts')}
             value={count(usage.users.active)}
@@ -77,10 +77,10 @@ function UsageView({ usage }: { usage: Usage }) {
       </section>
 
       <section aria-labelledby={windowId} className="space-y-3">
-        <h2 id={windowId} className="text-lg font-semibold text-fg">
+        <h2 id={windowId} className="text-lg font-bold tracking-tight text-fg">
           {t('adminUsage.window.title', { count: usage.window_days })}
         </h2>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <StatTile
             label={t('adminUsage.newAccounts')}
             value={count(usage.users.new)}

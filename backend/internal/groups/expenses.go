@@ -22,6 +22,7 @@ import (
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/audit"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/idempotency"
 	"montra/backend/internal/platform/identity"
@@ -67,7 +68,9 @@ type GroupExpenseInput struct {
 	// Participants, items and payers use the amount as entered or derived.
 	Participants     []ExpenseParticipantInput `json:"participants" minItems:"1" maxItems:"100"`
 	Items            []ExpenseItemInput        `json:"items,omitempty" maxItems:"200" doc:"itemized: lines; tax/tip/rounding (total − items) is shared in proportion"`
-	Payers           []ExpensePayerInput       `json:"payers,omitempty" maxItems:"20" doc:"Default: you paid the whole amount"`
+	Payers           []ExpensePayerInput       `json:"payers,omitempty" maxItems:"20" doc:"Default: you paid the whole amount. Leave out when payer_kitty_id is set"`
+	PayerKittyID     *uuid.UUID                `json:"payer_kitty_id,omitempty" doc:"Paid by a kitty of this group (collecting or active) instead of people: the kitty's cash on hand and members' positions change, group balances do not. Participants must be kitty members. Set when creating; who paid cannot change on edit (422 kitty_payer_fixed). 422 kitty_insufficient_funds (params available, shortfall, currency, can_advance) when the amount exceeds the cash on hand"`
+	KittyAdvance     bool                      `json:"kitty_advance,omitempty" doc:"The holder confirms they paid what the kitty was short from their own pocket (an advance the kitty owes them). Only the holder"`
 	PayerAccountID   *uuid.UUID                `json:"payer_account_id,omitempty" doc:"Record your payment in one of your accounts (only your share counts as your spending)"`
 	OriginalAmount   string                    `json:"original_amount,omitempty" doc:"Amount actually paid in another currency (with original_currency and a rate)"`
 	OriginalCurrency string                    `json:"original_currency,omitempty" pattern:"^[A-Z]{3}$"`
@@ -139,6 +142,8 @@ type GroupExpenseDTO struct {
 	ReceiptFileID   *uuid.UUID        `json:"receipt_file_id,omitempty"`
 	CreatedBy       *uuid.UUID        `json:"created_by,omitempty"`
 	MyTransactionID *uuid.UUID        `json:"my_transaction_id,omitempty" doc:"Your own linked account record, if you paid and recorded it (other members' records are never shown)"`
+	PaidByKitty     *KittyPayerDTO    `json:"paid_by_kitty,omitempty" doc:"Set when a kitty paid this expense (payers is then empty)"`
+	Import          *ImportMark       `json:"import,omitempty" doc:"Set when the expense was imported (Import from Splitwise)"`
 	Version         int32             `json:"version"`
 	CreatedAt       time.Time         `json:"created_at"`
 }
@@ -436,7 +441,17 @@ func (s *Service) compute(ctx context.Context, tx pgx.Tx, uid uuid.UUID, g *Grou
 		return nil, apperr.Rule("split_mismatch", "The split does not add up: "+err.Error()+".", nil)
 	}
 	payers := in.Payers
-	if len(payers) == 0 {
+	if in.PayerKittyID != nil {
+		if len(payers) > 0 {
+			return nil, apperr.FieldError("body.payers", "An expense is paid by a kitty or by people, never both.")
+		}
+		if s.Kitty == nil {
+			return nil, apperr.FieldError("body.payer_kitty_id", "Choose who paid.")
+		}
+	} else if in.KittyAdvance {
+		return nil, apperr.FieldError("body.kitty_advance", "Only a kitty-paid expense can have an advance.")
+	}
+	if len(payers) == 0 && in.PayerKittyID == nil {
 		payers = []ExpensePayerInput{{UserID: uid}}
 	}
 	if len(payers) == 1 && payers[0].Amount == "" {
@@ -462,7 +477,7 @@ func (s *Service) compute(ctx context.Context, tx pgx.Tx, uid uuid.UUID, g *Grou
 			return nil, err
 		}
 	}
-	if paid != c.amount {
+	if paid != c.amount && in.PayerKittyID == nil {
 		return nil, apperr.Rule("payers_total_mismatch", "The payers' amounts must add up to the total.", nil)
 	}
 	if in.ReceiptFileID != nil {
@@ -472,10 +487,17 @@ func (s *Service) compute(ctx context.Context, tx pgx.Tx, uid uuid.UUID, g *Grou
 			return nil, err
 		}
 		if !ok {
+			if err := filescan.Gate(ctx, tx, *in.ReceiptFileID); err != nil {
+				return nil, err // still being checked, or blocked as malware
+			}
 			return nil, apperr.FieldError("body.receipt_file_id", "Upload the receipt to this group first (purpose group_attachment).")
 		}
 	}
-	c.rawInput, err = json.Marshal(map[string]any{"method": c.method, "participants": in.Participants, "items": in.Items, "payers": payers})
+	raw := map[string]any{"method": c.method, "participants": in.Participants, "items": in.Items, "payers": payers}
+	if in.PayerKittyID != nil {
+		raw["payer_kitty_id"], raw["kitty_advance"] = *in.PayerKittyID, in.KittyAdvance
+	}
+	c.rawInput, err = json.Marshal(raw)
 	return c, err
 }
 
@@ -570,17 +592,32 @@ func (s *Service) createExpenseInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUI
 	origAmt, origCur, rate, source, at := c.fxColumns()
 	if _, err := tx.Exec(ctx, `insert into group_expenses (id, group_id, created_by, description, category_key, amount_minor, currency,
 		original_amount_minor, original_currency, fx_rate, fx_rate_source, fx_rate_at, expense_date, split_method, split_input, receipt_file_id, notes,
-		recurring_rule_id)
+		recurring_rule_id, payer_kitty_id)
 		values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::numeric,$11,case when $10::text is null then null else coalesce($12::timestamptz, now()) end,
-		$13,$14,$15,$16,$17,$18)`, id, g.ID, uid, strings.TrimSpace(in.Description),
+		$13,$14,$15,$16,$17,$18,$19)`, id, g.ID, uid, strings.TrimSpace(in.Description),
 		trim(in.CategoryKey, 40), c.amount, g.BaseCurrency, origAmt, origCur, rate, source, at, c.date, c.method, c.rawInput, in.ReceiptFileID,
-		trim(in.Notes, 2000), rule); err != nil {
+		trim(in.Notes, 2000), rule, in.PayerKittyID); err != nil {
 		return uuid.Nil, err
 	}
 	if err := s.writeExpense(ctx, tx, uid, g, id, c, in, 1); err != nil {
 		return uuid.Nil, err
 	}
+	if in.PayerKittyID != nil {
+		if err := s.Kitty.KittyExpenseWritten(ctx, tx, uid, s.kittyExpense(g, id, *in.PayerKittyID, c, in, true)); err != nil {
+			return uuid.Nil, err
+		}
+	}
 	if in.PayerAccountID != nil {
+		if in.PayerKittyID != nil {
+			holder, err := s.Kitty.KittyHolder(ctx, tx, *in.PayerKittyID)
+			if err != nil {
+				return uuid.Nil, err
+			}
+			if holder != uid {
+				return uuid.Nil, apperr.FieldError("body.payer_account_id", "Only the kitty's holder can record its payment in an account.")
+			}
+			c.payers[uid] = c.amount // the holder paid it out of the kitty's money
+		}
 		if _, ok := c.payers[uid]; !ok {
 			return uuid.Nil, apperr.FieldError("body.payer_account_id", "Only a payer can record the payment in an account.")
 		}
@@ -662,9 +699,10 @@ func (s *Service) UpdateExpense(ctx context.Context, groupID, id uuid.UUID, in G
 		var version int32
 		var status string
 		var prev storedFX
+		var kittyID *uuid.UUID
 		if err := tx.QueryRow(ctx, `select version, status, original_amount_minor, original_currency, fx_rate::text, fx_rate_source, fx_rate_at,
-			expense_date from group_expenses where id = $1 and group_id = $2 for update`, id, groupID).Scan(&version, &status, &prev.orig, &prev.cur,
-			&prev.rate, &prev.source, &prev.at, &prev.date); err != nil {
+			expense_date, payer_kitty_id from group_expenses where id = $1 and group_id = $2 for update`, id, groupID).Scan(&version, &status, &prev.orig, &prev.cur,
+			&prev.rate, &prev.source, &prev.at, &prev.date, &kittyID); err != nil {
 			if database.IsNoRows(err) {
 				return apperr.NotFound("expense")
 			}
@@ -675,6 +713,9 @@ func (s *Service) UpdateExpense(ctx context.Context, groupID, id uuid.UUID, in G
 		}
 		if version != in.Version {
 			return apperr.VersionConflict()
+		}
+		if (kittyID == nil) != (in.PayerKittyID == nil) || (kittyID != nil && *kittyID != *in.PayerKittyID) {
+			return errKittyPayerFixed()
 		}
 		c, err := s.compute(ctx, tx, uid, g, in, &prev)
 		if err != nil {
@@ -691,6 +732,11 @@ func (s *Service) UpdateExpense(ctx context.Context, groupID, id uuid.UUID, in G
 		}
 		if err := s.writeExpense(ctx, tx, uid, g, id, c, in, version+1); err != nil {
 			return err
+		}
+		if kittyID != nil {
+			if err := s.Kitty.KittyExpenseWritten(ctx, tx, uid, s.kittyExpense(g, id, *kittyID, c, in, false)); err != nil {
+				return err
+			}
 		}
 		if err := s.changed(ctx, tx, uid, groupID, id, "expense_updated"); err != nil {
 			return err
@@ -730,9 +776,10 @@ func (s *Service) DeleteExpense(ctx context.Context, groupID, id uuid.UUID) erro
 		if err := requireActive(g); err != nil {
 			return err
 		}
-		var creator *uuid.UUID
+		var creator, kittyID *uuid.UUID
 		var status string
-		if err := tx.QueryRow(ctx, `select created_by, status from group_expenses where id = $1 and group_id = $2 for update`, id, groupID).Scan(&creator, &status); err != nil {
+		if err := tx.QueryRow(ctx, `select created_by, status, payer_kitty_id from group_expenses where id = $1 and group_id = $2 for update`, id, groupID).
+			Scan(&creator, &status, &kittyID); err != nil {
 			if database.IsNoRows(err) {
 				return apperr.NotFound("expense")
 			}
@@ -743,6 +790,11 @@ func (s *Service) DeleteExpense(ctx context.Context, groupID, id uuid.UUID) erro
 		}
 		if role == "member" && (creator == nil || *creator != uid) {
 			return apperr.Forbidden()
+		}
+		if kittyID != nil && s.Kitty != nil {
+			if err := s.Kitty.KittyExpenseRemoving(ctx, tx, uid, groupID, *kittyID, id); err != nil {
+				return err
+			}
 		}
 		if _, err := tx.Exec(ctx, `update group_expenses set status = 'deleted', deleted_at = now(), version = version + 1 where id = $1`, id); err != nil {
 			return err
@@ -830,7 +882,8 @@ func (s *Service) expenses(ctx context.Context, tx pgx.Tx, me, groupID uuid.UUID
 		(select t.id from transactions t where t.group_expense_id = e.id and t.user_id = montra.current_user_id() and t.status <> 'voided' limit 1),
 		coalesce((select jsonb_agg(jsonb_build_object('u', p.user_id, 'a', p.amount_minor)) from group_expense_payers p where p.expense_id = e.id), '[]'),
 		coalesce((select jsonb_agg(jsonb_build_object('u', sh.user_id, 'a', sh.share_minor, 'v', sh.input_value) order by sh.position)
-			from group_expense_shares sh where sh.expense_id = e.id), '[]')
+			from group_expense_shares sh where sh.expense_id = e.id), '[]'),
+		` + kittyPayerSQL + `, ` + importOriginSQL(`r.expense_id = e.id`) + `
 		from group_expenses e where e.group_id = $1`
 	if where != "" {
 		q += ` and ` + where
@@ -848,11 +901,28 @@ func (s *Service) expenses(ctx context.Context, tx pgx.Tx, me, groupID uuid.UUID
 		var origAmt *int64
 		var origCur *string
 		var d time.Time
-		var payersRaw, sharesRaw []byte
+		var payersRaw, sharesRaw, kittyRaw, importRaw []byte
 		if err := rows.Scan(&e.ID, &e.GroupID, &e.Description, &e.CategoryKey, &amt, &cur, &origAmt, &origCur, &e.FXRate, &e.FXRateSource,
 			&e.FXRateAt, &d, &e.SplitMethod, &e.Status, &e.Notes, &e.ReceiptFileID, &e.CreatedBy, &e.Version, &e.CreatedAt, &e.MyTransactionID,
-			&payersRaw, &sharesRaw); err != nil {
+			&payersRaw, &sharesRaw, &kittyRaw, &importRaw); err != nil {
 			return nil, err
+		}
+		var err error
+		if e.Import, err = scanImportOrigin(importRaw); err != nil {
+			return nil, err
+		}
+		if len(kittyRaw) > 0 {
+			var k struct {
+				K uuid.UUID `json:"k"`
+				N string    `json:"n"`
+				C string    `json:"c"`
+				A int64     `json:"a"`
+				V int64     `json:"v"`
+			}
+			if err := json.Unmarshal(kittyRaw, &k); err != nil {
+				return nil, err
+			}
+			e.PaidByKitty = &KittyPayerDTO{KittyID: k.K, Name: k.N, Amount: apitypes.M(k.A, k.C), Advance: apitypes.M(k.V, k.C)}
 		}
 		e.Amount, e.ExpenseDate = apitypes.M(amt, cur), finance.LocalDateString(d)
 		if e.FXRate != nil {
@@ -1023,12 +1093,26 @@ func (s *Service) Comment(ctx context.Context, groupID, id uuid.UUID, body strin
 		if _, _, err := requireMember(ctx, tx, groupID); err != nil {
 			return err
 		}
-		var ok bool
-		if err := tx.QueryRow(ctx, `select exists (select 1 from group_expenses where id = $1 and group_id = $2)`, id, groupID).Scan(&ok); err != nil || !ok {
-			if err == nil {
+		// The share lock waits for an undo of a Splitwise import that holds
+		// the expense (ADR-063): the comment either lands first, so the undo
+		// sees it and is refused, or finds the record removed by the undo.
+		// (The undo check is a separate statement so it reads what the undo
+		// committed.)
+		var status string
+		if err := tx.QueryRow(ctx, `select status from group_expenses where id = $1 and group_id = $2 for share`, id, groupID).Scan(&status); err != nil {
+			if database.IsNoRows(err) {
 				return apperr.NotFound("expense")
 			}
 			return err
+		}
+		if status == "deleted" {
+			var undone bool
+			if err := tx.QueryRow(ctx, `select exists (select 1 from splitwise_import_rows where expense_id = $1 and not active)`, id).Scan(&undone); err != nil {
+				return err
+			}
+			if undone {
+				return expenseDeleted()
+			}
 		}
 		if err := tx.QueryRow(ctx, `insert into group_expense_comments (expense_id, group_id, author_id, body) values ($1,$2,$3,$4)
 			returning id, author_id, body, created_at`, id, groupID, uid, body).Scan(&out.ID, &out.AuthorID, &out.Body, &out.CreatedAt); err != nil {
@@ -1189,9 +1273,21 @@ func (s *Service) ExpensePersonalRecord(ctx context.Context, groupID, id uuid.UU
 			}
 			c := &computed{payers: map[uuid.UUID]int64{}, date: date}
 			var paid, share int64
+			var kittyID *uuid.UUID
 			if err := tx.QueryRow(ctx, `select coalesce((select amount_minor from group_expense_payers where expense_id = $1 and user_id = $2), 0),
-				coalesce((select share_minor from group_expense_shares where expense_id = $1 and user_id = $2), 0)`, id, uid).Scan(&paid, &share); err != nil {
+				coalesce((select share_minor from group_expense_shares where expense_id = $1 and user_id = $2), 0),
+				(select payer_kitty_id from group_expenses where id = $1)`, id, uid).Scan(&paid, &share, &kittyID); err != nil {
 				return err
+			}
+			if kittyID != nil && s.Kitty != nil {
+				// The holder pays a kitty expense out of the kitty's money.
+				if holder, err := s.Kitty.KittyHolder(ctx, tx, *kittyID); err != nil {
+					return err
+				} else if holder == uid {
+					if err := tx.QueryRow(ctx, `select amount_minor from group_expenses where id = $1`, id).Scan(&paid); err != nil {
+						return err
+					}
+				}
 			}
 			if paid == 0 {
 				return apperr.Rule("payer_only", "Only a payer can record this expense in an account.", nil)
@@ -1208,4 +1304,15 @@ func (s *Service) ExpensePersonalRecord(ctx context.Context, groupID, id uuid.UU
 		return err
 	})
 	return out, database.MapError(err)
+}
+
+// kittyExpense describes a kitty-paid expense for the kitty hook.
+func (s *Service) kittyExpense(g *GroupDTO, id, kittyID uuid.UUID, c *computed, in GroupExpenseInput, created bool) KittyExpense {
+	e := KittyExpense{ExpenseID: id, GroupID: g.ID, KittyID: kittyID, GroupCurrency: g.BaseCurrency, Amount: c.amount, Participants: c.partIDs,
+		Shares: c.shares, Advance: in.KittyAdvance, Created: created}
+	if c.fx != nil {
+		orig, cur := c.fx.orig, c.fx.cur
+		e.OriginalAmount, e.OriginalCurrency = &orig, &cur
+	}
+	return e
 }

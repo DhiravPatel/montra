@@ -15,6 +15,7 @@ import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/charts.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/selector_field.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
@@ -452,7 +453,6 @@ class _HeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    final ThemeData theme = Theme.of(context);
     final String locale = Localizations.localeOf(context).toString();
     final SubscriptionDetail s = subscription;
     final String? plan = s.planName;
@@ -463,58 +463,68 @@ class _HeaderCard extends StatelessWidget {
       trialEndsOn: s.trialEndsOn,
       locale: locale,
     );
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Insets.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            if (plan != null && plan.isNotEmpty)
-              Text(plan, style: theme.textTheme.bodyMedium),
-            Wrap(
-              spacing: Insets.sm,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: <Widget>[
-                MoneyText(
-                  s.amount,
-                  label: l10n.subscriptionPriceLabel,
-                  style: theme.textTheme.headlineMedium,
-                ),
-                Text(
-                  billingCycleText(
-                    l10n,
-                    s.billingFrequency.json,
-                    s.intervalCount,
-                    s.intervalUnit?.json,
-                  ),
-                  style: theme.textTheme.titleMedium,
-                ),
+    return HeroSurface(
+      // A builder so the theme read below is the hero's.
+      child: Builder(
+        builder: (BuildContext context) {
+          final ThemeData theme = Theme.of(context);
+          final TextStyle? muted = theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              if (plan != null && plan.isNotEmpty) ...<Widget>[
+                Text(plan, style: muted),
+                const SizedBox(height: Insets.xs),
               ],
-            ),
-            if (when != null) ...<Widget>[
-              const SizedBox(height: Insets.xs),
-              Text(when, style: theme.textTheme.bodyMedium),
+              Wrap(
+                spacing: Insets.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  MoneyText(
+                    s.amount,
+                    label: l10n.subscriptionPriceLabel,
+                    style: theme.textTheme.headlineLarge,
+                  ),
+                  Text(
+                    billingCycleText(
+                      l10n,
+                      s.billingFrequency.json,
+                      s.intervalCount,
+                      s.intervalUnit?.json,
+                    ),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+              if (when != null) ...<Widget>[
+                const SizedBox(height: Insets.xs),
+                Text(when, style: theme.textTheme.titleSmall),
+              ],
+              const SizedBox(height: Insets.md),
+              Wrap(
+                spacing: Insets.sm,
+                runSpacing: Insets.xs,
+                children: <Widget>[
+                  SubscriptionStatusLabel(status: s.status.json),
+                  if (s.source == SubscriptionDetailSource.detected)
+                    StatusLabel(
+                      text: l10n.subscriptionSourceDetected,
+                      icon: Icons.manage_search,
+                    ),
+                  if (!s.owned)
+                    StatusLabel(
+                      text: l10n.subscriptionSharedLabel,
+                      icon: Icons.group_outlined,
+                    ),
+                ],
+              ),
             ],
-            const SizedBox(height: Insets.sm),
-            Wrap(
-              spacing: Insets.sm,
-              runSpacing: Insets.xs,
-              children: <Widget>[
-                SubscriptionStatusLabel(status: s.status.json),
-                if (s.source == SubscriptionDetailSource.detected)
-                  StatusLabel(
-                    text: l10n.subscriptionSourceDetected,
-                    icon: Icons.manage_search,
-                  ),
-                if (!s.owned)
-                  StatusLabel(
-                    text: l10n.subscriptionSharedLabel,
-                    icon: Icons.group_outlined,
-                  ),
-              ],
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -934,7 +944,12 @@ class _HistoryCard extends ConsumerWidget {
         if (events.isEmpty)
           Padding(
             padding: const EdgeInsets.all(Insets.md),
-            child: Text(l10n.subscriptionHistoryEmpty),
+            child: Text(
+              l10n.subscriptionHistoryEmpty,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
         for (final SubscriptionEvent e in shown) _EventRow(event: e),
         if (!showAll && events.length > shown.length)

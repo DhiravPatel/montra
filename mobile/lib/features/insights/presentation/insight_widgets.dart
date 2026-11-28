@@ -84,11 +84,31 @@ class InsightTile extends StatelessWidget {
 }
 
 /// The record an insight is about, from its `message_params`, as a route
-/// and a label; null when it names none the app can open.
+/// and a label; null when it names none the app can open. A recurring bill
+/// that went up ([subtype] `recurring_bill_increase`) opens the recurring
+/// payment rather than its latest transaction.
 ({String route, String label, bool tab})? insightRecordLink(
   AppLocalizations l10n,
-  InsightParams p,
-) {
+  InsightParams p, {
+  String? subtype,
+}) {
+  if (subtype == 'recurring_bill_increase') {
+    if (p.text('recurring_rule_id') case final String id) {
+      return (
+        route: AppRoutes.recurringDetail(id),
+        label: l10n.insightOpenRecurring,
+        tab: false,
+      );
+    }
+  }
+  // My Price Book: the product whose price was above usual.
+  if (p.text('tracked_product_id') case final String id) {
+    return (
+      route: AppRoutes.priceBookProduct(id),
+      label: l10n.insightOpenTrackedProduct,
+      tab: false,
+    );
+  }
   if (p.text('transaction_id') case final String id) {
     return (
       route: AppRoutes.transactionDetail(id),
@@ -143,3 +163,50 @@ class InsightTile extends StatelessWidget {
   }
   return null;
 }
+
+/// Where a cited record (`evidence_refs[]`) opens: a route and whether it
+/// is a tab (`go`) rather than a pushed screen; null for records without a
+/// screen of their own (subscription changes, recurring due dates).
+({String route, bool tab})? evidenceRefRoute(EvidenceRefDto ref) =>
+    switch (ref.typeValue) {
+      EvidenceRefDtoType.transaction => (
+        route: AppRoutes.transactionDetail(ref.id),
+        tab: false,
+      ),
+      EvidenceRefDtoType.subscription => (
+        route: AppRoutes.subscriptionDetail(ref.id),
+        tab: false,
+      ),
+      EvidenceRefDtoType.recurringRule => (
+        route: AppRoutes.recurringDetail(ref.id),
+        tab: false,
+      ),
+      EvidenceRefDtoType.budget => (
+        route: AppRoutes.budgetDetail(ref.id),
+        tab: false,
+      ),
+      EvidenceRefDtoType.merchant => (
+        route: AppRoutes.merchantDetail(ref.id),
+        tab: false,
+      ),
+      EvidenceRefDtoType.account => (
+        route: AppRoutes.accountDetail(ref.id),
+        tab: false,
+      ),
+      EvidenceRefDtoType.category => (
+        route: Uri(
+          path: AppRoutes.transactions,
+          queryParameters: <String, String>{'category_id': ref.id},
+        ).toString(),
+        tab: true,
+      ),
+      EvidenceRefDtoType.trackedProduct => (
+        route: AppRoutes.priceBookProduct(ref.id),
+        tab: false,
+      ),
+      // A price point opens through its product (the cited product).
+      EvidenceRefDtoType.pricePoint ||
+      EvidenceRefDtoType.subscriptionEvent ||
+      EvidenceRefDtoType.recurringOccurrence ||
+      EvidenceRefDtoType.unrecognized => null,
+    };

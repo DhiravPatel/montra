@@ -14,6 +14,7 @@ type PeriodOutcome struct {
 	BudgetID uuid.UUID
 	Name     string
 	Currency string
+	Period   string // weekly, monthly or annual
 	Start    time.Time
 	End      time.Time
 	Limit    int64
@@ -55,7 +56,7 @@ func (s *Service) RecentOutcomes(ctx context.Context, tx pgx.Tx, uid uuid.UUID, 
 			if err != nil {
 				return nil, err
 			}
-			out = append(out, PeriodOutcome{BudgetID: b.ID, Name: b.Name, Currency: b.Currency, Start: r.Start, End: r.End,
+			out = append(out, PeriodOutcome{BudgetID: b.ID, Name: b.Name, Currency: b.Currency, Period: b.Period, Start: r.Start, End: r.End,
 				Limit: prog.Limit.AmountMinor, Spent: prog.Spent.AmountMinor})
 		}
 	}

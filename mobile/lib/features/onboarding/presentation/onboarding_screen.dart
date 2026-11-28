@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
+import 'package:montra_mobile/core/analytics/product_analytics.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/auth/auth_controller.dart';
@@ -159,6 +160,8 @@ class _WizardState extends ConsumerState<_Wizard> {
   late PreferencesPatchEmailDigest _digest =
       PreferencesPatchEmailDigest.fromJson(widget.preferences.emailDigest.json);
   PreferencesPatchIncomeRange? _income;
+  late bool _analytics = widget.preferences.analyticsOptIn;
+  late bool _analyticsSaved = widget.preferences.analyticsOptIn;
   GoalDto? _goal;
   final List<AccountDto> _created = <AccountDto>[];
   ServerFormErrors _errors = ServerFormErrors.none;
@@ -296,6 +299,37 @@ class _WizardState extends ConsumerState<_Wizard> {
     }
   }
 
+  /// Saves the usage-counts choice (only when it changed) and moves on.
+  Future<void> _savePrivacy() async {
+    final AppLocalizations l10n = context.l10n;
+    final bool analytics = _analytics;
+    setState(() => _errors = ServerFormErrors.none);
+    try {
+      if (analytics != _analyticsSaved) {
+        if (!analytics) {
+          // Stops at once, before the server answers.
+          ref.analyticsOptInChanged(false);
+        }
+        final PreferencesDto saved = await _controller.savePreferences(
+          PreferencesPatch(analyticsOptIn: analytics),
+        );
+        _analyticsSaved = saved.analyticsOptIn;
+      }
+      _controller.complete(<String>[OnboardingSteps.privacy]);
+      _next();
+    } on ApiException catch (error) {
+      if (mounted) {
+        setState(
+          () => _errors = ServerFormErrors.from(
+            l10n,
+            error,
+            fieldMap: const <String, String>{},
+          ),
+        );
+      }
+    }
+  }
+
   Future<void> _saveIncome() async {
     final AppLocalizations l10n = context.l10n;
     final PreferencesPatchIncomeRange? income = _income;
@@ -415,12 +449,10 @@ class _WizardState extends ConsumerState<_Wizard> {
                 ),
           title: Text(l10n.onboardingTitle),
           bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4),
+            preferredSize: const Size.fromHeight(Insets.md),
             child: Semantics(
               label: l10n.onboardingProgress(index + 1, _order.length),
-              child: LinearProgressIndicator(
-                value: (index + 1) / _order.length,
-              ),
+              child: _StepBar(current: index, total: _order.length),
             ),
           ),
         ),
@@ -433,7 +465,8 @@ class _WizardState extends ConsumerState<_Wizard> {
               children: <Widget>[
                 Text(
                   l10n.onboardingProgress(index + 1, _order.length),
-                  style: Theme.of(context).textTheme.labelLarge,
+                  style: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(color: Theme.of(context).colorScheme.primary),
                 ),
                 TextButton(
                   onPressed: () => _finish(skipRest: true),
@@ -441,7 +474,7 @@ class _WizardState extends ConsumerState<_Wizard> {
                 ),
               ],
             ),
-            const SizedBox(height: Insets.sm),
+            const SizedBox(height: Insets.md),
             if (general != null) ...<Widget>[
               NoticeBanner(
                 tone: NoticeTone.error,
@@ -466,9 +499,9 @@ class _WizardState extends ConsumerState<_Wizard> {
         final String name = auth is SignedIn ? auth.user.displayName : '';
         return <Widget>[
           SectionHeading(l10n.onboardingWelcomeTitle(name), large: true),
-          const SizedBox(height: Insets.md),
-          Text(l10n.onboardingWelcomeBody),
-          const SizedBox(height: Insets.md),
+          const SizedBox(height: Insets.sm),
+          Text(l10n.onboardingWelcomeBody, style: _lead(theme)),
+          const SizedBox(height: Insets.lg),
           _Point(
             icon: Icons.volunteer_activism_outlined,
             text: l10n.welcomeFreeBody,
@@ -487,7 +520,7 @@ class _WizardState extends ConsumerState<_Wizard> {
       case _Step.privacy:
         return <Widget>[
           SectionHeading(l10n.onboardingPrivacyTitle, large: true),
-          const SizedBox(height: Insets.md),
+          const SizedBox(height: Insets.lg),
           _Point(
             icon: Icons.block_outlined,
             text: l10n.onboardingPrivacyNotSold,
@@ -501,21 +534,23 @@ class _WizardState extends ConsumerState<_Wizard> {
             text: l10n.onboardingPrivacyNoSms,
           ),
           _Point(icon: Icons.tune, text: l10n.onboardingPrivacyControl),
-          const SizedBox(height: Insets.lg),
-          SubmitButton(
-            label: l10n.actionContinue,
-            onPressed: () async {
-              _controller.complete(<String>[OnboardingSteps.privacy]);
-              _next();
-            },
+          const SizedBox(height: Insets.sm),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: _analytics,
+            title: Text(l10n.onboardingAnalyticsLabel),
+            subtitle: Text(l10n.onboardingAnalyticsHelp),
+            onChanged: (bool on) => setState(() => _analytics = on),
           ),
+          const SizedBox(height: Insets.lg),
+          SubmitButton(label: l10n.actionContinue, onPressed: _savePrivacy),
         ];
       case _Step.region:
         return <Widget>[
           SectionHeading(l10n.onboardingRegionTitle, large: true),
           const SizedBox(height: Insets.sm),
-          Text(l10n.onboardingRegionBody),
-          const SizedBox(height: Insets.md),
+          Text(l10n.onboardingRegionBody, style: _lead(theme)),
+          const SizedBox(height: Insets.lg),
           Form(
             key: _regionForm,
             child: Column(
@@ -602,8 +637,8 @@ class _WizardState extends ConsumerState<_Wizard> {
         return <Widget>[
           SectionHeading(l10n.onboardingIncomeTitle, large: true),
           const SizedBox(height: Insets.sm),
-          Text(l10n.onboardingIncomeBody),
-          const SizedBox(height: Insets.md),
+          Text(l10n.onboardingIncomeBody, style: _lead(theme)),
+          const SizedBox(height: Insets.lg),
           RadioGroup<PreferencesPatchIncomeRange>(
             groupValue: _income,
             onChanged: (PreferencesPatchIncomeRange? r) =>
@@ -649,10 +684,13 @@ class _WizardState extends ConsumerState<_Wizard> {
         return <Widget>[
           SectionHeading(l10n.onboardingAccountsTitle, large: true),
           const SizedBox(height: Insets.sm),
-          Text(l10n.onboardingAccountsBody),
-          const SizedBox(height: Insets.md),
+          Text(l10n.onboardingAccountsBody, style: _lead(theme)),
+          const SizedBox(height: Insets.lg),
           for (final AccountDto a in _created)
-            Card(child: AccountTile(account: a)),
+            Card(
+              margin: const EdgeInsets.only(bottom: Insets.sm),
+              child: AccountTile(account: a),
+            ),
           if (_created.isNotEmpty) const SizedBox(height: Insets.sm),
           OutlinedButton.icon(
             onPressed: _addAccount,
@@ -678,8 +716,8 @@ class _WizardState extends ConsumerState<_Wizard> {
         return <Widget>[
           SectionHeading(l10n.onboardingCategoriesTitle, large: true),
           const SizedBox(height: Insets.sm),
-          Text(l10n.onboardingCategoriesBody),
-          const SizedBox(height: Insets.md),
+          Text(l10n.onboardingCategoriesBody, style: _lead(theme)),
+          const SizedBox(height: Insets.lg),
           const _StarterCategories(),
           const SizedBox(height: Insets.lg),
           SubmitButton(
@@ -694,8 +732,8 @@ class _WizardState extends ConsumerState<_Wizard> {
         return <Widget>[
           SectionHeading(l10n.onboardingNotificationsTitle, large: true),
           const SizedBox(height: Insets.sm),
-          Text(l10n.onboardingNotificationsBody),
-          const SizedBox(height: Insets.md),
+          Text(l10n.onboardingNotificationsBody, style: _lead(theme)),
+          const SizedBox(height: Insets.lg),
           RadioGroup<PreferencesPatchEmailDigest>(
             groupValue: _digest,
             onChanged: (PreferencesPatchEmailDigest? d) {
@@ -732,7 +770,9 @@ class _WizardState extends ConsumerState<_Wizard> {
           const SizedBox(height: Insets.sm),
           Text(
             l10n.onboardingFinishNote,
-            style: theme.textTheme.bodySmall,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
             textAlign: TextAlign.center,
           ),
         ];
@@ -756,6 +796,48 @@ String _digestHelp(AppLocalizations l10n, PreferencesPatchEmailDigest d) =>
       PreferencesPatchEmailDigest.unrecognized => l10n.onboardingDigestOffHelp,
     };
 
+/// Supporting text under a step's heading.
+TextStyle? _lead(ThemeData theme) => theme.textTheme.bodyLarge?.copyWith(
+  color: theme.colorScheme.onSurfaceVariant,
+);
+
+/// The step indicator under the app bar: one segment per step, filled up
+/// to the current one (decorative; the words "Step 2 of 8" carry it).
+class _StepBar extends StatelessWidget {
+  const _StepBar({required this.current, required this.total});
+
+  final int current;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    return ExcludeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Insets.md, 0, Insets.md, Insets.sm),
+        child: Row(
+          children: <Widget>[
+            for (int i = 0; i < total; i++) ...<Widget>[
+              if (i > 0) const SizedBox(width: Insets.xs),
+              Expanded(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: i <= current
+                        ? scheme.primary
+                        : scheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: const SizedBox(height: Insets.sm),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _Point extends StatelessWidget {
   const _Point({required this.icon, required this.text});
 
@@ -763,19 +845,34 @@ class _Point extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: Insets.xs + 2),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        ExcludeSemantics(
-          child: Icon(icon, color: Theme.of(context).colorScheme.primary),
-        ),
-        const SizedBox(width: Insets.md),
-        Expanded(child: Text(text)),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Insets.md),
+      child: Row(
+        children: <Widget>[
+          ExcludeSemantics(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Icon(
+                  icon,
+                  size: 22,
+                  color: theme.colorScheme.onPrimaryContainer,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: Insets.md),
+          Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
+        ],
+      ),
+    );
+  }
 }
 
 class _SkipButton extends StatelessWidget {

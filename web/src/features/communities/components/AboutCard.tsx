@@ -38,7 +38,7 @@ export function AboutCard({ community }: { community: Community }) {
                 {community.topics.map((topic) => (
                   <li
                     key={topic}
-                    className="rounded-full border border-line bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-fg"
+                    className="rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-fg"
                   >
                     {topic}
                   </li>
@@ -54,7 +54,7 @@ export function AboutCard({ community }: { community: Community }) {
         </Facts>
         {community.rules ? (
           <section aria-labelledby={rulesId} className="space-y-2">
-            <h3 id={rulesId} className="text-base font-semibold text-fg">
+            <h3 id={rulesId} className="text-base font-bold tracking-tight text-fg">
               {t('communities.about.rules')}
             </h3>
             <UserText text={community.rules} className="text-sm" />

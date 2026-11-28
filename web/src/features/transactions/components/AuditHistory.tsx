@@ -16,6 +16,13 @@ const actionLabel: Readonly<Record<string, MessageKey>> = {
   attachment_added: 'transactions.audit.action.attachment_added',
   attachment_removed: 'transactions.audit.action.attachment_removed',
   rule_categorized: 'transactions.audit.action.rule_categorized',
+  converted_to_transfer: 'transactions.audit.action.converted_to_transfer',
+  conversion_undone: 'transactions.audit.action.conversion_undone',
+  linked_to_loan: 'transactions.audit.action.linked_to_loan',
+  automation_applied: 'transactions.audit.action.automation_applied',
+  automation_undone: 'transactions.audit.action.automation_undone',
+  linked_to_claim: 'transactions.audit.action.linked_to_claim',
+  unlinked_from_claim: 'transactions.audit.action.unlinked_from_claim',
 };
 
 const actorLabel: Readonly<Record<string, MessageKey>> = {
@@ -81,7 +88,7 @@ export function AuditHistory({ transactionId }: { transactionId: string }) {
           const fields = changedFields(event, t);
           return (
             <li key={event.id} className="space-y-0.5">
-              <p className="font-medium text-fg">{label ? t(label) : event.action}</p>
+              <p className="font-semibold text-fg">{label ? t(label) : event.action}</p>
               <p className="text-sm text-fg-muted">
                 {[
                   actor ? t(actor) : event.actor_kind,

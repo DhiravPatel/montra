@@ -8,6 +8,7 @@ import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/auth/auth_controller.dart';
+import 'package:montra_mobile/core/auth/google_flow.dart';
 import 'package:montra_mobile/core/config/app_config.dart';
 import 'package:montra_mobile/core/formatting/currencies.dart';
 import 'package:montra_mobile/core/formatting/currency_catalog.dart';
@@ -22,6 +23,7 @@ import 'package:montra_mobile/features/auth/domain/device_profile.dart';
 import 'package:montra_mobile/features/auth/domain/password_policy.dart';
 import 'package:montra_mobile/features/auth/presentation/currency_picker.dart';
 import 'package:montra_mobile/features/auth/presentation/widgets/auth_scaffold.dart';
+import 'package:montra_mobile/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:montra_mobile/features/auth/presentation/widgets/password_requirements.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -100,6 +102,32 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen>
 
   Future<void> _openDocument(Uri uri) async {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  /// The Google sign-up request: the consents on this screen are required
+  /// first (they are recorded when the account is created).
+  GoogleStartBody? _googleRequest() {
+    final AppLocalizations l10n = context.l10n;
+    if (!_acceptTerms || !_confirmAdult) {
+      setState(
+        () => _errors = ServerFormErrors(general: l10n.googleAgreeFirst),
+      );
+      return null;
+    }
+    final DeviceProfile device =
+        ref.read(deviceProfileProvider).value ?? const DeviceProfile();
+    final String email = _email.text.trim();
+    return GoogleStartBody(
+      intent: GoogleStartBodyIntent.signUp,
+      acceptTerms: true,
+      confirmAdult: true,
+      termsVersion: AppConfig.termsVersion,
+      privacyVersion: AppConfig.privacyVersion,
+      locale: device.localeTag,
+      timezone: device.timezone,
+      currency: _currencyFor(device),
+      loginHint: email.isEmpty ? null : email,
+    );
   }
 
   Future<void> _submit() async {
@@ -309,6 +337,16 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen>
           onPressed: isCountingDown ? null : _submit,
         ),
         const SizedBox(height: Insets.md),
+        GoogleSignInButton(
+          intent: GoogleIntent.signUp,
+          request: _googleRequest,
+          onProblem: (String? message) => setState(
+            () => _errors = message == null
+                ? ServerFormErrors.none
+                : ServerFormErrors(general: message),
+          ),
+        ),
+        const SizedBox(height: Insets.md),
         Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -347,7 +385,7 @@ class _CurrencyField extends StatelessWidget {
     button: true,
     child: InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(14),
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,

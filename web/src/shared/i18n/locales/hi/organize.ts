@@ -9,6 +9,7 @@ const messages = {
   'organize.subnav.rules': 'नियम',
   'organize.subnav.tags': 'टैग',
   'organize.subnav.merchants': 'व्यापारी',
+  'organize.subnav.automation': 'ऑटोमेशन',
   'organize.archived': 'संग्रहित',
   'organize.showArchived': 'संग्रहित दिखाएँ',
   'organize.actionsFor': '{name} के लिए कार्रवाइयाँ',

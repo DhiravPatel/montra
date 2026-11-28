@@ -41,6 +41,10 @@ const ruleMessages: Readonly<Record<string, MessageKey>> = {
   recurring_template_invalid: 'groupMoney.rule.recurring_template_invalid',
   // Pausing a paused (or resuming an active) shared recurring expense: {from, to}.
   invalid_status_transition: 'finance.rule.invalid_status_transition_generic',
+  // Paid by a kitty (spec §1.6 C).
+  kitty_insufficient_funds: 'groupMoney.kitty.insufficient',
+  kitty_payer_fixed: 'groupMoney.kitty.payerFixedError',
+  kitty_not_open: 'groupMoney.kitty.notOpen',
 };
 
 /** Variants that name the settlement's current status (`params.status`). */

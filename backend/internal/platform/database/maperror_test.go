@@ -30,3 +30,19 @@ func TestMapErrorReportsPermissionDenials(t *testing.T) {
 		t.Fatal("other errors must not count as denials")
 	}
 }
+
+// The Reimbursement Claims guard trigger (ADR-060) answers 422
+// claim_linked on any path that did not check first; other check
+// violations stay internal errors.
+func TestMapErrorClaimLinkGuard(t *testing.T) {
+	guard := fmt.Errorf("update: %w", &pgconn.PgError{Code: SQLStateCheckViolation, ConstraintName: "transactions_claim_link",
+		Message: "this transaction is linked to a reimbursement claim"})
+	var ae *apperr.Error
+	if !errors.As(MapError(guard), &ae) || ae.Status != http.StatusUnprocessableEntity || len(ae.Details) != 1 || ae.Details[0].Code != "claim_linked" {
+		t.Fatalf("guard = %v", MapError(guard))
+	}
+	other := &pgconn.PgError{Code: SQLStateCheckViolation, ConstraintName: "transactions_amount_check"}
+	if !errors.As(MapError(other), &ae) || ae.Status != http.StatusInternalServerError {
+		t.Fatalf("other check violation = %v", MapError(other))
+	}
+}

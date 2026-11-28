@@ -26,6 +26,7 @@ const simpleCodes: Readonly<Record<string, MessageKey>> = {
   must_be_future: 'communities.field.pollCloses',
   invalid_parent: 'communities.field.invalidParent',
   invalid_option: 'communities.field.invalidOption',
+  duplicate_image: 'communities.media.errors.duplicate',
   self_not_allowed: 'communities.field.selfNotAllowed',
   reason_required: 'communities.field.reasonRequired',
   share_required: 'communities.field.shareRequired',

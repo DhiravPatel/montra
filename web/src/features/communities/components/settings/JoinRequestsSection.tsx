@@ -108,7 +108,7 @@ export function JoinRequestsSection({ community }: { community: Community }) {
                 ) : null}
               </div>
               {community.status === 'active' ? (
-                <div className="flex shrink-0 gap-2">
+                <div className="flex max-w-full shrink-0 flex-wrap gap-2">
                   <Button
                     size="sm"
                     loading={pending && decide.variables.approve}

@@ -30,7 +30,7 @@ function MyNet({ group }: { group: Group }) {
   if (sign === null) return null;
   const amount = formatMoney(group.my_net, { signDisplay: 'never' });
   return (
-    <p className="flex items-center gap-1.5 text-sm text-fg">
+    <p className="flex items-center gap-1.5 text-sm font-semibold text-fg sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:self-center sm:justify-self-end">
       <Icon
         name={sign === 1 ? 'arrow-down' : sign === -1 ? 'arrow-up' : 'check-circle'}
         className="size-4 shrink-0 text-fg-muted"
@@ -53,20 +53,20 @@ function GroupRow({ group }: { group: Group }) {
     hasTripDetails(group.group_type) ? group.destination : null,
   ].filter(Boolean);
   return (
-    <li className="flex gap-3 py-4 first:pt-0 last:pb-0">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex gap-4 py-4 first:pt-0 last:pb-0">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
         <Icon name={groupTypeIcon[group.group_type]} />
       </span>
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-0 flex-1 space-y-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6 sm:gap-y-1.5 sm:space-y-0">
         <Link
           to={groupPath(group.id)}
-          className="font-medium break-words text-fg underline-offset-4 hover:underline"
+          className="block font-semibold break-words text-fg underline-offset-4 hover:underline sm:justify-self-start"
         >
           {group.name}
         </Link>
         <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
         <MyNet group={group} />
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 sm:col-start-1">
           <GroupTypeBadge type={group.group_type} />
           {group.my_role === 'none' ? null : <RoleBadge role={group.my_role} />}
           <GroupStateBadges group={group} />
@@ -137,7 +137,7 @@ export function GroupsPage() {
         <Card
           title={t('groups.list.title')}
           actions={
-            <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm text-fg">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-fg">
               <input
                 type="checkbox"
                 checked={showArchived}

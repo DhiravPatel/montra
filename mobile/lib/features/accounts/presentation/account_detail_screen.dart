@@ -13,6 +13,7 @@ import 'package:montra_mobile/core/widgets/charts.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
@@ -194,6 +195,11 @@ class _AccountDetailScreenState extends ConsumerState<AccountDetailScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             children: <Widget>[
               _BalanceCard(account: a),
+              if (a.owned &&
+                  a.accountType == AccountDtoAccountType.cash) ...<Widget>[
+                const SizedBox(height: Insets.md),
+                _CashDrawerEntry(account: a),
+              ],
               if (a.status == AccountDtoStatus.active && a.owned) ...<Widget>[
                 const SizedBox(height: Insets.md),
                 _QuickActions(account: a),
@@ -228,88 +234,107 @@ class _BalanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
+    final List<Widget> liability = <Widget>[
+      if (account.isLiability) ...<Widget>[
+        if (account.creditLimit case final Money limit)
+          _MoneyRow(label: l10n.creditLimitLabel, money: limit),
+        if (account.availableCredit case final Money available)
+          _MoneyRow(label: l10n.availableCreditLabel, money: available),
+        if (account.statementDay case final int day)
+          DetailRow(label: l10n.statementDayLabel, value: l10n.dayOfMonth(day)),
+        if (account.paymentDueDay case final int day)
+          DetailRow(
+            label: l10n.paymentDueDayLabel,
+            value: l10n.dayOfMonth(day),
+          ),
+      ],
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        HeroSurface(child: _BalanceHero(account: account)),
+        if (liability.isNotEmpty) ...<Widget>[
+          const SizedBox(height: Insets.md),
+          SectionCard(children: liability),
+        ],
+      ],
+    );
+  }
+}
+
+/// The account's balance on the hero surface: what kind of account it is,
+/// the headline figure, and where the figure comes from. A widget of its
+/// own so the theme it reads is the hero's.
+class _BalanceHero extends StatelessWidget {
+  const _BalanceHero({required this.account});
+
+  final AccountDto account;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
     final ThemeData theme = Theme.of(context);
+    final Color muted = theme.colorScheme.onSurfaceVariant;
     final AccountInputAccountType type = accountTypeOf(account);
     final String? masked = maskedNumberText(account.maskedNumber);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Insets.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                ExcludeSemantics(child: Icon(accountTypeIcon(type))),
-                const SizedBox(width: Insets.sm),
-                Expanded(
-                  child: Text(
-                    <String>[
-                      accountTypeLabel(l10n, type),
-                      ?account.institutionLabel,
-                      ?masked,
-                    ].join(' · '),
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ),
-              ],
+            ExcludeSemantics(
+              child: Icon(accountTypeIcon(type), size: 20, color: muted),
             ),
-            const SizedBox(height: Insets.md),
-            AccountBalanceText(
-              account,
-              textAlign: TextAlign.start,
-              style: theme.textTheme.headlineMedium,
+            const SizedBox(width: Insets.sm),
+            Expanded(
+              child: Text(
+                <String>[
+                  accountTypeLabel(l10n, type),
+                  ?account.institutionLabel,
+                  ?masked,
+                ].join(' · '),
+                style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+              ),
             ),
-            const SizedBox(height: Insets.sm),
-            Wrap(
-              spacing: Insets.sm,
-              runSpacing: Insets.xs,
-              children: <Widget>[
-                StatusLabel(
-                  text: balanceSourceLabel(l10n, account.balanceSource),
-                  icon:
-                      account.balanceSource == AccountDtoBalanceSource.provider
-                      ? Icons.verified_outlined
-                      : Icons.edit_note,
-                ),
-                if (account.status != AccountDtoStatus.active)
-                  StatusLabel(
-                    text: accountStatusLabel(l10n, account.status),
-                    tone: StatusTone.caution,
-                  ),
-                if (!account.owned)
-                  StatusLabel(
-                    text: l10n.accountSharedReadOnly,
-                    icon: Icons.group_outlined,
-                  ),
-              ],
-            ),
-            const SizedBox(height: Insets.sm),
-            Text(
-              account.balanceSource == AccountDtoBalanceSource.provider
-                  ? l10n.providerBalanceNote
-                  : l10n.trackedBalanceNote,
-              style: theme.textTheme.bodySmall,
-            ),
-            if (account.isLiability) ...<Widget>[
-              const Divider(height: Insets.lg),
-              if (account.creditLimit case final Money limit)
-                _MoneyRow(label: l10n.creditLimitLabel, money: limit),
-              if (account.availableCredit case final Money available)
-                _MoneyRow(label: l10n.availableCreditLabel, money: available),
-              if (account.statementDay case final int day)
-                DetailRow(
-                  label: l10n.statementDayLabel,
-                  value: l10n.dayOfMonth(day),
-                ),
-              if (account.paymentDueDay case final int day)
-                DetailRow(
-                  label: l10n.paymentDueDayLabel,
-                  value: l10n.dayOfMonth(day),
-                ),
-            ],
           ],
         ),
-      ),
+        const SizedBox(height: Insets.sm),
+        AccountBalanceText(
+          account,
+          textAlign: TextAlign.start,
+          style: theme.textTheme.headlineLarge,
+        ),
+        const SizedBox(height: Insets.md),
+        Wrap(
+          spacing: Insets.sm,
+          runSpacing: Insets.xs,
+          children: <Widget>[
+            StatusLabel(
+              text: balanceSourceLabel(l10n, account.balanceSource),
+              icon: account.balanceSource == AccountDtoBalanceSource.provider
+                  ? Icons.verified_outlined
+                  : Icons.edit_note,
+            ),
+            if (account.status != AccountDtoStatus.active)
+              StatusLabel(
+                text: accountStatusLabel(l10n, account.status),
+                tone: StatusTone.caution,
+              ),
+            if (!account.owned)
+              StatusLabel(
+                text: l10n.accountSharedReadOnly,
+                icon: Icons.group_outlined,
+              ),
+          ],
+        ),
+        const SizedBox(height: Insets.sm + Insets.xs),
+        Text(
+          account.balanceSource == AccountDtoBalanceSource.provider
+              ? l10n.providerBalanceNote
+              : l10n.trackedBalanceNote,
+          style: theme.textTheme.bodySmall?.copyWith(color: muted),
+        ),
+      ],
     );
   }
 }
@@ -385,6 +410,77 @@ class _QuickActions extends StatelessWidget {
   }
 }
 
+/// The way into the Cash Drawer of a cash account, with when it was last
+/// counted.
+class _CashDrawerEntry extends StatelessWidget {
+  const _CashDrawerEntry({required this.account});
+
+  final AccountDto account;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    final String locale = Localizations.localeOf(context).toString();
+    final DateTime? last = account.lastCountedAt;
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          ListTile(
+            minTileHeight: 64,
+            leading: const _IconChip(Icons.payments_outlined),
+            title: Text(l10n.cashDrawerAccountAction),
+            subtitle: Text(
+              last == null
+                  ? l10n.cashDrawerAccountNeverCounted
+                  : l10n.cashDrawerAccountLastCounted(
+                      formatDateTime(last, locale: locale),
+                    ),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.cashDrawer(account.id)),
+          ),
+          // Counting is the drawer's main job: one tap from the account.
+          if (account.status == AccountDtoStatus.active)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Insets.md,
+                0,
+                Insets.md,
+                Insets.md,
+              ),
+              child: FilledButton.tonalIcon(
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: () => context.push(AppRoutes.cashCount(account.id)),
+                icon: const Icon(Icons.calculate_outlined),
+                label: Text(l10n.cashDrawerCountCash),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A decorative 40dp round chip behind a row's icon.
+class _IconChip extends StatelessWidget {
+  const _IconChip(this.icon);
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    return ExcludeSemantics(
+      child: CircleAvatar(
+        backgroundColor: scheme.surfaceContainerHigh,
+        foregroundColor: scheme.onSurfaceVariant,
+        child: Icon(icon),
+      ),
+    );
+  }
+}
+
 class _HistoryCard extends ConsumerWidget {
   const _HistoryCard({required this.account});
 
@@ -427,7 +523,11 @@ class _HistoryCard extends ConsumerWidget {
     if (points.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(Insets.md),
-        child: Text(l10n.balanceHistoryEmpty),
+        child: Text(
+          l10n.balanceHistoryEmpty,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       );
     }
     BalancePoint low = points.first;
@@ -505,7 +605,12 @@ class _RecentCard extends ConsumerWidget {
           if (page.items.isEmpty)
             Padding(
               padding: const EdgeInsets.all(Insets.md),
-              child: Text(l10n.accountNoTransactions),
+              child: Text(
+                l10n.accountNoTransactions,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             )
           else
             for (final TransactionDto t in page.items)
@@ -551,6 +656,14 @@ class _DetailsCard extends StatelessWidget {
           DetailRow(
             label: l10n.lastReconciledBalanceLabel,
             child: MoneyText(balance, label: l10n.lastReconciledBalanceLabel),
+          ),
+        if (account.accountType == AccountDtoAccountType.cash)
+          DetailRow(
+            label: l10n.cashDrawerSummaryLastCounted,
+            value: switch (account.lastCountedAt) {
+              final DateTime at => formatDateTime(at, locale: locale),
+              null => l10n.cashDrawerAccountNeverCounted,
+            },
           ),
         if (account.lastImportAt case final DateTime at)
           DetailRow(

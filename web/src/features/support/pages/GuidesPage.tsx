@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAnnounce } from '@/shared/accessibility/AnnouncerContext';
 import { Card } from '@/shared/components/Card';
+import { Icon } from '@/shared/components/Icon';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { EmptyState } from '@/shared/components/states';
 import { TextField } from '@/shared/components/TextField';
@@ -16,11 +17,16 @@ import { searchGuides, searchWords } from '../guides/search';
 function GuideItem({ id }: { id: HelpGuideId }) {
   const { t } = useI18n();
   return (
-    <li className="space-y-1 py-3">
-      <TextLink to={helpGuidePath(id)} className="text-base">
-        {t(`helpGuides.${id}.title`)}
-      </TextLink>
-      <p className="text-sm text-fg-muted">{t(`helpGuides.${id}.summary`)}</p>
+    <li className="flex gap-3 py-3.5">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+        <Icon name="book-open" />
+      </span>
+      <div className="min-w-0 space-y-1">
+        <TextLink to={helpGuidePath(id)} className="text-base font-semibold">
+          {t(`helpGuides.${id}.title`)}
+        </TextLink>
+        <p className="text-sm text-fg-muted">{t(`helpGuides.${id}.summary`)}</p>
+      </div>
     </li>
   );
 }
@@ -59,7 +65,7 @@ export function GuidesPage() {
       <div className="space-y-6">
         {helpTopics.map((topic) => (
           <Card key={topic.id} title={t(`helpGuides.topic.${topic.id}`)}>
-            <ul className="-my-3 divide-y divide-line">
+            <ul className="-my-3.5 divide-y divide-line">
               {topic.guides.map((id) => (
                 <GuideItem key={id} id={id} />
               ))}
@@ -80,7 +86,7 @@ export function GuidesPage() {
   } else {
     content = (
       <Card title={t('helpGuides.ui.resultCount', { count: matches.length })}>
-        <ul className="-my-3 divide-y divide-line">
+        <ul className="-my-3.5 divide-y divide-line">
           {matches.map((id) => (
             <GuideItem key={id} id={id} />
           ))}

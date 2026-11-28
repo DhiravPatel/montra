@@ -25,6 +25,8 @@ import (
 // Service implements the social graph.
 type Service struct {
 	DB *database.DB
+	// Contacts turns on contact discovery and holds its pepper (contacts.go).
+	Contacts ContactsConfig
 }
 
 // PublicProfile is the minimal profile other users may see.

@@ -35,6 +35,23 @@ subscriptionsProvider = FutureProvider.autoDispose
           .list(status: status.isEmpty ? null : status);
     });
 
+/// A renewal date range from a link (`renews_from`, `renews_to`).
+typedef RenewalRange = ({String from, String to});
+
+/// Trial and active subscriptions renewing in a range (a link's
+/// `renews_from` and `renews_to`, e.g. from the Weekly Review).
+final FutureProviderFamily<List<SubscriptionDto>, RenewalRange>
+subscriptionsRenewingProvider = FutureProvider.autoDispose
+    .family<List<SubscriptionDto>, RenewalRange>((
+      Ref ref,
+      RenewalRange range,
+    ) async {
+      ref.watch(financeRevisionProvider);
+      return ref
+          .read(subscriptionsApiProvider)
+          .list(renewsFrom: range.from, renewsTo: range.to);
+    });
+
 /// One subscription with its history.
 final FutureProviderFamily<SubscriptionDetail, String>
 subscriptionDetailProvider = FutureProvider.autoDispose

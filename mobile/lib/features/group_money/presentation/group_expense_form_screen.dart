@@ -29,6 +29,7 @@ import 'package:montra_mobile/features/group_money/application/group_money_provi
 import 'package:montra_mobile/features/group_money/data/group_money_api.dart';
 import 'package:montra_mobile/features/group_money/domain/group_money_display.dart';
 import 'package:montra_mobile/features/group_money/presentation/group_money_widgets.dart';
+import 'package:montra_mobile/features/kitty/presentation/kitty_expense_payer.dart';
 import 'package:montra_mobile/features/receipts/presentation/file_actions.dart';
 
 /// Adds a shared expense (with an `Idempotency-Key`, so a retry never adds
@@ -44,6 +45,9 @@ class GroupExpenseFormScreen extends ConsumerWidget {
   const GroupExpenseFormScreen({
     required this.groupId,
     this.expenseId,
+    this.kittyId,
+    this.description,
+    this.returnCreated = false,
     super.key,
   });
 
@@ -52,6 +56,17 @@ class GroupExpenseFormScreen extends ConsumerWidget {
 
   /// The expense to edit, or null to add one.
   final String? expenseId;
+
+  /// A kitty to pay the new expense from ("Add expense" on a kitty).
+  final String? kittyId;
+
+  /// A starting description for a new expense (a shopping list's store).
+  final String? description;
+
+  /// Return the created expense to the screen that opened the form
+  /// ("Record the purchase" of a shopping list links it) instead of
+  /// opening it.
+  final bool returnCreated;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -65,7 +80,12 @@ class GroupExpenseFormScreen extends ConsumerWidget {
       builder: (BuildContext context, GroupPeople people) {
         final String? id = expenseId;
         if (id == null) {
-          return _ExpenseForm(people: people);
+          return _ExpenseForm(
+            people: people,
+            kittyId: kittyId,
+            description: description,
+            returnCreated: returnCreated,
+          );
         }
         final GroupRecord record = (groupId: groupId, id: id);
         final AsyncValue<GroupExpenseDetail> expense = ref.watch(
@@ -108,10 +128,19 @@ class _ItemDraft {
 }
 
 class _ExpenseForm extends ConsumerStatefulWidget {
-  const _ExpenseForm({required this.people, this.original});
+  const _ExpenseForm({
+    required this.people,
+    this.original,
+    this.kittyId,
+    this.description,
+    this.returnCreated = false,
+  });
 
   final GroupPeople people;
   final GroupExpenseDetail? original;
+  final String? kittyId;
+  final String? description;
+  final bool returnCreated;
 
   @override
   ConsumerState<_ExpenseForm> createState() => _ExpenseFormState();
@@ -144,6 +173,10 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
   List<String> _formerParticipants = <String>[];
   ServerFormErrors _errors = ServerFormErrors.none;
   bool _conflictReloaded = false;
+  // Kitty — Group Pool: the kitty paying instead of people, and whether
+  // the holder confirmed paying what it was short (an advance).
+  String? _kittyId;
+  bool _kittyAdvance = false;
 
   static const Map<String, String> _fields = <String, String>{
     'description': 'description',
@@ -176,6 +209,90 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
       _method = 'equal';
     }
     _load(widget.original);
+    final String? description = widget.description?.trim();
+    if (widget.original == null &&
+        description != null &&
+        description.isNotEmpty) {
+      _description.text = description;
+    }
+    _kittyId = widget.original?.paidByKitty?.kittyId;
+    final String? preset = widget.kittyId;
+    if (widget.original == null && preset != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _presetKitty(preset));
+    }
+  }
+
+  Future<void> _presetKitty(String kittyId) async {
+    try {
+      final List<KittyDto> open = await ref.read(
+        groupKittiesProvider((groupId: _groupId, state: 'open')).future,
+      );
+      for (final KittyDto k in payableKitties(open)) {
+        if (k.id == kittyId && mounted) {
+          _onKitty(k);
+        }
+      }
+    } on Object {
+      // The switch stays off; the expense can still be paid by people.
+    }
+  }
+
+  /// Pays from kitty [k] (null: paid by people). The kitty's members
+  /// become the participants; a kitty in another currency takes the
+  /// amount paid in its currency.
+  void _onKitty(KittyDto? k) {
+    setState(() {
+      _kittyId = k?.id;
+      _kittyAdvance = false;
+      if (k != null && k.currency != _currency) {
+        _foreign = true;
+        _originalCurrency = k.currency;
+        if (_payerMode == _PayerMode.several) {
+          _payerMode = _PayerMode.you;
+        }
+      }
+    });
+    if (k == null) {
+      return;
+    }
+    unawaited(_includeKittyMembers(k.id));
+  }
+
+  Future<void> _includeKittyMembers(String kittyId) async {
+    try {
+      final Set<String> ids = await kittyMemberIds(ref, kittyId);
+      if (!mounted || _kittyId != kittyId) {
+        return;
+      }
+      setState(() {
+        for (final SplitRowState r in _rows) {
+          r.included = ids.contains(r.userId);
+        }
+      });
+    } on Object {
+      // Participants stay as chosen; the server checks them.
+    }
+  }
+
+  Future<void> _onShortfall(KittyShortfall shortfall) async {
+    final String? kittyId = shortfall.kittyId ?? _kittyId;
+    final GoRouter router = GoRouter.of(context);
+    final KittyShortfallChoice? choice = await showKittyShortfallDialog(
+      context,
+      shortfall,
+    );
+    if (!mounted || choice == null || kittyId == null) {
+      return;
+    }
+    switch (choice) {
+      case KittyShortfallChoice.advance:
+        setState(() => _kittyAdvance = true);
+        await _submit();
+      case KittyShortfallChoice.contribute:
+        unawaited(router.push(KittyPaths.contribute(_groupId, kittyId)));
+      case KittyShortfallChoice.topUp:
+        unawaited(router.push(KittyPaths.topUp(_groupId, kittyId)));
+    }
   }
 
   @override
@@ -301,7 +418,9 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
   String? _amountOf(String text, {String? currency}) =>
       readAmount(context, ref, text, currency: currency ?? _currency).value;
 
-  bool get _iPay => switch (_payerMode) {
+  bool get _iPay => _kittyId == null && _iPayInPerson;
+
+  bool get _iPayInPerson => switch (_payerMode) {
     _PayerMode.you => true,
     _PayerMode.one => _people.isMe(_payerId),
     _PayerMode.several =>
@@ -431,6 +550,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     }
     List<ExpensePayerInput>? payers;
     final GroupExpenseDetail? original = widget.original;
+    final String? kittyId = _kittyId;
     switch (_payerMode) {
       // Without payers the caller paid everything (create and edit). A
       // single other payer is sent without an amount: the server makes them
@@ -460,7 +580,9 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
       splitMethod: GroupExpenseInputSplitMethod.fromJson(_method),
       participants: participants,
       items: items,
-      payers: payers,
+      payers: kittyId == null ? payers : null,
+      payerKittyId: kittyId,
+      kittyAdvance: kittyId != null && _kittyAdvance ? true : null,
       originalAmount: _foreign
           ? _amountOf(_originalAmount.text, currency: _originalCurrency)
           : null,
@@ -487,7 +609,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     final Map<String, String> missing = <String, String>{
       if (_foreign && _originalCurrency == null)
         'currency': l10n.gxChooseCurrency,
-      if (_payerMode == _PayerMode.one && _payerId == null)
+      if (_kittyId == null && _payerMode == _PayerMode.one && _payerId == null)
         'payers': l10n.gxChoosePayer,
     };
     if (missing.isNotEmpty) {
@@ -519,8 +641,13 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
         return;
       }
       groupMoneyChanged(ref, _groupId);
+      if (_kittyId != null) {
+        kittyChanged(ref);
+      }
       showSnack(context, _editing ? l10n.gxExpenseSaved : l10n.gxExpenseAdded);
-      if (original == null) {
+      if (original == null && widget.returnCreated) {
+        router.pop(saved);
+      } else if (original == null) {
         unawaited(
           router.pushReplacement(
             AppRoutes.groupExpenseDetail(_groupId, saved.id),
@@ -541,6 +668,12 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
           groupExpenseProvider((groupId: _groupId, id: original.id)),
         );
         setState(() => _conflictReloaded = true);
+        return;
+      }
+      if (KittyShortfall.of(error) case final KittyShortfall shortfall
+          when _kittyId != null) {
+        // Asked outside the submission, so the button is free again.
+        unawaited(_onShortfall(shortfall));
         return;
       }
       setState(
@@ -856,7 +989,30 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     ThemeData theme,
     Map<String, AccountDto> accounts,
   ) {
+    final KittyPayerDto? paidByKitty = widget.original?.paidByKitty;
+    if (paidByKitty != null) {
+      // Who paid cannot change between a kitty and people on edit.
+      return <Widget>[
+        KittyBadge(name: paidByKitty.name),
+        const SizedBox(height: Insets.xs),
+        Text(l10n.ktPayerFixedNote, style: theme.textTheme.bodySmall),
+      ];
+    }
+    final Widget kittyToggle = _editing
+        ? const SizedBox.shrink()
+        : KittyPayerToggle(
+            groupId: _groupId,
+            selectedId: _kittyId,
+            onChanged: _onKitty,
+          );
+    if (_kittyId != null) {
+      return <Widget>[
+        kittyToggle,
+        Text(l10n.ktPaidFromKittyNote, style: theme.textTheme.bodySmall),
+      ];
+    }
     final List<Widget> out = <Widget>[
+      kittyToggle,
       Wrap(
         spacing: Insets.xs,
         runSpacing: Insets.xs,

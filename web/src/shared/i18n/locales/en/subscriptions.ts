@@ -22,6 +22,7 @@ const messages = {
   'subscriptions.status.cancellation_pending': 'Cancelling',
   'subscriptions.status.cancelled': 'Cancelled',
   'subscriptions.filter.label': 'Show',
+  'subscriptions.filter.renewing': 'trial and active subscriptions renewing from {from} to {to}',
   'subscriptions.filter.current': 'Current (not cancelled)',
   'subscriptions.filter.trial': 'Free trials',
   'subscriptions.filter.active': 'Active',

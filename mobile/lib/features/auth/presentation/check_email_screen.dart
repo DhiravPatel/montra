@@ -26,14 +26,26 @@ class CheckEmailScreen extends StatelessWidget {
     return AuthScaffold(
       title: l10n.checkEmailTitle,
       children: <Widget>[
-        ExcludeSemantics(
-          child: Icon(
-            Icons.mark_email_unread_outlined,
-            size: 56,
-            color: theme.colorScheme.primary,
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ExcludeSemantics(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Icon(
+                  Icons.mark_email_unread_outlined,
+                  size: 34,
+                  color: theme.colorScheme.onPrimaryContainer,
+                ),
+              ),
+            ),
           ),
         ),
-        const SizedBox(height: Insets.md),
+        const SizedBox(height: Insets.md + Insets.xs),
         Text(
           address == null
               ? l10n.checkEmailBodyNoAddress
@@ -41,7 +53,12 @@ class CheckEmailScreen extends StatelessWidget {
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: Insets.sm),
-        Text(l10n.checkEmailSpamHint, style: theme.textTheme.bodyMedium),
+        Text(
+          l10n.checkEmailSpamHint,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: Insets.lg),
         FilledButton.icon(
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),

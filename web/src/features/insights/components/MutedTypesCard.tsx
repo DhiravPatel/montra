@@ -61,10 +61,10 @@ export function MutedTypesCard({ pendingKey, locked, onUnmute }: MutedTypesCardP
           return (
             <li
               key={key}
-              className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
             >
               <div className="min-w-0 flex-1 space-y-0.5">
-                <p className="flex items-center gap-2 font-medium text-fg">
+                <p className="flex items-center gap-2 font-semibold text-fg">
                   <Icon name="bell-off" className="size-4 text-fg-muted" />
                   {label}
                 </p>
@@ -111,13 +111,13 @@ export function MutedTypesCard({ pendingKey, locked, onUnmute }: MutedTypesCardP
   return (
     <section
       aria-labelledby={MUTED_TYPES_HEADING_ID}
-      className="mt-8 rounded-xl border border-line bg-surface p-5 shadow-card sm:p-6"
+      className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
     >
       <div className="mb-4 space-y-1">
         <h2
           id={MUTED_TYPES_HEADING_ID}
           tabIndex={-1}
-          className="text-lg font-semibold text-fg outline-none"
+          className="text-lg font-bold tracking-tight text-fg outline-none"
         >
           {t('insights.muted.title')}
         </h2>

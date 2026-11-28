@@ -177,7 +177,7 @@ export function ReconciliationPage() {
           description={
             <span>
               {t('reconciliation.form.description')}{' '}
-              <span className="whitespace-nowrap">
+              <span className="sm:whitespace-nowrap">
                 {t('reconciliation.form.current')} <MoneyText money={current.balance} />
               </span>
             </span>

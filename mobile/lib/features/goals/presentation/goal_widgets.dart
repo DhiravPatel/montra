@@ -20,15 +20,21 @@ class GoalProgressBar extends StatelessWidget {
   final int percentBp;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(999),
-      child: LinearProgressIndicator(
-        value: goalProgressFraction(percentBp),
-        minHeight: 8,
+  Widget build(BuildContext context) {
+    // Read from the scheme so the bar also reads on the hero surface.
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(999),
+        child: LinearProgressIndicator(
+          value: goalProgressFraction(percentBp),
+          minHeight: 8,
+          color: scheme.primary,
+          backgroundColor: scheme.surfaceContainerHighest,
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Chips saying whether a goal is paused, achieved… and whether it is
@@ -90,8 +96,14 @@ class GoalTile extends ConsumerWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    ExcludeSemantics(child: Icon(goalTypeIcon(type))),
-                    const SizedBox(width: Insets.sm),
+                    ExcludeSemantics(
+                      child: CircleAvatar(
+                        backgroundColor: theme.colorScheme.surfaceContainerHigh,
+                        foregroundColor: theme.colorScheme.onSurfaceVariant,
+                        child: Icon(goalTypeIcon(type)),
+                      ),
+                    ),
+                    const SizedBox(width: Insets.sm + Insets.xs),
                     Expanded(
                       child: Text(
                         goal.name,
@@ -124,7 +136,9 @@ class GoalTile extends ConsumerWidget {
                     l10n.goalTargetDateShort(
                       LocalDates.display(targetDate, locale: dateLocale),
                     ),
-                    style: theme.textTheme.bodySmall,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
               ],
             ),

@@ -14,6 +14,7 @@ import (
 	"montra/backend/internal/finance"
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 )
 
 // SubscriptionPatch changes only the fields sent; omitted fields keep their
@@ -362,6 +363,9 @@ func (s *Service) apply(ctx context.Context, tx pgx.Tx, u finance.UserContext, n
 			return err
 		}
 		if !ok {
+			if err := filescan.Gate(ctx, tx, *p.InvoiceFileID); err != nil {
+				return err // still being checked, or blocked as malware
+			}
 			return apperr.FieldError("body.invoice_file_id", "Upload the invoice first (purpose subscription_invoice).")
 		}
 		n.invoice = p.InvoiceFileID

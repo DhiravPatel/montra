@@ -56,8 +56,14 @@ function idempotent(key: string) {
 
 /** Savings goals (spec §8): goals, contributions, forecast, sharing and export. */
 export const goalsApi = {
-  list: (status: GoalStatusFilter, signal?: AbortSignal): Promise<Goal[]> =>
-    apiData(api.GET('/goals', { params: { query: { status } }, ...signalOption(signal) })),
+  /** behind: only active goals with a target date whose forecast says they are not on track. */
+  list: (status: GoalStatusFilter, signal?: AbortSignal, behind = false): Promise<Goal[]> =>
+    apiData(
+      api.GET('/goals', {
+        params: { query: { status, ...(behind ? { pace: 'behind' as const } : {}) } },
+        ...signalOption(signal),
+      }),
+    ),
   /** Per-currency totals (never converted or added across currencies). */
   report: (signal?: AbortSignal): Promise<GoalReport> =>
     apiData(api.GET('/analytics/goals', signalOption(signal))),
@@ -169,10 +175,10 @@ export const goalsApi = {
 
 export const goalReportKey = [...financeKeys.goals('report'), 'totals'] as const;
 
-export function useGoals(status: GoalStatusFilter) {
+export function useGoals(status: GoalStatusFilter, behind = false) {
   return useQuery({
-    queryKey: financeKeys.goals(status),
-    queryFn: ({ signal }) => goalsApi.list(status, signal),
+    queryKey: behind ? [...financeKeys.goals(status), 'behind'] : financeKeys.goals(status),
+    queryFn: ({ signal }) => goalsApi.list(status, signal, behind),
   });
 }
 

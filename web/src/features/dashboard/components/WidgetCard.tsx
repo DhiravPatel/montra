@@ -82,7 +82,7 @@ export function WidgetCard({
 export function CurrencyHeading({ currency }: { currency: string }) {
   const { t } = useI18n();
   return (
-    <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg-muted">
+    <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">
       {t('dashboard.inCurrency', { currency })}
     </h3>
   );

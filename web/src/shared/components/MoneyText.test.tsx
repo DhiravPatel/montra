@@ -34,4 +34,9 @@ describe('MoneyText', () => {
     renderMoney(<MoneyText money={{ amount: 'not-a-number', currency: 'USD' }} />);
     expect(screen.getByText('not-a-number USD')).toBeInTheDocument();
   });
+
+  it('may break a figure too long for its line instead of overflowing', () => {
+    renderMoney(<MoneyText money={{ amount: '3000000.00', currency: 'INR' }} />);
+    expect(screen.getByText(/3,000,000\.00/)).toHaveClass('break-words', 'tabular-nums');
+  });
 });

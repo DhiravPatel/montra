@@ -8,7 +8,7 @@ import { MoneyText } from '@/shared/components/MoneyText';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { Skeleton } from '@/shared/components/Skeleton';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
-import { accountPath, paths } from '@/shared/config/paths';
+import { accountPath, kittyPath, paths } from '@/shared/config/paths';
 import {
   ACCOUNT_TYPES,
   accountIcon,
@@ -16,10 +16,12 @@ import {
   isAccountType,
 } from '@/shared/finance/labels';
 import { useAccounts } from '@/shared/finance/reference';
+import { useFormatMoney } from '@/shared/formatting/useFormatMoney';
 import type { Account, AccountType } from '@/shared/finance/types';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useT } from '@/shared/i18n/I18nContext';
-import { useAccountTotals } from '../api';
+import { cx } from '@/shared/utils/cx';
+import { useAccountTotals, useHeldForOthers } from '../api';
 import { AccountBalance } from '../components/AccountBalance';
 import { AccountsSubNav } from '../components/AccountsSubNav';
 import { AccountStatusBadges } from '../components/AccountStatusBadges';
@@ -37,7 +39,35 @@ function groupAccounts(accounts: readonly Account[]): { type: AccountType; accou
   })).filter((group) => group.accounts.length > 0);
 }
 
-function AccountRow({ account }: { account: Account }) {
+type HeldLine = NonNullable<ReturnType<typeof useHeldForOthers>['data']>[number];
+
+/** "Held for others: ₹X across 2 kitties" (kitty money in your hands; never your income). */
+function HeldForOthers({ line }: { line: HeldLine }) {
+  const t = useT();
+  const formatMoney = useFormatMoney();
+  return (
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg">
+      <Icon name="wallet" className="size-4 shrink-0 text-fg-muted" />
+      <span>
+        {t('accounts.held.line', {
+          amount: formatMoney(line.held_for_others),
+          count: line.kitties.length,
+        })}
+      </span>
+      {line.kitties.map((kitty) => (
+        <Link
+          key={kitty.kitty_id}
+          to={kittyPath(kitty.group_id, kitty.kitty_id)}
+          className="text-accent underline underline-offset-4"
+        >
+          {kitty.name}
+        </Link>
+      ))}
+    </p>
+  );
+}
+
+function AccountRow({ account, held }: { account: Account; held?: HeldLine | undefined }) {
   const t = useT();
   const details = [
     account.institution_label,
@@ -45,21 +75,28 @@ function AccountRow({ account }: { account: Account }) {
     account.currency,
   ].filter(Boolean);
   return (
-    <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex flex-wrap items-center gap-3 py-3.5 first:pt-0 last:pb-0">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
         <Icon name={accountIcon(account)} />
       </span>
-      <div className="min-w-0 flex-1 space-y-1">
-        <Link
-          to={accountPath(account.id)}
-          className="font-medium text-fg underline-offset-4 hover:underline"
-        >
-          {account.name}
-        </Link>
-        <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
-        <AccountStatusBadges account={account} />
+      {/* With large text on a phone the details move under the icon, and the
+          balance under the details, instead of overflowing. */}
+      <div className="flex min-w-[min(12rem,100%)] flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="min-w-[min(7rem,100%)] flex-1 space-y-1">
+          <Link
+            to={accountPath(account.id)}
+            className="font-semibold text-fg underline-offset-4 hover:underline"
+          >
+            {account.name}
+          </Link>
+          <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
+          <AccountStatusBadges account={account} />
+          {held ? <HeldForOthers line={held} /> : null}
+        </div>
+        <div className="ms-auto">
+          <AccountBalance account={account} />
+        </div>
       </div>
-      <AccountBalance account={account} />
       <span className="sr-only">{t('accounts.list.trackedNote')}</span>
     </li>
   );
@@ -70,7 +107,7 @@ function AccountsSkeleton() {
     <ul className="space-y-4" aria-hidden="true">
       {[0, 1, 2].map((key) => (
         <li key={key} className="flex items-center gap-3">
-          <Skeleton className="size-10" />
+          <Skeleton className="size-10 rounded-full" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-4 w-1/3" />
             <Skeleton className="h-3 w-1/2" />
@@ -89,34 +126,39 @@ function TotalsCard() {
   if (rows.length === 0) return null;
   return (
     <Card title={t('accounts.totals.title')} description={t('accounts.totals.description')}>
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className={cx('grid gap-4', rows.length > 1 && 'lg:grid-cols-2')}>
         {rows.map((total) => (
-          <li key={total.currency} className="rounded-lg border border-line p-4">
-            <p className="text-sm font-medium text-fg-muted">
+          <li key={total.currency} className="hero-surface rounded-2xl p-5 sm:p-7">
+            <p className="text-xs font-bold tracking-[0.08em] text-fg-muted uppercase">
               {t('accounts.totals.currency', { currency: total.currency })}
             </p>
-            <dl className="mt-2 space-y-1 text-sm">
-              <div className="flex justify-between gap-3">
-                <dt className="text-fg-muted">{t('accounts.totals.netWorth')}</dt>
-                <dd>
-                  <MoneyText money={total.net_worth} className="text-lg font-semibold" />
+            <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+              <div className="min-w-0 basis-full border-b border-line pb-5">
+                <dt className="font-medium text-fg-muted">{t('accounts.totals.netWorth')}</dt>
+                <dd className="mt-1">
+                  <MoneyText
+                    money={total.net_worth}
+                    className="block text-4xl font-extrabold tracking-tight text-fg sm:text-5xl"
+                  />
                 </dd>
               </div>
-              <div className="flex justify-between gap-3">
+              <div className="min-w-0">
                 <dt className="text-fg-muted">{t('accounts.totals.assets')}</dt>
-                <dd>
+                <dd className="mt-0.5 text-lg font-bold text-fg">
                   <MoneyText money={total.assets} />
                 </dd>
               </div>
-              <div className="flex justify-between gap-3">
+              <div className="min-w-0">
                 <dt className="text-fg-muted">{t('accounts.totals.liabilities')}</dt>
-                <dd>
+                <dd className="mt-0.5 text-lg font-bold text-fg">
                   <MoneyText money={total.liabilities} />
                 </dd>
               </div>
-              <div className="flex justify-between gap-3">
+              <div className="min-w-0">
                 <dt className="text-fg-muted">{t('accounts.totals.count')}</dt>
-                <dd className="tabular-nums">{total.account_count}</dd>
+                <dd className="mt-0.5 text-lg font-bold text-fg tabular-nums">
+                  {total.account_count}
+                </dd>
               </div>
             </dl>
           </li>
@@ -132,6 +174,11 @@ export function AccountsPage() {
   useDocumentTitle(t('accounts.title'));
   const [showArchived, setShowArchived] = useState(false);
   const accounts = useAccounts(showArchived);
+  const held = useHeldForOthers();
+  const heldByAccount = new Map(
+    (held.data ?? []).filter((line) => line.account_id).map((line) => [line.account_id, line]),
+  );
+  const heldNowhere = (held.data ?? []).filter((line) => !line.account_id);
 
   let content;
   if (accounts.isPending) {
@@ -174,13 +221,17 @@ export function AccountsPage() {
           <section key={group.type} aria-labelledby={`accounts-group-${group.type}`}>
             <h3
               id={`accounts-group-${group.type}`}
-              className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              className="mb-3 text-xs font-bold tracking-[0.08em] text-fg-muted uppercase"
             >
               {t(accountTypeGroupLabel[group.type])}
             </h3>
             <ul className="divide-y divide-line">
               {group.accounts.map((account) => (
-                <AccountRow key={account.id} account={account} />
+                <AccountRow
+                  key={account.id}
+                  account={account}
+                  held={heldByAccount.get(account.id)}
+                />
               ))}
             </ul>
           </section>
@@ -211,6 +262,17 @@ export function AccountsPage() {
       <AccountsSubNav />
       <div className="space-y-6">
         <TotalsCard />
+        {heldNowhere.length > 0 ? (
+          <Card title={t('accounts.held.title')} description={t('accounts.held.description')}>
+            <ul className="space-y-2">
+              {heldNowhere.map((line) => (
+                <li key={line.currency}>
+                  <HeldForOthers line={line} />
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ) : null}
         <Card
           title={t('accounts.list.title')}
           description={t('accounts.list.description')}

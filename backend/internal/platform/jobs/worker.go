@@ -14,10 +14,13 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
 
 	"montra/backend/internal/platform/database"
 	"montra/backend/internal/platform/logging"
 	"montra/backend/internal/platform/observability"
+	"montra/backend/internal/platform/tracing"
 )
 
 // HandlerFunc processes one job. It must be idempotent: at-least-once
@@ -210,57 +213,84 @@ func (w *Worker) track(t string, d int) {
 	w.mu.Unlock()
 }
 
-// saturatedTypes lists job types at their concurrency limit.
-func (w *Worker) saturatedTypes() []string {
+// saturatedTypes lists job types at their concurrency limit, and the free
+// slots of the other limited types (one claim must not start more jobs of
+// a type than it has left).
+func (w *Worker) saturatedTypes() (saturated, limited []string, free []int32) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	// Never nil: pgx encodes a nil slice as NULL, and NOT (x = ANY(NULL)) is
 	// NULL, which would silently exclude every job.
-	out := []string{}
+	saturated, limited, free = []string{}, []string{}, []int32{}
 	for t, h := range w.reg.handlers {
-		if h.concurrency > 0 && w.inFlight[t] >= h.concurrency {
-			out = append(out, t)
+		switch {
+		case h.concurrency <= 0:
+		case w.inFlight[t] >= h.concurrency:
+			saturated = append(saturated, t)
+		default:
+			limited = append(limited, t)
+			free = append(free, int32(h.concurrency-w.inFlight[t])) //nolint:gosec // small positive slot counts
 		}
 	}
-	return out
+	return saturated, limited, free
 }
 
 func (w *Worker) claim(ctx context.Context, limit int) ([]Job, error) {
 	var out []Job
+	saturated, limited, free := w.saturatedTypes()
 	err := w.db.WithSystemTx(ctx, func(tx pgx.Tx) error {
+		out = nil
+		// Picked jobs beyond a limited type's free slots stay queued (their
+		// row locks end with this transaction).
 		rows, err := tx.Query(ctx, `
 with picked as (
-  select id from jobs
+  select id, type, priority, run_after from jobs
   where status = 'queued' and run_after <= now() and queue = any($2::text[])
     and type = any($3::text[]) and not (type = any($4::text[]))
   order by priority, run_after
   limit $5
   for update skip locked
+), allowed as (
+  select r.id from (
+    select id, type, row_number() over (partition by type order by priority, run_after) as n from picked
+  ) r
+  left join unnest($7::text[], $8::int[]) as cap(type, free) on cap.type = r.type
+  where cap.free is null or r.n <= cap.free
 )
 update jobs j set status = 'running', locked_by = $1, locked_until = now() + make_interval(secs => $6),
   attempts = j.attempts + 1, started_at = coalesce(j.started_at, now()), updated_at = now()
-from picked where j.id = picked.id
+from allowed where j.id = allowed.id
 returning j.id, j.type, j.user_id, j.payload, j.attempts, j.max_attempts, coalesce(j.correlation_id, ''), j.cancel_requested`,
-			w.id, w.opts.Queues, w.reg.Types(), w.saturatedTypes(), limit, w.opts.Lease.Seconds())
+			w.id, w.opts.Queues, w.reg.Types(), saturated, limit, w.opts.Lease.Seconds(), limited, free)
 		if err != nil {
 			return err
 		}
-		defer rows.Close()
+		var cancelled []uuid.UUID
 		for rows.Next() {
 			var j Job
 			var cancel bool
 			if err := rows.Scan(&j.ID, &j.Type, &j.UserID, &j.Payload, &j.Attempt, &j.MaxAttempts, &j.CorrelationID, &cancel); err != nil {
+				rows.Close()
 				return err
 			}
 			if cancel {
-				if _, err := tx.Exec(ctx, `update jobs set status='cancelled', finished_at=now(), locked_by=null, locked_until=null where id=$1`, j.ID); err != nil {
-					return err
-				}
+				cancelled = append(cancelled, j.ID)
 				continue
 			}
 			out = append(out, j)
 		}
-		return rows.Err()
+		rows.Close()
+		if err := rows.Err(); err != nil {
+			return err
+		}
+		// Only after the rows are read: the connection is busy until then.
+		if len(cancelled) > 0 {
+			if _, err := tx.Exec(ctx, `update jobs set status='cancelled', finished_at=now(), locked_by=null, locked_until=null
+				where id = any($1)`, cancelled); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 	return out, err
 }
@@ -271,8 +301,16 @@ func (w *Worker) execute(bgCtx, runCtx context.Context, j Job) {
 	h, ok := w.reg.handlers[j.Type]
 	start := time.Now()
 	ctx := logging.WithJobID(bgCtx, j.ID.String())
+	// One root span per execution (OPS-004): type, attempt and outcome code;
+	// never the payload. A no-op span while tracing is off.
+	ctx, span := tracing.Tracer().Start(ctx, "job "+j.Type, trace.WithNewRoot(), trace.WithSpanKind(trace.SpanKindConsumer),
+		trace.WithAttributes(attribute.String("montra.job.type", j.Type), attribute.String("montra.job.id", j.ID.String()),
+			attribute.Int("montra.job.attempt", j.Attempt), attribute.Int("montra.job.max_attempts", j.MaxAttempts),
+			attribute.String("montra.correlation_id", j.CorrelationID)))
+	defer span.End()
 	if !ok {
-		w.finish(ctx, j, start, Permanent(fmt.Errorf("no handler for %s", j.Type)))
+		outcome, code := w.finish(ctx, j, start, Permanent(fmt.Errorf("no handler for %s", j.Type)))
+		finishSpan(span, outcome, code)
 		return
 	}
 	// On shutdown (runCtx cancelled) in-flight handlers keep their timeout
@@ -291,7 +329,22 @@ func (w *Worker) execute(bgCtx, runCtx context.Context, j Job) {
 		err = h.fn(hctx, j)
 	}()
 	stopBeat()
-	w.finish(ctx, j, start, err)
+	outcome, code := w.finish(ctx, j, start, err)
+	finishSpan(span, outcome, code)
+}
+
+// finishSpan records a job's outcome and safe error code on its span.
+func finishSpan(span trace.Span, outcome, code string) {
+	span.SetAttributes(attribute.String("montra.job.outcome", outcome))
+	if code != "" {
+		span.SetAttributes(attribute.String("montra.job.error_code", code))
+	}
+	switch outcome {
+	case "failed", "dead":
+		tracing.Fail(span, code)
+	case "retry":
+		span.SetAttributes(attribute.String("error.type", code))
+	}
 }
 
 func (w *Worker) heartbeat(ctx context.Context, id uuid.UUID) func() {
@@ -329,12 +382,11 @@ func Backoff(attempt int) time.Duration {
 	return time.Duration(rand.Int64N(int64(d))) + time.Second //nolint:gosec // retry jitter needs no cryptographic randomness
 }
 
-func (w *Worker) finish(ctx context.Context, j Job, start time.Time, herr error) {
+func (w *Worker) finish(ctx context.Context, j Job, start time.Time, herr error) (outcome, code string) {
 	dur := time.Since(start)
-	outcome := "succeeded"
+	outcome = "succeeded"
 	status := "succeeded"
 	var runAfter time.Time
-	code := ""
 	msg := ""
 	if herr != nil {
 		code = errorCode(herr)
@@ -394,6 +446,7 @@ func (w *Worker) finish(ctx context.Context, j Job, start time.Time, herr error)
 	}
 	slog.Log(ctx, level, "job finished", slog.String("type", j.Type), slog.String("outcome", outcome),
 		slog.Int("attempt", j.Attempt), slog.Int64("duration_ms", dur.Milliseconds()), slog.String("error_code", code))
+	return outcome, code
 }
 
 // RecoverExpiredLeases re-queues jobs whose worker died (lease expired).

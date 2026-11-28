@@ -64,12 +64,15 @@ export function ProgressMeter({
       aria-valuetext={valueText ?? formatBasisPoints(percentBp, formatLocale)}
       className={cx(
         'relative w-full rounded-full bg-surface-muted ring-1 ring-line ring-inset',
-        size === 'sm' ? 'h-1.5' : 'h-2.5',
+        size === 'sm' ? 'h-2' : 'h-3',
         className,
       )}
     >
       <div
-        className={cx('h-full rounded-full', fill[tone])}
+        className={cx(
+          'h-full rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none',
+          fill[tone],
+        )}
         style={{ width: `${clampPercent(percentBp)}%` }}
       />
       {marker ? (

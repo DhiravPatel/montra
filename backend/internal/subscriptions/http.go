@@ -3,10 +3,12 @@ package subscriptions
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/google/uuid"
 
+	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/ratelimit"
 )
@@ -38,9 +40,26 @@ func (s *Service) Routes(api huma.API) {
 	httpx.Protected(api, describe(httpx.Op("subscriptions-list", http.MethodGet, "/subscriptions", "List subscriptions with normalized costs", tag),
 		"Without status, every subscription that is not cancelled; status=all includes cancelled ones. Ordered by next renewal, then name; at most 500."),
 		func(ctx context.Context, in *struct {
-			Status string `query:"status" enum:"trial,active,paused,cancellation_pending,cancelled,all," doc:"Default (empty): all except cancelled; all: every status"`
+			Status     string `query:"status" enum:"trial,active,paused,cancellation_pending,cancelled,all," doc:"Default (empty): all except cancelled; all: every status"`
+			RenewsFrom string `query:"renews_from" doc:"YYYY-MM-DD; with renews_to: only trial and active subscriptions whose next renewal date is in the range"`
+			RenewsTo   string `query:"renews_to" doc:"YYYY-MM-DD (inclusive; at most 366 days after renews_from)"`
 		}) (*httpx.Response[[]SubscriptionDTO], error) {
-			l, err := s.List(ctx, in.Status)
+			f := SubscriptionListFilter{Status: in.Status}
+			if in.RenewsFrom != "" || in.RenewsTo != "" {
+				from, err := time.Parse("2006-01-02", in.RenewsFrom)
+				if err != nil {
+					return nil, apperr.FieldError("query.renews_from", "Use YYYY-MM-DD with renews_to.")
+				}
+				to, err := time.Parse("2006-01-02", in.RenewsTo)
+				if err != nil {
+					return nil, apperr.FieldError("query.renews_to", "Use YYYY-MM-DD with renews_from.")
+				}
+				if to.Before(from) || to.After(from.AddDate(0, 0, 366)) {
+					return nil, apperr.FieldError("query.renews_to", "Choose an end on or after the start, at most 366 days later.")
+				}
+				f.RenewsFrom, f.RenewsTo = &from, &to
+			}
+			l, err := s.ListFiltered(ctx, f)
 			if err != nil {
 				return nil, err
 			}

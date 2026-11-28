@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/date_localizations.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
+import 'package:montra_mobile/app/push_handlers.dart';
 import 'package:montra_mobile/app/router/app_router.dart';
+import 'package:montra_mobile/app/router/screen_view_reporter.dart';
+import 'package:montra_mobile/app/share_handlers.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/app/theme/theme_mode_controller.dart';
 import 'package:montra_mobile/core/finance/finance_refresh.dart';
@@ -17,7 +20,10 @@ import 'package:montra_mobile/features/settings/application/preferences_provider
 /// Once a user is signed in, their preferences are loaded and applied app
 /// wide: the language (`locale`), the date format and first day of the
 /// week, reduced motion, high contrast and text size, on top of the
-/// device's own accessibility settings.
+/// device's own accessibility settings. Product analytics (screen views
+/// by route template) runs only when the user opted in. Tapped and
+/// foreground push notifications are handled by [PushHandlers], and links
+/// shared into Montra from other apps by [ShareHandlers].
 class MontraApp extends ConsumerWidget {
   /// Creates the app.
   const MontraApp({super.key});
@@ -53,7 +59,18 @@ class MontraApp extends ConsumerWidget {
       routerConfig: router,
       builder: (BuildContext context, Widget? child) => MediaQuery(
         data: applyAccessibility(MediaQuery.of(context), a11y),
-        child: ConnectivityBannerHost(child: child ?? const SizedBox.shrink()),
+        child: ScreenViewReporter(
+          router: router,
+          child: PushHandlers(
+            router: router,
+            child: ShareHandlers(
+              router: router,
+              child: ConnectivityBannerHost(
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

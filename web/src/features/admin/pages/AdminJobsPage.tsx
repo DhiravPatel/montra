@@ -71,7 +71,7 @@ function JobFilterForm({
       aria-label={t('adminJobs.filters.label')}
       onSubmit={submit}
       noValidate
-      className="mb-6 rounded-xl border border-line bg-surface p-4 shadow-card sm:p-5"
+      className="mb-6 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Select
@@ -198,22 +198,22 @@ export function AdminJobsPage() {
             <caption className="sr-only">{t('adminJobs.list.caption')}</caption>
             <thead>
               <tr className="border-b border-line text-start text-fg-muted">
-                <th scope="col" className="py-2 pe-4 text-start font-medium">
+                <th scope="col" className="py-3 pe-4 text-start font-medium">
                   {t('adminJobs.list.type')}
                 </th>
-                <th scope="col" className="py-2 pe-4 text-start font-medium">
+                <th scope="col" className="py-3 pe-4 text-start font-medium">
                   {t('adminJobs.list.status')}
                 </th>
-                <th scope="col" className="py-2 pe-4 text-end font-medium">
+                <th scope="col" className="py-3 pe-4 text-end font-medium">
                   {t('adminJobs.list.attempts')}
                 </th>
-                <th scope="col" className="py-2 pe-4 text-start font-medium">
+                <th scope="col" className="py-3 pe-4 text-start font-medium">
                   {t('adminJobs.list.lastError')}
                 </th>
-                <th scope="col" className="py-2 pe-4 text-start font-medium">
+                <th scope="col" className="py-3 pe-4 text-start font-medium">
                   {t('adminJobs.list.created')}
                 </th>
-                <th scope="col" className="py-2 text-start font-medium">
+                <th scope="col" className="py-3 text-start font-medium">
                   <span className="sr-only">{t('adminJobs.list.open')}</span>
                 </th>
               </tr>
@@ -221,7 +221,7 @@ export function AdminJobsPage() {
             <tbody>
               {items.map((job) => (
                 <tr key={job.id} className="border-b border-line align-top last:border-b-0">
-                  <th scope="row" className="py-2 pe-4 text-start font-normal">
+                  <th scope="row" className="py-3 pe-4 text-start font-normal">
                     <code className="break-all">{job.type}</code>
                     {job.user_scoped ? (
                       <span className="block text-xs text-fg-muted">
@@ -229,22 +229,22 @@ export function AdminJobsPage() {
                       </span>
                     ) : null}
                   </th>
-                  <td className="py-2 pe-4">
+                  <td className="py-3 pe-4">
                     <StatusBadge tone={jobStatusTone[job.status]}>
                       {t(jobStatusLabel[job.status])}
                     </StatusBadge>
                   </td>
-                  <td className="py-2 pe-4 text-end tabular-nums">
+                  <td className="py-3 pe-4 text-end tabular-nums">
                     {t('adminJobs.attemptsOf', {
                       attempts: job.attempts,
                       max: job.max_attempts,
                     })}
                   </td>
-                  <td className="max-w-xs py-2 pe-4">
+                  <td className="max-w-xs py-3 pe-4">
                     <JobError code={job.last_error_code} />
                   </td>
-                  <td className="py-2 pe-4 whitespace-nowrap">{time(job.created_at)}</td>
-                  <td className="py-2">
+                  <td className="py-3 pe-4 whitespace-nowrap">{time(job.created_at)}</td>
+                  <td className="py-3">
                     <TextLink
                       to={staffJobPath(job.id)}
                       aria-label={t('adminJobs.list.openNamed', {

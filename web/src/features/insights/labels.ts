@@ -106,6 +106,11 @@ const subtypeLabels: ReadonlyMap<string, MessageKey> = new Map<string, MessageKe
   ['unusual_frequency', 'insights.subtype.unusual_frequency'],
   ['recurring_amount_change', 'insights.subtype.recurring_amount_change'],
   ['repeated_budget_overspend', 'insights.subtype.repeated_budget_overspend'],
+  ['overlapping_subscriptions', 'insights.subtype.overlapping_subscriptions'],
+  ['category_above_median', 'insights.subtype.category_above_median'],
+  ['recurring_bill_increase', 'insights.subtype.recurring_bill_increase'],
+  ['fees_paid', 'insights.subtype.fees_paid'],
+  ['price_above_usual', 'insights.subtype.price_above_usual'],
 ]);
 
 /** A name for a rule; a rule this client does not know yet falls back to its kind. */
@@ -117,6 +122,11 @@ export function subtypeLabel(subtype: string, kind: InsightKind): MessageKey {
 export function humanizeSubtype(subtype: string): string {
   const words = subtype.replace(/_/g, ' ').trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** Whether this client has a name for a rule (subtype). */
+export function knowsSubtype(subtype: string): boolean {
+  return subtypeLabels.has(subtype);
 }
 
 /** A name for a mute rule, whose insight (and so kind) may no longer be listed. */
@@ -137,6 +147,10 @@ const scopeKinds: ReadonlyMap<string, ScopeKind> = new Map<string, ScopeKind>([
   ['recurring_amount_change', 'recurring'],
   ['unusual_frequency', 'merchant'],
   ['repeated_budget_overspend', 'budget'],
+  ['overlapping_subscriptions', 'category'],
+  ['category_above_median', 'category'],
+  ['recurring_bill_increase', 'recurring'],
+  ['fees_paid', 'category'],
 ]);
 
 const muteBodies: Readonly<Record<ScopeKind | 'item', MessageKey>> = {
@@ -191,6 +205,17 @@ const ruleLabels: ReadonlyMap<string, MessageKey> = new Map<string, MessageKey>(
   ['4_in_7_days_and_3x_weekly_average', 'insights.rule.4_in_7_days_and_3x_weekly_average'],
   ['latest_differs_10_from_median_of_6', 'insights.rule.latest_differs_10_from_median_of_6'],
   ['over_limit_2_of_last_3_periods', 'insights.rule.over_limit_2_of_last_3_periods'],
+  [
+    '2_renewing_subscriptions_same_category',
+    'insights.rule.2_renewing_subscriptions_same_category',
+  ],
+  ['last_month_30_above_3_month_median', 'insights.rule.last_month_30_above_3_month_median'],
+  ['latest_payment_5_above_previous', 'insights.rule.latest_payment_5_above_previous'],
+  ['fees_category_last_3_months', 'insights.rule.fees_category_last_3_months'],
+  [
+    'per_unit_above_median_of_last_5_by_threshold',
+    'insights.rule.per_unit_above_median_of_last_5_by_threshold',
+  ],
 ]);
 
 /** The localized rule, or null for a rule code this client does not know (show evidence.rule). */

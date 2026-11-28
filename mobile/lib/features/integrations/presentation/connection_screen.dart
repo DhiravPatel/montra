@@ -252,7 +252,15 @@ class ConnectionScreen extends ConsumerWidget {
                           horizontal: Insets.md,
                           vertical: Insets.xs,
                         ),
-                        child: Text(l10n.integrationNoRuns),
+                        child: Text(
+                          l10n.integrationNoRuns,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                        ),
                       ),
                     for (final SyncRunDto run in c.runs)
                       _RunTile(run: run, locale: locale),

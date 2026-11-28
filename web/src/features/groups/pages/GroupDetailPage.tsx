@@ -10,6 +10,7 @@ import {
   groupRecurringPath,
   groupReportsPath,
   groupSettingsPath,
+  groupSplitwiseImportPath,
 } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useI18n } from '@/shared/i18n/I18nContext';
@@ -53,6 +54,13 @@ function QuickActions({ group }: { group: GroupDetail }) {
           <ButtonLink to={groupReportsPath(group.id)} variant="secondary">
             <Icon name="bar-chart" className="size-4" />
             {t('groups.detail.reports')}
+          </ButtonLink>
+        </li>
+        {/* Everyone sees the import history; only admins of an active group import or undo. */}
+        <li>
+          <ButtonLink to={groupSplitwiseImportPath(group.id)} variant="secondary">
+            <Icon name="download" className="size-4" />
+            {t('groups.detail.splitwiseImport')}
           </ButtonLink>
         </li>
       </ul>

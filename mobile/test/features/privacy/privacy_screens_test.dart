@@ -2,17 +2,21 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:montra_mobile/core/analytics/product_analytics.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/files/file_export.dart';
+import 'package:montra_mobile/core/settings/app_preferences.dart';
 import 'package:montra_mobile/features/privacy/data/privacy_api.dart';
 import 'package:montra_mobile/features/settings/data/limits_api.dart';
 
 import '../../helpers/files_fakes.dart';
+import '../../helpers/finance_fakes.dart';
 import '../../helpers/router_app.dart';
 import '../../helpers/support_fakes.dart';
 
@@ -52,13 +56,17 @@ void main() {
     fileExporterProvider.overrideWithValue(exporter),
   ];
 
-  Future<GoRouter> pump(WidgetTester tester, String location) async {
+  Future<GoRouter> pump(
+    WidgetTester tester,
+    String location, {
+    List<Override> extra = const <Override>[],
+  }) async {
     tester.view.physicalSize = const Size(1080, 6000);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     final ({Widget app, GoRouter router}) r = routedApp(
       location,
-      overrides: overrides(),
+      overrides: <Override>[...overrides(), ...extra],
     );
     await tester.pumpWidget(r.app);
     await tester.pumpAndSettle();
@@ -95,6 +103,82 @@ void main() {
       );
       await tester.pumpAndSettle();
       verify(() => api.revoke('marketing_email')).called(1);
+    });
+
+    testWidgets('withdrawing anonymous usage counts stops product analytics '
+        'at once, before the server answers', (WidgetTester tester) async {
+      final List<AnalyticsBatchInput> sent = <AnalyticsBatchInput>[];
+      final Completer<void> revoked = Completer<void>();
+      when(() => api.consents()).thenAnswer(
+        (_) async => <ConsentDto>[
+          consentDto('terms'),
+          consentDto('privacy_policy'),
+          consentDto('product_analytics'),
+        ],
+      );
+      when(() => api.revoke(any())).thenAnswer((_) => revoked.future);
+      await pump(
+        tester,
+        '/privacy',
+        extra: <Override>[
+          analyticsSenderProvider.overrideWithValue(
+            (AnalyticsBatchInput b) async => sent.add(b),
+          ),
+        ],
+      );
+      final ProviderContainer container = ProviderScope.containerOf(
+        tester.element(find.byType(Scaffold).first),
+      );
+      final ProviderSubscription<ProductAnalytics> keep = container.listen(
+        productAnalyticsProvider,
+        (_, _) {},
+      );
+      addTearDown(keep.close);
+      container
+          .read(preferencesSnapshotProvider.notifier)
+          .update(
+            PreferencesDto.fromJson(<String, Object?>{
+              ...preferences().toJson(),
+              'analytics_opt_in': true,
+            }),
+          );
+      await tester.pump();
+      final ProductAnalytics analytics = container.read(
+        productAnalyticsProvider,
+      );
+      expect(analytics.enabled, isTrue);
+      analytics
+        ..featureUsed(AnalyticsEventInputFeature.transactionCreated)
+        ..screenView('/privacy');
+      expect(analytics.pending, hasLength(2));
+
+      final Finder counts = find.widgetWithText(
+        SwitchListTile,
+        'Anonymous usage counts',
+      );
+      expect(tester.widget<SwitchListTile>(counts).value, isTrue);
+      expect(
+        find.textContaining('Montra never sends amounts, merchants, names'),
+        findsOneWidget,
+      );
+      await tester.tap(counts);
+      await tester.pump();
+      // The server has not answered yet.
+      expect(analytics.enabled, isFalse);
+      expect(analytics.pending, isEmpty);
+      expect(
+        container.read(preferencesSnapshotProvider)?.analyticsOptIn,
+        isFalse,
+      );
+
+      revoked.complete();
+      await tester.pumpAndSettle();
+      verify(() => api.revoke('product_analytics')).called(1);
+      await tester.pump(const Duration(minutes: 1));
+      analytics.lifecycleChanged(AppLifecycleState.paused);
+      await tester.pump();
+      expect(sent, isEmpty);
+      expect(analytics.enabled, isFalse);
     });
 
     testWidgets('an AI consent given elsewhere can only be withdrawn', (
@@ -266,9 +350,25 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       expect(find.text('Open bills'), findsOneWidget);
       expect(find.text('Recurring payments'), findsOneWidget);
+      expect(
+        find.text('Think Twice items waiting or ready to decide'),
+        findsOneWidget,
+      );
       expect(find.text('Rows per statement import'), findsOneWidget);
       expect(find.text('7 days'), findsNWidgets(2));
       expect(find.text('Friends and community'), findsOneWidget);
+      // Lend & Borrow, Gift Register and Things I Own caps.
+      expect(find.text('Open loans (Lend & Borrow)'), findsOneWidget);
+      expect(find.text('Open things lent or borrowed'), findsOneWidget);
+      expect(find.text('Gifts in a gift register'), findsOneWidget);
+      expect(find.text('5,000'), findsOneWidget);
+      expect(find.text('Family cards in a gift register'), findsOneWidget);
+      expect(find.text('2,000'), findsOneWidget);
+      expect(find.text('Things I Own items'), findsOneWidget);
+      expect(find.text('Investments (not archived)'), findsOneWidget);
+      // Shopping Lists caps.
+      expect(find.text('Open shopping lists'), findsOneWidget);
+      expect(find.text('Items on one shopping list'), findsOneWidget);
       // The app has no AI, so the AI rate is not listed.
       expect(find.text('AI'), findsNothing);
     });

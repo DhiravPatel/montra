@@ -155,6 +155,97 @@ describe('PlanningCalendarPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows Things I own dates linking to the item', async () => {
+    const owned = 'e5e5e5e5-0000-4000-8000-000000000001';
+    useReport();
+    server.use(
+      http.get(`${API}/calendar`, () =>
+        HttpResponse.json(
+          envelope([
+            makeCalendarItem({
+              date: '2026-11-10',
+              kind: 'return_window_end',
+              title: 'Pixel phone',
+              amount: undefined,
+              status: 'expected',
+              entity_type: 'owned_item',
+              entity_id: owned,
+              occurrence_id: undefined,
+            }),
+            makeCalendarItem({
+              date: '2026-11-18',
+              kind: 'warranty_end',
+              title: 'Split AC',
+              amount: undefined,
+              status: 'expected',
+              entity_type: 'owned_item',
+              entity_id: owned,
+              occurrence_id: undefined,
+            }),
+            makeCalendarItem({
+              date: '2026-11-24',
+              kind: 'service_due',
+              title: 'Scooter',
+              amount: undefined,
+              status: 'scheduled',
+              entity_type: 'owned_item',
+              entity_id: owned,
+              occurrence_id: undefined,
+            }),
+          ]),
+        ),
+      ),
+    );
+    renderRoute('/planning', { user: signedIn() });
+    await findPageHeading('Upcoming');
+    for (const [name, kind] of [
+      ['Pixel phone', 'Return window closes'],
+      ['Split AC', 'Warranty ends'],
+      ['Scooter', 'Service due'],
+    ] as const) {
+      const link = await screen.findByRole('link', { name });
+      expect(link).toHaveAttribute('href', `/things-i-own/items/${owned}`);
+      expect(within(link.closest('li')!).getByText(kind)).toBeInTheDocument();
+    }
+  });
+
+  it('names a loan promise date by party kind, never with the server’s English', async () => {
+    const iou = 'e6e6e6e6-0000-4000-8000-000000000001';
+    useReport();
+    server.use(
+      http.get(`${API}/calendar`, () =>
+        HttpResponse.json(
+          envelope(
+            (
+              [
+                ['2026-11-12', 'named', 'Rohan Mehta'],
+                ['2026-11-14', 'deleted', ''],
+                ['2026-11-16', 'montra_user', ''],
+              ] as const
+            ).map(([date, kind, title]) =>
+              makeCalendarItem({
+                date,
+                kind: 'iou_promise',
+                title,
+                party_kind: kind,
+                status: 'expected',
+                entity_type: 'iou',
+                entity_id: iou,
+                occurrence_id: undefined,
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+    renderRoute('/planning', { user: signedIn() });
+    await findPageHeading('Upcoming');
+    for (const name of ['Rohan Mehta', 'Deleted member', 'Montra member']) {
+      const link = await screen.findByRole('link', { name });
+      expect(link).toHaveAttribute('href', `/lend-borrow/ious/${iou}`);
+    }
+  });
+
   it('moves between months and back to this month', async () => {
     const ranges: string[] = [];
     useReport();

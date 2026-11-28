@@ -44,8 +44,11 @@ export function PrivacySettingsPage() {
       <div className="space-y-6">
         <ConsentsCard />
         <ExportCard downloadDays={limits.data?.export_download_days ?? null} />
-        <DeactivateCard />
-        <DeletionCard graceDays={limits.data?.deletion_grace_days ?? null} />
+        {/* Leaving Montra is kept apart from the everyday choices above. */}
+        <div className="space-y-6 border-t border-line pt-6">
+          <DeactivateCard />
+          <DeletionCard graceDays={limits.data?.deletion_grace_days ?? null} />
+        </div>
       </div>
     </>
   );

@@ -16,6 +16,15 @@ const (
 	TypeOpeningBalance = "opening_balance"
 	TypeGroupExpense   = "group_expense"
 	TypeSettlement     = "settlement"
+	// TypeLendingTransfer is money lent or borrowed, or a loan repayment
+	// (Lend & Borrow, ADR-052): it moves the account balance and is never
+	// income or spending.
+	TypeLendingTransfer = "lending_transfer"
+	// TypeKittyTransfer is money put into or paid out of a kitty (a
+	// contribution, a close refund or top-up; Kitty, ADR-055): it moves the
+	// account balance and is never income or spending. Only a person's
+	// share of kitty expenses is ever spending.
+	TypeKittyTransfer = "kitty_transfer"
 )
 
 // Directions.
@@ -83,7 +92,7 @@ type Classification struct {
 	IncomeMinor  int64 // counts toward income
 	ExpenseMinor int64 // counts toward gross expense (positive)
 	RefundMinor  int64 // reduces expense (contra-expense, positive)
-	Excluded     bool  // transfers, adjustments, opening balances, settlements
+	Excluded     bool  // transfers, adjustments, opening balances, settlements, lending and kitty transfers
 }
 
 // Classify applies the documented reporting rules (docs/METRICS.md):
@@ -91,7 +100,8 @@ type Classification struct {
 //   - group_expense → only the payer's own share is expense (ADR-023); the
 //     rest is a receivable, not spending
 //   - refund/reimbursement → contra-expense (reduces net spending)
-//   - transfer, adjustment, opening_balance, settlement → excluded
+//   - transfer, adjustment, opening_balance, settlement, lending_transfer,
+//     kitty_transfer → excluded
 func Classify(typ string, amountMinor int64, personalShare *int64) Classification {
 	switch typ {
 	case TypeIncome:
@@ -146,4 +156,40 @@ func CheckRefundCap(originalMinor, alreadyRefundedMinor, newMinor int64, correct
 // RefundableTypes are originals that may receive refunds/reimbursements.
 func RefundableTypes(typ string) bool {
 	return typ == TypeExpense || typ == TypeGroupExpense
+}
+
+// ClaimFigures are the Reimbursement Claims amounts a transaction carries
+// (ADR-060).
+type ClaimFigures struct {
+	// Reimbursed is how much of an expense employers paid back through
+	// claims (its own currency).
+	Reimbursed int64
+	// Settled is the part of an incoming reimbursement that settles claims.
+	Settled int64
+}
+
+// ClassifyClaims is Classify for a transaction with claim figures:
+//   - a reimbursement that settles claims is never income or spending for
+//     its settled part (the employer paying back a receivable); the rest of
+//     it, if any, is other income. A reimbursement without claims keeps
+//     reducing spending (Classify).
+//   - in the net-of-reimbursements view (net), the reimbursed part of an
+//     expense also reduces spending (RefundMinor), at the expense's own
+//     date, category and merchant; the gross view leaves it in spending.
+//
+// So money an employer pays for a claim is counted once: as spending that
+// came back (net view) or not at all (gross view), never as income.
+func ClassifyClaims(typ string, amountMinor int64, personalShare *int64, c ClaimFigures, net bool) Classification {
+	switch {
+	case typ == TypeReimbursement && c.Settled > 0:
+		if rest := amountMinor - c.Settled; rest > 0 {
+			return Classification{IncomeMinor: rest}
+		}
+		return Classification{Excluded: true}
+	case typ == TypeExpense && net:
+		out := Classify(typ, amountMinor, personalShare)
+		out.RefundMinor = c.Reimbursed
+		return out
+	}
+	return Classify(typ, amountMinor, personalShare)
 }

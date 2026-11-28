@@ -2,7 +2,8 @@
 // §4.11, §20B.12). Untrusted text is escaped for every format: CSV cells
 // that could start a spreadsheet formula are prefixed with an apostrophe,
 // XLSX text is always written as inline strings (never formulas), and PDF
-// text is escaped and limited to the standard font's character set.
+// text is drawn as glyphs of embedded Noto fonts (never as PDF syntax), so
+// Hindi and the rupee sign print as typed (ADR-068).
 package render
 
 import (
@@ -40,6 +41,9 @@ type Section struct {
 	Columns []Column   `json:"columns"`
 	Rows    [][]string `json:"rows"`
 	Notes   []string   `json:"notes,omitempty"`
+	// Widths are the columns' relative widths in a PDF (missing or 0 counts
+	// as 1; other formats ignore them).
+	Widths []float64 `json:"-"`
 }
 
 // KV is a metadata entry.
@@ -48,11 +52,34 @@ type KV struct {
 	Value string `json:"value"`
 }
 
-// Document is a complete report.
+// Image is a picture drawn on its own PDF page, below its caption. JPEG
+// must be a baseline 3-component (RGB/YCbCr) JPEG of Width x Height pixels.
+type Image struct {
+	Caption string
+	JPEG    []byte
+	Width   int
+	Height  int
+}
+
+// Attachment is a file embedded in a PDF (shown in the viewer's
+// attachments panel), e.g. an invoice that is itself a PDF.
+type Attachment struct {
+	Name string
+	MIME string
+	Data []byte
+}
+
+// Document is a complete report. Images and Attachments are written by PDF
+// only (other formats ignore them).
 type Document struct {
-	Title    string    `json:"title"`
-	Meta     []KV      `json:"meta"`
-	Sections []Section `json:"sections"`
+	Title       string       `json:"title"`
+	Meta        []KV         `json:"meta"`
+	Sections    []Section    `json:"sections"`
+	Images      []Image      `json:"-"`
+	Attachments []Attachment `json:"-"`
+	// Watermark is drawn diagonally across every PDF page and repeated in
+	// its footer (for example who a copy was made for, and when).
+	Watermark string `json:"-"`
 }
 
 // Rows counts data rows across sections.

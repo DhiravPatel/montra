@@ -87,8 +87,11 @@ export function ItemsFields({
   return (
     <div className="space-y-4">
       {fields.map((field, index) => (
-        <fieldset key={field.id} className="space-y-4 rounded-lg border border-line p-4">
-          <legend className="px-1 text-sm font-semibold text-fg">
+        <fieldset
+          key={field.id}
+          className="space-y-4 rounded-lg bg-surface-muted p-4 [&>legend+*]:clear-both"
+        >
+          <legend className="float-start mb-3 w-full text-sm font-semibold text-fg">
             {t('groupMoney.form.items.itemNumber', { number: index + 1 })}
           </legend>
           <div className="grid gap-4 sm:grid-cols-3">

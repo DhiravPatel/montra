@@ -248,6 +248,249 @@ const messages = {
   'insights.feedback.dialog.note': 'हमें क्या पता होना चाहिए?',
   'insights.feedback.dialog.noteHelp': 'ज़्यादा से ज़्यादा {count} अक्षर।',
   'insights.feedback.dialog.submit': 'फ़ीडबैक भेजें',
+  // Savings calculations and seasonality (round 9)
+  'insights.subtype.overlapping_subscriptions': 'एक जैसे काम वाले सब्सक्रिप्शन',
+  'insights.subtype.category_above_median':
+    'किसी श्रेणी में सामान्य महीने से ज़्यादा खर्च (माध्यिका)',
+  'insights.subtype.recurring_bill_increase': 'बढ़े हुए आवर्ती बिल',
+  'insights.subtype.fees_paid': 'चुकाए गए शुल्क',
+  'insights.subtype.price_above_usual': 'सामान्य से ज़्यादा दिया (प्राइस बुक)',
+  'insights.message.overlapping_subscriptions.title':
+    '{category_name} के {count} सब्सक्रिप्शन शायद एक ही काम करते हैं',
+  'insights.message.overlapping_subscriptions.body':
+    '{category_name} में आपके {count} सब्सक्रिप्शन हर बार नवीनीकृत होते हैं, जिन पर मिलाकर हर महीने {monthly_total} खर्च होते हैं। अगर वे एक ही काम करते हैं, तो सबसे सस्ते ({cheapest_name}) को रद्द करने से भी हर महीने लगभग {monthly} बचेंगे, यानी 12 महीनों में {twelve_months}। वे सच में एक जैसे हैं या नहीं, यह सिर्फ़ आप जानते हैं; Montra आपके लिए कुछ भी रद्द नहीं करता।',
+  'insights.message.category_above_median.title':
+    '{category_name} में खर्च आपके सामान्य महीने से ज़्यादा हुआ',
+  'insights.message.category_above_median.body':
+    '{month} में आपने {category_name} पर {month_total} खर्च किए, जो आपके सामान्य {usual_month} (उससे पहले के {months_compared} महीनों की माध्यिका) से {percent}% ज़्यादा है। सामान्य राशि खर्च करने पर हर महीने लगभग {monthly} कम लगेंगे, यानी 12 महीनों में {twelve_months}। सिर्फ़ पिछले महीनों के आधार पर; एक बार के खर्च इसकी वजह हो सकते हैं।',
+  'insights.message.recurring_bill_increase.title': '{name} बढ़ गया',
+  'insights.message.recurring_bill_increase.body':
+    '{local_date} को {name} {amount} था, जो {previous_date} के {previous_amount} से ज़्यादा है ({percent}% ज़्यादा)। अगर आपको फिर से पहले वाली राशि मिल सके, जैसे प्लान या कंपनी बदलकर, तो यह हर महीने लगभग {monthly} है, यानी 12 महीनों में {twelve_months}।',
+  'insights.message.fees_paid.title':
+    'आपने {months_compared} महीनों में {category_name} में {total} चुकाए',
+  'insights.message.fees_paid.body': {
+    one: 'पिछले {months_compared} पूरे महीनों में {category_name} में {count} भुगतान मिलाकर {total} हुआ, यानी हर महीने लगभग {monthly}। अगर इनमें से कुछ टाले जा सकें (जैसे देर से भुगतान या ATM शुल्क), तो आप 12 महीनों में {twelve_months} तक बचा सकते हैं; कुछ शुल्क टाले नहीं जा सकते।',
+    other:
+      'पिछले {months_compared} पूरे महीनों में {category_name} में {count} भुगतान मिलाकर {total} हुए, यानी हर महीने लगभग {monthly}। अगर इनमें से कुछ टाले जा सकें (जैसे देर से भुगतान या ATM शुल्क), तो आप 12 महीनों में {twelve_months} तक बचा सकते हैं; कुछ शुल्क टाले नहीं जा सकते।',
+  },
+  'insights.message.price_above_usual.title': 'आपने {product_name} के लिए सामान्य से ज़्यादा दिया',
+  'insights.message.price_above_usual.body':
+    'आप {product_name} के लिए आम तौर पर {usual}/{unit} देते हैं। {local_date} को {store} पर आपने {per_unit}/{unit} दिए ({percent}% ज़्यादा)। सामान्य क़ीमत = इससे पहले की आपकी आख़िरी {basis_count} ख़रीदी क़ीमतों की मध्यिका प्रति-इकाई क़ीमत, किसी भी दुकान पर; इससे {threshold_pct}% या ज़्यादा ऊपर होने पर संकेत दिखता है।',
+  'insights.message.price_above_usual.bodyNoStore':
+    'आप {product_name} के लिए आम तौर पर {usual}/{unit} देते हैं। {local_date} को आपने {per_unit}/{unit} दिए ({percent}% ज़्यादा)। सामान्य क़ीमत = इससे पहले की आपकी आख़िरी {basis_count} ख़रीदी क़ीमतों की मध्यिका प्रति-इकाई क़ीमत, किसी भी दुकान पर; इससे {threshold_pct}% या ज़्यादा ऊपर होने पर संकेत दिखता है।',
+  'insights.priceUnit.kg': 'kg',
+  'insights.priceUnit.g': 'g',
+  'insights.priceUnit.L': 'L',
+  'insights.priceUnit.ml': 'ml',
+  'insights.priceUnit.piece': 'नग',
+  'insights.priceUnit.pack': 'पैक',
+  'insights.priceUnit.km': 'km',
+  'insights.priceUnit.hour': 'घंटा',
+  'insights.priceUnit.visit': 'विज़िट',
+  'insights.priceUnit.month': 'महीना',
+  'insights.rule.2_renewing_subscriptions_same_category':
+    'एक ही श्रेणी और मुद्रा में कम से कम 2 नवीनीकृत होने वाले सब्सक्रिप्शन',
+  'insights.rule.last_month_30_above_3_month_median':
+    'पिछला महीना उससे पहले के 3 महीनों की माध्यिका से कम से कम 30% ज़्यादा',
+  'insights.rule.latest_payment_5_above_previous':
+    'ताज़ा भुगतान पिछले भुगतान से कम से कम 5% ज़्यादा',
+  'insights.rule.fees_category_last_3_months':
+    'पिछले 3 पूरे महीनों में शुल्क वाली श्रेणी में दर्ज शुल्क',
+  'insights.rule.per_unit_above_median_of_last_5_by_threshold':
+    'प्रति-इकाई क़ीमत आपकी आख़िरी 5 ख़रीदी क़ीमतों की मध्यिका से आपकी तय सीमा जितनी या ज़्यादा ऊपर (3 चाहिए)',
+  'insights.fact.transactionCount': 'गिने गए लेन-देन',
+  'insights.fact.monthTotal': 'महीने में खर्च',
+  'insights.fact.usualMonth': 'सामान्य महीना (माध्यिका)',
+  'insights.fact.monthlyTotal': 'मिलाकर हर महीने',
+  'insights.fact.total': 'कुल',
+  'insights.fact.previousAmount': 'पिछली राशि',
+  'insights.fact.perUnit': 'दी गई प्रति-इकाई क़ीमत',
+  'insights.fact.usualPerUnit': 'सामान्य प्रति-इकाई क़ीमत (मध्यिका)',
+  'insights.fact.priceUnit': 'प्रति',
+  'insights.fact.basisCount': 'मिलाई गई पहले की क़ीमतें',
+  'insights.fact.thresholdPct': 'संकेत की सीमा (%)',
+  'insights.fact.increase': 'बढ़ोतरी',
+  'insights.savings.projection.saving': 'अनुमानित बचत',
+  'insights.savings.projection.saving_up_to': 'ज़्यादा से ज़्यादा इतनी बचत',
+  'insights.savings.projection.cost': 'इसकी लागत (बचत का कोई दावा नहीं)',
+  'insights.savings.projectionNote.saving':
+    'अगर नीचे दी गई मान्यताएँ सही रहें, तो यह सुझाव मानने से इतनी बचत हो सकती है।',
+  'insights.savings.projectionNote.saving_up_to':
+    'यह ऊपरी सीमा है: इसका सिर्फ़ कुछ हिस्सा ही टाला जा सकता है।',
+  'insights.savings.projectionNote.cost':
+    'दर्ज रिकॉर्ड के अनुसार इनकी लागत। Montra यह दावा नहीं करता कि आप इतना बचा सकते हैं।',
+  'insights.savings.horizon.caption': '1, 6 और 12 महीनों में',
+  'insights.savings.horizon.period': 'अवधि',
+  'insights.savings.horizon.amount': 'राशि',
+  'insights.savings.calculation': 'हिसाब कैसे लगाया गया',
+  'insights.savings.inputs': 'इस्तेमाल किए गए आँकड़े',
+  'insights.savings.steps': 'चरण',
+  'insights.savings.result': 'हर महीने का नतीजा',
+  'insights.savings.rounding.half_away_from_zero':
+    'हर चरण को मुद्रा की सबसे छोटी इकाई तक पूर्णांकित किया जाता है, आधे को शून्य से दूर की ओर।',
+  'insights.savings.rates': '6 और 12 महीनों की राशि कैसे निकाली गई',
+  'insights.savings.rate': '{base} × महीनों की संख्या × {numerator} ÷ {denominator}',
+  'insights.savings.assumptions': 'मान्यताएँ',
+  'insights.savings.tradeOffs': 'क्या छोड़ना पड़ सकता है',
+  'insights.savings.op.sum': 'जोड़ें',
+  'insights.savings.op.subtract': 'घटाएँ',
+  'insights.savings.op.multiply_ratio': 'अनुपात से गुणा करें',
+  'insights.savings.op.median': 'माध्यिका',
+  'insights.savings.op.minimum': 'सबसे छोटा',
+  'insights.savings.input.subscription_price': 'सब्सक्रिप्शन की कीमत',
+  'insights.savings.input.subscription_price.named': '{name} की कीमत ({billing_frequency})',
+  'insights.savings.input.subscription_price.nameOnly': '{name} की कीमत',
+  'insights.savings.input.period_overspend': 'किसी अवधि में सीमा से ज़्यादा राशि',
+  'insights.savings.input.period_overspend.named':
+    '{period_start} से {period_end} तक सीमा से ज़्यादा ({limit} में से {spent} खर्च)',
+  'insights.savings.input.month_total': 'महीने का कुल',
+  'insights.savings.input.month_total.named': '{month} में {category_name}',
+  'insights.savings.input.usual_month_total': 'पिछले महीने का कुल',
+  'insights.savings.input.usual_month_total.named': '{month} (पिछला महीना)',
+  'insights.savings.input.payment': 'ताज़ा भुगतान',
+  'insights.savings.input.payment.named': '{local_date} को {name} का भुगतान',
+  'insights.savings.input.previous_payment': 'पिछला भुगतान',
+  'insights.savings.input.previous_payment.named': '{local_date} को {name} का पिछला भुगतान',
+  'insights.savings.step.monthly_equivalent': 'महीने के हिसाब से राशि',
+  'insights.savings.step.monthly_equivalent.named': '{name} की महीने के हिसाब से राशि',
+  'insights.savings.step.total': 'कुल',
+  'insights.savings.step.monthly_total': 'हर महीने का कुल',
+  'insights.savings.step.saving': 'बचत',
+  'insights.savings.step.total_overspend': 'सीमा से कुल ज़्यादा राशि',
+  'insights.savings.step.per_period_average': 'हर अवधि का औसत',
+  'insights.savings.step.usual_month': 'सामान्य महीना (माध्यिका)',
+  'insights.savings.step.increase': 'बढ़ोतरी',
+  'insights.savings.step.monthly_average': 'हर महीने का औसत',
+  'insights.assumption.past_records_only': 'सिर्फ़ आपके पिछले रिकॉर्ड के आधार पर',
+  'insights.assumption.not_guaranteed': 'यह अनुमान है, गारंटी नहीं',
+  'insights.assumption.same_currency_only':
+    'सिर्फ़ {currency} की राशियाँ गिनी गई हैं; दूसरी मुद्राएँ बदली नहीं गईं',
+  'insights.assumption.same_currency_only.plain':
+    'सिर्फ़ एक मुद्रा की राशियाँ गिनी गई हैं; दूसरी मुद्राएँ बदली नहीं गईं',
+  'insights.assumption.monthly_equivalent_from_billing_frequency':
+    'हर कीमत को बिलिंग की आवृत्ति के हिसाब से महीने की राशि में बदला गया है',
+  'insights.assumption.prices_as_recorded': 'कीमतें वैसी ही हैं जैसी आपने दर्ज कीं',
+  'insights.assumption.no_price_changes': 'कीमतें नहीं बदलतीं',
+  'insights.assumption.trial_counted_at_post_trial_price':
+    'ट्रायल को ट्रायल के बाद की कीमत पर गिना गया है',
+  'insights.assumption.future_periods_like_average': {
+    one: 'आगे की अवधियाँ पिछली {count} अवधि के औसत जैसी रहेंगी',
+    other: 'आगे की अवधियाँ पिछली {count} अवधियों के औसत जैसी रहेंगी',
+  },
+  'insights.assumption.future_periods_like_average.plain':
+    'आगे की अवधियाँ हाल की अवधियों के औसत जैसी रहेंगी',
+  'insights.assumption.monthly_equivalent_from_budget_period':
+    'बजट की अवधि ({budget_period}) के हिसाब से महीने की राशि में बदला गया',
+  'insights.assumption.monthly_equivalent_from_budget_period.plain':
+    'बजट की अवधि के हिसाब से महीने की राशि में बदला गया',
+  'insights.assumption.spending_kept_within_limit': 'आप खर्च को सीमा के भीतर रखते हैं',
+  'insights.assumption.overlap_by_category_only':
+    'सब्सक्रिप्शन को एक जैसा सिर्फ़ इसलिए माना गया है क्योंकि उनकी श्रेणी {category_name} एक ही है',
+  'insights.assumption.overlap_by_category_only.plain':
+    'सब्सक्रिप्शन को एक जैसा सिर्फ़ इसलिए माना गया है क्योंकि उनकी श्रेणी एक ही है',
+  'insights.assumption.cancel_cheapest_only': 'सिर्फ़ सबसे सस्ता, {name}, रद्द किया जाता है',
+  'insights.assumption.cancel_cheapest_only.plain': 'सिर्फ़ सबसे सस्ता रद्द किया जाता है',
+  'insights.assumption.usual_is_median_of_months': {
+    one: 'आपका सामान्य महीना उससे पहले के {count} महीने की माध्यिका है',
+    other: 'आपका सामान्य महीना उससे पहले के {count} महीनों की माध्यिका है',
+  },
+  'insights.assumption.usual_is_median_of_months.plain':
+    'आपका सामान्य महीना उससे पहले के महीनों की माध्यिका है',
+  'insights.assumption.spending_returns_to_usual': 'खर्च आपके सामान्य महीने जितना हो जाता है',
+  'insights.assumption.earlier_amount_obtainable': 'पहले वाली राशि फिर से मिल सकती है',
+  'insights.assumption.increase_continues': 'बढ़ी हुई राशि आगे भी रहती है',
+  'insights.assumption.monthly_equivalent_from_frequency':
+    'भुगतान कितनी बार होता है ({frequency}), उसके हिसाब से महीने की राशि में बदला गया',
+  'insights.assumption.monthly_equivalent_from_frequency.plain':
+    'भुगतान कितनी बार होता है, उसके हिसाब से महीने की राशि में बदला गया',
+  'insights.assumption.fees_continue_at_average': {
+    one: 'शुल्क पिछले {count} महीने के औसत पर जारी रहते हैं',
+    other: 'शुल्क पिछले {count} महीनों के औसत पर जारी रहते हैं',
+  },
+  'insights.assumption.fees_continue_at_average.plain': 'शुल्क अपने हाल के औसत पर जारी रहते हैं',
+  'insights.assumption.fees_avoidable_unknown':
+    'Montra नहीं बता सकता कि कौन से शुल्क टाले जा सकते हैं',
+  'insights.tradeOff.stops_future_renewals_only':
+    'रद्द करने से सिर्फ़ आगे के नवीनीकरण रुकते हैं; पिछले भुगतान वापस नहीं मिलते',
+  'insights.tradeOff.lose_access_to_service': '{name} का इस्तेमाल नहीं कर पाएँगे',
+  'insights.tradeOff.lose_access_to_service.plain': 'आप उस सेवा का इस्तेमाल नहीं कर पाएँगे',
+  'insights.tradeOff.cancellation_fees_unknown':
+    'रद्द करने या बदलने का कोई शुल्क हो सकता है जिसके बारे में Montra नहीं जानता',
+  'insights.tradeOff.spending_less_means_doing_without':
+    'कम खर्च करने का मतलब है कुछ चीज़ों के बिना काम चलाना',
+  'insights.tradeOff.raising_limit_instead_removes_prompt':
+    'इसके बजाय सीमा बढ़ाने से कटौती की याद दिलाना बंद हो जाता है',
+  'insights.tradeOff.services_may_differ': 'हो सकता है ये सेवाएँ एक जैसा काम न करें',
+  'insights.tradeOff.shared_plan_unknown':
+    'Montra नहीं बता सकता कि कोई प्लान दूसरे लोगों के साथ साझा है या नहीं',
+  'insights.tradeOff.one_off_costs_may_explain':
+    '{month} के एक बार के खर्च इस बढ़ोतरी की वजह हो सकते हैं',
+  'insights.tradeOff.one_off_costs_may_explain.plain':
+    'एक बार के खर्च इस बढ़ोतरी की वजह हो सकते हैं',
+  'insights.tradeOff.switching_provider_effort': 'प्लान या कंपनी बदलने में समय और मेहनत लगती है',
+  'insights.tradeOff.lower_plan_fewer_features': 'सस्ते प्लान में कम सुविधाएँ हो सकती हैं',
+  'insights.tradeOff.some_fees_unavoidable': 'कुछ शुल्क टाले नहीं जा सकते',
+  'insights.tradeOff.may_need_balance_or_plan_change':
+    'शुल्क से बचने के लिए ज़्यादा बैलेंस या दूसरा खाता प्लान लग सकता है',
+  'insights.frequency.daily': 'रोज़',
+  'insights.frequency.weekly': 'हर हफ़्ते',
+  'insights.frequency.biweekly': 'हर 2 हफ़्ते',
+  'insights.frequency.monthly': 'हर महीने',
+  'insights.frequency.bimonthly': 'हर 2 महीने',
+  'insights.frequency.quarterly': 'हर तिमाही',
+  'insights.frequency.semiannual': 'हर 6 महीने',
+  'insights.frequency.yearly': 'हर साल',
+  'insights.frequency.custom': 'अपनी तय अवधि पर',
+  'insights.frequency.every.day': { one: 'हर {count} दिन', other: 'हर {count} दिन' },
+  'insights.frequency.every.week': { one: 'हर {count} हफ़्ते', other: 'हर {count} हफ़्ते' },
+  'insights.frequency.every.month': { one: 'हर {count} महीने', other: 'हर {count} महीने' },
+  'insights.frequency.every.year': { one: 'हर {count} साल', other: 'हर {count} साल' },
+  'insights.budgetPeriod.weekly': 'साप्ताहिक',
+  'insights.budgetPeriod.monthly': 'मासिक',
+  'insights.budgetPeriod.annual': 'सालाना',
+  'insights.seasonality.seasonal_pattern':
+    'साल के इस समय के लिए सामान्य: पिछले किसी साल में लगभग इसी समय आपने {reference} खर्च किए थे',
+  'insights.seasonality.seasonal_pattern.plain':
+    'पिछले सालों से तुलना में, साल के इस समय के लिए सामान्य',
+  'insights.seasonality.above_seasonal_pattern':
+    'पिछले सालों में भी इस समय खर्च ज़्यादा था ({reference}), लेकिन यह उससे {tolerance_percent}% से भी ज़्यादा है',
+  'insights.seasonality.above_seasonal_pattern.plain':
+    'पिछले सालों में भी इस समय खर्च ज़्यादा था, लेकिन यह उससे काफ़ी ज़्यादा है',
+  'insights.seasonality.no_seasonal_pattern': {
+    one: 'पिछले {count} साल में इसी समय से तुलना: ऐसा कुछ नहीं मिला',
+    other: 'पिछले {count} सालों में इसी समय से तुलना: ऐसा कुछ नहीं मिला',
+  },
+  'insights.seasonality.no_seasonal_pattern.plain': 'पिछले सालों में इसी समय ऐसा कुछ नहीं मिला',
+  'insights.seasonality.seasonal_history_insufficient':
+    'मौसमी पैटर्न तब जाँचे जाते हैं जब आपके पास {required_months} महीनों का इतिहास हो (अभी {history_months} महीने हैं)',
+  'insights.seasonality.seasonal_history_insufficient.plain':
+    'मौसमी पैटर्न तब जाँचे जाते हैं जब आपके पास काफ़ी इतिहास हो',
+  'insights.seasonality.months': 'इनसे तुलना की गई: {months}',
+  'insights.why.toggle': 'मुझे यह क्यों दिख रहा है?',
+  'insights.why.type': 'Montra ने क्या खोजा',
+  'insights.why.rule': 'जाँचा गया नियम',
+  'insights.why.seasonality': 'साल का समय',
+  'insights.why.records': 'ये किन रिकॉर्ड पर आधारित है',
+  'insights.why.recordsNote': 'ये सभी आपके अपने रिकॉर्ड हैं।',
+  'insights.why.showMore': {
+    one: '{count} और रिकॉर्ड दिखाएँ',
+    other: '{count} और रिकॉर्ड दिखाएँ',
+  },
+  'insights.ref.type.transaction': 'लेन-देन',
+  'insights.ref.type.subscription': 'सब्सक्रिप्शन',
+  'insights.ref.type.subscription_event': 'सब्सक्रिप्शन में बदलाव',
+  'insights.ref.type.recurring_rule': 'आवर्ती भुगतान',
+  'insights.ref.type.recurring_occurrence': 'आवर्ती भुगतान की देय तारीख',
+  'insights.ref.type.budget': 'बजट',
+  'insights.ref.type.category': 'श्रेणी',
+  'insights.ref.type.merchant': 'व्यापारी',
+  'insights.ref.type.account': 'खाता',
+  'insights.ref.type.tracked_product': 'प्राइस बुक प्रोडक्ट',
+  'insights.ref.type.price_point': 'प्राइस बुक क़ीमत',
+  'insights.ref.named': '{type}: {name}',
+  'insights.ref.namedDated': '{type}: {name}, {date}',
+  'insights.ref.unnamed': '{type} {id}',
+  'insights.ref.record': '{type}: रिकॉर्ड {id}',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

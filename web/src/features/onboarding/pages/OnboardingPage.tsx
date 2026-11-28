@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { productAnalytics } from '@/shared/analytics/instance';
 import { useAuth } from '@/shared/auth/AuthContext';
 import { Alert } from '@/shared/components/Alert';
 import { ButtonLink } from '@/shared/components/Button';
@@ -116,6 +117,8 @@ function OnboardingFlow({ initial }: { initial: OnboardingProgress }) {
 
   const advance = (outcome: 'completed' | 'skipped') => {
     if (record.isPending) return;
+    const step = ONBOARDING_STEPS[index];
+    if (step) productAnalytics.onboardingStep(step.id, outcome);
     const next = recordStep(progress, index, outcome);
     setProgress(next);
     const last = index === ONBOARDING_STEPS.length - 1;
@@ -142,6 +145,9 @@ function OnboardingFlow({ initial }: { initial: OnboardingProgress }) {
   const skipAll = () => {
     if (record.isPending) return;
     setError(null);
+    for (const step of ONBOARDING_STEPS.slice(index)) {
+      if (step.skippable) productAnalytics.onboardingStep(step.id, 'skipped');
+    }
     submitProgress(skipRemaining(progress), true)
       .then(() => {
         toast.show({ tone: 'info', title: t('onboarding.skipped') });
@@ -169,6 +175,9 @@ function OnboardingFlow({ initial }: { initial: OnboardingProgress }) {
   } else if (finished) {
     body = (
       <div className="space-y-5">
+        <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-success-soft text-success">
+          <Icon name="check-circle" className="size-6" />
+        </span>
         <p className="text-fg">{t('onboarding.done.body')}</p>
         <div className="flex flex-wrap gap-3">
           <ButtonLink to={paths.dashboard}>
@@ -216,21 +225,22 @@ function OnboardingFlow({ initial }: { initial: OnboardingProgress }) {
     <>
       {!finished ? (
         <nav aria-label={t('onboarding.progressLabel')} className="mb-6">
-          <p className="mb-2 text-sm font-medium text-fg">
+          <p className="mb-2.5 text-xs font-bold tracking-[0.08em] text-fg-muted uppercase">
             {t('onboarding.stepOf', { current: index + 1, total: ONBOARDING_STEPS.length })}
           </p>
-          <ol className="flex gap-1.5">
+          <ol className="flex items-center gap-1.5">
             {ONBOARDING_STEPS.map((step, position) => (
               <li
                 key={step.id}
                 aria-current={position === index ? 'step' : undefined}
                 className={cx(
-                  'h-1.5 flex-1 rounded-full',
+                  // The current step is a longer, taller bar: its place never rests on colour alone.
+                  'rounded-full transition-colors motion-reduce:transition-none',
                   position < index
-                    ? 'bg-accent'
+                    ? 'h-2 flex-1 bg-accent'
                     : position === index
-                      ? 'bg-accent-hover'
-                      : 'bg-line',
+                      ? 'h-2.5 flex-[2.5] bg-accent'
+                      : 'h-2 flex-1 bg-line',
                 )}
               >
                 <span className="sr-only">
@@ -248,14 +258,17 @@ function OnboardingFlow({ initial }: { initial: OnboardingProgress }) {
         </Alert>
       ) : null}
       <Card>
-        <h2
-          ref={headingRef}
-          tabIndex={-1}
-          className="mb-5 text-xl font-semibold text-fg outline-none"
-        >
-          {title}
-        </h2>
-        {body}
+        {/* A little more room than a standard card: the step is the whole screen. */}
+        <div className="sm:p-2">
+          <h2
+            ref={headingRef}
+            tabIndex={-1}
+            className="mb-5 text-2xl font-bold tracking-tight text-fg outline-none"
+          >
+            {title}
+          </h2>
+          {body}
+        </div>
       </Card>
     </>
   );

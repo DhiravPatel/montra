@@ -142,10 +142,10 @@ function Discover() {
       description={t('communities.discover.description')}
     >
       <div className="space-y-5">
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-wrap items-start gap-3">
           <TextField
             type="search"
-            className="min-w-56 flex-[2]"
+            className="min-w-[min(14rem,100%)] flex-[2]"
             label={t('communities.discover.search')}
             aria-required={false}
             maxLength={SEARCH_MAX}
@@ -156,7 +156,7 @@ function Discover() {
             }}
           />
           <TextField
-            className="min-w-40 flex-1"
+            className="min-w-[min(10rem,100%)] flex-1"
             label={t('communities.discover.topic')}
             help={t('communities.discover.topicHelp')}
             aria-required={false}

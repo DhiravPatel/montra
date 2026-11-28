@@ -191,7 +191,7 @@ function RecordForm({
   });
 
   const summary = (
-    <Facts className="rounded-lg border border-line p-4">
+    <Facts className="rounded-lg bg-surface-muted p-4">
       {values.total ? (
         <Fact label={t('receipts.fields.total')}>
           <MoneyText money={values.total} className="font-semibold" />

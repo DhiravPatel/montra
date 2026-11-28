@@ -119,23 +119,49 @@ func (f *FCM) accessToken(ctx context.Context) (string, error) {
 	return f.token, nil
 }
 
-// Send delivers one message to a registration token through the FCM
-// circuit breaker.
-func (f *FCM) Send(ctx context.Context, token, title, body string, data map[string]string, high bool) error {
-	return guardPush(ctx, "fcm", func(ctx context.Context) error { return f.send(ctx, token, title, body, data, high) })
+// FCMMessage is one push to one device. Data carries only identifiers
+// (`notification_id`, `deep_link`, `category`): the app re-reads the
+// notification from the API before it shows anything. CollapseKey replaces
+// an undelivered message of the same key on the device (Android
+// `collapse_key`, APNs `apns-collapse-id`), so a retried or superseded
+// alert never piles up.
+type FCMMessage struct {
+	Token       string
+	Title, Body string
+	Data        map[string]string
+	High        bool
+	CollapseKey string
 }
 
-func (f *FCM) send(ctx context.Context, token, title, body string, data map[string]string, high bool) error {
+// AndroidChannelID is the notification channel the mobile app creates
+// (android/app/src/main/kotlin/.../MainActivity.kt); messages name it so
+// Android shows them with the app's icon and colour.
+const AndroidChannelID = "montra_default"
+
+// Send delivers one message to a registration token through the FCM
+// circuit breaker.
+func (f *FCM) Send(ctx context.Context, m FCMMessage) error {
+	return guardPush(ctx, "fcm", func(ctx context.Context) error { return f.send(ctx, m) })
+}
+
+func (f *FCM) send(ctx context.Context, m FCMMessage) error {
 	at, err := f.accessToken(ctx)
 	if err != nil {
 		return err
 	}
 	priority := "NORMAL"
-	if high {
+	if m.High {
 		priority = "HIGH"
 	}
-	msg, _ := json.Marshal(map[string]any{"message": map[string]any{"token": token, "notification": map[string]string{"title": title, "body": body},
-		"data": data, "android": map[string]any{"priority": priority}, "apns": map[string]any{"headers": map[string]string{"apns-priority": map[bool]string{true: "10", false: "5"}[high]}}}})
+	android := map[string]any{"priority": priority, "notification": map[string]any{"channel_id": AndroidChannelID}}
+	apnsHeaders := map[string]string{"apns-priority": map[bool]string{true: "10", false: "5"}[m.High]}
+	if m.CollapseKey != "" {
+		android["collapse_key"] = m.CollapseKey
+		android["notification"].(map[string]any)["tag"] = m.CollapseKey
+		apnsHeaders["apns-collapse-id"] = m.CollapseKey
+	}
+	msg, _ := json.Marshal(map[string]any{"message": map[string]any{"token": m.Token, "notification": map[string]string{"title": m.Title, "body": m.Body},
+		"data": m.Data, "android": android, "apns": map[string]any{"headers": apnsHeaders}}})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, f.baseURL+"/v1/projects/"+url.PathEscape(f.project)+"/messages:send", bytes.NewReader(msg))
 	if err != nil {
 		return err

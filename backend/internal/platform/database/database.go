@@ -21,6 +21,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"montra/backend/internal/platform/apperr"
+	"montra/backend/internal/platform/tracing"
 )
 
 // SearchPath is applied to every transaction.
@@ -84,6 +85,8 @@ func Open(ctx context.Context, o Options) (*DB, error) {
 	if o.SimpleProtocol {
 		cfg.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeSimpleProtocol
 	}
+	// Query spans (statement kind and table only; no-op unless tracing is on).
+	cfg.ConnConfig.Tracer = tracing.PgxTracer{}
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, fmt.Errorf("create pool: %w", err)
@@ -255,6 +258,12 @@ func MapError(err error) error {
 			return apperr.New(apperr.CodeTimeout, 504, "The request timed out.").WithCause(err)
 		case SQLStateSerializationFailure, SQLStateDeadlock:
 			return apperr.Conflict("The request conflicted with a concurrent change. Please retry.").WithCause(err)
+		case SQLStateCheckViolation:
+			// The Reimbursement Claims guard trigger (ADR-060): a path that did
+			// not check first still answers 422 claim_linked, never 500.
+			if pe.ConstraintName == "transactions_claim_link" {
+				return apperr.Rule("claim_linked", "This transaction is linked to a reimbursement claim. Remove it from the claim first.", nil).WithCause(err)
+			}
 		}
 	}
 	return apperr.Internal(err)

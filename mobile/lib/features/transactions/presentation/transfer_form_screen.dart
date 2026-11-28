@@ -19,6 +19,7 @@ import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/features/accounts/application/accounts_providers.dart';
 import 'package:montra_mobile/features/accounts/presentation/account_picker.dart';
 import 'package:montra_mobile/features/transactions/data/transactions_api.dart';
+import 'package:montra_mobile/features/transactions/domain/transaction_prefill.dart';
 
 enum _FxMode { received, rate }
 
@@ -27,11 +28,15 @@ enum _FxMode { received, rate }
 /// income or spending. Cross-currency transfers need the amount received
 /// or an exact exchange rate.
 class TransferFormScreen extends ConsumerStatefulWidget {
-  /// Creates the form; [fromAccountId] presets the source.
-  const TransferFormScreen({this.fromAccountId, super.key});
+  /// Creates the form; [fromAccountId] presets the source and [prefill]
+  /// gives it starting values (Quick Add's "Open in the full form").
+  const TransferFormScreen({this.fromAccountId, this.prefill, super.key});
 
   /// Source account.
   final String? fromAccountId;
+
+  /// Starting values.
+  final TransferPrefill? prefill;
 
   @override
   ConsumerState<TransferFormScreen> createState() => _TransferFormScreenState();
@@ -46,8 +51,9 @@ class _TransferFormScreenState extends ConsumerState<TransferFormScreen> {
   final TextEditingController _description = TextEditingController();
   final TextEditingController _notes = TextEditingController();
   final IdempotentSubmission _submission = IdempotentSubmission();
-  late String? _fromId = widget.fromAccountId;
-  String? _toId;
+  late String? _fromId =
+      widget.prefill?.fromAccountId ?? widget.fromAccountId;
+  late String? _toId = widget.prefill?.toAccountId;
   String? _date;
   _FxMode _fxMode = _FxMode.received;
   ServerFormErrors _errors = ServerFormErrors.none;
@@ -63,6 +69,17 @@ class _TransferFormScreenState extends ConsumerState<TransferFormScreen> {
     'description': 'description',
     'notes': 'notes',
   };
+
+  @override
+  void initState() {
+    super.initState();
+    final TransferPrefill? p = widget.prefill;
+    if (p != null) {
+      _amount.text = p.amount ?? '';
+      _description.text = p.description ?? '';
+      _notes.text = p.notes ?? '';
+    }
+  }
 
   @override
   void dispose() {

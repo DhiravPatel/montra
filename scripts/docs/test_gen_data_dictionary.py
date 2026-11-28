@@ -129,6 +129,17 @@ create index if not exists jobs_note_idx on jobs (note);
         self.assertEqual(list(s.tables["a"].columns), ["id", "y"])
         self.assertEqual(s.tables["a"].indexes, {})
 
+    def test_drop_table(self):
+        s = replay("create table a (id uuid primary key, x text unique);\n"
+                   "create index a_x_idx on a (x);",
+                   "drop table if exists a; drop table if exists nope;\n"
+                   "create table a (id uuid primary key);")
+        self.assertEqual(list(s.tables["a"].columns), ["id"])
+        with self.assertRaises(dd.SQLError):
+            replay("create table a (id uuid primary key);", "drop table a; drop table a;")
+        with self.assertRaises(dd.SQLError):
+            replay("create table a (id uuid primary key);\ncreate table b (a_id uuid references a);", "drop table a;")
+
 
 class RlsTest(unittest.TestCase):
     def test_helpers_are_interpreted(self):
@@ -197,6 +208,90 @@ class DomainsTest(unittest.TestCase):
         text = ("## Domains\n\n| Domain | Tables | Notes |\n|---|---|---|\n"
                 "| Identity | `users`, `profiles` | x |\n| Planning | `budgets` | y |\n\n## Next\n")
         self.assertEqual(dd.domains(text), {"users": "Identity", "profiles": "Identity", "budgets": "Planning"})
+
+
+class AppendCheckValuesTest(unittest.TestCase):
+    def test_do_block_appends_to_in_list_checks(self):
+        s = replay("""
+create table notes (id uuid primary key, kind text not null check (kind in ('a', 'b')));
+""", """
+do $$
+declare
+  t record;
+  def text;
+begin
+  for t in select * from (values
+    ('montra.notes', 'notes_kind_check', 'c'),
+    ('montra.notes', 'notes_kind_check', 'a')) as v(tbl, con, val)
+  loop
+    select pg_get_constraintdef(c.oid) into def from pg_constraint c where c.conname = t.con;
+    if position(quote_literal(t.val) in def) = 0 then
+      execute format('alter table %s drop constraint %I', t.tbl, t.con);
+    end if;
+  end loop;
+end $$;
+""")
+        con = s.tables["notes"].constraints["notes_kind_check"]
+        self.assertEqual(con.definition, "kind in ('a', 'b', 'c')")
+
+    def test_not_applied_guard_redefines_a_constraint(self):
+        s = replay("""
+create table notes (id uuid primary key, kind text not null, constraint notes_kind_rule check (kind in ('a')));
+""", """
+do $$
+declare
+  def text;
+begin
+  select pg_get_constraintdef(c.oid) into def from pg_constraint c where c.conname = 'notes_kind_rule';
+  if def is null or position('b' in def) = 0 then
+    alter table notes drop constraint if exists notes_kind_rule;
+    alter table notes add constraint notes_kind_rule check (kind in ('a','b'));
+  end if;
+end $$;
+""")
+        self.assertIn("'b'", s.tables["notes"].constraints["notes_kind_rule"].definition)
+
+    def test_primary_key_guard_rekeys_a_table(self):
+        # Same shape as 20261118000051_kitty_fixes.sql: the round joins the key
+        # only when the current primary key does not have it yet.
+        guard = """
+do $$
+begin
+  if exists (select 1 from pg_constraint c join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
+             where c.conrelid = 'montra.answers'::regclass and c.contype = 'p'
+             group by c.oid having not bool_or(a.attname = 'round')) then
+    alter table montra.answers drop constraint answers_pkey;
+    alter table montra.answers add constraint answers_pkey primary key (poll_id, round, user_id);
+  end if;
+end $$;
+"""
+        s = replay("""
+create table answers (poll_id uuid not null, user_id uuid not null, primary key (poll_id, user_id));
+""", "alter table answers add column if not exists round integer not null default 1;", guard)
+        pk = s.tables["answers"].constraints["answers_pkey"]
+        self.assertEqual(pk.cols, ["poll_id", "round", "user_id"])
+        self.assertEqual(pk.definition, "(poll_id, round, user_id)")
+        # Already re-keyed: replaying the guard again changes nothing.
+        s2 = replay("""
+create table answers (poll_id uuid not null, round integer not null, user_id uuid not null, primary key (poll_id, round, user_id));
+""", guard)
+        self.assertEqual(s2.tables["answers"].constraints["answers_pkey"].cols, ["poll_id", "round", "user_id"])
+        # A guard of this kind that cannot be read fails instead of guessing.
+        with self.assertRaises(dd.SQLError):
+            replay("create table answers (poll_id uuid primary key);", """
+do $$ begin
+  if exists (select 1 from pg_constraint c where c.conrelid = 'montra.answers'::regclass and c.contype = 'p'
+             group by c.oid having count(*) > 1) then
+    alter table answers drop constraint answers_pkey;
+  end if;
+end $$;""")
+
+    def test_unknown_constraint_fails(self):
+        with self.assertRaises(dd.SQLError):
+            replay("create table notes (id uuid primary key);", """
+do $$ declare t record; begin
+  for t in select * from (values ('montra.notes', 'nope', 'c')) as v(tbl, con, val) loop null; end loop;
+end $$;""")
 
 
 class RepositoryTest(unittest.TestCase):

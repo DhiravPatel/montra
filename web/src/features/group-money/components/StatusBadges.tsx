@@ -6,7 +6,7 @@ import {
   expenseStatusLook,
   settlementStatusLook,
 } from '../labels';
-import type { DisputeStatus, ExpenseStatus, SettlementStatus } from '../types';
+import type { DisputeStatus, ExpenseStatus, GroupExpense, SettlementStatus } from '../types';
 
 function LookBadge({ look }: { look: StatusLook }) {
   const t = useT();
@@ -40,6 +40,20 @@ export function CountedBadge({ counted }: { counted: boolean }) {
   ) : (
     <StatusBadge tone="neutral" icon="clock">
       {t('groupMoney.settlement.notCounted')}
+    </StatusBadge>
+  );
+}
+
+/**
+ * A record added by Import from Splitwise ("imported (net)" for a
+ * balance-preserving entry with several payers). Nothing for other records.
+ */
+export function ImportedBadge({ mark }: { mark: GroupExpense['import'] }) {
+  const t = useT();
+  if (mark?.source !== 'splitwise') return null;
+  return (
+    <StatusBadge tone="neutral" icon="download">
+      {mark.net ? t('groupMoney.imported.splitwiseNet') : t('groupMoney.imported.splitwise')}
     </StatusBadge>
   );
 }

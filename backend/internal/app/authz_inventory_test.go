@@ -22,9 +22,15 @@ var publicOps = map[string]bool{
 	"auth-email-resend": true, "auth-password-forgot": true, "auth-password-reset": true, "legal-versions": true,
 	"currencies-list":           true,
 	"files-download":            true, // signed, expiring URL bound to the requesting user (files-access)
+	"files-download-variant":    true, // same signed URL scheme, for the rendered thumb/preview of an image
 	"notifications-unsubscribe": true, // signed, expiring token; optional categories only
 	"webhooks-receive":          true, // provider signature verified by the adapter
 	"support-contact":           true, // signed-out contact form: auth rate limit + captcha when configured
+	// AUTH-014: passkey sign-in (single-use server challenges, auth rate limit) and
+	// Google sign-in (state + PKCE + nonce; 404 unless configured). auth-providers
+	// only says which optional methods are on.
+	"auth-passkey-options": true, "auth-passkey-login": true, "auth-providers": true,
+	"auth-google-start": true, "auth-google-callback": true,
 }
 
 // staffOps are the only platform-staff operations, with the role each
@@ -35,12 +41,20 @@ var staffOps = map[string]string{
 	"admin-jobs-list":             "admin", // JOB-007: operational job facts, never payloads
 	"admin-jobs-get":              "admin",
 	"admin-jobs-retry":            "admin", // audited, idempotent
+	"admin-product-analytics":     "admin", // PA-001: aggregate counters, buckets under 10 hidden
 	"support-queue":               "support",
 	"support-queue-update":        "support",
 	"moderation-platform-reports": "support",
 	"moderation-platform-act":     "support",
 	"moderation-platform-actions": "support",
 	"moderation-platform-appeals": "support",
+}
+
+// reauthOps must require a recent re-authentication (spec §8.9: Money Map
+// contacts, release rules, sharing and denying a request).
+var reauthOps = []string{
+	"money-map-release-settings-update", "money-map-contacts-create", "money-map-contacts-update", "money-map-contacts-remove",
+	"money-map-contacts-share", "money-map-requests-deny",
 }
 
 // TestAuthorizationInventory fails when an operation is public without being
@@ -66,7 +80,7 @@ func TestAuthorizationInventory(t *testing.T) {
 	_, api := NewRouter(d, svcs)
 	type row struct{ tag, method, path, id, auth, extra, rate string }
 	var rows []row
-	seenPublic, seenStaff := map[string]bool{}, map[string]bool{}
+	seenPublic, seenStaff, seenReauth := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	for path, item := range api.OpenAPI().Paths {
 		for _, op := range []struct {
 			m   string
@@ -100,6 +114,7 @@ func TestAuthorizationInventory(t *testing.T) {
 				t.Errorf("%s %s (%s) requires staff role %q; staffOps lists %q", op.m, path, hop.OperationID, role, want)
 			}
 			if r, _ := hop.Metadata[httpx.MetaReauth].(bool); r {
+				seenReauth[hop.OperationID] = true
 				extra = append(extra, "recent re-auth")
 			}
 			rate, _ := hop.Metadata[httpx.MetaRatePolicy].(string)
@@ -111,6 +126,11 @@ func TestAuthorizationInventory(t *testing.T) {
 				tag = hop.Tags[0]
 			}
 			rows = append(rows, row{tag, op.m, path, hop.OperationID, auth, strings.Join(extra, ", "), rate})
+		}
+	}
+	for _, id := range reauthOps {
+		if !seenReauth[id] {
+			t.Errorf("%s must require a recent re-authentication (httpx.Reauth)", id)
 		}
 	}
 	for id := range publicOps {

@@ -827,6 +827,99 @@ const messages = {
   'communities.mod.reports.author': '{name} ने लिखा',
   'communities.mod.log.appeal': 'अपील: {status}',
   'communities.mod.log.appealNote': 'नोट: {note}',
+  // STOR-010: पोस्ट में तस्वीरें
+  'communities.media.legend': 'तस्वीरें',
+  'communities.media.help':
+    'ज़्यादा से ज़्यादा {max} तस्वीरें: JPG, PNG या WebP, हर एक {size} तक। अपलोड से पहले फ़ोटो छोटी की जाती हैं और उनसे कैमरे की जानकारी और लोकेशन हटा दी जाती है।',
+  'communities.media.add': 'तस्वीरें जोड़ें',
+  'communities.media.addMore': 'और तस्वीरें जोड़ें',
+  'communities.media.count': '{max} में से {count} तस्वीरें जोड़ी गईं',
+  'communities.media.listLabel': {
+    one: '{count} तस्वीर जोड़ी गई',
+    other: '{count} तस्वीरें जोड़ी गईं',
+  },
+  'communities.media.image': 'तस्वीर',
+  'communities.media.imageOf': '{count} में से तस्वीर {number}',
+  'communities.media.ref': '{count} में से तस्वीर {number}',
+  'communities.media.refSingle': 'तस्वीर',
+  'communities.media.rejectedTitle': 'कुछ तस्वीरें नहीं जोड़ी गईं',
+  'communities.media.rejected': '{name}: {reason}',
+  'communities.media.tooMany': {
+    one: 'ज़्यादा से ज़्यादा {count} तस्वीर जोड़ें।',
+    other: 'ज़्यादा से ज़्यादा {count} तस्वीरें जोड़ें।',
+  },
+  'communities.media.state.uploading': 'अपलोड हो रही है…',
+  'communities.media.state.uploaded': 'अपलोड हो गई',
+  'communities.media.state.failed': 'अपलोड नहीं हुई',
+  'communities.media.state.onPost': 'पोस्ट में है',
+  'communities.media.moveEarlier': 'तस्वीर {number} को पहले ले जाएँ',
+  'communities.media.moveLater': 'तस्वीर {number} को बाद में ले जाएँ',
+  'communities.media.remove': 'तस्वीर {number} हटाएँ',
+  'communities.media.moved': 'तस्वीर अब {count} में से {position} नंबर पर है।',
+  'communities.media.removed': 'तस्वीर {number} हटा दी गई।',
+  'communities.media.retryNamed': 'तस्वीर {number} फिर से अपलोड करें',
+  'communities.media.altLabel': 'तस्वीर {number} का विवरण (alt text)',
+  'communities.media.altHelp':
+    'जो लोग तस्वीर नहीं देख सकते, उनके लिए बताएँ कि इसमें क्या है। सादा टेक्स्ट, {max} अक्षरों तक।',
+  'communities.media.altPrompt':
+    'इस तस्वीर का अभी कोई विवरण नहीं है। एक छोटा विवरण (जैसे “मेरे मासिक बजट का पाई चार्ट”) स्क्रीन रीडर इस्तेमाल करने वालों को बताता है कि इसमें क्या है।',
+  'communities.media.fixFailed': 'जो तस्वीरें अपलोड नहीं हुईं, उन्हें हटाएँ या फिर से कोशिश करें।',
+  'communities.media.waitUploads':
+    'तस्वीरें अभी अपलोड हो रही हैं। पूरा होने पर आप पोस्ट कर सकेंगे।',
+  'communities.media.errors.type': 'JPG, PNG या WebP तस्वीर इस्तेमाल करें।',
+  'communities.media.errors.location':
+    'इस तस्वीर में अभी भी लोकेशन (GPS) है। लोकेशन के बिना एक कॉपी सेव करें या उसका स्क्रीनशॉट लें, फिर वह जोड़ें।',
+  'communities.media.errors.duplicate': 'यह तस्वीर पोस्ट में पहले से है।',
+  'communities.media.errors.invalid':
+    'एक तस्वीर इस्तेमाल नहीं की जा सकती। उसे हटाकर फिर से जोड़ें।',
+  'communities.media.errors.notReady':
+    'एक तस्वीर अभी पूरी अपलोड नहीं हुई है। थोड़ा रुककर फिर से कोशिश करें।',
+  'communities.media.errors.inUse':
+    'एक तस्वीर पहले से किसी दूसरी पोस्ट में है। उसे हटाकर अपने डिवाइस से फिर से जोड़ें।',
+  'communities.media.errors.scanPending':
+    'इस तस्वीर की सुरक्षा जाँच अभी चल रही है; थोड़ी देर में फिर कोशिश करें।',
+  'communities.media.errors.infected':
+    'इस तस्वीर को रोक दिया गया क्योंकि इसमें मैलवेयर है। इसे हटाकर कोई दूसरी तस्वीर अपलोड करें।',
+  'communities.media.errors.scanFailed':
+    'हम इस तस्वीर की जाँच नहीं कर सके। इसे हटाकर फिर से अपलोड करें।',
+  'communities.media.tileScanPending': 'सुरक्षा जाँच अभी चल रही है',
+  'communities.media.tileBlocked': 'सुरक्षा के लिए रोकी गई',
+  'communities.media.tileScanFailed': 'सुरक्षा जाँच नहीं हो सकी',
+  'communities.media.galleryLabel': { one: '{count} तस्वीर', other: '{count} तस्वीरें' },
+  'communities.media.open': '{image} पूरे आकार में देखें',
+  'communities.media.loadingNamed': '{image} लोड हो रही है…',
+  'communities.media.tileError': 'लोड नहीं हो सकी',
+  'communities.media.retryLoad': '{image} फिर से लोड करें',
+  'communities.media.loading': 'तस्वीर लोड हो रही है…',
+  'communities.media.error': 'हम यह तस्वीर लोड नहीं कर सके',
+  'communities.media.noAlt': 'लेखक ने इस तस्वीर का विवरण नहीं दिया।',
+  'communities.media.previous': 'पिछली तस्वीर',
+  'communities.media.next': 'अगली तस्वीर',
+  'communities.media.keysHint': 'तीर वाली कुंजियों से तस्वीरें बदलें',
+  'communities.media.hiddenMine': {
+    one: 'मॉडरेटर ने छिपाई: यह तस्वीर सिर्फ़ आप और मॉडरेटर देख सकते हैं।',
+    other: 'मॉडरेटर ने छिपाईं: ये तस्वीरें सिर्फ़ आप और मॉडरेटर देख सकते हैं।',
+  },
+  'communities.media.hiddenOthers': {
+    one: 'मॉडरेटर ने छिपाई: यह तस्वीर सिर्फ़ लेखक और मॉडरेटर देख सकते हैं।',
+    other: 'मॉडरेटर ने छिपाईं: ये तस्वीरें सिर्फ़ लेखक और मॉडरेटर देख सकते हैं।',
+  },
+  'communities.media.removedVisible': {
+    one: 'मॉडरेटर ने हटाई: यह तस्वीर सिर्फ़ मॉडरेटर देख सकते हैं।',
+    other: 'मॉडरेटर ने हटाईं: ये तस्वीरें सिर्फ़ मॉडरेटर देख सकते हैं।',
+  },
+  'communities.media.withheldHidden': {
+    one: '{count} तस्वीर मॉडरेटर ने छिपाई है',
+    other: '{count} तस्वीरें मॉडरेटर ने छिपाई हैं',
+  },
+  'communities.media.withheldRemoved': {
+    one: '{count} तस्वीर मॉडरेटर ने हटाई है',
+    other: '{count} तस्वीरें मॉडरेटर ने हटाई हैं',
+  },
+  'communities.mod.reports.images': {
+    one: 'रिपोर्ट की गई पोस्ट में {count} तस्वीर',
+    other: 'रिपोर्ट की गई पोस्ट में {count} तस्वीरें',
+  },
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

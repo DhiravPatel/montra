@@ -27,9 +27,18 @@ class BudgetsApi {
 
   /// `GET /budgets` with current progress (archived ones only with
   /// [includeArchived]).
-  Future<List<BudgetDto>> list({bool includeArchived = false}) => _client.send(
+  ///
+  /// [nearLimit] keeps only active budgets that used 80 % or more of this
+  /// period's limit (the Weekly Review's "budgets near the limit" task).
+  Future<List<BudgetDto>> list({
+    bool includeArchived = false,
+    bool nearLimit = false,
+  }) => _client.send(
     ApiEndpoints.listBudgets,
-    query: <String, Object?>{if (includeArchived) 'include_archived': true},
+    query: <String, Object?>{
+      if (includeArchived) 'include_archived': true,
+      if (nearLimit) 'near_limit': true,
+    },
     decode: (Map<String, Object?> json) =>
         decodeEnvelopeListBudgetDto(json).data,
   );

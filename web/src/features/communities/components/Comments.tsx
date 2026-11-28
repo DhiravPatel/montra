@@ -277,7 +277,7 @@ function CommentItem({
 
   return (
     <li>
-      <article aria-label={t('communities.comments.by', { name })} className="space-y-2 py-4">
+      <article aria-label={t('communities.comments.by', { name })} className="space-y-3 py-5">
         <AuthorLine
           author={comment.author}
           createdAt={comment.created_at}
@@ -294,7 +294,7 @@ function CommentItem({
             }}
           />
         ) : comment.body ? (
-          <UserText text={comment.body} />
+          <UserText text={comment.body} className="max-w-prose" />
         ) : null}
         {published && !editing ? (
           <div className="flex flex-wrap items-center gap-2">
@@ -394,7 +394,7 @@ function CommentItem({
           </Button>
         ) : null}
         {replying ? (
-          <div className="border-s-4 border-line ps-4">
+          <div className="rounded-lg bg-surface-muted p-4">
             <CommentForm
               postId={handlers.postId}
               communityId={handlers.communityId}
@@ -548,7 +548,7 @@ export function CommentsSection({
 
   return (
     <section aria-labelledby={headingId} className="space-y-4">
-      <h2 id={headingId} className="text-lg font-semibold text-fg">
+      <h2 id={headingId} className="text-lg font-bold tracking-tight text-fg">
         {t('communities.comments.title', { count: post.comment_count })}
       </h2>
       {canComment ? <CommentForm postId={post.id} communityId={post.community_id} /> : notice}

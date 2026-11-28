@@ -12,7 +12,7 @@ export function PersonName({
 }) {
   return (
     <span className={cx('min-w-0 break-words', className)}>
-      <span className="font-medium text-fg">{name}</span>
+      <span className="font-semibold text-fg">{name}</span>
       {username ? (
         <span className="ms-1.5 text-sm break-all text-fg-muted">@{username}</span>
       ) : null}

@@ -265,6 +265,38 @@ class AnalyticsMoneyRow extends ConsumerWidget {
   }
 }
 
+/// Unexplained cash of one currency: cash missing (positive) or extra
+/// (negative) at a cash count with nothing recorded to explain it. Its own
+/// line with a short explanation: never spending, income or a category.
+class UnexplainedCashLine extends StatelessWidget {
+  /// Creates the line for [money].
+  const UnexplainedCashLine(this.money, {super.key});
+
+  /// The server's amount (positive: missing; negative: extra).
+  final Money money;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    final bool extra = money.amount.startsWith('-');
+    return Column(
+      key: const ValueKey<String>('unexplained-cash'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        AnalyticsMoneyRow(
+          label: l10n.analyticsUnexplainedCashLabel,
+          money: money,
+        ),
+        AnalyticsNote(
+          extra
+              ? l10n.analyticsUnexplainedCashExtra
+              : l10n.analyticsUnexplainedCashMissing,
+        ),
+      ],
+    );
+  }
+}
+
 /// A short explanatory line inside a card.
 class AnalyticsNote extends StatelessWidget {
   /// Creates the note.

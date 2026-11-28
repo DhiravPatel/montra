@@ -2,6 +2,8 @@ import { api } from '@/shared/api/client';
 import { apiData, apiEnvelope } from '@/shared/api/request';
 import type {
   BlockedPerson,
+  ContactDiscovery,
+  ContactMatch,
   FriendRequest,
   MutedPerson,
   OwnProfile,
@@ -73,4 +75,14 @@ export const socialApi = {
   /** Changes only the fields sent (no version: the profile is not versioned). */
   updateProfile: (body: OwnProfilePatch): Promise<OwnProfile> =>
     apiData(api.PATCH('/me', { body })),
+  /** Your contact discovery state: availability, consent, phone number, what can match. */
+  contactDiscovery: (signal?: AbortSignal): Promise<ContactDiscovery> =>
+    apiData(api.GET('/social/contacts/discovery', signalOption(signal))),
+  /**
+   * Finds consenting people among hashed contacts (SHA-256 of normalized
+   * emails and E.164 numbers, at most 500). Contacts themselves never leave
+   * the browser; the server keeps only counts.
+   */
+  matchContacts: (hashes: string[]): Promise<ContactMatch[]> =>
+    apiData(api.POST('/social/contacts/match', { body: { hashes } })),
 };

@@ -62,9 +62,17 @@ function CategoryRow({
   ];
   return (
     <div className="flex items-center gap-3 py-3">
-      <ColorDot color={category.color} className={isChild ? 'size-2.5' : undefined} />
+      <span
+        aria-hidden="true"
+        className={cx(
+          'inline-flex shrink-0 items-center justify-center rounded-full bg-surface-muted',
+          isChild ? 'size-8' : 'size-10',
+        )}
+      >
+        <ColorDot color={category.color} className={isChild ? 'size-2.5' : 'size-3.5'} />
+      </span>
       <div className="min-w-0 flex-1 space-y-1">
-        <p className={cx('text-fg', isChild ? 'font-normal' : 'font-medium')}>{name}</p>
+        <p className={cx('text-fg', isChild ? 'font-normal' : 'font-semibold')}>{name}</p>
         <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
         {!category.include_in_budgets || !active ? (
           <div className="flex flex-wrap gap-2">

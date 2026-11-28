@@ -18,43 +18,67 @@ import (
 	"montra/backend/internal/ai/llm"
 	"montra/backend/internal/analytics"
 	"montra/backend/internal/auth"
+	"montra/backend/internal/automation"
 	"montra/backend/internal/budgets"
+	"montra/backend/internal/cards"
+	"montra/backend/internal/cashdrawer"
 	"montra/backend/internal/categories"
 	"montra/backend/internal/challenges"
+	"montra/backend/internal/claims"
 	"montra/backend/internal/communities"
 	"montra/backend/internal/fairuse"
 	"montra/backend/internal/files"
 	"montra/backend/internal/finance"
+	"montra/backend/internal/forecast"
 	"montra/backend/internal/fx"
+	"montra/backend/internal/giftregister"
 	"montra/backend/internal/goals"
 	"montra/backend/internal/groups"
+	"montra/backend/internal/healthcheck"
 	"montra/backend/internal/imports"
 	"montra/backend/internal/insights"
+	"montra/backend/internal/insurance"
 	"montra/backend/internal/integrations"
+	"montra/backend/internal/investments"
+	"montra/backend/internal/kitty"
+	"montra/backend/internal/lendborrow"
+	"montra/backend/internal/loans"
 	"montra/backend/internal/moderation"
+	"montra/backend/internal/moneymap"
 	"montra/backend/internal/notifications"
+	"montra/backend/internal/ownership"
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/breaker"
 	"montra/backend/internal/platform/config"
 	"montra/backend/internal/platform/crypto"
 	"montra/backend/internal/platform/database"
 	"montra/backend/internal/platform/email"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/identity"
 	"montra/backend/internal/platform/jobs"
 	"montra/backend/internal/platform/observability"
 	"montra/backend/internal/platform/ratelimit"
 	"montra/backend/internal/platform/storage"
+	"montra/backend/internal/pricebook"
 	"montra/backend/internal/privacy"
+	"montra/backend/internal/productanalytics"
+	"montra/backend/internal/quickadd"
 	"montra/backend/internal/receipts"
 	"montra/backend/internal/reconciliation"
 	"montra/backend/internal/recurring"
 	"montra/backend/internal/reports"
 	"montra/backend/internal/search"
+	"montra/backend/internal/shopping"
 	"montra/backend/internal/social"
+	"montra/backend/internal/splitwiseimport"
 	"montra/backend/internal/subscriptions"
 	"montra/backend/internal/support"
+	"montra/backend/internal/taxsaver"
+	"montra/backend/internal/thinktwice"
 	"montra/backend/internal/users"
+	"montra/backend/internal/weeklyreview"
+	"montra/backend/internal/yearreview"
 )
 
 // Deps are process-level dependencies.
@@ -104,6 +128,52 @@ type Services struct {
 	Support      *support.Service
 	FairUse      *fairuse.Service
 	Admin        *admin.Service
+	// CashDrawer counts cash accounts and splits them into envelopes.
+	CashDrawer *cashdrawer.Service
+	// ProductAnalytics is consent-gated aggregate counters (PA-001).
+	ProductAnalytics *productanalytics.Service
+	// ThinkTwice is the cooling-off wishlist.
+	ThinkTwice *thinktwice.Service
+	// LendBorrow is one-to-one IOUs for money and things (ADR-052).
+	LendBorrow *lendborrow.Service
+	// GiftRegister is the Shagun & Gift Register (§3.37).
+	GiftRegister *giftregister.Service
+	// Ownership is Things I Own (§3.38).
+	Ownership *ownership.Service
+	// Kitty is Kitty — Group Pool (§3.36, ADR-055).
+	Kitty *kitty.Service
+	// PriceBook is My Price Book (§3.39).
+	PriceBook *pricebook.Service
+	// MoneyMap is Money Map & Trusted Contact (§3.40, ADR-054).
+	MoneyMap *moneymap.Service
+	// SplitwiseImport is Import from Splitwise (§3.46, ADR-063).
+	SplitwiseImport *splitwiseimport.Service
+	// Loans is Loans & EMI Planner (§3.42, ADR-059).
+	Loans *loans.Service
+	// Automation is Automation Rules (§3.41, ADR-058).
+	Automation *automation.Service
+	// Claims is Reimbursement Claims (§3.43, ADR-060).
+	Claims *claims.Service
+	// Investments is Investments & Net Worth (§3.45, ADR-062).
+	Investments *investments.Service
+	// Insurance is the Insurance Tracker (§3.50, ADR-070).
+	Insurance *insurance.Service
+	// Cards is Credit Card Manager (§3.44, ADR-061).
+	Cards *cards.Service
+	// TaxSaver is the Tax Saver Tracker (India) (§3.47, ADR-064).
+	TaxSaver *taxsaver.Service
+	// YearReview is Year in Review (§3.48, ADR-065).
+	YearReview *yearreview.Service
+	// Forecast is the Cash-flow Forecast & Safe to Spend (§3.49, ADR-069).
+	Forecast *forecast.Service
+	// QuickAdd is Quick Add: templates and pinned favourites (§3.51, ADR-071).
+	QuickAdd *quickadd.Service
+	// Shopping is Shopping Lists (§3.52, ADR-072).
+	Shopping *shopping.Service
+	// HealthCheck is the Money Health Check (§3.53, ADR-073).
+	HealthCheck *healthcheck.Service
+	// WeeklyReview is the Weekly Review (§3.54, ADR-074).
+	WeeklyReview *weeklyreview.Service
 }
 
 // NewServices constructs all services.
@@ -130,7 +200,8 @@ func NewServices(d Deps) (*Services, error) {
 		return nil, err
 	}
 	s.Store = store
-	s.Files = &files.Service{DB: d.DB, Store: store, Cfg: d.Cfg, Signer: s.Auth.Signer, Metrics: d.Metrics}
+	s.Files = &files.Service{DB: d.DB, Store: store, Cfg: d.Cfg, Signer: s.Auth.Signer, Metrics: d.Metrics,
+		Scanner: filescan.FromConfig(d.Cfg.FileScan)}
 	s.Notify = &notifications.Service{DB: d.DB, Cfg: d.Cfg, Keyring: kr, Metrics: d.Metrics, Signer: s.Auth.Signer}
 	// Push channels need owner-provided credentials (ADR-014); invalid
 	// configuration fails start-up instead of silently dropping pushes.
@@ -160,7 +231,8 @@ func NewServices(d Deps) (*Services, error) {
 	s.Recon = &reconciliation.Service{DB: d.DB, Finance: s.Finance}
 	s.FX = &fx.Service{DB: d.DB, Cfg: d.Cfg.FX, Breaker: fx.NewBreaker()}
 	s.Reports = &reports.Service{DB: d.DB, Files: s.Files, Store: store, Cfg: d.Cfg}
-	s.Social = &social.Service{DB: d.DB}
+	s.Social = &social.Service{DB: d.DB, Contacts: social.ContactsConfig{Enabled: d.Cfg.Social.ContactDiscoveryEnabled, Key: d.Cfg.Social.ContactHashKey}}
+	s.Users.ContactHashSync = s.Social.SyncContactHashes // FRND-003: hashes follow the consent and phone number
 	s.Groups = &groups.Service{DB: d.DB, Finance: s.Finance, Recurring: s.Recurring, WebAppURL: d.Cfg.HTTP.WebAppURL}
 	s.Recurring.GroupPoster = s.Groups.PostDueRecurring
 	s.Communities = &communities.Service{DB: d.DB, WebAppURL: d.Cfg.HTTP.WebAppURL}
@@ -182,10 +254,32 @@ func NewServices(d Deps) (*Services, error) {
 	s.Insights = &insights.Service{DB: d.DB, Budgets: s.Budgets}
 	s.Integrations = &integrations.Service{DB: d.DB, Finance: s.Finance, Keyring: kr, RedirectURL: d.Cfg.HTTP.WebAppURL}
 	s.Privacy.Integrations = s.Integrations
-	s.Search = &search.Service{DB: d.DB}
+	s.Search = &search.Service{DB: d.DB, Metrics: d.Metrics}
 	s.FairUse = &fairuse.Service{DB: d.DB, Cfg: d.Cfg}
 	s.Admin = &admin.Service{DB: d.DB}
+	s.ProductAnalytics = &productanalytics.Service{DB: d.DB}
+	s.CashDrawer = &cashdrawer.Service{DB: d.DB, Finance: s.Finance}
+	wireCashDrawer(s)
 	s.Support = &support.Service{DB: d.DB, Cfg: d.Cfg, Captcha: s.Auth.Captcha}
+	s.ThinkTwice = &thinktwice.Service{DB: d.DB, Finance: s.Finance, Budgets: s.Budgets, Goals: s.Goals, Recurring: s.Recurring}
+	s.LendBorrow = &lendborrow.Service{DB: d.DB, Finance: s.Finance, Groups: s.Groups}
+	wireLendBorrow(s)
+	s.GiftRegister = &giftregister.Service{DB: d.DB, Finance: s.Finance}
+	wireGiftRegister(s)
+	s.Ownership = &ownership.Service{DB: d.DB, Finance: s.Finance, Files: s.Files, Store: store, Cfg: d.Cfg}
+	wireOwnership(s)
+	s.Kitty = &kitty.Service{DB: d.DB, Finance: s.Finance, Groups: s.Groups}
+	wireKitty(s)
+	s.PriceBook = &pricebook.Service{DB: d.DB, Finance: s.Finance}
+	wirePriceBook(s)
+	wireSplitwiseImport(s)
+	if err := wireMoneyMap(s, d); err != nil {
+		return nil, err
+	}
+	s.Loans = &loans.Service{DB: d.DB}
+	wireLoans(s)
+	s.Automation = &automation.Service{DB: d.DB, Finance: s.Finance}
+	wireAutomation(s)
 	// User-scoped report reads must go through the RLS-enforcing app role:
 	// the API's own pool, or the worker's separate app-role pool. Without one
 	// the worker refuses to generate reports (fail closed).
@@ -196,6 +290,23 @@ func NewServices(d Deps) (*Services, error) {
 		s.Reports.Readers = &reports.Readers{Analytics: &analytics.Service{DB: readDB}, Budgets: &budgets.Service{DB: readDB},
 			Subs: &subscriptions.Service{DB: readDB, Finance: &finance.Service{DB: readDB}}, Goals: &goals.Service{DB: readDB}}
 	}
+	s.Claims = &claims.Service{DB: d.DB, Finance: s.Finance, Files: s.Files, Store: store, Cfg: d.Cfg}
+	wireClaims(s)
+	wireInvestments(s, d)
+	wireInsurance(s, d)
+	wireTaxSaver(s, d)
+	s.Cards = &cards.Service{DB: d.DB, Finance: s.Finance}
+	wireCards(s)
+	wireYearReview(s, d)
+	wireForecast(s, d)
+	wireInsuranceForecast(s)
+	wireQuickAdd(s, d)
+	wireShopping(s, d)
+	// After every feature a measure reads (accounts, analytics, budgets, bills, loans, cards, insurance).
+	wireHealthCheck(s, d)
+	// After every feature a task reads (transactions, receipts, insights, bills, budgets, subscriptions, goals,
+	// Lend & Borrow, claims, forecast and analytics).
+	wireWeeklyReview(s, d)
 	return s, nil
 }
 
@@ -229,7 +340,30 @@ func RegisterRoutes(api huma.API, s *Services) {
 	s.Search.Routes(api)
 	s.FairUse.Routes(api)
 	s.Admin.Routes(api)
+	s.ProductAnalytics.Routes(api)
+	s.CashDrawer.Routes(api)
 	s.Support.Routes(api)
+	s.ThinkTwice.Routes(api)
+	s.LendBorrow.Routes(api)
+	s.GiftRegister.Routes(api)
+	s.Ownership.Routes(api)
+	s.Kitty.Routes(api)
+	s.PriceBook.Routes(api)
+	s.MoneyMap.Routes(api)
+	s.SplitwiseImport.Routes(api)
+	s.Loans.Routes(api)
+	s.Automation.Routes(api)
+	s.Claims.Routes(api)
+	s.Investments.Routes(api)
+	s.Insurance.Routes(api)
+	s.Cards.Routes(api)
+	s.TaxSaver.Routes(api)
+	s.YearReview.Routes(api)
+	s.Forecast.Routes(api)
+	s.QuickAdd.Routes(api)
+	s.Shopping.Routes(api)
+	s.HealthCheck.Routes(api)
+	s.WeeklyReview.Routes(api)
 	s.Analytics.PlanningRoutes(api, &analytics.Planning{Budgets: s.Budgets, Subs: s.Subs, Goals: s.Goals})
 	s.Analytics.PlanningCardRoutes(api, &analytics.PlanningCards{Budgets: s.Budgets, Goals: s.Goals, Recurring: s.Recurring, Groups: s.Groups})
 }
@@ -258,6 +392,16 @@ func NewRouter(d Deps, s *Services) (http.Handler, huma.API) {
 	r.NotFound(func(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, apperr.NotFound("route"))
 	})
+	// chi's default 405 has an empty body; answer in the error envelope and
+	// keep the Allow header (RFC 9110) by asking the router what does match.
+	r.MethodNotAllowed(func(w http.ResponseWriter, req *http.Request) {
+		for _, m := range []string{http.MethodGet, http.MethodPost, http.MethodPut, http.MethodPatch, http.MethodDelete} {
+			if r.Match(chi.NewRouteContext(), m, req.URL.Path) {
+				w.Header().Add("Allow", m)
+			}
+		}
+		httpx.WriteError(w, req, apperr.New(apperr.CodeBadRequest, http.StatusMethodNotAllowed, "This method is not supported for this route."))
+	})
 
 	var api huma.API
 	httpx.SetCursorKey(cfg.Security.URLSigningKey)
@@ -278,6 +422,11 @@ func NewRouter(d Deps, s *Services) (http.Handler, huma.API) {
 		}))
 		api.UseMiddleware(s.Auth.RequireAuth(api))
 		RegisterRoutes(api, s)
+		// Development/test-only hooks for end-to-end tests (configuration
+		// refuses TEST_HOOKS_ENABLED outside development and test).
+		if cfg.TestHooksEnabled && cfg.IsDevelopmentLike() {
+			s.ThinkTwice.TestHookRoutes(api)
+		}
 		httpx.DocumentConventions(api)
 	})
 	return r, api
@@ -313,6 +462,28 @@ func RegisterJobs(reg *jobs.Registry, s *Services, sender email.Sender) {
 	s.Insights.RegisterJobs(reg)
 	s.Integrations.RegisterJobs(reg)
 	s.Support.RegisterJobs(reg, sender)
+	s.Analytics.RegisterJobs(reg)
+	s.Search.RegisterJobs(reg)
+	s.Recon.RegisterJobs(reg)
+	s.CashDrawer.RegisterJobs(reg)
+	s.ThinkTwice.RegisterJobs(reg)
+	s.LendBorrow.RegisterJobs(reg)
+	s.GiftRegister.RegisterJobs(reg)
+	s.Ownership.RegisterJobs(reg)
+	s.Kitty.RegisterJobs(reg)
+	s.MoneyMap.RegisterJobs(reg)
+	s.Loans.RegisterJobs(reg)
+	s.Automation.RegisterJobs(reg)
+	s.Claims.RegisterJobs(reg)
+	s.Investments.RegisterJobs(reg)
+	s.Insurance.RegisterJobs(reg)
+	s.Cards.RegisterJobs(reg)
+	s.TaxSaver.RegisterJobs(reg)
+	s.YearReview.RegisterJobs(reg)
+	s.Forecast.RegisterJobs(reg)
+	s.Shopping.RegisterJobs(reg)
+	s.HealthCheck.RegisterJobs(reg)
+	s.WeeklyReview.RegisterJobs(reg)
 }
 
 // Periodic lists scheduler jobs (ADR-008).
@@ -332,6 +503,30 @@ func Periodic() []jobs.Periodic {
 		{Name: "integrations.schedule", Every: 30 * time.Minute, JobType: integrations.JobSchedule, Priority: 140},
 		{Name: "support.notify_staff", Every: time.Hour, JobType: support.JobNotifyStaff, Priority: 150},
 		{Name: "groups.trip_reminders", Every: time.Hour, JobType: groups.JobTripReminders, Priority: 160},
+		{Name: "analytics.rollup", Every: time.Hour, JobType: analytics.JobRollup, Priority: 180},
+		{Name: "search.index", Every: time.Hour, JobType: search.JobIndex, Priority: 185},
+		{Name: "reconciliation.candidates", Every: time.Hour, JobType: reconciliation.JobCandidates, Priority: 185},
+		{Name: "cash_drawer.reminders", Every: time.Hour, JobType: cashdrawer.JobReminders, Priority: 160},
+		{Name: "cash_drawer.envelope_resets", Every: time.Hour, JobType: cashdrawer.JobEnvelopeResets, Priority: 170},
+		{Name: "think_twice.scan", Every: 15 * time.Minute, JobType: thinktwice.JobScan, Priority: 120},
+		{Name: "lend_borrow.promise_reminders", Every: time.Hour, JobType: lendborrow.JobPromiseReminders, Priority: 150},
+		{Name: "gift_register.reminders", Every: time.Hour, JobType: giftregister.JobReminders, Priority: 150},
+		{Name: "ownership.reminders", Every: time.Hour, JobType: ownership.JobReminders, Priority: 150},
+		{Name: "kitty.sweep", Every: time.Hour, JobType: kitty.JobSweep, Priority: 150},
+		{Name: "money_map.scan", Every: time.Hour, JobType: moneymap.JobScan, Priority: 90},
+		{Name: "money_map.review", Every: 24 * time.Hour, JobType: moneymap.JobReview, Priority: 170},
+		{Name: "money_map.purge", Every: 24 * time.Hour, JobType: moneymap.JobPurge, Priority: 190},
+		{Name: "loans.reminders", Every: time.Hour, JobType: loans.JobReminders, Priority: 150},
+		{Name: "claims.reminders", Every: time.Hour, JobType: claims.JobReminders, Priority: 150},
+		{Name: "investments.reminders", Every: time.Hour, JobType: investments.JobReminders, Priority: 150},
+		{Name: "insurance.reminders", Every: time.Hour, JobType: insurance.JobReminders, Priority: 150},
+		{Name: "cards.reminders", Every: time.Hour, JobType: cards.JobReminders, Priority: 150},
+		{Name: "tax_saver.reminders", Every: time.Hour, JobType: taxsaver.JobReminders, Priority: 160},
+		{Name: "year_review.notify", Every: time.Hour, JobType: yearreview.JobNotify, Priority: 165},
+		{Name: "investments.net_worth_snapshots", Every: time.Hour, JobType: investments.JobSnapshots, Priority: 175},
+		{Name: "forecast.alerts", Every: time.Hour, JobType: forecast.JobAlerts, Priority: 170},
+		{Name: "health_check.snapshots", Every: time.Hour, JobType: healthcheck.JobSnapshots, Priority: 175},
+		{Name: "weekly_review.reminders", Every: 15 * time.Minute, JobType: weeklyreview.JobReminders, Priority: 160},
 	}
 }
 
@@ -360,6 +555,7 @@ func readiness(d Deps) http.HandlerFunc {
 		checks["storage"] = storageStatus(d.Cfg)
 		checks["email"] = d.Cfg.Email.Provider
 		checks["ai"] = d.Cfg.AI.Provider
+		checks["file_scan"] = filescan.Status(d.Cfg.FileScan)
 		checks["environment"] = d.Cfg.Env
 		label := "ok"
 		if status != http.StatusOK {

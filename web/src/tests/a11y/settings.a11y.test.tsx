@@ -16,21 +16,41 @@ import {
 import { previewHandlers, UPLOAD_FILE } from '@/tests/receiptsFixtures';
 import { findPageHeading, renderRoute } from '@/tests/render';
 import { makeOwnProfile } from '@/tests/socialFixtures';
+import { installFakeWebAuthn, makePasskey, uninstallFakeWebAuthn } from '@/tests/webauthn';
 import { REQUEST_ID_2, makeSupportRequest } from '@/tests/supportFixtures';
 
 const signedIn = () => makeUser({ onboarding_completed: true });
 
 describe('axe: settings and help pages', () => {
-  it('security settings with signed-in devices', async () => {
+  it('security settings with signed-in devices, passkeys and a connected Google account', async () => {
+    installFakeWebAuthn();
+    testBackend.googleEnabled = true;
     testBackend.sessions = [
       currentSession(),
       makeSession({ id: 'b9b9b9b9-0000-4000-8000-000000000001', device_name: 'Firefox on Linux' }),
     ];
-    renderRoute('/settings/security', { user: signedIn() });
-    await findPageHeading('Security');
-    const devices = screen.getByRole('region', { name: 'Signed-in devices' });
-    await within(devices).findByText('Firefox on Linux');
-    await expectNoAxeViolations();
+    testBackend.passkeys = [makePasskey()];
+    testBackend.identities = [
+      {
+        provider: 'google',
+        email: 'asha@gmail.example',
+        created_at: '2026-11-01T09:00:00Z',
+        last_used_at: '2026-11-04T09:55:00Z',
+      },
+    ];
+    try {
+      renderRoute('/settings/security', { user: signedIn() });
+      await findPageHeading('Security');
+      const devices = screen.getByRole('region', { name: 'Signed-in devices' });
+      await within(devices).findByText('Firefox on Linux');
+      const passkeys = screen.getByRole('region', { name: 'Passkeys' });
+      await within(passkeys).findByText('Work laptop');
+      const linked = screen.getByRole('region', { name: 'Connected accounts' });
+      await within(linked).findByText('Connected as asha@gmail.example');
+      await expectNoAxeViolations();
+    } finally {
+      uninstallFakeWebAuthn();
+    }
   });
 
   it('privacy settings', async () => {

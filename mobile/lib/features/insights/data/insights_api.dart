@@ -20,9 +20,13 @@ class InsightsApi {
   /// `GET /insights`: one page, warnings first, then newest first. [all]
   /// includes dismissed, expected, resolved and muted ones; [kind] limits
   /// the page to one kind.
+  ///
+  /// [subtype] limits it to one rule (for example `possible_duplicate`,
+  /// the Weekly Review's "possible duplicates" task).
   Future<CursorPage<InsightDto>> list({
     bool all = false,
     String? kind,
+    String? subtype,
     String? cursor,
     int limit = pageSize,
   }) => _client.send(
@@ -30,6 +34,7 @@ class InsightsApi {
     query: <String, Object?>{
       if (all) 'all': true,
       'kind': kind,
+      'subtype': subtype,
       'cursor': cursor,
       'limit': limit,
     },

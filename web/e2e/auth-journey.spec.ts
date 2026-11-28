@@ -148,7 +148,7 @@ test('set up two-step verification, sign in with a code, then turn it off', asyn
   await page.getByLabel('Password', { exact: true }).fill(password);
   await submitHonouringRateLimit(
     page,
-    page.getByRole('button', { name: 'Sign in' }),
+    page.getByRole('button', { name: 'Sign in', exact: true }),
     '/api/v1/auth/login',
     () => page.getByLabel('Password', { exact: true }).fill(password),
   );

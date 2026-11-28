@@ -54,11 +54,27 @@ const messages = {
   'notifications.category.subscription': 'Subscriptions',
   'notifications.category.recurring': 'Recurring payments',
   'notifications.category.goal': 'Goals',
+  'notifications.category.think_twice': 'Think Twice',
   'notifications.category.import': 'Statement imports',
   'notifications.category.receipt': 'Receipts',
   'notifications.category.insight': 'Insights',
+  'notifications.category.automation': 'Automation rules',
   'notifications.category.group': 'Groups',
   'notifications.category.settlement': 'Settle-ups',
+  'notifications.category.lend_borrow': 'Lend & Borrow',
+  'notifications.category.kitty': 'Kitty',
+  'notifications.category.gift_register': 'Gift register',
+  'notifications.category.ownership': 'Things I own',
+  'notifications.category.money_map': 'Money Map',
+  'notifications.category.loans': 'Loans & EMIs',
+  'notifications.category.cards': 'Credit cards',
+  'notifications.category.investments': 'Investments',
+  'notifications.category.forecast': 'Cash-flow forecast',
+  'notifications.category.tax_saver': 'Tax Saver',
+  'notifications.category.insurance': 'Insurance',
+  'notifications.category.health_check': 'Health check',
+  'notifications.category.weekly_review': 'Weekly review',
+  'notifications.category.year_in_review': 'Year in Review',
   'notifications.category.trip': 'Trips',
   'notifications.category.social': 'Friends',
   'notifications.category.community': 'Communities',
@@ -74,11 +90,43 @@ const messages = {
   'notifications.categoryHelp.recurring':
     'Scheduled payments that are due or couldn’t be recorded.',
   'notifications.categoryHelp.goal': 'Goal progress, shared goals and contribution reminders.',
+  'notifications.categoryHelp.think_twice':
+    'Items ready for a decision, friends’ opinions and “Worth it?” checks.',
   'notifications.categoryHelp.import': 'When a statement import finishes or needs a look.',
   'notifications.categoryHelp.receipt': 'When a receipt is ready to review.',
   'notifications.categoryHelp.insight': 'Patterns Montra notices in your spending.',
+  'notifications.categoryHelp.automation':
+    'A rule flagged a transaction, suggested adding one to a group, or finished applying to past transactions.',
   'notifications.categoryHelp.group': 'Activity in your groups, like new expenses and members.',
   'notifications.categoryHelp.settlement': 'Settle-ups in your groups.',
+  'notifications.categoryHelp.gift_register':
+    'An event in your gift register coming up, season budget alerts, and when someone shares a register with you.',
+  'notifications.categoryHelp.kitty':
+    'Group kitties: being added or asked to hold one, contributions to confirm, low balance, top-ups and closing.',
+  'notifications.categoryHelp.lend_borrow':
+    'Loans and things you share with a friend: confirmations, repayments, reminders and promise dates.',
+  'notifications.categoryHelp.ownership':
+    'Return windows closing, warranties and cover ending, and services due for items you track.',
+  'notifications.categoryHelp.money_map':
+    'Check-ins, requests for access to your Money Map, and people who named you as a trusted contact. Check-ins and access requests always reach you.',
+  'notifications.categoryHelp.loans':
+    'An EMI due in 3 days, an overdue EMI, and when a loan’s schedule changes.',
+  'notifications.categoryHelp.cards':
+    'A card payment due in 3 days, a statement ready to record, and an overdue card payment.',
+  'notifications.categoryHelp.investments':
+    'Deposits maturing in 30 and 7 days, and the monthly reminder to update your values if you turn it on.',
+  'notifications.categoryHelp.forecast':
+    'A balance that may run low in the coming days, and a planned item whose date has passed. Both are off until you turn them on in Forecast settings. Never an amount or a name.',
+  'notifications.categoryHelp.tax_saver':
+    'A reminder in December and January to gather your investment proofs.',
+  'notifications.categoryHelp.insurance':
+    'Premiums due in 30, 7 and 1 days, a policy in its grace period, and a policy ending in 30 days. Never the insurer or an amount.',
+  'notifications.categoryHelp.health_check':
+    'When your monthly health check is ready (off until you turn it on in the health check settings). Never a figure.',
+  'notifications.categoryHelp.weekly_review':
+    '“Your weekly review is ready”, once a week on the day and time you choose (off until you turn it on in the weekly review). Never a count or a name.',
+  'notifications.categoryHelp.year_in_review':
+    'When your year in review or monthly recap is ready. Never shows amounts.',
   'notifications.categoryHelp.trip': 'Trips starting, and trips that ended with open balances.',
   'notifications.categoryHelp.social': 'Friend requests.',
   'notifications.categoryHelp.community': 'Mentions, replies and membership in communities.',
@@ -240,6 +288,8 @@ const messages = {
   'notifications.unsubscribe.alwaysOn.body':
     'Security and account emails, like sign-in alerts, protect your account, so Montra always sends them.',
   'notifications.unsubscribe.failed': 'We couldn’t unsubscribe you',
+  'notifications.category.claims': 'Reimbursement claims',
+  'notifications.categoryHelp.claims': 'A reminder when a claim has waited 30 days for money.',
 } as const satisfies Record<string, Message>;
 
 export default messages;

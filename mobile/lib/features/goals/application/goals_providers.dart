@@ -35,6 +35,14 @@ void _watchGoalData(Ref ref) {
 
 /// Goals for a status filter (see `goalStatusFilters`): null lists every
 /// goal except archived ones.
+/// Active goals behind their pace (a link's `pace=behind`, e.g. from the
+/// Weekly Review).
+final FutureProvider<List<GoalDto>> goalsBehindProvider =
+    FutureProvider.autoDispose<List<GoalDto>>((Ref ref) {
+      _watchGoalData(ref);
+      return ref.read(goalsApiProvider).list(behind: true);
+    });
+
 final FutureProviderFamily<List<GoalDto>, String?> goalsProvider =
     FutureProvider.autoDispose.family<List<GoalDto>, String?>((
       Ref ref,

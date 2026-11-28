@@ -14,6 +14,8 @@ const messages = {
   'budgets.showArchived': 'संग्रहित दिखाएँ',
   'budgets.empty.title': 'अभी कोई बजट नहीं',
   'budgets.empty.archivedTitle': 'दिखाने के लिए कोई बजट नहीं',
+  'budgets.empty.nearLimitTitle': 'कोई बजट अपनी सीमा से ऊपर या उसके क़रीब नहीं है',
+  'budgets.filter.nearLimit': 'चालू बजट जिनकी इस अवधि की सीमा का 80 % या ज़्यादा ख़र्च हो चुका है',
   'budgets.empty.body':
     'किसी अवधि के लिए बजट बनाएँ, जैसे एक महीने का किराना, ताकि आप देख सकें कि कितना बचा है।',
   'budgets.create.action': 'बजट बनाएँ',
@@ -165,6 +167,8 @@ const messages = {
   'budgets.alerts.forecast':
     '{name} अवधि खत्म होने से पहले अपनी सीमा से आगे जा सकता है (एक अनुमान)',
   'budgets.alerts.unusual': '{name} में इस अवधि असामान्य खर्च हुआ है',
+  'budgets.alerts.giftSeason': 'उपहार सीज़न “{name}” अपने बजट के {percent} तक पहुँचा ({currency})',
+  'budgets.alerts.giftSeasonAnyCurrency': 'उपहार सीज़न “{name}” अपने बजट के {percent} तक पहुँचा',
   'budgets.alerts.raised': '{when} आई',
   'budgets.alerts.snoozedLabel': '{when} तक स्थगित',
   'budgets.alerts.snooze': 'स्थगित करें',

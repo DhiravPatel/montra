@@ -13,24 +13,30 @@ export function RouteErrorBoundary() {
   useDocumentTitle(notFound ? t('notFound.title') : t('states.error.title'));
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto max-w-xl px-4 py-16 outline-none">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="brand-backdrop min-h-dvh px-4 py-12 outline-none sm:py-20"
+    >
       <h1 className="sr-only">{notFound ? t('notFound.title') : t('states.error.title')}</h1>
-      <ErrorState
-        titleAs="p"
-        title={notFound ? t('notFound.title') : t('states.error.title')}
-        description={notFound ? t('notFound.description') : t('states.routeError.description')}
-        onRetry={
-          notFound
-            ? undefined
-            : () => {
-                window.location.reload();
-              }
-        }
-      />
-      <div className="mt-2 flex justify-center">
-        <ButtonLink variant="ghost" to={paths.landing}>
-          {t('notFound.home')}
-        </ButtonLink>
+      <div className="mx-auto max-w-xl rounded-2xl border border-line bg-surface pb-8 shadow-card">
+        <ErrorState
+          titleAs="p"
+          title={notFound ? t('notFound.title') : t('states.error.title')}
+          description={notFound ? t('notFound.description') : t('states.routeError.description')}
+          onRetry={
+            notFound
+              ? undefined
+              : () => {
+                  window.location.reload();
+                }
+          }
+        />
+        <div className="-mt-6 flex justify-center px-4">
+          <ButtonLink variant="ghost" to={paths.landing}>
+            {t('notFound.home')}
+          </ButtonLink>
+        </div>
       </div>
     </main>
   );

@@ -284,6 +284,7 @@ class MemorySecureStore implements SecureStore {
 class MemoryPreferencesStore implements PreferencesStore {
   ThemeMode? _theme;
   bool _installed = true;
+  bool _push = false;
 
   @override
   Future<ThemeMode?> readThemeMode() async => _theme;
@@ -296,4 +297,10 @@ class MemoryPreferencesStore implements PreferencesStore {
 
   @override
   Future<void> writeInstallMarker() async => _installed = true;
+
+  @override
+  Future<bool> readPushEnabled() async => _push;
+
+  @override
+  Future<void> writePushEnabled(bool enabled) async => _push = enabled;
 }

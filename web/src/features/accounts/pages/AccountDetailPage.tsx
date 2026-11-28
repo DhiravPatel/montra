@@ -14,7 +14,14 @@ import { Skeleton } from '@/shared/components/Skeleton';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { TextLink } from '@/shared/components/TextLink';
 import { useToast } from '@/shared/components/toast/ToastContext';
-import { accountEditPath, accountReconcilePath, paths, withQuery } from '@/shared/config/paths';
+import {
+  accountCashCountPath,
+  accountCashPath,
+  accountEditPath,
+  accountReconcilePath,
+  paths,
+  withQuery,
+} from '@/shared/config/paths';
 import { categoriesById } from '@/shared/finance/categories';
 import { TransactionListItem } from '@/shared/finance/components/TransactionListItem';
 import { invalidateFinance } from '@/shared/finance/keys';
@@ -106,6 +113,7 @@ function DetailsCard({ account }: { account: Account }) {
   const { t, formatLocale } = useI18n();
   const reconciled = parseTimestamp(account.last_reconciled_at);
   const imported = parseTimestamp(account.last_import_at);
+  const counted = parseTimestamp(account.last_counted_at);
   const created = parseTimestamp(account.created_at);
   return (
     <Card title={t('accounts.detail.details')}>
@@ -158,6 +166,17 @@ function DetailsCard({ account }: { account: Account }) {
                 <MoneyText money={account.last_reconciled_balance} />
               </>
             ) : null}
+          </Fact>
+        ) : null}
+        {account.account_type === 'cash' && account.owned ? (
+          <Fact label={t('cashDrawer.summary.lastCounted')}>
+            {counted ? (
+              <time dateTime={account.last_counted_at}>
+                {formatDateTime(counted, formatLocale)}
+              </time>
+            ) : (
+              t('cashDrawer.accountNeverCounted')
+            )}
           </Fact>
         ) : null}
         {imported ? (
@@ -367,6 +386,19 @@ export function AccountDetailPage() {
                       <Icon name="upload" className="size-4" />
                       {t('imports.accountAction')}
                     </ButtonLink>
+                    {account.account_type === 'cash' ? (
+                      <>
+                        {/* One tap to the counter; the drawer has envelopes and history. */}
+                        <ButtonLink to={accountCashCountPath(account.id)} variant="secondary">
+                          <Icon name="banknote" className="size-4" />
+                          {t('cashDrawer.countCash')}
+                        </ButtonLink>
+                        <ButtonLink to={accountCashPath(account.id)} variant="secondary">
+                          <Icon name="wallet" className="size-4" />
+                          {t('cashDrawer.accountAction')}
+                        </ButtonLink>
+                      </>
+                    ) : null}
                     <ButtonLink to={accountReconcilePath(account.id)} variant="secondary">
                       <Icon name="scale" className="size-4" />
                       {t('reconciliation.accountAction')}

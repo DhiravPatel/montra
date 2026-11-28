@@ -618,7 +618,12 @@ class _Leaderboard extends ConsumerWidget {
           isEmpty: (List<ChallengeLeaderboardEntry> data) => data.isEmpty,
           empty: Padding(
             padding: const EdgeInsets.all(Insets.md),
-            child: Text(l10n.challengeLeaderboardEmpty),
+            child: Text(
+              l10n.challengeLeaderboardEmpty,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
           data: (List<ChallengeLeaderboardEntry> data) => Column(
             children: <Widget>[

@@ -99,7 +99,9 @@ class TransactionTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           if (lineParts.isNotEmpty) Text(lineParts.join(' · ')),
-          if (t.status != TransactionDtoStatus.posted || hasRefund)
+          if (t.status != TransactionDtoStatus.posted ||
+              hasRefund ||
+              t.reimbursable != null)
             Padding(
               padding: const EdgeInsets.only(top: Insets.xs),
               child: Wrap(
@@ -115,6 +117,14 @@ class TransactionTile extends ConsumerWidget {
                           : Icons.schedule_outlined,
                     ),
                   if (hasRefund) _RefundedLabel(money: t.refundedTotal),
+                  if (t.reimbursable != null)
+                    StatusLabel(
+                      text: l10n.claimsReimbursableChip(
+                        t.reimbursable!.payerName,
+                      ),
+                      tone: StatusTone.neutral,
+                      icon: Icons.receipt_long_outlined,
+                    ),
                 ],
               ),
             ),

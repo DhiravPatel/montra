@@ -121,7 +121,7 @@ export function RuleOccurrences({
               className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0"
             >
               <div className="min-w-0 flex-1 space-y-1">
-                <p className="font-medium text-fg">{date}</p>
+                <p className="font-semibold text-fg">{date}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <OccurrenceStatusBadge status={occurrence.status} />
                   <MovedBadge occurrence={occurrence} />
@@ -133,7 +133,7 @@ export function RuleOccurrences({
                 </div>
               </div>
               {occurrence.amount ? (
-                <MoneyText money={occurrence.amount} className="font-medium text-fg" />
+                <MoneyText money={occurrence.amount} className="font-semibold text-fg" />
               ) : (
                 <span className="text-sm text-fg-muted">{t('recurring.amountVaries')}</span>
               )}

@@ -36,6 +36,10 @@ void main() {
       '/receipts/re1': AppRoutes.receiptDetail('re1'),
       '/imports/im1': AppRoutes.importDetail('im1'),
       '/groups/join#token=abc': '${AppRoutes.joinGroup}#token=abc',
+      '/investments': AppRoutes.investments,
+      '/investments/new': AppRoutes.investmentsNew,
+      '/investments/holdings/h1': AppRoutes.holding('h1'),
+      '/net-worth': AppRoutes.netWorth,
       '/unknown/place': null,
       'https://evil.example/groups/g1': null,
       '//evil.example/x': null,
@@ -83,6 +87,23 @@ void main() {
         notification(deepLink: null, entityType: 'data_export', entityId: 'x2'),
       ),
       AppRoutes.privacyExport('x2'),
+    );
+    // Investments: maturity reminders and the monthly value reminder.
+    expect(
+      notificationRoute(
+        notification(
+          deepLink: null,
+          entityType: 'investment_holding',
+          entityId: 'h2',
+        ),
+      ),
+      AppRoutes.holding('h2'),
+    );
+    expect(
+      notificationRoute(
+        notification(deepLink: null, entityType: 'investments', entityId: 'u'),
+      ),
+      AppRoutes.investments,
     );
     expect(
       notificationRoute(notification(deepLink: null, entityType: 'weird')),

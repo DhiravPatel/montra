@@ -51,20 +51,34 @@ The same test fails if a periodic job has no handler.
 
 | Job type | Schedule | Timeout | Concurrency |
 |---|---|---|---|
+| `analytics.rollup` | 1h0m0s | 10m0s | 2 |
 | `auth.send_account_exists` | on demand | 1m0s | default |
 | `auth.send_password_reset` | on demand | 1m0s | default |
 | `auth.send_security_email` | on demand | 1m0s | default |
 | `auth.send_verification` | on demand | 1m0s | default |
+| `automation.apply` | on demand | 15m0s | 2 |
+| `automation.undo` | on demand | 15m0s | 2 |
 | `budgets.evaluate` | on demand | 2m0s | 4 |
+| `cards.reminders` | 1h0m0s | 5m0s | 1 |
+| `cash_drawer.envelope_resets` | 1h0m0s | 10m0s | 1 |
+| `cash_drawer.reminders` | 1h0m0s | 5m0s | 1 |
 | `challenges.notify_completed` | on demand | 1m0s | 2 |
 | `challenges.notify_milestone` | on demand | 1m0s | 2 |
+| `claims.reminders` | 1h0m0s | 10m0s | 1 |
 | `communities.notify_comment` | on demand | 1m0s | 4 |
 | `communities.notify_invitation` | on demand | 1m0s | 2 |
 | `communities.notify_membership` | on demand | 1m0s | 2 |
 | `communities.notify_mentions` | on demand | 1m0s | 4 |
 | `files.cleanup` | 1h0m0s | 10m0s | 1 |
 | `files.delete` | on demand | 2m0s | default |
+| `files.preview` | on demand | 2m0s | 2 |
+| `files.scan` | on demand | 5m0s | 2 |
+| `forecast.alerts` | 1h0m0s | 10m0s | 1 |
 | `fx.refresh` | 6h0m0s | 1m0s | 1 |
+| `gift_register.evaluate_seasons` | on demand | 2m0s | 2 |
+| `gift_register.notify_invite` | on demand | 1m0s | 2 |
+| `gift_register.notify_invite_answer` | on demand | 1m0s | 2 |
+| `gift_register.reminders` | 1h0m0s | 5m0s | 1 |
 | `goals.evaluate` | on demand | 1m0s | 4 |
 | `goals.notify_member` | on demand | 1m0s | 2 |
 | `goals.reminders` | 6h0m0s | 5m0s | 1 |
@@ -73,6 +87,7 @@ The same test fails if a periodic job has no handler.
 | `groups.sync_expense` | on demand | 1m0s | 2 |
 | `groups.sync_settlement` | on demand | 1m0s | 2 |
 | `groups.trip_reminders` | 1h0m0s | 5m0s | 1 |
+| `health_check.snapshots` | 1h0m0s | 10m0s | 1 |
 | `imports.normalize` | on demand | 3m0s | 2 |
 | `imports.parse` | on demand | 3m0s | 2 |
 | `imports.process` | on demand | 15m0s | 2 |
@@ -82,38 +97,719 @@ The same test fails if a periodic job has no handler.
 | `integrations.schedule` | 30m0s | 5m0s | 1 |
 | `integrations.sync` | on demand | 5m0s | 2 |
 | `integrations.webhook` | on demand | 1m0s | 2 |
+| `insurance.reminders` | 1h0m0s | 5m0s | 1 |
+| `investments.net_worth_snapshots` | 1h0m0s | 10m0s | 1 |
+| `investments.reminders` | 1h0m0s | 5m0s | 1 |
+| `kitty.notify` | on demand | 1m0s | 4 |
+| `kitty.sweep` | 1h0m0s | 10m0s | 1 |
+| `lend_borrow.notify` | on demand | 1m0s | 4 |
+| `lend_borrow.promise_reminders` | 1h0m0s | 5m0s | 1 |
+| `loans.reminders` | 1h0m0s | 5m0s | 1 |
 | `moderation.actioned` | on demand | 1m0s | 2 |
 | `moderation.appeal_decided` | on demand | 1m0s | 2 |
 | `moderation.reported` | on demand | 1m0s | 2 |
+| `money_map.notify` | on demand | 1m0s | 4 |
+| `money_map.purge` | 24h0m0s | 5m0s | 1 |
+| `money_map.recheck` | on demand | 1m0s | 4 |
+| `money_map.review` | 24h0m0s | 5m0s | 1 |
+| `money_map.scan` | 1h0m0s | 10m0s | 1 |
 | `notifications.deliver` | on demand | 1m0s | 8 |
 | `notifications.digest_scan` | 1h0m0s | 5m0s | 1 |
 | `notifications.digest_send` | on demand | 1m0s | 4 |
+| `ownership.reminders` | 1h0m0s | 10m0s | 1 |
 | `platform.retention_cleanup` | 1h0m0s | 10m0s | 1 |
 | `privacy.delete_account` | on demand | 15m0s | 2 |
 | `privacy.deletion_due` | 15m0s | 1m0s | 1 |
 | `privacy.export` | on demand | 10m0s | 2 |
 | `receipts.extract` | on demand | 2m0s | 2 |
+| `reconciliation.candidates` | 1h0m0s | 10m0s | 2 |
 | `recurring.generate` | 15m0s | 10m0s | 1 |
 | `reports.generate` | on demand | 10m0s | 2 |
 | `reports.schedules` | 1h0m0s | 5m0s | 1 |
+| `search.index` | 1h0m0s | 10m0s | 1 |
+| `shopping.notify_changed` | on demand | 1m0s | 2 |
+| `shopping.notify_shared` | on demand | 1m0s | 2 |
 | `social.notify_friend_request` | on demand | 1m0s | 2 |
 | `subscriptions.detect` | on demand | 2m0s | 2 |
 | `subscriptions.detect_all` | 24h0m0s | 5m0s | 1 |
 | `subscriptions.renewals` | 1h0m0s | 5m0s | 1 |
 | `support.notify_reply` | on demand | 1m0s | 2 |
 | `support.notify_staff` | 1h0m0s | 1m0s | 1 |
+| `tax_saver.reminders` | 1h0m0s | 5m0s | 1 |
+| `think_twice.match_purchases` | on demand | 2m0s | 2 |
+| `think_twice.notify_buddy` | on demand | 1m0s | 2 |
+| `think_twice.notify_owner` | on demand | 1m0s | 2 |
+| `think_twice.scan` | 15m0s | 5m0s | 1 |
+| `weekly_review.reminders` | 15m0s | 10m0s | 1 |
+| `year_review.notify` | 1h0m0s | 10m0s | 1 |
 
-Outbox events with routes: `challenge.completed`, `challenge.milestone`, `community.comment_created`, `community.member_decided`, `community.member_pending`, `goal.changed`, `goal.member_added`, `group.activity`, `group.join_requested`, `group_expense.changed`, `group_expense.created`, `group_expense.deleted`, `group_expense.updated`, `moderation.actioned`, `moderation.appeal_decided`, `moderation.reported`, `settlement.changed`, `social.friend_request`, `transaction.created`, `transaction.restored`, `transaction.updated`, `transaction.voided`, `transactions.bulk_updated`, `transfer.created`.
+Outbox events with routes: `challenge.completed`, `challenge.milestone`, `community.comment_created`, `community.invitation_created`, `community.member_decided`, `community.member_pending`, `community.post_created`, `file.ready`, `gift_register.changed`, `gift_register.co_editor_invited`, `gift_register.invitation_answered`, `goal.changed`, `goal.member_added`, `group.activity`, `group.join_requested`, `group_expense.changed`, `group_expense.created`, `group_expense.deleted`, `group_expense.updated`, `import.rows_changed`, `kitty.notify`, `lend_borrow.notify`, `moderation.actioned`, `moderation.appeal_decided`, `moderation.reported`, `money_map.contacts_changed`, `money_map.notify`, `reconciliation.changed`, `settlement.changed`, `shopping.list_changed`, `shopping.list_shared`, `social.friend_request`, `think_twice.buddy_answered`, `think_twice.buddy_asked`, `think_twice.match_requested`, `transaction.created`, `transaction.restored`, `transaction.updated`, `transaction.voided`, `transactions.bulk_updated`, `transfer.created`
+
+## Automation Rules jobs
+
+- `automation.apply` (on demand, `POST /automation/rules/{id}/runs`):
+  applies one rule version to the person's transactions in a date range
+  (at most 50,000), oldest first, in batches of 200 per database
+  transaction as the person (identity set, worker role). Each batch locks
+  its transactions, plans them exactly like a preview and saves the
+  counters and the cursor (`local_date`, `id`), so a retried job continues
+  where it stopped; a cancel request stops it after the batch. No
+  notifications for past transactions; at the end one in-app notification
+  "A rule finished applying to past transactions." (category
+  `automation`, deep link `/automation/runs/{id}`). After the last attempt
+  the run is `failed` (`apply_failed`).
+- `automation.undo` (on demand, `POST /automation/runs/{id}/undo`): undoes
+  the run's changes transaction by transaction (newest change first;
+  fields edited by hand or changed since are left) and withdraws its
+  pending proposals. Idempotent: undone changes are passed over and the
+  counts are read back from the changes at the end.
+- Rules on new and edited transactions are not jobs: they run inside the
+  database transaction that creates or edits the transaction (ADR-058).
+
+## Cash Drawer jobs
+
+- `cash_drawer.reminders` (hourly): for each cash account with a reminder
+  (weekly, every two weeks, monthly), when a period has passed since the
+  later of the last whole-drawer count and the moment the reminder was
+  set, and nothing was sent for that due time, it notifies "Time to count
+  your cash" (category `recurring`, event `cash_count_due`, deep link
+  `/accounts/{id}/cash`, dedupe key per account and due time). No amounts
+  or names. Only active cash accounts of active users.
+- `cash_drawer.envelope_resets` (hourly): envelopes with a monthly reset
+  whose last reset is before the person's current month (month start day)
+  return the leftover to Unassigned (`return`) or keep it (`keep`), then
+  take their target from Unassigned without pushing it below zero. Moves
+  are unique per envelope, reason and month, so a retry never moves money
+  twice. Accounts whose envelopes may be due are taken least recently
+  reset first (so the 5,000-account bound never starves the same ones),
+  each in its own transaction; a failing account is logged by id and
+  retried next hour without holding back the others. Each reset is
+  audited (`cash_drawer` / `envelopes_reset`, actor `system`).
+
+## Derived-data jobs (round 10, JOB-001)
+
+### `files.preview` — image variants
+
+- **Trigger:** the `file.ready` outbox event (emitted by `files.complete`, or by
+  `files.scan` once a scanned upload is clean), routed with dedupe key
+  `files.preview:<file_id>`. The handler decides eligibility, so the route
+  stays a pure mapping.
+- **Eligible:** status `ready`, `scan_status` clean or skipped (never a
+  quarantined or unscanned file), detected type JPEG, PNG or WebP (HEIC is
+  not decodable in Go and PDFs have no variants), and purpose `receipt`,
+  `transaction_attachment`, `group_attachment`, `trip_document`,
+  `community_media` or `avatar`. Anything else returns without work.
+- **Rendering** (`internal/files/preview.go`, Go standard library plus
+  `golang.org/x/image`, already a dependency): a decompression-bomb guard
+  on the decoded header (≤ 12,000 px per side, ≤ 50 MP) before any pixel is
+  decoded; the Exif orientation (JPEG APP1, WebP `EXIF`, PNG `eXIf`) is
+  applied; the output is re-encoded from pixels, so every piece of metadata
+  (Exif, XMP, ICC, comments) is gone; `preview` (longest edge 1024 px) and
+  `thumb` (256 px, scaled from the preview) as JPEG quality 80, or PNG when
+  the source has transparency. Images are never upscaled.
+- **Storage:** the same adapter and area as the parent, fresh random keys,
+  recorded in `file_variants (file_id, variant, content_type, width,
+  height, bytes, object_key)`. Idempotent: a file with both variants is left
+  alone; a re-run after a partial failure fills in the missing one and
+  deletes a replaced object. Decode failures are permanent
+  (`preview_decode_failed`): the original stays usable and clients fall back
+  to it.
+- **Lifecycle:** `files.delete` (and account deletion) removes the variant
+  objects and rows before the original. Variants count towards the storage
+  allowance (`/limits` `storage_used_bytes`) but are **not** part of the data
+  export: they are derivable from the original.
+- **Access:** `GET /files/{id}/access?variant=thumb|preview` signs a link
+  to `/files/{id}/variants/{variant}` under the same RLS visibility and scan
+  gate as the original (the `file_variants` policy re-applies the `files`
+  policies through a subquery). Without a rendered variant the link serves
+  the original and the response carries `note`: `variant_pending` or
+  `variant_unavailable`. Timeout 2 min, concurrency 2.
+
+### `analytics.rollup` — daily rollups
+
+- **Table:** `analytics_daily (user_id, account_id, currency, day,
+  income_minor, expense_minor, refund_minor, tx_count, income_count,
+  spend_count)` holds the sums of posted, non-deleted transactions with the
+  same classification SQL as the live analytics (`sqlIncome`, `sqlExpense`,
+  `sqlRefund`). Owner-only reads for the API role, which cannot write it;
+  the worker is the only writer.
+- **Exactness:** affected days are recomputed from the ledger (delete the
+  day's rows, insert the fresh aggregate), never incremented.
+  `analytics_rollup_state.rolled_through` records when a user was last
+  swept; the sweep recomputes every day of a transaction updated since then
+  (minus a 5-minute margin for writers that committed late) and, through
+  `transaction_audit_events` (`changes->'local_date'->>'from'`), every day a
+  transaction was moved away from. The first sweep of a user recomputes all
+  their days.
+- **Triggers:** hourly for everyone (users with changes since their sweep,
+  and users never swept, in batches of 200, at most 5,000 per run); the
+  ledger outbox events `transaction.*`, `transfer.created`,
+  `transactions.bulk_updated` and `group_expense.*` queue one per-user sweep
+  debounced by 30 s (`CoalesceQueued`: writes that arrive while it is
+  queued share it) plus, for a `transaction.updated` whose
+  `previous_local_date` differs, an immediate recompute of that day,
+  coalesced per user and day.
+- **Reads:** the dashboard trend and the analytics series use the rollups
+  only for windows longer than 62 days, only for filters they can answer
+  exactly (no `include_pending`, category, merchant or tag filter; type set
+  empty, income or the spending types; account, currency and overview
+  filters are dimensions) and only when nothing of the user's changed after
+  `rolled_through` (checked with `transactions_user_updated_idx`). Otherwise
+  the live query runs, so a stale rollup is never served. Responses say
+  which path answered (`series_source`, `trend_source`: `live` or
+  `rollup`); the figures are identical (`TestAnalyticsRollupsMatchLiveSeries`).
+
+### `search.index` — stored search documents
+
+- **Before:** the transactions section of global search matched with
+  `ILIKE` over description, notes and the merchant name on every query;
+  there was no full-text column or index.
+- **Now:** `transactions.search_document` (a `tsvector`, `simple`
+  configuration: description, notes, merchant name) is filled by the
+  `transactions_search_document` trigger on insert and on changes to those
+  columns, and indexed with GIN. Search matches it with a prefix query
+  built from the words of the input (`'dinn':* & 'piz':*`); rows the job has
+  not reached yet still match through the old `ILIKE` clause.
+- **The job** (hourly, concurrency 1) backfills rows without a document in
+  batches of 5,000 (at most 40 batches per run; the next run continues) and
+  rebuilds the documents of transactions whose merchant was renamed or
+  merged since `search_index_state.merchants_through`, which no row trigger
+  can see.
+- **Health check:** after each run `search_index_state.pending` is the
+  number of rows still without a document and `montra_search_index_pending`
+  (Prometheus) publishes it; a non-zero value after the backfill window has
+  passed means the job is not keeping up (the search still answers, through
+  the fallback).
+
+### `reconciliation.candidates` — stored reconciliation candidates
+
+- **Before:** `GET /reconciliation/candidates` ran the matcher on every
+  request (all statement lines against up to 5,000 transactions per kind).
+- **Tables** (migration 000041): `reconciliation_candidate_sets` holds one
+  computation per account, kind and import scope (`batch_id` null for the
+  whole account; only `statement_to_ledger` depends on the import), with the
+  parameters it used (`algo_version`, `params`: thresholds and input
+  limits, `left_count`, `right_count`, `duration_ms`) and `input_hash`, a
+  SHA-256 over every value the matcher and the response read (ids, dates,
+  amounts, directions, descriptions, references, statuses, sources, the
+  account currency, the kind, the scope and the matcher version).
+  `reconciliation_candidates` holds its candidates in response order:
+  left record, right transaction ids, score in thousandths, `days_apart`,
+  reason codes with their English texts and parameters. Owner-only reads
+  for the API role, which cannot write either table (42501); the worker is
+  the only writer.
+- **Reads:** the endpoint loads each kind's records with the same queries as
+  before, hashes them and serves the stored set only when the hash and
+  matcher version are equal; otherwise it runs the matcher (missing, stale
+  or older sets). Both paths render from the same records, so the answer is
+  identical (`TestReconcileJobStoredEqualsLive`); the `Candidates-Source`
+  response header says `stored`, `live` or `mixed`.
+- **Triggers:** the outbox events `transaction.created`, `.updated`,
+  `.voided`, `.restored`, `transfer.created`, `transactions.bulk_updated`,
+  `import.rows_changed` (preview ready, a row edited, an import finished or
+  rolled back) and `reconciliation.changed` (a match confirmed or undone)
+  queue one run per user and scope (the account the event names, or all the
+  user's accounts for edits and transfers), debounced by 30 s and coalesced
+  while queued (`CoalesceQueued` keys on type, user and payload, which holds
+  ids only). Hourly, a sweep refreshes accounts whose sets are missing, from
+  another matcher version, or older than a change to their statement rows,
+  transactions, merchants' names or matches (5-minute margin), in batches
+  of 100, at most 2,000 accounts per run.
+- **Invalidation:** implicit and immediate: an edit, void, restore, match,
+  unmatch or row change alters the inputs, so the hash no longer matches
+  and the request is answered live until the job stores the new set
+  (`TestReconcileJobInvalidationAndStaleFallback`). Sets of imports that
+  are no longer among the five latest with unmatched lines are deleted;
+  sets go with the account, the import or the user.
+- **Idempotency and limits:** each scope is recomputed under a per-account
+  advisory lock (the later run reads the newer records); a scope whose hash
+  is unchanged only advances `checked_at`, so re-runs change nothing.
+  Inputs are capped as before (2,000 statement lines, 5,000 transactions
+  per side), at most 100 accounts per user run and five import scopes per
+  account, candidates are inserted 500 at a time. Timeout 10 min,
+  concurrency 2.
+
+## Think Twice jobs
+
+### `think_twice.scan` — wait ended and regret checks (every 15 minutes)
+
+- **Waits that ended:** items still `waiting` whose `wait_ends_at` is at or
+  before the job clock become `ready_to_decide` (`ready_notified_at` set)
+  and get one `think_twice_ready` notification ("An item on your Think
+  Twice list is ready for a decision."), deduplicated per item and wait end,
+  so "wait longer" earns a new reminder after the new end. Reads never
+  depend on the job: the API already shows such items as
+  `ready_to_decide`.
+- **Regret checks:** `bought` items whose `regret_due_on` (7, 30 or 90
+  days after buying, the person's setting) has arrived in the person's
+  own time zone get one `think_twice_regret_check` notification ("How's
+  that purchase working out?"); `regret_notified_at` makes it once only.
+- At most 1,000 items per kind per run; active users only. Times come from
+  the service clock (`thinktwice.Service.Now`), which tests replace.
+
+### `think_twice.notify_buddy` and `think_twice.notify_owner` (outbox)
+
+`think_twice.buddy_asked` (a request was created) and
+`think_twice.buddy_answered` (the first answer) are relayed to these jobs,
+which write the notification for the other person as the worker ("{name}
+wants your opinion on a purchase." / "{name} answered your Think Twice
+question."). A request withdrawn or answered meanwhile is skipped. Titles
+and bodies never carry amounts, item names or notes; deep links carry IDs
+only (`/think-twice/buddy/{requestId}`, `/think-twice/items/{id}`).
+
+### `think_twice.match_purchases` — possible purchases (outbox)
+
+Queued per person (payload `{user_id}`, debounced 30 seconds, coalesced
+while queued) after `transaction.created` for an expense or group expense,
+`transaction.updated`, `transaction.voided`, `transaction.restored`,
+`transactions.bulk_updated` and `think_twice.match_requested` (an item was
+bought or its purchase unlinked). As the worker it applies the purchase
+matching rule (`wishlist.Match`: same currency, ±10 % of the decision
+price, same category or merchant, within 14 days of buying, not linked to
+another item) to at most 100 bought items without a linked purchase bought
+in the last 60 days, newest first, each reading at most 200 expenses, and
+records the result in `wishlist_purchase_matches`; matches that no longer
+match, and those of items no longer watched, are kept with
+`still_matches = false`. A match found for the first time sends one
+`think_twice_purchase_match` notification per item and run ("A purchase on
+your Think Twice list may have been made.", deep link
+`/think-twice/items/{id}`, dedupe key per item and transaction), unless
+the person turned `purchase_match_alerts` off; it is never repeated for
+that match. Re-runs are idempotent. Reads (the list's `possible_purchases`
+and the widget count) only count stored matches (ADR-067).
+
+## Lend & Borrow jobs
+
+### `lend_borrow.notify` (outbox)
+
+Every change the other person of a shared IOU or item loan should hear
+about emits `lend_borrow.notify` (recipient, kind, actor, record). The
+relay turns it into one job per event (deduplicated by event ID); the job
+re-checks as the worker that the record is still shared between the two
+people, the recipient is active and neither blocked the other, then writes
+one notification in the `lend_borrow` category with a §2.7 safe text:
+"{name} recorded a loan with you.", "A loan you share was updated.",
+"{name} updated a loan you share." (forgiveness), "{name} sent a reminder
+about a loan you share.", "A repayment is waiting for your confirmation.",
+"A loan you share is settled." Titles and bodies never carry amounts,
+item names or notes; deep links carry IDs only (`/lend-borrow/ious/{id}`,
+`/lend-borrow/items/{id}`). Reminders to a counterpart are limited by the
+API (one per 7 days per IOU, none when muted), not by this job.
+
+### `lend_borrow.promise_reminders` — reminders to yourself (hourly)
+
+Open IOUs whose promise date is 3 days away or today, in the IOU's own
+time zone, get "Your loan's promise date is coming up." ("It is in 3
+days." / "It is today.") for the owner and, when shared, the counterpart.
+Each reminder is deduplicated per IOU, person, promise date and kind, so
+the hourly run sends it once; a changed promise date earns new ones.
+Active users only.
+
+## Kitty jobs
+
+### `kitty.notify` (outbox)
+
+Kitty changes members should hear about emit `kitty.notify` (kind,
+recipients, actor, kitty). The relay turns it into one job per event
+(deduplicated by event ID); the job re-checks as the worker that each
+recipient is still an active member of the group with an active account,
+honours their group notification level (requests to act — asked to
+hold, a contribution waiting, your contribution confirmed or not received
+— reach them at any level), skips the actor, and writes one notification
+in the `kitty` category with a §1.9 safe text: "You've been added to a
+kitty in {group}.", "You've been asked to hold a kitty in {group}.", "A
+contribution is waiting for your confirmation.", "Your kitty contribution
+was confirmed." / "…was marked not received.", "{kitty} is running low.",
+"A top-up was requested for {kitty}.", "{kitty} is closing. Check your
+settle-up.", "{kitty} is closed." Kitty and group names are cleaned with
+the text-safety rules; titles and bodies never carry amounts or notes;
+deep links carry IDs only (`/groups/{gid}/kitties/{kid}`).
+
+### `kitty.sweep` — monthly periods and low balance (hourly)
+
+Repeating kitties whose period ended (in the group's time zone) are
+closed, in bounded batches: the next period starts collecting with the
+same members, initial pledges and holder; reported contributions move to
+it and a pending handover is cancelled; the leftover is carried over
+(each member's net becomes a carry-in, the old period closes at once) or
+returned (a by-usage close plan with kitty settlements). The same run
+re-checks the low-balance alert of open kitties: the holder and admins
+hear "{kitty} is running low." once when cash on hand drops below the
+alert level, re-armed when it is back at or above it. Idempotent: a period
+that is not over, or already closed, is left alone.
+
+## Gift Register jobs
+
+### `gift_register.reminders` — events 3 days ahead (hourly)
+
+Events dated three days after the register owner's local date (checked in
+their own time zone; candidates are UTC date + 2…4) get one
+`gift_event_soon` notification for the owner only, never the co-editor:
+"An event in your gift register is in 3 days." — no family, event name or
+amount. `gift_events.reminder_notified_for` stores the date it was sent
+for, so the hourly run sends it once and a moved event earns a new one.
+Active owners only.
+
+### `gift_register.evaluate_seasons` (outbox `gift_register.changed`)
+
+Every change that can move a season's use (gifts, planned amounts, event
+dates, seasons and budgets) emits `gift_register.changed`; the relay
+coalesces queued evaluations per register (5 seconds later). The job
+recomputes each season's use per currency (gifts given dated in it +
+planned amounts of their events with no gift given; voided gifts never
+count) and inserts the 80 % and 100 % alerts not raised yet as budget
+alerts (`budget_alerts.gift_season_id`, ADR-057): once per season,
+currency, level and person who can open the register (owner and
+co-editor). It notifies the owner only ("Your gift season budget is 80 %
+used." / "…is fully used."), unless they snoozed the season's alerts.
+Alerts no longer reached, and rows of someone who can no longer open the
+register (a removed co-editor), are cleared.
+
+### `gift_register.notify_invite` and `gift_register.notify_invite_answer` (outbox)
+
+`gift_register.co_editor_invited` tells the invited friend "You're invited
+to co-edit a gift register." (deep link `/gifts/invitations`; re-checked:
+still pending, active, not blocked). `gift_register.invitation_answered`
+tells the owner "Your gift register invitation was accepted." /
+"…declined." (deep link `/gifts/settings`). No names or amounts. Removing
+the co-editor and leaving happen in the request itself; migration 000053
+applied any leave still queued for the old `gift_register.co_editor_leave`
+job and cancelled the old jobs.
+
+## Things I Own jobs
+
+### `ownership.reminders` — return window, warranty, service and cover (hourly)
+
+Sends the §5.4 B reminders for items still in their owner's life (owned,
+lent or in repair): "Return window closing soon for an item you track." 2
+days before the return window closes; "Warranty ending soon for an item
+you track." 30 and 7 days before a manufacturer or extended warranty ends;
+"Service due for an item you track." when a schedule is due by date or by
+usage (once per service cycle); "Cover renewal coming up for an item you
+track." 30 days before insurance ends. Each threshold is checked in the
+owner's time zone and is sent only when its sent-marker row in
+`owned_item_reminders` (item, kind, coverage or schedule, due date or
+cycle) is inserted, so retries and repeated runs never send it twice; a
+30-day warning that is already within 7 days is recorded as `superseded`
+and not sent. Items whose life ended are never candidates, so reminders
+stop. Candidates are pre-filtered in SQL (dates near a threshold, or a
+schedule that may be due) and paged 500 at a time. Notifications (category
+`ownership`) carry no item names or amounts; the deep link is
+`/things-i-own/items/{id}`. Times come from the service clock (`Now`),
+which the API tests inject.
+
+## Investments & Net Worth jobs
+
+### `investments.reminders` — deposit maturity and monthly value reminders (hourly)
+
+Reads active FD, RD and PPF holdings that are not archived, of active users,
+maturing within the next 32 days, and sends "A deposit matures in 30 days."
+or "A deposit matures in 7 days." on the day it is 30 or 7 days away in the
+person's time zone (category `investments`, deep link
+`/investments/holdings/{id}`). For people who turned on the monthly value
+reminder before the current month started and hold something active, it
+sends "Time to update your investment values." once per local month (deep
+link `/investments`). A reminder is sent only when its row in
+`investment_reminders` is inserted, so repeated runs never send it twice.
+The texts carry no amount, label or institution.
+
+### `investments.net_worth_snapshots` — daily net-worth snapshots (hourly)
+
+Walks active users with an open account or a holding and no snapshot for
+their local today in id order, in batches of 500 with a keyset cursor (up
+to 20,000 per run, stopping 30 seconds before its deadline; a person whose
+snapshot fails is passed over, so they never block the rest), and for each
+computes net worth as
+that person through the RLS-enforcing pool (ADR-062: accounts + holdings
+not counted in an account + Lend & Borrow recorded + outstanding claims),
+replacing the rows of their local date in `net_worth_snapshots`
+(idempotent). One
+person's failure is logged and retried by the next run. Without the RLS
+pool the worker takes none (fail closed).
+
+## Insurance Tracker jobs
+
+### `insurance.reminders` — premium and policy-end reminders (hourly)
+
+Walks policies that are not ended, of active users, in id order in batches
+of 500 with a keyset cursor (one transaction per batch, up to 200,000 per
+run, stopping 20 seconds before its deadline). For each it builds the
+current term's premium schedule with `domain/inscalc` on the person's own
+calendar date, from the payments whose transaction is still posted and not
+deleted, and sends:
+
+- "A premium is due in 30 days.", "A premium is due in 7 days." or "A
+  premium is due tomorrow." when the oldest unpaid premium is exactly that
+  many days away and the policy is active (kinds `premium_due_30`,
+  `premium_due_7`, `premium_due_1`);
+- "A policy is in its grace period." once per unpaid due date while the
+  policy is in grace (`premium_in_grace`); a lapsed policy gets nothing;
+- "A policy ends in 30 days." when the current term's end date is 30 days
+  away (`policy_ends_30`); a policy with no end date never ends.
+
+Category `insurance`, deep link `/insurance/policies/{id}`; the texts carry
+no amount, label or insurer. A reminder is sent only when its row in
+`insurance_reminders` (kind, policy, due date or end date) is inserted, so
+repeated runs never send it twice, and a paid premium is never reminded
+about. Each kind can be turned off in `insurance_settings` (premium due, in
+grace, policy ends; all on by default) on top of the notification category
+preferences. Times come from the service clock (`Now`).
+
+## Cash-flow Forecast jobs
+
+### `forecast.alerts` — low-balance and planned-item alerts (hourly, once per person per day)
+
+Walks people who turned at least one forecast alert on (both are off by
+default, `forecast_settings`), who are active and whose daily pass has not
+run for their own local date (`forecast_alert_runs`), in id order in batches
+of 200 with a keyset cursor (up to 20,000 people per run, stopping 30
+seconds before its deadline; one person's failure is logged and the next
+run retries them). For each person (R7):
+
+- with `alert_low_balance` on, the forecast is computed as that person
+  through the RLS-enforcing pool (`ReadDB`, the montra_app role; a worker
+  without one sends no low-balance alerts) with their saved horizon, and
+  every low stretch of an account that begins within 14 days is checked
+  against `forecast_low_alerts`. A stretch that overlaps or touches one
+  already announced for that account is the same stretch: its stored span
+  is widened and nothing is sent. Otherwise "A balance may run low in the
+  coming days." is sent (kind `low_balance`, deep link `/forecast`, entity
+  the account) and the span stored. Spans that ended more than 180 days ago
+  are deleted.
+- with `alert_planned_overdue` on, every open planned item whose date has
+  passed and that was not announced yet gets "A planned item's date has
+  passed." once (kind `planned_item_overdue`, deep link `/forecast/planned`;
+  `overdue_notified_at` marks it, at most 200 per person per run).
+
+Category `forecast`; the texts carry no amount, account, label or name. The
+day's run marker is written in the same transaction as the notices. Times
+come from the service clock (`Now`).
+
+## Money Health Check jobs
+
+### `health_check.snapshots` — the monthly snapshot (hourly, once per person per local month)
+
+Walks active people who opened the health check before their current local
+month began (`health_check_activity.first_opened_at`; nobody who never
+opened it gets anything stored, ADR-073) and who have no monthly snapshot
+for that month yet (unique `(user_id, period_month)`), in id order in
+batches of 200 with a keyset cursor (up to 20,000 people per run, stopping
+30 seconds before its deadline; one person's failure is logged and the next
+run retries them). The normal case is the first run after local midnight on
+the 1st; a missed run catches up later in the same month, dated the day it
+ran. For each person the measures are computed as that person through the
+RLS-enforcing pool (`ReadDB`, the montra_app role; a worker without one
+saves no monthly snapshots) with their saved settings, then one system
+transaction stores the immutable snapshot (figures, bands, thresholds,
+formulas, aggregate inputs and periods; never the records) and, only when
+`notify_monthly` is on (off by default), sends "Your monthly health check
+is ready." (category `health_check`, kind `monthly_ready`, deep link
+`/health`, entity the snapshot, dedupe key per person and month). The text
+carries no figure, band or name. Times come from the service clock (`Now`).
+
+## Weekly Review jobs
+
+### `weekly_review.reminders` — "Your weekly review is ready" (every 15 minutes, at most once per person per week)
+
+Walks active people with the reminder on (`weekly_review_settings.reminder_enabled`,
+off by default) in id order in batches of 500 with a keyset cursor (up to
+20,000 people per run, stopping 30 seconds before its deadline; one person's
+failure is logged and the next run retries them). For each person, in their
+time zone and week start (`internal/domain/reviewcalc`), the reminder is due
+on the chosen weekday from the chosen quarter-hour local time until that day
+ends; a day missed is not caught up later in the week. Under a row lock it
+is sent only when no reminder was sent for the current week yet
+(`last_reminded_week`) and the week is not finished (a stored review counts
+for the week sharing four of its days, ADR-074): "Your weekly review is
+ready" (category `weekly_review`, kind `review_ready`, deep link `/review`,
+dedupe key per person and week). The text has no counts, amounts or names.
+Each run also removes task marks (`weekly_review_task_marks`) older than ten
+weeks. Times come from the service clock (`Now`).
+
+## Loans & EMI Planner jobs
+
+### `loans.reminders` — EMI due in 3 days, overdue, schedule changed (hourly)
+
+Reads the stored schedules (`loan_installments`) of open loans of active
+people and, in each person's time zone, sends "An EMI is due in 3 days."
+exactly three days before an unpaid installment, and "An EMI is overdue."
+from the day after an unpaid installment's due date (up to 7 days, and only
+for installments due after the loan was added, so an old loan does not
+remind about its past). Paid installments (linked payments covering them,
+or paid before tracking) and capitalized moratorium months are never
+reminded. "Your loan schedule changed." is sent once per schedule version
+after a change to the terms or events. Each reminder is sent only when its
+sent-marker row in `loan_reminders` is inserted, so retries and repeated
+runs never send it twice. Notifications (category `loans`) carry no
+amounts, lender names or notes; the deep link is `/loans/{id}`. Times come
+from the service clock (`Now`), which the API tests inject.
+
+## Tax Saver jobs
+
+### `tax_saver.reminders` — "Time to gather your investment proofs." in December and January (hourly)
+
+For each active person with a Tax Saver settings row (created by their first
+Tax Saver write) and the reminder on, it checks the person's local time: in
+December and in January, from 9:00, it sends "Time to gather your
+investment proofs." once per financial year and month. The send happens
+only when the sent-marker row in `tax_saver_reminders` (user, financial
+year, month) is inserted, so retries and repeated runs never send it twice.
+The notification (category `tax_saver`, event `tax_saver_proofs_reminder`)
+carries no amounts, names or categories; the deep link is `/tax-saver`.
+Times come from the service clock (`Now`), which the API tests inject.
+
+## Year in Review jobs
+
+### `year_review.notify` — "Your year in review is ready." on 1 January; the opt-in monthly recap on the 1st (hourly)
+
+Between the 28th and the 8th of a month in UTC (when some time zone is in
+its first week), for each active person with the yearly notification on
+(the default: no settings row) or the monthly one on (opt-in), it checks the
+person's local time. From 9:00 on 1 January (catching up until 7 January)
+it sends "Your year in review is ready." for the year just ended; from 9:00
+on the 1st (until the 3rd) it sends "Your monthly recap is ready." for the
+previous month. A notification is sent only when the period has a recorded
+transaction and only when the sent-marker row in
+`year_review_notifications` (user, period key `2026` or `2026-10`) is
+inserted, so retries and repeated runs never send it twice. Category
+`year_in_review`, events `year_review_ready` and `month_review_ready`; no
+amounts or names; the deep link is `/year-in-review/{period}`. The recap
+itself is computed when it is opened, never by this job. Times come from
+the service clock (`Now`), which the API tests inject.
+
+## Credit Card Manager jobs
+
+### `cards.reminders` — payment due in 3 days, statement ready to record, payment overdue (hourly)
+
+For each managed card that is not archived, on an active account with a
+statement day and a due day, of an active person with that reminder on, it
+looks at the latest closed cycle and the one before it in the person's time
+zone (`domain/cardcycle`) and sends: "A card statement is ready to record."
+in the 5 days after a statement date with no statement recorded; "A card
+payment is due in 3 days." exactly three days before the due date when the
+recorded statement is not paid in full (without a recorded statement: when
+Montra's cycle total is above zero, with the due date from the due day);
+and "A card payment is overdue." in the 7 days after the due date of a
+recorded statement whose status is overdue. Each is sent once per card,
+kind and statement date: only when its row in `card_reminders` is
+inserted, so retries and repeated runs never send it twice. Notifications
+(category `cards`) carry no amounts, card names, banks or numbers; the deep
+link is `/cards/{id}`. Times come from the service clock (`Now`), which the
+API tests inject.
+
+## Reimbursement Claims jobs
+
+### `claims.reminders` — "A claim has been waiting for {n} days" (hourly)
+
+Reminds the owner of a claim that has waited 30 days since submission and
+is still not fully paid (submitted, or approved with something owed), once
+per submission: the reminder is sent only when its sent-marker row in
+`reimbursement_claim_reminders` (claim, kind `waiting_30d`, submission date)
+is inserted, so retries and repeated runs never send it twice. The 30 days
+are counted in the owner's time zone; people who turned the reminder off
+(`reimbursement_settings.reminders_enabled`) and inactive accounts are
+skipped. Candidates are pre-filtered in SQL and paged 500 at a time. The
+notification (category `claims`) carries no amounts, payers, titles or
+notes; the deep link is `/claims/{id}`. Times come from the service clock
+(`Now`), which the API tests inject.
+
+## Money Map jobs
+
+### `money_map.scan` — inactivity, check-ins, waiting-period expiry and release (hourly)
+
+For every map with automatic release on (or a cycle under way) the scan
+reads maps in batches of 500 (`Service.ScanBatch`) ordered by owner ID with
+a keyset cursor, batch after batch until every map is done, and applies,
+each map in its own transaction, at most one step of the state machine (`domain/moneymap.Advance`)
+per run, with the service clock: when the inactivity period (30, 60, 90 or
+180 days without a sign-in, session use or check-in answer) has passed it
+starts a cycle (`check_in_pending`, cycle + 1) and sends check-in 1; check-ins
+2 and 3 follow 5 and 10 days later; 14 days after the first, unanswered,
+the map becomes `contact_may_request` (contacts are told only when the
+person chose "Notify my contacts"). Activity after the cycle started, or
+the rules being turned off, cancels it (`active_owner`, pending requests
+cancelled, contacts who asked told "not released"). When the waiting
+period ends with no denial, and no session of the person was used in the
+last 24 hours, the release reads each accepted contact's sections as the
+person (RLS app-role pool), re-checks the state machine in the committing
+transaction, stores one encrypted copy per contact and tells them "{name}'s
+Money Map is now available to you." Check-ins ("Are you okay? Tap to
+confirm it's you.") go in-app, by email and on every push channel
+(`AllChannels`), high priority; dedupe keys carry the cycle and attempt.
+The scan also re-checks "two contacts must both ask": when fewer than two
+invited or accepted, unblocked contacts remain (a contact deleted their
+account or was blocked), who can ask switches to any one contact, the
+owner is told and a request already made starts the waiting period
+(ADR-054 amendment). A cancelled run stops between maps; the next hourly
+run starts over.
+
+### `money_map.review` — "Review your Money Map." (daily)
+
+Six months after the last review, once per review period
+(`review_reminded_at`). The rule is applied in SQL (`last_reviewed_at +
+6 months <= now` and not yet reminded for that date), and each batch of 500
+(`Service.ReviewBatch`) is marked reminded in the statement that selects
+it (`for update skip locked`), so maps already reminded never fill a batch
+and the run goes on until no due map is left.
+
+### `money_map.purge` — copies after account deletion (daily)
+
+Deletes released copies whose `purge_after` (90 days after the person's
+account deletion) has passed, with their access log rows.
+
+### `money_map.notify` — notices to the other person (outbox `money_map.notify`)
+
+Named, removed, not released, withdrawn, shared now (contacts) and "Someone
+requested access to your Money Map." (the person: critical priority, every
+channel, ignoring quiet hours). Re-checked at send time: the contact row
+still links the two people and the recipient is active. Category
+`money_map`; titles are the §8.8 safe texts, never content. Also "Who can
+ask for your Money Map changed." to the owner (`money_map_mode_changed`,
+high) when two-contact mode fell back to any one.
+
+### `money_map.recheck` — after a contact declines (outbox `money_map.contacts_changed`)
+
+A contact's decline (in two-contact mode) asks for a re-check of the
+owner's map in a system transaction: when fewer than two contacts who can
+ask remain, who can ask switches to any one contact (audited, owner told),
+and if the owner is not active and a contact already asked in this cycle,
+the waiting period starts. Removing a contact re-checks inline; the hourly
+scan is the safety net.
+
+## Shopping Lists jobs
+
+### `shopping.notify_shared` — "A shopping list was shared with you." (outbox `shopping.list_shared`)
+
+Emitted when the owner shares a list with a friend (the payload names that
+friend) or with a group (everyone who can open it now). Runs in a system
+transaction; recipients come from `montra.shopping_list_people`, so someone
+who lost access meanwhile is not told; the owner and the person who shared
+are never told. One notification per list and person (dedupe key
+`shopping_shared:{list}:{user}`), category `shopping`, deep link
+`/shopping/{id}`; the text names no list, item, store or person.
+
+### `shopping.notify_changed` — "A shared shopping list changed." (outbox `shopping.list_changed`)
+
+Emitted by an item added, changed, removed or ticked, or the list finished,
+only when someone else can open the list and has not been told in the last
+30 minutes (`montra.shopping_change_notice_due`), so ticking item after
+item emits nothing more. The job runs 20 seconds later, coalesced while
+queued; it upserts `shopping_list_change_notices` (list, person,
+`notified_at`) only for people last told 30 or more minutes ago and
+notifies exactly those, in the same transaction, so a replay never notifies
+twice. Category `shopping_changes` (can be turned off on its own), priority
+low, deep link `/shopping/{id}`, no names or amounts.
 
 ## Objectives (planning targets, ADR-025)
 
 | Class | Examples | Objective |
 |---|---|---|
-| User-visible, interactive | `imports.parse/normalize`, `receipts.extract`, `reports.generate`, `integrations.sync` (manual) | p95 start < 30 s after enqueue; progress visible in the resource status |
+| User-visible, interactive | `files.scan` (malware scan after `files.complete`, when clamd is configured), `files.preview` (thumb and preview variants after `file.ready`), `imports.parse/normalize`, `receipts.extract`, `reports.generate`, `integrations.sync` (manual) | p95 start < 30 s after enqueue; progress visible in the resource status |
 | Notifications | `notifications.deliver`, `*.notify_*` | p95 < 60 s outside quiet hours |
 | Ledger-affecting | `recurring.generate`, `groups.sync_*`, `imports.process`, `imports.rollback` | exactly-once effects through unique keys; recovery within one schedule interval after downtime |
 | Maintenance | `platform.retention_cleanup`, `files.cleanup`, `privacy.deletion_due` | completes within its interval; bounded batches |
 | Fan-out | `subscriptions.detect_all`, `insights.generate_all`, `integrations.schedule`, `notifications.digest_scan` | enqueue per-user work with dedupe; no long transactions |
+| Derived data | `analytics.rollup` (daily rollups recomputed from the ledger), `search.index` (stored search documents), `reconciliation.candidates` (stored candidates, served only while their input hash matches) | never a source of truth: the API falls back to the live query or the row-level match when the derived data is missing or stale; a run after downtime catches up in bounded batches |
 
 ## Operations
 
@@ -132,9 +828,10 @@ Outbox events with routes: `challenge.completed`, `challenge.milestone`, `commun
   hold IDs, not personal data.
 - Retention (ADR-021, `platform.retention_cleanup`, hourly):
   - deleted after the stated period: login attempts 2 days, expired auth
-    tokens 7 days, sessions 90 days, finished jobs 14 days, processed
+    tokens 7 days, expired passkey challenges and Google flow states
+    1 hour, sessions 90 days, finished jobs 14 days, processed
     outbox events 7 days, webhook events 30 days, integration sync runs
-    180 days;
+    180 days, product analytics daily counters 400 days (by UTC day);
   - idempotency keys deleted when they expire;
   - security events kept for the configured period;
   - expired reports marked expired.

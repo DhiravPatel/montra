@@ -132,14 +132,14 @@ export function RegionPreferencesCard({ preferences }: { preferences: Preference
       title={t('profileSettings.region.title')}
       description={t('profileSettings.region.description')}
     >
-      <form noValidate onSubmit={onSubmit} className="space-y-6">
+      <form noValidate onSubmit={onSubmit} className="space-y-8">
         <FormAlert message={formError} />
         {currencies.isError ? (
           <Alert tone="warning">{t('profileSettings.region.currenciesFailed')}</Alert>
         ) : null}
 
         <fieldset className="space-y-4">
-          <legend className="text-base font-semibold text-fg">
+          <legend className="text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">
             {t('profileSettings.region.money')}
           </legend>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -179,7 +179,7 @@ export function RegionPreferencesCard({ preferences }: { preferences: Preference
         </fieldset>
 
         <fieldset className="space-y-4">
-          <legend className="text-base font-semibold text-fg">
+          <legend className="text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">
             {t('profileSettings.region.place')}
           </legend>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -205,7 +205,7 @@ export function RegionPreferencesCard({ preferences }: { preferences: Preference
         </fieldset>
 
         <fieldset className="space-y-4">
-          <legend className="text-base font-semibold text-fg">
+          <legend className="text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">
             {t('profileSettings.region.formats')}
           </legend>
           <p className="text-sm text-fg-muted">{t('profileSettings.region.formatsHelp')}</p>
@@ -235,7 +235,7 @@ export function RegionPreferencesCard({ preferences }: { preferences: Preference
         </fieldset>
 
         <fieldset className="space-y-4">
-          <legend className="text-base font-semibold text-fg">
+          <legend className="text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">
             {t('profileSettings.region.periods')}
           </legend>
           <div className="grid gap-5 sm:grid-cols-3">
@@ -266,7 +266,7 @@ export function RegionPreferencesCard({ preferences }: { preferences: Preference
         </fieldset>
 
         <fieldset className="space-y-4">
-          <legend className="text-base font-semibold text-fg">
+          <legend className="text-xs font-bold uppercase tracking-[0.08em] text-fg-muted">
             {t('profileSettings.region.defaults')}
           </legend>
           <div className="grid gap-5 sm:grid-cols-2">

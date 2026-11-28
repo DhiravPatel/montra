@@ -14,6 +14,7 @@ import (
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/audit"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/identity"
 	"montra/backend/internal/platform/outbox"
 )
@@ -59,6 +60,9 @@ type SettlementDTO struct {
 	SettledOn               string         `json:"settled_on"`
 	MyTransactionID         *uuid.UUID     `json:"my_transaction_id,omitempty" doc:"Your own linked account record, if any (other members' records are never shown)"`
 	Counted                 bool           `json:"counted" doc:"Confirmed settlements count toward balances"`
+	ConvertedToIOU          bool           `json:"converted_to_iou" doc:"The pair's balance was moved to Lend & Borrow: counts like a confirmed payment while the debt continues as a shared IOU (changed only there)"`
+	IOUID                   *uuid.UUID     `json:"iou_id,omitempty" doc:"The Lend & Borrow IOU it continues as (shown to the payer and payee only)"`
+	Import                  *ImportMark    `json:"import,omitempty" doc:"Set when the settlement was imported (a Splitwise payment, recorded as confirmed)"`
 	Version                 int32          `json:"version"`
 	CreatedAt               time.Time      `json:"created_at"`
 }
@@ -71,24 +75,30 @@ type SettlementActionInput struct {
 	AccountID *uuid.UUID `json:"account_id,omitempty" doc:"mark_paid / confirm / record_personal: record it in one of your accounts"`
 }
 
-const settlementCols = `s.id, s.group_id, s.payer_user_id, s.payee_user_id, s.amount_minor, s.currency, s.method, s.status, s.verification,
+var settlementCols = `s.id, s.group_id, s.payer_user_id, s.payee_user_id, s.amount_minor, s.currency, s.method, s.status, s.verification,
 	s.proposed_by, s.confirmed_by, s.confirmed_at, s.dispute_reason, s.voided_by, s.void_reason, s.voided_at, s.corrects_settlement_id,
 	(select c.id from settlements c where c.corrects_settlement_id = s.id order by c.created_at desc limit 1),
 	s.note, s.receipt_file_id, s.settled_on,
 	(select t.id from transactions t where t.settlement_id = s.id and t.user_id = montra.current_user_id() and t.status <> 'voided' limit 1),
-	s.version, s.created_at`
+	s.version, s.created_at, s.converted_iou_id, ` + importOriginSQL(`r.settlement_id = s.id`)
 
 func scanSettlement(r pgx.Row) (*SettlementDTO, error) {
 	var x SettlementDTO
 	var amt int64
 	var cur string
 	var on time.Time
+	var importRaw []byte
 	if err := r.Scan(&x.ID, &x.GroupID, &x.PayerUserID, &x.PayeeUserID, &amt, &cur, &x.Method, &x.Status, &x.Verification, &x.ProposedBy,
 		&x.ConfirmedBy, &x.ConfirmedAt, &x.DisputeReason, &x.VoidedBy, &x.VoidReason, &x.VoidedAt, &x.CorrectsSettlementID,
-		&x.CorrectedBySettlementID, &x.Note, &x.ReceiptFileID, &on, &x.MyTransactionID, &x.Version, &x.CreatedAt); err != nil {
+		&x.CorrectedBySettlementID, &x.Note, &x.ReceiptFileID, &on, &x.MyTransactionID, &x.Version, &x.CreatedAt, &x.IOUID, &importRaw); err != nil {
+		return nil, err
+	}
+	var err error
+	if x.Import, err = scanImportOrigin(importRaw); err != nil {
 		return nil, err
 	}
 	x.Amount, x.SettledOn, x.Counted = apitypes.M(amt, cur), finance.LocalDateString(on), x.Status == "confirmed"
+	x.ConvertedToIOU = x.IOUID != nil
 	return &x, nil
 }
 
@@ -117,6 +127,9 @@ func (s *Service) loadSettlements(ctx context.Context, tx pgx.Tx, groupID uuid.U
 			return nil, err
 		}
 		x.PayerName, x.PayeeName = nameOr(names, x.PayerUserID), nameOr(names, x.PayeeUserID)
+		if me, _ := identity.UserID(ctx); me != x.PayerUserID && me != x.PayeeUserID {
+			x.IOUID = nil
+		}
 		out = append(out, *x)
 	}
 	return out, rows.Err()
@@ -259,6 +272,9 @@ func (s *Service) insertSettlement(ctx context.Context, tx pgx.Tx, uid uuid.UUID
 			return uuid.Nil, err
 		}
 		if !ok {
+			if err := filescan.Gate(ctx, tx, *in.ReceiptFileID); err != nil {
+				return uuid.Nil, err // still being checked, or blocked as malware
+			}
 			return uuid.Nil, apperr.FieldError("body.receipt_file_id", "Upload the proof to this group first (purpose group_attachment).")
 		}
 	}
@@ -408,9 +424,9 @@ func (s *Service) ActOnSettlement(ctx context.Context, groupID, id uuid.UUID, in
 		var payer, payee uuid.UUID
 		var status string
 		var version int32
-		var proposedBy *uuid.UUID
-		if err := tx.QueryRow(ctx, `select payer_user_id, payee_user_id, status, version, proposed_by from settlements
-			where id = $1 and group_id = $2 for update`, id, groupID).Scan(&payer, &payee, &status, &version, &proposedBy); err != nil {
+		var proposedBy, convertedIOU *uuid.UUID
+		if err := tx.QueryRow(ctx, `select payer_user_id, payee_user_id, status, version, proposed_by, converted_iou_id from settlements
+			where id = $1 and group_id = $2 for update`, id, groupID).Scan(&payer, &payee, &status, &version, &proposedBy, &convertedIOU); err != nil {
 			if database.IsNoRows(err) {
 				return apperr.NotFound("settlement")
 			}
@@ -418,6 +434,9 @@ func (s *Service) ActOnSettlement(ctx context.Context, groupID, id uuid.UUID, in
 		}
 		if in.Version != version {
 			return apperr.VersionConflict()
+		}
+		if convertedIOU != nil {
+			return settlementConverted() // moved to Lend & Borrow: it changes only there
 		}
 		party := uid == payer || uid == payee
 		reason := strings.TrimSpace(in.Reason)
@@ -571,8 +590,9 @@ func (s *Service) CorrectSettlement(ctx context.Context, key string, groupID, id
 			}
 			var payer, payee uuid.UUID
 			var status string
-			if err := tx.QueryRow(ctx, `select payer_user_id, payee_user_id, status from settlements where id = $1 and group_id = $2 for update`,
-				id, groupID).Scan(&payer, &payee, &status); err != nil {
+			var convertedIOU *uuid.UUID
+			if err := tx.QueryRow(ctx, `select payer_user_id, payee_user_id, status, converted_iou_id from settlements where id = $1 and group_id = $2 for update`,
+				id, groupID).Scan(&payer, &payee, &status, &convertedIOU); err != nil {
 				if database.IsNoRows(err) {
 					return SettlementDTO{}, apperr.NotFound("settlement")
 				}
@@ -583,6 +603,9 @@ func (s *Service) CorrectSettlement(ctx context.Context, key string, groupID, id
 			}
 			if status == "voided" {
 				return SettlementDTO{}, settlementVoided()
+			}
+			if convertedIOU != nil {
+				return SettlementDTO{}, settlementConverted()
 			}
 			if err := s.voidSettlement(ctx, tx, uid, groupID, id, "Corrected"); err != nil {
 				return SettlementDTO{}, err

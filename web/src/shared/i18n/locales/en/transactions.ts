@@ -143,11 +143,28 @@ const messages = {
   'transactions.form.noAccountsTitle': 'Add an account first',
   'transactions.form.noAccountsBody':
     'Transactions belong to an account, like a cash wallet or bank account. Add one from Accounts.',
+  'transactions.form.envelope': 'Envelope',
+  'transactions.form.envelopeHelp':
+    'The envelope of this cash that pays for it. It follows the category’s envelope until you choose one.',
+  'transactions.form.envelopeUnassignedName': 'Unassigned',
+  'transactions.form.envelopeUnassigned': 'Unassigned (holds {balance})',
+  'transactions.form.envelopeOption': '{name} (holds {balance})',
+  'transactions.form.envelopeLoadFailedTitle': 'We couldn’t load the envelopes of this cash',
+  'transactions.form.envelopeLoadFailed':
+    'If you save now, it is paid from the envelope linked to its category, or else from Unassigned.',
+  'transactions.form.envelopeWarningTitle': '{name} would go below zero',
+  'transactions.form.envelopeWarningBody': 'It holds {available}; {shortfall} is missing.',
+  'transactions.form.envelopeCoverFrom': 'Take the rest from',
+  'transactions.form.envelopeCover': 'Take it from there and save',
+  'transactions.form.envelopeAllowNegative': 'Let it go below zero and save',
   'transactions.create.title': 'Add a transaction',
   'transactions.create.description':
     'Record an expense or income. Use a transfer to move money between your own accounts.',
   'transactions.create.submit': 'Save transaction',
   'transactions.create.done': 'Transaction saved',
+  'transactions.create.paidFrom': 'Paid from {name}, which now holds {balance}.',
+  'transactions.create.paidFromCovered':
+    '{covered} was moved into {name} first; it now holds {balance}.',
   'transactions.edit.title': 'Edit transaction',
   'transactions.edit.description': 'Changes are kept in the transaction’s history.',
   'transactions.edit.submit': 'Save changes',
@@ -188,6 +205,27 @@ const messages = {
   'transactions.detail.sharedBody':
     'This transaction is in an account shared with you, so it is view only.',
   'transactions.detail.groupOpen': 'Open the group',
+  'transactions.detail.lendingTitle': 'Lending transfer — never income or spending',
+  'transactions.detail.lendingBody':
+    'Money lent or borrowed, or a repayment, recorded from Lend & Borrow. It changes this account’s balance and what is owed, but it never counts as income or spending.',
+  'transactions.detail.lendingOpen': 'Open Lend & Borrow',
+  'transactions.track.title': 'Track warranty?',
+  'transactions.track.body':
+    'Keep its return window, warranty and services in Things I own, with reminders before they end.',
+  'transactions.track.why': 'Why am I seeing this',
+  'transactions.track.reason':
+    'This expense is {amount} or more and its category, {category}, is one you track purchases in.',
+  'transactions.track.reasonNoCategory': 'This expense is {amount} or more.',
+  'transactions.track.settingsHint': 'You set the amount and categories in Things I own settings.',
+  'transactions.track.action': 'Track this item',
+  'transactions.priceBook.action': 'Add to Price Book',
+  'transactions.track.dismiss': 'Don’t ask again for this',
+  'transactions.track.dismissed': 'We won’t ask again for this expense',
+  'transactions.track.settings': 'Change when to ask',
+  'transactions.detail.kittyTitle': 'Kitty transfer — never income or spending',
+  'transactions.detail.kittyBody':
+    'Money put into a group kitty, received as its holder, or settled when a kitty closed. It changes this account’s balance, but only your share of kitty expenses counts as spending.',
+  'transactions.detail.kittyOpen': 'Open your groups',
   'transactions.detail.groupOpenExpense': 'Open the group expense',
   'transactions.detail.groupOpenSettlement': 'Open the settlement',
   'transactions.detail.groupHidden':
@@ -326,6 +364,138 @@ const messages = {
   'transactions.transfer.unknownAccount': 'Your account',
   'transactions.transfer.excluded':
     'Transfers between your own accounts are not counted as income or spending.',
+  'transactions.audit.action.converted_to_transfer': 'Converted to a transfer',
+  'transactions.audit.action.conversion_undone': 'Conversion to a transfer undone',
+  'transactions.audit.action.linked_to_loan': 'Linked to a loan (now a lending transfer)',
+  'transactions.audit.action.automation_applied': 'Changed by an automation rule',
+  'transactions.audit.action.automation_undone': 'Automation rule change undone',
+  'transactions.transfer.converted':
+    'Made from an expense and an income you recorded or imported in these accounts.',
+  'transactions.transfer.statusUnconverted': 'Conversion undone',
+  'transactions.transfer.unconvertedBody':
+    'This conversion was undone: the two transactions are an expense and an income again.',
+  'transactions.transfer.undo': 'Undo conversion',
+  'transactions.transfer.undoTitle': 'Undo this conversion?',
+  'transactions.transfer.undoBody':
+    'The two transactions become an expense and an income again, with the categories they had. Balances don’t change.',
+  'transactions.transfer.undoDone': 'Conversion undone',
+  'transactions.convert.action': 'Convert to transfer',
+  'transactions.convert.title': 'Convert to a transfer',
+  'transactions.convert.description':
+    'Choose the other side of this transfer in another of your accounts. It must have the same amount and currency and be at most 7 days apart.',
+  'transactions.convert.loading': 'Looking for matching transactions…',
+  'transactions.convert.error': 'We couldn’t load matching transactions',
+  'transactions.convert.noneTitle': 'No matching transaction',
+  'transactions.convert.noneBody':
+    'None of your other accounts has the other side of this transaction: same amount and currency, at most 7 days apart.',
+  'transactions.convert.pickLegend': 'Other side of the transfer',
+  'transactions.convert.review': 'Review',
+  'transactions.convert.back': 'Back',
+  'transactions.convert.confirmTitle': 'Convert to a transfer?',
+  'transactions.convert.confirmBody':
+    'The expense in {from} and the income in {to} become one transfer of {amount}.',
+  'transactions.convert.confirmSafety':
+    'This is bookkeeping only: no money moves and no payment is made. Both balances stay the same, and the two stop counting as spending and income. You can undo it.',
+  'transactions.convert.confirm': 'Convert',
+  'transactions.convert.done': 'Converted to a transfer',
+  'transactions.convert.moneyOut': 'Money out',
+  'transactions.convert.moneyIn': 'Money in',
+  'transactions.convert.sameDay': 'Same day',
+  'transactions.convert.daysApart': { one: '{count} day apart', other: '{count} days apart' },
+  'transactions.convert.confidence': '{percent} match',
+  'transactions.convert.reasons': 'Why they match',
+  'transactions.convert.option': '{account} · {date} · {description}',
+  'transactions.convert.reason.same_amount_and_currency':
+    'Same amount and currency on two of your accounts',
+  'transactions.convert.reason.same_date': 'Same date',
+  'transactions.convert.reason.one_day_apart': 'One day apart',
+  'transactions.convert.reason.within_3_days': 'Within 3 days',
+  'transactions.convert.reason.within_a_week': 'Within a week',
+  'transactions.convert.reason.transfer_wording': 'The description reads like a transfer',
+  'transactions.convert.reason.counterpart_account_named':
+    'The description names the other account',
+  'transactions.convert.reason.both_imported': 'Both were imported from statements',
+  'transactions.convert.reason.only_candidate': 'No other transaction matches either side',
+  'transactions.convert.ineligibleTitle': 'This transaction can’t become a transfer',
+  'transactions.convert.ineligible.generic': 'These transactions can’t become a transfer.',
+  'transactions.convert.ineligible.voided': 'One of the transactions is deleted.',
+  'transactions.convert.ineligible.not_posted':
+    'One of the transactions is still pending or a draft.',
+  'transactions.convert.ineligible.already_transfer':
+    'One of the transactions is already part of a transfer.',
+  'transactions.convert.ineligible.type_not_convertible':
+    'Only an expense and an income can become a transfer.',
+  'transactions.convert.ineligible.wrong_direction':
+    'The money out must be an expense and the money in an income.',
+  'transactions.convert.ineligible.group_linked':
+    'One of the transactions is linked to a group expense or settlement.',
+  'transactions.convert.ineligible.has_linked_refunds':
+    'One of the transactions has refunds or reimbursements linked to it.',
+  'transactions.convert.ineligible.subscription_linked':
+    'One of the transactions is recorded as a subscription payment.',
+  'transactions.convert.ineligible.goal_linked':
+    'One of the transactions is recorded as a goal contribution.',
+  'transactions.convert.ineligible.recurring_linked':
+    'One of the transactions was created by a recurring rule.',
+  'transactions.convert.ineligible.account_inactive': 'One of the accounts is archived or closed.',
+  'transactions.convert.ineligible.dates_too_far_apart': 'The dates are more than 7 days apart.',
+  'transactions.convert.errors.currency': 'Both transactions must be in the same currency.',
+  'transactions.convert.errors.amount': 'Both transactions must have exactly the same amount.',
+  'transactions.convert.errors.sameAccount':
+    'Choose an expense and an income in two different accounts.',
+  'transactions.convert.errors.voided':
+    'Restore the deleted transfer before undoing the conversion.',
+  'transactions.convert.errors.notConverted':
+    'Only a transfer made from an expense and an income can be undone. Delete this transfer instead.',
+  'transactions.convert.errors.unconverted':
+    'This conversion was already undone; the transactions are an expense and an income again.',
+  'transactions.convert.errors.changed':
+    'One of these transactions changed in the meantime. We reloaded them; please check and try again.',
+  'transactions.convert.errors.notFound': 'One of these transactions no longer exists.',
+  'transactions.suggestions.link': 'Review possible transfers',
+  'transactions.suggestions.title': 'Possible transfers',
+  'transactions.suggestions.documentTitle': 'Possible transfers',
+  'transactions.suggestions.description':
+    'An expense in one of your accounts and an income of the same amount in another often are one transfer, for example after importing both statements. Converting them stops them counting as spending and income.',
+  'transactions.suggestions.loading': 'Looking for possible transfers…',
+  'transactions.suggestions.error': 'We couldn’t load possible transfers',
+  'transactions.suggestions.emptyTitle': 'No possible transfers',
+  'transactions.suggestions.emptyBody':
+    'Nothing looks like a transfer between your accounts right now. You can also convert a transaction from its details page.',
+  'transactions.suggestions.listLabel': 'Suggested transfers',
+  'transactions.suggestions.pairLabel': '{amount} from {from} to {to}',
+  'transactions.suggestions.convert': 'Convert',
+  'transactions.suggestions.convertAria': 'Convert {amount} from {from} to {to}',
+  'transactions.suggestions.dismiss': 'Not a transfer',
+  'transactions.suggestions.dismissAria': 'Not a transfer: {amount} from {from} to {to}',
+  'transactions.suggestions.dismissTitle': 'Not a transfer?',
+  'transactions.suggestions.dismissBody':
+    'This pair won’t be suggested again. You can still convert it from either transaction’s details.',
+  'transactions.suggestions.dismissConfirm': 'Hide suggestion',
+  'transactions.suggestions.dismissed': 'Suggestion hidden',
+  'transactions.suggestions.loadMore': 'Show more',
+  'transactions.suggestions.noDescription': 'No description',
+  'transactions.filters.reimbursable': 'Reimbursable',
+  'transactions.filters.reimbursable.any': 'Any',
+  'transactions.filters.reimbursable.true': 'Marked reimbursable',
+  'transactions.filters.reimbursable.unclaimed': 'Reimbursable, not claimed yet',
+  'transactions.filters.reimbursable.false': 'Not reimbursable',
+  'transactions.audit.action.linked_to_claim':
+    'Linked to a reimbursement claim (now a reimbursement)',
+  'transactions.audit.action.unlinked_from_claim':
+    'Removed from a reimbursement claim (now an income)',
+  'transactions.reimbursable.chip': 'Reimbursable · {payer}',
+  'transactions.reimbursable.status.unclaimed': 'not claimed yet',
+  'transactions.reimbursable.status.in_claim': 'in a claim',
+  'transactions.reimbursable.status.reimbursed': 'reimbursed',
+  'transactions.reimbursable.status.written_off': 'written off',
+  'transactions.bulk.action.markReimbursable': 'Mark reimbursable',
+  'transactions.bulk.action.unmarkReimbursable': 'Remove reimbursable mark',
+  'transactions.bulk.payer': 'Payer',
+  'transactions.bulk.payerHelp': 'Choose a payer, or type a new one such as Acme Corp.',
+  'transactions.bulk.newPayer': 'New payer name',
+  'transactions.bulk.marked': '{count} marked reimbursable.',
+  'transactions.bulk.unmarked': '{count} reimbursable marks removed.',
 } as const satisfies Record<string, Message>;
 
 export default messages;

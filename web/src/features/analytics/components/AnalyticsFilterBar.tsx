@@ -3,6 +3,7 @@ import { DateRangeFields } from '@/shared/finance/components/DateRangeFields';
 import { accountGroups, categoryOptions } from '@/shared/finance/options';
 import { useAccounts, useCategories } from '@/shared/finance/reference';
 import { useI18n } from '@/shared/i18n/I18nContext';
+import { cx } from '@/shared/utils/cx';
 import { type AnalyticsFilters, periodOutOfOrder } from '../filters';
 
 interface AnalyticsFilterBarProps {
@@ -22,9 +23,19 @@ export function AnalyticsFilterBar({ value, onChange }: AnalyticsFilterBarProps)
   return (
     <section
       aria-label={t('analytics.filters.label')}
-      className="mb-6 rounded-xl border border-line bg-surface p-4 shadow-card sm:p-5"
+      className="mb-5 rounded-2xl border border-line bg-surface p-3 shadow-card sm:mb-6 sm:p-5"
     >
-      <div className="flex flex-wrap items-end gap-3">
+      {/* Phones: two fields share a row (the bases are in rem, so at large
+          text sizes each field takes a row of its own again); a custom range
+          keeps a full row for its dates. A long choice ends in an ellipsis. */}
+      <div
+        className={cx(
+          'flex flex-wrap items-end gap-x-3 gap-y-2.5 sm:gap-3',
+          'max-sm:[&_select]:text-ellipsis max-sm:[&>div]:flex-1 max-sm:[&>div]:basis-[8.5rem]',
+          'max-sm:[&>div:first-child>div]:min-w-[min(8.5rem,100%)]',
+          value.range === 'custom' && 'max-sm:[&>div:first-child]:basis-full',
+        )}
+      >
         <DateRangeFields
           value={{ range: value.range, from: value.from, to: value.to }}
           error={periodOutOfOrder(value) ? t('validation.dateOrder') : undefined}
@@ -39,7 +50,7 @@ export function AnalyticsFilterBar({ value, onChange }: AnalyticsFilterBarProps)
           placeholder={t('analytics.filters.allAccounts')}
           value={value.accountId}
           groups={accountGroups(accounts.data ?? [], t)}
-          className="min-w-48"
+          className="min-w-[min(8.5rem,100%)] sm:min-w-[min(12rem,100%)]"
           onChange={(event) => {
             onChange({ ...value, accountId: event.target.value });
           }}
@@ -50,7 +61,7 @@ export function AnalyticsFilterBar({ value, onChange }: AnalyticsFilterBarProps)
           placeholder={t('transactions.filters.anyCategory')}
           value={value.categoryId}
           options={categoryOptions(categories.data ?? [], t, formatLocale)}
-          className="min-w-48"
+          className="min-w-[min(8.5rem,100%)] sm:min-w-[min(12rem,100%)]"
           onChange={(event) => {
             onChange({ ...value, categoryId: event.target.value });
           }}

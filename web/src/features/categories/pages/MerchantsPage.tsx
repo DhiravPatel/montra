@@ -31,14 +31,14 @@ function MerchantRow({ merchant }: { merchant: Merchant }) {
       : null,
   ].filter(Boolean);
   return (
-    <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
         <Icon name="shopping-bag" className="size-4" />
       </span>
       <div className="min-w-0 flex-1 space-y-1">
         <Link
           to={merchantPath(merchant.id)}
-          className="font-medium text-fg underline-offset-4 hover:underline"
+          className="font-semibold text-fg underline-offset-4 hover:underline"
         >
           {merchant.name}
         </Link>
@@ -134,7 +134,7 @@ export function MerchantsPage() {
           <Select
             label={t('merchants.filter.label')}
             hideLabel
-            className="min-w-44"
+            className="min-w-[min(11rem,100%)]"
             value={status}
             options={MERCHANT_STATUSES.map((value) => ({
               value,
@@ -147,7 +147,7 @@ export function MerchantsPage() {
           />
         }
       >
-        <div className="mb-5 max-w-md">
+        <div className="mb-6 max-w-md">
           <TextField
             label={t('merchants.search')}
             type="search"

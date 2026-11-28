@@ -22,7 +22,7 @@ export function CountTable({ caption, columns, rows, empty }: CountTableProps) {
               <th
                 key={column}
                 scope="col"
-                className={`py-2 pe-4 font-medium text-fg-muted ${index === last ? 'text-end' : 'text-start'}`}
+                className={`py-3 pe-4 font-medium text-fg-muted ${index === last ? 'text-end' : 'text-start'}`}
               >
                 {column}
               </th>
@@ -34,13 +34,13 @@ export function CountTable({ caption, columns, rows, empty }: CountTableProps) {
             <tr key={row.key} className="border-b border-line last:border-b-0">
               {row.cells.map((cell, index) =>
                 index === 0 ? (
-                  <th key={index} scope="row" className="py-2 pe-4 text-start font-normal text-fg">
+                  <th key={index} scope="row" className="py-3 pe-4 text-start font-normal text-fg">
                     {cell}
                   </th>
                 ) : (
                   <td
                     key={index}
-                    className={`py-2 pe-4 text-fg ${index === last ? 'text-end tabular-nums' : 'text-start'}`}
+                    className={`py-3 pe-4 text-fg ${index === last ? 'text-end tabular-nums' : 'text-start'}`}
                   >
                     {cell}
                   </td>

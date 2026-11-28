@@ -29,7 +29,7 @@ function path(id: string) {
 export const insightsApi = {
   /** One cursor page (warnings first, then newest first; the server's page size). */
   list: async (
-    { all, kind }: InsightListQuery,
+    { all, kind, subtype }: InsightListQuery,
     cursor: string,
     signal?: AbortSignal,
   ): Promise<InsightPage> => {
@@ -39,6 +39,7 @@ export const insightsApi = {
           query: {
             ...(all ? { all: true } : {}),
             ...(kind ? { kind } : {}),
+            ...(subtype ? { subtype } : {}),
             ...(cursor ? { cursor } : {}),
           },
         },

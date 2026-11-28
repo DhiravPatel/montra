@@ -41,6 +41,8 @@ interface PickerSearch {
   to?: string;
   /** Money in or money out only. */
   direction?: 'inflow' | 'outflow';
+  /** Only transactions in this currency (e.g. a gift's). */
+  currency?: string;
   /** Only transactions in this reconciliation state (e.g. not yet matched or reconciled). */
   reconciliationState?: NonNullable<TransactionListQuery['reconciliation_state']>;
 }
@@ -113,6 +115,7 @@ function PickerBody({
     ...(search?.from ? { from: search.from } : {}),
     ...(search?.to ? { to: search.to } : {}),
     ...(search?.direction ? { direction: search.direction } : {}),
+    ...(search?.currency ? { currency: search.currency } : {}),
     ...(search?.reconciliationState ? { reconciliation_state: search.reconciliationState } : {}),
     ...(q ? { q } : {}),
   };

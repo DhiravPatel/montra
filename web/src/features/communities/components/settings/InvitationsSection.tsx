@@ -238,11 +238,11 @@ function InvitationWho({ invitation }: { invitation: CommunityInvitation }) {
     return invitation.invitee ? (
       <PersonName name={invitation.invitee.display_name} username={invitation.invitee.username} />
     ) : (
-      <span className="font-medium text-fg">{t('communities.settings.invite.list.someone')}</span>
+      <span className="font-semibold text-fg">{t('communities.settings.invite.list.someone')}</span>
     );
   }
   return (
-    <span className="font-medium text-fg">{t('communities.settings.invite.list.linkItem')}</span>
+    <span className="font-semibold text-fg">{t('communities.settings.invite.list.linkItem')}</span>
   );
 }
 
@@ -399,7 +399,7 @@ function InvitationList({ community }: { community: Community }) {
     <div className="space-y-4 border-t border-line pt-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-fg">
+          <h3 className="text-base font-bold tracking-tight text-fg">
             {t('communities.settings.invite.list.title')}
           </h3>
           <p className="text-sm text-fg-muted">

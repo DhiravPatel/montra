@@ -18,13 +18,23 @@ import 'package:montra_mobile/core/widgets/error_messages.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
+import 'package:montra_mobile/features/price_book/presentation/receipt_price_suggestions.dart';
 import 'package:montra_mobile/features/receipts/application/receipts_providers.dart';
 import 'package:montra_mobile/features/receipts/data/receipts_api.dart';
 import 'package:montra_mobile/features/receipts/domain/receipt_codes.dart';
 import 'package:montra_mobile/features/receipts/domain/receipt_display.dart';
 import 'package:montra_mobile/features/receipts/presentation/file_actions.dart';
 
-enum _ReceiptAction { review, match, record, open, unlink, discard, restore }
+enum _ReceiptAction {
+  review,
+  match,
+  record,
+  open,
+  trackItem,
+  unlink,
+  discard,
+  restore,
+}
 
 /// One receipt: its pages (photos shown in the app, PDFs opened elsewhere),
 /// the details the user entered, duplicate warnings, the linked transaction
@@ -65,6 +75,10 @@ class _ReceiptDetailScreenState extends ConsumerState<ReceiptDetailScreen> {
         if (txId != null) {
           await context.push(AppRoutes.transactionDetail(txId));
         }
+        return;
+      case _ReceiptAction.trackItem:
+        // The receipt's linked expense, if any, comes with it.
+        await context.push(AppRoutes.ownedItemNew(receiptId: r.id));
         return;
       case _ReceiptAction.unlink:
         final bool ok = await showConfirmDialog(
@@ -186,57 +200,64 @@ class _ReceiptDetailScreenState extends ConsumerState<ReceiptDetailScreen> {
           // Shown by the screen state.
         }
       },
-      child: ListView(
+      // Not a lazy list: a short page laid out in full has an exact scroll
+      // extent (a lazy one re-estimates it while overscrolled at large text).
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(Insets.md),
         physics: const AlwaysScrollableScrollPhysics(),
-        children: <Widget>[
-          _StatusCard(
-            receipt: r,
-            busy: _busy,
-            onAction: (_ReceiptAction a) => _run(a, r),
-          ),
-          if (r.duplicateOfId case final String other) ...<Widget>[
-            const SizedBox(height: Insets.md),
-            NoticeBanner(
-              tone: NoticeTone.warning,
-              message: l10n.receiptDuplicateNotice,
-              action: TextButton(
-                onPressed: () => context.push(AppRoutes.receiptDetail(other)),
-                child: Text(l10n.receiptOpenOther),
-              ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            _StatusCard(
+              receipt: r,
+              busy: _busy,
+              onAction: (_ReceiptAction a) => _run(a, r),
             ),
-          ],
-          for (final ReceiptWarning warning in view.warnings) ...<Widget>[
-            const SizedBox(height: Insets.md),
-            NoticeBanner(
-              message: receiptWarningMessage(l10n, warning, money: _money),
-            ),
-          ],
-          const SizedBox(height: Insets.md),
-          _Pages(receipt: r),
-          const SizedBox(height: Insets.md),
-          _Values(receipt: r),
-          if ((r.notes ?? '').trim().isNotEmpty) ...<Widget>[
-            const SizedBox(height: Insets.md),
-            SectionCard(
-              title: l10n.receiptNotes,
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Insets.md,
-                    vertical: Insets.sm,
-                  ),
-                  child: Text(r.notes!.trim()),
+            if (r.duplicateOfId case final String other) ...<Widget>[
+              const SizedBox(height: Insets.md),
+              NoticeBanner(
+                tone: NoticeTone.warning,
+                message: l10n.receiptDuplicateNotice,
+                action: TextButton(
+                  onPressed: () => context.push(AppRoutes.receiptDetail(other)),
+                  child: Text(l10n.receiptOpenOther),
                 ),
-              ],
-            ),
-          ],
-          if (r.history.isNotEmpty) ...<Widget>[
+              ),
+            ],
+            for (final ReceiptWarning warning in view.warnings) ...<Widget>[
+              const SizedBox(height: Insets.md),
+              NoticeBanner(
+                message: receiptWarningMessage(l10n, warning, money: _money),
+              ),
+            ],
             const SizedBox(height: Insets.md),
-            _History(receipt: r),
+            _Pages(receipt: r),
+            const SizedBox(height: Insets.md),
+            _Values(receipt: r),
+            if (r.status.json != 'discarded')
+              ReceiptPriceSuggestionsCard(receiptId: r.id),
+            if ((r.notes ?? '').trim().isNotEmpty) ...<Widget>[
+              const SizedBox(height: Insets.md),
+              SectionCard(
+                title: l10n.receiptNotes,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Insets.md,
+                      vertical: Insets.sm,
+                    ),
+                    child: Text(r.notes!.trim()),
+                  ),
+                ],
+              ),
+            ],
+            if (r.history.isNotEmpty) ...<Widget>[
+              const SizedBox(height: Insets.md),
+              _History(receipt: r),
+            ],
+            const SizedBox(height: Insets.lg),
           ],
-          const SizedBox(height: Insets.lg),
-        ],
+        ),
       ),
     );
   }
@@ -264,6 +285,11 @@ class _ReceiptDetailScreenState extends ConsumerState<ReceiptDetailScreen> {
             PopupMenuItem<_ReceiptAction>(
               value: _ReceiptAction.record,
               child: Text(l10n.receiptRecordAction),
+            ),
+          if (status != 'discarded')
+            PopupMenuItem<_ReceiptAction>(
+              value: _ReceiptAction.trackItem,
+              child: Text(l10n.tioTrackThisItem),
             ),
           if (r.transactionId != null)
             PopupMenuItem<_ReceiptAction>(
@@ -459,8 +485,14 @@ class ReceiptPagePreview extends ConsumerWidget {
         onTap: open,
       );
     }
+    // The 1024 px preview variant is enough for the page view and a
+    // fraction of a photo's bytes; sharing opens the original.
+    final ({String fileId, FileVariant variant}) page = (
+      fileId: file.fileId,
+      variant: FileVariant.preview,
+    );
     final AsyncValue<DownloadedFile> content = ref.watch(
-      privateFileProvider(file.fileId),
+      privateImageProvider(page),
     );
     final DownloadedFile? loaded = content.value;
     return Padding(
@@ -476,8 +508,7 @@ class ReceiptPagePreview extends ConsumerWidget {
               children: <Widget>[
                 Expanded(child: Text(describeError(l10n, content.error!))),
                 TextButton(
-                  onPressed: () =>
-                      ref.invalidate(privateFileProvider(file.fileId)),
+                  onPressed: () => ref.invalidate(privateImageProvider(page)),
                   child: Text(l10n.actionRetry),
                 ),
               ],
@@ -625,7 +656,17 @@ class _LineItemRow extends ConsumerWidget {
       subtitle: parts.isEmpty ? null : Text(parts.join(' · ')),
       trailing: item.amount == null
           ? null
-          : MoneyText(item.amount!, label: description),
+          : ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+              ),
+              child: MoneyText(
+                item.amount!,
+                label: description,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.end,
+              ),
+            ),
     );
   }
 }

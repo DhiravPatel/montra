@@ -45,6 +45,30 @@ type Limits struct {
 	MaxOpenBills          int         `json:"max_open_bills" doc:"Bills that are not archived"`
 	MaxOpenSubscriptions  int         `json:"max_open_subscriptions" doc:"Subscriptions that are not cancelled"`
 	MaxOpenGoals          int         `json:"max_open_goals" doc:"Goals that are not archived"`
+	MaxOpenWishlistItems  int         `json:"max_open_wishlist_items" doc:"Think Twice items waiting or ready to decide"`
+	MaxOpenIOUs           int         `json:"max_open_ious" doc:"Lend & Borrow IOUs drafted, waiting or open"`
+	MaxOpenItemLoans      int         `json:"max_open_item_loans" doc:"Lend & Borrow item loans still lent"`
+	MaxOwnedItems         int         `json:"max_owned_items" doc:"Things I Own items (ended ones included)"`
+	MaxActiveLoans        int         `json:"max_active_loans" doc:"Loans & EMI Planner loans that are active (closed and archived ones do not count)"`
+	MaxHoldings           int         `json:"max_holdings" doc:"Investments holdings that are not archived"`
+	MaxCards              int         `json:"max_cards" doc:"Credit Card Manager cards that are not archived"`
+	MaxPolicies           int         `json:"max_policies" doc:"Insurance Tracker policies (ended ones included until deleted)"`
+	MaxOpenPlannedItems   int         `json:"max_open_planned_items" doc:"Cash-flow Forecast planned items that are still open"`
+	MaxGifts              int         `json:"max_gifts" doc:"Gift Register gifts per register"`
+	MaxGiftFamilies       int         `json:"max_gift_families" doc:"Gift Register family and person cards per register"`
+	MaxTrackedProducts    int         `json:"max_tracked_products" doc:"My Price Book products (archived ones included)"`
+	MaxPricePoints        int         `json:"max_price_points" doc:"My Price Book price points (bought and seen)"`
+	MaxAutomationRules    int         `json:"max_automation_rules" doc:"Automation Rules (disabled ones count)"`
+	MaxAutomationRunTxns  int         `json:"max_automation_apply_transactions" doc:"Transactions one apply-to-past run of an Automation Rule may cover"`
+	SplitwiseUploadsDay   int         `json:"splitwise_uploads_per_day" doc:"Splitwise exports read into import drafts in a rolling 24 hours"`
+	SplitwiseMaxRows      int         `json:"splitwise_import_max_rows" doc:"Rows one Splitwise export may have"`
+	MaxOpenClaims         int         `json:"max_open_claims" doc:"Reimbursement Claims that are draft, submitted or approved (paid, closed and cancelled ones do not count)"`
+	MaxClaimPayers        int         `json:"max_reimbursement_payers" doc:"Reimbursement Claims payer labels (archived ones included)"`
+	MaxTaxSaverEntries    int         `json:"max_tax_saver_entries_per_year" doc:"Tax Saver entries per financial year (removed ones do not count)"`
+	MaxQuickAddTemplates  int         `json:"max_quick_add_templates" doc:"Quick Add templates (pinned or not)"`
+	MaxQuickAddPins       int         `json:"max_quick_add_pins" doc:"Quick Add favourites (pinned templates)"`
+	MaxOpenShoppingLists  int         `json:"max_open_shopping_lists" doc:"Shopping lists you own that are open or being shopped (done and archived ones do not count)"`
+	MaxShoppingListItems  int         `json:"max_shopping_list_items" doc:"Items on one shopping list"`
 	SupportRequestsPerDay int         `json:"support_requests_per_day"`
 	RateLimits            []RateLimit `json:"rate_limits"`
 	DeletionGraceDays     int         `json:"deletion_grace_days"`
@@ -65,12 +89,20 @@ func (s *Service) Get(ctx context.Context) (*Limits, error) {
 	out := &Limits{
 		StorageQuotaBytes: s.Cfg.Storage.UserQuotaBytes, MaxUploadBytes: s.Cfg.Storage.MaxUploadBytes, ImportMaxRows: statement.DefaultLimits.MaxRows,
 		MaxOpenRecurringRules: caps.OpenRecurringRules, MaxOpenBills: caps.OpenBills,
-		MaxOpenSubscriptions: caps.OpenSubscriptions, MaxOpenGoals: caps.OpenGoals,
+		MaxOpenSubscriptions: caps.OpenSubscriptions, MaxOpenGoals: caps.OpenGoals, MaxOpenWishlistItems: caps.OpenWishlistItems,
+		MaxOpenIOUs: caps.OpenIOUs, MaxOpenItemLoans: caps.OpenItemLoans, MaxOwnedItems: caps.OwnedItems, MaxActiveLoans: caps.ActiveLoans, MaxHoldings: caps.Holdings, MaxCards: caps.Cards, MaxPolicies: caps.Policies, MaxOpenPlannedItems: caps.OpenPlannedItems,
+		MaxGifts: caps.GiftRecords, MaxGiftFamilies: caps.GiftFamilies, MaxTrackedProducts: caps.TrackedProducts, MaxPricePoints: caps.PricePoints,
 		SupportRequestsPerDay: support.DailyCap, DeletionGraceDays: int(s.Cfg.Product.Retention.DeletionGrace / (24 * time.Hour)),
 		ExportDownloadDays: int(s.Cfg.Product.Retention.ExportFiles / (24 * time.Hour)),
 		Note:               "Every feature is free for everyone. These limits keep Montra fast and affordable to run; they are the same for all users.",
 		NoteCode:           "fair_use_same_for_everyone",
 	}
+	out.MaxAutomationRules, out.MaxAutomationRunTxns = caps.AutomationRules, caps.AutomationApplyTransactions
+	out.MaxOpenShoppingLists, out.MaxShoppingListItems = caps.OpenShoppingLists, caps.ShoppingListItems
+	out.MaxOpenClaims, out.MaxClaimPayers = caps.OpenClaims, caps.ReimbursementPayers
+	out.MaxTaxSaverEntries = caps.TaxSaverEntriesPerYear
+	out.MaxQuickAddTemplates, out.MaxQuickAddPins = caps.QuickAddTemplates, caps.QuickAddPins
+	out.SplitwiseUploadsDay, out.SplitwiseMaxRows = caps.SplitwiseUploadsPerDay, caps.SplitwiseImportRows
 	if s.Cfg.AI.Provider != config.AIDisabled {
 		out.AIRequestsPerDay = s.Cfg.AI.DailyRequestCap
 	}

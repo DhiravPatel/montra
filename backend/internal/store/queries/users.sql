@@ -2,7 +2,7 @@
 
 -- name: GetProfile :one
 select user_id, display_name, username, avatar_file_id, bio, interests, coarse_location, profile_visibility,
-       discoverable_by_username, show_achievements, allow_friend_requests, updated_at
+       discoverable_by_username, show_achievements, allow_friend_requests, phone_number, updated_at
 from profiles where user_id = @user_id;
 
 -- name: UpdateProfile :one
@@ -16,10 +16,11 @@ update profiles set
   discoverable_by_username = coalesce(sqlc.narg('discoverable_by_username'), discoverable_by_username),
   show_achievements = coalesce(sqlc.narg('show_achievements'), show_achievements),
   allow_friend_requests = coalesce(sqlc.narg('allow_friend_requests'), allow_friend_requests),
-  avatar_file_id = case when @set_avatar::boolean then sqlc.narg('avatar_file_id')::uuid else avatar_file_id end
+  avatar_file_id = case when @set_avatar::boolean then sqlc.narg('avatar_file_id')::uuid else avatar_file_id end,
+  phone_number = case when @set_phone::boolean then sqlc.narg('phone_number') else phone_number end
 where user_id = @user_id
 returning user_id, display_name, username, avatar_file_id, bio, interests, coarse_location, profile_visibility,
-          discoverable_by_username, show_achievements, allow_friend_requests, updated_at;
+          discoverable_by_username, show_achievements, allow_friend_requests, phone_number, updated_at;
 
 -- name: GetPreferences :one
 select * from user_preferences where user_id = @user_id;

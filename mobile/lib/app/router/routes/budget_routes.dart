@@ -11,8 +11,13 @@ import 'package:montra_mobile/features/budgets/presentation/budgets_screen.dart'
 List<RouteBase> budgetRoutes() => <RouteBase>[
   GoRoute(
     path: AppRoutes.budgets,
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        routePage(state, const BudgetsScreen()),
+    // `?near_limit=true`: the Weekly Review's "budgets near the limit" task.
+    pageBuilder: (BuildContext context, GoRouterState state) => routePage(
+      state,
+      BudgetsScreen(
+        nearLimit: state.uri.queryParameters['near_limit'] == 'true',
+      ),
+    ),
   ),
   // Literal paths before `/budgets/:id`.
   GoRoute(

@@ -21,14 +21,17 @@ import {
   WindowText,
 } from '../components/Blocks';
 import { RankedChart } from '../components/RankedChart';
+import { ClaimsReimbursedLine, ReimbursementViewText } from '../components/ReimbursementViewNote';
 import { ShowAllToggle } from '../components/ShowAllToggle';
 import { TrendChart } from '../components/TrendChart';
+import { UnexplainedCash } from '../components/UnexplainedCash';
 import { GroupBySelect, ViewOptions } from '../components/ViewOptions';
 import { groupByCurrency, sliceName } from '../categoryNames';
 import { type AnalyticsFilters, baseQuery, CATEGORY_KINDS, seriesQuery } from '../filters';
 import { categoryKindLabel } from '../labels';
 import { SPENDING_TYPES, transactionsLink } from '../links';
 import { activeTotals, pointsByCurrency } from '../trend';
+import { hasUnexplainedCash } from '../unexplained';
 import { useAnnounceSettled } from '../useAnnounceSettled';
 import type { ViewProps } from './CashFlowView';
 
@@ -128,12 +131,26 @@ function CategoryBreakdownCard({
   ) : null;
   const groups = groupByCurrency(data.categories);
   const longest = Math.max(0, ...groups.map(([, rows]) => rows.length));
+  const byCurrency = new Map(groups);
+  // Unexplained cash from counts (kind=expense): shown per currency below the
+  // ranking, never as a category row.
+  const unexplained = new Map(
+    (data.kind === 'expense' ? (data.unexplained_cash ?? []) : [])
+      .filter((money) => hasUnexplainedCash(money))
+      .map((money) => [money.currency, money]),
+  );
+  const currencies = [...new Set([...byCurrency.keys(), ...unexplained.keys()])].sort((a, b) =>
+    a.localeCompare(b),
+  );
   return (
     <Card
       title={t(text.title)}
       description={
         <>
           <WindowText window={data.window} /> · {t(text.description)}
+          {data.kind === 'expense' ? (
+            <ReimbursementViewText view={data.reimbursement_view} />
+          ) : null}
         </>
       }
       actions={
@@ -150,7 +167,7 @@ function CategoryBreakdownCard({
       }
     >
       {staleNotice}
-      {groups.length === 0 ? (
+      {currencies.length === 0 ? (
         <EmptyState
           icon="pie-chart"
           title={t(text.empty)}
@@ -159,44 +176,55 @@ function CategoryBreakdownCard({
       ) : (
         <Refreshing fetching={report.isFetching} stale={report.isPlaceholderData}>
           <div className="space-y-10">
-            {groups.map(([currency, slices]) => {
+            {currencies.map((currency) => {
+              const slices = byCurrency.get(currency) ?? [];
+              const missing = unexplained.get(currency);
               const visible = showAll ? slices : slices.slice(0, TOP);
               const top = slices[0];
               return (
-                <CurrencySection key={currency} currency={currency} showHeading={groups.length > 1}>
-                  <RankedChart
-                    label={t(text.chartLabel, { currency })}
-                    summary={
-                      top ? (
-                        <p>
-                          {t(text.summary, {
-                            name: sliceName(top, byId, t),
-                            amount: format(top.amount),
-                            share: formatBasisPoints(top.share_bp, formatLocale),
-                          })}
-                          {visible.length < slices.length
-                            ? ` ${t('analytics.showingTop', { shown: visible.length, total: slices.length })}`
-                            : null}
-                        </p>
-                      ) : null
-                    }
-                    nameColumn={t('transactions.form.category')}
-                    amountColumn={t(text.amount)}
-                    rows={visible.map((slice) => ({
-                      key: slice.category_id ?? 'uncategorized',
-                      name: sliceName(slice, byId, t),
-                      // The same transactions the row counts: the kind's types only.
-                      to: transactionsLink(data.window, filters, {
-                        ...(slice.category_id
-                          ? { category_id: slice.category_id }
-                          : { uncategorized: 'true' }),
-                        type: data.kind === 'income' ? 'income' : SPENDING_TYPES,
-                      }),
-                      amount: slice.amount,
-                      shareBp: slice.share_bp,
-                      count: slice.count,
-                    }))}
-                  />
+                <CurrencySection
+                  key={currency}
+                  currency={currency}
+                  showHeading={currencies.length > 1}
+                >
+                  {slices.length === 0 ? (
+                    <p className="text-sm text-fg-muted">{t(text.empty)}</p>
+                  ) : (
+                    <RankedChart
+                      label={t(text.chartLabel, { currency })}
+                      summary={
+                        top ? (
+                          <p>
+                            {t(text.summary, {
+                              name: sliceName(top, byId, t),
+                              amount: format(top.amount),
+                              share: formatBasisPoints(top.share_bp, formatLocale),
+                            })}
+                            {visible.length < slices.length
+                              ? ` ${t('analytics.showingTop', { shown: visible.length, total: slices.length })}`
+                              : null}
+                          </p>
+                        ) : null
+                      }
+                      nameColumn={t('transactions.form.category')}
+                      amountColumn={t(text.amount)}
+                      rows={visible.map((slice) => ({
+                        key: slice.category_id ?? 'uncategorized',
+                        name: sliceName(slice, byId, t),
+                        // The same transactions the row counts: the kind's types only.
+                        to: transactionsLink(data.window, filters, {
+                          ...(slice.category_id
+                            ? { category_id: slice.category_id }
+                            : { uncategorized: 'true' }),
+                          type: data.kind === 'income' ? 'income' : SPENDING_TYPES,
+                        }),
+                        amount: slice.amount,
+                        shareBp: slice.share_bp,
+                        count: slice.count,
+                      }))}
+                    />
+                  )}
+                  {missing ? <UnexplainedCash money={missing} /> : null}
                 </CurrencySection>
               );
             })}
@@ -277,7 +305,12 @@ function SeriesCard({
   return (
     <Card
       title={t(text.title)}
-      description={<WindowText window={data.window} />}
+      description={
+        <>
+          <WindowText window={data.window} />
+          {kind === 'expenses' ? <ReimbursementViewText view={data.reimbursement_view} /> : null}
+        </>
+      }
       actions={
         <ButtonLink
           to={transactionsLink(data.window, filters, {
@@ -331,6 +364,12 @@ function SeriesCard({
                         refunds: format(total.refunds),
                       })}
                     </p>
+                  ) : null}
+                  {kind === 'expenses' ? (
+                    <ClaimsReimbursedLine
+                      view={data.reimbursement_view}
+                      reimbursed={total.claims_reimbursed}
+                    />
                   ) : null}
                   <TrendChart
                     label={t(text.chartLabel, { currency: total.currency })}

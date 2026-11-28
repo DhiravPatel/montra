@@ -40,8 +40,18 @@ List<RouteBase> planningRoutes() => <RouteBase>[
   ),
   GoRoute(
     path: AppRoutes.bills,
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        routePage(state, const BillsScreen()),
+    // `?due_within_days=N` (0–60): the Weekly Review's "bills due" task.
+    pageBuilder: (BuildContext context, GoRouterState state) {
+      final int? days = int.tryParse(
+        state.uri.queryParameters['due_within_days'] ?? '',
+      );
+      return routePage(
+        state,
+        BillsScreen(
+          dueWithinDays: days != null && days >= 0 && days <= 60 ? days : null,
+        ),
+      );
+    },
   ),
   GoRoute(
     path: AppRoutes.newBill,

@@ -76,7 +76,7 @@ export function TopMerchantsWidget({ summary, title, drill }: WidgetProps) {
                       label: merchant.merchant_id ? (
                         <Link
                           to={drill({ merchant_id: merchant.merchant_id })}
-                          className="font-medium underline-offset-4 hover:underline"
+                          className="font-semibold underline-offset-4 hover:underline"
                         >
                           {merchant.name}
                         </Link>

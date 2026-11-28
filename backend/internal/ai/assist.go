@@ -293,10 +293,10 @@ func (s *Service) Forecast(ctx context.Context) (*ForecastDTO, error) {
 			return per[c]
 		}
 		rows, err := tx.Query(ctx, `select currency,
-			coalesce(sum(case when type = 'expense' then amount_minor when type = 'group_expense' then coalesce(personal_share_minor, amount_minor)
-				when type in ('refund','reimbursement') then -amount_minor else 0 end), 0)::bigint,
-			coalesce(sum(case when type = 'income' then amount_minor else 0 end), 0)::bigint
-			from transactions where user_id = $1 and deleted_at is null and status = 'posted' and local_date between $2 and $3 group by currency`, uid, start, today)
+			coalesce(sum(`+finance.SQLNetSpending("t")+`), 0)::bigint,
+			coalesce(sum(case when type = 'income' then amount_minor when type = 'reimbursement' and claim_settled_minor > 0
+				then amount_minor - claim_settled_minor else 0 end), 0)::bigint
+			from transactions t where user_id = $1 and deleted_at is null and status = 'posted' and local_date between $2 and $3 group by currency`, uid, start, today)
 		if err != nil {
 			return err
 		}

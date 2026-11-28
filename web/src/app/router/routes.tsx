@@ -1,5 +1,4 @@
 import type { RouteObject } from 'react-router';
-import { LandingPage } from '@/features/marketing/pages/LandingPage';
 import { NotFoundPage } from '@/features/marketing/pages/NotFoundPage';
 import { RouteErrorBoundary } from '../error-boundaries/RouteErrorBoundary';
 import { PublicOnlyRoute } from '../guards/PublicOnlyRoute';
@@ -14,11 +13,12 @@ import { RouteLoading } from './RouteLoading';
 const wide = { wide: true } as const;
 
 /**
- * Route tree. The landing and not-found pages load eagerly (first-visit
- * entry); everything else is code-split so its dependencies (form
- * validation, dialogs, QR codes) and its messages only load when needed.
- * `page()` loads a route module together with the message namespaces it
- * uses (routeMessages.gen.ts, from `pnpm i18n:gen`).
+ * Route tree. The not-found page loads eagerly; everything else, including
+ * the landing page (a long marketing page with its own `landing` messages
+ * in both languages), is code-split so its dependencies (form validation,
+ * dialogs, QR codes) and its messages only load when needed. `page()`
+ * loads a route module together with the message namespaces it uses
+ * (routeModules.gen.ts, from `pnpm i18n:gen`).
  *
  * New features add their routes under the AppShell branch and their
  * navigation entry in app/layouts/navigation.ts. Guided flows without the
@@ -33,7 +33,14 @@ export const routes: RouteObject[] = [
       {
         element: <PublicLayout />,
         children: [
-          { index: true, element: <LandingPage /> },
+          {
+            index: true,
+            // The landing page draws its own top bar (logo and theme toggle)
+            // and offers its language toggle in its footer band, so the
+            // public header is not rendered there.
+            handle: { ownChrome: true },
+            lazy: page('@/features/marketing/pages/LandingPage', 'LandingPage'),
+          },
           { path: 'privacy', lazy: page('@/features/marketing/pages/PrivacyPage', 'PrivacyPage') },
           {
             path: 'security',
@@ -61,6 +68,11 @@ export const routes: RouteObject[] = [
             lazy: page('@/features/auth/pages/ResetPasswordPage', 'ResetPasswordPage'),
           },
           {
+            // Reachable signed out (sign-in / sign-up) and signed in (linking).
+            path: 'auth/google/callback',
+            lazy: page('@/features/auth/pages/GoogleCallbackPage', 'GoogleCallbackPage'),
+          },
+          {
             element: <PublicOnlyRoute />,
             children: [
               {
@@ -86,6 +98,11 @@ export const routes: RouteObject[] = [
                 path: 'onboarding',
                 lazy: page('@/features/onboarding/pages/OnboardingPage', 'OnboardingPage'),
               },
+              {
+                // Envelope counting: full screen, keyboard-first (no main navigation).
+                path: 'gifts/events/:eventId/envelopes',
+                lazy: page('@/features/gift-register/pages/EnvelopePage', 'EnvelopePage'),
+              },
             ],
           },
           {
@@ -106,6 +123,13 @@ export const routes: RouteObject[] = [
                 lazy: page(
                   '@/features/transactions/pages/TransactionCreatePage',
                   'TransactionCreatePage',
+                ),
+              },
+              {
+                path: 'transactions/transfer-suggestions',
+                lazy: page(
+                  '@/features/transactions/pages/TransferSuggestionsPage',
+                  'TransferSuggestionsPage',
                 ),
               },
               {
@@ -178,6 +202,40 @@ export const routes: RouteObject[] = [
                 path: 'categories/merchants/:merchantId',
                 handle: wide,
                 lazy: page('@/features/categories/pages/MerchantDetailPage', 'MerchantDetailPage'),
+              },
+              {
+                path: 'automation',
+                lazy: page(
+                  '@/features/automation/pages/AutomationRulesPage',
+                  'AutomationRulesPage',
+                ),
+              },
+              {
+                path: 'automation/new',
+                handle: wide,
+                lazy: page(
+                  '@/features/automation/pages/AutomationRuleEditorPage',
+                  'AutomationNewRulePage',
+                ),
+              },
+              {
+                path: 'automation/suggestions',
+                lazy: page(
+                  '@/features/automation/pages/AutomationSuggestionsPage',
+                  'AutomationSuggestionsPage',
+                ),
+              },
+              {
+                path: 'automation/runs/:runId',
+                lazy: page('@/features/automation/pages/AutomationRunPage', 'AutomationRunPage'),
+              },
+              {
+                path: 'automation/:ruleId',
+                handle: wide,
+                lazy: page(
+                  '@/features/automation/pages/AutomationRuleEditorPage',
+                  'AutomationRuleEditorPage',
+                ),
               },
               {
                 path: 'budgets',
@@ -304,6 +362,111 @@ export const routes: RouteObject[] = [
                 lazy: page('@/features/goals/pages/GoalEditPage', 'GoalEditPage'),
               },
               {
+                path: 'think-twice',
+                handle: wide,
+                lazy: page('@/features/think-twice/pages/ThinkTwicePage', 'ThinkTwicePage'),
+              },
+              {
+                path: 'think-twice/new',
+                lazy: page('@/features/think-twice/pages/ThinkTwiceAddPage', 'ThinkTwiceAddPage'),
+              },
+              {
+                path: 'think-twice/stats',
+                handle: wide,
+                lazy: page(
+                  '@/features/think-twice/pages/ThinkTwiceStatsPage',
+                  'ThinkTwiceStatsPage',
+                ),
+              },
+              {
+                path: 'think-twice/settings',
+                lazy: page(
+                  '@/features/think-twice/pages/ThinkTwiceSettingsPage',
+                  'ThinkTwiceSettingsPage',
+                ),
+              },
+              {
+                path: 'think-twice/buddy',
+                handle: wide,
+                lazy: page('@/features/think-twice/pages/BuddyInboxPage', 'BuddyInboxPage'),
+              },
+              {
+                path: 'think-twice/buddy/:requestId',
+                handle: wide,
+                lazy: page('@/features/think-twice/pages/BuddyRequestPage', 'BuddyRequestPage'),
+              },
+              {
+                path: 'think-twice/items/:itemId',
+                handle: wide,
+                lazy: page('@/features/think-twice/pages/ThinkTwiceItemPage', 'ThinkTwiceItemPage'),
+              },
+              {
+                path: 'think-twice/items/:itemId/edit',
+                lazy: page('@/features/think-twice/pages/ThinkTwiceEditPage', 'ThinkTwiceEditPage'),
+              },
+              {
+                path: 'think-twice/items/:itemId/decide',
+                handle: wide,
+                lazy: page(
+                  '@/features/think-twice/pages/ThinkTwiceDecidePage',
+                  'ThinkTwiceDecidePage',
+                ),
+              },
+              {
+                path: 'gifts',
+                handle: wide,
+                lazy: page('@/features/gift-register/pages/GiftsHomePage', 'GiftsHomePage'),
+              },
+              {
+                path: 'gifts/new',
+                lazy: page('@/features/gift-register/pages/GiftAddPage', 'GiftAddPage'),
+              },
+              {
+                path: 'gifts/families',
+                handle: wide,
+                lazy: page('@/features/gift-register/pages/GiftFamiliesPage', 'GiftFamiliesPage'),
+              },
+              {
+                path: 'gifts/families/:familyId',
+                handle: wide,
+                lazy: page('@/features/gift-register/pages/GiftFamilyPage', 'GiftFamilyPage'),
+              },
+              {
+                path: 'gifts/events',
+                handle: wide,
+                lazy: page('@/features/gift-register/pages/GiftEventsPage', 'GiftEventsPage'),
+              },
+              {
+                path: 'gifts/events/new',
+                lazy: page('@/features/gift-register/pages/GiftEventNewPage', 'GiftEventNewPage'),
+              },
+              {
+                path: 'gifts/events/:eventId',
+                handle: wide,
+                lazy: page('@/features/gift-register/pages/GiftEventPage', 'GiftEventPage'),
+              },
+              {
+                path: 'gifts/seasons',
+                handle: wide,
+                lazy: page('@/features/gift-register/pages/GiftSeasonsPage', 'GiftSeasonsPage'),
+              },
+              {
+                path: 'gifts/seasons/:seasonId',
+                handle: wide,
+                lazy: page('@/features/gift-register/pages/GiftSeasonPage', 'GiftSeasonPage'),
+              },
+              {
+                path: 'gifts/settings',
+                lazy: page('@/features/gift-register/pages/GiftSettingsPage', 'GiftSettingsPage'),
+              },
+              {
+                path: 'gifts/invitations',
+                lazy: page(
+                  '@/features/gift-register/pages/GiftInvitationsPage',
+                  'GiftInvitationsPage',
+                ),
+              },
+              {
                 path: 'receipts',
                 handle: wide,
                 lazy: page('@/features/receipts/pages/ReceiptsPage', 'ReceiptsPage'),
@@ -327,6 +490,22 @@ export const routes: RouteObject[] = [
                 path: 'imports/:importId',
                 handle: wide,
                 lazy: page('@/features/imports/pages/ImportDetailPage', 'ImportDetailPage'),
+              },
+              {
+                path: 'accounts/:accountId/cash',
+                handle: wide,
+                lazy: page('@/features/cash-drawer/pages/CashDrawerPage', 'CashDrawerPage'),
+              },
+              {
+                path: 'accounts/:accountId/cash/count',
+                lazy: page('@/features/cash-drawer/pages/CashCountPage', 'CashCountPage'),
+              },
+              {
+                path: 'accounts/:accountId/cash/counts/:countId',
+                lazy: page(
+                  '@/features/cash-drawer/pages/CashCountDetailPage',
+                  'CashCountDetailPage',
+                ),
               },
               {
                 path: 'accounts/:accountId/reconcile',
@@ -355,6 +534,338 @@ export const routes: RouteObject[] = [
                 path: 'friends',
                 handle: wide,
                 lazy: page('@/features/social/pages/FriendsPage', 'FriendsPage'),
+              },
+              {
+                path: 'lend-borrow',
+                handle: wide,
+                lazy: page('@/features/lend-borrow/pages/LendBorrowPage', 'LendBorrowPage'),
+              },
+              {
+                path: 'lend-borrow/new',
+                lazy: page('@/features/lend-borrow/pages/LendBorrowNewPage', 'LendBorrowNewPage'),
+              },
+              {
+                path: 'lend-borrow/person',
+                handle: wide,
+                lazy: page('@/features/lend-borrow/pages/PersonPage', 'PersonPage'),
+              },
+              {
+                path: 'lend-borrow/ious/:iouId',
+                handle: wide,
+                lazy: page('@/features/lend-borrow/pages/IouDetailPage', 'IouDetailPage'),
+              },
+              {
+                path: 'lend-borrow/items/:itemId',
+                lazy: page('@/features/lend-borrow/pages/ItemDetailPage', 'ItemDetailPage'),
+              },
+              {
+                path: 'claims',
+                handle: wide,
+                lazy: page('@/features/claims/pages/ClaimsPage', 'ClaimsPage'),
+              },
+              {
+                path: 'claims/new',
+                handle: wide,
+                lazy: page('@/features/claims/pages/ClaimNewPage', 'ClaimNewPage'),
+              },
+              {
+                path: 'claims/:claimId',
+                handle: wide,
+                lazy: page('@/features/claims/pages/ClaimPage', 'ClaimPage'),
+              },
+              {
+                path: 'things-i-own',
+                handle: wide,
+                lazy: page('@/features/things-i-own/pages/ThingsIOwnPage', 'ThingsIOwnPage'),
+              },
+              {
+                path: 'things-i-own/new',
+                lazy: page('@/features/things-i-own/pages/OwnedItemNewPage', 'OwnedItemNewPage'),
+              },
+              {
+                path: 'things-i-own/inventory',
+                handle: wide,
+                lazy: page('@/features/things-i-own/pages/InventoryPage', 'InventoryPage'),
+              },
+              {
+                path: 'things-i-own/settings',
+                lazy: page(
+                  '@/features/things-i-own/pages/OwnershipSettingsPage',
+                  'OwnershipSettingsPage',
+                ),
+              },
+              {
+                path: 'things-i-own/items/:itemId',
+                handle: wide,
+                lazy: page('@/features/things-i-own/pages/OwnedItemPage', 'OwnedItemPage'),
+              },
+              {
+                path: 'things-i-own/items/:itemId/edit',
+                lazy: page('@/features/things-i-own/pages/OwnedItemEditPage', 'OwnedItemEditPage'),
+              },
+              {
+                path: 'things-i-own/items/:itemId/claim',
+                handle: wide,
+                lazy: page(
+                  '@/features/things-i-own/pages/OwnedItemClaimPage',
+                  'OwnedItemClaimPage',
+                ),
+              },
+              {
+                path: 'loans',
+                handle: wide,
+                lazy: page('@/features/loans/pages/LoansPage', 'LoansPage'),
+              },
+              {
+                path: 'loans/new',
+                handle: wide,
+                lazy: page('@/features/loans/pages/LoanNewPage', 'LoanNewPage'),
+              },
+              {
+                path: 'loans/planner',
+                handle: wide,
+                lazy: page('@/features/loans/pages/LoanPlannerPage', 'LoanPlannerPage'),
+              },
+              {
+                path: 'loans/:loanId',
+                handle: wide,
+                lazy: page('@/features/loans/pages/LoanDetailPage', 'LoanDetailPage'),
+              },
+              {
+                path: 'loans/:loanId/edit',
+                handle: wide,
+                lazy: page('@/features/loans/pages/LoanEditPage', 'LoanEditPage'),
+              },
+              {
+                path: 'year-in-review',
+                lazy: page('@/features/year-in-review/pages/YearInReviewPage', 'YearInReviewPage'),
+              },
+              {
+                path: 'year-in-review/:period',
+                lazy: page('@/features/year-in-review/pages/RecapPage', 'RecapPage'),
+              },
+              {
+                path: 'insurance',
+                handle: wide,
+                lazy: page('@/features/insurance/pages/InsurancePage', 'InsurancePage'),
+              },
+              {
+                path: 'insurance/new',
+                lazy: page('@/features/insurance/pages/PolicyNewPage', 'PolicyNewPage'),
+              },
+              {
+                path: 'insurance/policies/:policyId',
+                handle: wide,
+                lazy: page('@/features/insurance/pages/PolicyPage', 'PolicyPage'),
+              },
+              {
+                path: 'insurance/policies/:policyId/edit',
+                lazy: page('@/features/insurance/pages/PolicyEditPage', 'PolicyEditPage'),
+              },
+              {
+                path: 'tax-saver',
+                handle: wide,
+                lazy: page('@/features/tax-saver/pages/TaxSaverPage', 'TaxSaverPage'),
+              },
+              {
+                path: 'tax-saver/years/:year/categories/:category',
+                handle: wide,
+                lazy: page('@/features/tax-saver/pages/TaxCategoryPage', 'TaxCategoryPage'),
+              },
+              {
+                path: 'tax-saver/years/:year/entries/new',
+                lazy: page('@/features/tax-saver/pages/TaxEntryNewPage', 'TaxEntryNewPage'),
+              },
+              {
+                path: 'tax-saver/years/:year/rent-receipts',
+                lazy: page('@/features/tax-saver/pages/TaxRentReceiptsPage', 'TaxRentReceiptsPage'),
+              },
+              {
+                path: 'tax-saver/years/:year/proof-pack',
+                lazy: page('@/features/tax-saver/pages/TaxProofPackPage', 'TaxProofPackPage'),
+              },
+              {
+                path: 'tax-saver/entries/:entryId',
+                lazy: page('@/features/tax-saver/pages/TaxEntryPage', 'TaxEntryPage'),
+              },
+              {
+                path: 'tax-saver/entries/:entryId/edit',
+                lazy: page('@/features/tax-saver/pages/TaxEntryEditPage', 'TaxEntryEditPage'),
+              },
+              {
+                path: 'cards',
+                handle: wide,
+                lazy: page('@/features/credit-cards/pages/CardsPage', 'CardsPage'),
+              },
+              {
+                path: 'cards/:cardId',
+                handle: wide,
+                lazy: page('@/features/credit-cards/pages/CardDetailPage', 'CardDetailPage'),
+              },
+              {
+                path: 'cards/:cardId/settings',
+                lazy: page('@/features/credit-cards/pages/CardSettingsPage', 'CardSettingsPage'),
+              },
+              {
+                path: 'cards/:cardId/cycles/:statementDate',
+                handle: wide,
+                lazy: page('@/features/credit-cards/pages/CardCyclePage', 'CardCyclePage'),
+              },
+              {
+                path: 'shopping',
+                handle: wide,
+                lazy: page('@/features/shopping/pages/ShoppingListsPage', 'ShoppingListsPage'),
+              },
+              {
+                path: 'shopping/:listId',
+                handle: wide,
+                lazy: page('@/features/shopping/pages/ShoppingListPage', 'ShoppingListPage'),
+              },
+              {
+                path: 'shopping/:listId/finish',
+                lazy: page('@/features/shopping/pages/ShoppingFinishPage', 'ShoppingFinishPage'),
+              },
+              {
+                path: 'price-book',
+                handle: wide,
+                lazy: page('@/features/price-book/pages/PriceBookPage', 'PriceBookPage'),
+              },
+              {
+                path: 'price-book/new',
+                lazy: page('@/features/price-book/pages/ProductNewPage', 'ProductNewPage'),
+              },
+              {
+                path: 'price-book/inflation',
+                handle: wide,
+                lazy: page('@/features/price-book/pages/InflationPage', 'InflationPage'),
+              },
+              {
+                path: 'price-book/settings',
+                lazy: page(
+                  '@/features/price-book/pages/PriceBookSettingsPage',
+                  'PriceBookSettingsPage',
+                ),
+              },
+              {
+                path: 'price-book/products/:productId',
+                handle: wide,
+                lazy: page('@/features/price-book/pages/ProductPage', 'ProductPage'),
+              },
+              {
+                path: 'price-book/products/:productId/edit',
+                lazy: page('@/features/price-book/pages/ProductEditPage', 'ProductEditPage'),
+              },
+              {
+                path: 'price-book/vehicles/:vehicleId',
+                handle: wide,
+                lazy: page('@/features/price-book/pages/VehicleFuelPage', 'VehicleFuelPage'),
+              },
+              {
+                path: 'price-book/receipts/:receiptId',
+                handle: wide,
+                lazy: page('@/features/price-book/pages/ReceiptPricesPage', 'ReceiptPricesPage'),
+              },
+              {
+                path: 'price-book/transactions/:transactionId',
+                lazy: page(
+                  '@/features/price-book/pages/TransactionPricePage',
+                  'TransactionPricePage',
+                ),
+              },
+              {
+                path: 'quick-add',
+                lazy: page('@/features/quick-add/pages/QuickAddPage', 'QuickAddPage'),
+              },
+              {
+                path: 'forecast',
+                handle: wide,
+                lazy: page('@/features/forecast/pages/ForecastPage', 'ForecastPage'),
+              },
+              {
+                path: 'forecast/planned',
+                lazy: page('@/features/forecast/pages/PlannedItemsPage', 'PlannedItemsPage'),
+              },
+              {
+                path: 'forecast/settings',
+                lazy: page(
+                  '@/features/forecast/pages/ForecastSettingsPage',
+                  'ForecastSettingsPage',
+                ),
+              },
+              {
+                path: 'health',
+                handle: wide,
+                lazy: page('@/features/health-check/pages/HealthCheckPage', 'HealthCheckPage'),
+              },
+              {
+                path: 'health/settings',
+                lazy: page(
+                  '@/features/health-check/pages/HealthSettingsPage',
+                  'HealthSettingsPage',
+                ),
+              },
+              {
+                path: 'health/measures/:key',
+                lazy: page('@/features/health-check/pages/HealthMeasurePage', 'HealthMeasurePage'),
+              },
+              {
+                path: 'review',
+                lazy: page('@/features/weekly-review/pages/WeeklyReviewPage', 'WeeklyReviewPage'),
+              },
+              {
+                path: 'review/history',
+                lazy: page('@/features/weekly-review/pages/ReviewHistoryPage', 'ReviewHistoryPage'),
+              },
+              {
+                path: 'review/:reviewId',
+                lazy: page('@/features/weekly-review/pages/ReviewRecordPage', 'ReviewRecordPage'),
+              },
+              {
+                path: 'investments',
+                handle: wide,
+                lazy: page('@/features/investments/pages/PortfolioPage', 'PortfolioPage'),
+              },
+              {
+                path: 'investments/new',
+                lazy: page('@/features/investments/pages/HoldingNewPage', 'HoldingNewPage'),
+              },
+              {
+                path: 'investments/holdings/:holdingId',
+                handle: wide,
+                lazy: page('@/features/investments/pages/HoldingPage', 'HoldingPage'),
+              },
+              {
+                path: 'net-worth',
+                handle: wide,
+                lazy: page('@/features/investments/pages/NetWorthPage', 'NetWorthPage'),
+              },
+              {
+                path: 'money-map',
+                handle: wide,
+                lazy: page('@/features/money-map/pages/MoneyMapPage', 'MoneyMapPage'),
+              },
+              {
+                path: 'money-map/sections/:section',
+                handle: wide,
+                lazy: page('@/features/money-map/pages/MoneyMapSectionPage', 'MoneyMapSectionPage'),
+              },
+              {
+                path: 'money-map/contacts/:contactId/preview',
+                handle: wide,
+                lazy: page('@/features/money-map/pages/MoneyMapPreviewPage', 'MoneyMapPreviewPage'),
+              },
+              {
+                path: 'money-map/trusted',
+                handle: wide,
+                lazy: page('@/features/money-map/pages/MoneyMapTrustedPage', 'MoneyMapTrustedPage'),
+              },
+              {
+                path: 'money-map/trusted/snapshots/:snapshotId',
+                handle: wide,
+                lazy: page(
+                  '@/features/money-map/pages/MoneyMapSnapshotPage',
+                  'MoneyMapSnapshotPage',
+                ),
               },
               {
                 path: 'groups',
@@ -430,6 +941,34 @@ export const routes: RouteObject[] = [
                 path: 'groups/:groupId/reports',
                 handle: wide,
                 lazy: page('@/features/group-money/pages/GroupReportsPage', 'GroupReportsPage'),
+              },
+              {
+                path: 'groups/:groupId/kitties',
+                handle: wide,
+                lazy: page('@/features/kitty/pages/KittiesPage', 'KittiesPage'),
+              },
+              {
+                path: 'groups/:groupId/kitties/new',
+                handle: wide,
+                lazy: page('@/features/kitty/pages/KittyCreatePage', 'KittyCreatePage'),
+              },
+              {
+                path: 'groups/:groupId/kitties/:kittyId',
+                handle: wide,
+                lazy: page('@/features/kitty/pages/KittyDetailPage', 'KittyDetailPage'),
+              },
+              {
+                path: 'groups/:groupId/kitties/:kittyId/close',
+                handle: wide,
+                lazy: page('@/features/kitty/pages/KittyClosePage', 'KittyClosePage'),
+              },
+              {
+                path: 'groups/:groupId/splitwise-import',
+                handle: wide,
+                lazy: page(
+                  '@/features/splitwise-import/pages/SplitwiseImportPage',
+                  'SplitwiseImportPage',
+                ),
               },
               {
                 path: 'communities',
@@ -564,6 +1103,14 @@ export const routes: RouteObject[] = [
                 path: 'staff/usage',
                 handle: wide,
                 lazy: page('@/features/admin/pages/AdminUsagePage', 'AdminUsagePage'),
+              },
+              {
+                path: 'staff/product-analytics',
+                handle: wide,
+                lazy: page(
+                  '@/features/admin/pages/AdminProductAnalyticsPage',
+                  'AdminProductAnalyticsPage',
+                ),
               },
               {
                 path: 'staff/jobs',

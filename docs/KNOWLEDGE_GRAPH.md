@@ -122,51 +122,51 @@ IDs are stable and namespaced: `<prefix><natural key>`.
 
 <!-- BEGIN GENERATED: knowledge graph counts (scripts/docs/gen_knowledge_graph.py) -->
 
-**3322 nodes, 16321 edges.**
+**6927 nodes, 37291 edges.**
 
 | Node type | Count | Edge type | Count |
 |---|---|---|---|
-| `app` | 7 | `alters` | 67 |
-| `ci_job` | 9 | `belongs_to` | 1059 |
-| `config` | 100 | `calls` | 1497 |
-| `decision` | 50 | `checks` | 44 |
-| `doc` | 28 | `configured_by` | 36 |
-| `error_code` | 208 | `configures` | 126 |
-| `event` | 27 | `covers` | 3432 |
-| `feature` | 23 | `created_in` | 113 |
-| `flow` | 56 | `defined_in` | 130 |
-| `job` | 51 | `defines` | 394 |
-| `make_target` | 36 | `depends_on` | 593 |
-| `migration` | 31 | `documented_in` | 50 |
-| `mobile_feature` | 35 | `emits` | 94 |
-| `mobile_route` | 153 | `enqueues` | 17 |
-| `notification_type` | 65 | `handled_by` | 259 |
-| `operation` | 424 | `handled_in` | 51 |
-| `package` | 73 | `has_step` | 239 |
-| `policy` | 331 | `implemented_in` | 424 |
-| `provider` | 10 | `includes` | 152 |
-| `requirement` | 415 | `integrates` | 12 |
-| `sql_function` | 63 | `involves` | 185 |
-| `step` | 239 | `links_to` | 134 |
-| `table` | 113 | `located_in` | 530 |
-| `test` | 622 | `mirrors` | 7 |
-| `web_feature` | 35 | `next` | 183 |
-| `web_route` | 116 | `opens` | 65 |
-| `workflow` | 2 | `part_of` | 1462 |
-|  |  | `protects` | 331 |
-|  |  | `raises` | 340 |
-|  |  | `reads` | 441 |
-|  |  | `redefines` | 6 |
+| `app` | 7 | `alters` | 104 |
+| `ci_job` | 10 | `belongs_to` | 2035 |
+| `config` | 115 | `calls` | 2913 |
+| `decision` | 73 | `checks` | 45 |
+| `doc` | 34 | `configured_by` | 36 |
+| `error_code` | 544 | `configures` | 149 |
+| `event` | 42 | `covers` | 9514 |
+| `feature` | 46 | `created_in` | 281 |
+| `flow` | 79 | `defined_in` | 145 |
+| `job` | 91 | `defines` | 1017 |
+| `make_target` | 37 | `depends_on` | 1317 |
+| `migration` | 71 | `documented_in` | 73 |
+| `mobile_feature` | 57 | `emits` | 118 |
+| `mobile_route` | 302 | `enqueues` | 24 |
+| `notification_type` | 68 | `handled_by` | 513 |
+| `operation` | 914 | `handled_in` | 91 |
+| `package` | 125 | `has_step` | 400 |
+| `policy` | 903 | `implemented_in` | 912 |
+| `provider` | 10 | `includes` | 249 |
+| `requirement` | 671 | `integrates` | 12 |
+| `sql_function` | 114 | `involves` | 375 |
+| `step` | 400 | `links_to` | 194 |
+| `table` | 281 | `located_in` | 1401 |
+| `test` | 1653 | `mirrors` | 8 |
+| `web_feature` | 57 | `next` | 321 |
+| `web_route` | 221 | `opens` | 67 |
+| `workflow` | 2 | `part_of` | 3345 |
+|  |  | `protects` | 903 |
+|  |  | `raises` | 824 |
+|  |  | `reads` | 1035 |
+|  |  | `redefines` | 21 |
 |  |  | `redirects_to` | 10 |
-|  |  | `references` | 142 |
-|  |  | `runs` | 1558 |
-|  |  | `sends` | 155 |
-|  |  | `shown_on` | 384 |
-|  |  | `triggers` | 27 |
-|  |  | `uses` | 437 |
-|  |  | `verified_by` | 735 |
+|  |  | `references` | 213 |
+|  |  | `runs` | 4303 |
+|  |  | `sends` | 163 |
+|  |  | `shown_on` | 471 |
+|  |  | `triggers` | 35 |
+|  |  | `uses` | 950 |
+|  |  | `verified_by` | 2029 |
 |  |  | `verifies` | 65 |
-|  |  | `writes` | 335 |
+|  |  | `writes` | 610 |
 
 <!-- END GENERATED: knowledge graph counts -->
 
@@ -177,16 +177,17 @@ IDs are stable and namespaced: `<prefix><natural key>`.
 ```mermaid
 flowchart LR
   subgraph area0["Account"]
-    admin["Admin & cost<br/>4 ops"]
-    identity["Identity, auth & profile<br/>25 ops"]
+    admin["Admin & cost<br/>5 ops"]
+    identity["Identity, auth & profile<br/>38 ops"]
     notifications["Notifications<br/>11 ops"]
     privacy["Privacy & fair use<br/>10 ops"]
+    productanalytics["Product analytics<br/>1 ops"]
     support["Help & support<br/>8 ops"]
   end
   subgraph area1["Data in"]
     imports["Imports & reconciliation<br/>17 ops"]
     integrations["Integrations<br/>7 ops"]
-    receipts["Receipts & files<br/>18 ops"]
+    receipts["Receipts & files<br/>19 ops"]
   end
   subgraph area2["Insight"]
     analytics["Dashboard, analytics & reports<br/>26 ops"]
@@ -194,12 +195,28 @@ flowchart LR
     search["Search<br/>3 ops"]
   end
   subgraph area3["Money"]
+    automation["Automation Rules (when a transaction looks like this, do that)<br/>18 ops"]
     budgets["Budgets<br/>15 ops"]
+    cards["Credit Card Manager (billing cycles, statements, utilization, card EMIs)<br/>15 ops"]
+    cashdrawer["Cash Drawer (cash counts and envelopes)<br/>21 ops"]
+    claims["Reimbursement Claims (work expenses claimed back)<br/>24 ops"]
+    forecast["Cash-flow Forecast & Safe to Spend (daily projected balances, low days, safe to spend, planned items, what-if)<br/>13 ops"]
     fx["Multi-currency<br/>4 ops"]
     goals["Goals & savings<br/>18 ops"]
-    ledger["Accounts, transactions & categories<br/>66 ops"]
+    healthcheck["Money Health Check (eight measures with formulas, bands, thresholds, monthly and on-demand snapshots)<br/>8 ops"]
+    insurance["Insurance Tracker (policies, premium schedule, renewals, cover on record, claims log)<br/>24 ops"]
+    investments["Investments & Net Worth (holdings, deposit maths, XIRR, net-worth timeline)<br/>20 ops"]
+    ledger["Accounts, transactions & categories<br/>71 ops"]
+    loans["Loans & EMI Planner (amortization, EMI tracking, debt-free plan)<br/>24 ops"]
+    ownership["Things I Own (warranty, service, cost of ownership)<br/>35 ops"]
     planning["Recurring, bills & calendar<br/>22 ops"]
+    pricebook["My Price Book (prices paid, personal inflation, fuel mileage)<br/>22 ops"]
+    quickadd["Quick Add (transaction templates, pinned favourites, one-tap use, suggestions)<br/>12 ops"]
     subscriptions["Subscriptions<br/>19 ops"]
+    taxsaver["Tax Saver Tracker (India) (deductions per FY against limits, proofs, rent receipts)<br/>20 ops"]
+    thinktwice["Think Twice (cooling-off wishlist)<br/>29 ops"]
+    weeklyreview["Weekly Review (live tasks linking to their screens and filters, the week in numbers, streak, reminder)<br/>10 ops"]
+    yearreview["Year in Review (deterministic monthly and yearly recap with a privacy-safe share card)<br/>3 ops"]
   end
   subgraph area4["Platform"]
     platform["Platform & cross-cutting<br/>3 ops"]
@@ -207,9 +224,15 @@ flowchart LR
   subgraph area5["Together"]
     challenges["Challenges<br/>10 ops"]
     communities["Communities<br/>34 ops"]
+    giftregister["Shagun & Gift Register (gifts given and received)<br/>42 ops"]
     groups["Groups, splits & settlements<br/>56 ops"]
+    kitty["Kitty (group pool)<br/>34 ops"]
+    lendborrow["Lend & Borrow (IOUs for money and things)<br/>39 ops"]
     moderation["Moderation<br/>16 ops"]
-    social["Friends & social graph<br/>13 ops"]
+    moneymap["Money Map & Trusted Contact (financial map, release rules)<br/>28 ops"]
+    shopping["Shopping Lists (Price Book estimates, shared with friends or a group, ticks, one recorded purchase)<br/>19 ops"]
+    social["Friends & social graph<br/>15 ops"]
+    splitwise["Import from Splitwise (group CSV history with exact balances)<br/>7 ops"]
   end
   analytics --> budgets
   analytics --> goals
@@ -218,16 +241,37 @@ flowchart LR
   analytics --> planning
   analytics -->|writes| receipts
   analytics --> subscriptions
+  automation --> ledger
   budgets --> ledger
+  cards -->|writes| ledger
+  cards --> loans
+  cashdrawer --> ledger
   challenges --> ledger
+  claims --> analytics
+  claims --> ledger
+  claims -->|writes| receipts
   communities -->|writes| moderation
+  communities --> receipts
+  forecast --> ledger
   fx --> budgets
   fx --> ledger
+  giftregister --> analytics
+  giftregister -->|writes| budgets
+  giftregister --> cashdrawer
+  giftregister --> ledger
+  giftregister -->|writes| ownership
+  giftregister --> receipts
   goals --> ledger
   groups --> analytics
   groups -->|events| budgets
   groups --> ledger
   groups -->|writes| planning
+  groups --> receipts
+  healthcheck --> budgets
+  healthcheck --> ledger
+  identity -->|writes| moneymap
+  identity --> receipts
+  identity --> social
   imports -->|writes| ledger
   imports --> receipts
   imports --> subscriptions
@@ -237,23 +281,61 @@ flowchart LR
   insights --> ledger
   insights --> receipts
   insights --> subscriptions
+  insurance --> ledger
+  insurance --> moneymap
+  insurance --> receipts
   integrations --> ledger
+  investments --> ledger
+  kitty --> cashdrawer
+  kitty --> groups
+  kitty --> ledger
   ledger -->|writes+events| budgets
   ledger -->|writes| imports
+  ledger -->|writes| ownership
   ledger -->|writes| planning
+  ledger --> receipts
   ledger -->|writes| subscriptions
+  lendborrow --> groups
+  lendborrow --> ledger
+  lendborrow --> receipts
+  loans --> ledger
   moderation -->|writes| communities
+  moneymap --> analytics
+  moneymap --> ledger
+  ownership --> analytics
+  ownership --> ledger
+  ownership -->|writes| receipts
   planning -->|writes| ledger
+  planning --> receipts
   planning --> subscriptions
+  pricebook --> ledger
   privacy --> imports
   privacy --> receipts
   privacy --> support
+  quickadd --> ledger
   receipts -->|writes| ledger
+  search -->|writes| ledger
+  shopping --> ledger
+  shopping --> pricebook
+  splitwise --> groups
+  splitwise --> imports
+  splitwise --> receipts
   subscriptions --> ledger
   subscriptions --> planning
+  subscriptions --> receipts
+  taxsaver --> analytics
+  taxsaver --> ledger
+  taxsaver --> moneymap
+  taxsaver -->|writes| receipts
+  thinktwice --> budgets
+  thinktwice --> goals
+  thinktwice --> ledger
+  thinktwice --> planning
+  thinktwice --> receipts
+  yearreview --> ledger
 ```
 
-Arrows: the source domain's Go packages import the target's packages (plain), write SQL into tables the target owns (`writes`), or emit outbox events that trigger the target's jobs (`events`). Not drawn: arrows into the shared domains (`identity` is used by 21 domains; `notifications` is used by 17 domains; `fx` is used by 9 domains; every domain uses `platform`), `platform`'s own wiring (`cmd/*`, `app`), and `privacy` deleting rows in every domain.
+Arrows: the source domain's Go packages import the target's packages (plain), write SQL into tables the target owns (`writes`), or emit outbox events that trigger the target's jobs (`events`). Not drawn: arrows into the shared domains (`identity` is used by 44 domains; `notifications` is used by 36 domains; `fx` is used by 23 domains; every domain uses `platform`), `platform`'s own wiring (`cmd/*`, `app`), and `privacy` deleting rows in every domain.
 
 <!-- END GENERATED: knowledge graph overview -->
 
@@ -263,29 +345,52 @@ Arrows: the source domain's Go packages import the target's packages (plain), wr
 
 | Domain | Backend packages | Ops | Tables | Jobs | Web features | Mobile features | Requirements (status counts) |
 |---|---|---|---|---|---|---|---|
-| **Admin & cost** (`admin`) | `admin` | 4 | 0 | 0 | admin | – | 7: T3 I2 P2 |
-| **Dashboard, analytics & reports** (`analytics`) | `analytics`, `reports`, `reports/render` | 26 | 3 | 2 | analytics, dashboard, reports | analytics, dashboard, reports | 25: V8 T17 |
-| **Budgets** (`budgets`) | `budgets`, `domain/budgetcalc`, `domain/period` | 15 | 5 | 1 | budgets | budgets | 11: V2 T7 I2 |
+| **Admin & cost** (`admin`) | `admin` | 5 | 0 | 0 | admin | – | 7: T4 I2 P1 |
+| **Dashboard, analytics & reports** (`analytics`) | `analytics`, `reports`, `reports/render` | 26 | 5 | 3 | analytics, dashboard, reports | analytics, dashboard, reports | 25: V8 T17 |
+| **Automation Rules (when a transaction looks like this, do that)** (`automation`) | `automation`, `domain/automation` | 18 | 7 | 2 | automation | automation | 7: T7 |
+| **Budgets** (`budgets`) | `budgets`, `domain/budgetcalc`, `domain/period` | 15 | 5 | 1 | budgets | budgets | 11: V4 T7 |
+| **Credit Card Manager (billing cycles, statements, utilization, card EMIs)** (`cards`) | `cards`, `domain/cardcycle` | 15 | 6 | 1 | credit-cards | credit_cards | 8: V1 T7 |
+| **Cash Drawer (cash counts and envelopes)** (`cashdrawer`) | `cashdrawer`, `domain/cashcount` | 21 | 8 | 2 | cash-drawer | cash_drawer | 6: V4 T2 |
 | **Challenges** (`challenges`) | `challenges` | 10 | 3 | 2 | challenges | challenges | 3: V1 T2 |
-| **Communities** (`communities`) | `communities` | 34 | 9 | 4 | communities | communities | 5: V3 T2 |
+| **Reimbursement Claims (work expenses claimed back)** (`claims`) | `claims`, `domain/claimcalc` | 24 | 9 | 1 | claims | claims | 8: T8 |
+| **Communities** (`communities`) | `communities` | 34 | 10 | 4 | communities | communities | 5: V3 T2 |
+| **Cash-flow Forecast & Safe to Spend (daily projected balances, low days, safe to spend, planned items, what-if)** (`forecast`) | `domain/cashflow`, `forecast` | 13 | 5 | 1 | forecast | forecast | 20: T20 |
 | **Multi-currency** (`fx`) | `domain/currency`, `fx` | 4 | 1 | 1 | fx | fx | 7: V4 T3 |
-| **Goals & savings** (`goals`) | `goals` | 18 | 4 | 3 | goals | goals | 9: V6 T2 P1 |
-| **Groups, splits & settlements** (`groups`) | `domain/settlement`, `domain/split`, `groups` | 56 | 14 | 5 | group-money, groups | group_money, groups | 22: V10 T11 I1 |
-| **Identity, auth & profile** (`identity`) | `auth`, `platform/identity`, `store/db`, `users` | 25 | 12 | 4 | account, auth, onboarding, settings | auth, onboarding, settings | 21: V5 T14 I1 N1 |
-| **Imports & reconciliation** (`imports`) | `domain/reconcile`, `domain/statement`, `imports`, `reconciliation` | 17 | 5 | 4 | imports, reconciliation | imports, reconciliation | 12: V4 T7 P1 |
-| **Insights & AI** (`insights`) | `ai`, `ai/llm`, `insights` | 19 | 6 | 2 | insights | insights | 22: V4 T13 I1 P4 |
+| **Shagun & Gift Register (gifts given and received)** (`giftregister`) | `domain/giftcalc`, `giftregister` | 42 | 9 | 4 | gift-register | gift_register | 7: T7 |
+| **Goals & savings** (`goals`) | `goals` | 18 | 4 | 3 | goals | goals | 9: V7 T2 |
+| **Groups, splits & settlements** (`groups`) | `domain/settlement`, `domain/split`, `groups` | 56 | 15 | 5 | group-money, groups | group_money, groups | 22: V10 T11 I1 |
+| **Money Health Check (eight measures with formulas, bands, thresholds, monthly and on-demand snapshots)** (`healthcheck`) | `domain/healthcalc`, `healthcheck` | 8 | 5 | 1 | health-check | health_check | 28: T28 |
+| **Identity, auth & profile** (`identity`) | `auth`, `auth/oidctest`, `auth/passkeytest`, `platform/identity`, `store/db`, `users` | 38 | 16 | 4 | account, auth, onboarding, settings | auth, onboarding, settings | 21: V5 T15 I1 |
+| **Imports & reconciliation** (`imports`) | `domain/reconcile`, `domain/statement`, `domain/statement/pdfgen`, `imports`, `reconciliation` | 17 | 7 | 5 | imports, reconciliation | imports, reconciliation | 12: V4 T8 |
+| **Insights & AI** (`insights`) | `ai`, `ai/llm`, `insights` | 19 | 6 | 2 | insights | insights | 22: V5 T13 I1 P3 |
+| **Insurance Tracker (policies, premium schedule, renewals, cover on record, claims log)** (`insurance`) | `domain/inscalc`, `insurance` | 24 | 7 | 1 | insurance | insurance | 22: T22 |
 | **Integrations** (`integrations`) | `integrations` | 7 | 3 | 3 | integrations | integrations | 11: V3 T7 B1 |
-| **Accounts, transactions & categories** (`ledger`) | `categories`, `domain/ledger`, `finance` | 66 | 14 | 0 | accounts, categories, payment-methods, transactions | accounts, labels, payment_methods, transactions | 53: V18 T31 I4 |
+| **Investments & Net Worth (holdings, deposit maths, XIRR, net-worth timeline)** (`investments`) | `domain/invcalc`, `investments` | 20 | 6 | 2 | investments | investments | 9: V1 T8 |
+| **Kitty (group pool)** (`kitty`) | `domain/kitty`, `kitty` | 34 | 17 | 2 | kitty | kitty | 7: V4 T3 |
+| **Accounts, transactions & categories** (`ledger`) | `categories`, `domain/ledger`, `domain/transfer`, `finance` | 71 | 15 | 0 | accounts, categories, payment-methods, transactions | accounts, labels, payment_methods, transactions | 53: V22 T31 |
+| **Lend & Borrow (IOUs for money and things)** (`lendborrow`) | `domain/iou`, `lendborrow` | 39 | 9 | 2 | lend-borrow | lend_borrow | 8: V2 T6 |
+| **Loans & EMI Planner (amortization, EMI tracking, debt-free plan)** (`loans`) | `domain/loancalc`, `loans` | 24 | 8 | 1 | loans | loans | 9: V1 T8 |
 | **Moderation** (`moderation`) | `moderation` | 16 | 3 | 3 | moderation | moderation | 4: T3 B1 |
+| **Money Map & Trusted Contact (financial map, release rules)** (`moneymap`) | `domain/moneymap`, `moneymap` | 28 | 6 | 5 | money-map | money_map | 7: V1 T6 |
 | **Notifications** (`notifications`) | `notifications`, `platform/email` | 11 | 4 | 3 | notifications | notifications | 8: V2 T6 |
+| **Things I Own (warranty, service, cost of ownership)** (`ownership`) | `domain/owned`, `ownership` | 35 | 14 | 1 | things-i-own | things_i_own | 7: V2 T5 |
 | **Recurring, bills & calendar** (`planning`) | `domain/recurrence`, `recurring` | 22 | 3 | 1 | planning | bills, calendar, recurring | 11: V6 T5 |
-| **Platform & cross-cutting** (`platform`) | 28 (cmd/*, platform/*, store, testutil, …) | 3 | 6 | 1 | _app, _shared, marketing | _app, _core | 145: V30 T75 I34 P4 N1 B1 |
-| **Privacy & fair use** (`privacy`) | `fairuse`, `privacy` | 10 | 2 | 3 | privacy | privacy | 6: T2 I1 P1 B2 |
-| **Receipts & files** (`receipts`) | `files`, `platform/storage`, `receipts` | 18 | 5 | 3 | receipts | receipts | 16: V3 T11 I1 P1 |
-| **Search** (`search`) | `search` | 3 | 1 | 0 | search | search | 3: T3 |
-| **Friends & social graph** (`social`) | `social` | 13 | 4 | 1 | social | people, social | 5: V1 T3 P1 |
+| **Platform & cross-cutting** (`platform`) | 30 (cmd/*, platform/*, store, testutil, …) | 3 | 6 | 1 | _app, _shared, marketing | _app, _core | 144: V38 T76 I29 P1 |
+| **My Price Book (prices paid, personal inflation, fuel mileage)** (`pricebook`) | `domain/pricecalc`, `pricebook` | 22 | 7 | 0 | price-book | price_book | 6: V1 T5 |
+| **Privacy & fair use** (`privacy`) | `fairuse`, `privacy` | 10 | 4 | 3 | privacy | privacy | 6: T2 I1 P1 B2 |
+| **Product analytics** (`productanalytics`) | `productanalytics` | 1 | 1 | 0 | – | – | 1: V1 |
+| **Quick Add (transaction templates, pinned favourites, one-tap use, suggestions)** (`quickadd`) | `quickadd` | 12 | 3 | 0 | quick-add | quick_add | 13: T13 |
+| **Receipts & files** (`receipts`) | `files`, `platform/filescan`, `platform/filescan/clamdtest`, `platform/storage`, `receipts` | 19 | 6 | 5 | receipts | receipts | 16: V4 T11 I1 |
+| **Search** (`search`) | `search` | 3 | 2 | 1 | search | search | 3: T3 |
+| **Shopping Lists (Price Book estimates, shared with friends or a group, ticks, one recorded purchase)** (`shopping`) | `shopping` | 19 | 4 | 2 | shopping | shopping | 19: T18 |
+| **Friends & social graph** (`social`) | `domain/contact`, `social` | 15 | 5 | 1 | social | people, social | 5: V1 T4 |
+| **Import from Splitwise (group CSV history with exact balances)** (`splitwise`) | `domain/splitwise`, `splitwiseimport` | 7 | 1 | 0 | splitwise-import | splitwise_import | 9: V3 T6 |
 | **Subscriptions** (`subscriptions`) | `domain/subdetect`, `subscriptions` | 19 | 4 | 3 | subscriptions | subscriptions | 8: V6 T1 B1 |
 | **Help & support** (`support`) | `support` | 8 | 2 | 2 | support | support | 1: P1 |
+| **Tax Saver Tracker (India) (deductions per FY against limits, proofs, rent receipts)** (`taxsaver`) | `domain/taxcalc`, `taxsaver` | 20 | 7 | 1 | tax-saver | tax_saver | 8: V2 T6 |
+| **Think Twice (cooling-off wishlist)** (`thinktwice`) | `domain/wishlist`, `thinktwice` | 29 | 7 | 4 | think-twice | think_twice | 7: V2 T5 |
+| **Weekly Review (live tasks linking to their screens and filters, the week in numbers, streak, reminder)** (`weeklyreview`) | `domain/reviewcalc`, `weeklyreview` | 10 | 3 | 1 | weekly-review | weekly_review | 32: T32 |
+| **Year in Review (deterministic monthly and yearly recap with a privacy-safe share card)** (`yearreview`) | `domain/recap`, `yearreview` | 3 | 2 | 1 | year-in-review | year_in_review | 9: V5 T4 |
 
 Status letters: V verified, T tested, I implemented, P in progress, N not started, B blocked. Ops are counted by contract tag, tables by owning package (the one that inserts most, then updates, reads), jobs by the package that handles them, requirements by ID prefix.
 
@@ -311,16 +416,22 @@ to the flow itself. Journey 22 (AI question) is marked `deferred`.
 | Domain | Flow | Status | Steps | Ops | Tables | Jobs | Notifications | Verified by tests |
 |---|---|---|---|---|---|---|---|---|
 | admin | `feature-3.30` §3.30 Admin and staff tools | implemented | 4 | 1 | 9 | 1 | 0 | 0 |
-| analytics | `feature-3.12` §3.12 Analytics, reports and exports | implemented | 5 | 23 | 5 | 3 | 0 | 0 |
-| analytics | `feature-3.3` §3.3 Dashboard | implemented | 5 | 4 | 9 | 0 | 0 | 0 |
+| analytics | `feature-3.12` §3.12 Analytics, reports and exports | implemented | 5 | 23 | 5 | 4 | 0 | 0 |
+| analytics | `feature-3.3` §3.3 Dashboard | implemented | 5 | 4 | 9 | 1 | 0 | 0 |
+| automation | `feature-3.41` §3.41 Automation Rules | implemented | 7 | 12 | 7 | 2 | 0 | 0 |
 | budgets | `feature-3.7` §3.7 Budgets and alerts | implemented | 7 | 15 | 5 | 2 | 1 | 0 |
 | budgets | `journey-08` Journey 8: Budget and threshold alert | implemented | 4 | 6 | 6 | 2 | 1 | 3 |
+| cards | `feature-3.44` §3.44 Credit Card Manager | implemented | 8 | 15 | 6 | 1 | 0 | 0 |
+| cashdrawer | `feature-3.35` §3.35 Cash Drawer: count cash, resolve the gap, envelopes | implemented | 5 | 10 | 8 | 2 | 0 | 0 |
 | challenges | `feature-3.20` §3.20 Challenges | implemented | 5 | 9 | 3 | 2 | 0 | 0 |
 | challenges | `journey-21` Journey 21: Join a challenge with opt-in progress | implemented | 3 | 5 | 2 | 2 | 2 | 2 |
-| communities | `feature-3.19` §3.19 Communities, posts and comments | implemented | 6 | 28 | 9 | 4 | 0 | 0 |
+| claims | `feature-3.43` §3.43 Reimbursement Claims: work expenses claimed back | implemented | 7 | 17 | 11 | 1 | 0 | 0 |
+| communities | `feature-3.19` §3.19 Communities, posts and comments | implemented | 7 | 29 | 11 | 5 | 0 | 0 |
 | communities | `journey-19` Journey 19: Public and private community | implemented | 4 | 9 | 3 | 2 | 3 | 2 |
 | communities | `journey-20` Journey 20: Post and comment | implemented | 2 | 3 | 2 | 2 | 2 | 2 |
+| forecast | `feature-3.49` §3.49 Cash-flow Forecast & Safe to Spend | implemented | 8 | 10 | 1 | 1 | 0 | 0 |
 | fx | `feature-3.24` §3.24 Exchange rates and multi-currency | implemented | 5 | 4 | 5 | 1 | 0 | 0 |
+| giftregister | `feature-3.37` §3.37 Shagun & Gift Register | implemented | 9 | 12 | 10 | 4 | 0 | 0 |
 | goals | `feature-3.15` §3.15 Goals | implemented | 7 | 13 | 4 | 3 | 0 | 0 |
 | goals | `journey-13` Journey 13: Create a goal and contribute | implemented | 3 | 4 | 3 | 1 | 1 | 3 |
 | groups | `feature-3.17` §3.17 Groups | implemented | 8 | 18 | 6 | 3 | 0 | 0 |
@@ -331,41 +442,58 @@ to the flow itself. Journey 22 (AI question) is marked `deferred`.
 | groups | `journey-17` Journey 17: Confirm a settlement | implemented | 2 | 4 | 1 | 1 | 2 | 2 |
 | groups | `journey-18` Journey 18: Household budget | implemented | 3 | 4 | 5 | 1 | 0 | 3 |
 | groups | `journey-26` Journey 26: Removed group member is denied | implemented | 2 | 3 | 2 | 1 | 1 | 3 |
-| identity | `feature-3.1` §3.1 Sign-in and account security | implemented | 7 | 20 | 11 | 5 | 0 | 0 |
+| healthcheck | `feature-3.53` §3.53 Money Health Check | implemented | 6 | 7 | 5 | 1 | 0 | 0 |
+| identity | `feature-3.1` §3.1 Sign-in and account security | implemented | 9 | 33 | 15 | 5 | 0 | 0 |
 | identity | `feature-3.2` §3.2 Onboarding | implemented | 4 | 6 | 5 | 0 | 0 | 0 |
 | identity | `feature-3.26` §3.26 Profile and preferences | implemented | 4 | 5 | 3 | 0 | 0 | 0 |
 | identity | `journey-01` Journey 1: Register and verify | implemented | 3 | 4 | 7 | 1 | 0 | 4 |
 | identity | `journey-02` Journey 2: Onboard without a bank connection | implemented | 3 | 7 | 7 | 0 | 0 | 2 |
-| imports | `feature-3.11` §3.11 Statement imports and reconciliation | implemented | 7 | 17 | 7 | 4 | 0 | 0 |
+| imports | `feature-3.11` §3.11 Statement imports and reconciliation | implemented | 7 | 17 | 7 | 5 | 0 | 0 |
 | imports | `journey-12` Journey 12: Import and reconcile a statement | implemented | 5 | 14 | 8 | 4 | 1 | 4 |
 | insights | `feature-3.13` §3.13 AI assistant (deferred) | deferred | 4 | 13 | 3 | 0 | 0 | 0 |
 | insights | `feature-3.14` §3.14 Insights | implemented | 5 | 7 | 3 | 2 | 1 | 0 |
 | insights | `journey-22` Journey 22: Ask a grounded AI question | deferred | 1 | 2 | 5 | 0 | 0 | 1 |
+| insurance | `feature-3.50` §3.50 Insurance Tracker | implemented | 10 | 18 | 9 | 1 | 0 | 0 |
 | integrations | `feature-3.23` §3.23 Integrations | implemented | 6 | 7 | 4 | 3 | 0 | 0 |
+| investments | `feature-3.45` §3.45 Investments & Net Worth | implemented | 6 | 8 | 1 | 2 | 0 | 0 |
+| kitty | `feature-3.36` §3.36 Kitty: group pool | implemented | 7 | 5 | 17 | 2 | 0 | 0 |
 | ledger | `feature-3.4` §3.4 Accounts, balances and payment methods | implemented | 6 | 14 | 4 | 0 | 0 | 0 |
-| ledger | `feature-3.5` §3.5 Transactions | implemented | 10 | 22 | 7 | 1 | 0 | 0 |
+| ledger | `feature-3.5` §3.5 Transactions | implemented | 10 | 27 | 9 | 2 | 0 | 0 |
 | ledger | `feature-3.6` §3.6 Categories, merchants, tags and rules | implemented | 5 | 28 | 6 | 0 | 0 | 0 |
 | ledger | `journey-03` Journey 3: Create an account | implemented | 2 | 4 | 3 | 1 | 0 | 3 |
 | ledger | `journey-04` Journey 4: Add income and expense | implemented | 2 | 3 | 4 | 1 | 0 | 3 |
 | ledger | `journey-05` Journey 5: Edit and delete a transaction | implemented | 3 | 5 | 3 | 1 | 0 | 2 |
 | ledger | `journey-06` Journey 6: Transfer between accounts | implemented | 2 | 4 | 3 | 1 | 0 | 2 |
 | ledger | `journey-07` Journey 7: Refund an expense | implemented | 1 | 1 | 2 | 1 | 0 | 2 |
+| lendborrow | `feature-3.33` §3.33 Lend & Borrow | implemented | 7 | 6 | 9 | 2 | 0 | 0 |
+| loans | `feature-3.42` §3.42 Loans & EMI Planner | implemented | 8 | 19 | 8 | 1 | 0 | 0 |
 | moderation | `feature-3.21` §3.21 Moderation and appeals | implemented | 6 | 16 | 3 | 3 | 0 | 0 |
-| notifications | `feature-3.22` §3.22 Notifications | implemented | 7 | 12 | 5 | 3 | 0 | 0 |
+| moneymap | `feature-3.40` §3.40 Money Map & Trusted Contact | implemented | 7 | 13 | 6 | 5 | 0 | 0 |
+| notifications | `feature-3.22` §3.22 Notifications | implemented | 8 | 12 | 5 | 3 | 1 | 0 |
+| ownership | `feature-3.38` §3.38 Things I Own: warranty, service and cost of ownership | implemented | 9 | 8 | 13 | 1 | 0 | 0 |
 | planning | `feature-3.8` §3.8 Recurring rules, bills and the calendar | implemented | 6 | 22 | 4 | 1 | 0 | 0 |
 | planning | `journey-09` Journey 9: Recurring bill | implemented | 4 | 4 | 6 | 3 | 2 | 2 |
 | platform | `journey-25` Journey 25: Cross-user access is denied | implemented | 1 | 3 | 2 | 0 | 0 | 3 |
+| pricebook | `feature-3.39` §3.39 My Price Book: prices paid and personal inflation | implemented | 6 | 10 | 7 | 1 | 0 | 0 |
 | privacy | `feature-3.28` §3.28 Privacy: consents, export, deletion and deactivation | implemented | 4 | 11 | 5 | 4 | 2 | 0 |
 | privacy | `feature-3.29` §3.29 Fair-use limits | implemented | 2 | 2 | 1 | 0 | 0 | 0 |
 | privacy | `journey-23` Journey 23: Export my data | implemented | 3 | 5 | 3 | 2 | 1 | 2 |
 | privacy | `journey-24` Journey 24: Request account deletion | implemented | 3 | 4 | 2 | 3 | 1 | 2 |
+| productanalytics | `feature-3.31` §3.31 Product analytics | implemented | 5 | 2 | 2 | 1 | 0 | 0 |
+| quickadd | `feature-3.51` §3.51 Quick Add | implemented | 6 | 16 | 0 | 0 | 0 | 0 |
 | receipts | `feature-3.10` §3.10 Receipts | implemented | 7 | 11 | 6 | 2 | 0 | 0 |
 | receipts | `journey-11` Journey 11: Upload and review a receipt | implemented | 4 | 9 | 7 | 1 | 1 | 2 |
-| search | `feature-3.25` §3.25 Search | implemented | 3 | 3 | 1 | 0 | 0 | 0 |
-| social | `feature-3.16` §3.16 Friends and social | implemented | 4 | 11 | 5 | 1 | 0 | 0 |
+| search | `feature-3.25` §3.25 Search | implemented | 3 | 3 | 1 | 1 | 0 | 0 |
+| shopping | `feature-3.52` §3.52 Shopping Lists | implemented | 7 | 15 | 4 | 2 | 0 | 0 |
+| social | `feature-3.16` §3.16 Friends and social | implemented | 5 | 13 | 6 | 1 | 0 | 0 |
+| splitwise | `feature-3.46` §3.46 Import from Splitwise | implemented | 4 | 7 | 2 | 1 | 0 | 0 |
 | subscriptions | `feature-3.9` §3.9 Subscriptions and detection | implemented | 6 | 14 | 4 | 3 | 0 | 0 |
 | subscriptions | `journey-10` Journey 10: Subscription reminder | implemented | 3 | 3 | 3 | 2 | 2 | 3 |
 | support | `feature-3.27` §3.27 Help and support | implemented | 6 | 9 | 2 | 2 | 0 | 0 |
+| taxsaver | `feature-3.47` §3.47 Tax Saver Tracker (India) | implemented | 5 | 15 | 7 | 1 | 0 | 0 |
+| thinktwice | `feature-3.34` §3.34 Think Twice: cooling-off wishlist | implemented | 10 | 20 | 7 | 4 | 0 | 0 |
+| weeklyreview | `feature-3.54` §3.54 Weekly Review | implemented | 6 | 9 | 0 | 1 | 0 | 0 |
+| yearreview | `feature-3.48` §3.48 Year in Review | implemented | 3 | 3 | 2 | 1 | 0 | 0 |
 
 Journeys (`journey-NN`, spec §14) are curated in `scripts/docs/kg_curated.json`; feature flows (`feature-3.N`) are read from the numbered steps of `docs/FEATURES.md` §3. Counts include the flow's own links (endpoint table, Data and Background work sections).
 
@@ -608,9 +736,9 @@ Answers at generation time (the same questions, computed by the generator):
 
 - Tables `pkg:budgets` touches (13): `budget_alerts`, `budget_allocations`, `budget_members`, `budget_period_snapshots`, `budgets`, `categories`, `group_expense_shares`, `group_expenses`, `group_members`, `groups`, `profiles`, `transactions`, `user_preferences`
   - of which it writes (5): `budget_alerts`, `budget_allocations`, `budget_members`, `budget_period_snapshots`, `budgets`
-- Operations with no web or mobile caller: **16** of 424 (web calls 405, mobile calls 392, both 389). By tag: AI 12, Files 1, Insights 1, Integrations 1, Receipts 1
+- Operations with no web or mobile caller: **20** of 914 (web calls 889, mobile calls 876, both 871). By tag: AI 12, Files 1, Gift Register 1, Health check 1, Insights 1, Integrations 1, Receipts 1, Reimbursement Claims 2
 - Requirements of `feature:groups` not VERIFIED (12): `req:BAL-002` TESTED, `req:GRP-001` TESTED, `req:GRP-002` TESTED, `req:GRP-004` TESTED, `req:GRP-006` TESTED, `req:HH-001` TESTED, `req:HH-002` TESTED, `req:SETL-003` IMPLEMENTED, `req:SPLT-001` TESTED, `req:SPLT-004` TESTED, `req:SPLT-005` TESTED, `req:TRIP-001` TESTED
-- Operations with no backend API test: **0** of 424 (424 covered by `backend/tests/api`): 
+- Operations with no backend API test: **111** of 914 (803 covered by `backend/tests/api`): `automation-runs-list`, `claims-approve`, `claims-close`, `claims-payers-create`, `claims-payers-list`, `claims-submit`, `files-download-variant`, `forecast-get`, `gift-envelopes-get`, `gift-events-create`, `gift-events-list`, `gift-families-archive`, `gift-families-unarchive`, `gift-register-suggestion`, `gift-register-upcoming`, `gift-seasons-create`, `gift-seasons-delete`, `gift-seasons-get`, `gift-seasons-list`, `group-splitwise-imports-confirm`, `group-splitwise-imports-discard`, `health-check-settings-update`, `kitties-accept-holding`, `kitties-approve-treat`, `kitties-cancel`, `kitties-cash-counts-create`, `kitties-close`, `kitties-contributions-confirm`, `kitties-contributions-dispute`, `kitties-contributions-void`, `kitties-decline-holding`, `kitties-decline-treat`, `kitties-handovers-cancel`, `kitties-handovers-create`, `kitties-handovers-decline`, `kitties-holder-account`, `kitties-members-add`, `kitties-settlements-confirm`, `kitties-settlements-dispute`, `kitties-settlements-move`, `kitties-settlements-report`, `kitties-settlements-waive`, `kitties-start`, `kitties-start-spending`, `kitties-top-ups-create`, `kitties-top-ups-preview`, `kitties-update`, `lend-borrow-ious-decline`, `lend-borrow-ious-declined-transfer`, `lend-borrow-ious-forgive`, `lend-borrow-ious-keep-private`, `lend-borrow-ious-proposals-accept`, `lend-borrow-ious-proposals-create`, `lend-borrow-ious-proposals-reject`, `lend-borrow-ious-proposals-withdraw`, `lend-borrow-ious-remind`, `lend-borrow-ious-send`, `lend-borrow-items-proposals-create`, `lend-borrow-items-proposals-reject`, `lend-borrow-items-proposals-withdraw`, `lend-borrow-repayments-reject`, `owned-items-back`, `owned-items-claim-open`, `owned-items-coverage-add`, `owned-items-coverage-remove`, `owned-items-coverage-update`, `owned-items-document-add`, `owned-items-document-remove`, `owned-items-end`, `owned-items-repair`, `owned-items-schedule-add`, `owned-items-schedule-remove`, `owned-items-schedule-update`, `owned-items-service-add`, `owned-items-service-void`, `owned-items-usage-remove`, `quick-add-suggestions-dismiss`, `quick-add-templates-list`, `shopping-group-share`, `shopping-group-unshare`, `shopping-items-create`, `shopping-items-delete`, `shopping-items-tick`, `shopping-items-update`, `shopping-lists-archive`, `shopping-lists-create`, `shopping-lists-delete`, `shopping-lists-finish`, `shopping-lists-get`, `shopping-lists-list`, `shopping-lists-reopen`, `shopping-lists-restore`, `shopping-lists-start`, `shopping-lists-update`, `shopping-members-add`, `shopping-members-remove`, `shopping-suggestions`, `tax-saver-entries-get`, `tax-saver-proofs-detach`, `think-twice-reopen`, `think-twice-unlink`, `weekly-review-finish`, `weekly-review-get`, `weekly-review-history`, `weekly-review-history-get`, `weekly-review-note-update`, `weekly-review-settings-get`, `weekly-review-settings-update`, `weekly-review-summary`, `weekly-review-task-skip`, `weekly-review-task-unskip`
 - `event:transaction.created` is emitted by `pkg:finance` and triggers `job:budgets.evaluate` (handled in `pkg:budgets`; sends `notif:budget/budget_*`)
 - Policies protecting `table:transactions`: `policy:transactions.app_owner_all`, `policy:transactions.app_transactions_group_read`, `policy:transactions.worker_all`; they use `fn:montra.current_user_id`, `fn:montra.is_group_member`
 - `provider:appwrite` (needs_owner_credentials) is configured by `APPWRITE_API_KEY`, `APPWRITE_BUCKET_EXPORTS`, `APPWRITE_BUCKET_GROUP`, `APPWRITE_BUCKET_PRIVATE`, `APPWRITE_BUCKET_PUBLIC_MEDIA`, `APPWRITE_BUCKET_TEMP`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`, `APPWRITE_TIMEOUT`, `STORAGE_PROVIDER`
@@ -749,29 +877,29 @@ first rows; the requirement and FEATURES.md rows reflect those documents.
 
 | Check | Count | Items |
 |---|---|---|
-| Operations with no `httpx.Op` match | 0 | – |
+| Operations with no `httpx.Op` match | 2 | `gift-families-archive`, `gift-families-unarchive` |
 | Web API calls that match no contract operation | 0 | – |
 | Mobile `ApiEndpoints` uses that match no contract operation | 0 | – |
 | Mobile endpoints missing from the contract | 0 | – |
 | Web routes with no feature module | 0 | – |
 | `paths.ts` constants with no router entry | 0 | – |
 | Mobile routes whose screen class was not found | 0 | – |
-| Tables no Go SQL literal references | 0 | – |
+| Tables no Go SQL literal references | 1 | `gift_season_alerts` |
 | Routed events with no literal `outbox.Emit` (emitted with a computed type) | 2 | `group_expense.deleted`, `group_expense.updated` |
-| Emitted events with no `relay.On` route | 1 | `file.ready` |
+| Emitted events with no `relay.On` route | 8 | `cash_count.changed`, `gift_register.co_editor_invited`, `gift_register.invitation_answered`, `import.rows_changed`, `reconciliation.changed`, `think_twice.buddy_answered`, `think_twice.buddy_asked`, `think_twice.match_requested` |
 | Relay routes to unregistered jobs | 0 | – |
 | Jobs missing from docs/BACKGROUND_JOBS.md | 0 | – |
 | `outbox.Emit` calls with a non-constant type | 0 | – |
 | Requirement Location tokens with no node (kept in `props.location_unresolved`) | 9 | `BE:platform/pagination`, `M:ai`, `W:ai-assistant`, `testdata`, `tests`×5 |
-| Requirement Deps tokens with no node | 0 | – |
+| Requirement Deps tokens with no node | 27 | `HLTH-002: ACC`, `HLTH-002: ANA`, `HLTH-003: ANA`, `HLTH-015: ACC`, `HLTH-022: NOT`, `HLTH-023: RLS`, `HLTH-028: I18N`, `INS-008: FILE`, `INS-010: FILE`, `INS-013: CAL`, `INS-022: I18N`, `QADD-011: LIM`, `QADD-013: I18N`, `REV-011: LB`, `REV-012: CLM`, `REV-019: ANA`, `REV-020: IDEM`, `REV-023: PROF`, `REV-032: I18N`, `SHOP-002: PB`, `SHOP-003: PB`, `SHOP-006: PB`, `SHOP-010: PB`, `SHOP-013: GRPM`, `SHOP-013: PB`, `SHOP-015: LIM`, `SHOP-019: I18N` |
 | Duplicate requirement IDs (first row kept) | 0 | – |
 | Redirect routes whose target matches no route | 0 | – |
-| `METHOD /path` mentions in FEATURES.md flows that match no operation | 0 | – |
-| FEATURES.md flow steps with no resolvable reference (prose only) | 14 | `feature-3.10/01`, `feature-3.11/03`, `feature-3.13/04`, `feature-3.18/02`, `feature-3.2/04`, `feature-3.24/01`, `feature-3.24/05`, `feature-3.25/02`, `feature-3.26/04`, `feature-3.3/05`, `feature-3.30/01`, `feature-3.30/03`, `feature-3.30/04`, `feature-3.7/06` |
-| Routes in FEATURES.md Web/Mobile sections that match no route | 0 | – |
+| `METHOD /path` mentions in FEATURES.md flows that match no operation | 10 | `§3.37.7: POST …/invitations/{id}/accept|decline`, `§3.40.3: POST /money-map/trusted/{id}/accept|decline`, `§3.45.3: GET .../link-candidates`, `§3.45.3: GET .../sip-suggestions`, `§3.49.5: GET .../link-candidates`, `§3.50.3: GET .../premium-candidates?due_on=`, `§3.52.3: DELETE …/items/{itemId}?version=`, `§3.52.5: DELETE …/group`, `§3.52.5: DELETE …/members/{userId}`, `§3.52.6: POST …/finish` |
+| FEATURES.md flow steps with no resolvable reference (prose only) | 37 | `feature-3.10/01`, `feature-3.11/03`, `feature-3.13/04`, `feature-3.18/02`, `feature-3.2/04`, `feature-3.24/01`, `feature-3.24/05`, `feature-3.25/02`, `feature-3.26/04`, `feature-3.3/05`, `feature-3.30/01`, `feature-3.30/03`, `feature-3.30/04`, `feature-3.31/01`, `feature-3.31/02`, `feature-3.33/02`, `feature-3.36/03`, `feature-3.36/04`, `feature-3.36/05`, `feature-3.37/02`, `feature-3.37/09`, `feature-3.38/03`, `feature-3.38/07`, `feature-3.38/09`, `feature-3.39/06`, `feature-3.44/04`, `feature-3.45/06`, `feature-3.49/02`, `feature-3.49/08`, `feature-3.50/02`, `feature-3.50/04`, `feature-3.50/10`, `feature-3.52/05`, `feature-3.52/07`, `feature-3.53/02`, `feature-3.53/03`, `feature-3.7/06` |
+| Routes in FEATURES.md Web/Mobile sections that match no route | 2 | `§3.47 web: /edit`, `§3.52 web: /limits` |
 | `feature_area_domains` entries with no FEATURES.md section | 0 | – |
-| Backend test `c.Do` calls whose path could not be resolved | 32 | `TestCommunityInvitationNoticeAndInviterName: GET /users/{}`, `TestDashboardPlanningCardsAndWidgets: GET /users/{}`, `TestGroupConflictCodesLinksAndContract: GET /openapi.json`, `TestGroupExpensePagesFiltersAndForeignCurrency: GET /openapi.json`, `TestGroupRecurringOrdinaryMemberAddsOccurrence: GET /openapi.json`, `TestImportsReconciliationContractShapes: GET /openapi.json`, `TestReconciliationHistoryCountsAndAccountFields: GET /openapi.json`, `TestRound6ReadsLinksAndCodes: GET /users/{}`, `TestSubscriptionCodesCancellationDateAndChecklist: GET /openapi.json`, `TestSubscriptionsAndGoalsContractShapes: GET /openapi.json`, `backend/tests/api/budgets_test.go:TestBudgetAlertCursorPagingMatchesUnpagedList`, `backend/tests/api/budgets_test.go:TestBudgetForecastAlertFollowsTheClock`, `backend/tests/api/communities_test.go:TestChallengesOptInProgressAndLeaderboard`, `backend/tests/api/communities_test.go:TestCommunitiesMembershipPostsPollsAndSafety`, `backend/tests/api/coverage_notifications_test.go:TestNotificationCursorPagingMatchesUnpagedList`, `backend/tests/api/coverage_notifications_test.go:pageAll`, `backend/tests/api/coverage_planning_test.go:TestCoverageGoalsListAndAchieve`, `backend/tests/api/groups_fixes_test.go:TestGroupJoinApprovalPreviewAndInvitations`, `backend/tests/api/groups_fixes_test.go:TestGroupsMyNetAndPartialSettingsUpdate`, `backend/tests/api/groups_test.go:TestGroupMembershipInvitationsRolesAndIsolation`, `backend/tests/api/imports_recon_fixes_test.go:TestReconciliationHistoryCountsAndAccountFields`, `backend/tests/api/imports_recon_fixes_test.go:TestStatementLinesManualMatchAndExactUndo`, `backend/tests/api/imports_recon_fixes_test.go:pageOf`, `backend/tests/api/organize_test.go:orgNames`, `backend/tests/api/organize_test.go:orgPages`, `backend/tests/api/receipts_social_fixes_test.go:TestSocialExactSearchOptInListsAndCodes`, `backend/tests/api/round8_test.go:TestAnalyticsPaymentMethodDistribution`, `pmSlices: GET /analytics/payment-methods{}` |
+| Backend test `c.Do` calls whose path could not be resolved | 86 | `TestCommunityInvitationNoticeAndInviterName: GET /users/{}`, `TestDashboardPlanningCardsAndWidgets: GET /users/{}`, `TestErrorBodiesNeverLeakInternals: GET /no-such-thing`, `TestGroupConflictCodesLinksAndContract: GET /openapi.json`, `TestGroupExpensePagesFiltersAndForeignCurrency: GET /openapi.json`, `TestGroupRecurringOrdinaryMemberAddsOccurrence: GET /openapi.json`, `TestImportsReconciliationContractShapes: GET /openapi.json`, `TestKittyHolderReplacementAfterAccountDeletion: POST /test-hooks/think-twice/items/{}/end-wait`, `TestReconciliationHistoryCountsAndAccountFields: GET /openapi.json`, `TestReimbursementClaimsLifecycleAndNetSpending: GET /analytics/cash-flow{}`, `TestReimbursementClaimsLifecycleAndNetSpending: GET /analytics/cash-flow{}&reimbursements=gross`, `TestReimbursementClaimsLifecycleAndNetSpending: GET /analytics/cash-flow{}&reimbursements=net`, `TestReimbursementClaimsLifecycleAndNetSpending: GET /analytics/categories{}&reimbursements={}`, `TestReimbursementClaimsLifecycleAndNetSpending: GET /dashboard/summary{}&reimbursements={}`, `TestRound6ReadsLinksAndCodes: GET /users/{}`, `TestSubscriptionCodesCancellationDateAndChecklist: GET /openapi.json`, `TestSubscriptionsAndGoalsContractShapes: GET /openapi.json`, `TestThinkTwiceEndWaitTestHook: POST /test-hooks/think-twice/items/{}/end-wait`, `backend/tests/api/budgets_test.go:TestBudgetAlertCursorPagingMatchesUnpagedList`, `backend/tests/api/budgets_test.go:TestBudgetForecastAlertFollowsTheClock`, `backend/tests/api/communities_test.go:TestChallengesOptInProgressAndLeaderboard`, `backend/tests/api/communities_test.go:TestCommunitiesMembershipPostsPollsAndSafety`, `backend/tests/api/coverage_notifications_test.go:TestNotificationCursorPagingMatchesUnpagedList`, `backend/tests/api/coverage_notifications_test.go:pageAll`, `backend/tests/api/coverage_planning_test.go:TestCoverageGoalsListAndAchieve`, `backend/tests/api/gift_register_fixes_test.go:TestGiftRegisterVoidRestoreAndEdit`, `backend/tests/api/gift_register_test.go:TestGiftRegisterCoEditorPrivacyRemindersAndDeletion`, `backend/tests/api/gift_register_test.go:TestGiftRegisterEnvelopeCountingAndDeposit`, `backend/tests/api/gift_register_test.go:TestGiftRegisterReciprocitySuggestionAndMarkGiven`, `backend/tests/api/gift_register_test.go:grGet`, `backend/tests/api/gift_register_test.go:grPaced`, `backend/tests/api/gift_register_test.go:grPost`, `backend/tests/api/groups_fixes_test.go:TestGroupJoinApprovalPreviewAndInvitations`, `backend/tests/api/groups_fixes_test.go:TestGroupsMyNetAndPartialSettingsUpdate`, `backend/tests/api/groups_test.go:TestGroupMembershipInvitationsRolesAndIsolation`, `backend/tests/api/imports_recon_fixes_test.go:TestReconciliationHistoryCountsAndAccountFields`, `backend/tests/api/imports_recon_fixes_test.go:TestStatementLinesManualMatchAndExactUndo`, `backend/tests/api/imports_recon_fixes_test.go:pageOf`, `backend/tests/api/jobs_round10_test.go:TestPreviewJobRendersVariantsThroughUploadAndAccess`, `backend/tests/api/jobs_round10_test.go:r10Series`, `backend/tests/api/kitty_test.go:ktIdem`, `backend/tests/api/kitty_test.go:ktPost`, `backend/tests/api/kitty_test.go:ktV`, `backend/tests/api/lend_borrow_fixes_test.go:TestLendBorrowDeclinedLoanTransfer`, `backend/tests/api/lend_borrow_fixes_test.go:TestLendBorrowKittyPositionToGroupToIOU`, `backend/tests/api/lend_borrow_fixes_test.go:TestLendBorrowSharedBorrowedItemAndProposals`, `backend/tests/api/organize_test.go:orgNames`, `backend/tests/api/organize_test.go:orgPages`, `backend/tests/api/receipts_social_fixes_test.go:TestSocialExactSearchOptInListsAndCodes`, `backend/tests/api/round8_test.go:TestAnalyticsPaymentMethodDistribution`, `backend/tests/api/splitwise_import_review_test.go:TestSplitwiseImportUndoBlockedByEveryChange`, `backend/tests/api/think_twice_test.go:TestThinkTwiceBuddySeesOnlyTheSharedItem`, `backend/tests/api/think_twice_test.go:TestThinkTwiceDecisionScreenMatchesBudgetsAndCalendar`, `backend/tests/api/year_in_review_review_test.go:TestYearReviewHeavyUserTiming`, `backend/tests/api/year_in_review_review_test.go:TestYearReviewMixedCurrencyFeatureSources`, `fcGet: GET /forecast{}`, `hbAlerts: GET /budget-alerts{}`, `lbAct: POST /lend-borrow/ious/{}/{}`, `lbItemAct: POST /lend-borrow/items/{}/{}`, `pmSlices: GET /analytics/payment-methods{}`, `qaList: GET /quick-add/templates{}`, `rcPost: POST /claims/{}/{}`, `swAct: POST /groups/{}/splitwise-imports/{}/{}`, `ttAct: POST /think-twice/items/{}/{}` |
 | Test names in requirement rows with no test function | 1 | `ARCH-010: TestSeedIsDeterministicAndIdempotent` |
-| Notification types whose category has no web page | 0 | – |
+| Notification types whose category has no web page | 1 | `system/push.device_unregistered` |
 
 <!-- END GENERATED: knowledge graph gaps -->

@@ -53,7 +53,7 @@ function ReportItem({
   return (
     <li className="space-y-3 py-4 first:pt-0 last:pb-0">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="font-medium text-fg">
+        <h3 className="font-semibold text-fg">
           {t('moderation.reports.item', {
             target: t(targetLabel(report.target_type)),
             reason: t(reasonLabel(report.reason)),
@@ -73,14 +73,14 @@ function ReportItem({
           <figcaption className="text-sm font-medium text-fg-muted">
             {t('moderation.staff.reports.preview')}
           </figcaption>
-          <blockquote className="border-s-4 border-line ps-3 text-sm break-words whitespace-pre-line text-fg">
+          <blockquote className="rounded-lg bg-surface-muted px-4 py-3 text-sm break-words whitespace-pre-line text-fg">
             {report.preview}
           </blockquote>
         </figure>
       ) : null}
       {report.details ? (
         <p className="text-sm text-fg">
-          <span className="font-medium">{t('moderation.staff.reports.reporterNote')}</span>{' '}
+          <span className="font-semibold">{t('moderation.staff.reports.reporterNote')}</span>{' '}
           <span className="whitespace-pre-line">{report.details}</span>
         </p>
       ) : null}

@@ -38,7 +38,7 @@ export async function retryRateLimitedReads(context: BrowserContext): Promise<vo
 
 function isClosed(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
-  return /Test ended|has been closed|Target closed|context closed/i.test(message);
+  return /Test ended|has been closed|Target closed|context closed|context disposed/i.test(message);
 }
 
 /** Playwright's `test`, with rate-limited reads retried in every test's context. */

@@ -86,6 +86,8 @@ export function ReauthProvider({ children }: { children: ReactNode }) {
         <ReauthForm
           email={user.email}
           mfaEnabled={user.mfa_enabled}
+          hasPassword={user.has_password}
+          passkeyCount={user.passkey_count}
           onPendingChange={setBusy}
           onConfirmed={() => {
             close('confirmed');

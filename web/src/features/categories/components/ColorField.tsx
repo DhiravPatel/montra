@@ -44,7 +44,7 @@ export function ColorField({ value, onChange, saved, disabled = false }: ColorFi
   const current = value.toUpperCase();
   return (
     <fieldset className="space-y-2" aria-describedby={helpId} disabled={disabled}>
-      <legend className="mb-1.5 text-sm font-medium text-fg">{t('organize.color.label')}</legend>
+      <legend className="mb-1.5 text-sm font-semibold text-fg">{t('organize.color.label')}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const checked = option.value === current;

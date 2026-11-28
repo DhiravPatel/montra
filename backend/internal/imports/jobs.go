@@ -31,8 +31,21 @@ func enqueue(ctx context.Context, tx pgx.Tx, jobType string, uid, batchID uuid.U
 	return err
 }
 
+// enqueueParse queues the parse job; allowAI is the user's per-import
+// opt-in for the AI fallback of PDFs whose text cannot be read.
+func enqueueParse(ctx context.Context, tx pgx.Tx, uid, batchID uuid.UUID, allowAI bool) error {
+	payload := map[string]any{"batch_id": batchID}
+	if allowAI {
+		payload["allow_ai"] = true
+	}
+	_, _, err := jobs.Enqueue(ctx, tx, jobs.Spec{Type: JobParse, UserID: &uid, Payload: payload,
+		DedupeKey: fmt.Sprintf("%s:%s:", JobParse, batchID), Priority: 90, MaxAttempts: 5})
+	return err
+}
+
 type jobPayload struct {
 	BatchID uuid.UUID `json:"batch_id"`
+	AllowAI bool      `json:"allow_ai,omitempty"` // parse only: AI fallback for an unreadable PDF
 }
 
 // RegisterJobs registers the import pipeline jobs.
@@ -46,7 +59,13 @@ func (s *Service) RegisterJobs(reg *jobs.Registry) {
 			return fn(ctx, p.BatchID)
 		}
 	}
-	reg.Register(JobParse, handler(s.parse), jobs.WithTimeout(3*time.Minute), jobs.WithConcurrency(2))
+	reg.Register(JobParse, func(ctx context.Context, j jobs.Job) error {
+		var p jobPayload
+		if err := j.Decode(&p); err != nil {
+			return jobs.Permanent(err)
+		}
+		return s.parse(ctx, p.BatchID, p.AllowAI)
+	}, jobs.WithTimeout(3*time.Minute), jobs.WithConcurrency(2))
 	reg.Register(JobNormalize, handler(s.normalize), jobs.WithTimeout(3*time.Minute), jobs.WithConcurrency(2))
 	reg.Register(JobProcess, handler(s.process), jobs.WithTimeout(15*time.Minute), jobs.WithConcurrency(2))
 	reg.Register(JobRollback, handler(s.rollback), jobs.WithTimeout(15*time.Minute), jobs.WithConcurrency(1))
@@ -61,8 +80,10 @@ func (s *Service) failBatch(ctx context.Context, id uuid.UUID, code, msg string)
 }
 
 // parse reads the stored file, parses it under resource limits, stores raw
-// rows and applies the suggested mapping when it is complete.
-func (s *Service) parse(ctx context.Context, id uuid.UUID) error {
+// rows and applies the suggested mapping when it is complete. PDFs are
+// read from their text layer; allowAI lets the AI reader take over only
+// when that fails and the user has AI on with the consent.
+func (s *Service) parse(ctx context.Context, id uuid.UUID, allowAI bool) error {
 	var b *batchRow
 	var data []byte
 	err := s.DB.WithSystemTx(ctx, func(tx pgx.Tx) error {
@@ -96,10 +117,19 @@ func (s *Service) parse(ctx context.Context, id uuid.UUID) error {
 	if b.SourceFormat != nil {
 		format = *b.SourceFormat
 	}
-	var t *statement.Table
-	var perr error
-	if format == "pdf" {
-		// Re-checked at processing time: consent may have been withdrawn.
+	t, perr := statement.Parse(data, format, statement.DefaultLimits)
+	if perr == nil {
+		return s.storeParsed(ctx, id, b, t, nil)
+	}
+	code, msg := "malformed", "The file could not be read."
+	var se *statement.Error
+	if errors.As(perr, &se) {
+		code, msg = se.Code, se.Message
+	}
+	if format == "pdf" && allowAI && aiFallbackCodes[code] {
+		// The text layer could not be read and the user asked for the AI
+		// fallback: allowed only with AI on and the consent, re-checked now
+		// (it may have been withdrawn since the import was created).
 		allowed := false
 		if s.PDF != nil && s.PDF.Configured() {
 			if err := s.DB.WithSystemTx(ctx, func(tx pgx.Tx) error {
@@ -111,25 +141,21 @@ func (s *Service) parse(ctx context.Context, id uuid.UUID) error {
 			}
 		}
 		if !allowed {
-			return s.failBatch(ctx, id, "pdf_needs_ai", "AI reading of PDF statements is off, so this PDF was not read. Nothing left Montra.")
+			return s.failBatch(ctx, id, "pdf_needs_ai", msg+" AI reading was requested but AI is off (Settings → AI) or not available here, so nothing left Montra.")
 		}
 		t, perr = s.PDF.ReadStatement(identity.With(ctx, identity.Principal{UserID: b.userID}), data)
 		if perr != nil {
-			return s.failBatch(ctx, id, "pdf_unreadable", "This PDF could not be read reliably. Export CSV, XLSX or OFX from your bank instead.")
+			return s.failBatch(ctx, id, "pdf_unreadable", "This PDF could not be read reliably, by its text or by AI. Export CSV, XLSX or OFX from your bank instead.")
 		}
 		return s.storeParsed(ctx, id, b, t, []statement.Note{{Code: NotePDFReadByAI,
-			Text: "Read by AI from a PDF: check every row, date and amount before confirming."}})
+			Text: "Read by AI from a PDF (its text layer could not be read): check every row, date and amount before confirming."}})
 	}
-	t, perr = statement.Parse(data, format, statement.DefaultLimits)
-	if perr != nil {
-		var se *statement.Error
-		if errors.As(perr, &se) {
-			return s.failBatch(ctx, id, se.Code, se.Message)
-		}
-		return s.failBatch(ctx, id, "malformed", "The file could not be read.")
-	}
-	return s.storeParsed(ctx, id, b, t, nil)
+	return s.failBatch(ctx, id, code, msg)
 }
+
+// aiFallbackCodes are the text-layer failures the AI reader may take over
+// from; encrypted, oversized or too long PDFs are never sent anywhere.
+var aiFallbackCodes = map[string]bool{"pdf_no_text_layer": true, "pdf_table_not_found": true, "malformed": true, "empty": true}
 
 // NotePDFReadByAI is the mapping note code of statements read from a PDF.
 const NotePDFReadByAI = "pdf_read_by_ai"
@@ -272,6 +298,8 @@ func (s *Service) process(ctx context.Context, id uuid.UUID) error {
 	}); err != nil || b == nil {
 		return err
 	}
+	// Automation Rules read the records they refer to once per import.
+	ctx = finance.AutomationBatch(ctx)
 	cancelled := false
 	for !cancelled {
 		var ids []uuid.UUID
@@ -499,7 +527,7 @@ func (s *Service) finish(ctx context.Context, b *batchRow, cancelled bool) error
 				return err
 			}
 		}
-		return nil
+		return rowsChanged(ctx, tx, b)
 	})
 }
 
@@ -576,6 +604,9 @@ func (s *Service) rollback(ctx context.Context, id uuid.UUID) error {
 		}
 		if _, err := tx.Exec(ctx, `update import_batches set status = 'cancelled', cancelled_at = now(), error_code = 'rolled_back',
 			error_message = $2, error_params = $3::jsonb where id = $1`, id, msg, pj); err != nil {
+			return err
+		}
+		if err := rowsChanged(ctx, tx, b); err != nil {
 			return err
 		}
 		uid := b.userID

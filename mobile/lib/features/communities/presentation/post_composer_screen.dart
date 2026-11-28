@@ -8,6 +8,10 @@ import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
+import 'package:montra_mobile/core/files/file_policy.dart';
+import 'package:montra_mobile/core/files/file_source.dart';
+import 'package:montra_mobile/core/files/file_uploader.dart';
+import 'package:montra_mobile/core/files/file_widgets.dart';
 import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
@@ -17,16 +21,21 @@ import 'package:montra_mobile/core/widgets/selector_field.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/features/communities/application/communities_providers.dart';
+import 'package:montra_mobile/features/communities/application/community_media.dart';
 import 'package:montra_mobile/features/communities/data/communities_api.dart';
 import 'package:montra_mobile/features/communities/domain/community_display.dart';
 import 'package:montra_mobile/features/communities/presentation/community_form_errors.dart';
+import 'package:montra_mobile/features/communities/presentation/post_image_editor.dart';
 
 /// Most options a poll offers in this app.
 const int maxPollOptions = 10;
 
 /// Writes a post in a community (discussion, question, resource link or
 /// poll), or edits the user's own post. Text is plain; resource links must
-/// be `https`. Daily caps and field problems come back from the server and
+/// be `https`. Up to four images can be added (uploaded right away as
+/// `community_media`, scaled down and stripped of their location first),
+/// reordered, described with alt text and removed; posting waits for the
+/// uploads. Daily caps and field problems come back from the server and
 /// are explained in the user's language.
 class PostComposerScreen extends ConsumerWidget {
   /// A new post in community [communityRef], or an edit of [postId].
@@ -117,8 +126,19 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
   bool _multiple = false;
   String? _closesOn;
   ServerFormErrors _errors = ServerFormErrors.none;
+  late final PostImagesController _images = PostImagesController(
+    uploader: ref.read(fileUploaderProvider),
+    api: ref.read(communitiesApiProvider),
+    initial: widget.original?.images ?? const <CommunityPostImageDto>[],
+  )..addListener(_imagesChanged);
 
   bool get _editing => widget.original != null;
+
+  void _imagesChanged() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
 
   static const Map<String, String> _fields = <String, String>{
     'title': 'title',
@@ -127,10 +147,15 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
     'poll': 'poll',
     'label': 'label',
     'kind': 'kind',
+    // Image problems are shown on the images (PostImagesController).
+    'images': 'images',
   };
 
   @override
   void dispose() {
+    _images
+      ..removeListener(_imagesChanged)
+      ..dispose();
     _title.dispose();
     _body.dispose();
     _link.dispose();
@@ -148,12 +173,18 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
     final bool poll = _kind == 'poll';
     final bool resource = _kind == 'resource';
     final String? closes = _closesOn;
+    final List<CommunityPostImageInput> images = _images.inputs;
     return CommunityPostInput(
       title: _title.text.trim(),
       body: _editing ? _body.text.trim() : _text(_body),
       kind: CommunityPostInputKind.fromJson(_kind),
       label: CommunityPostInputLabel.fromJson(_label),
       linkUrl: resource ? _text(_link) : null,
+      // On edit, leaving `images` out keeps the post's images; a list
+      // replaces them (`[]` removes them all).
+      images: _editing
+          ? (_images.changed ? images : null)
+          : (images.isEmpty ? null : images),
       poll: poll && !_editing
           ? CommunityPollInput(
               question: _question.text.trim(),
@@ -174,11 +205,62 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
     return d == null ? null : DateTime(d.year, d.month, d.day, 23, 59).toUtc();
   }
 
+  /// Asks where to take photos from and adds as many as fit.
+  Future<void> _addImages() async {
+    final AppLocalizations l10n = context.l10n;
+    final int room = _images.room;
+    if (room <= 0) {
+      showSnack(context, l10n.postImagesLimitReached(maxPostImages));
+      return;
+    }
+    final FileOrigin? origin = await showFileOriginSheet(
+      context,
+      purpose: UploadPurpose.communityMedia,
+      title: l10n.postImagesAdd,
+    );
+    if (origin == null || !mounted) {
+      return;
+    }
+    final List<PickedFile> picked;
+    try {
+      picked = await ref
+          .read(fileSourceProvider)
+          .pickMany(origin, UploadPurpose.communityMedia, limit: room);
+    } on CameraUnavailable {
+      if (mounted) {
+        showSnack(context, l10n.fileCameraUnavailable);
+      }
+      return;
+    } on Exception {
+      if (mounted) {
+        showSnack(context, l10n.errorGenericBody);
+      }
+      return;
+    }
+    if (!mounted || picked.isEmpty) {
+      return;
+    }
+    final int left = _images.add(picked);
+    if (left > 0) {
+      showSnack(context, l10n.postImagesSkipped(left, maxPostImages));
+    }
+  }
+
   Future<void> _submit() async {
     final AppLocalizations l10n = context.l10n;
     final GoRouter router = GoRouter.of(context);
     setState(() => _errors = ServerFormErrors.none);
+    _images.clearErrors();
     if (!(_form.currentState?.validate() ?? false)) {
+      return;
+    }
+    if (_images.uploading) {
+      return;
+    }
+    if (_images.hasFailed) {
+      _images.sectionError = l10n.postImagesFixFailed;
+      setState(() {});
+      showSnack(context, l10n.postImagesFixFailed);
       return;
     }
     final CommunitiesApi api = ref.read(communitiesApiProvider);
@@ -186,6 +268,7 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
       final CommunityPostInput input = _input();
       if (_editing) {
         await api.updatePost(widget.original!.id, input);
+        _images.markPosted();
         ref.read(communityRevisionProvider.notifier).bump();
         if (mounted) {
           showSnack(context, l10n.postSaved);
@@ -197,6 +280,7 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
         widget.communityId,
         input,
       );
+      _images.markPosted();
       ref.read(communityRevisionProvider.notifier).bump();
       if (mounted) {
         showSnack(context, l10n.postPublished);
@@ -204,6 +288,7 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
       }
     } on ApiException catch (error) {
       if (mounted) {
+        _images.applyServerErrors(l10n, error);
         setState(() => _errors = formErrorsOf(l10n, error, _fields));
       }
     }
@@ -328,9 +413,15 @@ class _ComposerFormState extends ConsumerState<_ComposerForm> {
             NoticeBanner(message: l10n.postPollFixed),
           ],
           const SizedBox(height: Insets.lg),
+          PostImagesSection(controller: _images, onAdd: _addImages),
+          const SizedBox(height: Insets.lg),
+          if (_images.uploading) ...<Widget>[
+            Text(l10n.postImagesUploading, style: theme.textTheme.bodySmall),
+            const SizedBox(height: Insets.sm),
+          ],
           SubmitButton(
             label: _editing ? l10n.actionSave : l10n.postPublish,
-            onPressed: _submit,
+            onPressed: _images.uploading ? null : _submit,
           ),
         ],
       ),

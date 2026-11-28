@@ -425,6 +425,24 @@ describe('SettlementDetailPage', () => {
     expect(screen.queryByRole('region', { name: 'Your account record' })).not.toBeInTheDocument();
   });
 
+  it('marks a payment imported from Splitwise', async () => {
+    serveMoneyGroup();
+    serveSettlement(
+      makeSettlement({
+        status: 'confirmed',
+        counted: true,
+        import: {
+          source: 'splitwise',
+          batch_id: '5b5b5b5b-0000-4000-8000-000000000001',
+          net: false,
+        },
+      }),
+    );
+    renderRoute(PATH, { user: signedIn() });
+    await findPageHeading('Payment');
+    expect(await screen.findByText('Imported from Splitwise', { exact: true })).toBeInTheDocument();
+  });
+
   it('says when the payment is not found', async () => {
     serveMoneyGroup();
     server.use(

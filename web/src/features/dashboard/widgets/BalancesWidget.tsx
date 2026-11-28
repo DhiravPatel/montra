@@ -2,6 +2,7 @@ import { MoneyText } from '@/shared/components/MoneyText';
 import { EmptyState } from '@/shared/components/states';
 import { paths } from '@/shared/config/paths';
 import { useT } from '@/shared/i18n/I18nContext';
+import { cx } from '@/shared/utils/cx';
 import { WidgetCard } from '../components/WidgetCard';
 import type { WidgetProps } from './types';
 
@@ -22,29 +23,34 @@ export function BalancesWidget({ summary, title }: WidgetProps) {
         />
       ) : (
         <>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className={cx('grid gap-4', summary.balances.length > 1 && 'lg:grid-cols-2')}>
             {summary.balances.map((total) => (
-              <li key={total.currency} className="rounded-lg border border-line p-4">
-                <p className="text-sm text-fg-muted">
+              <li key={total.currency} className="hero-surface rounded-2xl p-5 sm:p-7">
+                <p className="text-sm font-medium text-fg-muted">
                   {t('dashboard.balances.netWorth', { currency: total.currency })}
                 </p>
-                <MoneyText money={total.net_worth} className="mt-1 block text-3xl font-semibold" />
-                <dl className="mt-3 space-y-1 text-sm">
-                  <div className="flex justify-between gap-3">
+                <MoneyText
+                  money={total.net_worth}
+                  className="mt-2 block text-4xl font-extrabold tracking-tight text-fg sm:text-5xl"
+                />
+                <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-5 text-sm">
+                  <div className="min-w-0">
                     <dt className="text-fg-muted">{t('accounts.totals.assets')}</dt>
-                    <dd>
+                    <dd className="mt-0.5 text-lg font-bold text-fg">
                       <MoneyText money={total.assets} />
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-3">
+                  <div className="min-w-0">
                     <dt className="text-fg-muted">{t('accounts.totals.liabilities')}</dt>
-                    <dd>
+                    <dd className="mt-0.5 text-lg font-bold text-fg">
                       <MoneyText money={total.liabilities} />
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-3">
+                  <div className="min-w-0">
                     <dt className="text-fg-muted">{t('accounts.totals.count')}</dt>
-                    <dd className="tabular-nums">{total.account_count}</dd>
+                    <dd className="mt-0.5 text-lg font-bold text-fg tabular-nums">
+                      {total.account_count}
+                    </dd>
                   </div>
                 </dl>
               </li>

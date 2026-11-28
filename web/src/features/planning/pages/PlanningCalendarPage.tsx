@@ -26,7 +26,7 @@ import {
 } from '../calendarMonth';
 import { CommitmentList } from '../components/CommitmentList';
 import { PlanningSubNav } from '../components/PlanningSubNav';
-import { calendarKindLook, calendarStatusLook } from '../labels';
+import { calendarItemTitle, calendarKindLook, calendarStatusLook } from '../labels';
 
 /** Upcoming: bills, recurring items, renewals, trial ends and goal dates by day. */
 export function PlanningCalendarPage() {
@@ -91,7 +91,7 @@ export function PlanningCalendarPage() {
         <ol className="space-y-6">
           {days.map((day) => (
             <li key={day.date}>
-              <h3 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-fg">
+              <h3 className="flex flex-wrap items-center gap-2 text-sm font-bold text-fg">
                 <time dateTime={day.date}>{dayHeading(day.date, formatLocale)}</time>
                 {day.date === today ? (
                   <StatusBadge tone="info" icon="calendar">
@@ -99,7 +99,7 @@ export function PlanningCalendarPage() {
                   </StatusBadge>
                 ) : null}
               </h3>
-              <ul className="mt-2 divide-y divide-line rounded-lg border border-line">
+              <ul className="mt-2 divide-y divide-line overflow-hidden rounded-lg bg-surface-muted">
                 {day.items.map((item, index) => (
                   <CalendarRow
                     key={`${item.entity_type}-${item.entity_id}-${item.occurrence_id ?? item.kind}-${String(index)}`}
@@ -139,7 +139,7 @@ export function PlanningCalendarPage() {
       <div className="grid items-start gap-6 lg:grid-cols-3">
         <section
           aria-labelledby="calendar-month-heading"
-          className="rounded-xl border border-line bg-surface p-5 shadow-card sm:p-6 lg:col-span-2"
+          className="rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6 lg:col-span-2"
         >
           <div className="mb-5 flex flex-wrap items-center gap-2">
             <IconButton
@@ -151,7 +151,7 @@ export function PlanningCalendarPage() {
             />
             <h2
               id="calendar-month-heading"
-              className="min-w-40 text-center text-lg font-semibold text-fg"
+              className="min-w-[min(10rem,100%)] text-center text-lg font-bold tracking-tight text-fg"
             >
               {label}
             </h2>
@@ -193,17 +193,17 @@ function CalendarRow({ item }: { item: CalendarItem }) {
   // A moved occurrence is listed on its new date and names the date it was planned for.
   const movedFrom = item.postponed_to && item.scheduled_on ? item.scheduled_on : null;
   return (
-    <li className="flex items-center gap-3 px-4 py-3">
-      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex items-center gap-3 px-4 py-3.5">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-fg-muted">
         <Icon name={kind.icon} className="size-4" />
       </span>
       <div className="min-w-0 flex-1 space-y-1">
         {href ? (
-          <Link to={href} className="font-medium text-fg underline-offset-4 hover:underline">
-            {item.title}
+          <Link to={href} className="font-semibold text-fg underline-offset-4 hover:underline">
+            {calendarItemTitle(item, t)}
           </Link>
         ) : (
-          <p className="font-medium text-fg">{item.title}</p>
+          <p className="font-semibold text-fg">{calendarItemTitle(item, t)}</p>
         )}
         <div className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
           <span>{t(kind.label)}</span>
@@ -222,7 +222,7 @@ function CalendarRow({ item }: { item: CalendarItem }) {
         </div>
       </div>
       {item.amount ? (
-        <MoneyText money={item.amount} className="shrink-0 font-medium text-fg" />
+        <MoneyText money={item.amount} className="shrink-0 font-semibold text-fg" />
       ) : null}
     </li>
   );

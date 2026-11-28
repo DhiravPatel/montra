@@ -37,7 +37,10 @@ export function GoalProgressCard({ goal }: { goal: Goal }) {
           </Fact>
         </Facts>
         <section aria-labelledby="goal-milestones" className="space-y-3">
-          <h3 id="goal-milestones" className="text-base font-semibold text-fg">
+          <h3
+            id="goal-milestones"
+            className="text-xs font-bold tracking-[0.08em] text-fg-muted uppercase"
+          >
             {t('goals.milestones.title')}
           </h3>
           {milestones.length === 0 ? (

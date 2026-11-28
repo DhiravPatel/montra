@@ -336,9 +336,8 @@ func (s *Service) GetMerchant(ctx context.Context, id uuid.UUID) (*MerchantDetai
 		out.MerchantDTO = *d
 		out.Spending = []MerchantSpend{}
 		rows, err := tx.Query(ctx, `select to_char(date_trunc('month', local_date), 'YYYY-MM'), currency,
-			sum(case when type = 'expense' then amount_minor when type = 'group_expense' then coalesce(personal_share_minor, amount_minor)
-			         when type in ('refund','reimbursement') then -amount_minor else 0 end)::bigint, count(*)
-			from transactions where merchant_id = $1 and user_id = $2 and deleted_at is null and status = 'posted'
+			sum(`+SQLNetSpending("t")+`)::bigint, count(*)
+			from transactions t where merchant_id = $1 and user_id = $2 and deleted_at is null and status = 'posted'
 			and local_date >= date_trunc('month', current_date) - interval '11 months'
 			group by 1, 2 order by 1, 2`, id, uid)
 		if err != nil {

@@ -4,19 +4,41 @@ import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/router/app_shell.dart';
 import 'package:montra_mobile/app/router/route_page.dart';
+import 'package:montra_mobile/app/router/routes/automation_routes.dart';
 import 'package:montra_mobile/app/router/routes/budget_routes.dart';
+import 'package:montra_mobile/app/router/routes/cards_routes.dart';
+import 'package:montra_mobile/app/router/routes/cash_drawer_routes.dart';
+import 'package:montra_mobile/app/router/routes/claims_routes.dart';
 import 'package:montra_mobile/app/router/routes/community_routes.dart';
 import 'package:montra_mobile/app/router/routes/engagement_routes.dart';
+import 'package:montra_mobile/app/router/routes/forecast_routes.dart';
+import 'package:montra_mobile/app/router/routes/gift_register_routes.dart';
 import 'package:montra_mobile/app/router/routes/goal_routes.dart';
 import 'package:montra_mobile/app/router/routes/group_money_routes.dart';
+import 'package:montra_mobile/app/router/routes/health_check_routes.dart';
 import 'package:montra_mobile/app/router/routes/import_routes.dart';
 import 'package:montra_mobile/app/router/routes/insight_routes.dart';
+import 'package:montra_mobile/app/router/routes/insurance_routes.dart';
+import 'package:montra_mobile/app/router/routes/investments_routes.dart';
+import 'package:montra_mobile/app/router/routes/kitty_routes.dart';
+import 'package:montra_mobile/app/router/routes/lend_borrow_routes.dart';
+import 'package:montra_mobile/app/router/routes/loans_routes.dart';
+import 'package:montra_mobile/app/router/routes/money_map_routes.dart';
 import 'package:montra_mobile/app/router/routes/organize_routes.dart';
 import 'package:montra_mobile/app/router/routes/planning_routes.dart';
+import 'package:montra_mobile/app/router/routes/price_book_routes.dart';
+import 'package:montra_mobile/app/router/routes/quick_add_routes.dart';
 import 'package:montra_mobile/app/router/routes/receipt_routes.dart';
+import 'package:montra_mobile/app/router/routes/shopping_routes.dart';
 import 'package:montra_mobile/app/router/routes/social_routes.dart';
+import 'package:montra_mobile/app/router/routes/splitwise_import_routes.dart';
 import 'package:montra_mobile/app/router/routes/subscription_routes.dart';
 import 'package:montra_mobile/app/router/routes/support_routes.dart';
+import 'package:montra_mobile/app/router/routes/tax_saver_routes.dart';
+import 'package:montra_mobile/app/router/routes/things_i_own_routes.dart';
+import 'package:montra_mobile/app/router/routes/think_twice_routes.dart';
+import 'package:montra_mobile/app/router/routes/weekly_review_routes.dart';
+import 'package:montra_mobile/app/router/routes/year_in_review_routes.dart';
 import 'package:montra_mobile/core/auth/auth_controller.dart';
 import 'package:montra_mobile/core/auth/auth_state.dart';
 import 'package:montra_mobile/features/accounts/presentation/account_detail_screen.dart';
@@ -24,8 +46,10 @@ import 'package:montra_mobile/features/accounts/presentation/account_form_screen
 import 'package:montra_mobile/features/accounts/presentation/accounts_screen.dart';
 import 'package:montra_mobile/features/accounts/presentation/adjust_balance_screen.dart';
 import 'package:montra_mobile/features/auth/domain/auth_link.dart';
+import 'package:montra_mobile/features/auth/domain/google_link.dart';
 import 'package:montra_mobile/features/auth/presentation/check_email_screen.dart';
 import 'package:montra_mobile/features/auth/presentation/forgot_password_screen.dart';
+import 'package:montra_mobile/features/auth/presentation/google_callback_screen.dart';
 import 'package:montra_mobile/features/auth/presentation/not_found_screen.dart';
 import 'package:montra_mobile/features/auth/presentation/reset_password_screen.dart';
 import 'package:montra_mobile/features/auth/presentation/sign_in_screen.dart';
@@ -41,6 +65,8 @@ import 'package:montra_mobile/features/payment_methods/presentation/payment_meth
 import 'package:montra_mobile/features/payment_methods/presentation/payment_methods_screen.dart';
 import 'package:montra_mobile/features/settings/presentation/change_password_screen.dart';
 import 'package:montra_mobile/features/settings/presentation/edit_profile_screen.dart';
+import 'package:montra_mobile/features/settings/presentation/linked_accounts_screen.dart';
+import 'package:montra_mobile/features/settings/presentation/passkeys_screen.dart';
 import 'package:montra_mobile/features/settings/presentation/preferences_screen.dart';
 import 'package:montra_mobile/features/settings/presentation/profile_screen.dart';
 import 'package:montra_mobile/features/settings/presentation/security_screen.dart';
@@ -48,10 +74,12 @@ import 'package:montra_mobile/features/settings/presentation/sessions_screen.dar
 import 'package:montra_mobile/features/settings/presentation/two_step_screen.dart';
 import 'package:montra_mobile/features/social/presentation/together_screen.dart';
 import 'package:montra_mobile/features/transactions/domain/transaction_filter.dart';
+import 'package:montra_mobile/features/transactions/domain/transaction_prefill.dart';
 import 'package:montra_mobile/features/transactions/presentation/refund_screen.dart';
 import 'package:montra_mobile/features/transactions/presentation/transaction_detail_screen.dart';
 import 'package:montra_mobile/features/transactions/presentation/transaction_form_screen.dart';
 import 'package:montra_mobile/features/transactions/presentation/transactions_screen.dart';
+import 'package:montra_mobile/features/transactions/presentation/transfer_conversion_screens.dart';
 import 'package:montra_mobile/features/transactions/presentation/transfer_detail_screen.dart';
 import 'package:montra_mobile/features/transactions/presentation/transfer_form_screen.dart';
 
@@ -108,8 +136,15 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
   ),
   GoRoute(
     path: AppRoutes.signIn,
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        _page(state, SignInScreen(next: AppRoutes.nextOf(state.uri))),
+    pageBuilder: (BuildContext context, GoRouterState state) => _page(
+      state,
+      SignInScreen(
+        next: AppRoutes.nextOf(state.uri),
+        handoff: state.extra is SignInHandoff
+            ? state.extra! as SignInHandoff
+            : null,
+      ),
+    ),
   ),
   GoRoute(
     path: AppRoutes.signUp,
@@ -136,6 +171,13 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
     pageBuilder: (BuildContext context, GoRouterState state) => _page(
       state,
       VerifyEmailScreen(initialToken: AuthLinks.tokenFrom(state.uri)),
+    ),
+  ),
+  GoRoute(
+    path: AppRoutes.googleCallback,
+    pageBuilder: (BuildContext context, GoRouterState state) => _page(
+      state,
+      GoogleCallbackScreen(link: GoogleCallbackLink.fromUri(state.uri)),
     ),
   ),
   GoRoute(
@@ -176,6 +218,10 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
       TransactionFormScreen(
         type: state.uri.queryParameters['type'],
         accountId: _nonEmpty(state.uri.queryParameters['account_id']),
+        prefill: switch (state.extra) {
+          final TransactionPrefill p => p,
+          _ => null,
+        },
       ),
     ),
   ),
@@ -185,8 +231,17 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
       state,
       TransferFormScreen(
         fromAccountId: _nonEmpty(state.uri.queryParameters['from']),
+        prefill: switch (state.extra) {
+          final TransferPrefill p => p,
+          _ => null,
+        },
       ),
     ),
+  ),
+  GoRoute(
+    path: AppRoutes.transferSuggestions,
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        _page(state, const TransferSuggestionsScreen()),
   ),
   GoRoute(
     path: '/transactions/transfers/:transferId',
@@ -207,6 +262,13 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
     pageBuilder: (BuildContext context, GoRouterState state) => _page(
       state,
       TransactionFormScreen(transactionId: state.pathParameters['id']),
+    ),
+  ),
+  GoRoute(
+    path: '/transactions/:id/convert-transfer',
+    pageBuilder: (BuildContext context, GoRouterState state) => _page(
+      state,
+      ConvertToTransferScreen(transactionId: state.pathParameters['id']!),
     ),
   ),
   GoRoute(
@@ -247,7 +309,10 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
     path: '/accounts/:accountId/adjust',
     pageBuilder: (BuildContext context, GoRouterState state) => _page(
       state,
-      AdjustBalanceScreen(accountId: state.pathParameters['accountId']!),
+      AdjustBalanceScreen(
+        accountId: state.pathParameters['accountId']!,
+        target: state.uri.queryParameters['target'],
+      ),
     ),
   ),
   GoRoute(
@@ -272,11 +337,33 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
   ...planningRoutes(),
   ...subscriptionRoutes(),
   ...goalRoutes(),
+  ...lendBorrowRoutes(),
+  ...thinkTwiceRoutes(),
+  ...thingsIOwnRoutes(),
+  ...loansRoutes(),
+  ...cardsRoutes(),
+  ...claimsRoutes(),
+  ...taxSaverRoutes(),
+  ...yearInReviewRoutes(),
+  ...forecastRoutes(),
+  ...investmentsRoutes(),
+  ...insuranceRoutes(),
+  ...healthCheckRoutes(),
+  ...weeklyReviewRoutes(),
+  ...quickAddRoutes(),
+  ...priceBookRoutes(),
+  ...shoppingRoutes(),
+  ...moneyMapRoutes(),
+  ...giftRegisterRoutes(),
   ...receiptRoutes(),
   ...importRoutes(),
+  ...cashDrawerRoutes(),
+  ...automationRoutes(),
   ...insightRoutes(),
   ...socialRoutes(),
   ...groupMoneyRoutes(),
+  ...kittyRoutes(),
+  ...splitwiseImportRoutes(),
   ...communityRoutes(),
   ...engagementRoutes(),
   ...supportRoutes(),
@@ -321,8 +408,19 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
         routes: <RouteBase>[
           GoRoute(
             path: AppRoutes.insights,
-            pageBuilder: (BuildContext context, GoRouterState state) =>
-                _page(state, const InsightsScreen()),
+            // `?subtype=possible_duplicate`: the Weekly Review's "possible
+            // duplicates" task.
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              final String subtype = state.uri.queryParameters['subtype'] ?? '';
+              return _page(
+                state,
+                InsightsScreen(
+                  subtype: RegExp(r'^[a-z_]{1,60}$').hasMatch(subtype)
+                      ? subtype
+                      : '',
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -361,6 +459,16 @@ List<RouteBase> buildAppRoutes() => <RouteBase>[
                     path: 'two-step',
                     pageBuilder: (BuildContext context, GoRouterState state) =>
                         _page(state, const TwoStepScreen()),
+                  ),
+                  GoRoute(
+                    path: 'passkeys',
+                    pageBuilder: (BuildContext context, GoRouterState state) =>
+                        _page(state, const PasskeysScreen()),
+                  ),
+                  GoRoute(
+                    path: 'linked-accounts',
+                    pageBuilder: (BuildContext context, GoRouterState state) =>
+                        _page(state, const LinkedAccountsScreen()),
                   ),
                 ],
               ),

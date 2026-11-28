@@ -110,6 +110,34 @@ void main() {
       expect(find.text('Add expense'), findsOneWidget);
     });
 
+    testWidgets('expenses imported from Splitwise carry their labels', (
+      WidgetTester tester,
+    ) async {
+      when(
+        () => api.expenses(
+          any(),
+          filter: any(named: 'filter'),
+          cursor: any(named: 'cursor'),
+          limit: any(named: 'limit'),
+        ),
+      ).thenAnswer(
+        (_) async => expensePage(<GroupExpenseDto>[
+          GroupExpenseDto.fromJson(<String, Object?>{
+            ...expenseJson(),
+            'import': <String, Object?>{
+              'source': 'splitwise',
+              'batch_id': 'swb-1',
+              'net': true,
+            },
+          }),
+          expenseDto(id: 'exp-2', description: 'Boat tour'),
+        ]),
+      );
+      await pump(tester, '/groups/$gid/expenses');
+      expect(find.text('Imported from Splitwise'), findsOneWidget);
+      expect(find.text('Imported (net)'), findsOneWidget);
+    });
+
     testWidgets('empty and error states', (WidgetTester tester) async {
       int calls = 0;
       when(
@@ -588,6 +616,24 @@ void main() {
       expect(find.text('Edited once'), findsOneWidget);
       await scrollTo(tester, find.text('Old Friend · 50 %'));
       expect(find.text('You · 50 %'), findsOneWidget);
+    });
+
+    testWidgets('an expense imported from Splitwise carries its label', (
+      WidgetTester tester,
+    ) async {
+      when(() => api.expense(any(), any())).thenAnswer(
+        (_) async => GroupExpenseDetail.fromJson(<String, Object?>{
+          ...expenseJson(),
+          'import': <String, Object?>{
+            'source': 'splitwise',
+            'batch_id': 'swb-1',
+            'net': false,
+          },
+        }),
+      );
+      await pump(tester, '/groups/$gid/expenses/exp-1');
+      expect(find.text('Imported from Splitwise'), findsOneWidget);
+      expect(find.text('Imported (net)'), findsNothing);
     });
 
     testWidgets('comments, disputes and withdrawing my dispute', (

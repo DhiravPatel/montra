@@ -112,8 +112,13 @@ export function fieldHint(field: ImportRow['error_field'], t: Translate): string
 
 const batchReasonKeys: Readonly<Record<string, MessageKey>> = {
   unsupported_format: 'imports.batchReason.unsupported_format',
-  pdf_needs_ai: 'imports.batchReason.pdf',
-  pdf_unreadable: 'imports.batchReason.pdf',
+  // PDFs are read from their text layer; each way that can fail has its own words.
+  pdf_no_text_layer: 'imports.batchReason.pdf_no_text_layer',
+  pdf_encrypted: 'imports.batchReason.pdf_encrypted',
+  pdf_table_not_found: 'imports.batchReason.pdf_table_not_found',
+  pdf_too_many_pages: 'imports.batchReason.pdf_too_many_pages',
+  pdf_needs_ai: 'imports.batchReason.pdf_needs_ai',
+  pdf_unreadable: 'imports.batchReason.pdf_unreadable',
   empty: 'imports.batchReason.empty',
   too_large: 'imports.batchReason.too_large',
   too_many_rows: 'imports.batchReason.too_many_rows',
@@ -163,6 +168,11 @@ const noteKeys: Readonly<Partial<Record<NoteCode, MessageKey>>> = {
   decimal_comma: 'imports.note.decimalComma',
   mapping_incomplete: 'imports.note.incomplete',
   check_sign_convention: 'imports.note.checkSign',
+  pdf_text_layer: 'imports.note.pdfTextLayer',
+  pdf_read_by_ai: 'imports.note.pdfReadByAi',
+  pdf_table_detected_by_header: 'imports.note.pdfTableDetected',
+  pdf_balance_column_used_for_sign: 'imports.note.pdfBalanceSign',
+  pdf_credit_suffix_used_for_sign: 'imports.note.pdfCreditSuffix',
 };
 
 /**
@@ -181,7 +191,26 @@ export function mappingNotes(
       const format = batch.mapping_note_params.assumed_date_format;
       return format ? t('imports.note.ambiguousDates', { format }) : fallback;
     }
+    if (code === 'pdf_rows_joined') {
+      const lines = count(batch.mapping_note_params.joined_lines);
+      return lines === null ? fallback : t('imports.note.pdfRowsJoined', { count: lines });
+    }
     const key = noteKeys[code];
     return key ? t(key) : fallback;
   });
+}
+
+/**
+ * How a PDF statement was read, for the review step: from its text layer
+ * (no AI) or by the AI reader the person opted into. Null for other formats
+ * and for imports whose notes do not say.
+ */
+export function readPathNote(
+  batch: Pick<ImportBatch, 'source_format' | 'mapping_note_codes'>,
+  t: Translate,
+): string | null {
+  if (batch.source_format !== 'pdf') return null;
+  if (batch.mapping_note_codes.includes('pdf_read_by_ai')) return t('imports.readPath.ai');
+  if (batch.mapping_note_codes.includes('pdf_text_layer')) return t('imports.readPath.text');
+  return null;
 }

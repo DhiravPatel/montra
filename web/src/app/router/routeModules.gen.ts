@@ -8,6 +8,10 @@ import type { LazyNamespace } from '@/shared/i18n/namespaces.gen';
  * imports. Core is always loaded.
  */
 export const routeModules = {
+  '@/features/marketing/pages/LandingPage': {
+    load: () => import('@/features/marketing/pages/LandingPage'),
+    messages: ['landing'],
+  },
   '@/features/marketing/pages/PrivacyPage': {
     load: () => import('@/features/marketing/pages/PrivacyPage'),
     messages: ['privacy'],
@@ -40,6 +44,10 @@ export const routeModules = {
     load: () => import('@/features/auth/pages/ResetPasswordPage'),
     messages: ['auth'],
   },
+  '@/features/auth/pages/GoogleCallbackPage': {
+    load: () => import('@/features/auth/pages/GoogleCallbackPage'),
+    messages: ['auth'],
+  },
   '@/features/auth/pages/SignInPage': {
     load: () => import('@/features/auth/pages/SignInPage'),
     messages: ['auth'],
@@ -65,6 +73,10 @@ export const routeModules = {
       'transactions',
     ],
   },
+  '@/features/gift-register/pages/EnvelopePage': {
+    load: () => import('@/features/gift-register/pages/EnvelopePage'),
+    messages: ['cashCounter', 'finance', 'gifts', 'picker', 'receipts'],
+  },
   '@/app/layouts/AppShell': {
     load: () => import('@/app/layouts/AppShell'),
     messages: ['auth', 'notifications', 'reauth', 'receipts', 'search'],
@@ -80,11 +92,16 @@ export const routeModules = {
       'charts',
       'dashboard',
       'finance',
+      'forecast',
       'goals',
       'groups',
+      'healthCheck',
+      'lendBorrow',
+      'quickAdd',
       'recurring',
       'schedule',
       'transactions',
+      'yearInReview',
     ],
   },
   '@/features/transactions/pages/TransactionsPage': {
@@ -93,19 +110,39 @@ export const routeModules = {
   },
   '@/features/transactions/pages/TransactionCreatePage': {
     load: () => import('@/features/transactions/pages/TransactionCreatePage'),
-    messages: ['accounts', 'auth', 'categories', 'finance', 'transactions'],
+    messages: [
+      'accounts',
+      'auth',
+      'cashDrawer',
+      'categories',
+      'finance',
+      'quickAdd',
+      'transactions',
+    ],
+  },
+  '@/features/transactions/pages/TransferSuggestionsPage': {
+    load: () => import('@/features/transactions/pages/TransferSuggestionsPage'),
+    messages: ['finance', 'transactions'],
   },
   '@/features/transactions/pages/TransactionDetailPage': {
     load: () => import('@/features/transactions/pages/TransactionDetailPage'),
-    messages: ['accounts', 'categories', 'finance', 'receipts', 'transactions'],
+    messages: [
+      'accounts',
+      'automation',
+      'categories',
+      'finance',
+      'quickAdd',
+      'receipts',
+      'transactions',
+    ],
   },
   '@/features/transactions/pages/TransactionEditPage': {
     load: () => import('@/features/transactions/pages/TransactionEditPage'),
-    messages: ['accounts', 'auth', 'categories', 'finance', 'transactions'],
+    messages: ['accounts', 'auth', 'cashDrawer', 'categories', 'finance', 'transactions'],
   },
   '@/features/transactions/pages/TransferCreatePage': {
     load: () => import('@/features/transactions/pages/TransferCreatePage'),
-    messages: ['categories', 'finance', 'transactions', 'transfers'],
+    messages: ['categories', 'finance', 'quickAdd', 'transactions', 'transfers'],
   },
   '@/features/accounts/pages/AccountsPage': {
     load: () => import('@/features/accounts/pages/AccountsPage'),
@@ -123,6 +160,7 @@ export const routeModules = {
     load: () => import('@/features/accounts/pages/AccountDetailPage'),
     messages: [
       'accounts',
+      'cashDrawer',
       'categories',
       'charts',
       'finance',
@@ -156,6 +194,22 @@ export const routeModules = {
     load: () => import('@/features/categories/pages/MerchantDetailPage'),
     messages: ['categories', 'categoryRules', 'charts', 'finance', 'merchants', 'organize'],
   },
+  '@/features/automation/pages/AutomationRulesPage': {
+    load: () => import('@/features/automation/pages/AutomationRulesPage'),
+    messages: ['automation', 'finance'],
+  },
+  '@/features/automation/pages/AutomationRuleEditorPage': {
+    load: () => import('@/features/automation/pages/AutomationRuleEditorPage'),
+    messages: ['automation', 'categories', 'finance'],
+  },
+  '@/features/automation/pages/AutomationSuggestionsPage': {
+    load: () => import('@/features/automation/pages/AutomationSuggestionsPage'),
+    messages: ['automation', 'finance'],
+  },
+  '@/features/automation/pages/AutomationRunPage': {
+    load: () => import('@/features/automation/pages/AutomationRunPage'),
+    messages: ['automation', 'finance'],
+  },
   '@/features/budgets/pages/BudgetsPage': {
     load: () => import('@/features/budgets/pages/BudgetsPage'),
     messages: ['budgets', 'finance', 'helpGuides'],
@@ -174,7 +228,7 @@ export const routeModules = {
   },
   '@/features/planning/pages/PlanningCalendarPage': {
     load: () => import('@/features/planning/pages/PlanningCalendarPage'),
-    messages: ['bills', 'calendar', 'planning', 'recurring', 'schedule'],
+    messages: ['bills', 'calendar', 'lendBorrow', 'planning', 'recurring', 'schedule'],
   },
   '@/features/planning/pages/BillsPage': {
     load: () => import('@/features/planning/pages/BillsPage'),
@@ -184,6 +238,7 @@ export const routeModules = {
       'categories',
       'finance',
       'helpGuides',
+      'lendBorrow',
       'picker',
       'planning',
       'recurring',
@@ -198,6 +253,7 @@ export const routeModules = {
       'calendar',
       'categories',
       'finance',
+      'lendBorrow',
       'planning',
       'recurring',
       'schedule',
@@ -210,6 +266,7 @@ export const routeModules = {
       'calendar',
       'categories',
       'finance',
+      'lendBorrow',
       'picker',
       'planning',
       'recurring',
@@ -224,6 +281,7 @@ export const routeModules = {
       'calendar',
       'categories',
       'finance',
+      'lendBorrow',
       'planning',
       'recurring',
       'schedule',
@@ -231,7 +289,15 @@ export const routeModules = {
   },
   '@/features/planning/pages/RecurringRulesPage': {
     load: () => import('@/features/planning/pages/RecurringRulesPage'),
-    messages: ['bills', 'calendar', 'helpGuides', 'planning', 'recurring', 'schedule'],
+    messages: [
+      'bills',
+      'calendar',
+      'helpGuides',
+      'lendBorrow',
+      'planning',
+      'recurring',
+      'schedule',
+    ],
   },
   '@/features/planning/pages/RecurringRuleCreatePage': {
     load: () => import('@/features/planning/pages/RecurringRuleCreatePage'),
@@ -241,6 +307,7 @@ export const routeModules = {
       'calendar',
       'categories',
       'finance',
+      'lendBorrow',
       'planning',
       'recurring',
       'schedule',
@@ -253,6 +320,7 @@ export const routeModules = {
       'calendar',
       'categories',
       'finance',
+      'lendBorrow',
       'picker',
       'planning',
       'recurring',
@@ -267,6 +335,7 @@ export const routeModules = {
       'calendar',
       'categories',
       'finance',
+      'lendBorrow',
       'planning',
       'recurring',
       'schedule',
@@ -308,6 +377,113 @@ export const routeModules = {
     load: () => import('@/features/goals/pages/GoalEditPage'),
     messages: ['accounts', 'auth', 'categories', 'currency', 'finance', 'goals', 'sharing'],
   },
+  '@/features/think-twice/pages/ThinkTwicePage': {
+    load: () => import('@/features/think-twice/pages/ThinkTwicePage'),
+    messages: ['budgets', 'calendar', 'receipts', 'thinkTwice'],
+  },
+  '@/features/think-twice/pages/ThinkTwiceAddPage': {
+    load: () => import('@/features/think-twice/pages/ThinkTwiceAddPage'),
+    messages: [
+      'budgets',
+      'calendar',
+      'categories',
+      'currency',
+      'finance',
+      'fx',
+      'receipts',
+      'thinkTwice',
+    ],
+  },
+  '@/features/think-twice/pages/ThinkTwiceStatsPage': {
+    load: () => import('@/features/think-twice/pages/ThinkTwiceStatsPage'),
+    messages: ['budgets', 'calendar', 'finance', 'receipts', 'thinkTwice'],
+  },
+  '@/features/think-twice/pages/ThinkTwiceSettingsPage': {
+    load: () => import('@/features/think-twice/pages/ThinkTwiceSettingsPage'),
+    messages: ['budgets', 'calendar', 'categories', 'finance', 'receipts', 'thinkTwice'],
+  },
+  '@/features/think-twice/pages/BuddyInboxPage': {
+    load: () => import('@/features/think-twice/pages/BuddyInboxPage'),
+    messages: ['budgets', 'calendar', 'receipts', 'thinkTwice'],
+  },
+  '@/features/think-twice/pages/BuddyRequestPage': {
+    load: () => import('@/features/think-twice/pages/BuddyRequestPage'),
+    messages: ['budgets', 'calendar', 'finance', 'receipts', 'thinkTwice'],
+  },
+  '@/features/think-twice/pages/ThinkTwiceItemPage': {
+    load: () => import('@/features/think-twice/pages/ThinkTwiceItemPage'),
+    messages: [
+      'budgets',
+      'calendar',
+      'categories',
+      'finance',
+      'fx',
+      'picker',
+      'receipts',
+      'thinkTwice',
+    ],
+  },
+  '@/features/think-twice/pages/ThinkTwiceEditPage': {
+    load: () => import('@/features/think-twice/pages/ThinkTwiceEditPage'),
+    messages: [
+      'budgets',
+      'calendar',
+      'categories',
+      'currency',
+      'finance',
+      'fx',
+      'receipts',
+      'thinkTwice',
+    ],
+  },
+  '@/features/think-twice/pages/ThinkTwiceDecidePage': {
+    load: () => import('@/features/think-twice/pages/ThinkTwiceDecidePage'),
+    messages: ['budgets', 'calendar', 'finance', 'receipts', 'thinkTwice'],
+  },
+  '@/features/gift-register/pages/GiftsHomePage': {
+    load: () => import('@/features/gift-register/pages/GiftsHomePage'),
+    messages: ['finance', 'gifts', 'picker', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftAddPage': {
+    load: () => import('@/features/gift-register/pages/GiftAddPage'),
+    messages: ['finance', 'gifts', 'picker', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftFamiliesPage': {
+    load: () => import('@/features/gift-register/pages/GiftFamiliesPage'),
+    messages: ['finance', 'gifts', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftFamilyPage': {
+    load: () => import('@/features/gift-register/pages/GiftFamilyPage'),
+    messages: ['finance', 'gifts', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftEventsPage': {
+    load: () => import('@/features/gift-register/pages/GiftEventsPage'),
+    messages: ['gifts', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftEventNewPage': {
+    load: () => import('@/features/gift-register/pages/GiftEventNewPage'),
+    messages: ['finance', 'gifts', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftEventPage': {
+    load: () => import('@/features/gift-register/pages/GiftEventPage'),
+    messages: ['finance', 'gifts', 'picker', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftSeasonsPage': {
+    load: () => import('@/features/gift-register/pages/GiftSeasonsPage'),
+    messages: ['finance', 'gifts', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftSeasonPage': {
+    load: () => import('@/features/gift-register/pages/GiftSeasonPage'),
+    messages: ['budgets', 'finance', 'gifts', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftSettingsPage': {
+    load: () => import('@/features/gift-register/pages/GiftSettingsPage'),
+    messages: ['finance', 'gifts', 'receipts'],
+  },
+  '@/features/gift-register/pages/GiftInvitationsPage': {
+    load: () => import('@/features/gift-register/pages/GiftInvitationsPage'),
+    messages: ['finance', 'gifts', 'receipts'],
+  },
   '@/features/receipts/pages/ReceiptsPage': {
     load: () => import('@/features/receipts/pages/ReceiptsPage'),
     messages: ['finance', 'receipts'],
@@ -327,6 +503,18 @@ export const routeModules = {
   '@/features/imports/pages/ImportDetailPage': {
     load: () => import('@/features/imports/pages/ImportDetailPage'),
     messages: ['finance', 'imports', 'reconciliation'],
+  },
+  '@/features/cash-drawer/pages/CashDrawerPage': {
+    load: () => import('@/features/cash-drawer/pages/CashDrawerPage'),
+    messages: ['cashDrawer', 'categories', 'charts', 'finance'],
+  },
+  '@/features/cash-drawer/pages/CashCountPage': {
+    load: () => import('@/features/cash-drawer/pages/CashCountPage'),
+    messages: ['cashCounter', 'cashDrawer', 'categories', 'finance'],
+  },
+  '@/features/cash-drawer/pages/CashCountDetailPage': {
+    load: () => import('@/features/cash-drawer/pages/CashCountDetailPage'),
+    messages: ['cashCounter', 'cashDrawer', 'categories', 'finance'],
   },
   '@/features/reconciliation/pages/ReconciliationPage': {
     load: () => import('@/features/reconciliation/pages/ReconciliationPage'),
@@ -356,7 +544,279 @@ export const routeModules = {
   },
   '@/features/social/pages/FriendsPage': {
     load: () => import('@/features/social/pages/FriendsPage'),
-    messages: ['finance', 'social'],
+    messages: ['finance', 'privacySettings', 'social'],
+  },
+  '@/features/lend-borrow/pages/LendBorrowPage': {
+    load: () => import('@/features/lend-borrow/pages/LendBorrowPage'),
+    messages: ['lendBorrow', 'receipts'],
+  },
+  '@/features/lend-borrow/pages/LendBorrowNewPage': {
+    load: () => import('@/features/lend-borrow/pages/LendBorrowNewPage'),
+    messages: ['finance', 'lendBorrow', 'receipts'],
+  },
+  '@/features/lend-borrow/pages/PersonPage': {
+    load: () => import('@/features/lend-borrow/pages/PersonPage'),
+    messages: ['lendBorrow', 'receipts'],
+  },
+  '@/features/lend-borrow/pages/IouDetailPage': {
+    load: () => import('@/features/lend-borrow/pages/IouDetailPage'),
+    messages: ['finance', 'lendBorrow', 'receipts'],
+  },
+  '@/features/lend-borrow/pages/ItemDetailPage': {
+    load: () => import('@/features/lend-borrow/pages/ItemDetailPage'),
+    messages: ['finance', 'lendBorrow', 'receipts'],
+  },
+  '@/features/claims/pages/ClaimsPage': {
+    load: () => import('@/features/claims/pages/ClaimsPage'),
+    messages: ['claims', 'finance'],
+  },
+  '@/features/claims/pages/ClaimNewPage': {
+    load: () => import('@/features/claims/pages/ClaimNewPage'),
+    messages: ['claims', 'finance'],
+  },
+  '@/features/claims/pages/ClaimPage': {
+    load: () => import('@/features/claims/pages/ClaimPage'),
+    messages: ['claims', 'finance'],
+  },
+  '@/features/things-i-own/pages/ThingsIOwnPage': {
+    load: () => import('@/features/things-i-own/pages/ThingsIOwnPage'),
+    messages: ['categories', 'finance', 'receipts', 'thingsIOwn'],
+  },
+  '@/features/things-i-own/pages/OwnedItemNewPage': {
+    load: () => import('@/features/things-i-own/pages/OwnedItemNewPage'),
+    messages: ['categories', 'currency', 'finance', 'receipts', 'thingsIOwn'],
+  },
+  '@/features/things-i-own/pages/InventoryPage': {
+    load: () => import('@/features/things-i-own/pages/InventoryPage'),
+    messages: ['finance', 'receipts', 'thingsIOwn'],
+  },
+  '@/features/things-i-own/pages/OwnershipSettingsPage': {
+    load: () => import('@/features/things-i-own/pages/OwnershipSettingsPage'),
+    messages: ['categories', 'finance', 'receipts', 'thingsIOwn'],
+  },
+  '@/features/things-i-own/pages/OwnedItemPage': {
+    load: () => import('@/features/things-i-own/pages/OwnedItemPage'),
+    messages: ['categories', 'charts', 'finance', 'gifts', 'picker', 'receipts', 'thingsIOwn'],
+  },
+  '@/features/things-i-own/pages/OwnedItemEditPage': {
+    load: () => import('@/features/things-i-own/pages/OwnedItemEditPage'),
+    messages: ['categories', 'currency', 'finance', 'receipts', 'thingsIOwn'],
+  },
+  '@/features/things-i-own/pages/OwnedItemClaimPage': {
+    load: () => import('@/features/things-i-own/pages/OwnedItemClaimPage'),
+    messages: ['finance', 'receipts', 'thingsIOwn'],
+  },
+  '@/features/loans/pages/LoansPage': {
+    load: () => import('@/features/loans/pages/LoansPage'),
+    messages: ['loans'],
+  },
+  '@/features/loans/pages/LoanNewPage': {
+    load: () => import('@/features/loans/pages/LoanNewPage'),
+    messages: ['finance', 'loans'],
+  },
+  '@/features/loans/pages/LoanPlannerPage': {
+    load: () => import('@/features/loans/pages/LoanPlannerPage'),
+    messages: ['charts', 'finance', 'loans'],
+  },
+  '@/features/loans/pages/LoanDetailPage': {
+    load: () => import('@/features/loans/pages/LoanDetailPage'),
+    messages: ['accounts', 'finance', 'loans'],
+  },
+  '@/features/loans/pages/LoanEditPage': {
+    load: () => import('@/features/loans/pages/LoanEditPage'),
+    messages: ['finance', 'loans'],
+  },
+  '@/features/year-in-review/pages/YearInReviewPage': {
+    load: () => import('@/features/year-in-review/pages/YearInReviewPage'),
+    messages: ['finance', 'yearInReview'],
+  },
+  '@/features/year-in-review/pages/RecapPage': {
+    load: () => import('@/features/year-in-review/pages/RecapPage'),
+    messages: ['finance', 'yearInReview'],
+  },
+  '@/features/insurance/pages/InsurancePage': {
+    load: () => import('@/features/insurance/pages/InsurancePage'),
+    messages: ['finance', 'insurance'],
+  },
+  '@/features/insurance/pages/PolicyNewPage': {
+    load: () => import('@/features/insurance/pages/PolicyNewPage'),
+    messages: ['finance', 'insurance'],
+  },
+  '@/features/insurance/pages/PolicyPage': {
+    load: () => import('@/features/insurance/pages/PolicyPage'),
+    messages: ['charts', 'finance', 'insurance', 'receipts'],
+  },
+  '@/features/insurance/pages/PolicyEditPage': {
+    load: () => import('@/features/insurance/pages/PolicyEditPage'),
+    messages: ['finance', 'insurance'],
+  },
+  '@/features/tax-saver/pages/TaxSaverPage': {
+    load: () => import('@/features/tax-saver/pages/TaxSaverPage'),
+    messages: ['finance', 'taxSaver'],
+  },
+  '@/features/tax-saver/pages/TaxCategoryPage': {
+    load: () => import('@/features/tax-saver/pages/TaxCategoryPage'),
+    messages: ['finance', 'receipts', 'taxSaver'],
+  },
+  '@/features/tax-saver/pages/TaxEntryNewPage': {
+    load: () => import('@/features/tax-saver/pages/TaxEntryNewPage'),
+    messages: ['finance', 'picker', 'receipts', 'taxSaver'],
+  },
+  '@/features/tax-saver/pages/TaxRentReceiptsPage': {
+    load: () => import('@/features/tax-saver/pages/TaxRentReceiptsPage'),
+    messages: ['finance', 'receipts', 'taxSaver'],
+  },
+  '@/features/tax-saver/pages/TaxProofPackPage': {
+    load: () => import('@/features/tax-saver/pages/TaxProofPackPage'),
+    messages: ['finance', 'receipts', 'taxSaver'],
+  },
+  '@/features/tax-saver/pages/TaxEntryPage': {
+    load: () => import('@/features/tax-saver/pages/TaxEntryPage'),
+    messages: ['finance', 'receipts', 'taxSaver'],
+  },
+  '@/features/tax-saver/pages/TaxEntryEditPage': {
+    load: () => import('@/features/tax-saver/pages/TaxEntryEditPage'),
+    messages: ['finance', 'picker', 'receipts', 'taxSaver'],
+  },
+  '@/features/credit-cards/pages/CardsPage': {
+    load: () => import('@/features/credit-cards/pages/CardsPage'),
+    messages: ['creditCards', 'finance', 'loans'],
+  },
+  '@/features/credit-cards/pages/CardDetailPage': {
+    load: () => import('@/features/credit-cards/pages/CardDetailPage'),
+    messages: ['creditCards', 'finance', 'loans'],
+  },
+  '@/features/credit-cards/pages/CardSettingsPage': {
+    load: () => import('@/features/credit-cards/pages/CardSettingsPage'),
+    messages: ['creditCards', 'finance', 'loans'],
+  },
+  '@/features/credit-cards/pages/CardCyclePage': {
+    load: () => import('@/features/credit-cards/pages/CardCyclePage'),
+    messages: ['creditCards', 'finance', 'loans'],
+  },
+  '@/features/shopping/pages/ShoppingListsPage': {
+    load: () => import('@/features/shopping/pages/ShoppingListsPage'),
+    messages: ['finance', 'shopping'],
+  },
+  '@/features/shopping/pages/ShoppingListPage': {
+    load: () => import('@/features/shopping/pages/ShoppingListPage'),
+    messages: ['finance', 'sharing', 'shopping'],
+  },
+  '@/features/shopping/pages/ShoppingFinishPage': {
+    load: () => import('@/features/shopping/pages/ShoppingFinishPage'),
+    messages: ['finance', 'shopping'],
+  },
+  '@/features/price-book/pages/PriceBookPage': {
+    load: () => import('@/features/price-book/pages/PriceBookPage'),
+    messages: ['priceBook'],
+  },
+  '@/features/price-book/pages/ProductNewPage': {
+    load: () => import('@/features/price-book/pages/ProductNewPage'),
+    messages: ['finance', 'priceBook'],
+  },
+  '@/features/price-book/pages/InflationPage': {
+    load: () => import('@/features/price-book/pages/InflationPage'),
+    messages: ['finance', 'priceBook'],
+  },
+  '@/features/price-book/pages/PriceBookSettingsPage': {
+    load: () => import('@/features/price-book/pages/PriceBookSettingsPage'),
+    messages: ['finance', 'priceBook'],
+  },
+  '@/features/price-book/pages/ProductPage': {
+    load: () => import('@/features/price-book/pages/ProductPage'),
+    messages: ['charts', 'finance', 'priceBook'],
+  },
+  '@/features/price-book/pages/ProductEditPage': {
+    load: () => import('@/features/price-book/pages/ProductEditPage'),
+    messages: ['finance', 'priceBook'],
+  },
+  '@/features/price-book/pages/VehicleFuelPage': {
+    load: () => import('@/features/price-book/pages/VehicleFuelPage'),
+    messages: ['charts', 'finance', 'priceBook'],
+  },
+  '@/features/price-book/pages/ReceiptPricesPage': {
+    load: () => import('@/features/price-book/pages/ReceiptPricesPage'),
+    messages: ['finance', 'priceBook'],
+  },
+  '@/features/price-book/pages/TransactionPricePage': {
+    load: () => import('@/features/price-book/pages/TransactionPricePage'),
+    messages: ['finance', 'priceBook'],
+  },
+  '@/features/quick-add/pages/QuickAddPage': {
+    load: () => import('@/features/quick-add/pages/QuickAddPage'),
+    messages: ['categories', 'finance', 'quickAdd'],
+  },
+  '@/features/forecast/pages/ForecastPage': {
+    load: () => import('@/features/forecast/pages/ForecastPage'),
+    messages: ['charts', 'finance', 'forecast'],
+  },
+  '@/features/forecast/pages/PlannedItemsPage': {
+    load: () => import('@/features/forecast/pages/PlannedItemsPage'),
+    messages: ['finance', 'forecast'],
+  },
+  '@/features/forecast/pages/ForecastSettingsPage': {
+    load: () => import('@/features/forecast/pages/ForecastSettingsPage'),
+    messages: ['finance', 'forecast'],
+  },
+  '@/features/health-check/pages/HealthCheckPage': {
+    load: () => import('@/features/health-check/pages/HealthCheckPage'),
+    messages: ['finance', 'healthCheck'],
+  },
+  '@/features/health-check/pages/HealthSettingsPage': {
+    load: () => import('@/features/health-check/pages/HealthSettingsPage'),
+    messages: ['finance', 'healthCheck'],
+  },
+  '@/features/health-check/pages/HealthMeasurePage': {
+    load: () => import('@/features/health-check/pages/HealthMeasurePage'),
+    messages: ['charts', 'healthCheck'],
+  },
+  '@/features/weekly-review/pages/WeeklyReviewPage': {
+    load: () => import('@/features/weekly-review/pages/WeeklyReviewPage'),
+    messages: ['finance', 'weeklyReview'],
+  },
+  '@/features/weekly-review/pages/ReviewHistoryPage': {
+    load: () => import('@/features/weekly-review/pages/ReviewHistoryPage'),
+    messages: ['weeklyReview'],
+  },
+  '@/features/weekly-review/pages/ReviewRecordPage': {
+    load: () => import('@/features/weekly-review/pages/ReviewRecordPage'),
+    messages: ['finance', 'weeklyReview'],
+  },
+  '@/features/investments/pages/PortfolioPage': {
+    load: () => import('@/features/investments/pages/PortfolioPage'),
+    messages: ['charts', 'finance', 'investments'],
+  },
+  '@/features/investments/pages/HoldingNewPage': {
+    load: () => import('@/features/investments/pages/HoldingNewPage'),
+    messages: ['finance', 'investments'],
+  },
+  '@/features/investments/pages/HoldingPage': {
+    load: () => import('@/features/investments/pages/HoldingPage'),
+    messages: ['charts', 'finance', 'investments'],
+  },
+  '@/features/investments/pages/NetWorthPage': {
+    load: () => import('@/features/investments/pages/NetWorthPage'),
+    messages: ['charts', 'investments'],
+  },
+  '@/features/money-map/pages/MoneyMapPage': {
+    load: () => import('@/features/money-map/pages/MoneyMapPage'),
+    messages: ['finance', 'investments', 'loans', 'moneyMap', 'schedule'],
+  },
+  '@/features/money-map/pages/MoneyMapSectionPage': {
+    load: () => import('@/features/money-map/pages/MoneyMapSectionPage'),
+    messages: ['finance', 'investments', 'loans', 'moneyMap', 'schedule'],
+  },
+  '@/features/money-map/pages/MoneyMapPreviewPage': {
+    load: () => import('@/features/money-map/pages/MoneyMapPreviewPage'),
+    messages: ['finance', 'investments', 'loans', 'moneyMap', 'schedule'],
+  },
+  '@/features/money-map/pages/MoneyMapTrustedPage': {
+    load: () => import('@/features/money-map/pages/MoneyMapTrustedPage'),
+    messages: ['finance', 'investments', 'loans', 'moneyMap', 'schedule'],
+  },
+  '@/features/money-map/pages/MoneyMapSnapshotPage': {
+    load: () => import('@/features/money-map/pages/MoneyMapSnapshotPage'),
+    messages: ['finance', 'investments', 'loans', 'moneyMap', 'schedule'],
   },
   '@/features/groups/pages/GroupsPage': {
     load: () => import('@/features/groups/pages/GroupsPage'),
@@ -411,6 +871,7 @@ export const routeModules = {
       'finance',
       'groupMoney',
       'groupNav',
+      'lendBorrow',
       'recurring',
       'schedule',
     ],
@@ -418,6 +879,26 @@ export const routeModules = {
   '@/features/group-money/pages/GroupReportsPage': {
     load: () => import('@/features/group-money/pages/GroupReportsPage'),
     messages: ['categories', 'charts', 'finance', 'groupMoney', 'groupNav'],
+  },
+  '@/features/kitty/pages/KittiesPage': {
+    load: () => import('@/features/kitty/pages/KittiesPage'),
+    messages: ['groupNav', 'kitty'],
+  },
+  '@/features/kitty/pages/KittyCreatePage': {
+    load: () => import('@/features/kitty/pages/KittyCreatePage'),
+    messages: ['finance', 'groupNav', 'kitty'],
+  },
+  '@/features/kitty/pages/KittyDetailPage': {
+    load: () => import('@/features/kitty/pages/KittyDetailPage'),
+    messages: ['cashCounter', 'finance', 'groupNav', 'kitty'],
+  },
+  '@/features/kitty/pages/KittyClosePage': {
+    load: () => import('@/features/kitty/pages/KittyClosePage'),
+    messages: ['finance', 'groupNav', 'kitty'],
+  },
+  '@/features/splitwise-import/pages/SplitwiseImportPage': {
+    load: () => import('@/features/splitwise-import/pages/SplitwiseImportPage'),
+    messages: ['finance', 'groupNav', 'receipts', 'splitwise'],
   },
   '@/features/communities/pages/CommunitiesPage': {
     load: () => import('@/features/communities/pages/CommunitiesPage'),
@@ -433,7 +914,7 @@ export const routeModules = {
   },
   '@/features/communities/pages/CommunityPage': {
     load: () => import('@/features/communities/pages/CommunityPage'),
-    messages: ['communities', 'finance'],
+    messages: ['communities', 'finance', 'receipts'],
   },
   '@/features/communities/pages/CommunitySettingsPage': {
     load: () => import('@/features/communities/pages/CommunitySettingsPage'),
@@ -441,11 +922,11 @@ export const routeModules = {
   },
   '@/features/communities/pages/CommunityModerationPage': {
     load: () => import('@/features/communities/pages/CommunityModerationPage'),
-    messages: ['communities', 'finance'],
+    messages: ['communities', 'finance', 'receipts'],
   },
   '@/features/communities/pages/PostPage': {
     load: () => import('@/features/communities/pages/PostPage'),
-    messages: ['communities', 'finance'],
+    messages: ['communities', 'finance', 'receipts'],
   },
   '@/features/challenges/pages/ChallengesPage': {
     load: () => import('@/features/challenges/pages/ChallengesPage'),
@@ -491,6 +972,8 @@ export const routeModules = {
       'finance',
       'goals',
       'groups',
+      'insurance',
+      'investments',
       'recurring',
       'savedFilters',
       'search',
@@ -524,6 +1007,10 @@ export const routeModules = {
   '@/features/admin/pages/AdminUsagePage': {
     load: () => import('@/features/admin/pages/AdminUsagePage'),
     messages: ['adminUsage', 'charts'],
+  },
+  '@/features/admin/pages/AdminProductAnalyticsPage': {
+    load: () => import('@/features/admin/pages/AdminProductAnalyticsPage'),
+    messages: ['adminProductAnalytics'],
   },
   '@/features/admin/pages/AdminJobsPage': {
     load: () => import('@/features/admin/pages/AdminJobsPage'),

@@ -13,6 +13,7 @@ import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
@@ -576,60 +577,15 @@ class _ProgressCard extends ConsumerWidget {
     final ThemeData theme = Theme.of(context);
     final String locale = numberLocaleOf(context, ref);
     final GoalProgress p = goal.progress;
-    final GoalInputGoalType? type = goalTypeOf(goal);
-    final List<Widget> chips = goalChips(l10n, goal);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: Insets.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        HeroSurface(
+          child: _ProgressHero(goal: goal, locale: locale),
+        ),
+        const SizedBox(height: Insets.md),
+        SectionCard(
           children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      ExcludeSemantics(child: Icon(goalTypeIcon(type))),
-                      const SizedBox(width: Insets.sm),
-                      Expanded(
-                        child: Text(
-                          goalTypeLabel(l10n, type),
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (chips.isNotEmpty) ...<Widget>[
-                    const SizedBox(height: Insets.sm),
-                    Wrap(
-                      spacing: Insets.sm,
-                      runSpacing: Insets.xs,
-                      children: chips,
-                    ),
-                  ],
-                  const SizedBox(height: Insets.md),
-                  Text(
-                    l10n.goalPercentSaved(
-                      formatGoalPercent(p.percentBp, locale),
-                    ),
-                    style: theme.textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: Insets.sm),
-                  GoalProgressBar(percentBp: p.percentBp),
-                  const SizedBox(height: Insets.sm),
-                  Text(
-                    l10n.goalSavedOfTarget(
-                      formatMoneyText(p.saved, locale),
-                      formatMoneyText(goal.target, locale),
-                    ),
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                ],
-              ),
-            ),
-            const Divider(height: Insets.lg),
             GoalMoneyRow(label: l10n.goalSavedLabel, money: p.saved),
             GoalMoneyRow(label: l10n.goalTargetLabel, money: goal.target),
             GoalMoneyRow(label: l10n.goalRemainingLabel, money: p.remaining),
@@ -641,11 +597,73 @@ class _ProgressCard extends ConsumerWidget {
               GoalMoneyRow(label: l10n.goalStartingLabel, money: goal.starting),
             CardText(
               l10n.goalContributionCount(p.contributionCount),
-              style: theme.textTheme.bodySmall,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
-      ),
+      ],
+    );
+  }
+}
+
+/// The goal's progress on the hero surface: what kind of goal it is, the
+/// share saved as the headline, a bar and the amounts in words. A widget of
+/// its own so the theme it reads is the hero's.
+class _ProgressHero extends StatelessWidget {
+  const _ProgressHero({required this.goal, required this.locale});
+
+  final GoalDto goal;
+
+  /// The number locale.
+  final String locale;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    final ThemeData theme = Theme.of(context);
+    final Color muted = theme.colorScheme.onSurfaceVariant;
+    final GoalProgress p = goal.progress;
+    final GoalInputGoalType? type = goalTypeOf(goal);
+    final List<Widget> chips = goalChips(l10n, goal);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            ExcludeSemantics(
+              child: Icon(goalTypeIcon(type), size: 20, color: muted),
+            ),
+            const SizedBox(width: Insets.sm),
+            Expanded(
+              child: Text(
+                goalTypeLabel(l10n, type),
+                style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+              ),
+            ),
+          ],
+        ),
+        if (chips.isNotEmpty) ...<Widget>[
+          const SizedBox(height: Insets.sm),
+          Wrap(spacing: Insets.sm, runSpacing: Insets.xs, children: chips),
+        ],
+        const SizedBox(height: Insets.sm + Insets.xs),
+        Text(
+          l10n.goalPercentSaved(formatGoalPercent(p.percentBp, locale)),
+          style: theme.textTheme.headlineLarge,
+        ),
+        const SizedBox(height: Insets.sm + Insets.xs),
+        GoalProgressBar(percentBp: p.percentBp),
+        const SizedBox(height: Insets.sm + Insets.xs),
+        Text(
+          l10n.goalSavedOfTarget(
+            formatMoneyText(p.saved, locale),
+            formatMoneyText(goal.target, locale),
+          ),
+          style: theme.textTheme.titleMedium,
+        ),
+      ],
     );
   }
 }

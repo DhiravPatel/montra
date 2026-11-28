@@ -99,9 +99,9 @@ export function PushDevicesList() {
           return (
             <li
               key={endpoint.id}
-              className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
             >
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
                 <Icon
                   name={endpoint.kind === 'fcm' ? 'smartphone' : 'monitor'}
                   className="size-4"
@@ -109,7 +109,7 @@ export function PushDevicesList() {
               </span>
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-medium break-words text-fg">{name}</p>
+                  <p className="font-semibold break-words text-fg">{name}</p>
                   {endpoint.current_session ? (
                     <StatusBadge tone="info" icon="check-circle">
                       {t('notifications.devices.thisBrowser')}
@@ -168,7 +168,10 @@ export function PushDevicesList() {
       className="space-y-3 border-t border-line pt-4"
     >
       <div className="space-y-1">
-        <h3 id="notification-devices-heading" className="text-base font-semibold text-fg">
+        <h3
+          id="notification-devices-heading"
+          className="text-base font-bold tracking-tight text-fg"
+        >
           {t('notifications.devices.title')}
         </h3>
         <p className="text-sm text-fg-muted">{t('notifications.devices.description')}</p>

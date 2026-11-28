@@ -68,8 +68,11 @@ export function GroupBalancesWidget({ title, planning }: PlanningWidgetProps) {
       {(data) => (
         <ul className="divide-y divide-line">
           {data.group_balances.map((balance) => (
-            <li key={balance.group_id} className="flex items-start gap-3 py-3 first:pt-0">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+            <li
+              key={balance.group_id}
+              className="flex items-start gap-3 py-3.5 first:pt-0 last:pb-0"
+            >
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
                 <Icon
                   name={
                     isGroupType(balance.group_type) ? groupTypeIcon[balance.group_type] : 'users'
@@ -80,7 +83,7 @@ export function GroupBalancesWidget({ title, planning }: PlanningWidgetProps) {
               <div className="min-w-0 flex-1 space-y-1">
                 <Link
                   to={groupBalancesPath(balance.group_id)}
-                  className="font-medium break-words text-fg underline-offset-4 hover:underline"
+                  className="font-semibold break-words text-fg underline-offset-4 hover:underline"
                 >
                   {balance.name}
                 </Link>

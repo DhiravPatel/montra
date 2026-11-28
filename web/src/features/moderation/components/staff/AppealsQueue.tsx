@@ -49,7 +49,7 @@ export function AppealsQueue({
           return (
             <li key={appeal.id} className="space-y-3 py-4 first:pt-0 last:pb-0">
               <div className="space-y-1">
-                <h3 className="font-medium text-fg">
+                <h3 className="font-semibold text-fg">
                   {appeal.community_id
                     ? t('moderation.staff.appeals.community')
                     : t('moderation.staff.appeals.platform')}
@@ -71,7 +71,7 @@ export function AppealsQueue({
                 </p>
                 {appeal.action.reason ? (
                   <p className="text-fg">
-                    <span className="font-medium">{t('moderation.staff.act.reason')}:</span>{' '}
+                    <span className="font-semibold">{t('moderation.staff.act.reason')}:</span>{' '}
                     <span className="break-words whitespace-pre-line">{appeal.action.reason}</span>
                   </p>
                 ) : null}
@@ -79,7 +79,7 @@ export function AppealsQueue({
                   <p className="text-fg-muted">{t('moderation.staff.appeals.alreadyReversed')}</p>
                 ) : null}
               </div>
-              <blockquote className="border-s-4 border-line ps-3 text-sm break-words whitespace-pre-line text-fg">
+              <blockquote className="rounded-lg bg-surface-muted px-4 py-3 text-sm break-words whitespace-pre-line text-fg">
                 {appeal.statement}
               </blockquote>
               <div className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">

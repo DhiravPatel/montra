@@ -1,3 +1,5 @@
+import type { LinkedIdentity, Passkey } from '@/features/settings/api';
+import type { AnalyticsBatch } from '@/shared/analytics/productAnalytics';
 import type { Session, User } from '@/shared/api/types';
 import type { SavedFilter } from '@/shared/savedFilters/api';
 import type {
@@ -25,6 +27,11 @@ import {
 interface TestBackend {
   user: User | null;
   sessions: Session[];
+  /** GET /me/passkeys and GET /me/identities (Security page). */
+  passkeys: Passkey[];
+  identities: LinkedIdentity[];
+  /** GET /auth/providers: whether Continue with Google is offered. */
+  googleEnabled: boolean;
   accounts: Account[];
   categories: Category[];
   tags: Tag[];
@@ -43,12 +50,17 @@ interface TestBackend {
   groupDetails: Record<string, GroupDetail>;
   /** GET /saved-filters (all scopes; the handler filters by `scope`). */
   savedFilters: SavedFilter[];
+  /** Batches received by POST /analytics/events (product analytics, PA-001). */
+  analyticsBatches: AnalyticsBatch[];
 }
 
 function initialState(): TestBackend {
   return {
     user: null,
     sessions: [],
+    passkeys: [],
+    identities: [],
+    googleEnabled: false,
     accounts: [],
     categories: [],
     tags: [],
@@ -63,6 +75,7 @@ function initialState(): TestBackend {
     groups: [],
     groupDetails: {},
     savedFilters: [],
+    analyticsBatches: [],
   };
 }
 

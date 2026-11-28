@@ -16,6 +16,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"montra/backend/internal/apitypes"
+	"montra/backend/internal/domain/forecast"
 	"montra/backend/internal/domain/money"
 	"montra/backend/internal/domain/recurrence"
 	"montra/backend/internal/finance"
@@ -176,56 +177,27 @@ type LinkedPayment struct {
 	LinkedAt      time.Time      `json:"linked_at"`
 }
 
-// PeriodsPerYear returns billing cycles per year as a fraction num/den.
+// billing adapts the stored billing columns to the forecast domain.
+func billing(freq string, interval int16, unit *string) forecast.Billing {
+	b := forecast.Billing{Frequency: freq, Interval: int(interval)}
+	if unit != nil {
+		b.Unit = *unit
+	}
+	return b
+}
+
+// PeriodsPerYear returns billing cycles per year as a fraction num/den
+// (forecast.Billing.PeriodsPerYear).
 func PeriodsPerYear(freq string, interval int16, unit *string) (num, den int64) {
-	switch freq {
-	case "weekly":
-		return 52, 1
-	case "monthly":
-		return 12, 1
-	case "quarterly":
-		return 4, 1
-	case "semiannual":
-		return 2, 1
-	case "yearly":
-		return 1, 1
-	}
-	n := int64(max(interval, 1))
-	if unit == nil {
-		return 12, n
-	}
-	switch *unit {
-	case "day":
-		return 365, n
-	case "week":
-		return 52, n
-	case "year":
-		return 1, n
-	}
-	return 12, n
+	return billing(freq, interval, unit).PeriodsPerYear()
 }
 
 // RenewalSchedule builds the renewal recurrence anchored at the next
-// renewal date. When that date was clamped to a short month's end, the
-// original billing day (from the start date) is kept, so Jan 31 renews on
+// renewal date (forecast.RenewalRule): when that date was clamped to a
+// short month's end, the original billing day is kept, so Jan 31 renews on
 // Feb 28 and then Mar 31.
 func RenewalSchedule(freq string, interval int16, unit *string, start, next time.Time) recurrence.Rule {
-	r := recurrence.Rule{Frequency: freq, Start: dateOnly(next)}
-	if freq == "custom" {
-		r.Interval = int(max(interval, 1))
-		if unit != nil {
-			r.Unit = *unit
-		}
-	}
-	monthly := freq == "monthly" || freq == "quarterly" || freq == "semiannual" || freq == "yearly" ||
-		(freq == "custom" && unit != nil && (*unit == "month" || *unit == "year"))
-	if monthly {
-		lastDay := time.Date(next.Year(), next.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()
-		if next.Day() == lastDay && start.Day() > next.Day() {
-			r.ByMonthDay = start.Day()
-		}
-	}
-	return r
+	return forecast.RenewalRule(billing(freq, interval, unit), start, next)
 }
 
 const subCols = `s.id, s.name, s.plan_name, s.merchant_id, m.name, s.category_id, s.amount_minor, s.currency, s.billing_frequency,
@@ -284,12 +256,7 @@ func scan(r pgx.Row, me uuid.UUID) (*row, error) {
 	if x.ReminderDaysBefore == nil {
 		x.ReminderDaysBefore = []int16{}
 	}
-	num, den := PeriodsPerYear(x.BillingFrequency, x.IntervalCount, x.IntervalUnit)
-	annual, err := money.MulRatio(x.amount, num, den)
-	if err != nil {
-		return nil, err
-	}
-	monthly, err := money.MulRatio(x.amount, num, den*12)
+	annual, monthly, err := forecast.NormalizedCost(x.amount, billing(x.BillingFrequency, x.IntervalCount, x.IntervalUnit))
 	if err != nil {
 		return nil, err
 	}
@@ -492,39 +459,74 @@ func (s *Service) create(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Subsc
 
 // List returns subscriptions (all non-cancelled by default).
 func (s *Service) List(ctx context.Context, status string) ([]SubscriptionDTO, error) {
+	return s.ListFiltered(ctx, SubscriptionListFilter{Status: status})
+}
+
+// SubscriptionListFilter selects subscriptions for GET /subscriptions:
+// Status as there and, when RenewsFrom and RenewsTo are set (local dates),
+// only trial and active subscriptions whose next renewal date is in that
+// range (inclusive).
+type SubscriptionListFilter struct {
+	Status     string
+	RenewsFrom *time.Time
+	RenewsTo   *time.Time
+}
+
+// ListFiltered lists the caller's subscriptions matching f.
+func (s *Service) ListFiltered(ctx context.Context, f SubscriptionListFilter) ([]SubscriptionDTO, error) {
 	uid, err := identity.UserID(ctx)
 	if err != nil {
 		return nil, err
 	}
-	out := []SubscriptionDTO{}
+	var out []SubscriptionDTO
 	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `select `+subCols+subFrom+` where ($1 = 'all' or ($1 = '' and s.status <> 'cancelled') or s.status = $1)
-			order by s.next_renewal_date nulls last, s.name limit 500`, status)
-		if err != nil {
-			return err
-		}
-		var list []*row
-		for rows.Next() {
-			x, err := scan(rows, uid)
-			if err != nil {
-				rows.Close()
-				return err
-			}
-			list = append(list, x)
-		}
-		rows.Close()
-		if err := rows.Err(); err != nil {
-			return err
-		}
-		for _, x := range list {
-			if err := s.enrich(ctx, tx, x); err != nil {
-				return err
-			}
-			out = append(out, x.SubscriptionDTO)
-		}
-		return nil
+		out, err = s.listInTx(ctx, tx, uid, f)
+		return err
 	})
 	return out, database.MapError(err)
+}
+
+// CountInTx counts the subscriptions GET /subscriptions lists for uid with
+// f, inside tx (their RLS transaction). The Weekly Review's "renewing this
+// week" task links to /subscriptions?renews_from=…&renews_to=… (the week).
+func (s *Service) CountInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f SubscriptionListFilter) (int, error) {
+	l, err := s.listInTx(ctx, tx, uid, f)
+	return len(l), err
+}
+
+func (s *Service) listInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f SubscriptionListFilter) ([]SubscriptionDTO, error) {
+	out := []SubscriptionDTO{}
+	ranged := f.RenewsFrom != nil && f.RenewsTo != nil
+	var from, to *time.Time
+	if ranged {
+		from, to = f.RenewsFrom, f.RenewsTo
+	}
+	rows, err := tx.Query(ctx, `select `+subCols+subFrom+` where ($1 = 'all' or ($1 = '' and s.status <> 'cancelled') or s.status = $1)
+		and ($2::date is null or (s.status in ('trial','active') and s.next_renewal_date between $2::date and $3::date))
+		order by s.next_renewal_date nulls last, s.name limit 500`, f.Status, from, to)
+	if err != nil {
+		return nil, err
+	}
+	var list []*row
+	for rows.Next() {
+		x, err := scan(rows, uid)
+		if err != nil {
+			rows.Close()
+			return nil, err
+		}
+		list = append(list, x)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	for _, x := range list {
+		if err := s.enrich(ctx, tx, x); err != nil {
+			return nil, err
+		}
+		out = append(out, x.SubscriptionDTO)
+	}
+	return out, nil
 }
 
 // Get returns a subscription with its history.

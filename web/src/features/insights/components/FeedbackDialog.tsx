@@ -47,7 +47,7 @@ export function FeedbackDialog({
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
         {insight ? (
-          <p className="text-sm font-medium text-fg">
+          <p className="text-sm font-semibold text-fg">
             {insightText(insight, t, formatLocale).title}
           </p>
         ) : null}

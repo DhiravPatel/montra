@@ -3,10 +3,12 @@ package recurring
 import (
 	"context"
 	"net/http"
+	"strconv"
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/google/uuid"
 
+	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/ratelimit"
 )
@@ -121,9 +123,18 @@ func (s *Service) Routes(api huma.API) {
 
 	httpx.Protected(api, httpx.Op("bills-list", http.MethodGet, "/bills", "List bills with payment state", tag),
 		func(ctx context.Context, in *struct {
-			Status string `query:"status" enum:"active,paused,archived,all,"`
+			Status        string `query:"status" enum:"active,paused,archived,all,"`
+			DueWithinDays string `query:"due_within_days" pattern:"^([0-9]|[1-5][0-9]|60)?$" doc:"0 to 60: only active bills whose oldest unpaid occurrence is due on or before today + this many days in the bill's time zone (overdue ones included). Omit for every bill"`
 		}) (*httpx.Response[[]BillDTO], error) {
-			l, err := s.ListBills(ctx, in.Status)
+			f := BillListFilter{Status: in.Status}
+			if in.DueWithinDays != "" {
+				n, err := strconv.Atoi(in.DueWithinDays)
+				if err != nil || n < 0 || n > MaxDueWithinDays {
+					return nil, apperr.FieldError("query.due_within_days", "Choose 0 to 60 days.")
+				}
+				f.DueWithinDays = &n
+			}
+			l, err := s.ListBillsFiltered(ctx, f)
 			if err != nil {
 				return nil, err
 			}
@@ -218,7 +229,7 @@ func (s *Service) Routes(api huma.API) {
 			return httpx.OK(ctx, l), nil
 		})
 	httpx.Protected(api, httpx.Op("calendar", http.MethodGet, "/calendar",
-		"Upcoming bills, recurring items, subscription renewals, trial ends and goal dates", "Planning"),
+		"Upcoming bills, recurring items, subscription renewals, trial ends, goal dates and Think Twice decision dates", "Planning"),
 		func(ctx context.Context, in *struct {
 			From string `query:"from" doc:"YYYY-MM-DD, default today"`
 			To   string `query:"to" doc:"YYYY-MM-DD, default today + 30 (range at most 93 days)"`

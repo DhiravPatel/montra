@@ -87,7 +87,11 @@ Widget _requestsSection(
   if (value.isEmpty) {
     return Padding(
       padding: const EdgeInsets.all(Insets.md),
-      child: Text(l10n.helpNoRequests),
+      child: Text(
+        l10n.helpNoRequests,
+        style: Theme.of(context).textTheme.bodyMedium
+            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+      ),
     );
   }
   return Column(
@@ -239,14 +243,16 @@ class _Guides extends StatelessWidget {
           child: Text(l10n.helpGuidesDescription),
         ),
         ListTile(
-          leading: const Icon(Icons.search),
+          leading: const CircleAvatar(child: Icon(Icons.search, size: 20)),
           title: Text(l10n.helpGuidesSearch),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(AppRoutes.helpGuides),
         ),
         for (final HelpGuideTopic topic in HelpGuideTopic.values)
           ListTile(
-            leading: const Icon(Icons.menu_book_outlined),
+            leading: const CircleAvatar(
+              child: Icon(Icons.menu_book_outlined, size: 20),
+            ),
             title: Text(topic.title(l10n)),
             subtitle: Text(
               helpGuides

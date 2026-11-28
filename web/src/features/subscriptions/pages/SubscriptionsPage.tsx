@@ -3,6 +3,7 @@ import { hasErrorCode } from '@/shared/api/errors';
 import { Alert } from '@/shared/components/Alert';
 import { Button, ButtonLink } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
+import { FilterNotice } from '@/shared/components/FilterNotice';
 import { Icon } from '@/shared/components/Icon';
 import { MoneyText } from '@/shared/components/MoneyText';
 import { PageHeader } from '@/shared/components/PageHeader';
@@ -11,11 +12,11 @@ import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared
 import { StatusBadge } from '@/shared/components/StatusBadge';
 import { paths, subscriptionPath } from '@/shared/config/paths';
 import type { Subscription } from '@/shared/finance/types';
-import { formatLocalDate } from '@/shared/formatting/dates';
+import { formatLocalDate, isLocalDate } from '@/shared/formatting/dates';
 import { useFormatMoney } from '@/shared/formatting/useFormatMoney';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useI18n } from '@/shared/i18n/I18nContext';
-import { type SubscriptionListStatus, useSubscriptions } from '../api';
+import { type RenewalRange, type SubscriptionListStatus, useSubscriptions } from '../api';
 import { SubscriptionStatusBadge } from '../components/SubscriptionStatusBadge';
 import { SubscriptionsSubNav } from '../components/SubscriptionsSubNav';
 import { SummaryCard } from '../components/SummaryCard';
@@ -27,12 +28,19 @@ const LIST_LIMIT = 500;
 
 /** Subscriptions with the server's normalized monthly and yearly costs. */
 export function SubscriptionsPage() {
-  const { t } = useI18n();
+  const { t, formatLocale } = useI18n();
   useDocumentTitle(t('subscriptions.title'));
   const [params, setParams] = useSearchParams();
   const raw = params.get('status') ?? '';
   const status: SubscriptionListStatus = isListFilter(raw) ? raw : '';
-  const list = useSubscriptions(status);
+  // `?renews_from=…&renews_to=…` (a Weekly Review task): renewals in that range.
+  const renewsFrom = params.get('renews_from') ?? '';
+  const renewsTo = params.get('renews_to') ?? '';
+  const renews: RenewalRange | undefined =
+    isLocalDate(renewsFrom) && isLocalDate(renewsTo) && renewsFrom <= renewsTo
+      ? { from: renewsFrom, to: renewsTo }
+      : undefined;
+  const list = useSubscriptions(status, renews);
 
   const setStatus = (next: string) => {
     setParams(
@@ -64,7 +72,7 @@ export function SubscriptionsPage() {
     );
   } else if (list.data.length === 0) {
     content =
-      status === '' ? (
+      status === '' && !renews ? (
         <EmptyState
           icon="repeat"
           title={t('subscriptions.empty.title')}
@@ -130,6 +138,15 @@ export function SubscriptionsPage() {
         }
       />
       <SubscriptionsSubNav />
+      {renews ? (
+        <FilterNotice
+          label={t('subscriptions.filter.renewing', {
+            from: formatLocalDate(renews.from, formatLocale, 'long'),
+            to: formatLocalDate(renews.to, formatLocale, 'long'),
+          })}
+          clearTo={status ? `${paths.subscriptions}?status=${status}` : paths.subscriptions}
+        />
+      ) : null}
       <SummaryCard />
       <Card
         title={t('subscriptions.list.title')}
@@ -181,7 +198,7 @@ function SubscriptionRow({ subscription }: { subscription: Subscription }) {
       <div className="min-w-0 flex-1 space-y-1">
         <Link
           to={subscriptionPath(subscription.id)}
-          className="font-medium text-fg underline-offset-4 hover:underline"
+          className="font-semibold text-fg underline-offset-4 hover:underline"
         >
           {subscription.name}
         </Link>

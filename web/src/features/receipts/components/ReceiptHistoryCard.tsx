@@ -29,13 +29,13 @@ export function ReceiptHistoryCard({ receipt }: { receipt: ReceiptDetail }) {
               created ? formatDateTime(created, formatLocale) : null,
             ].filter(Boolean);
             return (
-              <li key={entry.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+              <li key={entry.id} className="flex items-start gap-3 py-3.5 first:pt-0 last:pb-0">
                 <Icon
                   name={entry.method === 'manual' ? 'pencil' : 'history'}
                   className="mt-0.5 size-4 shrink-0 text-fg-muted"
                 />
                 <div className="min-w-0 space-y-0.5">
-                  <p className="font-medium text-fg">{t(extractionMethodLabel(entry.method))}</p>
+                  <p className="font-semibold text-fg">{t(extractionMethodLabel(entry.method))}</p>
                   <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
                 </div>
               </li>

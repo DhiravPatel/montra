@@ -362,6 +362,31 @@ const messages = {
   'groupMoney.balances.originalHelp': 'हर खर्च से कौन किसका देनदार है, हर दो लोगों के बीच मिलाकर।',
   'groupMoney.balances.simplifiedIn': '{currency} में सबसे कम भुगतान',
   'groupMoney.balances.originalIn': '{currency} में मूल बकाया',
+  'groupMoney.move.action': 'उधार लेन-देन में ले जाएँ',
+  'groupMoney.move.title': 'उधार लेन-देन में ले जाएँ',
+  'groupMoney.move.body': 'आपके और {name} के बीच के {amount} एक साझा उधार के रूप में जारी रहेंगे।',
+  'groupMoney.move.how':
+    'उनकी पुष्टि तक समूह में कुछ नहीं बदलता। फिर बैलेंस यहाँ चुकता गिना जाता है, और उधार, उधार लेन-देन में दर्ज रहता है। Montra कभी पैसा नहीं भेजता।',
+  'groupMoney.move.amount': 'ले जाने वाली रकम',
+  'groupMoney.move.amountHelp': 'पूरा बैलेंस ({amount}) ले जाने के लिए खाली छोड़ें।',
+  'groupMoney.move.promiseDate': 'लौटाने का वादा',
+  'groupMoney.move.note': 'निजी नोट',
+  'groupMoney.move.noteHelp': 'इसे सिर्फ़ आप देख सकते हैं।',
+  'groupMoney.move.submit': 'पुष्टि के लिए भेजें',
+  'groupMoney.move.done': 'पुष्टि के लिए {name} को भेजा गया',
+  'groupMoney.move.errors.no_balance_to_move': 'आप दोनों के बीच ले जाने के लिए कोई बैलेंस नहीं है।',
+  'groupMoney.move.errors.amount_exceeds_group_balance':
+    'यह आप दोनों के बीच के बैलेंस से ज़्यादा है: ज़्यादा से ज़्यादा {amount}।',
+  'groupMoney.move.errors.amount_exceeds_group_balance_generic':
+    'यह आप दोनों के बीच के बैलेंस से ज़्यादा है।',
+  'groupMoney.move.errors.conversion_pending':
+    'इस बैलेंस को ले जाने का अनुरोध पहले से पुष्टि की राह देख रहा है।',
+  'groupMoney.move.errors.group_balance_changed':
+    'समूह का बैलेंस बदल गया। उधार लेन-देन में ले जाने का नया अनुरोध करें।',
+  'groupMoney.move.errors.group_archived': 'यह समूह संग्रहीत है; बदलाव के लिए इसे वापस लाएँ।',
+  'groupMoney.move.errors.record_limit_reached':
+    'आप खुले उधार की सीमा तक पहुँच गए हैं। पहले कुछ बंद करें।',
+  'groupMoney.move.errors.date_before_given': 'वादे की तारीख आज से पहले नहीं हो सकती।',
   'groupMoney.balances.allSettled': 'सबका हिसाब बराबर है',
   'groupMoney.balances.allSettledBody': 'अभी किसी पर किसी का बकाया नहीं है।',
   'groupMoney.balances.formerMembers':
@@ -476,6 +501,11 @@ const messages = {
   'groupMoney.settlement.viewOriginal': 'मूल भुगतान देखें',
   'groupMoney.settlement.viewCorrection': 'सुधारा गया भुगतान देखें',
   'groupMoney.settlement.voidedTitle': 'यह भुगतान रद्द कर दिया गया था',
+  'groupMoney.settlement.converted': 'उधार लेन-देन में ले जाया गया',
+  'groupMoney.settlement.convertedTitle': 'उधार लेन-देन में ले जाया गया',
+  'groupMoney.settlement.convertedBody':
+    'यह बैलेंस आप दोनों के बीच एक साझा उधार के रूप में जारी है। यहाँ इसे चुकाया हुआ गिना जाता है और यह सिर्फ़ उधार लेन-देन में बदलता है।',
+  'groupMoney.settlement.convertedOpen': 'उधार खोलें',
   'groupMoney.settlement.voidedBody': 'यह अब बकाया में नहीं गिना जाता।',
   'groupMoney.settlement.voidedReason': 'यह अब बकाया में नहीं गिना जाता। कारण: {reason}',
   'groupMoney.settlement.conflict':
@@ -667,6 +697,34 @@ const messages = {
   'groupMoney.rule.items_exceed_total': 'आइटम मिलाकर कुल से ज़्यादा हो रहे हैं।',
   'groupMoney.rule.items_need_amount': 'कम से कम एक आइटम की राशि होनी चाहिए।',
   'groupMoney.rule.payer_only': 'सिर्फ़ भुगतान करने वाला ही इस खर्च को खाते में दर्ज कर सकता है।',
+  'groupMoney.kitty.people': 'लोग',
+  'groupMoney.kitty.kitties': 'किटियाँ',
+  'groupMoney.kitty.option': 'किटी — {name}',
+  'groupMoney.kitty.paidBy': 'किटी से भुगतान — {name}',
+  'groupMoney.kitty.paidByLabel': 'भुगतान किसने किया',
+  'groupMoney.kitty.paidByHelp':
+    'किटी के नकद से भुगतान। हिस्सेदार पहले किटी के सदस्य होते हैं; ग्रुप बैलेंस नहीं बदलते।',
+  'groupMoney.kitty.payerFixed': 'खर्च जोड़ने के बाद भुगतान करने वाला नहीं बदल सकता।',
+  'groupMoney.kitty.badge': 'किटी',
+  'groupMoney.imported.splitwise': 'Splitwise से इम्पोर्ट',
+  'groupMoney.imported.splitwiseNet': 'Splitwise से इम्पोर्ट (नेट)',
+  'groupMoney.kitty.advance': 'रखने वाले का अग्रिम:',
+  'groupMoney.kitty.moved': 'किटी से आया',
+  'groupMoney.kitty.advanceTitle':
+    'किटी में केवल {available} है। क्या बाकी {shortfall} आपने खुद दिए?',
+  'groupMoney.kitty.advanceBody': 'अगर हाँ, तो यह आपका अग्रिम दर्ज होगा: किटी पर आपका बकाया।',
+  'groupMoney.kitty.advanceYes': 'हाँ, मैंने दिए',
+  'groupMoney.kitty.advanceNo': 'नहीं, पहले योगदान दर्ज करें',
+  'groupMoney.kitty.shortTitle': 'किटी में पर्याप्त नकद नहीं है',
+  'groupMoney.kitty.shortBody':
+    'किटी में केवल {available} है; {shortfall} कम है। पहले टॉप-अप माँगें।',
+  'groupMoney.kitty.requestTopUp': 'टॉप-अप माँगें',
+  'groupMoney.kitty.insufficient': 'किटी में इसके लिए पर्याप्त नकद नहीं है।',
+  'groupMoney.kitty.payerFixedError':
+    'भुगतान करने वाला किटी और लोगों के बीच नहीं बदल सकता; खर्च हटाकर फिर जोड़ें।',
+  'groupMoney.kitty.notOpen': 'यह किटी अब खर्च नहीं लेती।',
+  'groupMoney.kitty.memberRequired': 'किटी खर्च बाँटने वाले सभी किटी में होने चाहिए।',
+  'groupMoney.kitty.currency': 'किटी केवल अपनी मुद्रा में भुगतान करती है।',
   'groupMoney.rule.group_archived':
     'यह समूह संग्रहित है। बदलाव करने के लिए मालिक इसे फिर से चालू कर सकता है।',
   'groupMoney.rule.settlement_dispute':

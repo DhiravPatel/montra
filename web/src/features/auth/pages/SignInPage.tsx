@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useLocation } from 'react-router';
 import { z } from 'zod';
 import { hasErrorCode } from '@/shared/api/errors';
 import { sensitiveMutation } from '@/shared/api/mutationOptions';
@@ -22,8 +23,13 @@ import { useT } from '@/shared/i18n/I18nContext';
 import type { MessageKey } from '@/shared/i18n/types';
 import { currentPasswordSchema, emailSchema } from '@/shared/validation/schemas';
 import { authApi } from '../api';
+import { AlternativeSignIn } from '../components/AlternativeSignIn';
 import { AuthCard } from '../components/AuthCard';
+import { GoogleButton } from '../components/GoogleButton';
+import { useProviders } from '@/shared/auth/providers';
 import { MfaChallengeForm } from '../components/MfaChallengeForm';
+import { PasskeySignInButton } from '../components/PasskeySignInButton';
+import { isPasskeySupported } from '@/shared/auth/webauthn';
 import { ResendVerification } from '../components/ResendVerification';
 import { RetryAfterNotice } from '../components/RetryAfterNotice';
 import { useRetryAfter } from '../hooks/useRetryAfter';
@@ -87,12 +93,24 @@ function ProblemAlert({ problem }: { problem: Problem }) {
   }
 }
 
+/** An email handed over by another page (e.g. the Google callback), never from the URL. */
+function prefilledEmail(state: unknown): string {
+  if (typeof state === 'object' && state !== null && 'email' in state) {
+    const { email } = state;
+    if (typeof email === 'string' && email.length <= 320) return email;
+  }
+  return '';
+}
+
 function SignInForm({ onMfaRequired }: { onMfaRequired: (token: string) => void }) {
   const t = useT();
   const { completeSignIn, clearNotice } = useAuth();
   const announce = useAnnounce();
+  const location = useLocation();
   const [problem, setProblem] = useState<Problem | null>(null);
   const retry = useRetryAfter();
+  const providers = useProviders();
+  const [passkeys] = useState(isPasskeySupported);
 
   const schema = useMemo(
     () => z.object({ email: emailSchema(t), password: currentPasswordSchema(t) }),
@@ -100,7 +118,7 @@ function SignInForm({ onMfaRequired }: { onMfaRequired: (token: string) => void 
   );
   const form = useForm<SignInValues, unknown, SignInValues>({
     resolver: zodResolver(schema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { email: prefilledEmail(location.state), password: '' },
   });
 
   const mutation = useMutation({ ...sensitiveMutation, mutationFn: authApi.login });
@@ -153,7 +171,8 @@ function SignInForm({ onMfaRequired }: { onMfaRequired: (token: string) => void 
       <TextField
         label={t('auth.fields.email')}
         type="email"
-        autoComplete="email"
+        // "webauthn" lets the browser offer passkeys in the email autofill (conditional UI).
+        autoComplete="username webauthn"
         inputMode="email"
         spellCheck={false}
         error={errors.email?.message}
@@ -174,6 +193,20 @@ function SignInForm({ onMfaRequired }: { onMfaRequired: (token: string) => void 
         {t('auth.signIn.submit')}
       </Button>
       <RetryAfterNotice seconds={retry.remaining} />
+      <AlternativeSignIn show={passkeys || providers.data?.google === true}>
+        <PasskeySignInButton
+          onProblem={(text) => {
+            setProblem(text ? { kind: 'message', text } : null);
+          }}
+          onRateLimited={retry.capture}
+        />
+        <GoogleButton
+          request={() => ({ intent: 'sign_in', login_hint: form.getValues('email') || undefined })}
+          onProblem={(text) => {
+            setProblem(text ? { kind: 'message', text } : null);
+          }}
+        />
+      </AlternativeSignIn>
     </form>
   );
 }

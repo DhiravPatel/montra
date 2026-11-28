@@ -14,6 +14,7 @@ import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
@@ -454,7 +455,6 @@ class _RuleBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final ThemeData theme = Theme.of(context);
     final String locale = Localizations.localeOf(context).toString();
     final Map<String, AccountDto> accounts = ref.watch(accountIndexProvider);
     final Map<String, CategoryDto> categories = ref.watch(
@@ -485,60 +485,75 @@ class _RuleBody extends ConsumerWidget {
       padding: const EdgeInsets.all(Insets.md),
       physics: const AlwaysScrollableScrollPhysics(),
       children: <Widget>[
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(Insets.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    ExcludeSemantics(child: Icon(recurringKindIcon(kind))),
-                    const SizedBox(width: Insets.sm),
-                    Expanded(
-                      child: Text(
-                        recurringKindLabel(l10n, kind),
-                        style: theme.textTheme.bodyMedium,
+        HeroSurface(
+          // A builder so the theme read below is the hero's.
+          child: Builder(
+            builder: (BuildContext context) {
+              final ThemeData theme = Theme.of(context);
+              final Color mutedColor = theme.colorScheme.onSurfaceVariant;
+              final TextStyle? muted = theme.textTheme.bodyMedium?.copyWith(
+                color: mutedColor,
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      ExcludeSemantics(
+                        child: Icon(
+                          recurringKindIcon(kind),
+                          size: 20,
+                          color: mutedColor,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: Insets.sm),
-                if (amount != null && !rule.amountIsVariable)
-                  MoneyText(amount, style: theme.textTheme.headlineMedium)
-                else
-                  Text(
-                    l10n.recurringAmountVaries,
-                    style: theme.textTheme.titleLarge,
+                      const SizedBox(width: Insets.sm),
+                      Expanded(
+                        child: Text(
+                          recurringKindLabel(l10n, kind),
+                          style: muted,
+                        ),
+                      ),
+                    ],
                   ),
-                const SizedBox(height: Insets.sm),
-                Text(
-                  scheduleSummary(l10n, schedule, locale: locale),
-                  style: theme.textTheme.bodyLarge,
-                ),
-                Text(
-                  scheduleRange(l10n, schedule, locale: locale),
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: Insets.sm),
-                Wrap(
-                  spacing: Insets.sm,
-                  runSpacing: Insets.xs,
-                  children: <Widget>[
-                    StatusLabel(
-                      text: statusText,
-                      tone: tone,
-                      semanticsLabel: l10n.recurringStatusSemantics(statusText),
+                  const SizedBox(height: Insets.sm),
+                  if (amount != null && !rule.amountIsVariable)
+                    MoneyText(amount, style: theme.textTheme.headlineLarge)
+                  else
+                    Text(
+                      l10n.recurringAmountVaries,
+                      style: theme.textTheme.headlineSmall,
                     ),
-                    if (rule.autoPost)
+                  const SizedBox(height: Insets.sm),
+                  Text(
+                    scheduleSummary(l10n, schedule, locale: locale),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  Text(
+                    scheduleRange(l10n, schedule, locale: locale),
+                    style: muted,
+                  ),
+                  const SizedBox(height: Insets.sm + Insets.xs),
+                  Wrap(
+                    spacing: Insets.sm,
+                    runSpacing: Insets.xs,
+                    children: <Widget>[
                       StatusLabel(
-                        text: l10n.recurringAutoPostOn,
-                        icon: Icons.bolt,
+                        text: statusText,
+                        tone: tone,
+                        semanticsLabel: l10n.recurringStatusSemantics(
+                          statusText,
+                        ),
                       ),
-                  ],
-                ),
-              ],
-            ),
+                      if (rule.autoPost)
+                        StatusLabel(
+                          text: l10n.recurringAutoPostOn,
+                          icon: Icons.bolt,
+                        ),
+                    ],
+                  ),
+                ],
+              );
+            },
           ),
         ),
         if (!isManagedHere(kind)) ...<Widget>[
@@ -580,7 +595,12 @@ class _RuleBody extends ConsumerWidget {
             if (parts.open.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Insets.sm),
-                child: Text(l10n.recurringNothingUpcoming),
+                child: Text(
+                  l10n.recurringNothingUpcoming,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
               )
             else
               for (final OccurrenceDto o in parts.open)

@@ -147,6 +147,74 @@ func Secret(s string) bool {
 	return false
 }
 
+// LabelledSecret reports whether the text contains a labelled CVV, PIN,
+// OTP or password. Unlike Secret it ignores bare digit runs, for fields
+// such as serial numbers and IMEIs that are legitimately long and may pass
+// the Luhn check.
+func LabelledSecret(s string) bool { return secretWords.MatchString(s) }
+
+// Indian identity numbers (Money Map never stores them, spec §8.2).
+var (
+	// aadhaarRe finds 12 digits, as one run or grouped 4-4-4 with spaces or
+	// hyphens, not touching other digits. UIDAI numbers never start with 0
+	// or 1.
+	aadhaarRe = regexp.MustCompile(`(?:^|[^0-9])([2-9][0-9]{3})[ -]?([0-9]{4})[ -]?([0-9]{4})(?:$|[^0-9])`)
+	// panRe finds a PAN: five letters (the fourth is the holder type), four
+	// digits and a check letter, as its own word.
+	panRe = regexp.MustCompile(`(?i)\b[a-z]{3}[abcfghjlpt][a-z][0-9]{4}[a-z]\b`)
+)
+
+// Aadhaar reports whether the text contains an Aadhaar number: 12 digits
+// (with or without spaces or hyphens between the groups of four) whose
+// Verhoeff check digit is valid. The checksum keeps ordinary 12-digit
+// figures (dates, phone numbers with a country code) from matching
+// nine times out of ten.
+func Aadhaar(s string) bool {
+	for _, m := range aadhaarRe.FindAllStringSubmatch(s, -1) {
+		if Verhoeff(m[1] + m[2] + m[3]) {
+			return true
+		}
+	}
+	return false
+}
+
+// PAN reports whether the text contains a Permanent Account Number
+// (AAAAA9999A, any letter case).
+func PAN(s string) bool { return panRe.MatchString(s) }
+
+// IdentityNumber reports whether the text contains an Aadhaar number or a
+// PAN.
+func IdentityNumber(s string) bool { return Aadhaar(s) || PAN(s) }
+
+var (
+	verhoeffD = [10][10]byte{
+		{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, {1, 2, 3, 4, 0, 6, 7, 8, 9, 5}, {2, 3, 4, 0, 1, 7, 8, 9, 5, 6}, {3, 4, 0, 1, 2, 8, 9, 5, 6, 7},
+		{4, 0, 1, 2, 3, 9, 5, 6, 7, 8}, {5, 9, 8, 7, 6, 0, 4, 3, 2, 1}, {6, 5, 9, 8, 7, 1, 0, 4, 3, 2}, {7, 6, 5, 9, 8, 2, 1, 0, 4, 3},
+		{8, 7, 6, 5, 9, 3, 2, 1, 0, 4}, {9, 8, 7, 6, 5, 4, 3, 2, 1, 0},
+	}
+	verhoeffP = [8][10]byte{
+		{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, {1, 5, 7, 6, 2, 8, 3, 0, 9, 4}, {5, 8, 0, 3, 7, 9, 6, 1, 4, 2}, {8, 9, 1, 6, 0, 4, 3, 5, 2, 7},
+		{9, 4, 5, 3, 1, 2, 6, 8, 7, 0}, {4, 2, 8, 6, 5, 7, 3, 9, 0, 1}, {2, 7, 9, 3, 8, 0, 6, 4, 1, 5}, {7, 0, 4, 6, 9, 1, 3, 2, 5, 8},
+	}
+)
+
+// Verhoeff validates a digit string whose last digit is a Verhoeff check
+// digit (used by Aadhaar).
+func Verhoeff(d string) bool {
+	if d == "" {
+		return false
+	}
+	c := byte(0)
+	for i := 0; i < len(d); i++ {
+		ch := d[len(d)-1-i]
+		if ch < '0' || ch > '9' {
+			return false
+		}
+		c = verhoeffD[c][verhoeffP[i%8][ch-'0']]
+	}
+	return c == 0
+}
+
 // Luhn validates a 13-19 digit card number checksum.
 func Luhn(d string) bool {
 	if len(d) < 13 || len(d) > 19 {

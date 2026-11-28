@@ -53,7 +53,7 @@ test('income is recorded and an edit is saved with its history (journeys 4 and 5
   await expect(page.getByText('+₹50,000.00').first()).toBeVisible();
 
   // Edit the amount and description; the history records the edit.
-  await page.getByRole('link', { name: 'Edit' }).click();
+  await page.getByRole('link', { name: 'Edit', exact: true }).click();
   await expect(pageHeading(page, 'Edit transaction')).toBeVisible();
   await page.getByLabel('Amount').fill('52500.50');
   await page.getByLabel(/^Description/).fill('November salary with bonus');

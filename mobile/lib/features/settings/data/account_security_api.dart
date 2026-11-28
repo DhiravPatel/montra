@@ -67,6 +67,50 @@ class AccountSecurityApi {
     decode: (Map<String, Object?> json) =>
         decodeEnvelopeMfaActivation(json).data.recoveryCodes,
   );
+
+  /// `GET /me/passkeys`.
+  Future<List<PasskeyDto>> listPasskeys() => _client.send(
+    ApiEndpoints.listPasskeys,
+    decode: (Map<String, Object?> json) =>
+        decodeEnvelopeListPasskeyDto(json).data,
+  );
+
+  /// `PATCH /me/passkeys/{id}` — gives a passkey a new name.
+  Future<PasskeyDto> renamePasskey(String id, String nickname) => _client.send(
+    ApiEndpoints.renamePasskey,
+    pathParameters: <String, String>{'id': id},
+    body: PasskeyRenameBody(nickname: nickname).toJson(),
+    decode: (Map<String, Object?> json) => decodeEnvelopePasskeyDto(json).data,
+  );
+
+  /// `DELETE /me/passkeys/{id}` — requires recent re-authentication.
+  Future<void> deletePasskey(String id) => _client.send(
+    ApiEndpoints.deletePasskey,
+    pathParameters: <String, String>{'id': id},
+    decode: decodeEnvelopeEmpty,
+  );
+
+  /// `GET /me/identities` — linked sign-in identities (Google).
+  Future<List<IdentityDto>> listIdentities() => _client.send(
+    ApiEndpoints.listIdentities,
+    decode: (Map<String, Object?> json) =>
+        decodeEnvelopeListIdentityDto(json).data,
+  );
+
+  /// `POST /me/identities/google/start` — requires recent re-authentication;
+  /// returns the Google consent URL to open in the browser.
+  Future<GoogleStart> googleLinkStart() => _client.send(
+    ApiEndpoints.googleLinkStart,
+    decode: (Map<String, Object?> json) => decodeEnvelopeGoogleStart(json).data,
+  );
+
+  /// `DELETE /me/identities/{provider}` — requires recent re-authentication;
+  /// a password or passkey must remain.
+  Future<void> unlinkIdentity(String provider) => _client.send(
+    ApiEndpoints.unlinkIdentity,
+    pathParameters: <String, String>{'provider': provider},
+    decode: decodeEnvelopeEmpty,
+  );
 }
 
 /// Account security endpoints. Overridden in tests.

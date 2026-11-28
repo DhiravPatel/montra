@@ -22,6 +22,7 @@ import {
   paysAnything,
   trimDecimal,
 } from './splitForm';
+import { kittyIdOf, kittyPayerValue } from './kittyPayer';
 import type {
   Conversion,
   ExpenseItemInput,
@@ -172,6 +173,11 @@ export function expenseToValues(
     locale,
   );
   const saved = savedRateOf(expense);
+  // A kitty-paid expense stays kitty-paid (who paid cannot change on edit).
+  if (expense.paid_by_kitty) {
+    payers.payerMode = 'one';
+    payers.singlePayer = kittyPayerValue(expense.paid_by_kitty.kitty_id);
+  }
   return {
     description: expense.description,
     amount: decimalToInput(expense.amount.amount, locale),
@@ -469,7 +475,13 @@ export function toExpenseInput(
   // A single payer is sent without an amount: the server makes it the whole
   // (possibly converted) total, so the form never converts money itself.
   const payers = payersInput(values, undefined, context);
-  if (payers.payers) body.payers = payers.payers;
+  const kittyId = values.payerMode === 'one' ? kittyIdOf(values.singlePayer) : null;
+  if (kittyId) {
+    // Paid by a kitty: no person paid, so no payers (and no payer account).
+    body.payer_kitty_id = kittyId;
+  } else if (payers.payers) {
+    body.payers = payers.payers;
+  }
   if (!values.foreign) body.amount = total ?? '';
   if (values.categoryKey) body.category_key = values.categoryKey;
   if (values.notes.trim()) body.notes = values.notes.trim();

@@ -77,6 +77,17 @@ export function useAccountTotals() {
   });
 }
 
+/**
+ * Kitty money the caller holds for others, per chosen account (GET
+ * /kitties/held; same key as the Kitty screens). Never income or spending.
+ */
+export function useHeldForOthers() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'kitty', 'held'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/kitties/held', { signal })),
+  });
+}
+
 export function useBalanceHistory(id: string, from: string, today: string) {
   return useQuery({
     queryKey: financeKeys.accountBalance(id, from, today),

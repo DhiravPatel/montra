@@ -6,6 +6,7 @@ import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/finance/number_locale.dart';
+import 'package:montra_mobile/core/finance/reimbursement_view.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/layout.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
@@ -141,8 +142,16 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                               onTap: () => _open(r, currency),
                             ),
                         ListTile(
-                          leading: const ExcludeSemantics(
-                            child: Icon(Icons.compare_arrows),
+                          leading: ExcludeSemantics(
+                            child: CircleAvatar(
+                              backgroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .surfaceContainerHigh,
+                              foregroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                              child: const Icon(Icons.compare_arrows),
+                            ),
                           ),
                           title: Text(l10n.analyticsCompareTitle),
                           subtitle: Text(l10n.analyticsCompareSubtitle),
@@ -192,7 +201,13 @@ class _ReportTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     return ListTile(
-      leading: ExcludeSemantics(child: Icon(analyticsReportIcon(report))),
+      leading: ExcludeSemantics(
+        child: CircleAvatar(
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+          foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+          child: Icon(analyticsReportIcon(report)),
+        ),
+      ),
       title: Text(analyticsReportTitle(l10n, report)),
       subtitle: Text(analyticsReportSubtitle(l10n, report)),
       trailing: const Icon(Icons.chevron_right),
@@ -221,6 +236,11 @@ class _Summary extends ConsumerWidget {
         children: <Widget>[
           AnalyticsEmpty(l10n.dashboardNoActivity(period)),
           AnalyticsEmpty(l10n.analyticsNoActivityBody),
+          // Unexplained cash alone is not a transaction, but it still shows.
+          if (now?.unexplainedCash case final Money unexplained) ...<Widget>[
+            UnexplainedCashLine(unexplained),
+            const SizedBox(height: Insets.sm),
+          ],
         ],
       );
     }
@@ -229,7 +249,11 @@ class _Summary extends ConsumerWidget {
       title: l10n.analyticsSummaryTitle,
       children: <Widget>[
         AnalyticsNote(period),
-        CashFlowRows(totals: now, previous: before),
+        CashFlowRows(
+          totals: now,
+          previous: before,
+          reimbursementView: report.reimbursementView?.json,
+        ),
         if (before != null)
           AnalyticsNote(
             l10n.analyticsPreviousWindow(
@@ -256,10 +280,19 @@ CashFlowTotals? totalsIn(List<CashFlowTotals> list, String? currency) {
 /// and the transaction count of one currency.
 class CashFlowRows extends ConsumerWidget {
   /// Creates the rows.
-  const CashFlowRows({required this.totals, this.previous, super.key});
+  const CashFlowRows({
+    required this.totals,
+    this.previous,
+    this.reimbursementView,
+    super.key,
+  });
 
   /// Totals of the period.
   final CashFlowTotals totals;
+
+  /// The report's `reimbursement_view` wire value (`net` or `gross`), or
+  /// null when the server did not send one (nothing is said then).
+  final String? reimbursementView;
 
   /// Totals of the previous period of the same length.
   final CashFlowTotals? previous;
@@ -291,6 +324,14 @@ class CashFlowRows extends ConsumerWidget {
               formatMoney(context, ref, c.refunds),
             ),
           ),
+        if (reimbursementViewNote(
+              l10n,
+              view: reimbursementView,
+              reimbursed: c.claimsReimbursed,
+              format: (Money m) => formatMoney(context, ref, m),
+            )
+            case final String note)
+          AnalyticsNote(note),
         AnalyticsMoneyRow(
           label: l10n.netCashFlowLabel,
           money: c.netCashFlow,
@@ -307,6 +348,8 @@ class CashFlowRows extends ConsumerWidget {
             value: formatBasisPoints(bp, numberLocaleOf(context, ref)),
           ),
         AnalyticsNote(l10n.dashboardTransactionCount(c.transactionCount)),
+        if (c.unexplainedCash case final Money unexplained)
+          UnexplainedCashLine(unexplained),
       ],
     );
   }

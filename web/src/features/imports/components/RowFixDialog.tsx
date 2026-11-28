@@ -220,8 +220,8 @@ function RowFixForm({
         </p>
       ) : null}
       {cells.length > 0 ? (
-        <div className="rounded-md border border-line bg-surface-muted p-3 text-sm">
-          <p className="font-medium text-fg">{t('imports.fix.asRead')}</p>
+        <div className="rounded-lg bg-surface-muted p-4 text-sm">
+          <p className="font-semibold text-fg">{t('imports.fix.asRead')}</p>
           <p className="mt-1 break-words text-fg-muted">{cells.join(' · ')}</p>
         </div>
       ) : null}

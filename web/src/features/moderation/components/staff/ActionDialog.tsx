@@ -283,7 +283,7 @@ function ActionFlow({
         <h3
           ref={reviewHeading}
           tabIndex={-1}
-          className="text-base font-semibold text-fg outline-none"
+          className="text-base font-bold tracking-tight text-fg outline-none"
         >
           {t('moderation.staff.act.reviewTitle')}
         </h3>

@@ -8,6 +8,7 @@ import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
+import 'package:montra_mobile/core/finance/finance_refresh.dart';
 import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/saved_filters/saved_filters.dart';
 import 'package:montra_mobile/core/saved_filters/saved_filters_sheet.dart';
@@ -18,6 +19,8 @@ import 'package:montra_mobile/core/widgets/error_messages.dart';
 import 'package:montra_mobile/core/widgets/range_picker.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/accounts/application/accounts_providers.dart';
+import 'package:montra_mobile/features/claims/data/claims_api.dart';
+import 'package:montra_mobile/features/claims/domain/claims_display.dart';
 import 'package:montra_mobile/features/labels/application/labels_providers.dart';
 import 'package:montra_mobile/features/labels/domain/label_display.dart';
 import 'package:montra_mobile/features/payment_methods/application/payment_methods_providers.dart';
@@ -204,6 +207,93 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     }
   }
 
+  /// Marks the selection reimbursable for a payer (Reimbursement Claims):
+  /// one of the person's payer labels, or a new name.
+  Future<void> _markReimbursable() async {
+    final AppLocalizations l10n = context.l10n;
+    final List<String> ids = _selected.toList();
+    final TextEditingController payer = TextEditingController();
+    final String? name = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialog) => AlertDialog(
+        title: Text(l10n.claimsMarkReimbursable),
+        content: TextField(
+          controller: payer,
+          maxLength: 80,
+          decoration: InputDecoration(labelText: l10n.claimsFieldPayer),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(l10n.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(payer.text.trim()),
+            child: Text(l10n.claimsMarkReimbursable),
+          ),
+        ],
+      ),
+    );
+    payer.dispose();
+    if (name == null || name.isEmpty || !mounted) {
+      return;
+    }
+    setState(() => _bulkBusy = true);
+    try {
+      final ReimbursableMarkResult r = await ref
+          .read(claimsApiProvider)
+          .mark(ReimbursableMarkInput(transactionIds: ids, payerName: name));
+      ref.financeChanged();
+      if (mounted) {
+        setState(_selected.clear);
+        showSnack(context, l10n.claimsMarked(r.updated));
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        showSnack(context, claimsError(l10n, error));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _bulkBusy = false);
+      }
+    }
+  }
+
+  /// Removes the reimbursable mark from the selection (never from an
+  /// expense in a claim: that answers `expense_in_claim`, shown).
+  Future<void> _unmarkReimbursable() async {
+    final AppLocalizations l10n = context.l10n;
+    final List<String> ids = _selected.toList();
+    final bool ok = await showConfirmDialog(
+      context,
+      title: l10n.claimsUnmarkReimbursable,
+      body: l10n.claimsUnmarkBody,
+      confirmLabel: l10n.claimsUnmarkReimbursable,
+    );
+    if (!ok || !mounted) {
+      return;
+    }
+    setState(() => _bulkBusy = true);
+    try {
+      final ReimbursableMarkResult r = await ref
+          .read(claimsApiProvider)
+          .unmark(ids);
+      ref.financeChanged();
+      if (mounted) {
+        setState(_selected.clear);
+        showSnack(context, l10n.claimsUnmarked(r.updated));
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        showSnack(context, claimsError(l10n, error));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _bulkBusy = false);
+      }
+    }
+  }
+
   Future<void> _bulkDelete() async {
     final AppLocalizations l10n = context.l10n;
     final List<String> ids = _selected.toList();
@@ -355,6 +445,12 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         ),
         if (!_searching)
           IconButton(
+            tooltip: l10n.transferSuggestionsOpen,
+            icon: const Icon(Icons.compare_arrows),
+            onPressed: () => context.push(AppRoutes.transferSuggestions),
+          ),
+        if (!_searching)
+          IconButton(
             tooltip: l10n.recurringOpenTooltip,
             icon: const Icon(Icons.event_repeat_outlined),
             onPressed: () => context.push(AppRoutes.recurring),
@@ -413,6 +509,16 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
           tooltip: l10n.bulkEditTitle,
           icon: const Icon(Icons.edit_outlined),
           onPressed: _bulkBusy ? null : _bulkEdit,
+        ),
+        IconButton(
+          tooltip: l10n.claimsMarkReimbursable,
+          icon: const Icon(Icons.receipt_long_outlined),
+          onPressed: _bulkBusy ? null : _markReimbursable,
+        ),
+        IconButton(
+          tooltip: l10n.claimsUnmarkReimbursable,
+          icon: const Icon(Icons.money_off_outlined),
+          onPressed: _bulkBusy ? null : _unmarkReimbursable,
         ),
         IconButton(
           tooltip: l10n.bulkDeleteTooltip,

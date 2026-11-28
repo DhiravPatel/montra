@@ -90,9 +90,11 @@ func TestPDFStructure(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := b.String()
-	if !strings.HasPrefix(s, "%PDF-1.4") || !strings.HasSuffix(s, "%%EOF\n") || !strings.Contains(s, "/Count 1") ||
-		!strings.Contains(s, `Caf`) || !strings.Contains(s, `Rs \(special\)`) {
+	if !strings.HasPrefix(s, "%PDF-1.4") || !strings.HasSuffix(s, "%%EOF\n") || !strings.Contains(s, "/Count 1") {
 		t.Fatalf("pdf = %q", s[:min(len(s), 400)])
+	}
+	if txt := pdfText(t, b.Bytes()); !strings.Contains(txt, "Café ₹ (special)") || !strings.Contains(txt, "=HYPERLINK") {
+		t.Fatalf("pdf text = %q", txt)
 	}
 	big := Document{Title: "Big", Sections: []Section{{Title: "Rows", Columns: []Column{{"N", Number}}}}}
 	for i := 0; i < 200; i++ {

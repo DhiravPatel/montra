@@ -7,14 +7,15 @@ import { postPath } from '@/shared/config/paths';
 import { useT } from '@/shared/i18n/I18nContext';
 import { patchPost } from '../keys';
 import type { Post } from '../types';
+import { PostImages } from './PostImages';
 import { AuthorLine, ContentNotice, PostBadges } from './PostParts';
 import { ReactionBar } from './ReactionBar';
 import { ResourceLink, UserTextExcerpt } from './UserText';
 
 /**
  * A post in the feed: badges, title (links to the post), author, a plain
- * text excerpt (links open from the post itself), the resource link, a
- * poll summary, reactions, the comment count and Report.
+ * text excerpt (links open from the post itself), the resource link, its
+ * images, a poll summary, reactions, the comment count and Report.
  */
 export function PostCard({
   post,
@@ -32,10 +33,10 @@ export function PostCard({
   return (
     <article
       aria-labelledby={titleId}
-      className="space-y-3 rounded-xl border border-line bg-surface p-5 shadow-card"
+      className="space-y-3 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
     >
       <PostBadges post={post} />
-      <h3 id={titleId} className="text-lg font-semibold break-words text-fg">
+      <h3 id={titleId} className="text-lg font-bold tracking-tight break-words text-fg">
         <Link to={postPath(post.id)} className="underline-offset-4 hover:underline">
           {post.title}
         </Link>
@@ -52,8 +53,9 @@ export function PostCard({
         target="post"
         mine={post.mine}
       />
-      {post.body ? <UserTextExcerpt text={post.body} /> : null}
+      {post.body ? <UserTextExcerpt text={post.body} className="max-w-prose" /> : null}
       {post.kind === 'resource' ? <ResourceLink url={post.link_url} /> : null}
+      <PostImages post={post} />
       {post.poll ? (
         <p className="flex items-start gap-2 text-sm text-fg">
           <Icon name="bar-chart" className="mt-0.5 size-4 text-fg-muted" />
@@ -65,7 +67,7 @@ export function PostCard({
           </span>
         </p>
       ) : null}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         {published ? (
           <ReactionBar
             target="post"

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
+import 'package:montra_mobile/core/analytics/product_analytics.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/files/file_export.dart';
@@ -23,6 +24,7 @@ import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/features/privacy/application/privacy_providers.dart';
 import 'package:montra_mobile/features/privacy/data/privacy_api.dart';
 import 'package:montra_mobile/features/privacy/domain/privacy_display.dart';
+import 'package:montra_mobile/features/settings/application/preferences_providers.dart';
 import 'package:montra_mobile/features/settings/presentation/reauth_sheet.dart';
 
 /// Privacy & data: consents (versions from `GET /legal`), a copy of all
@@ -119,7 +121,9 @@ class _ConsentsSection extends ConsumerWidget {
               children: <Widget>[
                 for (final ConsentVersionDtoType type in requiredConsents)
                   ListTile(
-                    leading: const Icon(Icons.verified_outlined),
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.verified_outlined, size: 20),
+                    ),
                     title: Text(consentTitle(l10n, type)),
                     subtitle: Text(
                       given(type) == null
@@ -167,6 +171,12 @@ class _ConsentSwitchState extends ConsumerState<_ConsentSwitch> {
       showSnack(context, l10n.privacyConsentVersionMissing);
       return;
     }
+    final bool analytics = type == ConsentVersionDtoType.productAnalytics;
+    if (analytics && !on) {
+      // Withdrawing stops product analytics at once (queued counts are
+      // dropped), before the server has answered.
+      ref.analyticsOptInChanged(false);
+    }
     setState(() => _busy = true);
     try {
       final PrivacyApi api = ref.read(privacyApiProvider);
@@ -174,6 +184,12 @@ class _ConsentSwitchState extends ConsumerState<_ConsentSwitch> {
         await api.grant(grantTypeOf(type), version!);
       } else {
         await api.revoke(type.json);
+      }
+      if (analytics) {
+        // `analytics_opt_in` mirrors this consent.
+        ref
+          ..analyticsOptInChanged(on)
+          ..invalidate(preferencesProvider);
       }
       ref.invalidate(consentsProvider);
       if (mounted) {
@@ -183,6 +199,10 @@ class _ConsentSwitchState extends ConsumerState<_ConsentSwitch> {
         );
       }
     } on ApiException catch (error) {
+      if (analytics) {
+        // Read the setting again: it is unchanged when the server refused.
+        ref.invalidate(preferencesProvider);
+      }
       if (error.code == ErrorObjectCode.validationError) {
         // A newer wording version: read it again before the next try.
         ref.invalidate(legalProvider);
@@ -267,7 +287,12 @@ class _ExportsSection extends ConsumerWidget {
               if (list.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(Insets.md),
-                  child: Text(l10n.privacyExportNone),
+                  child: Text(
+                    l10n.privacyExportNone,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
               if (gaveUp)
                 Padding(
@@ -429,14 +454,18 @@ class _AccountSection extends ConsumerWidget {
             ),
           ),
         ListTile(
-          leading: const Icon(Icons.speed_outlined),
+          leading: const CircleAvatar(
+            child: Icon(Icons.speed_outlined, size: 20),
+          ),
           title: Text(l10n.limitsTitle),
           subtitle: Text(l10n.privacyLimitsSubtitle),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(AppRoutes.limits),
         ),
         ListTile(
-          leading: const Icon(Icons.pause_circle_outline),
+          leading: const CircleAvatar(
+            child: Icon(Icons.pause_circle_outline, size: 20),
+          ),
           title: Text(l10n.deactivateTitle),
           subtitle: Text(l10n.privacyDeactivateSubtitle),
           trailing: const Icon(Icons.chevron_right),

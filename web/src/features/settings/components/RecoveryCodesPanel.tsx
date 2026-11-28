@@ -48,7 +48,7 @@ export function RecoveryCodesPanel({ codes, context, onDone }: RecoveryCodesPane
       <Alert tone="warning" title={t('settings.mfa.codes.title')}>
         {t('settings.mfa.codes.body')}
       </Alert>
-      <ol className="grid gap-2 rounded-lg border border-line bg-surface-muted p-4 font-mono text-sm text-fg sm:grid-cols-2">
+      <ol className="grid gap-2 rounded-lg bg-surface-muted p-4 font-mono text-sm text-fg sm:grid-cols-2">
         {codes.map((code) => (
           <li key={code} className="select-all tracking-wider">
             {code}

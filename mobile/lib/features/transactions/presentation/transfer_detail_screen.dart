@@ -6,18 +6,20 @@ import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
+import 'package:montra_mobile/core/finance/description_code.dart';
 import 'package:montra_mobile/core/finance/finance_refresh.dart';
 import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
-import 'package:montra_mobile/core/widgets/error_messages.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
 import 'package:montra_mobile/features/accounts/application/accounts_providers.dart';
 import 'package:montra_mobile/features/transactions/application/transactions_providers.dart';
+import 'package:montra_mobile/features/transactions/application/transfer_conversion_providers.dart';
 import 'package:montra_mobile/features/transactions/data/transactions_api.dart';
+import 'package:montra_mobile/features/transactions/presentation/transfer_conversion_screens.dart';
 
 /// A transfer between two of the user's accounts: both sides, fee and
 /// exchange rate. Deleting voids both legs and the fee together; restoring
@@ -62,7 +64,30 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
     context.l10n.transferRestored,
   );
 
-  Future<void> _act(Future<Object?> Function() action, String done) async {
+  Future<void> _undoConversion(TransferDto transfer) async {
+    final AppLocalizations l10n = context.l10n;
+    final bool confirmed = await showConfirmDialog(
+      context,
+      title: l10n.transferUndoConfirmTitle,
+      body: l10n.transferUndoConfirmBody,
+      confirmLabel: l10n.transferUndoConversion,
+    );
+    if (!confirmed || !mounted) {
+      return;
+    }
+    // The actions re-read every finance view (the legs, balances, analytics).
+    await _act(
+      () => ref.read(transferConversionActionsProvider).undo(transfer.id),
+      l10n.transferConversionUndone,
+      bump: false,
+    );
+  }
+
+  Future<void> _act(
+    Future<Object?> Function() action,
+    String done, {
+    bool bump = true,
+  }) async {
     final FinanceRevision finance = ref.read(financeRevisionProvider.notifier);
     final AppLocalizations l10n = context.l10n;
     if (_busy) {
@@ -71,13 +96,15 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
     setState(() => _busy = true);
     try {
       await action();
-      finance.bump();
+      if (bump) {
+        finance.bump();
+      }
       if (mounted) {
         showSnack(context, done);
       }
     } on ApiException catch (error) {
       if (mounted) {
-        showSnack(context, describeError(l10n, error));
+        showSnack(context, transferConversionError(l10n, error));
       }
     } finally {
       if (mounted) {
@@ -116,6 +143,8 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
     final String locale = Localizations.localeOf(context).toString();
     final Map<String, AccountDto> accounts = ref.watch(accountIndexProvider);
     final bool voided = t.status == TransferDtoStatus.voided;
+    final bool unconverted = t.status == TransferDtoStatus.unconverted;
+    final bool converted = t.conversionId != null && !unconverted;
     final String fromName =
         accounts[t.fromAccountId]?.name ?? l10n.accountDetailTitle;
     final String toName =
@@ -128,6 +157,10 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
             tone: NoticeTone.warning,
             message: l10n.transferVoidedNotice,
           ),
+          const SizedBox(height: Insets.md),
+        ],
+        if (unconverted) ...<Widget>[
+          NoticeBanner(message: l10n.transferUnconvertedNotice),
           const SizedBox(height: Insets.md),
         ],
         Card(
@@ -150,9 +183,20 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
                 ),
                 const SizedBox(height: Insets.sm),
                 StatusLabel(
-                  text: voided ? l10n.txStatusDeleted : l10n.txStatusPosted,
-                  tone: voided ? StatusTone.caution : StatusTone.positive,
+                  text: unconverted
+                      ? l10n.transferStatusUnconverted
+                      : (voided ? l10n.txStatusDeleted : l10n.txStatusPosted),
+                  tone: voided || unconverted
+                      ? StatusTone.caution
+                      : StatusTone.positive,
                 ),
+                if (converted) ...<Widget>[
+                  const SizedBox(height: Insets.sm),
+                  Text(
+                    l10n.transferConvertedNote,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
                 const SizedBox(height: Insets.sm),
                 Text(
                   l10n.transferNotIncomeNote,
@@ -204,6 +248,9 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
               value: LocalDates.display(t.localDate, locale: locale),
             ),
             if (t.description case final String d when d.isNotEmpty)
+              DetailRow(label: l10n.descriptionLabel, value: d)
+            else if (descriptionCodeLabel(l10n, t.descriptionCode?.json)
+                case final String d)
               DetailRow(label: l10n.descriptionLabel, value: d),
             if (t.notes case final String n when n.isNotEmpty)
               DetailRow(label: l10n.notesLabel, value: n),
@@ -218,7 +265,17 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
           title: l10n.transferLegsTitle,
           children: <Widget>[
             ListTile(
-              leading: const Icon(Icons.north_east),
+              leading: ExcludeSemantics(
+                child: CircleAvatar(
+                  backgroundColor: Theme.of(context)
+                      .colorScheme
+                      .surfaceContainerHigh,
+                  foregroundColor: Theme.of(context)
+                      .colorScheme
+                      .onSurfaceVariant,
+                  child: const Icon(Icons.north_east),
+                ),
+              ),
               title: Text(l10n.transferLegOut),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(
@@ -226,7 +283,17 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.south_west),
+              leading: ExcludeSemantics(
+                child: CircleAvatar(
+                  backgroundColor: Theme.of(context)
+                      .colorScheme
+                      .surfaceContainerHigh,
+                  foregroundColor: Theme.of(context)
+                      .colorScheme
+                      .onSurfaceVariant,
+                  child: const Icon(Icons.south_west),
+                ),
+              ),
               title: Text(l10n.transferLegIn),
               trailing: const Icon(Icons.chevron_right),
               onTap: () =>
@@ -235,25 +302,39 @@ class _TransferDetailScreenState extends ConsumerState<TransferDetailScreen> {
           ],
         ),
         const SizedBox(height: Insets.lg),
-        voided
-            ? OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
+        if (converted && !voided) ...<Widget>[
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: _busy ? null : () => _undoConversion(t),
+            icon: const Icon(Icons.undo),
+            label: Text(l10n.transferUndoConversion),
+          ),
+          const SizedBox(height: Insets.sm),
+        ],
+        if (unconverted)
+          const SizedBox.shrink()
+        else
+          voided
+              ? OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  onPressed: _busy ? null : () => _restore(t),
+                  icon: const Icon(Icons.restore),
+                  label: Text(l10n.transferRestore),
+                )
+              : FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                    backgroundColor: Theme.of(context).colorScheme.error,
+                    foregroundColor: Theme.of(context).colorScheme.onError,
+                  ),
+                  onPressed: _busy ? null : () => _delete(t),
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(l10n.transferDelete),
                 ),
-                onPressed: _busy ? null : () => _restore(t),
-                icon: const Icon(Icons.restore),
-                label: Text(l10n.transferRestore),
-              )
-            : FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                  foregroundColor: Theme.of(context).colorScheme.onError,
-                ),
-                onPressed: _busy ? null : () => _delete(t),
-                icon: const Icon(Icons.delete_outline),
-                label: Text(l10n.transferDelete),
-              ),
         const SizedBox(height: Insets.lg),
       ],
     );

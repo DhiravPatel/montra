@@ -61,19 +61,20 @@ type ModerationReportInput struct {
 
 // ModerationReportDTO is a report as seen by the reporter or a moderator.
 type ModerationReportDTO struct {
-	ID           uuid.UUID  `json:"id"`
-	TargetType   string     `json:"target_type" enum:"post,comment,profile,group,community"`
-	TargetID     uuid.UUID  `json:"target_id"`
-	PostID       *uuid.UUID `json:"post_id,omitempty" doc:"Moderators: the post a reported comment belongs to"`
-	TargetUserID *uuid.UUID `json:"target_user_id,omitempty" doc:"Moderators: the reported person (the author of reported content)"`
-	CommunityID  *uuid.UUID `json:"community_id,omitempty" doc:"Absent for reports handled by Montra staff"`
-	Reason       string     `json:"reason"`
-	Details      *string    `json:"details,omitempty"`
-	Status       string     `json:"status" enum:"open,under_review,actioned,dismissed,escalated"`
-	Preview      *string    `json:"preview,omitempty" doc:"Moderators: an excerpt of the reported content"`
-	OpenReports  int        `json:"open_reports" doc:"Moderators: open reports on the same target"`
-	CreatedAt    time.Time  `json:"created_at"`
-	ResolvedAt   *time.Time `json:"resolved_at,omitempty"`
+	ID           uuid.UUID                  `json:"id"`
+	TargetType   string                     `json:"target_type" enum:"post,comment,profile,group,community"`
+	TargetID     uuid.UUID                  `json:"target_id"`
+	PostID       *uuid.UUID                 `json:"post_id,omitempty" doc:"Moderators: the post a reported comment belongs to"`
+	TargetUserID *uuid.UUID                 `json:"target_user_id,omitempty" doc:"Moderators: the reported person (the author of reported content)"`
+	CommunityID  *uuid.UUID                 `json:"community_id,omitempty" doc:"Absent for reports handled by Montra staff"`
+	Reason       string                     `json:"reason"`
+	Details      *string                    `json:"details,omitempty"`
+	Status       string                     `json:"status" enum:"open,under_review,actioned,dismissed,escalated"`
+	Preview      *string                    `json:"preview,omitempty" doc:"Moderators: an excerpt of the reported content"`
+	Images       []ModerationReportImageDTO `json:"images,omitempty" doc:"Moderators: the reported post's images in order, also while it is hidden or removed (read with GET /files/{file_id}/access)"`
+	OpenReports  int                        `json:"open_reports" doc:"Moderators: open reports on the same target"`
+	CreatedAt    time.Time                  `json:"created_at"`
+	ResolvedAt   *time.Time                 `json:"resolved_at,omitempty"`
 }
 
 // Report files a report (deduplicated per reporter and target).
@@ -200,8 +201,58 @@ func queryReports(ctx context.Context, tx pgx.Tx, moderator bool, where string, 
 		for i := range out {
 			out[i].Preview, out[i].OpenReports, out[i].PostID, out[i].TargetUserID = nil, 0, nil, nil
 		}
+		return out, nil
 	}
-	return out, nil
+	return out, reportImages(ctx, tx, out)
+}
+
+// ModerationReportImageDTO is an image of a reported post (moderators).
+type ModerationReportImageDTO struct {
+	FileID   uuid.UUID `json:"file_id" doc:"Read with GET /files/{file_id}/access"`
+	Position int       `json:"position"`
+	AltText  *string   `json:"alt_text,omitempty"`
+}
+
+// reportImages adds the images of reported posts. Moderators read them
+// through the files policy (montra.can_view_community_media) whatever the
+// post's moderation state, so they can review, restore or decide appeals.
+func reportImages(ctx context.Context, tx pgx.Tx, reports []ModerationReportDTO) error {
+	var posts []uuid.UUID
+	for _, r := range reports {
+		if r.TargetType == "post" {
+			posts = append(posts, r.TargetID)
+		}
+	}
+	if len(posts) == 0 {
+		return nil
+	}
+	rows, err := tx.Query(ctx, `select m.post_id, m.file_id, m.position, m.alt_text from community_post_media m join files f on f.id = m.file_id
+		where m.post_id = any($1) and f.status = 'ready' order by m.post_id, m.position`, posts)
+	if err != nil {
+		return err
+	}
+	byPost := map[uuid.UUID][]ModerationReportImageDTO{}
+	for rows.Next() {
+		var post uuid.UUID
+		var img ModerationReportImageDTO
+		var pos int16
+		if err := rows.Scan(&post, &img.FileID, &pos, &img.AltText); err != nil {
+			rows.Close()
+			return err
+		}
+		img.Position = int(pos)
+		byPost[post] = append(byPost[post], img)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	for i := range reports {
+		if reports[i].TargetType == "post" {
+			reports[i].Images = byPost[reports[i].TargetID]
+		}
+	}
+	return nil
 }
 
 func requireModerator(ctx context.Context, tx pgx.Tx, communityID uuid.UUID) error {

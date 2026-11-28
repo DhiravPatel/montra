@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { type SyntheticEvent, useState } from 'react';
+import { type ReactNode, type SyntheticEvent, useState } from 'react';
 import { useParams } from 'react-router';
 import { hasErrorCode } from '@/shared/api/errors';
 import { Button } from '@/shared/components/Button';
@@ -8,7 +8,6 @@ import { BarList } from '@/shared/components/charts/BarList';
 import { ChartFrame, ChartTable } from '@/shared/components/charts/ChartFrame';
 import { ColumnChart } from '@/shared/components/charts/ColumnChart';
 import { axisDateLabels, formatAxisMoney } from '@/shared/components/charts/scale';
-import { Fact, Facts } from '@/shared/components/Facts';
 import { Icon } from '@/shared/components/Icon';
 import { MoneyText } from '@/shared/components/MoneyText';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
@@ -152,7 +151,7 @@ function Reports({ group }: { group: GroupDetail }) {
             label={t('finance.range.from')}
             type="date"
             value={draft.from}
-            className="min-w-40"
+            className="min-w-[min(10rem,100%)]"
             onChange={(event) => {
               setDraft((current) => ({ ...current, from: event.target.value }));
             }}
@@ -161,7 +160,7 @@ function Reports({ group }: { group: GroupDetail }) {
             label={t('finance.range.to')}
             type="date"
             value={draft.to}
-            className="min-w-40"
+            className="min-w-[min(10rem,100%)]"
             error={rangeError ?? undefined}
             onChange={(event) => {
               setDraft((current) => ({ ...current, to: event.target.value }));
@@ -190,6 +189,16 @@ function Reports({ group }: { group: GroupDetail }) {
   );
 }
 
+/** A filled figure tile inside a card (one label, one value). */
+function Stat({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="min-w-0 rounded-lg bg-surface-muted p-4 sm:p-5">
+      <dt className="text-sm font-medium text-fg-muted">{label}</dt>
+      <dd className="mt-1.5 text-2xl font-bold tracking-tight break-words text-fg">{children}</dd>
+    </div>
+  );
+}
+
 function ReportBody({ report, people }: { report: GroupReport; people: People }) {
   const { t, formatLocale } = useI18n();
   const format = useFormatMoney();
@@ -199,43 +208,46 @@ function ReportBody({ report, people }: { report: GroupReport; people: People })
   return (
     <div className="space-y-6">
       <Card title={t('groupMoney.reports.summary')}>
-        <Facts>
-          <Fact label={t('groupMoney.reports.total')}>
-            <MoneyText money={report.total_spent} className="font-semibold" />
-          </Fact>
-          <Fact label={t('groupMoney.reports.expenses')}>
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Stat label={t('groupMoney.reports.total')}>
+            <MoneyText money={report.total_spent} />
+          </Stat>
+          <Stat label={t('groupMoney.reports.expenses')}>
             {t('groupMoney.reports.expenseCount', { count: report.expense_count })}
             {report.disputed_count > 0 ? (
-              <span className="block text-sm text-fg-muted">
+              <span className="mt-1 block text-sm font-normal tracking-normal text-fg-muted">
                 {t('groupMoney.reports.disputedCount', { count: report.disputed_count })}
               </span>
             ) : null}
-          </Fact>
-          <Fact label={t('groupMoney.reports.perPerson')}>
+          </Stat>
+          <Stat label={t('groupMoney.reports.perPerson')}>
             <MoneyText money={report.per_person_average} />
-            <span className="block text-sm text-fg-muted">
+            <span className="mt-1 block text-sm font-normal tracking-normal text-fg-muted">
               {t('groupMoney.reports.perPersonHelp', { count: report.participant_count })}
             </span>
-          </Fact>
-          <Fact label={t('groupMoney.reports.youPaid')}>
+          </Stat>
+          <Stat label={t('groupMoney.reports.youPaid')}>
             <MoneyText money={report.my_paid} />
-          </Fact>
-          <Fact label={t('groupMoney.reports.yourShare')}>
+          </Stat>
+          <Stat label={t('groupMoney.reports.yourShare')}>
             <MoneyText money={report.my_share} />
-          </Fact>
+          </Stat>
           {report.trip ? (
-            <Fact label={t('groupMoney.reports.trip')}>
-              {t('groupMoney.reports.tripDays', { count: report.trip.days })} ·{' '}
-              {t('groupMoney.reports.dailyAverage')} <MoneyText money={report.trip.daily_average} />
+            <Stat label={t('groupMoney.reports.trip')}>
+              <span className="text-lg">
+                {t('groupMoney.reports.tripDays', { count: report.trip.days })} ·{' '}
+                {t('groupMoney.reports.dailyAverage')}{' '}
+                <MoneyText money={report.trip.daily_average} />
+              </span>
               {report.trip.start_date && report.trip.end_date ? (
-                <span className="block text-sm text-fg-muted">
+                <span className="mt-1 block text-sm font-normal tracking-normal text-fg-muted">
                   {formatLocalDate(report.trip.start_date, formatLocale)} –{' '}
                   {formatLocalDate(report.trip.end_date, formatLocale)}
                 </span>
               ) : null}
-            </Fact>
+            </Stat>
           ) : null}
-        </Facts>
+        </dl>
       </Card>
 
       <Card title={t('groupMoney.reports.byCategory')}>
@@ -444,22 +456,22 @@ function ReportBody({ report, people }: { report: GroupReport; people: People })
         title={t('groupMoney.reports.payments')}
         description={t('groupMoney.reports.paymentsBody')}
       >
-        <Facts>
-          <Fact label={t('groupMoney.reports.confirmed')}>
+        <dl className="grid gap-3 sm:grid-cols-3">
+          <Stat label={t('groupMoney.reports.confirmed')}>
             <MoneyText money={report.settlements.confirmed} />
-          </Fact>
-          <Fact label={t('groupMoney.reports.pending')}>
+          </Stat>
+          <Stat label={t('groupMoney.reports.pending')}>
             <MoneyText money={report.settlements.pending} />
-          </Fact>
-          <Fact label={t('groupMoney.reports.paymentCount')}>
+          </Stat>
+          <Stat label={t('groupMoney.reports.paymentCount')}>
             {t('groupMoney.reports.paymentsCount', { count: report.settlements.count })}
             {report.settlements.disputed > 0 ? (
-              <span className="block text-sm text-fg-muted">
+              <span className="mt-1 block text-sm font-normal tracking-normal text-fg-muted">
                 {t('groupMoney.reports.paymentsDisputed', { count: report.settlements.disputed })}
               </span>
             ) : null}
-          </Fact>
-        </Facts>
+          </Stat>
+        </dl>
       </Card>
     </div>
   );

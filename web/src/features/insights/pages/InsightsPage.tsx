@@ -12,6 +12,7 @@ import { Alert } from '@/shared/components/Alert';
 import { Button } from '@/shared/components/Button';
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog';
 import { Disclosure } from '@/shared/components/Disclosure';
+import { FilterNotice } from '@/shared/components/FilterNotice';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { RadioGroup } from '@/shared/components/RadioGroup';
 import { Select } from '@/shared/components/Select';
@@ -34,7 +35,16 @@ import {
   insightTitleId,
   MUTED_TYPES_HEADING_ID,
 } from '../ids';
-import { INSIGHT_KINDS, isInsightKind, kindLabel, muteBody, subtypeLabel } from '../labels';
+import {
+  INSIGHT_KINDS,
+  humanizeSubtype,
+  isInsightKind,
+  kindLabel,
+  knowsSubtype,
+  muteBody,
+  subtypeLabel,
+} from '../labels';
+import { paths } from '@/shared/config/paths';
 import { insightsKeys } from '../keys';
 import type {
   Insight,
@@ -119,7 +129,10 @@ export function InsightsPage() {
   const view: View = params.get('show') === 'all' ? 'all' : 'active';
   const requestedKind = params.get('kind');
   const kind: InsightKindFilter = isInsightKind(requestedKind) ? requestedKind : '';
-  const insights = useInsights({ all: view === 'all', kind });
+  // `?subtype=possible_duplicate` (a Weekly Review task): one rule only.
+  const requestedSubtype = params.get('subtype') ?? '';
+  const subtype = /^[a-z_]{1,60}$/.test(requestedSubtype) ? requestedSubtype : '';
+  const insights = useInsights({ all: view === 'all', kind, ...(subtype ? { subtype } : {}) });
   // A link to one insight (notification): read it by ID, whatever its status.
   const linked = useInsight(insightId);
   // The linked insight is shown on its own above the list, never twice.
@@ -170,6 +183,7 @@ export function InsightsPage() {
     const query: Record<string, string> = {};
     if (nextView === 'all') query.show = 'all';
     if (nextKind) query.kind = nextKind;
+    if (subtype) query.subtype = subtype;
     setParams(query, { replace: true });
   };
 
@@ -448,13 +462,21 @@ export function InsightsPage() {
 
       {insightId ? (
         <section aria-labelledby={LINKED_INSIGHT_HEADING_ID} className="mb-8 space-y-4">
-          <h2 id={LINKED_INSIGHT_HEADING_ID} className="text-lg font-semibold text-fg">
+          <h2 id={LINKED_INSIGHT_HEADING_ID} className="text-lg font-bold tracking-tight text-fg">
             {t('insights.linked.title')}
           </h2>
           {linkedContent}
         </section>
       ) : null}
 
+      {subtype ? (
+        <FilterNotice
+          label={
+            knowsSubtype(subtype) ? t(subtypeLabel(subtype, 'anomaly')) : humanizeSubtype(subtype)
+          }
+          clearTo={paths.insights}
+        />
+      ) : null}
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <RadioGroup<View>
           legend={t('insights.filter.show')}
@@ -487,7 +509,7 @@ export function InsightsPage() {
           <h2
             id={INSIGHTS_LIST_HEADING_ID}
             tabIndex={-1}
-            className="text-lg font-semibold text-fg outline-none"
+            className="text-lg font-bold tracking-tight text-fg outline-none"
           >
             {view === 'all' ? t('insights.list.all') : t('insights.list.active')}
           </h2>

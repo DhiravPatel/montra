@@ -81,9 +81,9 @@ function groupItems(deletion: Deletion, t: Translate): DisclosureItem[] {
 function DisclosureList({ title, items }: { title: string; items: readonly DisclosureItem[] }) {
   if (items.length === 0) return null;
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 rounded-lg bg-surface-muted p-4">
       <h3 className="font-semibold text-fg">{title}</h3>
-      <ul className="list-disc space-y-1 ps-5 text-sm text-fg">
+      <ul className="list-disc space-y-1.5 ps-5 text-sm text-fg">
         {items.map((item, index) => (
           // The same sentence can't repeat in one list; the index keeps keys unique anyway.
           <li key={`${String(index)}-${item.text}`} lang={item.english ? 'en' : undefined}>
@@ -111,7 +111,7 @@ function DisclosureLists({ deletion }: { deletion: Deletion }) {
   const retained = codedItems(deletion.retained, deletion.retained_codes, retainedKeys, t);
   const someEnglish = [...consequences, ...groups, ...retained].some((item) => item.english);
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <DisclosureList title={t('privacySettings.deletion.consequences')} items={consequences} />
       <DisclosureList title={t('privacySettings.deletion.groupImpact')} items={groups} />
       <DisclosureList title={t('privacySettings.deletion.retained')} items={retained} />

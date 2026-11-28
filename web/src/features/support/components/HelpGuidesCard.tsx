@@ -20,15 +20,19 @@ export function HelpGuidesCard() {
         </TextLink>
       }
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2">
         {helpTopics.map((topic) => (
-          <section key={topic.id} aria-labelledby={`help-topic-${topic.id}`} className="space-y-2">
+          <section
+            key={topic.id}
+            aria-labelledby={`help-topic-${topic.id}`}
+            className="space-y-2.5 rounded-lg bg-surface-muted p-4"
+          >
             <h3 id={`help-topic-${topic.id}`} className="text-base font-semibold text-fg">
               {t(`helpGuides.topic.${topic.id}`)}
             </h3>
-            <ul className="space-y-1.5 text-sm">
+            <ul className="space-y-2 text-sm">
               {topic.guides.map((id) => (
-                <li key={id} className="flex gap-2">
+                <li key={id} className="flex gap-2 [overflow-wrap:anywhere]">
                   <Icon name="book-open" className="mt-0.5 size-4 shrink-0 text-fg-muted" />
                   <TextLink to={helpGuidePath(id)}>{t(`helpGuides.${id}.title`)}</TextLink>
                 </li>
@@ -37,7 +41,7 @@ export function HelpGuidesCard() {
           </section>
         ))}
       </div>
-      <div className="mt-6 space-y-2 border-t border-line pt-4 text-sm text-fg-muted">
+      <div className="mt-5 space-y-2 text-sm text-fg-muted">
         <ServiceStatusLink />
         <p>
           {t('support.topics.moderation')}{' '}

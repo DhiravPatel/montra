@@ -28,7 +28,7 @@ export function MyAppealsList({
         return (
           <li key={appeal.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
             <div className="space-y-1">
-              <h3 className="font-medium text-fg">
+              <h3 className="font-semibold text-fg">
                 {t('moderation.appeals.about', { what: t(affectedTitle(appeal.action)) })}
               </h3>
               <p className="text-sm text-fg-muted">
@@ -44,12 +44,12 @@ export function MyAppealsList({
             </div>
             {appeal.action.reason ? (
               <p className="text-sm text-fg">
-                <span className="font-medium">{t('moderation.mine.reason')}</span>{' '}
+                <span className="font-semibold">{t('moderation.mine.reason')}</span>{' '}
                 <span className="break-words whitespace-pre-line">{appeal.action.reason}</span>
               </p>
             ) : null}
             <p className="text-sm text-fg">
-              <span className="font-medium">{t('moderation.appeals.yourStatement')}</span>{' '}
+              <span className="font-semibold">{t('moderation.appeals.yourStatement')}</span>{' '}
               <span className="break-words whitespace-pre-line">{appeal.statement}</span>
             </p>
             <AppealStatus appeal={appeal} format={format} />

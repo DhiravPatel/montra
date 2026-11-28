@@ -4,6 +4,7 @@ import type {
   Account,
   AccountType,
   DateRangePreset,
+  DescriptionCode,
   PaymentMethodKind,
   PaymentNetwork,
   TransactionSort,
@@ -115,9 +116,23 @@ export const transactionTypeLabel: Readonly<Record<TransactionType, MessageKey>>
   opening_balance: 'finance.txType.opening_balance',
   group_expense: 'finance.txType.group_expense',
   settlement: 'finance.txType.settlement',
+  lending_transfer: 'finance.txType.lending_transfer',
+  kitty_transfer: 'finance.txType.kitty_transfer',
 };
 
 export const TRANSACTION_TYPES = Object.keys(transactionTypeLabel) as TransactionType[];
+
+/**
+ * Names of transactions Montra records for the person (Cash Drawer), sent as
+ * `description_code` instead of stored English so they show in the person's
+ * language. Used when the transaction has no merchant or description.
+ */
+export const descriptionCodeLabel: Readonly<Record<DescriptionCode, MessageKey>> = {
+  atm_withdrawal: 'finance.descCode.atm_withdrawal',
+  cash_deposit: 'finance.descCode.cash_deposit',
+  atm_fee: 'finance.descCode.atm_fee',
+  cash_count_unexplained: 'finance.descCode.cash_count_unexplained',
+};
 
 export const transactionStatusLabel: Readonly<Record<TransactionStatus, MessageKey>> = {
   draft: 'finance.txStatus.draft',

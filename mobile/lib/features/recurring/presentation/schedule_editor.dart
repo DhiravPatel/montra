@@ -190,7 +190,7 @@ class _ScheduleEditorState extends State<ScheduleEditor> {
           padding: const EdgeInsets.all(Insets.sm),
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             children: <Widget>[

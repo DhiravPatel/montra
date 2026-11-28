@@ -1,13 +1,20 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CSRF_COOKIE } from '@/shared/api/csrf';
+import { expectNoAxeViolations } from '@/tests/axe';
 import { API, envelope, errorBody, makeUser } from '@/tests/fixtures';
 import { makeSummary } from '@/tests/financeFixtures';
 import { testBackend } from '@/tests/msw/backend';
 import { server } from '@/tests/msw/server';
 import { findPageHeading, renderRoute } from '@/tests/render';
+import {
+  REQUEST_OPTIONS,
+  fakeCredential,
+  installFakeWebAuthn,
+  uninstallFakeWebAuthn,
+} from '@/tests/webauthn';
 
 type User = ReturnType<typeof userEvent.setup>;
 
@@ -378,5 +385,188 @@ describe('two-step verification at sign-in', () => {
     await user.click(screen.getByRole('button', { name: 'Start over' }));
     expect(await findPageHeading('Sign in')).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
+  });
+});
+
+describe('SignInPage: passkeys and Google (AUTH-014)', () => {
+  afterEach(uninstallFakeWebAuthn);
+
+  it('offers neither alternative in a browser without WebAuthn when Google is off', async () => {
+    renderRoute('/sign-in');
+    await findPageHeading('Sign in');
+    expect(
+      screen.queryByRole('button', { name: 'Sign in with a passkey' }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Continue with Google' })).not.toBeInTheDocument();
+  });
+
+  it('signs in with a passkey: options, the browser prompt, then the assertion is posted', async () => {
+    const assertion = {
+      id: 'cred-1',
+      rawId: 'cred-1',
+      type: 'public-key',
+      response: { clientDataJSON: 'e30', authenticatorData: 'AA', signature: 'AA' },
+    };
+    const { get } = installFakeWebAuthn({ get: () => Promise.resolve(fakeCredential(assertion)) });
+    let posted: unknown = null;
+    server.use(
+      http.post(`${API}/auth/passkey/options`, () =>
+        HttpResponse.json(
+          envelope({ challenge_id: 'chal-1234567890abcdef', options: REQUEST_OPTIONS }),
+        ),
+      ),
+      http.post(`${API}/auth/passkey`, async ({ request }) => {
+        posted = await request.json();
+        signInServerSide();
+        testBackend.user = makeUser({ onboarding_completed: true });
+        return HttpResponse.json(
+          envelope({
+            status: 'authenticated',
+            user: makeUser({ onboarding_completed: true }),
+            csrf_token: 'csrf-1',
+          }),
+        );
+      }),
+    );
+    const user = userEvent.setup();
+    renderRoute('/sign-in');
+    await findPageHeading('Sign in');
+    // The email field advertises passkeys to the browser's autofill.
+    expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username webauthn');
+    await expectNoAxeViolations();
+
+    await user.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
+    expect(await findPageHeading('Home')).toBeInTheDocument();
+    expect(get).toHaveBeenCalledTimes(1);
+    const options = get.mock.calls[0]?.[0];
+    expect(options?.publicKey?.rpId).toBe('localhost');
+    expect(options?.mediation).toBeUndefined();
+    expect(posted).toMatchObject({ challenge_id: 'chal-1234567890abcdef', credential: assertion });
+  });
+
+  it('shows a generic message when the passkey is refused and stays quiet when the prompt is cancelled', async () => {
+    const { get } = installFakeWebAuthn({
+      get: () =>
+        Promise.resolve(fakeCredential({ id: 'x', rawId: 'x', type: 'public-key', response: {} })),
+    });
+    server.use(
+      http.post(`${API}/auth/passkey/options`, () =>
+        HttpResponse.json(
+          envelope({ challenge_id: 'chal-1234567890abcdef', options: REQUEST_OPTIONS }),
+        ),
+      ),
+      http.post(`${API}/auth/passkey`, () =>
+        HttpResponse.json(
+          errorBody({ code: 'UNAUTHENTICATED', message: 'The passkey could not be verified.' }),
+          { status: 401 },
+        ),
+      ),
+    );
+    const user = userEvent.setup();
+    renderRoute('/sign-in');
+    await findPageHeading('Sign in');
+    await user.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
+    expect(
+      await screen.findByText(
+        'That passkey could not be verified. Try again or sign in with your password.',
+      ),
+    ).toBeInTheDocument();
+
+    get.mockRejectedValueOnce(new DOMException('cancelled', 'NotAllowedError'));
+    await user.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
+    await waitFor(() => {
+      expect(get).toHaveBeenCalledTimes(2);
+    });
+    // A cancelled prompt is not an error: the earlier message is gone and nothing replaced it.
+    expect(
+      screen.queryByText(
+        'That passkey could not be verified. Try again or sign in with your password.',
+      ),
+    ).not.toBeInTheDocument();
+  });
+
+  it('starts conditional UI when the browser supports it and signs in from the autofill pick', async () => {
+    const { get } = installFakeWebAuthn({
+      conditional: true,
+      get: () =>
+        Promise.resolve(fakeCredential({ id: 'c', rawId: 'c', type: 'public-key', response: {} })),
+    });
+    server.use(
+      http.post(`${API}/auth/passkey/options`, () =>
+        HttpResponse.json(
+          envelope({ challenge_id: 'chal-1234567890abcdef', options: REQUEST_OPTIONS }),
+        ),
+      ),
+      http.post(`${API}/auth/passkey`, () => {
+        signInServerSide();
+        testBackend.user = makeUser({ onboarding_completed: true });
+        return HttpResponse.json(
+          envelope({
+            status: 'authenticated',
+            user: makeUser({ onboarding_completed: true }),
+            csrf_token: 'csrf-1',
+          }),
+        );
+      }),
+    );
+    renderRoute('/sign-in');
+    await findPageHeading('Sign in');
+    await waitFor(() => {
+      expect(get).toHaveBeenCalledTimes(1);
+    });
+    expect(get.mock.calls[0]?.[0]?.mediation).toBe('conditional');
+    expect(await findPageHeading('Home')).toBeInTheDocument();
+  });
+
+  it('shows Continue with Google only when the API offers it, and goes to Google', async () => {
+    testBackend.googleEnabled = true;
+    let started: unknown = null;
+    server.use(
+      http.post(`${API}/auth/google/start`, async ({ request }) => {
+        started = await request.json();
+        return HttpResponse.json(
+          envelope({
+            authorization_url: 'https://accounts.google.com/o/oauth2/v2/auth?state=s',
+            state: 's',
+            expires_at: '2026-11-16T10:10:00Z',
+          }),
+        );
+      }),
+    );
+    const assign = vi.fn();
+    const original = window.location;
+    Object.defineProperty(window, 'location', {
+      value: {
+        assign,
+        href: original.href,
+        origin: original.origin,
+        protocol: original.protocol,
+        host: original.host,
+        hostname: original.hostname,
+        port: original.port,
+        pathname: '/sign-in',
+        search: '',
+        hash: '',
+      },
+      configurable: true,
+      writable: true,
+    });
+    try {
+      const user = userEvent.setup();
+      renderRoute('/sign-in');
+      await findPageHeading('Sign in');
+      await user.type(screen.getByLabelText('Email'), 'asha@example.com');
+      await user.click(await screen.findByRole('button', { name: 'Continue with Google' }));
+      await waitFor(() => {
+        expect(assign).toHaveBeenCalledWith('https://accounts.google.com/o/oauth2/v2/auth?state=s');
+      });
+      expect(started).toEqual({ intent: 'sign_in', login_hint: 'asha@example.com' });
+    } finally {
+      Object.defineProperty(window, 'location', {
+        value: original,
+        configurable: true,
+        writable: true,
+      });
+    }
   });
 });

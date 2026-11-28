@@ -39,10 +39,16 @@ function versionQuery(version?: number) {
 
 /** Budget endpoints (spec §4.6, §20B.7). Budgets are not money movements: no idempotency key. */
 export const budgetsApi = {
-  list: (includeArchived: boolean, signal?: AbortSignal): Promise<Budget[]> =>
+  /** nearLimit: only active budgets that used 80 % or more of this period's limit. */
+  list: (includeArchived: boolean, signal?: AbortSignal, nearLimit = false): Promise<Budget[]> =>
     apiData(
       api.GET('/budgets', {
-        params: { query: includeArchived ? { include_archived: true } : {} },
+        params: {
+          query: {
+            ...(includeArchived ? { include_archived: true } : {}),
+            ...(nearLimit ? { near_limit: true } : {}),
+          },
+        },
         ...signalOption(signal),
       }),
     ),
@@ -131,10 +137,12 @@ export const budgetsApi = {
     apiData(api.PATCH('/budget-alerts/{id}', { params: { path: { id } }, body })),
 };
 
-export function useBudgets(includeArchived: boolean) {
+export function useBudgets(includeArchived: boolean, nearLimit = false) {
   return useQuery({
-    queryKey: financeKeys.budgets(includeArchived),
-    queryFn: ({ signal }) => budgetsApi.list(includeArchived, signal),
+    queryKey: nearLimit
+      ? [...financeKeys.budgets(includeArchived), 'near-limit']
+      : financeKeys.budgets(includeArchived),
+    queryFn: ({ signal }) => budgetsApi.list(includeArchived, signal, nearLimit),
     placeholderData: keepPreviousData,
   });
 }

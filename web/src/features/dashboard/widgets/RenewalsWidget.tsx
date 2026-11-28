@@ -29,27 +29,27 @@ function RenewalRow({ item, today }: { item: CalendarItem; today: string }) {
         : t('dashboard.renewals.renews', { date });
   }
   return (
-    <li className="flex items-start gap-3 py-3 first:pt-0">
-      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex items-start gap-3 py-3.5 first:pt-0 last:pb-0">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
         <Icon name={trial ? 'clock' : 'refresh'} className="size-4" />
       </span>
       <div className="min-w-0 flex-1 space-y-1">
         {href ? (
           <Link
             to={href}
-            className="font-medium break-words text-fg underline-offset-4 hover:underline"
+            className="font-semibold break-words text-fg underline-offset-4 hover:underline"
           >
             {item.title}
           </Link>
         ) : (
-          <p className="font-medium break-words text-fg">{item.title}</p>
+          <p className="font-semibold break-words text-fg">{item.title}</p>
         )}
         <p className="text-sm text-fg-muted">
           <time dateTime={item.date}>{when}</time>
         </p>
       </div>
       {item.amount ? (
-        <MoneyText money={item.amount} className="shrink-0 font-medium text-fg" />
+        <MoneyText money={item.amount} className="shrink-0 pt-0.5 font-semibold text-fg" />
       ) : null}
     </li>
   );

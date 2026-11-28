@@ -3,6 +3,8 @@ import type userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import type {
   BlockedPerson,
+  ContactDiscovery,
+  ContactMatch,
   FriendRequest,
   MutedPerson,
   OwnProfile,
@@ -136,7 +138,30 @@ export interface SocialState {
   mutes: MutedPerson[];
   /** People per page of the block and mute lists (the API's default is 50). */
   pageSize: number;
+  /** GET /social/contacts/discovery (the API's answer; consent changes update `consented`). */
+  discovery: ContactDiscovery;
+  /** Who POST /social/contacts/match finds (the API decides; the test states the answer). */
+  contactMatches: ContactMatch[];
   calls: RecordedCall[];
+}
+
+/** The contact discovery state of someone who has not turned it on. */
+export function makeDiscovery(overrides: Partial<ContactDiscovery> = {}): ContactDiscovery {
+  return {
+    available: true,
+    consented: false,
+    consent_version: '2026-11-16',
+    findable_by: [],
+    max_hashes: 500,
+    daily_limit: 5,
+    remaining_today: 5,
+    ...overrides,
+  };
+}
+
+/** Someone found among your contacts. */
+export function makeContactMatch(overrides: Partial<ContactMatch> = {}): ContactMatch {
+  return { ...makePerson(), matched_by: 'email', ...overrides };
 }
 
 export function createSocialState(overrides: Partial<SocialState> = {}): SocialState {
@@ -148,6 +173,8 @@ export function createSocialState(overrides: Partial<SocialState> = {}): SocialS
     blocks: [],
     mutes: [],
     pageSize: 50,
+    discovery: makeDiscovery(),
+    contactMatches: [],
     calls: [],
     ...overrides,
   };
@@ -194,6 +221,7 @@ export function socialHandlers(state: SocialState) {
     const known = [
       ...state.friends,
       ...state.people,
+      ...state.contactMatches,
       ...state.requests.flatMap((request) => [request.from, request.to]),
     ].find((person) => person.user_id === userId);
     return known ? { ...known, muted: isMuted(userId), blocked_by_me: isBlocked(userId) } : null;
@@ -235,7 +263,9 @@ export function socialHandlers(state: SocialState) {
     http.post(`${API}/friend-requests`, async ({ request }) => {
       const body = (await request.json()) as SendFriendRequestInput;
       record('POST', '/friend-requests', body);
-      const person = state.people.find((entry) => entry.user_id === body.user_id);
+      const person = [...state.people, ...state.contactMatches].find(
+        (entry) => entry.user_id === body.user_id,
+      );
       if (!person) return notFound('user');
       const created = makeOutgoingRequest({
         id: 'e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a8b',
@@ -305,6 +335,51 @@ export function socialHandlers(state: SocialState) {
       }
       return ok();
     }),
+    http.get(`${API}/social/contacts/discovery`, () =>
+      HttpResponse.json(envelope(state.discovery)),
+    ),
+    http.post(`${API}/social/contacts/match`, async ({ request }) => {
+      const body = (await request.json()) as { hashes: string[] };
+      record('POST', '/social/contacts/match', body);
+      if (!state.discovery.consented) {
+        return HttpResponse.json(
+          errorBody({ code: 'CONSENT_REQUIRED', message: 'Consent required.' }),
+          { status: 403 },
+        );
+      }
+      state.discovery = {
+        ...state.discovery,
+        remaining_today: Math.max(0, state.discovery.remaining_today - 1),
+      };
+      return HttpResponse.json(envelope(state.contactMatches.map(withFlags)));
+    }),
+    http.post(`${API}/me/consents`, async ({ request }) => {
+      const body = (await request.json()) as { consent_type: string; version: string };
+      record('POST', '/me/consents', body);
+      if (body.consent_type === 'contacts_discovery') {
+        state.discovery = {
+          ...state.discovery,
+          consented: true,
+          findable_by: state.discovery.phone_number ? ['email', 'phone'] : ['email'],
+        };
+      }
+      return HttpResponse.json(
+        envelope({
+          id: 'consent-1',
+          consent_type: body.consent_type,
+          version: body.version,
+          granted_at: '2026-11-16T09:00:00Z',
+        }),
+        { status: 201 },
+      );
+    }),
+    http.delete(`${API}/me/consents/:consentType`, ({ params }) => {
+      record('DELETE', `/me/consents/${String(params.consentType)}`);
+      if (params.consentType === 'contacts_discovery') {
+        state.discovery = { ...state.discovery, consented: false, findable_by: [] };
+      }
+      return ok();
+    }),
     http.get(`${API}/me`, () => {
       const account = testBackend.user ?? makeUser();
       return HttpResponse.json(
@@ -314,8 +389,40 @@ export function socialHandlers(state: SocialState) {
     http.patch(`${API}/me`, async ({ request }) => {
       const body = (await request.json()) as OwnProfilePatch;
       record('PATCH', '/me', body);
-      const { username, ...rest } = body;
+      const { username, phone_number, ...rest } = body;
       state.profile = { ...state.profile, ...rest, updated_at: '2026-11-05T10:00:00Z' };
+      if (phone_number !== undefined) {
+        // The API normalizes to E.164 (India by default) and refuses what it cannot read.
+        const digits = phone_number.replace(/\D/g, '').replace(/^0+/, '');
+        if (phone_number !== '' && digits.length !== 10 && !phone_number.startsWith('+')) {
+          return HttpResponse.json(
+            errorBody({
+              code: 'VALIDATION_ERROR',
+              message: 'Invalid phone number.',
+              details: [{ field: 'body.phone_number', code: 'phone_invalid', message: 'Invalid.' }],
+            }),
+            { status: 422 },
+          );
+        }
+        const normalized =
+          phone_number === ''
+            ? undefined
+            : phone_number.startsWith('+')
+              ? `+${digits}`
+              : `+91${digits}`;
+        if (normalized === undefined) delete state.profile.phone_number;
+        else state.profile.phone_number = normalized;
+        state.discovery = {
+          ...state.discovery,
+          ...(normalized === undefined ? {} : { phone_number: normalized }),
+          findable_by: state.discovery.consented
+            ? normalized === undefined
+              ? ['email']
+              : ['email', 'phone']
+            : [],
+        };
+        if (normalized === undefined) delete state.discovery.phone_number;
+      }
       if (username !== undefined) {
         state.profile.username = username;
         // The session user carries the username too (refreshed after saving).

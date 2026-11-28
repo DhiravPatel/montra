@@ -31,7 +31,12 @@ List<RouteBase> groupMoneyRoutes() => <RouteBase>[
     path: '/groups/:groupId/expenses/new',
     pageBuilder: (BuildContext context, GoRouterState state) => routePage(
       state,
-      GroupExpenseFormScreen(groupId: state.pathParameters['groupId']!),
+      GroupExpenseFormScreen(
+        groupId: state.pathParameters['groupId']!,
+        kittyId: _nonEmpty(state.uri.queryParameters['kitty']),
+        description: _nonEmpty(state.uri.queryParameters['description']),
+        returnCreated: state.uri.queryParameters['return'] == 'created',
+      ),
     ),
   ),
   GoRoute(

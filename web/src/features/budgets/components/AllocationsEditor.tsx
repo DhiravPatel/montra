@@ -136,8 +136,8 @@ export function AllocationsEditor({
             }
             return (
               <li key={field.id}>
-                <fieldset className="space-y-4 rounded-lg border border-line p-4">
-                  <legend className="px-1 text-sm font-medium text-fg">
+                <fieldset className="space-y-4 rounded-lg bg-surface-muted p-4">
+                  <legend className="float-start w-full text-sm font-bold text-fg [&+*]:clear-both">
                     {t('budgets.form.alloc.legend', { number })}
                   </legend>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -185,7 +185,7 @@ export function AllocationsEditor({
           })}
         </ol>
       ) : (
-        <p className="rounded-md border border-dashed border-line px-4 py-4 text-sm text-fg-muted">
+        <p className="rounded-lg bg-surface-muted px-4 py-4 text-sm text-fg-muted">
           {t('budgets.form.alloc.none')}
         </p>
       )}

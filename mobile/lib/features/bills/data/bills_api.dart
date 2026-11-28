@@ -31,11 +31,20 @@ class BillsApi {
 
   /// `GET /bills`, filtered by [status] (`active`, `paused`, `archived` or
   /// `all`; the server default leaves archived bills out).
-  Future<List<BillDto>> list({String? status}) => _client.send(
-    ApiEndpoints.listBills,
-    query: <String, Object?>{'status': status},
-    decode: (Map<String, Object?> json) => decodeEnvelopeListBillDto(json).data,
-  );
+  ///
+  /// [dueWithinDays] (0 to 60) keeps only active bills whose oldest unpaid
+  /// occurrence is due on or before today + that many days (overdue
+  /// included): the Weekly Review's "bills due" task.
+  Future<List<BillDto>> list({String? status, int? dueWithinDays}) =>
+      _client.send(
+        ApiEndpoints.listBills,
+        query: <String, Object?>{
+          'status': status,
+          'due_within_days': dueWithinDays?.toString(),
+        },
+        decode: (Map<String, Object?> json) =>
+            decodeEnvelopeListBillDto(json).data,
+      );
 
   /// `GET /bills/{id}` with its payment history.
   Future<BillDetail> get(String id) => _client.send(

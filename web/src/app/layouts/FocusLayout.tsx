@@ -9,7 +9,7 @@ import { UserMenu } from './UserMenu';
 export function FocusLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line bg-surface">
+      <header className="border-b border-line bg-surface/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-1 sm:px-6">
           <Logo to={paths.dashboard} />
           <div className="flex items-center gap-1">

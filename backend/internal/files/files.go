@@ -27,6 +27,7 @@ import (
 	"montra/backend/internal/platform/config"
 	"montra/backend/internal/platform/crypto"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/identity"
 	"montra/backend/internal/platform/jobs"
 	"montra/backend/internal/platform/observability"
@@ -46,6 +47,9 @@ type Policy struct {
 	Kinds    []Kind
 	MaxBytes int64
 	Group    bool // requires group_id and group membership
+	// NoLocation refuses images whose metadata records where they were
+	// taken (Exif GPS, XMP); clients strip it before uploading.
+	NoLocation bool
 }
 
 var images = []Kind{KindJPEG, KindPNG, KindWEBP, KindHEIC}
@@ -61,6 +65,36 @@ var Policies = map[string]Policy{
 	"avatar":                 {Area: storage.AreaPrivate, Kinds: []Kind{KindJPEG, KindPNG, KindWEBP}, MaxBytes: 5 << 20},
 	"group_attachment":       {Area: storage.AreaGroup, Kinds: append(slices.Clone(images), KindPDF), MaxBytes: 15 << 20, Group: true},
 	"trip_document":          {Area: storage.AreaGroup, Kinds: append(slices.Clone(images), KindPDF), MaxBytes: 15 << 20, Group: true},
+	// Images on community posts (STOR-010): readable by whoever may see the
+	// post (RLS app_files_community_read), so location metadata is refused.
+	"community_media": {Area: storage.AreaPrivate, Kinds: []Kind{KindJPEG, KindPNG, KindWEBP}, MaxBytes: 15 << 20, NoLocation: true},
+	// Think Twice item photos: private, but a photo of something you want to
+	// buy should not say where you were, so location metadata is refused too.
+	"wishlist_photo": {Area: storage.AreaPrivate, Kinds: []Kind{KindJPEG, KindPNG, KindWEBP}, MaxBytes: 10 << 20, NoLocation: true},
+	// Lend & Borrow item photos: the other person of a shared item loan can
+	// read them (RLS app_files_item_loan_read), so location metadata is refused.
+	"item_loan_photo": {Area: storage.AreaPrivate, Kinds: []Kind{KindJPEG, KindPNG, KindWEBP}, MaxBytes: 10 << 20, NoLocation: true},
+	// Things I Own: item photos, and invoices, warranty cards and job cards
+	// (images or PDF). They can go into a claim pack the person shares, so
+	// images that record where they were taken are refused.
+	"owned_item_photo":    {Area: storage.AreaPrivate, Kinds: []Kind{KindJPEG, KindPNG, KindWEBP}, MaxBytes: 10 << 20, NoLocation: true},
+	"owned_item_document": {Area: storage.AreaPrivate, Kinds: []Kind{KindJPEG, KindPNG, KindWEBP, KindPDF}, MaxBytes: 15 << 20, NoLocation: true},
+	// Gift Register photos: the register's co-editor can read them (RLS
+	// app_files_gift_read), so location metadata is refused.
+	"gift_photo": {Area: storage.AreaPrivate, Kinds: []Kind{KindJPEG, KindPNG, KindWEBP}, MaxBytes: 10 << 20, NoLocation: true},
+	// Import from Splitwise: a group export (CSV) the uploader (a group admin)
+	// reads once into an import draft; private to the uploader.
+	"splitwise_import": {Area: storage.AreaPrivate, Kinds: []Kind{KindCSV}, MaxBytes: 10 << 20},
+	// Tax Saver proofs (receipts, certificates, rent agreements): private
+	// and counted in the storage allowance; they go into the proof pack the
+	// person hands to an employer, so images that record where they were
+	// taken are refused.
+	"tax_proof": {Area: storage.AreaPrivate, Kinds: append(slices.Clone(images), KindPDF), MaxBytes: 15 << 20, NoLocation: true},
+	// Insurance Tracker documents (policy schedules, premium receipts, claim
+	// papers): private and counted in the storage allowance; only their
+	// owner can attach or read them. Images that record where they were
+	// taken are refused, as for other document photos.
+	"insurance_document": {Area: storage.AreaPrivate, Kinds: append(slices.Clone(images), KindPDF), MaxBytes: 15 << 20, NoLocation: true},
 }
 
 // Service implements file workflows.
@@ -72,6 +106,10 @@ type Service struct {
 	Metrics *observability.Metrics
 	TmpDir  string
 	Now     func() time.Time
+	// Scanner checks uploads for malware (nil = scanning off: uploads are
+	// marked skipped). With it, completed uploads stay processing until the
+	// files.scan job finds them clean (scan.go, JOB-001).
+	Scanner filescan.Scanner
 }
 
 // FileDTO is file metadata returned to clients.
@@ -131,7 +169,7 @@ func Get(ctx context.Context, tx pgx.Tx, id uuid.UUID) (*Row, error) {
 
 // UploadIntentInput requests an upload.
 type UploadIntentInput struct {
-	Purpose        string     `json:"purpose" enum:"receipt,bill_document,transaction_attachment,goal_attachment,subscription_invoice,statement_import,avatar,group_attachment,trip_document"`
+	Purpose        string     `json:"purpose" enum:"receipt,bill_document,transaction_attachment,goal_attachment,subscription_invoice,statement_import,avatar,group_attachment,trip_document,community_media,wishlist_photo,item_loan_photo,gift_photo,owned_item_photo,owned_item_document,splitwise_import,tax_proof,insurance_document"`
 	Filename       string     `json:"filename" minLength:"1" maxLength:"255"`
 	ContentType    string     `json:"content_type" maxLength:"127" doc:"Declared type (verified server-side from content)"`
 	SizeBytes      int64      `json:"size_bytes" minimum:"1"`
@@ -323,6 +361,10 @@ func (s *Service) UploadContent(ctx context.Context, id uuid.UUID, token, checks
 	if !slices.Contains(pol.Kinds, det.Kind) {
 		return reject("the content is not an accepted type for this purpose")
 	}
+	if pol.NoLocation && HasLocation(tmp.Name(), det.Kind) {
+		_, _ = reject(locationReason)
+		return nil, errLocation()
+	}
 	if err := s.Store.Put(ctx, storage.Area(f.Area), f.ObjectKey, tmp.Name(), det.Kind.MIME); err != nil {
 		slog.ErrorContext(ctx, "storage put failed", slog.String("provider", s.Store.Provider()), slog.Any("error", err))
 		return nil, apperr.Unavailable(apperr.CodeStorageUnavailable, "File storage is temporarily unavailable. Try again shortly.").WithCause(err)
@@ -337,8 +379,9 @@ func (s *Service) UploadContent(ctx context.Context, id uuid.UUID, token, checks
 			w, h = &det.Width, &det.Height
 		}
 		row, err := scanRow(tx.QueryRow(ctx, `update files set status = 'uploaded', size_bytes = $2, checksum_sha256 = $3, detected_mime = $4,
-			image_width = $5, image_height = $6, upload_token_hash = null, extension = $7, scan_status = 'skipped'
-			where id = $1 and status = 'pending_upload' returning `+fileCols, id, len(body), checksum, det.Kind.MIME, w, h, det.Kind.Ext))
+			image_width = $5, image_height = $6, upload_token_hash = null, extension = $7, scan_status = $8
+			where id = $1 and status = 'pending_upload' returning `+fileCols, id, len(body), checksum, det.Kind.MIME, w, h, det.Kind.Ext,
+			s.uploadScanStatus()))
 		if database.IsNoRows(err) {
 			return apperr.Conflict("This upload was already completed.")
 		}
@@ -352,6 +395,8 @@ func (s *Service) UploadContent(ctx context.Context, id uuid.UUID, token, checks
 }
 
 // Complete finalizes an uploaded file and emits file.ready for processors.
+// When the upload must be scanned it becomes processing instead, and the
+// files.scan job makes it ready (or quarantined) and emits file.ready.
 func (s *Service) Complete(ctx context.Context, id uuid.UUID) (*FileDTO, error) {
 	uid, err := identity.UserID(ctx)
 	if err != nil {
@@ -367,14 +412,24 @@ func (s *Service) Complete(ctx context.Context, id uuid.UUID) (*FileDTO, error) 
 			return apperr.NotFound("file")
 		}
 		switch f.Status {
-		case "ready":
+		case "ready", "processing":
 			dto = f.FileDTO
 			return nil // idempotent
+		case "quarantined":
+			return filescan.Gate(ctx, tx, id)
 		case "uploaded":
 		default:
 			return apperr.Conflict("Upload the file content before completing it.")
 		}
-		row, err := scanRow(tx.QueryRow(ctx, `update files set status = 'ready' where id = $1 returning `+fileCols, id))
+		scanning, err := startScan(ctx, tx, f, uid)
+		if err != nil {
+			return err
+		}
+		next := "ready"
+		if scanning {
+			next = "processing"
+		}
+		row, err := scanRow(tx.QueryRow(ctx, `update files set status = $2 where id = $1 returning `+fileCols, id, next))
 		if err != nil {
 			return err
 		}
@@ -382,6 +437,9 @@ func (s *Service) Complete(ctx context.Context, id uuid.UUID) (*FileDTO, error) 
 		if err := audit.Record(ctx, tx, audit.Event{UserID: &uid, GroupID: f.GroupID, ActorUserID: &uid, EntityType: "file", EntityID: &id,
 			Action: "uploaded", Changes: map[string]any{"purpose": f.Purpose, "size_bytes": f.SizeBytes}}); err != nil {
 			return err
+		}
+		if scanning {
+			return nil // the scan job emits file.ready once the file is clean
 		}
 		return outbox.Emit(ctx, tx, outbox.Event{Type: "file.ready", AggregateType: "file", AggregateID: id, UserID: &uid, GroupID: f.GroupID,
 			Payload: map[string]any{"purpose": f.Purpose}})
@@ -395,19 +453,43 @@ type Access struct {
 	ExpiresAt   time.Time `json:"expires_at"`
 	ContentType string    `json:"content_type"`
 	Filename    string    `json:"filename"`
+	Variant     string    `json:"variant" enum:"original,thumb,preview" doc:"What the link serves: the requested variant, or original when it fell back"`
+	Width       *int32    `json:"width,omitempty" doc:"Pixel size of the served variant (variants only)"`
+	Height      *int32    `json:"height,omitempty"`
+	Note        *string   `json:"note,omitempty" enum:"variant_pending,variant_unavailable" doc:"Set when a variant was asked for but the link serves the original: variant_pending (not rendered yet; ask again later), variant_unavailable (this file never gets one: not a decodable image or not a purpose with previews)"`
 }
 
+// Variants that can be requested from /files/{id}/access.
+var accessVariants = map[string]bool{VariantThumb: true, VariantPreview: true}
+
 // IssueAccess authorizes the caller and returns a signed URL valid for the
-// configured TTL (≤ 5 minutes by default). No permanent links exist.
-func (s *Service) IssueAccess(ctx context.Context, id uuid.UUID) (*Access, error) {
+// configured TTL (≤ 5 minutes by default). No permanent links exist. With
+// a variant (thumb, preview) the link serves the rendered variant under the
+// same authorization and scan gate as the original, and falls back to the
+// original (note variant_pending or variant_unavailable) when there is none.
+func (s *Service) IssueAccess(ctx context.Context, id uuid.UUID, variant string) (*Access, error) {
 	uid, err := identity.UserID(ctx)
 	if err != nil {
 		return nil, err
 	}
+	if variant != "" && !accessVariants[variant] {
+		return nil, apperr.FieldError("query.variant", "Choose thumb or preview.")
+	}
 	var f *Row
+	var v *variantRow
 	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
 		var err error
-		f, err = Get(ctx, tx, id)
+		if f, err = Get(ctx, tx, id); err != nil {
+			return err
+		}
+		// Not served until clean when scanning is on: file_scan_pending,
+		// file_infected or file_scan_failed.
+		if err := filescan.Gate(ctx, tx, id); err != nil {
+			return err
+		}
+		if variant != "" && f.Status == "ready" {
+			v, err = getVariant(ctx, tx, id, variant)
+		}
 		return err
 	})
 	if err != nil {
@@ -416,48 +498,127 @@ func (s *Service) IssueAccess(ctx context.Context, id uuid.UUID) (*Access, error
 	if f.Status != "ready" && f.Status != "uploaded" && f.Status != "processing" {
 		return nil, apperr.Conflict("This file is not available.")
 	}
-	path := "/api/v1/files/" + id.String() + "/content"
 	ttl := s.Cfg.Storage.SignedURLTTL
-	ct := "application/octet-stream"
-	if f.ContentType != nil {
-		ct = *f.ContentType
-	}
 	name := "file"
 	if f.OriginalFilename != nil {
 		name = *f.OriginalFilename
 	}
-	return &Access{URL: s.Signer.SignURL(s.Cfg.HTTP.PublicBaseURL, path, uid.String(), ttl, s.now()),
-		ExpiresAt: s.now().Add(ttl), ContentType: ct, Filename: name}, nil
+	out := &Access{ExpiresAt: s.now().Add(ttl), Filename: name, Variant: "original", ContentType: "application/octet-stream"}
+	if f.ContentType != nil {
+		out.ContentType = *f.ContentType
+	}
+	path := "/api/v1/files/" + id.String() + "/content"
+	switch {
+	case v != nil:
+		path = variantPath(id, variant)
+		out.Variant, out.ContentType, out.Width, out.Height = variant, v.ContentType, &v.Width, &v.Height
+		out.Filename = variantFilename(name, variant, v.ContentType)
+	case variant != "":
+		note := "variant_pending"
+		if !variantEligible(f) {
+			note = "variant_unavailable"
+		}
+		out.Note = &note
+	}
+	out.URL = s.Signer.SignURL(s.Cfg.HTTP.PublicBaseURL, path, uid.String(), ttl, s.now())
+	return out, nil
+}
+
+func variantPath(id uuid.UUID, variant string) string {
+	return "/api/v1/files/" + id.String() + "/variants/" + variant
+}
+
+// variantFilename names a variant download after the original ("bill.jpg"
+// → "bill-thumb.jpg").
+func variantFilename(name, variant, ct string) string {
+	base := strings.TrimSuffix(name, extOf(name))
+	ext := ".jpg"
+	if ct == KindPNG.MIME {
+		ext = ".png"
+	}
+	return base + "-" + variant + ext
 }
 
 // OpenSigned validates a signed URL and re-checks authorization for the
 // subject (so revoked group membership immediately blocks downloads).
 func (s *Service) OpenSigned(ctx context.Context, id uuid.UUID, sub, exp, sig string) (*Row, io.ReadCloser, error) {
+	f, rc, _, err := s.openSigned(ctx, id, "", sub, exp, sig)
+	return f, rc, err
+}
+
+// Served describes what a signed download streams.
+type Served struct {
+	ContentType string
+	Filename    string
+	Size        int64
+}
+
+// OpenSignedVariant is OpenSigned for a rendered variant: the same
+// authorization and scan gate as the original; 404 while the variant does
+// not exist.
+func (s *Service) OpenSignedVariant(ctx context.Context, id uuid.UUID, variant, sub, exp, sig string) (Served, io.ReadCloser, error) {
+	if !accessVariants[variant] {
+		return Served{}, nil, apperr.NotFound("file")
+	}
+	_, rc, served, err := s.openSigned(ctx, id, variant, sub, exp, sig)
+	return served, rc, err
+}
+
+func (s *Service) openSigned(ctx context.Context, id uuid.UUID, variant, sub, exp, sig string) (*Row, io.ReadCloser, Served, error) {
 	path := "/api/v1/files/" + id.String() + "/content"
+	if variant != "" {
+		path = variantPath(id, variant)
+	}
 	if !s.Signer.VerifyURL(path, sub, exp, sig, s.now()) {
-		return nil, nil, apperr.New(apperr.CodeGone, http.StatusGone, "This download link is invalid or has expired.")
+		return nil, nil, Served{}, apperr.New(apperr.CodeGone, http.StatusGone, "This download link is invalid or has expired.")
 	}
 	uid, err := uuid.Parse(sub)
 	if err != nil {
-		return nil, nil, apperr.NotFound("file")
+		return nil, nil, Served{}, apperr.NotFound("file")
 	}
 	var f *Row
+	var v *variantRow
 	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
 		var err error
-		f, err = Get(ctx, tx, id)
+		if f, err = Get(ctx, tx, id); err != nil {
+			return err
+		}
+		if err := filescan.Gate(ctx, tx, id); err != nil { // never stream a file that is not clean
+			return err
+		}
+		if variant != "" {
+			if v, err = getVariant(ctx, tx, id, variant); err == nil && v == nil {
+				return apperr.NotFound("file")
+			}
+		}
 		return err
 	})
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, Served{}, err
 	}
-	rc, err := s.Store.Open(ctx, storage.Area(f.Area), f.ObjectKey)
+	key := f.ObjectKey
+	served := Served{ContentType: "application/octet-stream", Filename: "file"}
+	if f.ContentType != nil {
+		served.ContentType = *f.ContentType
+	}
+	if f.OriginalFilename != nil {
+		served.Filename = *f.OriginalFilename
+	}
+	if f.SizeBytes != nil {
+		served.Size = *f.SizeBytes
+	}
+	if v != nil {
+		key = v.ObjectKey
+		served = Served{ContentType: v.ContentType, Filename: variantFilename(served.Filename, variant, v.ContentType), Size: v.Bytes}
+	}
+	rc, err := s.Store.Open(ctx, storage.Area(f.Area), key)
 	if errors.Is(err, storage.ErrNotFound) {
-		return nil, nil, apperr.NotFound("file")
+		return nil, nil, Served{}, apperr.NotFound("file")
 	}
 	if err != nil {
-		return nil, nil, apperr.Unavailable(apperr.CodeStorageUnavailable, "File storage is temporarily unavailable.").WithCause(err)
+		return nil, nil, Served{}, apperr.Unavailable(apperr.CodeStorageUnavailable, "File storage is temporarily unavailable.").WithCause(err)
 	}
-	return f, rc, nil
+	return f, rc, served, nil
 }
 
 // ReadOwned loads a ready file's content for server-side processing
@@ -542,6 +703,8 @@ func (s *Service) RegisterJobs(reg *jobs.Registry) {
 		}
 		return s.purge(ctx, p.FileID)
 	}, jobs.WithTimeout(2*time.Minute))
+	reg.Register(JobScan, s.scan, jobs.WithTimeout(5*time.Minute), jobs.WithConcurrency(2))
+	reg.Register(JobPreview, s.preview, jobs.WithTimeout(previewTimeout), jobs.WithConcurrency(2))
 	reg.Register(JobCleanup, func(ctx context.Context, _ jobs.Job) error { return s.cleanup(ctx) },
 		jobs.WithTimeout(10*time.Minute), jobs.WithConcurrency(1))
 }
@@ -556,6 +719,9 @@ func (s *Service) purge(ctx context.Context, id uuid.UUID) error {
 		return nil
 	}
 	if err != nil {
+		return err
+	}
+	if err := s.purgeVariants(ctx, id, area); err != nil {
 		return err
 	}
 	if err := s.Store.Delete(ctx, storage.Area(area), key); err != nil && !errors.Is(err, storage.ErrDisabled) {
@@ -649,10 +815,13 @@ func (s *Service) Metadata(ctx context.Context, id uuid.UUID) (*FileDTO, error) 
 }
 
 // UsedBytes is a user's stored file volume, counting uploads in flight at
-// their declared size (so parallel uploads cannot bypass the allowance).
+// their declared size (so parallel uploads cannot bypass the allowance) and
+// the rendered variants of their images.
 func UsedBytes(ctx context.Context, tx pgx.Tx, uid uuid.UUID) (int64, error) {
 	var used int64
-	err := tx.QueryRow(ctx, `select coalesce(sum(coalesce(size_bytes, expected_size_bytes, 0)), 0)::bigint from files
-		where owner_user_id = $1 and status not in ('rejected','deleting','deleted')`, uid).Scan(&used)
+	err := tx.QueryRow(ctx, `select coalesce(sum(coalesce(f.size_bytes, f.expected_size_bytes, 0)), 0)::bigint
+		+ coalesce((select sum(v.bytes) from file_variants v join files f on f.id = v.file_id
+			where f.owner_user_id = $1 and f.status not in ('rejected','deleting','deleted')), 0)::bigint
+		from files f where f.owner_user_id = $1 and f.status not in ('rejected','deleting','deleted')`, uid).Scan(&used)
 	return used, err
 }

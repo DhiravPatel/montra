@@ -147,6 +147,7 @@ class DecisionCard extends ConsumerWidget {
         (until == null || until.isAfter(clock));
     final DateTime? expires = a.expiresAt;
     return Card(
+      margin: const EdgeInsets.symmetric(vertical: Insets.xs),
       child: Padding(
         padding: const EdgeInsets.all(Insets.md),
         child: Column(
@@ -311,6 +312,7 @@ class _AppealsTab extends ConsumerWidget {
           children: <Widget>[
             for (final ModerationAppealDto a in data)
               Card(
+                margin: const EdgeInsets.symmetric(vertical: Insets.xs),
                 child: Padding(
                   padding: const EdgeInsets.all(Insets.md),
                   child: Column(
@@ -380,7 +382,9 @@ class _ReportsTab extends ConsumerWidget {
           children: <Widget>[
             for (final ModerationReportDto r in data)
               ListTile(
-                leading: const Icon(Icons.flag_outlined),
+                leading: const CircleAvatar(
+                  child: Icon(Icons.flag_outlined, size: 20),
+                ),
                 title: Text(
                   l10n.moderationReportHeadline(
                     moderationTargetLabel(l10n, r.targetType.json),

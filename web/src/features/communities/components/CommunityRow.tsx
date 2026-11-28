@@ -21,14 +21,14 @@ export function CommunityRow({
 }) {
   const t = useT();
   return (
-    <li className="flex gap-3 py-4 first:pt-0 last:pb-0">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex gap-4 py-4 first:pt-0 last:pb-0">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
         <Icon name={visibilityIcon[community.visibility]} />
       </span>
       <div className="min-w-0 flex-1 space-y-1.5">
         <Link
           to={communityPath(community.id)}
-          className="font-medium break-words text-fg underline-offset-4 hover:underline"
+          className="font-semibold break-words text-fg underline-offset-4 hover:underline"
         >
           {community.name}
         </Link>
@@ -36,7 +36,11 @@ export function CommunityRow({
           {t('communities.memberCount', { count: community.member_count })}
         </p>
         {community.description ? (
-          <UserTextExcerpt text={community.description} maxChars={160} className="text-sm" />
+          <UserTextExcerpt
+            text={community.description}
+            maxChars={160}
+            className="max-w-prose text-sm"
+          />
         ) : null}
         <div className="flex flex-wrap gap-2">
           <VisibilityBadge visibility={community.visibility} />
@@ -50,7 +54,7 @@ export function CommunityRow({
                   <button
                     type="button"
                     aria-label={t('communities.discover.filterTopic', { topic })}
-                    className="inline-flex min-h-8 items-center rounded-full border border-line bg-surface-muted px-2.5 text-xs font-medium text-fg hover:border-accent"
+                    className="inline-flex min-h-8 items-center rounded-full border border-transparent bg-surface-muted px-3 text-xs font-semibold text-fg transition-colors hover:border-accent motion-reduce:transition-none"
                     onClick={() => {
                       onTopic(topic);
                     }}
@@ -58,7 +62,7 @@ export function CommunityRow({
                     {topic}
                   </button>
                 ) : (
-                  <span className="inline-flex min-h-8 items-center rounded-full border border-line bg-surface-muted px-2.5 text-xs font-medium text-fg">
+                  <span className="inline-flex min-h-8 items-center rounded-full bg-surface-muted px-3 text-xs font-semibold text-fg">
                     {topic}
                   </span>
                 )}

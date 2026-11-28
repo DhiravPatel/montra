@@ -22,9 +22,9 @@ export function CountGrid({
   return (
     <dl className={cx('grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4', className)}>
       {items.map((item) => (
-        <div key={item.key} className="rounded-lg border border-line bg-surface p-3">
-          <dt className="text-sm text-fg-muted">{item.label}</dt>
-          <dd className="mt-1 text-xl font-semibold text-fg tabular-nums">
+        <div key={item.key} className="rounded-lg bg-surface-muted p-4">
+          <dt className="text-sm font-medium text-fg-muted">{item.label}</dt>
+          <dd className="mt-1 text-2xl font-bold tracking-tight text-fg">
             {format.format(item.value)}
           </dd>
           {item.note ? <dd className="mt-0.5 text-xs text-fg-muted">{item.note}</dd> : null}

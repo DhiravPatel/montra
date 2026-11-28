@@ -84,6 +84,78 @@ describe('notificationLink', () => {
     );
   });
 
+  it('opens Think Twice items, decisions and friends’ questions', () => {
+    const link = (overrides: Parameters<typeof makeNotification>[0]) =>
+      notificationLink(makeNotification(overrides));
+    expect(
+      link({
+        category: 'think_twice',
+        entity_type: 'wishlist_item',
+        entity_id: ID,
+        event_type: 'think_twice_ready',
+        deep_link: `/think-twice/items/${ID}/decide`,
+      }),
+    ).toBe(`/think-twice/items/${ID}/decide`);
+    expect(
+      link({
+        category: 'think_twice',
+        entity_type: 'wishlist_item',
+        entity_id: ID,
+        event_type: 'think_twice_regret_check',
+      }),
+    ).toBe(`/think-twice/items/${ID}`);
+    expect(
+      link({
+        category: 'think_twice',
+        entity_type: 'wishlist_buddy_request',
+        entity_id: ID,
+        event_type: 'think_twice_buddy_asked',
+      }),
+    ).toBe(`/think-twice/buddy/${ID}`);
+    expect(link({ category: 'think_twice', entity_type: 'wishlist_item', entity_id: 'x' })).toBe(
+      '/think-twice',
+    );
+  });
+
+  it('opens the gift register invitation inbox and the owner’s co-editor settings', () => {
+    const link = (overrides: Parameters<typeof makeNotification>[0]) =>
+      notificationLink(makeNotification(overrides));
+    expect(
+      link({
+        category: 'gift_register',
+        entity_type: 'gift_register_invitation',
+        entity_id: ID,
+        event_type: 'gift_register_co_editor_invited',
+        deep_link: '/gifts/invitations',
+      }),
+    ).toBe('/gifts/invitations');
+    expect(
+      link({
+        category: 'gift_register',
+        entity_type: 'gift_register',
+        entity_id: ID,
+        event_type: 'gift_register_invitation_accepted',
+        deep_link: '/gifts/settings',
+      }),
+    ).toBe('/gifts/settings');
+    expect(
+      link({
+        category: 'gift_register',
+        entity_type: 'gift_register',
+        entity_id: ID,
+        event_type: 'gift_register_invitation_declined',
+      }),
+    ).toBe('/gifts/settings');
+    expect(
+      link({
+        category: 'gift_register',
+        entity_type: 'gift_register',
+        entity_id: ID,
+        event_type: 'gift_register_shared',
+      }),
+    ).toBe(`/gifts?register=${ID}`);
+  });
+
   it('falls back to the category home and never trusts free text', () => {
     expect(
       notificationLink(

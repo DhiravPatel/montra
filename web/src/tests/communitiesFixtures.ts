@@ -132,6 +132,29 @@ export function makePost(overrides: Partial<Post> = {}): Post {
     my_reactions: [],
     mine: false,
     created_at: '2026-11-04T09:00:00Z',
+    images: [],
+    image_count: 0,
+    ...overrides,
+  };
+}
+
+/** Files of post images (community_media uploads). */
+export const IMAGE_A = '1a1a1a1a-7777-4777-8777-00000000000a';
+export const IMAGE_B = '1b1b1b1b-7777-4777-8777-00000000000b';
+export const IMAGE_C = '1c1c1c1c-7777-4777-8777-00000000000c';
+
+/** An image on a post (position from 0), as the API sends it. */
+export function makePostImage(
+  fileId: string,
+  position: number,
+  overrides: Partial<Post['images'][number]> = {},
+): Post['images'][number] {
+  return {
+    file_id: fileId,
+    position,
+    content_type: 'image/png',
+    width: 1200,
+    height: 900,
     ...overrides,
   };
 }

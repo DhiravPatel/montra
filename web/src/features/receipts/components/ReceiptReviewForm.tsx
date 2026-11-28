@@ -303,7 +303,7 @@ function ReviewForm({
       </div>
 
       <section aria-labelledby="receipt-breakdown" className="space-y-4">
-        <h3 id="receipt-breakdown" className="text-sm font-semibold text-fg">
+        <h3 id="receipt-breakdown" className="text-sm font-bold text-fg">
           {t('receipts.review.breakdown')}
         </h3>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -339,7 +339,7 @@ function ReviewForm({
 
       <section aria-labelledby="receipt-items" className="space-y-4">
         <div className="space-y-1">
-          <h3 id="receipt-items" className="text-sm font-semibold text-fg">
+          <h3 id="receipt-items" className="text-sm font-bold text-fg">
             {t('receipts.fields.lineItems')}{' '}
             <span className="font-normal text-fg-muted">({t('common.optional')})</span>
           </h3>
@@ -348,8 +348,9 @@ function ReviewForm({
         {lines.fields.map((field, index) => {
           const lineErrors = errors.lines?.[index];
           return (
-            <fieldset key={field.id} className="space-y-4 rounded-lg border border-line p-4">
-              <legend className="px-1 text-sm font-medium text-fg">
+            <fieldset key={field.id} className="space-y-4 rounded-lg bg-surface-muted p-4">
+              {/* A floated legend sits inside the filled tile instead of on its edge. */}
+              <legend className="float-start mb-3 w-full text-sm font-semibold text-fg [&+*]:clear-both">
                 {t('receipts.review.item', { number: index + 1 })}
               </legend>
               <TextField

@@ -33,6 +33,8 @@ import { normalizeDecimalInput } from '@/shared/formatting/decimal';
 import { isLocalDate } from '@/shared/formatting/dates';
 import { describeError } from '@/shared/i18n/describeError';
 import { useI18n } from '@/shared/i18n/I18nContext';
+import { useEnvelopeBoard } from '@/features/cash-drawer/api';
+import { negativeWarning } from '@/features/cash-drawer/errors';
 import {
   type EntryStatus,
   METADATA_ONLY_TYPES,
@@ -40,6 +42,14 @@ import {
   type TransactionFormValues,
 } from '../formValues';
 import { domainRuleMessage } from '@/shared/finance/domainErrors';
+import {
+  cashEnvelopeInput,
+  envelopeChoices,
+  type EnvelopeResend,
+  type EnvelopeShortfall,
+  UNASSIGNED_ENVELOPE,
+} from '../cashEnvelope';
+import { CashEnvelopeField } from './CashEnvelopeField';
 
 const serverFields = {
   account_id: 'accountId',
@@ -225,11 +235,45 @@ function TransactionFormInner({
   const account = accountById.get(accountId);
   const currency = account?.currency ?? null;
 
+  // Cash Drawer (§7.3 C.4): a new expense on your own cash account with
+  // envelopes says which envelope pays it. The default follows the
+  // category's envelope (else Unassigned) until the person picks one.
+  const [categoryId, watchedAmount, watchedStatus] = useWatch({
+    control: form.control,
+    name: ['categoryId', 'amount', 'status'],
+  });
+  const envelopeAccount =
+    mode === 'create' && type === 'expense' && account?.account_type === 'cash' && account.owned
+      ? account.id
+      : '';
+  const board = useEnvelopeBoard(envelopeAccount, envelopeAccount !== '');
+  const [envelopePick, setEnvelopePick] = useState<{ accountId: string; envelope: string } | null>(
+    null,
+  );
+  const [envelopeWarning, setEnvelopeWarning] = useState<
+    (EnvelopeShortfall & { intent: 'save' | 'another'; key: string }) | null
+  >(null);
+  const [envelopeCover, setEnvelopeCover] = useState('');
+  const envelopes = envelopeAccount && board.data ? envelopeChoices(board.data) : [];
+  const picked =
+    envelopePick?.accountId === envelopeAccount &&
+    (envelopePick.envelope === UNASSIGNED_ENVELOPE ||
+      envelopes.some((e) => e.id === envelopePick.envelope))
+      ? envelopePick.envelope
+      : null;
+  const envelopeValue =
+    picked ??
+    envelopes.find((e) => categoryId !== '' && e.category_id === categoryId)?.id ??
+    UNASSIGNED_ENVELOPE;
+  // A below-zero warning answers one request: it goes once what is sent changes.
+  const warningKey = [envelopeAccount, envelopeValue, watchedAmount, watchedStatus].join('|');
+  const shownWarning = envelopeWarning?.key === warningKey ? envelopeWarning : null;
+
   const categoryChoices = categoryOptions(categories.data ?? [], t, formatLocale, (category) =>
     categoryFitsType(category, type),
   );
 
-  const submit = (intent: 'save' | 'another') =>
+  const submit = (intent: 'save' | 'another', resend?: EnvelopeResend) =>
     form.handleSubmit(async (values) => {
       if (submitting) return;
       setFormError(null);
@@ -243,6 +287,9 @@ function TransactionFormInner({
               exponent: exponentFor(currencies.data, values.originalCurrency),
             })
           : null;
+      // Sent only when the envelope picker was shown: what the person saw is saved.
+      const cashEnvelope =
+        envelopes.length > 0 ? cashEnvelopeInput(envelopeValue, resend) : undefined;
       setSubmitting(intent);
       try {
         await onSubmit(
@@ -250,9 +297,11 @@ function TransactionFormInner({
             values,
             amount: amount.ok ? amount.value : values.amount,
             originalAmount: original?.ok ? original.value : null,
+            ...(cashEnvelope ? { cashEnvelope } : {}),
           },
           intent,
         );
+        setEnvelopeWarning(null);
         if (intent === 'another') {
           form.reset({
             ...values,
@@ -266,9 +315,16 @@ function TransactionFormInner({
             originalAmount: '',
             originalCurrency: '',
           });
+          setEnvelopePick(null);
           form.setFocus('amount');
         }
       } catch (error) {
+        // The envelope cannot pay it: nothing was saved; ask how to go on.
+        const shortfall = cashEnvelope ? negativeWarning(error) : null;
+        if (shortfall) {
+          setEnvelopeWarning({ ...shortfall, intent, key: warningKey });
+          return;
+        }
         if (onError?.(error)) return;
         if (hasErrorCode(error, 'VALIDATION_ERROR')) {
           const rest = applyServerErrors(error, form.setError, serverFields);
@@ -372,6 +428,30 @@ function TransactionFormInner({
           {...form.register('categoryId')}
         />
       </div>
+      {envelopeAccount ? (
+        <CashEnvelopeField
+          board={board.data}
+          failed={board.isError}
+          retrying={board.isFetching}
+          onRetry={() => {
+            void board.refetch();
+          }}
+          value={envelopeValue}
+          onChange={(next) => {
+            setEnvelopePick({ accountId: envelopeAccount, envelope: next });
+          }}
+          warning={shownWarning}
+          cover={envelopeCover}
+          onCoverChange={setEnvelopeCover}
+          onCover={(cover) => {
+            if (shownWarning) void submit(shownWarning.intent, { cover })();
+          }}
+          onAllowNegative={() => {
+            if (shownWarning) void submit(shownWarning.intent, { allowNegative: true })();
+          }}
+          busy={submitting !== null}
+        />
+      ) : null}
       <MerchantField
         search={merchant}
         error={errors.merchant?.message}
@@ -429,7 +509,7 @@ function TransactionFormInner({
         {...form.register('notes')}
       />
       {metadataOnly ? null : (
-        <div className="space-y-4 rounded-lg border border-line p-4">
+        <div className="space-y-4 rounded-lg bg-surface-muted p-4">
           <Checkbox
             label={t('transactions.form.foreign')}
             description={t('transactions.form.foreignHelp')}

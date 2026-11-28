@@ -280,6 +280,7 @@ func (s *Service) Routes(api huma.API) {
 			}
 			return httpx.OK(ctx, *t), nil
 		})
+	s.conversionRoutes(api, write)
 	httpx.Protected(api, write(httpx.Op("transactions-bulk-update", http.MethodPost, "/transactions/bulk-update", "Bulk category/tag/account update", tt)),
 		func(ctx context.Context, in *struct{ Body BulkUpdateInput }) (*httpx.Response[BulkResult], error) {
 			r, err := s.BulkUpdate(ctx, in.Body)

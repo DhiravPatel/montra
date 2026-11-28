@@ -130,7 +130,7 @@ function DecideFlow({
         <h3
           ref={reviewHeading}
           tabIndex={-1}
-          className="text-base font-semibold text-fg outline-none"
+          className="text-base font-bold tracking-tight text-fg outline-none"
         >
           {t('moderation.staff.decide.reviewTitle')}
         </h3>
@@ -183,7 +183,7 @@ function DecideFlow({
 
   return (
     <form onSubmit={toReview} noValidate className="space-y-5">
-      <blockquote className="border-s-4 border-line ps-3 text-sm whitespace-pre-line text-fg">
+      <blockquote className="rounded-lg bg-surface-muted px-4 py-3 text-sm whitespace-pre-line text-fg">
         {appeal.statement}
       </blockquote>
       <RadioGroup<AppealDecision | ''>

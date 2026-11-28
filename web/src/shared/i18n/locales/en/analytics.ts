@@ -65,6 +65,11 @@ const messages = {
     one: 'Spending before refunds {gross}; refunds {refunds}; from {count} transaction.',
     other: 'Spending before refunds {gross}; refunds {refunds}; from {count} transactions.',
   },
+  'analytics.unexplained.title': 'Unexplained cash',
+  'analytics.unexplained.missing': '{amount} missing',
+  'analytics.unexplained.extra': '{amount} extra',
+  'analytics.unexplained.note':
+    'Cash missing or found at a cash count, with no explanation. It is not spending and is not in any category.',
   'analytics.converted.label': 'Converted total',
   'analytics.converted.none': 'Don’t convert',
   'analytics.converted.help':
@@ -215,6 +220,14 @@ const messages = {
   'analytics.accounts.liabilities': 'What you owe',
   'analytics.accounts.netWorth': 'Net worth',
   'analytics.accounts.count': 'Accounts',
+  'analytics.accounts.recordedTitle': 'Lend & Borrow',
+  'analytics.accounts.recordedIn': 'Lend & Borrow in {currency}',
+  'analytics.accounts.recordedLabel':
+    'Recorded, not guaranteed: what people owe you counts as an asset and what you owe as a liability, kept apart from account balances.',
+  'analytics.accounts.owedToMe': 'Owed to me (asset)',
+  'analytics.accounts.iOwe': 'I owe (liability)',
+  'analytics.accounts.netWorthWithRecorded': 'Net worth with these',
+  'analytics.accounts.openLendBorrow': 'Open Lend & Borrow',
   'analytics.accounts.viewAccounts': 'View accounts',
   'analytics.accounts.empty': 'No accounts yet',
   'analytics.accounts.emptyBody':
@@ -282,6 +295,20 @@ const messages = {
   },
   'analytics.recurring.note.fixed_amounts_expectations':
     'Monthly amounts use fixed rule amounts only. Bills and income are expected amounts, not recorded money.',
+  'analytics.accounts.owedByEmployers': 'Owed by employers',
+  'analytics.accounts.openClaims': 'Open reimbursement claims',
+  'analytics.reimbursements.net': 'Spending net of reimbursements',
+  'analytics.reimbursements.netHelp':
+    'What employers paid back through claims is taken out of spending on each expense’s own date. The same view applies on the dashboard and in reports.',
+  'analytics.reimbursements.viewNet':
+    'Spending here is net of what employers paid back through reimbursement claims.',
+  'analytics.reimbursements.viewGross':
+    'Spending here is gross: what employers paid back through reimbursement claims stays in.',
+  'analytics.reimbursements.paidBackNet':
+    '{amount} paid back by employers through claims is taken out of spending.',
+  'analytics.reimbursements.paidBackGross':
+    '{amount} paid back by employers through claims is still counted as spending.',
+  'analytics.reimbursements.saveError': 'We couldn’t save this setting. We reloaded it; try again.',
 } as const satisfies Record<string, Message>;
 
 export default messages;

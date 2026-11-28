@@ -309,6 +309,7 @@ Map<String, Object?> _memberBalance(String id, String name, String net) =>
       'net': moneyJson(net),
       'pending_in': moneyJson('0.00'),
       'pending_out': moneyJson('0.00'),
+      'kitty_moved': moneyJson('0.00'),
     };
 
 /// `GET /groups/{id}/balances`: the user is owed 250, Ben owes 100, Cy

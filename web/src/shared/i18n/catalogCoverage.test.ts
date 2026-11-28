@@ -61,6 +61,23 @@ const TRANSLATED_PREFIXES = [
   'goals.',
   // Round 6.
   'profileSettings.',
+  // The public landing page (marketing copy, written in both languages).
+  'landing.',
+  // Wave 2.
+  'thinkTwice.',
+  'lendBorrow.',
+  'thingsIOwn.',
+  'priceBook.',
+  // Wave 3.
+  'loans.',
+  'creditCards.',
+  'splitwise.',
+  'automation.',
+  'taxSaver.',
+  'yearInReview.',
+  // Wave 4.
+  'shopping.',
+  'insurance.',
 ];
 
 describe('Hindi catalog coverage', () => {

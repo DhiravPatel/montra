@@ -12,6 +12,7 @@ import 'package:montra_mobile/core/widgets/status_label.dart';
 import 'package:montra_mobile/features/group_money/application/group_money_providers.dart';
 import 'package:montra_mobile/features/group_money/domain/group_money_display.dart';
 import 'package:montra_mobile/features/group_money/presentation/group_money_widgets.dart';
+import 'package:montra_mobile/features/splitwise_import/presentation/splitwise_import_chip.dart';
 
 /// Payments between members (settlements), newest first. Each is a
 /// two-sided record of money paid outside Montra: one side reports it, the
@@ -156,18 +157,45 @@ class SettlementTile extends ConsumerWidget {
     final String from = people.name(l10n, s.payerUserId, fallback: s.payerName);
     final String to = people.name(l10n, s.payeeUserId, fallback: s.payeeName);
     return ListTile(
-      leading: Icon(icon),
+      leading: CircleAvatar(
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+        foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        child: Icon(icon, size: 20),
+      ),
       title: Text(l10n.gxPaid(from, to)),
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+        ),
+        child: MoneyText(
+          s.amount,
+          textAlign: TextAlign.end,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          MoneyText(s.amount),
           Text(
             '${LocalDates.display(s.settledOn, locale: locale)} · '
             '${settlementMethodLabel(l10n, s.method.json)}',
           ),
           const SizedBox(height: Insets.xs),
-          StatusLabel(text: status, tone: tone),
+          Wrap(
+            spacing: Insets.sm,
+            runSpacing: Insets.xs,
+            children: <Widget>[
+              StatusLabel(text: status, tone: tone),
+              if (s.convertedToIou)
+                StatusLabel(
+                  text: l10n.lbMovedBadge,
+                  tone: StatusTone.neutral,
+                  icon: Icons.handshake_outlined,
+                ),
+              if (s.importValue case final ImportMark mark)
+                ImportedRecordLabels(mark: mark),
+            ],
+          ),
         ],
       ),
       isThreeLine: true,

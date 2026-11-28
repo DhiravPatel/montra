@@ -1,0 +1,8 @@
+﻿Date,Description,Category,Cost,Currency,Asha Rao,Bilal Khan,Chen Wei
+
+2026-06-01,Nothing owed,General,100.00,INR,0.00,0.00,0.00
+2026-06-02,Paid for self,Groceries,250.00,INR,-0.00,0.00,0.00
+2026-06-03,Real one,Groceries,300.00,INR,200.00,-100.00,-100.00
+2026-06-04,Empty cells,General,50.00,INR,,,
+
+2026-11-19,Total balance, , ,INR,200.00,-100.00,-100.00

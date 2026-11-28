@@ -36,6 +36,7 @@ export const navigationSections: readonly NavSection[] = [
       { id: 'accounts', to: paths.accounts, labelKey: 'nav.accounts', icon: 'wallet' },
       { id: 'receipts', to: paths.receipts, labelKey: 'nav.receipts', icon: 'receipt' },
       { id: 'imports', to: paths.imports, labelKey: 'nav.imports', icon: 'upload' },
+      { id: 'review', to: paths.review, labelKey: 'nav.review', icon: 'check-circle' },
     ],
   },
   {
@@ -44,6 +45,8 @@ export const navigationSections: readonly NavSection[] = [
     items: [
       { id: 'budgets', to: paths.budgets, labelKey: 'nav.budgets', icon: 'pie-chart' },
       { id: 'planning', to: paths.planning, labelKey: 'nav.planning', icon: 'calendar' },
+      { id: 'forecast', to: paths.forecast, labelKey: 'nav.forecast', icon: 'line-chart' },
+      { id: 'health-check', to: paths.healthCheck, labelKey: 'nav.healthCheck', icon: 'scale' },
       {
         id: 'subscriptions',
         to: paths.subscriptions,
@@ -51,6 +54,17 @@ export const navigationSections: readonly NavSection[] = [
         icon: 'repeat',
       },
       { id: 'goals', to: paths.goals, labelKey: 'nav.goals', icon: 'target' },
+      { id: 'loans', to: paths.loans, labelKey: 'nav.loans', icon: 'landmark' },
+      { id: 'cards', to: paths.cards, labelKey: 'nav.cards', icon: 'credit-card' },
+      { id: 'think-twice', to: paths.thinkTwice, labelKey: 'nav.thinkTwice', icon: 'shopping-bag' },
+      { id: 'things-i-own', to: paths.thingsIOwn, labelKey: 'nav.thingsIOwn', icon: 'package' },
+      { id: 'claims', to: paths.claims, labelKey: 'nav.claims', icon: 'receipt' },
+      { id: 'price-book', to: paths.priceBook, labelKey: 'nav.priceBook', icon: 'tag' },
+      { id: 'shopping', to: paths.shopping, labelKey: 'nav.shopping', icon: 'list' },
+      { id: 'investments', to: paths.investments, labelKey: 'nav.investments', icon: 'line-chart' },
+      { id: 'tax-saver', to: paths.taxSaver, labelKey: 'nav.taxSaver', icon: 'shield-check' },
+      { id: 'insurance', to: paths.insurance, labelKey: 'nav.insurance', icon: 'shield' },
+      { id: 'gifts', to: paths.gifts, labelKey: 'nav.gifts', icon: 'gift' },
     ],
   },
   {
@@ -59,6 +73,12 @@ export const navigationSections: readonly NavSection[] = [
     items: [
       { id: 'groups', to: paths.groups, labelKey: 'nav.groups', icon: 'users' },
       { id: 'friends', to: paths.friends, labelKey: 'nav.friends', icon: 'user-plus' },
+      {
+        id: 'lend-borrow',
+        to: paths.lendBorrow,
+        labelKey: 'nav.lendBorrow',
+        icon: 'handshake',
+      },
       {
         id: 'communities',
         to: paths.communities,
@@ -75,12 +95,22 @@ export const navigationSections: readonly NavSection[] = [
       { id: 'insights', to: paths.insights, labelKey: 'nav.insights', icon: 'trending-up' },
       { id: 'analytics', to: paths.analytics, labelKey: 'nav.analytics', icon: 'bar-chart' },
       { id: 'reports', to: paths.reports, labelKey: 'nav.reports', icon: 'file-text' },
+      {
+        id: 'year-in-review',
+        to: paths.yearInReview,
+        labelKey: 'nav.yearInReview',
+        icon: 'history',
+      },
     ],
   },
   {
     id: 'organize',
     labelKey: 'nav.section.organize',
-    items: [{ id: 'categories', to: paths.categories, labelKey: 'nav.categories', icon: 'folder' }],
+    items: [
+      { id: 'categories', to: paths.categories, labelKey: 'nav.categories', icon: 'folder' },
+      { id: 'automation', to: paths.automation, labelKey: 'nav.automation', icon: 'sliders' },
+      { id: 'quick-add', to: paths.quickAdd, labelKey: 'nav.quickAdd', icon: 'bookmark' },
+    ],
   },
   {
     id: 'you',
@@ -107,6 +137,7 @@ export const navigationSections: readonly NavSection[] = [
         icon: 'bell',
       },
       { id: 'privacy', to: paths.privacySettings, labelKey: 'nav.privacyData', icon: 'lock' },
+      { id: 'money-map', to: paths.moneyMap, labelKey: 'nav.moneyMap', icon: 'book-open' },
       { id: 'integrations', to: paths.integrations, labelKey: 'nav.integrations', icon: 'link' },
       { id: 'help', to: paths.help, labelKey: 'nav.help', icon: 'info' },
     ],
@@ -134,6 +165,13 @@ export const navigationSections: readonly NavSection[] = [
         to: paths.staffUsage,
         labelKey: 'nav.staffUsage',
         icon: 'bar-chart',
+        roles: ['admin'],
+      },
+      {
+        id: 'staff-product-analytics',
+        to: paths.staffProductAnalytics,
+        labelKey: 'nav.staffProductAnalytics',
+        icon: 'line-chart',
         roles: ['admin'],
       },
       {

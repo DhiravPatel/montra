@@ -12,7 +12,7 @@ export function ProcessingNotice({ title, children }: { title: string; children?
   return (
     <div
       role="status"
-      className="flex items-start gap-3 rounded-lg border border-info/40 bg-info-soft p-4 text-sm text-fg"
+      className="flex items-start gap-3 rounded-lg border border-info/25 bg-info-soft p-4 text-sm text-fg"
     >
       <Spinner size="sm" className="mt-0.5 shrink-0 text-info" />
       <div className="min-w-0 space-y-1">

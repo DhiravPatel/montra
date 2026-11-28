@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
+import { productAnalytics } from '@/shared/analytics/instance';
 import { appConfig } from '@/shared/config/env';
 import { describeError } from '@/shared/i18n/describeError';
 import { useT } from '@/shared/i18n/I18nContext';
@@ -34,16 +35,16 @@ function StateFrame({
 }: StateFrameProps) {
   const Title = titleAs;
   return (
-    <div role={role} className={cx('flex flex-col items-center px-4 py-10 text-center', className)}>
+    <div role={role} className={cx('flex flex-col items-center px-4 py-12 text-center', className)}>
       <span
         className={cx(
-          'mb-3 inline-flex size-12 items-center justify-center rounded-full bg-surface-muted',
-          iconClassName,
+          'mb-4 inline-flex size-14 items-center justify-center rounded-2xl',
+          iconClassName ?? 'bg-accent-soft text-accent',
         )}
       >
         <Icon name={icon} className="size-6" />
       </span>
-      <Title className="text-base font-semibold text-fg">{title}</Title>
+      <Title className="text-lg font-bold tracking-tight text-fg">{title}</Title>
       {description ? (
         <div className="mt-1 max-w-md text-sm text-fg-muted">{description}</div>
       ) : null}
@@ -99,13 +100,7 @@ export function EmptyState({
   titleAs,
 }: EmptyStateProps) {
   return (
-    <StateFrame
-      icon={icon}
-      title={title}
-      titleAs={titleAs}
-      description={description}
-      iconClassName="text-fg-muted"
-    >
+    <StateFrame icon={icon} title={title} titleAs={titleAs} description={description}>
       {action}
     </StateFrame>
   );
@@ -132,6 +127,11 @@ export function ErrorState({
 }: ErrorStateProps) {
   const t = useT();
   const requestId = isApiError(error) ? error.requestId : null;
+  // Product analytics counts the error code shown (never its message).
+  const code = isApiError(error) ? error.code : 'UNKNOWN_ERROR';
+  useEffect(() => {
+    productAnalytics.errorShown(code);
+  }, [code]);
   return (
     <StateFrame
       role="alert"
@@ -174,7 +174,7 @@ export function PermissionDenied({
   return (
     <StateFrame
       icon="lock"
-      iconClassName="text-fg-muted"
+      iconClassName="bg-surface-muted text-fg-muted"
       title={title ?? t('states.permissionDenied.title')}
       titleAs={titleAs}
       description={

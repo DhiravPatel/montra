@@ -33,7 +33,10 @@ type Service struct {
 	// Budgets provides closed-period outcomes for the repeated-overspend
 	// suggestion (optional).
 	Budgets *budgets.Service
-	Now     func() time.Time
+	// PriceAlerts supplies My Price Book's price_above_usual alerts
+	// (wired in internal/app); nil leaves the rule off.
+	PriceAlerts PriceAlertSource
+	Now         func() time.Time
 }
 
 func (s *Service) now() time.Time {
@@ -79,6 +82,11 @@ var ruleCodes = map[string]string{
 	"unusual_frequency":           "4_in_7_days_and_3x_weekly_average",
 	"recurring_amount_change":     "latest_differs_10_from_median_of_6",
 	"repeated_budget_overspend":   "over_limit_2_of_last_3_periods",
+	"overlapping_subscriptions":   "2_renewing_subscriptions_same_category",
+	"category_above_median":       "last_month_30_above_3_month_median",
+	"recurring_bill_increase":     "latest_payment_5_above_previous",
+	"fees_paid":                   "fees_category_last_3_months",
+	"price_above_usual":           "per_unit_above_median_of_last_5_by_threshold",
 }
 
 // RuleCodes lists every subtype with its rule code (docs and tests).
@@ -115,6 +123,7 @@ func (s *Service) Generate(ctx context.Context, tx pgx.Tx, uid uuid.UUID) (int, 
 	for _, rule := range []func(context.Context, pgx.Tx, uuid.UUID, time.Time) ([]candidate, error){
 		unusualAmounts, categorySpikes, newMerchants, duplicates, priceIncreases, missingRecurring, cashFlowChange, subscriptionCosts,
 		unusualFrequency, recurringAmountChange, s.repeatedOverspend,
+		overlappingSubscriptions, categoryAboveMedian, recurringBillIncrease, feesPaid, s.priceAboveUsual,
 	} {
 		c, err := rule(ctx, tx, uid, today)
 		if err != nil {
@@ -161,11 +170,20 @@ func (s *Service) Generate(ctx context.Context, tx pgx.Tx, uid uuid.UUID) (int, 
 	return created, nil
 }
 
-const expenseExpr = `case when t.type = 'expense' then t.amount_minor when t.type = 'group_expense' then coalesce(t.personal_share_minor, t.amount_minor)
-	when t.type in ('refund','reimbursement') then -t.amount_minor else 0 end`
+// expenseExpr is a row's net personal spending, as Analytics counts it in
+// the person's reimbursement view: a claim settlement never reduces it
+// (finance.SQLNetSpending, ADR-060).
+var expenseExpr = finance.SQLNetSpending("t")
 
 // unusualAmounts flags recent expenses far above the category's usual size.
+// With 12 months of history, an expense comparable to one in the same
+// category around the same date in an earlier year (a yearly premium) is
+// normal for the time of year and is not flagged.
 func unusualAmounts(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Time) ([]candidate, error) {
+	first, err := firstActivity(ctx, tx, uid)
+	if err != nil {
+		return nil, err
+	}
 	rows, err := tx.Query(ctx, `with recent as (
 			select t.id, t.amount_minor, t.currency, t.category_id, t.local_date, coalesce(m.name, nullif(t.description, ''), 'A transaction') label, c.name cat
 			from transactions t left join merchants m on m.id = t.merchant_id join categories c on c.id = t.category_id
@@ -181,16 +199,34 @@ func unusualAmounts(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	type found struct {
+		id, cat             uuid.UUID
+		amt, med, p95       int64
+		cur, label, catName string
+		d                   time.Time
+		n                   int
+	}
+	list, err := pgx.CollectRows(rows, func(r pgx.CollectableRow) (found, error) {
+		var f found
+		err := r.Scan(&f.id, &f.amt, &f.cur, &f.cat, &f.d, &f.label, &f.catName, &f.med, &f.p95, &f.n)
+		return f, err
+	})
+	if err != nil {
+		return nil, err
+	}
 	var out []candidate
-	for rows.Next() {
-		var id, cat uuid.UUID
-		var amt, med, p95 int64
-		var cur, label, catName string
-		var d time.Time
-		var n int
-		if err := rows.Scan(&id, &amt, &cur, &cat, &d, &label, &catName, &med, &p95, &n); err != nil {
-			return nil, err
+	for _, f := range list {
+		id, cat, amt, med, p95, cur, label, catName, d, n := f.id, f.cat, f.amt, f.med, f.p95, f.cur, f.label, f.catName, f.d, f.n
+		season := insufficient(first[cur], d)
+		if yearsCovered(first[cur], d) > 0 {
+			prior, err := earlierCategoryExpenses(ctx, tx, uid, cat, cur, d)
+			if err != nil {
+				return nil, err
+			}
+			season = seasonalTransaction(cur, amt, p95, d, first[cur], prior)
+		}
+		if season.seasonal {
+			continue
 		}
 		ratio := float64(amt) / float64(max(med, 1))
 		conf := 0.6
@@ -202,17 +238,24 @@ func unusualAmounts(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 			body: fmt.Sprintf("%s for %s on %s is about %.1f× your usual %s transaction (median %s over %d transactions in the previous 6 months). "+
 				"If it is expected, mark it so.", fmtMoney(amt, cur), label, finance.LocalDateString(d), ratio, catName, fmtMoney(med, cur), n),
 			evidence: map[string]any{"transaction_id": id, "amount": fmtMoney(amt, cur), "baseline_median": fmtMoney(med, cur),
-				"baseline_p95": fmtMoney(p95, cur), "history_count": n, "window_days": 180, "rule": "amount ≥ 3× median and above the 95th percentile"},
+				"baseline_p95": fmtMoney(p95, cur), "history_count": n, "window_days": 180, "rule": "amount ≥ 3× median and above the 95th percentile",
+				"seasonality": season.note},
 			params: map[string]any{"transaction_id": id, "label": label, "category_id": cat, "category_name": catName, "local_date": finance.LocalDateString(d),
 				"amount": moneyOf(amt, cur), "baseline_median": moneyOf(med, cur), "ratio": fmt.Sprintf("%.1f", ratio), "history_count": n, "window_months": 6},
 			fingerprint: "unusual_amount:" + id.String(), start: &d, end: &d})
 	}
-	return out, rows.Err()
+	return out, nil
 }
 
 // categorySpikes flags categories whose spending this month already
-// exceeds a typical whole month (average of the previous 3 months).
+// exceeds a typical whole month (average of the previous 3 months). With
+// 12 months of history, a month no more than 25% above the same month in
+// an earlier year (a festival month) is normal for the time of year.
 func categorySpikes(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Time) ([]candidate, error) {
+	first, err := firstActivity(ctx, tx, uid)
+	if err != nil {
+		return nil, err
+	}
 	start := time.Date(today.Year(), today.Month(), 1, 0, 0, 0, 0, time.UTC)
 	rows, err := tx.Query(ctx, `with monthly as (
 			select t.category_id, t.currency, date_trunc('month', t.local_date)::date m, sum(`+expenseExpr+`) s
@@ -226,15 +269,33 @@ func categorySpikes(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	type found struct {
+		cat        uuid.UUID
+		cur, name  string
+		sofar, avg int64
+	}
+	list, err := pgx.CollectRows(rows, func(r pgx.CollectableRow) (found, error) {
+		var f found
+		err := r.Scan(&f.cat, &f.cur, &f.sofar, &f.avg, &f.name)
+		return f, err
+	})
+	if err != nil {
+		return nil, err
+	}
 	var out []candidate
 	month := start.Format("2006-01")
-	for rows.Next() {
-		var cat uuid.UUID
-		var cur, name string
-		var sofar, avg int64
-		if err := rows.Scan(&cat, &cur, &sofar, &avg, &name); err != nil {
-			return nil, err
+	for _, f := range list {
+		cat, cur, name, sofar, avg := f.cat, f.cur, f.name, f.sofar, f.avg
+		season := insufficient(first[cur], start)
+		if yearsCovered(first[cur], start) > 0 {
+			prior, err := sameMonthEarlierYears(ctx, tx, uid, cur, &cat, start)
+			if err != nil {
+				return nil, err
+			}
+			season = seasonalMonth(cur, sofar, avg, start, first[cur], prior)
+		}
+		if season.seasonal {
+			continue
 		}
 		end := today
 		out = append(out, candidate{kind: "anomaly", subtype: "category_spike", severity: "notice", confidence: 0.7, scope: cat.String(),
@@ -242,12 +303,12 @@ func categorySpikes(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 			body: fmt.Sprintf("You have spent %s on %s so far this month, more than your usual %s a month (average of the previous 3 months).",
 				fmtMoney(sofar, cur), name, fmtMoney(avg, cur)),
 			evidence: map[string]any{"so_far": fmtMoney(sofar, cur), "monthly_average": fmtMoney(avg, cur), "months_compared": 3,
-				"rule": "this month so far > average of the previous 3 months"},
+				"rule": "this month so far > average of the previous 3 months", "seasonality": season.note},
 			params: map[string]any{"category_id": cat, "category_name": name, "month": month, "so_far": moneyOf(sofar, cur),
 				"monthly_average": moneyOf(avg, cur), "months_compared": 3},
-			fingerprint: "category_spike:" + cat.String() + ":" + month, start: &start, end: &end})
+			fingerprint: "category_spike:" + cat.String() + ":" + month + ":" + cur, start: &start, end: &end})
 	}
-	return out, rows.Err()
+	return out, nil
 }
 
 // newMerchants flags a first purchase at a merchant that is much larger
@@ -397,9 +458,16 @@ func missingRecurring(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.
 
 // cashFlowChange compares last month with the 3 months before it, early in
 // the month, when spending rose by a quarter or income fell by a fifth.
+// With 12 months of history, spending no more than 25% above the same
+// month in an earlier year is normal for the time of year and is not
+// reported (an income change still is, noting the seasonal spending).
 func cashFlowChange(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Time) ([]candidate, error) {
 	if today.Day() > 10 {
 		return nil, nil
+	}
+	first, err := firstActivity(ctx, tx, uid)
+	if err != nil {
+		return nil, err
 	}
 	last := time.Date(today.Year(), today.Month(), 1, 0, 0, 0, 0, time.UTC).AddDate(0, -1, 0)
 	rows, err := tx.Query(ctx, `with m as (
@@ -407,29 +475,48 @@ func cashFlowChange(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 				sum(case when t.type = 'income' then t.amount_minor else 0 end) income
 			from transactions t where t.user_id = $1 and t.status = 'posted' and t.deleted_at is null
 			and t.local_date >= ($2::date - interval '3 months')::date and t.local_date < ($2::date + interval '1 month')::date group by 1, 2)
-		select l.currency, l.spend::bigint, l.income::bigint, (avg(h.spend))::bigint, (avg(h.income))::bigint, count(h.*)
+		select l.currency, l.spend::bigint, l.income::bigint, (avg(h.spend))::bigint, (avg(h.income))::bigint, count(h.*)::int
 		from m l join m h on h.currency = l.currency and h.m < l.m where l.m = $2::date group by l.currency, l.spend, l.income`, uid, last)
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	type found struct {
+		cur                                string
+		spend, income, avgSpend, avgIncome int64
+		months                             int
+	}
+	list, err := pgx.CollectRows(rows, func(r pgx.CollectableRow) (found, error) {
+		var f found
+		err := r.Scan(&f.cur, &f.spend, &f.income, &f.avgSpend, &f.avgIncome, &f.months)
+		return f, err
+	})
+	if err != nil {
+		return nil, err
+	}
 	var out []candidate
-	for rows.Next() {
-		var cur string
-		var spend, income, avgSpend, avgIncome int64
-		var months int
-		if err := rows.Scan(&cur, &spend, &income, &avgSpend, &avgIncome, &months); err != nil {
-			return nil, err
-		}
-		if months < minMonthsHistory {
+	for _, f := range list {
+		cur, spend, income, avgSpend, avgIncome := f.cur, f.spend, f.income, f.avgSpend, f.avgIncome
+		if f.months < minMonthsHistory {
 			continue
 		}
 		end := last.AddDate(0, 1, -1)
 		var parts []string
 		code := "cash_flow_change"
+		var season *SeasonalityDTO
 		if avgSpend > 0 && spend*4 >= avgSpend*5 {
-			parts = append(parts, fmt.Sprintf("spending was %s against your usual %s", fmtMoney(spend, cur), fmtMoney(avgSpend, cur)))
-			code += "_spending"
+			check := insufficient(first[cur], last)
+			if yearsCovered(first[cur], last) > 0 {
+				prior, err := sameMonthEarlierYears(ctx, tx, uid, cur, nil, last)
+				if err != nil {
+					return nil, err
+				}
+				check = seasonalMonth(cur, spend, avgSpend, last, first[cur], prior)
+			}
+			season = check.note
+			if !check.seasonal {
+				parts = append(parts, fmt.Sprintf("spending was %s against your usual %s", fmtMoney(spend, cur), fmtMoney(avgSpend, cur)))
+				code += "_spending"
+			}
 		}
 		if avgIncome > 0 && income*5 <= avgIncome*4 {
 			parts = append(parts, fmt.Sprintf("income was %s against your usual %s", fmtMoney(income, cur), fmtMoney(avgIncome, cur)))
@@ -441,68 +528,135 @@ func cashFlowChange(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 		if len(parts) == 2 {
 			code = "cash_flow_change_both"
 		}
+		ev := map[string]any{"spending": fmtMoney(spend, cur), "usual_spending": fmtMoney(avgSpend, cur), "income": fmtMoney(income, cur),
+			"usual_income": fmtMoney(avgIncome, cur), "rule": "spending +25% or income -20% vs the previous 3-month average"}
+		if season != nil {
+			ev["seasonality"] = season
+		}
 		out = append(out, candidate{kind: "summary", subtype: "cash_flow_change", severity: "info", confidence: 0.8, scope: "*", code: code,
-			title: "Last month's cash flow changed",
-			body:  "In " + last.Format("January 2006") + ", " + strings.Join(parts, "; ") + " (average of the 3 months before).",
-			evidence: map[string]any{"spending": fmtMoney(spend, cur), "usual_spending": fmtMoney(avgSpend, cur), "income": fmtMoney(income, cur),
-				"usual_income": fmtMoney(avgIncome, cur), "rule": "spending +25% or income -20% vs the previous 3-month average"},
+			title:    "Last month's cash flow changed",
+			body:     "In " + last.Format("January 2006") + ", " + strings.Join(parts, "; ") + " (average of the 3 months before).",
+			evidence: ev,
 			params: map[string]any{"month": last.Format("2006-01"), "spending": moneyOf(spend, cur), "usual_spending": moneyOf(avgSpend, cur),
 				"income": moneyOf(income, cur), "usual_income": moneyOf(avgIncome, cur), "months_compared": 3},
 			fingerprint: "cashflow:" + cur + ":" + last.Format("2006-01"), start: &last, end: &end})
 	}
-	return out, rows.Err()
+	return out, nil
 }
 
-// subscriptionCosts makes recurring subscription costs visible (savings).
-func subscriptionCosts(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Time) ([]candidate, error) {
-	rows, err := tx.Query(ctx, `select currency, amount_minor, billing_frequency, interval_count, coalesce(interval_unit, ''), name from subscriptions
-		where user_id = $1 and status in ('active','trial','cancellation_pending') order by currency`, uid)
+// subscriptionRow is an active subscription with its price.
+type subscriptionRow struct {
+	id                    uuid.UUID
+	category              *uuid.UUID
+	categoryName          string
+	name, cur, freq, unit string
+	status                string
+	amount                int64
+	count                 int64
+}
+
+// monthlyRatio is the subscription's price-to-month factor.
+func (r subscriptionRow) monthlyRatio() (int64, int64) { return monthlyFactor(r.freq, r.count, r.unit) }
+
+func (r subscriptionRow) inputParams() map[string]any {
+	p := map[string]any{"subscription_id": r.id, "name": r.name, "billing_frequency": r.freq, "interval_count": r.count, "status": r.status}
+	if r.unit != "" {
+		p["interval_unit"] = r.unit
+	}
+	return p
+}
+
+// activeSubscriptions lists the user's own subscriptions that still renew
+// (active, trial or cancellation pending), ordered for stable output.
+func activeSubscriptions(ctx context.Context, tx pgx.Tx, uid uuid.UUID) ([]subscriptionRow, error) {
+	rows, err := tx.Query(ctx, `select s.id, s.category_id, coalesce(c.name, ''), s.name, s.currency, s.billing_frequency, coalesce(s.interval_unit, ''),
+			s.status, s.amount_minor, s.interval_count
+		from subscriptions s left join categories c on c.id = s.category_id
+		where s.user_id = $1 and s.status in ('active','trial','cancellation_pending') order by s.currency, s.name, s.id`, uid)
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	type agg struct {
-		monthly int64
-		names   []string
-	}
-	per := map[string]*agg{}
-	for rows.Next() {
-		var cur, freq, unit, name string
-		var amt int64
+	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (subscriptionRow, error) {
+		var x subscriptionRow
 		var n int16
-		if err := rows.Scan(&cur, &amt, &freq, &n, &unit, &name); err != nil {
-			return nil, err
-		}
-		num, den := monthlyFactor(freq, int64(max(n, 1)), unit)
-		m, err := money.MulRatio(amt, num, den)
-		if err != nil {
-			continue
-		}
-		if per[cur] == nil {
-			per[cur] = &agg{}
-		}
-		per[cur].monthly += m
-		per[cur].names = append(per[cur].names, name)
-	}
-	if err := rows.Err(); err != nil {
+		err := r.Scan(&x.id, &x.category, &x.categoryName, &x.name, &x.cur, &x.freq, &x.unit, &x.status, &x.amount, &n)
+		x.count = int64(max(n, 1))
+		return x, err
+	})
+}
+
+// subscriptionCosts makes recurring subscription costs visible (savings):
+// each price normalized to a month, and the cost over 1, 6 and 12 months.
+// It claims no saving (projection "cost").
+func subscriptionCosts(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Time) ([]candidate, error) {
+	subs, err := activeSubscriptions(ctx, tx, uid)
+	if err != nil {
 		return nil, err
+	}
+	per := map[string][]subscriptionRow{}
+	var order []string
+	for _, x := range subs {
+		if per[x.cur] == nil {
+			order = append(order, x.cur)
+		}
+		per[x.cur] = append(per[x.cur], x)
 	}
 	var out []candidate
 	month := today.Format("2006-01")
-	for cur, a := range per {
-		if len(a.names) < 3 {
+	for _, cur := range order {
+		list := per[cur]
+		if len(list) < 3 {
 			continue
 		}
-		out = append(out, candidate{kind: "savings", subtype: "subscription_costs", severity: "info", confidence: 1, scope: "*",
-			title: fmt.Sprintf("%d subscriptions cost about %s a month", len(a.names), fmtMoney(a.monthly, cur)),
-			body: fmt.Sprintf("That is about %s a year. Cancelling one you no longer use stops its future renewals only; "+
-				"Montra does not cancel anything for you.", fmtMoney(a.monthly*12, cur)),
-			evidence: map[string]any{"monthly": fmtMoney(a.monthly, cur), "yearly": fmtMoney(a.monthly*12, cur), "count": len(a.names),
-				"assumptions": "Each price normalized to a month from its billing frequency; trials counted at their post-trial price."},
-			params:      map[string]any{"count": len(a.names), "monthly": moneyOf(a.monthly, cur), "yearly": moneyOf(a.monthly*12, cur)},
-			fingerprint: "savings_subscriptions:" + cur + ":" + month})
+		c, err := subscriptionCostCandidate(cur, list, month)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, c)
 	}
 	return out, nil
+}
+
+// subscriptionCostCandidate builds the cost-visibility suggestion for the
+// subscriptions in one currency.
+func subscriptionCostCandidate(cur string, list []subscriptionRow, month string) (candidate, error) {
+	b := newSavings(cur, ProjectionCost)
+	monthlies := make([]int64, 0, len(list))
+	ids := make([]uuid.UUID, 0, len(list))
+	trial := false
+	for _, x := range list {
+		num, den := x.monthlyRatio()
+		r := ref("subscription", x.id)
+		b.input("subscription_price", x.amount, r, x.inputParams())
+		m, err := b.ratio("monthly_equivalent", x.amount, num, den, map[string]any{"name": x.name, "subscription_id": x.id})
+		if err != nil {
+			return candidate{}, err
+		}
+		b.rate(x.amount, num, den, r)
+		monthlies = append(monthlies, m)
+		ids = append(ids, x.id)
+		trial = trial || x.status == "trial"
+	}
+	monthly := b.sum("total", monthlies)
+	b.assume("monthly_equivalent_from_billing_frequency", nil).assume("prices_as_recorded", nil).assume("no_price_changes", nil)
+	if trial {
+		b.assume("trial_counted_at_post_trial_price", nil)
+	}
+	b.tradeOff("stops_future_renewals_only", nil).tradeOff("lose_access_to_service", nil).tradeOff("cancellation_fees_unknown", nil)
+	sv, err := b.build()
+	if err != nil {
+		return candidate{}, err
+	}
+	yearly := sv.Horizon[len(sv.Horizon)-1].Amount.AmountMinor
+	return candidate{kind: "savings", subtype: "subscription_costs", severity: "info", confidence: 1, scope: "*",
+		title: fmt.Sprintf("%d subscriptions cost about %s a month", len(list), fmtMoney(monthly, cur)),
+		body: fmt.Sprintf("That is about %s a year. Cancelling one you no longer use stops its future renewals only; "+
+			"Montra does not cancel anything for you.", fmtMoney(yearly, cur)),
+		evidence: map[string]any{"monthly": fmtMoney(monthly, cur), "yearly": fmtMoney(yearly, cur), "count": len(list), "subscription_ids": ids,
+			"assumptions": "Each price normalized to a month from its billing frequency; trials counted at their post-trial price.",
+			"savings":     sv},
+		params:      map[string]any{"count": len(list), "monthly": moneyOf(monthly, cur), "yearly": moneyOf(yearly, cur)},
+		fingerprint: "savings_subscriptions:" + cur + ":" + month}, nil
 }
 
 func monthlyFactor(freq string, n int64, unit string) (int64, int64) {
@@ -558,7 +712,15 @@ type InsightDTO struct {
 	Status        string         `json:"status" enum:"active,dismissed,snoozed,expected,resolved,muted"`
 	SnoozedUntil  *time.Time     `json:"snoozed_until,omitempty"`
 	MyFeedback    *FeedbackDTO   `json:"my_feedback,omitempty" doc:"Your feedback on this insight, if any"`
-	CreatedAt     time.Time      `json:"created_at"`
+	// Savings is the calculation, assumptions, horizon and trade-offs of a
+	// savings suggestion (SAV-001).
+	Savings *SavingsDTO `json:"savings,omitempty" doc:"Savings suggestions: the calculation in minor units, assumptions and trade-offs as codes, and the 1/6/12-month horizon; absent on other kinds and on suggestions recorded before it existed"`
+	// Seasonality says how an anomaly compares with the same period in
+	// earlier years (ANOM-005).
+	Seasonality *SeasonalityDTO `json:"seasonality,omitempty" doc:"How this compares with the same period in earlier years; absent when the rule does not check seasonality"`
+	// EvidenceRefs lists the caller's records the insight is based on.
+	EvidenceRefs []EvidenceRefDTO `json:"evidence_refs,omitempty" doc:"The records this insight cites (transactions, subscriptions, recurring rules, budgets, categories, merchants, accounts), each once; all are the caller's own"`
+	CreatedAt    time.Time        `json:"created_at"`
 }
 
 // insightCols reads an insight (alias i) with the caller's feedback (alias
@@ -585,6 +747,12 @@ func scanInsight(r pgx.CollectableRow) (InsightDTO, error) {
 	if x.Evidence == nil {
 		x.Evidence = map[string]any{}
 	}
+	// The structured blocks are stored inside evidence and served as typed
+	// fields beside it.
+	x.Savings = readTyped[SavingsDTO](x.Evidence["savings"])
+	x.Seasonality = readTyped[SeasonalityDTO](x.Evidence["seasonality"])
+	delete(x.Evidence, "savings")
+	delete(x.Evidence, "seasonality")
 	enrichEvidence(x.Evidence)
 	if x.MessageCode != nil {
 		_ = json.Unmarshal(params, &x.MessageParams)
@@ -592,6 +760,7 @@ func scanInsight(r pgx.CollectableRow) (InsightDTO, error) {
 			x.MessageParams = map[string]any{}
 		}
 	}
+	x.EvidenceRefs = evidenceRefs(x.Evidence, x.MessageParams, x.Savings, x.Seasonality)
 	if ruleCode != nil {
 		x.RuleCode = *ruleCode
 	} else {
@@ -643,6 +812,24 @@ func enrichEvidence(ev map[string]any) {
 }
 
 // severityRank orders warnings before notices before info.
+// listWhere selects the insights GET /insights lists: $1 the owner, $2
+// all (include dismissed, expected, resolved and muted), $3 the kind and
+// the subtype (” for any) in the parameter named by subtype.
+func listWhere(subtype string) string {
+	return `i.user_id = $1 and ($2 or i.status = 'active' or (i.status = 'snoozed' and i.snoozed_until <= now()))
+	and ($3 = '' or i.kind = $3) and (` + subtype + ` = '' or i.subtype = ` + subtype + `)`
+}
+
+// CountInTx counts the insights GET /insights lists for uid with these
+// filters (every page), inside tx (their RLS transaction). The Weekly
+// Review's "possible duplicates" task links to
+// /insights?subtype=possible_duplicate.
+func CountInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, all bool, kind, subtype string) (int, error) {
+	var n int
+	err := tx.QueryRow(ctx, `select count(*) from insights i where `+listWhere("$4"), uid, all, kind, subtype).Scan(&n)
+	return n, err
+}
+
 const severityRank = `case i.severity when 'warning' then 0 when 'notice' then 1 else 2 end`
 
 type listCursor struct {
@@ -663,7 +850,7 @@ func rankOf(severity string) int {
 
 // List returns a page of the caller's insights (active by default):
 // warnings first, then newest first.
-func (s *Service) List(ctx context.Context, all bool, kind, cursor string, limit int) ([]InsightDTO, string, error) {
+func (s *Service) List(ctx context.Context, all bool, kind, subtype, cursor string, limit int) ([]InsightDTO, string, error) {
 	uid, err := identity.UserID(ctx)
 	if err != nil {
 		return nil, "", err
@@ -678,10 +865,9 @@ func (s *Service) List(ctx context.Context, all bool, kind, cursor string, limit
 	out := []InsightDTO{}
 	next := ""
 	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `select `+insightCols+` from `+insightFrom+` where i.user_id = $1
-			and ($2 or i.status = 'active' or (i.status = 'snoozed' and i.snoozed_until <= now())) and ($3 = '' or i.kind = $3)
+		rows, err := tx.Query(ctx, `select `+insightCols+` from `+insightFrom+` where `+listWhere("$8")+`
 			and ($4::timestamptz is null or `+severityRank+` > $5 or (`+severityRank+` = $5 and (i.created_at, i.id) < ($4, $6)))
-			order by `+severityRank+`, i.created_at desc, i.id desc limit $7`, uid, all, kind, nullTime(cur.T), cur.Rank, cur.ID, limit+1)
+			order by `+severityRank+`, i.created_at desc, i.id desc limit $7`, uid, all, kind, nullTime(cur.T), cur.Rank, cur.ID, limit+1, subtype)
 		if err != nil {
 			return err
 		}
@@ -744,7 +930,7 @@ func (s *Service) GenerateNow(ctx context.Context) (int, []InsightDTO, error) {
 	if err != nil {
 		return 0, nil, database.MapError(err)
 	}
-	l, _, err := s.List(ctx, false, "", "", 200)
+	l, _, err := s.List(ctx, false, "", "", "", 200)
 	return n, l, err
 }
 

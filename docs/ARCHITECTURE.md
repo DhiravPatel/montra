@@ -58,8 +58,10 @@ backend/            Go module `montra/backend`
     platform/       config, logging, errors, httpx, database, jobs, outbox,
                     ratelimit, crypto, observability, storage, email, push
     domain/         pure packages: money, currency, split, ledger, period,
-                    recurrence, budgetcalc, subdetect, settlement, statement
-                    (file parsing/normalization), reconcile
+                    recurrence, budgetcalc, forecast (pace, goal, budget and
+                    renewal projections), transfer (two-leg pairing, fees,
+                    cross-currency, matching), subdetect, settlement,
+                    statement (file parsing/normalization), reconcile
     <feature>/      application services + repositories + HTTP registration:
                     auth, users, files, notifications, privacy, finance
                     (accounts, transactions, transfers, categories, tags,
@@ -96,7 +98,9 @@ docs/               all project documentation
    each behind an interface with timeouts and error classification.
 8. **Durable jobs** — PostgreSQL queue (ADR-008).
 9. **Observability** — slog JSON logs with request/job IDs and redaction,
-   Prometheus metrics (no tracing is implemented; the access log carries request IDs and error codes).
+   Prometheus metrics, and optional OpenTelemetry tracing (OTLP/HTTP, off
+   by default; `internal/platform/tracing`: HTTP server, pgx, jobs, outbox
+   relay, outbound HTTP/SMTP/clamd spans with export-time redaction).
 
 ### Enforced dependency boundaries (ARCH-004)
 
@@ -153,7 +157,9 @@ Upload intent → backend-hosted single-use upload URL → content validation
 (size, magic bytes, extension allow-list, checksum, image dimension limits,
 EXIF stripping for previews) → storage adapter (`appwrite` in hosted
 environments, `local_disk` in development only) → `files` metadata commit
-→ processing job. Downloads: per-request authorization → short-lived signed
+→ processing job (optional malware scan: `files.scan` streams the object to
+clamd and the file stays `processing` until clean, `quarantined` if infected,
+`internal/platform/filescan`). Downloads: per-request authorization → short-lived signed
 URL → streamed response with `Content-Disposition: attachment` and
 `X-Content-Type-Options: nosniff`.
 

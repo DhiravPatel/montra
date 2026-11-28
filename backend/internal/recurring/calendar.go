@@ -19,16 +19,17 @@ import (
 // CalendarItem is one dated planning entry.
 type CalendarItem struct {
 	Date         string          `json:"date"`
-	Kind         string          `json:"kind" enum:"recurring,bill,group_expense,subscription_renewal,trial_end,goal_target" doc:"A trial whose first charge falls on its end date is one trial_end item carrying that charge's amount"`
+	Kind         string          `json:"kind" enum:"recurring,bill,group_expense,subscription_renewal,trial_end,goal_target,think_twice_decision,iou_promise,item_due_back,gift_event,warranty_end,return_window_end,service_due,money_map_review,emi_due,deposit_maturity,card_due,card_statement,premium_due,policy_ends,low_balance" doc:"A trial whose first charge falls on its end date is one trial_end item carrying that charge's amount; iou_promise is a Lend & Borrow promise date (amount: what remains), item_due_back a lent item's due-back date; gift_event a Gift Register event (amount: the planned amount until a gift given is recorded, then status paid); warranty_end, return_window_end and service_due are Things I Own dates (warranty or extended warranty last day, last day to return, service due by date); money_map_review is when your Money Map is due for its six-monthly review; emi_due is a Loans & EMI Planner installment (amount: what is still due; status paid, overdue, skipped in a moratorium, or scheduled); deposit_maturity is an Investments FD, RD or PPF maturity date (amount: the maturity figure as per the bank when entered, else as per the terms; status expected, or paid once the payout or renewal is recorded); card_statement is a Credit Card Manager statement date (status expected, or posted once the statement is recorded) and card_due its payment due date (amount: what is left of the recorded statement; status paid once the minimum is met, overdue, scheduled, or expected without a recorded statement); low_balance is the first day of a stretch on which the Cash-flow Forecast projects one of your accounts under its buffer (title: the account's name; no amount; status expected)"`
 	Title        string          `json:"title"`
 	Amount       *apitypes.Money `json:"amount,omitempty"`
-	Status       string          `json:"status" enum:"scheduled,posted,paid,skipped,overdue,projected,expected,target" doc:"Occurrence status; projected = beyond the generated horizon; expected = subscription renewal or trial end; target = goal target date"`
-	EntityType   string          `json:"entity_type" enum:"recurring_rule,bill,group_recurring_expense,subscription,goal"`
+	Status       string          `json:"status" enum:"scheduled,posted,paid,skipped,overdue,projected,expected,target,decision" doc:"Occurrence status; projected = beyond the generated horizon; expected = subscription renewal or trial end; target = goal target date; decision = a Think Twice item's decision date"`
+	EntityType   string          `json:"entity_type" enum:"recurring_rule,bill,group_recurring_expense,subscription,goal,wishlist_item,iou,item_loan,gift_event,owned_item,money_map,loan,holding,credit_card,insurance_policy,account"`
 	EntityID     uuid.UUID       `json:"entity_id"`
 	OccurrenceID *uuid.UUID      `json:"occurrence_id,omitempty"`
 	PostponedTo  *string         `json:"postponed_to,omitempty" doc:"Set when the occurrence was moved; date is then the new date"`
 	ScheduledOn  *string         `json:"scheduled_on,omitempty" doc:"The originally scheduled date of a moved occurrence"`
 	GroupID      *uuid.UUID      `json:"group_id,omitempty" doc:"Shared expenses of one of your groups"`
+	PartyKind    *string         `json:"party_kind,omitempty" enum:"named,deleted,montra_user" doc:"iou_promise: who the loan is with, as Lend & Borrow's person.party_kind. title is their name only when named; otherwise it is empty and the client shows its own words for a deleted member or a Montra member whose name you may not see"`
 }
 
 const maxCalendarDays = 93
@@ -184,6 +185,32 @@ func (s *Service) Calendar(ctx context.Context, fromS, toS string) ([]CalendarIt
 				}
 				out = append(out, item)
 			}
+		}
+		// Think Twice decision dates: when the wait of an open item ends (your
+		// local date). The title is the item name; amounts are not shown.
+		wrows, err := tx.Query(ctx, `select id, name, wait_ends_at from wishlist_items where user_id = $1
+			and status in ('waiting','ready_to_decide') and wait_ends_at >= $2 and wait_ends_at < $3 order by wait_ends_at limit 300`,
+			uid, time.Date(from.Year(), from.Month(), from.Day(), 0, 0, 0, 0, u.Loc), time.Date(to.Year(), to.Month(), to.Day()+1, 0, 0, 0, 0, u.Loc))
+		if err != nil {
+			return err
+		}
+		wishes, err := pgx.CollectRows(wrows, func(r pgx.CollectableRow) (CalendarItem, error) {
+			var c CalendarItem
+			var at time.Time
+			err := r.Scan(&c.EntityID, &c.Title, &at)
+			c.Date, c.Kind, c.Status, c.EntityType = finance.LocalDateString(at.In(u.Loc)), "think_twice_decision", "decision", "wishlist_item"
+			return c, err
+		})
+		if err != nil {
+			return err
+		}
+		out = append(out, wishes...)
+		for _, src := range s.CalendarSources {
+			items, err := src(ctx, tx, uid, from, to)
+			if err != nil {
+				return err
+			}
+			out = append(out, items...)
 		}
 		// Goal target dates.
 		grows, err := tx.Query(ctx, `select id, name, target_date from goals where status = 'active' and target_date between $1 and $2`, from, to)

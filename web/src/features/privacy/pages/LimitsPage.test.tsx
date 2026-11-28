@@ -63,6 +63,9 @@ describe('LimitsPage', () => {
       ),
     ).toBeVisible();
     expect(within(row('Bills')).getByText('200')).toBeVisible();
+    // Shopping Lists caps (WAVE4 §4 R2).
+    expect(within(row('Open shopping lists')).getByText('50')).toBeVisible();
+    expect(within(row('Items on one shopping list')).getByText('200')).toBeVisible();
     expect(within(row('Subscriptions')).getByText('500')).toBeVisible();
     expect(within(row('Goals')).getByText('200')).toBeVisible();
     expect(within(row('Support requests')).getByText('10 per day')).toBeVisible();

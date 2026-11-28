@@ -14,6 +14,7 @@ import {
   WindowText,
 } from '../components/Blocks';
 import { RankedChart } from '../components/RankedChart';
+import { ReimbursementViewText } from '../components/ReimbursementViewNote';
 import { ShowAllToggle } from '../components/ShowAllToggle';
 import { groupByCurrency } from '../categoryNames';
 import { baseQuery } from '../filters';
@@ -81,6 +82,7 @@ export function MerchantsView({ filters, enabled }: ViewProps) {
       description={
         <>
           <WindowText window={data.window} /> · {t('analytics.merchants.description')}
+          <ReimbursementViewText view={data.reimbursement_view} />
         </>
       }
       actions={

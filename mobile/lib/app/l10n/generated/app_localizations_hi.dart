@@ -935,6 +935,906 @@ class AppLocalizationsHi extends AppLocalizations {
       'इसे कहीं और बदला गया था, इसलिए हमने नया संस्करण लोड किया है। उसे देखें और अपना बदलाव फिर से करें।';
 
   @override
+  String get widgetTaxSaver => 'टैक्स सेवर';
+
+  @override
+  String get widgetTaxSaverHelp =>
+      'इस वित्त वर्ष की सीमाओं के मुक़ाबले दर्ज कटौतियाँ, जनवरी से मार्च तक या पिन करने पर पूरे साल।';
+
+  @override
+  String get notifCategoryTaxSaver => 'टैक्स सेवर';
+
+  @override
+  String get searchSectionTaxEntries => 'टैक्स सेवर प्रविष्टियाँ';
+
+  @override
+  String get homePlanTaxSaver => 'टैक्स सेवर';
+
+  @override
+  String get taxTitle => 'टैक्स सेवर';
+
+  @override
+  String get taxLoading => 'टैक्स सेवर लोड हो रहा है…';
+
+  @override
+  String taxFy(String fy) {
+    return 'वित्त वर्ष $fy';
+  }
+
+  @override
+  String taxFyCurrent(String fy) {
+    return 'वित्त वर्ष $fy (मौजूदा)';
+  }
+
+  @override
+  String get taxYearPicker => 'वित्त वर्ष';
+
+  @override
+  String taxActIs(String act) {
+    return 'सीमा तालिका: $act';
+  }
+
+  @override
+  String get taxPendingReview => 'समीक्षा बाकी';
+
+  @override
+  String get taxPendingReviewBody =>
+      'Montra ने इस साल की सीमा तालिका की समीक्षा अभी पूरी नहीं की है, इसलिए सीमाएँ बदल सकती हैं।';
+
+  @override
+  String taxDisclaimer(String fy) {
+    return 'वित्त वर्ष $fy की सीमाएँ, जैसी Montra ने दर्ज की हैं। ये कटौतियाँ केवल पुरानी कर व्यवस्था में लागू होती हैं। किसी कर विशेषज्ञ से पुष्टि करें।';
+  }
+
+  @override
+  String get taxNotAdvice =>
+      'यह एक ट्रैकर है, कर सलाह नहीं: Montra कर की गणना नहीं करता और न ही कोई कर व्यवस्था सुझाता है।';
+
+  @override
+  String get taxNoYearsTitle => 'अभी कोई वित्त वर्ष नहीं';
+
+  @override
+  String get taxNoYearsBody =>
+      'Montra के पास अभी किसी वित्त वर्ष की सीमा तालिका नहीं है।';
+
+  @override
+  String get taxSnapshotBadge => 'लॉक: स्नैपशॉट';
+
+  @override
+  String get taxLockedBody =>
+      'खींची गई राशियाँ एक स्नैपशॉट हैं। प्रविष्टियाँ जोड़ी, बदली या हटाई नहीं जा सकतीं; प्रमाण अब भी जोड़े जा सकते हैं।';
+
+  @override
+  String taxLockedOn(String date) {
+    return '$date को लॉक किया गया';
+  }
+
+  @override
+  String get taxLiveNote =>
+      'खींची गई राशियाँ लाइव हैं: साल लॉक करने तक ये लोन और निवेश के साथ बदलती हैं।';
+
+  @override
+  String get taxInvestmentsNotConnected =>
+      'PPF, ELSS और NPS योगदान अभी निवेश से नहीं खींचे जाते। इन्हें प्रविष्टियों के रूप में ख़ुद जोड़ें।';
+
+  @override
+  String get taxWarnNonInr =>
+      'कुछ स्रोत भारतीय रुपये में नहीं हैं, इसलिए उन्हें गिना नहीं गया है।';
+
+  @override
+  String taxSourcesToConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count स्रोत, गिने जाने से पहले पुष्टि करें',
+      one: '1 स्रोत, गिने जाने से पहले पुष्टि करें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxAddEntry => 'प्रविष्टि जोड़ें';
+
+  @override
+  String taxEntriesOfMax(int count, int max) {
+    return 'इस साल $max में से $count प्रविष्टियाँ';
+  }
+
+  @override
+  String get taxCategoriesTitle => 'श्रेणियाँ';
+
+  @override
+  String get taxNothingTrackedTitle => 'अभी कुछ दर्ज नहीं';
+
+  @override
+  String get taxNothingTrackedBody =>
+      'अपनी कटौतियाँ प्रविष्टियों के रूप में जोड़ें, या लोन और निवेश से खींचे गए स्रोतों की पुष्टि करें।';
+
+  @override
+  String get taxCatInvestments => 'निवेश और बीमा';
+
+  @override
+  String get taxCatHomeLoanPrincipal => 'होम लोन मूलधन';
+
+  @override
+  String get taxCatNpsAdditional => 'अतिरिक्त NPS योगदान';
+
+  @override
+  String get taxCatHealthSelfFamily => 'स्वास्थ्य बीमा: स्वयं और परिवार';
+
+  @override
+  String get taxCatHealthParents => 'स्वास्थ्य बीमा: माता-पिता';
+
+  @override
+  String get taxCatHealthInsurance => 'स्वास्थ्य बीमा की सीमाएँ';
+
+  @override
+  String get taxCatPreventiveCheckup => 'निवारक स्वास्थ्य जाँच';
+
+  @override
+  String get taxCatEducationLoanInterest => 'शिक्षा लोन ब्याज';
+
+  @override
+  String get taxCatHomeLoanInterest => 'होम लोन ब्याज (स्वयं के रहने वाला घर)';
+
+  @override
+  String get taxCatSavingsInterest => 'बचत ब्याज';
+
+  @override
+  String get taxCatDonations => 'दान';
+
+  @override
+  String get taxCatRentPaid => 'चुकाया गया किराया';
+
+  @override
+  String get taxCatUnknown => 'अन्य श्रेणी';
+
+  @override
+  String taxFormerly(String section) {
+    return 'पहले $section';
+  }
+
+  @override
+  String taxCountedOfLimit(String counted, String limit) {
+    return '$limit में से $counted';
+  }
+
+  @override
+  String taxTrackedTotal(String total) {
+    return '$total दर्ज';
+  }
+
+  @override
+  String get taxTracked => 'दर्ज, कोई सीमा नहीं';
+
+  @override
+  String taxRemainingIs(String amount) {
+    return 'बची हुई गुंजाइश: $amount';
+  }
+
+  @override
+  String taxExcessIs(String amount) {
+    return '$amount सीमा से ऊपर, गिना नहीं गया';
+  }
+
+  @override
+  String taxWithin(String category) {
+    return '$category के अंदर गिना गया';
+  }
+
+  @override
+  String taxBarSemantics(
+    String category,
+    String counted,
+    String limit,
+    String remaining,
+  ) {
+    return '$category: $limit की सीमा में से $counted गिना गया, $remaining गुंजाइश बाकी';
+  }
+
+  @override
+  String get taxSeniorLimitApplies => 'वरिष्ठ नागरिक सीमा';
+
+  @override
+  String taxDonation100Is(String amount) {
+    return '100 % पात्र चिह्नित: $amount';
+  }
+
+  @override
+  String taxDonation50Is(String amount) {
+    return '50 % पात्र चिह्नित: $amount';
+  }
+
+  @override
+  String get taxDonationNote =>
+      'Montra वही दिखाता है जो आपने चिह्नित किया; यह कोई योग्य राशि नहीं निकालता।';
+
+  @override
+  String taxCheckupSelfIs(String amount) {
+    return 'स्वयं और परिवार की सीमा में गिना गया: $amount';
+  }
+
+  @override
+  String taxCheckupParentsIs(String amount) {
+    return 'माता-पिता की सीमा में गिना गया: $amount';
+  }
+
+  @override
+  String taxEntryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count प्रविष्टियाँ',
+      one: '1 प्रविष्टि',
+      zero: 'कोई प्रविष्टि नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxExplainShow => 'दिखाएँ कि यह कैसे गिना गया';
+
+  @override
+  String get taxExplainHide => 'गणना छिपाएँ';
+
+  @override
+  String get taxExplainFormula => 'सूत्र';
+
+  @override
+  String get taxExplainInputs => 'इनपुट';
+
+  @override
+  String get taxExplainResult => 'परिणाम';
+
+  @override
+  String get taxExplainRounding => 'पूर्णांकन';
+
+  @override
+  String taxExplainInputLine(String name, String value) {
+    return '$name: $value';
+  }
+
+  @override
+  String get taxRoundingNone => 'कोई नहीं: पैसे तक सटीक';
+
+  @override
+  String get taxEntered => 'आपकी प्रविष्टियाँ';
+
+  @override
+  String get taxPulled => 'लोन और निवेश से खींचा गया';
+
+  @override
+  String get taxIncluded => 'अन्य श्रेणियों से गिना गया';
+
+  @override
+  String get taxLimit => 'सीमा';
+
+  @override
+  String get taxSourcesTitle => 'लोन और निवेश से खींचा गया';
+
+  @override
+  String get taxSourcesHint =>
+      'हर स्रोत की पहली बार पुष्टि करें, तभी वह गिना जाएगा। अनदेखे स्रोत कभी नहीं गिने जाते।';
+
+  @override
+  String get taxSourcesSnapshot =>
+      'यह साल लॉक है: ये राशियाँ स्नैपशॉट हैं। फ़ैसले बदलने के लिए साल अनलॉक करें।';
+
+  @override
+  String get taxSourcePending => 'पुष्टि बाकी';
+
+  @override
+  String get taxSourceConfirmed => 'पुष्टि हुई';
+
+  @override
+  String get taxSourceIgnored => 'अनदेखा';
+
+  @override
+  String get taxSourceConfirm => 'पुष्टि करें';
+
+  @override
+  String get taxSourceIgnore => 'अनदेखा करें';
+
+  @override
+  String taxSourceConfirmNamed(String name) {
+    return '$name की पुष्टि करें';
+  }
+
+  @override
+  String taxSourceIgnoreNamed(String name) {
+    return '$name को अनदेखा करें';
+  }
+
+  @override
+  String get taxSourceConfirmedDone => 'स्रोत की पुष्टि हुई।';
+
+  @override
+  String get taxSourceIgnoredDone => 'स्रोत अनदेखा किया गया।';
+
+  @override
+  String get taxSourceCountsIn => 'किसमें गिना जाए';
+
+  @override
+  String get taxSourceHomeLoan => 'होम लोन';
+
+  @override
+  String get taxSourceEducationLoan => 'शिक्षा लोन';
+
+  @override
+  String get taxSourcePpf => 'PPF';
+
+  @override
+  String get taxSourceElss => 'ELSS';
+
+  @override
+  String get taxSourceNps => 'NPS';
+
+  @override
+  String get taxSourceOther => 'अन्य स्रोत';
+
+  @override
+  String get taxSourceMutualFund => 'म्यूचुअल फ़ंड';
+
+  @override
+  String get taxSourceHintElss =>
+      'म्यूचुअल फ़ंड: पुष्टि तभी करें जब यह ELSS (टैक्स बचाने वाला) फ़ंड हो; वरना इसे अनदेखा करें।';
+
+  @override
+  String taxSourceLine(String part, String category) {
+    return '$category में $part';
+  }
+
+  @override
+  String taxSourceNotInr(String currency) {
+    return '$currency में: टैक्स सेवर केवल भारतीय रुपये गिनता है, इसलिए यह नहीं गिना गया।';
+  }
+
+  @override
+  String get taxPartInterest => 'चुकाया गया ब्याज';
+
+  @override
+  String get taxPartPrincipal => 'चुकाया गया मूलधन';
+
+  @override
+  String get taxPartContribution => 'योगदान';
+
+  @override
+  String get taxPartOther => 'राशि';
+
+  @override
+  String get taxSeniorsTitle => 'इस साल वरिष्ठ नागरिक';
+
+  @override
+  String get taxSelfSenior => 'मैं वरिष्ठ नागरिक हूँ';
+
+  @override
+  String get taxSelfSeniorHint =>
+      'आपके अपने स्वास्थ्य बीमा और बचत ब्याज के लिए दर्ज वरिष्ठ नागरिक सीमाएँ इस्तेमाल होती हैं।';
+
+  @override
+  String get taxParentsSenior => 'माता या पिता वरिष्ठ नागरिक हैं';
+
+  @override
+  String get taxParentsSeniorHint =>
+      'माता-पिता के स्वास्थ्य बीमा के लिए दर्ज वरिष्ठ नागरिक सीमा इस्तेमाल होती है।';
+
+  @override
+  String get taxSaved => 'सहेजा गया।';
+
+  @override
+  String get taxLock => 'साल लॉक करें';
+
+  @override
+  String get taxUnlock => 'साल अनलॉक करें';
+
+  @override
+  String taxLockTitle(String fy) {
+    return 'वित्त वर्ष $fy लॉक करें?';
+  }
+
+  @override
+  String get taxLockBody =>
+      'खींची गई राशियाँ स्नैपशॉट के रूप में सहेजी जाएँगी, और प्रविष्टियाँ जोड़ी, बदली या हटाई नहीं जा सकेंगी। प्रमाण अब भी जोड़े जा सकते हैं, और आप बाद में साल अनलॉक कर सकते हैं।';
+
+  @override
+  String taxUnlockTitle(String fy) {
+    return 'वित्त वर्ष $fy अनलॉक करें?';
+  }
+
+  @override
+  String get taxUnlockBody =>
+      'स्नैपशॉट हटा दिया जाएगा और खींची गई राशियाँ फिर से लाइव होकर लोन और निवेश के साथ बदलेंगी।';
+
+  @override
+  String get taxLockedDone => 'साल लॉक हुआ।';
+
+  @override
+  String get taxUnlockedDone => 'साल अनलॉक हुआ।';
+
+  @override
+  String get taxSettingsTitle => 'सेटिंग्स';
+
+  @override
+  String get taxRemindersSetting => 'प्रमाण जुटाने की याद दिलाएँ';
+
+  @override
+  String get taxRemindersHint => 'दिसंबर और जनवरी में एक रिमाइंडर।';
+
+  @override
+  String get taxPinnedSetting => 'पूरे साल डैशबोर्ड पर रखें';
+
+  @override
+  String get taxPinnedHint => 'वरना विजेट जनवरी से मार्च तक दिखता है।';
+
+  @override
+  String get taxEntriesTitle => 'प्रविष्टियाँ';
+
+  @override
+  String get taxNoEntriesTitle => 'इस श्रेणी में कोई प्रविष्टि नहीं';
+
+  @override
+  String get taxNoEntriesBody => 'प्रविष्टि ख़ुद या किसी लेन-देन से जोड़ें।';
+
+  @override
+  String get taxNoEntriesLockedBody =>
+      'यह साल लॉक है, इसलिए प्रविष्टियाँ नहीं जोड़ी जा सकतीं।';
+
+  @override
+  String get taxFromTransaction => 'लेन-देन से';
+
+  @override
+  String get taxByHand => 'ख़ुद जोड़ी गई';
+
+  @override
+  String taxProofCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count प्रमाण',
+      one: '1 प्रमाण',
+      zero: 'कोई प्रमाण नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxRemovedBadge => 'हटाई गई';
+
+  @override
+  String get taxEntryNewTitle => 'प्रविष्टि जोड़ें';
+
+  @override
+  String get taxEntryEditTitle => 'प्रविष्टि बदलें';
+
+  @override
+  String get taxEntryTitle => 'प्रविष्टि';
+
+  @override
+  String get taxFieldCategory => 'श्रेणी';
+
+  @override
+  String get taxFieldDescription => 'विवरण';
+
+  @override
+  String get taxFieldDescriptionFromTx =>
+      'लेन-देन का विवरण इस्तेमाल करने के लिए ख़ाली छोड़ें।';
+
+  @override
+  String get taxFieldAmount => 'राशि';
+
+  @override
+  String get taxFieldAmountFromTx =>
+      'लेन-देन की राशि इस्तेमाल करने के लिए ख़ाली छोड़ें।';
+
+  @override
+  String get taxFieldDate => 'तारीख़';
+
+  @override
+  String taxDateBetween(String from, String to) {
+    return '$from और $to के बीच';
+  }
+
+  @override
+  String get taxFieldCheckupFor => 'जाँच किसके लिए थी?';
+
+  @override
+  String get taxCheckupSelf => 'स्वयं और परिवार';
+
+  @override
+  String get taxCheckupParents => 'माता-पिता';
+
+  @override
+  String get taxFieldEligibility => 'दान की पात्रता';
+
+  @override
+  String get taxEligibility100 => '100 %';
+
+  @override
+  String get taxEligibility50 => '50 %';
+
+  @override
+  String get taxRentTrackedOnly =>
+      'किराया केवल राशियों और रसीदों के रूप में दर्ज होता है। Montra कोई छूट नहीं निकालता।';
+
+  @override
+  String get taxFieldReference => 'संदर्भ (केवल आख़िरी 4)';
+
+  @override
+  String get taxFieldReferenceHint =>
+      'पॉलिसी या रसीद नंबर के केवल आख़िरी 4 अक्षर या अंक। PAN या आधार कभी नहीं।';
+
+  @override
+  String get taxFieldNotes => 'नोट्स';
+
+  @override
+  String get taxFieldNotesHint =>
+      'यहाँ कभी PAN, आधार, कार्ड, खाता या पॉलिसी नंबर न लिखें।';
+
+  @override
+  String get taxFromTransactionHint =>
+      'Montra में दर्ज किसी भुगतान का इस्तेमाल करें; उसकी तारीख़ रखी जाती है।';
+
+  @override
+  String get taxFromTransactionKept => 'लेन-देन से: उसकी तारीख़ रखी जाती है।';
+
+  @override
+  String get taxPickTransaction => 'लेन-देन चुनें';
+
+  @override
+  String get taxProofsTitle => 'प्रमाण';
+
+  @override
+  String get taxAddProof => 'प्रमाण जोड़ें';
+
+  @override
+  String get taxProofUnnamed => 'प्रमाण';
+
+  @override
+  String taxProofRemoveNamed(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get taxSaveEntry => 'प्रविष्टि सहेजें';
+
+  @override
+  String get taxEntrySaved => 'प्रविष्टि सहेजी गई।';
+
+  @override
+  String get taxCategoryRequired => 'श्रेणी चुनें।';
+
+  @override
+  String get taxTransactionRequired =>
+      'कोई लेन-देन चुनें, या “लेन-देन से” बंद करें।';
+
+  @override
+  String get taxDateRequired => 'तारीख़ चुनें।';
+
+  @override
+  String get taxDescriptionRequired => 'बताएँ कि यह क्या है।';
+
+  @override
+  String get taxCheckupForRequired => 'बताएँ कि जाँच किसके लिए थी।';
+
+  @override
+  String get taxEligibilityRequired => '50 % या 100 % पात्रता चुनें।';
+
+  @override
+  String get taxEntrySourceLabel => 'कैसे जोड़ी गई';
+
+  @override
+  String taxReferenceEnding(String last4) {
+    return 'अंत में $last4';
+  }
+
+  @override
+  String get taxEdit => 'बदलें';
+
+  @override
+  String get taxRemove => 'प्रविष्टि हटाएँ';
+
+  @override
+  String get taxRemoveTitle => 'यह प्रविष्टि हटाएँ?';
+
+  @override
+  String get taxRemoveBody => 'यह कुल से हट जाएगी और इतिहास में रखी जाएगी।';
+
+  @override
+  String get taxRemovedDone => 'प्रविष्टि हटाई गई।';
+
+  @override
+  String taxRemovedOn(String date) {
+    return '$date को हटाई गई; इतिहास में रखी गई है।';
+  }
+
+  @override
+  String get taxNoProofs => 'अभी कोई प्रमाण नहीं जोड़ा गया।';
+
+  @override
+  String get taxProofProcessing => 'प्रोसेस हो रहा है';
+
+  @override
+  String get taxDetach => 'अलग करें';
+
+  @override
+  String taxDetachNamed(String name) {
+    return '$name अलग करें';
+  }
+
+  @override
+  String get taxDetachTitle => 'यह प्रमाण अलग करें?';
+
+  @override
+  String get taxDetachBody => 'फ़ाइल आपकी फ़ाइलों में बनी रहेगी।';
+
+  @override
+  String get taxProofAttached => 'प्रमाण जोड़ा गया।';
+
+  @override
+  String get taxProofDetached => 'प्रमाण अलग किया गया।';
+
+  @override
+  String get taxRentTitle => 'किराया रसीदें';
+
+  @override
+  String get taxRentIntro =>
+      'चुने गए महीनों की किराया रसीदों का PDF। किराया केवल राशियों और रसीदों के रूप में दर्ज होता है: Montra कोई छूट नहीं निकालता।';
+
+  @override
+  String get taxRentPanNote =>
+      'हर रसीद पर “मकान मालिक का PAN” की ख़ाली पंक्ति छपती है, जिसे आप हाथ से भरें। Montra कभी PAN नहीं माँगता और न ही रखता है।';
+
+  @override
+  String get taxFieldTenant => 'किरायेदार का नाम';
+
+  @override
+  String get taxFieldLandlord => 'मकान मालिक का नाम';
+
+  @override
+  String get taxFieldProperty => 'संपत्ति';
+
+  @override
+  String get taxFieldPropertyHint => 'पता, जैसा रसीदों पर दिखना चाहिए।';
+
+  @override
+  String get taxFieldMonthlyRent => 'मासिक किराया';
+
+  @override
+  String get taxFieldFromMonth => 'पहला महीना';
+
+  @override
+  String get taxFieldToMonth => 'आख़िरी महीना';
+
+  @override
+  String get taxFieldFrequency => 'हर रसीद';
+
+  @override
+  String get taxFrequencyMonthly => 'महीने की';
+
+  @override
+  String get taxFrequencyQuarterly => 'तिमाही की';
+
+  @override
+  String get taxRentGenerate => 'रसीदें बनाएँ';
+
+  @override
+  String get taxRentCreated => 'किराया रसीदें तैयार हैं।';
+
+  @override
+  String get taxMonthOrder => 'आख़िरी महीना पहले महीने से पहले नहीं हो सकता।';
+
+  @override
+  String get taxDocsTitle => 'प्रमाण पैक और दस्तावेज़';
+
+  @override
+  String get taxPackTitle => 'प्रमाण पैक';
+
+  @override
+  String get taxPackIntro =>
+      'इस साल की श्रेणियों और प्रविष्टियों का PDF और CSV, आपके नियोक्ता की निवेश घोषणा के लिए।';
+
+  @override
+  String get taxPackIncludeProofs => 'प्रमाण फ़ाइलें शामिल करें';
+
+  @override
+  String get taxPackIncludeProofsHint =>
+      'जोड़े गए प्रमाण PDF में जुड़ जाते हैं।';
+
+  @override
+  String get taxPackCreate => 'प्रमाण पैक निर्यात करें';
+
+  @override
+  String get taxPackCreated => 'प्रमाण पैक तैयार है।';
+
+  @override
+  String get taxDocsListTitle => 'दस्तावेज़';
+
+  @override
+  String get taxDocsEmptyTitle => 'अभी कोई दस्तावेज़ नहीं';
+
+  @override
+  String get taxDocsEmptyBody =>
+      'आपकी बनाई किराया रसीदें और प्रमाण पैक यहाँ दिखेंगे।';
+
+  @override
+  String get taxDocRent => 'किराया रसीदें';
+
+  @override
+  String get taxDocPack => 'प्रमाण पैक';
+
+  @override
+  String get taxDocOther => 'दस्तावेज़';
+
+  @override
+  String taxDocReceipts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रसीदें',
+      one: '1 रसीद',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxDocExpired => 'समय समाप्त: फिर से बनाएँ';
+
+  @override
+  String taxDocAvailableUntil(String date) {
+    return '$date तक उपलब्ध';
+  }
+
+  @override
+  String get taxSharePdf => 'PDF शेयर करें';
+
+  @override
+  String get taxShareCsv => 'CSV शेयर करें';
+
+  @override
+  String taxSharePdfOf(String document) {
+    return '$document का PDF शेयर करें';
+  }
+
+  @override
+  String taxShareCsvOf(String document) {
+    return '$document का CSV शेयर करें';
+  }
+
+  @override
+  String get taxWidgetEmpty =>
+      'अभी कुछ दर्ज नहीं। अपनी कटौतियाँ और उनके प्रमाण जोड़ें।';
+
+  @override
+  String get taxWidgetOpen => 'टैक्स सेवर खोलें';
+
+  @override
+  String get taxErrYearLocked =>
+      'यह वित्त वर्ष लॉक है। प्रविष्टियाँ बदलने के लिए इसे अनलॉक करें।';
+
+  @override
+  String get taxErrYearNotLocked => 'यह वित्त वर्ष लॉक नहीं है।';
+
+  @override
+  String get taxErrUnlockNotConfirmed =>
+      'पुष्टि करें कि स्नैपशॉट हटेगा और खींची गई राशियाँ फिर से लाइव होंगी।';
+
+  @override
+  String get taxErrYearNotSupported =>
+      'Montra के पास अभी इस वित्त वर्ष की सीमा तालिका नहीं है।';
+
+  @override
+  String get taxErrDateOutsideYear => 'इसी वित्त वर्ष की कोई तारीख़ चुनें।';
+
+  @override
+  String taxErrDateOutsideYearRange(String from, String to) {
+    return '$from से $to के बीच की तारीख़ चुनें।';
+  }
+
+  @override
+  String get taxErrEntryRemoved =>
+      'यह प्रविष्टि हटाई जा चुकी है। यह इतिहास में रखी है और बदली नहीं जा सकती।';
+
+  @override
+  String get taxErrTransactionStatus =>
+      'केवल पोस्ट हुआ लेन-देन ही प्रविष्टि का आधार बन सकता है।';
+
+  @override
+  String get taxErrTransactionDirection =>
+      'चुकाई गई राशि चुनें, या बचत ब्याज के लिए मिली राशि।';
+
+  @override
+  String get taxErrTransactionUsed =>
+      'यह लेन-देन पहले से किसी दूसरी टैक्स सेवर प्रविष्टि का आधार है।';
+
+  @override
+  String get taxErrCurrencyNotInr =>
+      'टैक्स सेवर केवल भारतीय रुपये दर्ज करता है।';
+
+  @override
+  String get taxErrAmountExceedsTransaction =>
+      'राशि लेन-देन की राशि से ज़्यादा नहीं हो सकती।';
+
+  @override
+  String taxErrAmountExceedsTransactionMax(String max) {
+    return 'राशि लेन-देन की राशि ($max) से ज़्यादा नहीं हो सकती।';
+  }
+
+  @override
+  String get taxErrProofNotReady =>
+      'यह फ़ाइल अभी तैयार नहीं है। अपलोड पूरा होने दें, फिर जोड़ें।';
+
+  @override
+  String get taxErrProofAttached =>
+      'यह फ़ाइल पहले से इस प्रविष्टि से जुड़ी है।';
+
+  @override
+  String taxErrEntryLimit(String limit) {
+    return 'हर वित्त वर्ष में अधिकतम $limit प्रविष्टियाँ रख सकते हैं। जिनकी ज़रूरत नहीं, उन्हें हटाएँ।';
+  }
+
+  @override
+  String taxErrProofLimit(String limit) {
+    return 'एक प्रविष्टि में अधिकतम $limit प्रमाण हो सकते हैं।';
+  }
+
+  @override
+  String get taxErrYearEmpty =>
+      'प्रमाण पैक निर्यात करने से पहले कोई प्रविष्टि जोड़ें या किसी स्रोत की पुष्टि करें।';
+
+  @override
+  String get taxErrPackNoProofs =>
+      'अभी किसी प्रविष्टि में प्रमाण नहीं है। प्रमाण जोड़ें, या उनके बिना निर्यात करें।';
+
+  @override
+  String get taxErrPackTooLarge =>
+      'प्रमाण एक प्रमाण पैक के लिए बहुत बड़े हैं। इसे प्रमाणों के बिना निर्यात करें।';
+
+  @override
+  String get taxErrAmountTooLarge => 'ये राशियाँ जोड़ने के लिए बहुत बड़ी हैं।';
+
+  @override
+  String get taxErrMaskedOnly =>
+      'संदर्भ के केवल आख़िरी 4 अक्षर या अंक रखें, पूरा नंबर कभी नहीं।';
+
+  @override
+  String get taxErrContainsSecret =>
+      'PAN, आधार, कार्ड, खाता या पॉलिसी नंबर हटाएँ। Montra इन्हें कभी नहीं रखता।';
+
+  @override
+  String get taxActIncomeTax1961 => 'आयकर अधिनियम, 1961';
+
+  @override
+  String get taxActIncomeTax2025 => 'आयकर अधिनियम, 2025';
+
+  @override
+  String get taxErrDocExpired =>
+      'इस दस्तावेज़ का समय समाप्त हो गया है। इसे फिर से बनाएँ।';
+
+  @override
+  String get taxUnsupportedTitle => 'इस साल के लिए कोई सीमा तालिका नहीं';
+
+  @override
+  String get taxUnsupportedBody =>
+      'Montra के पास अभी इस वित्त वर्ष की सीमा तालिका नहीं है, इसलिए इसे दर्ज नहीं किया जा सकता। टैक्स सेवर में कोई दूसरा साल चुनें।';
+
+  @override
+  String get taxNotFoundTitle => 'नहीं मिला';
+
+  @override
+  String get taxNotFoundBody =>
+      'हो सकता है इसे हटा दिया गया हो, या लिंक गलत हो।';
+
+  @override
+  String get taxBackToOverview => 'टैक्स सेवर पर वापस जाएँ';
+
+  @override
+  String get taxSourcesEmpty =>
+      'इस साल के लिए लोन और निवेश से अभी खींचने को कुछ नहीं।';
+
+  @override
+  String get taxSourceNoLines => 'इस वित्त वर्ष में कुछ नहीं चुकाया गया।';
+
+  @override
   String get moneyMinusWord => 'माइनस';
 
   @override
@@ -2785,6 +3685,224 @@ class AppLocalizationsHi extends AppLocalizations {
   String get transferRestored => 'ट्रांसफ़र वापस आ गया।';
 
   @override
+  String get transferSuggestionsTitle => 'संभावित ट्रांसफ़र';
+
+  @override
+  String get transferSuggestionsOpen => 'आपके खातों के बीच संभावित ट्रांसफ़र';
+
+  @override
+  String get transferSuggestionsIntro =>
+      'हर जोड़ी में आपके एक खाते का खर्च और दूसरे खाते में आई उतनी ही रकम है। अगर यह आपके अपने खातों के बीच भेजा गया पैसा था, तो इसे ट्रांसफ़र में बदलें: फिर यह खर्च और आय में नहीं गिना जाएगा। कोई पैसा नहीं भेजा जाता और शेष राशि वही रहती है।';
+
+  @override
+  String get transferSuggestionsEmpty => 'कोई संभावित ट्रांसफ़र नहीं';
+
+  @override
+  String get transferSuggestionsEmptyBody =>
+      'जब किसी खाते का खर्च दूसरे खाते की आय से मेल खाएगा, तो वह यहाँ दिखेगा।';
+
+  @override
+  String get transferSuggestionsLoadMore => 'और दिखाएँ';
+
+  @override
+  String get transferSuggestionOut => 'बाहर गया पैसा';
+
+  @override
+  String get transferSuggestionIn => 'अंदर आया पैसा';
+
+  @override
+  String transferSuggestionConfidence(int percent) {
+    return 'मिलान $percent%';
+  }
+
+  @override
+  String get transferSuggestionWhy => 'ये क्यों मेल खाते हैं';
+
+  @override
+  String get transferReasonSameAmount => 'आपके दो खातों पर एक ही रकम और मुद्रा';
+
+  @override
+  String get transferReasonSameDate => 'एक ही तारीख़';
+
+  @override
+  String get transferReasonOneDayApart => 'एक दिन का अंतर';
+
+  @override
+  String get transferReasonWithin3Days => '3 दिनों के भीतर';
+
+  @override
+  String get transferReasonWithinAWeek => 'एक हफ़्ते के भीतर';
+
+  @override
+  String get transferReasonWording => 'विवरण ट्रांसफ़र जैसा लगता है';
+
+  @override
+  String get transferReasonAccountNamed => 'विवरण में दूसरे खाते का नाम है';
+
+  @override
+  String get transferReasonBothImported => 'दोनों बैंक स्टेटमेंट से आए हैं';
+
+  @override
+  String get transferReasonOnlyCandidate => 'किसी भी तरफ़ और कुछ मेल नहीं खाता';
+
+  @override
+  String get transferConvertAction => 'ट्रांसफ़र में बदलें';
+
+  @override
+  String get transferDismissAction => 'ट्रांसफ़र नहीं है';
+
+  @override
+  String get transferConvertConfirmTitle => 'ट्रांसफ़र में बदलें?';
+
+  @override
+  String transferConvertConfirmBody(String amount, String from, String to) {
+    return '$from से $to में $amount आपके खातों के बीच एक ट्रांसफ़र बन जाएगा। इससे सिर्फ़ रिकॉर्ड बदलता है: कोई पैसा नहीं भेजा जाता, कोई भुगतान नहीं होता और दोनों खातों की शेष राशि वही रहती है। यह खर्च और आय में नहीं गिना जाएगा। आप इसे बाद में पहले जैसा कर सकते हैं।';
+  }
+
+  @override
+  String get transferConvertConfirm => 'बदलें';
+
+  @override
+  String get transferConverted => 'ट्रांसफ़र में बदल दिया गया।';
+
+  @override
+  String get transferDismissConfirmTitle => 'ट्रांसफ़र नहीं है?';
+
+  @override
+  String get transferDismissConfirmBody =>
+      'यह जोड़ी फिर से सुझाई नहीं जाएगी। आप इसे लेन-देन से ख़ुद अब भी बदल सकते हैं।';
+
+  @override
+  String get transferDismissed => 'सुझाव हटा दिया गया।';
+
+  @override
+  String get transferCounterpartsIntro =>
+      'दूसरे खाते में मेल खाने वाला लेन-देन चुनें: वही रकम और मुद्रा, ज़्यादा से ज़्यादा 7 दिन के अंतर पर। यह सिर्फ़ हिसाब-किताब है; कोई पैसा नहीं भेजा जाता।';
+
+  @override
+  String get transferCounterpartsEmpty => 'कोई मेल खाता लेन-देन नहीं';
+
+  @override
+  String get transferCounterpartsEmptyBody =>
+      'किसी दूसरे खाते में 7 दिनों के भीतर उसी रकम और मुद्रा का कोई खर्च या आय नहीं है।';
+
+  @override
+  String get transferCounterpartsIneligibleTitle => 'यह ट्रांसफ़र नहीं बन सकता';
+
+  @override
+  String get transferUndoConversion => 'बदलाव पहले जैसा करें';
+
+  @override
+  String get transferUndoConfirmTitle => 'बदलाव पहले जैसा करें?';
+
+  @override
+  String get transferUndoConfirmBody =>
+      'दोनों लेन-देन अपनी श्रेणियों के साथ फिर से वही खर्च और आय बन जाएँगे जो वे थे। शेष राशि नहीं बदलती।';
+
+  @override
+  String get transferConversionUndone => 'बदलाव पहले जैसा कर दिया गया।';
+
+  @override
+  String get transferConvertedNote =>
+      'एक खर्च और एक आय से बदला गया। पहले जैसा करने पर दोनों बिल्कुल वैसे ही लौट आएँगे जैसे थे।';
+
+  @override
+  String get transferUnconvertedNotice =>
+      'यह बदलाव पहले जैसा कर दिया गया: दोनों लेन-देन फिर से एक खर्च और एक आय हैं।';
+
+  @override
+  String get transferStatusUnconverted => 'पहले जैसा किया गया';
+
+  @override
+  String get transferIneligibleGeneric => 'ये लेन-देन ट्रांसफ़र नहीं बन सकते।';
+
+  @override
+  String get transferIneligibleVoided =>
+      'हटाया गया लेन-देन ट्रांसफ़र का हिस्सा नहीं बन सकता। पहले उसे वापस लाएँ।';
+
+  @override
+  String get transferIneligibleNotPosted =>
+      'बाकी या ड्राफ़्ट लेन-देन ट्रांसफ़र का हिस्सा नहीं बन सकते।';
+
+  @override
+  String get transferIneligibleAlreadyTransfer =>
+      'यह लेन-देन पहले से किसी ट्रांसफ़र का हिस्सा है।';
+
+  @override
+  String get transferIneligibleType =>
+      'सिर्फ़ एक खर्च और एक आय ही ट्रांसफ़र बन सकते हैं।';
+
+  @override
+  String get transferIneligibleDirection =>
+      'पैसा खर्च के रूप में निकलना और आय के रूप में आना चाहिए।';
+
+  @override
+  String get transferIneligibleGroupLinked =>
+      'यह लेन-देन किसी ग्रुप खर्च या हिसाब बराबरी से जुड़ा है।';
+
+  @override
+  String get transferIneligibleHasRefunds =>
+      'इस लेन-देन से रिफ़ंड या प्रतिपूर्ति जुड़ी है।';
+
+  @override
+  String get transferIneligibleSubscription =>
+      'यह लेन-देन सब्सक्रिप्शन भुगतान के रूप में दर्ज है।';
+
+  @override
+  String get transferIneligibleGoal =>
+      'यह लेन-देन लक्ष्य में योगदान के रूप में दर्ज है।';
+
+  @override
+  String get transferIneligibleRecurring =>
+      'यह लेन-देन किसी आवर्ती भुगतान से बना है।';
+
+  @override
+  String get transferIneligibleAccountInactive =>
+      'इनमें से एक खाता संग्रहित या बंद है।';
+
+  @override
+  String get transferIneligibleDatesApart =>
+      'दोनों तारीख़ों में 7 दिनों से ज़्यादा का अंतर है।';
+
+  @override
+  String get transferPairCurrencyMismatch =>
+      'दोनों लेन-देन एक ही मुद्रा में होने चाहिए।';
+
+  @override
+  String get transferPairAmountMismatch =>
+      'दोनों लेन-देन की रकम बिल्कुल एक जैसी होनी चाहिए।';
+
+  @override
+  String get transferPairSameAccount => 'दो अलग-अलग खातों के लेन-देन चुनें।';
+
+  @override
+  String get transferConversionVoided =>
+      'बदलाव पहले जैसा करने से पहले हटाया गया ट्रांसफ़र वापस लाएँ।';
+
+  @override
+  String get transferNotConverted =>
+      'सिर्फ़ बदला गया ट्रांसफ़र ही पहले जैसा किया जा सकता है। इसके बजाय यह ट्रांसफ़र हटाएँ।';
+
+  @override
+  String get transferUnconvertedError =>
+      'यह बदलाव पहले ही पहले जैसा कर दिया गया है।';
+
+  @override
+  String get auditConvertedToTransfer => 'ट्रांसफ़र में बदला गया';
+
+  @override
+  String get auditConversionUndone => 'बदलाव पहले जैसा किया गया';
+
+  @override
+  String get auditLinkedToLoan => 'उधार से जोड़ा गया (अब उधार का लेन-देन)';
+
+  @override
+  String get auditAutomationApplied => 'ऑटोमेशन नियम से बदला गया';
+
+  @override
+  String get auditAutomationUndone => 'ऑटोमेशन नियम का बदलाव पलटा गया';
+
+  @override
   String get widgetBalances => 'शेष राशि';
 
   @override
@@ -3134,6 +4252,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get onboardingPrivacyControl =>
       'आप कभी भी प्रोफ़ाइल से अपना डेटा निर्यात या हटा सकते हैं।';
+
+  @override
+  String get onboardingAnalyticsLabel => 'गुमनाम उपयोग गिनती साझा करें';
+
+  @override
+  String get onboardingAnalyticsHelp =>
+      'वैकल्पिक, और जब तक आप इसे चालू न करें, बंद रहता है। इसे चालू करने पर Montra गिनता है कि आप कौन-सी स्क्रीन खोलते हैं (स्क्रीन का प्रकार, जैसे बजट का विवरण, कभी नहीं कि कौन-सा बजट), कौन-सी सुविधाएँ इस्तेमाल करते हैं, ऑनबोर्डिंग का हर चरण पूरा करते हैं या छोड़ते हैं, और आपको कौन-से त्रुटि कोड दिखते हैं। ये गिनतियाँ ऐप संस्करण और डिवाइस के प्रकार के अनुसार दैनिक कुल में जुड़ती हैं। Montra कभी राशि, व्यापारी, नाम, नोट, खाता या लेन-देन ID, खोज शब्द, आपका स्थान या सटीक समय नहीं भेजता, और कुछ भी किसी दूसरी कंपनी को नहीं जाता। आप इसे कभी भी गोपनीयता में बंद कर सकते हैं।';
 
   @override
   String get onboardingRegionTitle => 'मुद्रा और समय क्षेत्र';
@@ -8799,7 +9924,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get importFormatsNote =>
-      'CSV, XLSX और OFX फ़ाइलें काम करती हैं। PDF स्टेटमेंट समर्थित नहीं हैं: उन्हें पढ़ने के लिए AI चाहिए, जिसका Montra इस्तेमाल नहीं करता। ज़्यादातर बैंक CSV या XLSX डाउनलोड करने देते हैं।';
+      'CSV, XLSX, OFX और टेक्स्ट वाली PDF स्टेटमेंट काम करती हैं। Montra PDF के भीतर का टेक्स्ट ही पढ़ता है, बिना AI के; स्कैन या फ़ोटो वाली PDF और पासवर्ड वाली PDF नहीं पढ़ी जा सकतीं।';
 
   @override
   String get importStepAccount => '1. खाता';
@@ -11161,7 +12286,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacyConsentPushBody =>
-      'दर्ज करता है कि क्या Montra आपके डिवाइस पर अलर्ट भेज सकता है। ऐप के इस संस्करण में पुश अलर्ट सेट नहीं हैं; आप सब कुछ सूचना केंद्र में देखते हैं।';
+      'दर्ज करता है कि क्या Montra आपके डिवाइस पर अलर्ट भेज सकता है। सेटिंग → सूचनाएँ में फ़ोन सूचनाएँ चालू या बंद करें; जिस बिल्ड में पुश सेट नहीं है, वहाँ आप सब कुछ सूचना केंद्र में देखते हैं।';
 
   @override
   String get privacyConsentMarketing => 'ईमेल से उत्पाद समाचार';
@@ -11171,18 +12296,18 @@ class AppLocalizationsHi extends AppLocalizations {
       'नई सुविधाओं के बारे में कभी-कभी ईमेल। Montra आज ये नहीं भेजता; यह आपकी पसंद दर्ज करता है। खाते और सुरक्षा के ईमेल हमेशा भेजे जाते हैं।';
 
   @override
-  String get privacyConsentAnalytics => 'उत्पाद विश्लेषण';
+  String get privacyConsentAnalytics => 'गुमनाम उपयोग गिनती';
 
   @override
   String get privacyConsentAnalyticsBody =>
-      'सुविधाओं के उपयोग के कुल आँकड़ों की अनुमति देता है। Montra आज ऐसा कुछ नहीं जुटाता और इस ऐप में कोई विश्लेषण टूल नहीं है; यह आपकी पसंद दर्ज करता है।';
+      'इसे चालू करने पर Montra गिनता है कि आप कौन-सी स्क्रीन खोलते हैं (स्क्रीन का प्रकार, जैसे बजट का विवरण, कभी नहीं कि कौन-सा बजट), कौन-सी सुविधाएँ इस्तेमाल करते हैं, ऑनबोर्डिंग का हर चरण पूरा करते हैं या छोड़ते हैं, और आपको कौन-से त्रुटि कोड दिखते हैं। ये गिनतियाँ ऐप संस्करण और डिवाइस के प्रकार के अनुसार दैनिक कुल में जुड़ती हैं। Montra कभी राशि, व्यापारी, नाम, नोट, खाता या लेन-देन ID, खोज शब्द, आपका स्थान या सटीक समय नहीं भेजता, और कुछ भी किसी दूसरी कंपनी को नहीं जाता।';
 
   @override
-  String get privacyConsentContacts => 'अपने संपर्कों द्वारा खोजे जाएँ';
+  String get privacyConsentContacts => 'अपने संपर्कों से दोस्त ढूँढें';
 
   @override
   String get privacyConsentContactsBody =>
-      'जिनके पास पहले से आपका संपर्क है, उन्हें आपको ढूँढने देता है। Montra में आज संपर्क मिलान नहीं है; यूज़रनेम से खोजा जाना दोस्त में एक अलग सेटिंग है।';
+      'Montra आपके सत्यापित ईमेल और आपके दर्ज किए फ़ोन नंबर का एक कुंजीबद्ध फ़िंगरप्रिंट (हैश) रखता है, ताकि जिनके पास ये हों वे आपको ढूँढ सकें, और आप भी इसी तरह अपने संपर्क खोज सकें: ऐप हर पता और नंबर आपके फ़ोन पर हैश करता है और केवल हैश भेजता है, जो मिलाकर मिटा दिए जाते हैं। मिलान केवल उन लोगों के बीच होता है जिन्होंने इसे चालू किया। आपकी संपर्क सूची कभी अपलोड या सुरक्षित नहीं की जाती। वापस लेने पर आपके फ़िंगरप्रिंट तुरंत, दोनों दिशाओं में, हट जाते हैं।';
 
   @override
   String get privacyConsentAi => 'AI सुविधाएँ';
@@ -11693,6 +12818,116 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifWebPushChannelNote => 'ब्राउज़र में Montra वेबसाइट के लिए';
+
+  @override
+  String get notifPushCardTitle => 'फ़ोन सूचनाएँ';
+
+  @override
+  String get notifPushServerNotConfigured =>
+      'Montra का सर्वर अभी फ़ोन सूचनाएँ भेजने के लिए सेट नहीं है। नीचे आप जो भी चालू करेंगे, वह ऐप के सूचना केंद्र में दिखेगा, और जहाँ आप ईमेल चुनें वहाँ ईमेल से भी आएगा।';
+
+  @override
+  String get notifPushOffBody =>
+      'नीचे चालू की गई श्रेणियों के लिए इस फ़ोन पर छोटे अलर्ट पाएँ, जैसे जल्द देय बिल या समूह का नया खर्च। अलर्ट में कभी भी रकम, व्यापारी या लोगों के नाम नहीं होते।';
+
+  @override
+  String get notifPushTurnOn => 'पुश चालू करें';
+
+  @override
+  String get notifPushExplainTitle => 'फ़ोन के पूछने से पहले';
+
+  @override
+  String get notifPushExplainBody =>
+      'आपका फ़ोन पूछेगा कि Montra सूचनाएँ दिखा सकता है या नहीं। अलर्ट में केवल छोटा शीर्षक दिखता है, कभी रकम, व्यापारी या लोगों के नाम नहीं; उस पर टैप करने से ऐप खुलता है, जहाँ ज़रूरत हो तो आप साइन इन करते हैं। आप इन्हें यहाँ या फ़ोन की सेटिंग में कभी भी बंद कर सकते हैं।';
+
+  @override
+  String get notifPushExplainContinue => 'जारी रखें';
+
+  @override
+  String get notifPushTurnedOn => 'फ़ोन सूचनाएँ चालू हैं।';
+
+  @override
+  String get notifPushTurnedOff => 'इस फ़ोन पर फ़ोन सूचनाएँ बंद हैं।';
+
+  @override
+  String get notifPushDeniedTitle => 'सूचनाएँ अवरुद्ध हैं';
+
+  @override
+  String get notifPushDeniedBody =>
+      'आपका फ़ोन Montra की सूचनाओं को रोक रहा है। फ़ोन की सेटिंग में इन्हें अनुमति दें, फिर यहाँ दोबारा जाँचें।';
+
+  @override
+  String get notifPushDeniedSnack =>
+      'आपके फ़ोन ने सूचनाओं की अनुमति नहीं दी। आप इसे फ़ोन की सेटिंग में बदल सकते हैं।';
+
+  @override
+  String get notifPushOpenSettings => 'फ़ोन सेटिंग खोलें';
+
+  @override
+  String get notifPushSettingsUnavailable =>
+      'फ़ोन सेटिंग नहीं खुल सकी। इन्हें स्वयं खोलें और Montra के लिए सूचनाओं की अनुमति दें।';
+
+  @override
+  String get notifPushRecheck => 'दोबारा जाँचें';
+
+  @override
+  String get notifPushOnTitle => 'इस फ़ोन के लिए चालू';
+
+  @override
+  String get notifPushOnBody =>
+      'यह फ़ोन नीचे चालू की गई श्रेणियों के लिए Montra सूचनाएँ पाता है।';
+
+  @override
+  String get notifPushDevicesTitle => 'सूचनाएँ पाने वाले फ़ोन और ब्राउज़र';
+
+  @override
+  String get notifPushDevicesEmpty =>
+      'कोई दूसरा फ़ोन या ब्राउज़र सूचनाएँ नहीं पाता।';
+
+  @override
+  String get notifPushThisDevice => 'यह फ़ोन';
+
+  @override
+  String notifPushDeviceAdded(String date) {
+    return '$date को जोड़ा गया';
+  }
+
+  @override
+  String get notifPushDeviceStopped =>
+      'मिलना बंद: उस डिवाइस से सूचनाएँ दोबारा चालू करें';
+
+  @override
+  String get notifPushDeviceKindFcm => 'फ़ोन';
+
+  @override
+  String get notifPushDeviceKindWebPush => 'ब्राउज़र';
+
+  @override
+  String get notifPushRemoveDevice => 'हटाएँ';
+
+  @override
+  String get notifPushRemoveDeviceTitle => 'उस डिवाइस पर सूचनाएँ बंद करें?';
+
+  @override
+  String notifPushRemoveDeviceBody(String name) {
+    return '$name को अब Montra सूचनाएँ नहीं मिलेंगी। आप उन्हें उस डिवाइस से दोबारा चालू कर सकते हैं।';
+  }
+
+  @override
+  String get notifPushDeviceRemoved => 'हटा दिया गया।';
+
+  @override
+  String get notifPushTokenUnavailable =>
+      'यह फ़ोन अभी पुश पता नहीं पा सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get notifPushChannelOffNote => 'पहले ऊपर फ़ोन सूचनाएँ चालू करें';
+
+  @override
+  String get notifPushNewNotification => 'आपके लिए एक नई सूचना है';
+
+  @override
+  String get notifPushView => 'देखें';
 
   @override
   String get notifAlwaysOn => 'हमेशा चालू';
@@ -12586,6 +13821,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get insightAmountLimit => 'सीमा';
 
   @override
+  String get insightAmountMonthTotal => 'महीने में खर्च';
+
+  @override
+  String get insightAmountUsualMonth => 'सामान्य महीना (माध्यिका)';
+
+  @override
+  String get insightAmountMonthlyTotal => 'कुल प्रति माह';
+
+  @override
+  String get insightAmountTotal => 'कुल';
+
+  @override
+  String get insightAmountPrevious => 'पिछली राशि';
+
+  @override
+  String get insightAmountIncrease => 'बढ़ोतरी';
+
+  @override
   String insightMsgUnusualAmountTitle(String category) {
     return 'असामान्य रूप से बड़ा $category खर्च';
   }
@@ -12789,6 +14042,540 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String insightMsgOverlappingTitle(int count, String category) {
+    return '$category के $count सब्सक्रिप्शन शायद एक ही काम करते हैं';
+  }
+
+  @override
+  String insightMsgOverlappingBody(
+    int count,
+    String category,
+    String monthlyTotal,
+    String cheapest,
+    String monthly,
+    String twelveMonths,
+  ) {
+    return '$category में आपके $count नवीनीकृत होने वाले सब्सक्रिप्शन हैं, जिनका कुल ख़र्च $monthlyTotal प्रति माह है। अगर वे एक ही काम करते हैं, तो सबसे सस्ता ($cheapest) रद्द करने से भी लगभग $monthly प्रति माह, यानी 12 महीनों में $twelveMonths बचेंगे। वे सचमुच एक जैसे हैं या नहीं, यह केवल आप जानते हैं; Montra आपके लिए कुछ भी रद्द नहीं करता।';
+  }
+
+  @override
+  String insightMsgAboveMedianTitle(String category) {
+    return '$category में खर्च आपके सामान्य महीने से ऊपर गया';
+  }
+
+  @override
+  String insightMsgAboveMedianBody(
+    String month,
+    String monthTotal,
+    String category,
+    String percent,
+    String usualMonth,
+    int months,
+    String monthly,
+    String twelveMonths,
+  ) {
+    return '$month में आपने $category पर $monthTotal खर्च किए, जो आपके सामान्य $usualMonth से $percent% ज़्यादा है (उससे पहले के $months महीनों की मध्य राशि)। सामान्य राशि खर्च करने पर हर महीने लगभग $monthly कम, यानी 12 महीनों में $twelveMonths कम खर्च होगा। यह केवल पिछले महीनों पर आधारित है; एक बार के खर्च इसकी वजह हो सकते हैं।';
+  }
+
+  @override
+  String insightMsgBillIncreaseTitle(String name) {
+    return '$name बढ़ गया';
+  }
+
+  @override
+  String insightMsgBillIncreaseBody(
+    String name,
+    String amount,
+    String date,
+    String previousAmount,
+    String previousDate,
+    String percent,
+    String monthly,
+    String twelveMonths,
+  ) {
+    return '$date को $name $amount रहा, जो $previousDate के $previousAmount से ज़्यादा है ($percent% ज़्यादा)। अगर आप फिर से पहले वाली राशि पा सकें, जैसे प्लान या कंपनी बदलकर, तो यह लगभग $monthly प्रति माह, यानी 12 महीनों में $twelveMonths होगा।';
+  }
+
+  @override
+  String insightMsgFeesPaidTitle(String total, String category, int months) {
+    return 'आपने $months महीनों में $category में $total चुकाए';
+  }
+
+  @override
+  String insightMsgFeesPaidBody(
+    int count,
+    String category,
+    String total,
+    int months,
+    String monthly,
+    String twelveMonths,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भुगतान',
+      one: '1 भुगतान',
+    );
+    return 'पिछले $months पूरे महीनों में $category में $_temp0 कुल $total रहे, यानी लगभग $monthly प्रति माह। अगर इनमें से कुछ से बचा जा सके (जैसे देर से भुगतान या ATM शुल्क), तो आप 12 महीनों में $twelveMonths तक बचा सकते हैं; कुछ शुल्कों से बचा नहीं जा सकता।';
+  }
+
+  @override
+  String get insightSubtypeOverlapping => 'शायद एक जैसे सब्सक्रिप्शन';
+
+  @override
+  String get insightSubtypeAboveMedian => 'श्रेणी सामान्य महीने से ऊपर';
+
+  @override
+  String get insightSubtypeBillIncrease => 'नियमित बिल बढ़ा';
+
+  @override
+  String get insightSubtypeFeesPaid => 'चुकाए गए शुल्क';
+
+  @override
+  String get insightRuleOverlapping =>
+      'एक ही श्रेणी और मुद्रा में कम से कम 2 नवीनीकृत होने वाले सब्सक्रिप्शन।';
+
+  @override
+  String get insightRuleAboveMedian =>
+      'पिछला महीना उससे पहले के 3 महीनों की मध्य राशि से कम से कम 30% ज़्यादा।';
+
+  @override
+  String get insightRuleBillIncrease =>
+      'आख़िरी भुगतान पिछले भुगतान से कम से कम 5% ज़्यादा।';
+
+  @override
+  String get insightRuleFeesPaid =>
+      'पिछले 3 पूरे महीनों में किसी शुल्क श्रेणी में दर्ज शुल्क।';
+
+  @override
+  String get insightWhyRuleName => 'नियम';
+
+  @override
+  String get insightEvidenceTitle => 'जिन रिकॉर्ड पर यह आधारित है';
+
+  @override
+  String get insightRefTransaction => 'लेन-देन';
+
+  @override
+  String get insightRefSubscription => 'सब्सक्रिप्शन';
+
+  @override
+  String get insightRefSubscriptionEvent => 'सब्सक्रिप्शन में बदलाव';
+
+  @override
+  String get insightRefRecurringRule => 'नियमित भुगतान';
+
+  @override
+  String get insightRefRecurringOccurrence => 'नियमित भुगतान की तारीख़';
+
+  @override
+  String get insightRefBudget => 'बजट';
+
+  @override
+  String get insightRefCategory => 'श्रेणी';
+
+  @override
+  String get insightRefMerchant => 'दुकान';
+
+  @override
+  String get insightRefAccount => 'खाता';
+
+  @override
+  String get insightRefOther => 'रिकॉर्ड';
+
+  @override
+  String insightRefNumbered(String type, int number) {
+    return '$type $number';
+  }
+
+  @override
+  String get insightRefOpen => 'खोलें';
+
+  @override
+  String get insightRefNoLink => 'यहाँ नहीं खुलता';
+
+  @override
+  String get insightSeasonTitle => 'साल का समय';
+
+  @override
+  String insightSeasonPattern(String reference) {
+    return 'साल के इस समय के लिए सामान्य: पिछले किसी साल लगभग इसी समय आपने $reference खर्च किए थे।';
+  }
+
+  @override
+  String insightSeasonAbove(String reference, String tolerance) {
+    return 'पिछले सालों में भी इस समय खर्च ज़्यादा था ($reference), लेकिन यह उससे $tolerance% से भी ज़्यादा है।';
+  }
+
+  @override
+  String insightSeasonNone(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years सालों',
+      one: '1 साल',
+    );
+    return 'पिछले $_temp0 में इसी समय से तुलना: ऐसा कुछ नहीं मिला।';
+  }
+
+  @override
+  String insightSeasonInsufficient(int required, int history) {
+    return '$required महीनों का इतिहास होने पर मौसमी पैटर्न जाँचे जाते हैं (आपके पास $history महीने हैं)।';
+  }
+
+  @override
+  String get insightSeasonUnknown => 'साल के समय की जाँच की गई।';
+
+  @override
+  String get insightSeasonCompared => 'इस बार';
+
+  @override
+  String get insightSeasonReference => 'पहले इसी समय';
+
+  @override
+  String get insightSeasonReferenceMonths => 'तुलना किए गए महीने';
+
+  @override
+  String get insightSavingsTitle => 'बचत का अनुमान';
+
+  @override
+  String get insightProjectionSaving => 'अनुमानित बचत';
+
+  @override
+  String get insightProjectionSavingUpTo => 'अधिकतम इतनी बचत';
+
+  @override
+  String get insightProjectionCost => 'इसका ख़र्च (बचत का दावा नहीं)';
+
+  @override
+  String get insightProjectionOther => 'अनुमान';
+
+  @override
+  String insightHorizon(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months महीने',
+      one: '1 महीना',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightCalcTitle => 'हिसाब कैसे लगाया गया';
+
+  @override
+  String get insightCalcInputs => 'इस्तेमाल की गई राशियाँ';
+
+  @override
+  String get insightCalcSteps => 'चरण';
+
+  @override
+  String get insightCalcRates => 'इस्तेमाल किए गए अनुपात';
+
+  @override
+  String get insightCalcResult => 'नतीजा';
+
+  @override
+  String get insightCalcRounding =>
+      'हर चरण को मुद्रा की सबसे छोटी इकाई तक पूर्णांकित किया जाता है, और आधे को शून्य से दूर की ओर।';
+
+  @override
+  String get insightAssumptionsTitle => 'मान्यताएँ';
+
+  @override
+  String get insightTradeOffsTitle => 'क्या छोड़ना पड़ सकता है';
+
+  @override
+  String get insightInputSubscriptionPrice => 'सब्सक्रिप्शन की क़ीमत';
+
+  @override
+  String get insightInputPeriodOverspend => 'किसी अवधि में सीमा से ज़्यादा';
+
+  @override
+  String get insightInputMonthTotal => 'महीने में खर्च';
+
+  @override
+  String get insightInputUsualMonthTotal => 'पहले के किसी महीने में खर्च';
+
+  @override
+  String get insightInputPayment => 'आख़िरी भुगतान';
+
+  @override
+  String get insightInputPreviousPayment => 'पिछला भुगतान';
+
+  @override
+  String insightInputSpentOfLimit(String spent, String limit) {
+    return '$limit में से $spent खर्च';
+  }
+
+  @override
+  String get insightStepMonthlyEquivalent => 'मासिक बराबर राशि';
+
+  @override
+  String get insightStepTotal => 'कुल';
+
+  @override
+  String get insightStepMonthlyTotal => 'मासिक कुल';
+
+  @override
+  String get insightStepSaving => 'बचत';
+
+  @override
+  String get insightStepTotalOverspend => 'सीमा से कुल ज़्यादा';
+
+  @override
+  String get insightStepPerPeriodAverage => 'प्रति अवधि औसत';
+
+  @override
+  String get insightStepUsualMonth => 'सामान्य महीना';
+
+  @override
+  String get insightStepIncrease => 'बढ़ोतरी';
+
+  @override
+  String get insightStepMonthlyAverage => 'मासिक औसत';
+
+  @override
+  String get insightOpSum => 'जोड़ें';
+
+  @override
+  String get insightOpSubtract => 'घटाएँ';
+
+  @override
+  String get insightOpMultiplyRatio => 'अनुपात से गुणा करें';
+
+  @override
+  String get insightOpMedian => 'बीच की राशि (मध्य)';
+
+  @override
+  String get insightOpMinimum => 'सबसे कम राशि';
+
+  @override
+  String get insightOpOther => 'हिसाब';
+
+  @override
+  String insightOpMedianOf(String values) {
+    return '$values की मध्य राशि';
+  }
+
+  @override
+  String insightOpMinimumOf(String values) {
+    return '$values में सबसे कम';
+  }
+
+  @override
+  String get insightFreqDaily => 'रोज़';
+
+  @override
+  String get insightFreqWeekly => 'हर हफ़्ते';
+
+  @override
+  String get insightFreqBiweekly => 'हर 2 हफ़्ते';
+
+  @override
+  String get insightFreqMonthly => 'हर महीने';
+
+  @override
+  String get insightFreqBimonthly => 'हर 2 महीने';
+
+  @override
+  String get insightFreqQuarterly => 'हर तिमाही';
+
+  @override
+  String get insightFreqSemiannual => 'हर 6 महीने';
+
+  @override
+  String get insightFreqYearly => 'हर साल';
+
+  @override
+  String get insightFreqCustom => 'कस्टम';
+
+  @override
+  String insightEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हर $count दिन',
+      one: 'हर दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हर $count हफ़्ते',
+      one: 'हर हफ़्ते',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हर $count महीने',
+      one: 'हर महीने',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हर $count साल',
+      one: 'हर साल',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightAssumePastRecordsOnly =>
+      'केवल आपके पिछले रिकॉर्ड पर आधारित।';
+
+  @override
+  String get insightAssumeNotGuaranteed => 'यह एक अनुमान है, कोई वादा नहीं।';
+
+  @override
+  String insightAssumeSameCurrencyOnly(String currency) {
+    return 'केवल $currency की राशियाँ शामिल हैं; दूसरी मुद्राएँ बदली नहीं जातीं।';
+  }
+
+  @override
+  String get insightAssumeMonthlyFromBilling =>
+      'हर क़ीमत को उसके बिल की आवृत्ति के हिसाब से मासिक राशि में बदला गया है (जैसे सालाना क़ीमत ÷ 12)।';
+
+  @override
+  String get insightAssumePricesAsRecorded =>
+      'क़ीमतें वही हैं जो Montra में दर्ज हैं।';
+
+  @override
+  String get insightAssumeNoPriceChanges =>
+      'माना गया है कि क़ीमतें नहीं बदलेंगी।';
+
+  @override
+  String get insightAssumeTrialAtPostTrialPrice =>
+      'मुफ़्त ट्रायल को उस क़ीमत पर गिना गया है जिस पर वे नवीनीकृत होंगे।';
+
+  @override
+  String insightAssumeFuturePeriodsLikeAverage(int periods) {
+    return 'माना गया है कि आगे की अवधियाँ पिछली $periods अवधियों के औसत जैसी होंगी।';
+  }
+
+  @override
+  String insightAssumeMonthlyFromBudgetPeriod(String period) {
+    return 'मासिक राशि बजट अवधि ($period) से निकाली गई है।';
+  }
+
+  @override
+  String get insightAssumeSpendingKeptWithinLimit =>
+      'माना गया है कि आप खर्च सीमा के अंदर रखेंगे।';
+
+  @override
+  String insightAssumeOverlapByCategoryOnly(String category) {
+    return 'सब्सक्रिप्शन को केवल इसलिए एक जैसा माना गया है क्योंकि वे $category श्रेणी में हैं।';
+  }
+
+  @override
+  String insightAssumeCancelCheapestOnly(String name) {
+    return 'केवल सबसे सस्ते ($name) को रद्द करना गिना गया है।';
+  }
+
+  @override
+  String insightAssumeUsualIsMedian(int months) {
+    return 'आपका सामान्य महीना उससे पहले के $months महीनों की मध्य राशि है।';
+  }
+
+  @override
+  String get insightAssumeSpendingReturnsToUsual =>
+      'माना गया है कि आपका खर्च सामान्य महीने पर लौट आएगा।';
+
+  @override
+  String get insightAssumeEarlierAmountObtainable =>
+      'माना गया है कि आप पहले वाली राशि फिर से पा सकते हैं।';
+
+  @override
+  String get insightAssumeIncreaseContinues =>
+      'माना गया है कि बढ़ी हुई राशि आगे भी रहेगी।';
+
+  @override
+  String insightAssumeMonthlyFromFrequency(String frequency) {
+    return 'मासिक राशि इस हिसाब से निकाली गई है कि यह कितनी बार दोहराया जाता है ($frequency)।';
+  }
+
+  @override
+  String insightAssumeFeesContinueAtAverage(int months) {
+    return 'माना गया है कि शुल्क पिछले $months महीनों के औसत पर जारी रहेंगे।';
+  }
+
+  @override
+  String get insightAssumeFeesAvoidableUnknown =>
+      'Montra नहीं बता सकता कि किन शुल्कों से बचा जा सकता है।';
+
+  @override
+  String get insightTradeOffStopsFutureRenewalsOnly =>
+      'रद्द करने से केवल आगे के नवीनीकरण रुकते हैं; जो पैसा दिया जा चुका है वह वापस नहीं मिलता।';
+
+  @override
+  String insightTradeOffLoseAccessNamed(String name) {
+    return '$name का इस्तेमाल बंद हो जाएगा।';
+  }
+
+  @override
+  String get insightTradeOffLoseAccess => 'उस सेवा का इस्तेमाल बंद हो जाएगा।';
+
+  @override
+  String get insightTradeOffCancellationFeesUnknown =>
+      'रद्द करने के ऐसे शुल्क हो सकते हैं जिनके बारे में Montra नहीं जानता।';
+
+  @override
+  String get insightTradeOffSpendingLessDoingWithout =>
+      'कम खर्च करने का मतलब कुछ चीज़ों के बिना रहना हो सकता है।';
+
+  @override
+  String get insightTradeOffRaisingLimitRemovesPrompt =>
+      'इसके बजाय सीमा बढ़ाने से यह सूचना रुक जाएगी, लेकिन पैसे नहीं बचेंगे।';
+
+  @override
+  String get insightTradeOffServicesMayDiffer =>
+      'हो सकता है ये सेवाएँ एक जैसा काम न करती हों।';
+
+  @override
+  String get insightTradeOffSharedPlanUnknown =>
+      'कोई प्लान दूसरों के साथ साझा हो सकता है; Montra यह नहीं जान सकता।';
+
+  @override
+  String insightTradeOffOneOffCostsMonth(String month) {
+    return '$month के एक बार के खर्च इस बढ़ोतरी की वजह हो सकते हैं।';
+  }
+
+  @override
+  String get insightTradeOffOneOffCosts =>
+      'एक बार के खर्च इस बढ़ोतरी की वजह हो सकते हैं।';
+
+  @override
+  String get insightTradeOffSwitchingProviderEffort =>
+      'प्लान या कंपनी बदलने में समय और मेहनत लगती है।';
+
+  @override
+  String get insightTradeOffLowerPlanFewerFeatures =>
+      'सस्ते प्लान में कम सुविधाएँ हो सकती हैं।';
+
+  @override
+  String get insightTradeOffSomeFeesUnavoidable =>
+      'कुछ शुल्कों से बचा नहीं जा सकता।';
+
+  @override
+  String get insightTradeOffMayNeedBalanceOrPlanChange =>
+      'शुल्कों से बचने के लिए ज़्यादा बैलेंस या दूसरा प्लान ज़रूरी हो सकता है।';
+
+  @override
   String get importErrorTooLarge =>
       'फ़ाइल इंपोर्ट करने के लिए बहुत बड़ी है। स्टेटमेंट को छोटी अवधियों में बाँटें।';
 
@@ -12832,6 +14619,63 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get importNotePdfRead =>
       'यह स्टेटमेंट अपने-आप पढ़ा गया था। इंपोर्ट करने से पहले हर पंक्ति जाँचें।';
+
+  @override
+  String get importReadPathAi => 'आपकी अनुमति से PDF को AI ने पढ़ा।';
+
+  @override
+  String get importReadPathText => 'PDF के टेक्स्ट से पढ़ा गया, बिना AI के।';
+
+  @override
+  String get importNotePdfCreditSuffix =>
+      'Cr चिह्नित राशियों को आया पैसा और बाकी सभी को गया पैसा माना गया।';
+
+  @override
+  String get importNotePdfBalanceSign =>
+      'राशियों पर Dr/Cr चिह्न नहीं हैं, इसलिए गया पैसा चलते बैलेंस से निकाला गया। जिन पंक्तियों की पुष्टि बैलेंस से नहीं हो सकी, उन्हें जाँचें।';
+
+  @override
+  String importNotePdfRowsJoined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लिपटी पंक्तियाँ ऊपर की पंक्तियों से जोड़ी गईं',
+      one: '1 लिपटी पंक्ति ऊपर की पंक्ति से जोड़ी गई',
+    );
+    return '$_temp0; लंबे विवरण जाँचें।';
+  }
+
+  @override
+  String get importNotePdfTableDetected =>
+      'लेन-देन की तालिका उसके कॉलम शीर्षकों से पहचानी गई।';
+
+  @override
+  String get importNotePdfTextLayer =>
+      'PDF के भीतर के टेक्स्ट से पढ़ा गया, बिना AI के। इंपोर्ट करने से पहले हर तारीख और राशि जाँचें।';
+
+  @override
+  String get importErrorPdfUnreadable =>
+      'यह PDF भरोसे से पढ़ी नहीं जा सकी। इसके बदले अपने बैंक से CSV, XLSX या OFX डाउनलोड करें।';
+
+  @override
+  String get importErrorPdfNeedsAi =>
+      'PDF का टेक्स्ट पढ़ा नहीं जा सका, और AI से पढ़ना बंद है, इसलिए Montra से कुछ भी बाहर नहीं गया। अपने बैंक से टेक्स्ट वाला स्टेटमेंट या CSV/XLSX डाउनलोड करें।';
+
+  @override
+  String get importErrorPdfTooManyPages =>
+      'PDF में बहुत ज़्यादा पेज हैं। कम अवधि का स्टेटमेंट डाउनलोड करें (60 पेज तक पढ़े जाते हैं)।';
+
+  @override
+  String get importErrorPdfNoTable =>
+      'PDF के टेक्स्ट में लेन-देन की तालिका नहीं मिली: इसके कॉलम शीर्षक पहचाने नहीं गए। इसके बदले अपने बैंक से CSV या XLSX डाउनलोड करें।';
+
+  @override
+  String get importErrorPdfEncrypted =>
+      'यह PDF पासवर्ड से सुरक्षित है। Montra PDF पासवर्ड नहीं लेता: बिना सुरक्षा वाली कॉपी सहेजें, या नेट बैंकिंग से बिना पासवर्ड का स्टेटमेंट डाउनलोड करें।';
+
+  @override
+  String get importErrorPdfNoText =>
+      'इस PDF में टेक्स्ट नहीं है (यह स्कैन की गई छवि है), इसलिए इसकी पंक्तियाँ नहीं पढ़ी जा सकतीं। अपने बैंक की नेट बैंकिंग से टेक्स्ट वाला स्टेटमेंट, या CSV या XLSX डाउनलोड करें।';
 
   @override
   String importReasonBadDateFormat(String format) {
@@ -13952,6 +15796,21 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String groupActivitySettlementVoided(String actor) {
     return '$actor ने एक भुगतान रिकॉर्ड रद्द किया।';
+  }
+
+  @override
+  String groupActivityKittyStarted(String actor, String name) {
+    return '$actor ने किटी “$name” शुरू की।';
+  }
+
+  @override
+  String groupActivityKittyClosed(String name) {
+    return 'किटी “$name” बंद हो गई।';
+  }
+
+  @override
+  String groupActivityKittyMoved(String actor, String name) {
+    return '$actor ने किटी “$name” की एक स्थिति ग्रुप बैलेंस में डाली।';
   }
 
   @override
@@ -15399,6 +17258,191 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get postPollAddOption => 'विकल्प जोड़ें';
+
+  @override
+  String get postImagesHeading => 'चित्र';
+
+  @override
+  String postImagesHelp(int max, String size) {
+    return 'अधिकतम $max फ़ोटो जोड़ें (JPG, PNG या WEBP, हर एक $size तक)। भेजने से पहले फ़ोटो छोटी की जाती हैं और उनकी लोकेशन हटा दी जाती है।';
+  }
+
+  @override
+  String get postImagesAdd => 'चित्र जोड़ें';
+
+  @override
+  String postImagesLimitReached(int max) {
+    return 'आपने $max चित्र जोड़ दिए हैं, एक पोस्ट में इससे ज़्यादा नहीं हो सकते।';
+  }
+
+  @override
+  String postImagesSkipped(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count फ़ोटो नहीं जोड़ी गईं: एक पोस्ट में अधिकतम $max चित्र हो सकते हैं।',
+      one: '1 फ़ोटो नहीं जोड़ी गई: एक पोस्ट में अधिकतम $max चित्र हो सकते हैं।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String postImagesTooMany(int max) {
+    return 'अधिकतम $max चित्र जोड़ें।';
+  }
+
+  @override
+  String get postImagesUploading =>
+      'चित्रों का अपलोड पूरा होने पर पोस्ट कर सकेंगे।';
+
+  @override
+  String get postImagesFixFailed =>
+      'कुछ चित्र अपलोड नहीं हुए। पोस्ट करने से पहले उन्हें फिर से आज़माएँ या हटाएँ।';
+
+  @override
+  String postImageNumber(int index, int count) {
+    return 'चित्र $index / $count';
+  }
+
+  @override
+  String postImageAltLabel(int number) {
+    return 'चित्र $number का विवरण (alt text)';
+  }
+
+  @override
+  String get postImageAltHint =>
+      'चित्र में क्या दिखता है? जैसे: हफ़्ते भर की मेरी किराने की सूची';
+
+  @override
+  String get postImageAltHelp =>
+      'स्क्रीन रीडर इसे पढ़कर सुनाते हैं। सादा टेक्स्ट।';
+
+  @override
+  String get postImageAltMissing =>
+      'अभी कोई विवरण नहीं है। विवरण जोड़ने से स्क्रीन रीडर इस्तेमाल करने वालों को मदद मिलती है।';
+
+  @override
+  String postImageMoveUp(int number) {
+    return 'चित्र $number ऊपर ले जाएँ';
+  }
+
+  @override
+  String postImageMoveDown(int number) {
+    return 'चित्र $number नीचे ले जाएँ';
+  }
+
+  @override
+  String postImageRemove(int number) {
+    return 'चित्र $number हटाएँ';
+  }
+
+  @override
+  String postImageRetry(int number) {
+    return 'चित्र $number फिर से अपलोड करें';
+  }
+
+  @override
+  String get postImageUploaded => 'अपलोड हो गया';
+
+  @override
+  String get postImageOnPost => 'पोस्ट पर है';
+
+  @override
+  String get postImageOpen => 'पूरी स्क्रीन पर खोलें';
+
+  @override
+  String get postImageReload => 'चित्र फिर से लोड करें';
+
+  @override
+  String postImageReloadNumber(int number) {
+    return 'चित्र $number फिर से लोड करें';
+  }
+
+  @override
+  String get postImagePrevious => 'पिछला चित्र';
+
+  @override
+  String get postImageNext => 'अगला चित्र';
+
+  @override
+  String get postImageNoAlt => 'लेखक ने इस चित्र का विवरण नहीं दिया।';
+
+  @override
+  String get postImagesHiddenNote =>
+      'मॉडरेटर ने छिपाया: ये चित्र केवल लेखक और मॉडरेटर देखते हैं';
+
+  @override
+  String get postImagesRemovedNote =>
+      'मॉडरेटर ने हटाया: ये चित्र केवल मॉडरेटर देखते हैं';
+
+  @override
+  String postImagesWithheld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चित्र मॉडरेटरों ने छिपाए हैं।',
+      one: '1 चित्र मॉडरेटरों ने छिपाया है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moderationReportImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'रिपोर्ट की गई पोस्ट के $count चित्र',
+      one: 'रिपोर्ट की गई पोस्ट का चित्र',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileLocationMetadata =>
+      'इस फ़ोटो में अब भी दर्ज है कि यह कहाँ ली गई थी, इसलिए इसे यहाँ साझा नहीं किया जा सकता। कोई दूसरी फ़ोटो चुनें, या अपने फ़ोटो ऐप में लोकेशन हटाकर फिर से आज़माएँ।';
+
+  @override
+  String get communityErrorDuplicateImage =>
+      'हर चित्र एक ही बार जोड़ा जा सकता है।';
+
+  @override
+  String get communityErrorMediaFileInvalid =>
+      'यह चित्र पोस्ट पर इस्तेमाल नहीं हो सकता। इसे हटाकर फ़ोटो फिर से जोड़ें।';
+
+  @override
+  String get communityErrorMediaNotReady =>
+      'एक चित्र का अपलोड पूरा नहीं हुआ है। थोड़ा रुकें, या इसे हटाकर फिर से जोड़ें।';
+
+  @override
+  String get communityErrorMediaInUse =>
+      'यह चित्र पहले से किसी दूसरी पोस्ट पर है। इसे यहाँ इस्तेमाल करने के लिए फ़ोटो फिर से जोड़ें।';
+
+  @override
+  String get fileScanPending =>
+      'हम अभी इस फ़ाइल की मैलवेयर जाँच कर रहे हैं। थोड़ी देर में फिर से आज़माएँ।';
+
+  @override
+  String get fileInfected =>
+      'इस फ़ाइल को रोक दिया गया है क्योंकि इसमें मैलवेयर है। इसे हटाएँ और कोई दूसरी फ़ाइल अपलोड करें।';
+
+  @override
+  String get fileScanFailed =>
+      'हम इस फ़ाइल की मैलवेयर जाँच नहीं कर पाए। इसे हटाएँ और फिर से अपलोड करें।';
+
+  @override
+  String get postImageChecking => 'मैलवेयर की जाँच हो रही है…';
+
+  @override
+  String postImagesWithheldRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चित्र मॉडरेटरों ने हटाए हैं।',
+      one: '1 चित्र मॉडरेटरों ने हटाया है।',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get postPollAllowMultiple => 'लोग एक से ज़्यादा चुन सकते हैं';
@@ -19036,7 +21080,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get helpGuideImportsFailedB5 =>
-      'PDF स्टेटमेंट: आज PDF नहीं पढ़े जा सकते। इसके बदले CSV, XLSX, OFX या QFX डाउनलोड करें।';
+      'PDF स्टेटमेंट: नेट बैंकिंग की टेक्स्ट वाली PDF वैसे ही पढ़ी जाती हैं, बिना AI के। स्कैन की गई या पासवर्ड वाली PDF नहीं पढ़ी जा सकतीं; इसके बदले CSV, XLSX, OFX या QFX डाउनलोड करें।';
 
   @override
   String get helpGuideImportsRowsTitle => 'अगर कुछ पंक्तियाँ असफल हों';
@@ -19296,7 +21340,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get helpGuideTroubleshootingNotificationsB3 =>
-      'ब्राउज़र सूचनाओं के लिए ब्राउज़र की अनुमति चाहिए, और सर्वर को इनका समर्थन करना चाहिए; अगर विकल्प नहीं दिखता, तो ये अभी उपलब्ध नहीं हैं। फ़ोन ऐप में अभी पुश सूचनाएँ नहीं आतीं: इसके बदले सूचना केंद्र खोलें।';
+      'ब्राउज़र और फ़ोन सूचनाओं के लिए डिवाइस की अनुमति चाहिए, और सर्वर को इनका समर्थन करना चाहिए; अगर विकल्प नहीं दिखता, तो ये अभी उपलब्ध नहीं हैं। फ़ोन ऐप में इन्हें सेटिंग → सूचनाएँ में चालू करें; अगर वहाँ लिखा हो कि ये इस बिल्ड में सेट नहीं हैं, तो इसके बदले सूचना केंद्र खोलें।';
 
   @override
   String get helpGuideTroubleshootingNotificationsB4 =>
@@ -19350,4 +21394,22838 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$amount · $share · $_temp0';
   }
+
+  @override
+  String get contactsTitle => 'अपने संपर्कों से दोस्त ढूँढें';
+
+  @override
+  String get contactsIntro =>
+      'देखें कि आपकी पता-पुस्तिका के कौन लोग Montra पर हैं और ढूँढे जाने के लिए सहमत हैं। आपके संपर्क कभी इस फ़ोन से बाहर नहीं जाते।';
+
+  @override
+  String get contactsHow => 'यह कैसे काम करता है';
+
+  @override
+  String get contactsHowHashed =>
+      'हर ईमेल पता और फ़ोन नंबर इस फ़ोन पर एक फ़िंगरप्रिंट (SHA-256 हैश) में बदला जाता है। केवल फ़िंगरप्रिंट भेजे जाते हैं, कभी नाम, पते या नंबर नहीं।';
+
+  @override
+  String get contactsHowStored =>
+      'Montra केवल आपके सत्यापित ईमेल और आपके दर्ज किए फ़ोन नंबर का एक कुंजीबद्ध फ़िंगरप्रिंट रखता है, ताकि जिनके पास ये हों वे आपको ढूँढ सकें। आपके भेजे फ़िंगरप्रिंट मिलाकर मिटा दिए जाते हैं; संपर्क सूची अपलोड या सुरक्षित नहीं की जाती, और केवल यह दर्ज होता है कि आपने कितने भेजे और कितने मिले।';
+
+  @override
+  String get contactsHowTwoSided =>
+      'मिलान दोनों तरफ़ से और केवल उन लोगों के बीच होता है जिन्होंने इसे चालू किया: आप केवल सहमत लोगों को ढूँढते हैं, और केवल वे आपको ढूँढ सकते हैं।';
+
+  @override
+  String get contactsHowWithdraw =>
+      'इसे कभी भी यहाँ या गोपनीयता और डेटा में बंद करें। आपके फ़िंगरप्रिंट तुरंत हटा दिए जाते हैं और दोनों दिशाओं में मिलान रुक जाता है।';
+
+  @override
+  String get contactsConsentLabel => 'संपर्कों से खोज चालू करें';
+
+  @override
+  String get contactsConsentOnBody =>
+      'आपके सत्यापित ईमेल और फ़ोन नंबर को हैश किया जाता है ताकि जिनके पास ये हों वे आपको ढूँढ सकें, और आप भी इसी तरह अपने संपर्क खोज सकें। आपकी पता-पुस्तिका से कुछ भी अपलोड या सुरक्षित नहीं किया जाता।';
+
+  @override
+  String get contactsConsentOffBody =>
+      'बंद। संपर्कों से आपको नहीं ढूँढा जा सकता, और आप अपने संपर्क नहीं खोज सकते।';
+
+  @override
+  String get contactsTurnedOn =>
+      'संपर्कों से खोज चालू है। जिनके पास आपका ईमेल या फ़ोन नंबर है और जिन्होंने इसे चालू किया है, वे अब आपको ढूँढ सकते हैं।';
+
+  @override
+  String get contactsTurnedOff =>
+      'संपर्कों से खोज बंद है। आपके फ़िंगरप्रिंट हटा दिए गए।';
+
+  @override
+  String get contactsUnavailable =>
+      'इस Montra सर्वर पर संपर्कों से खोज उपलब्ध नहीं है। यूज़रनेम से ढूँढा जाना अभी भी काम करता है।';
+
+  @override
+  String get contactsPhoneTitle => 'आपका फ़ोन नंबर';
+
+  @override
+  String get contactsPhoneOptional =>
+      'वैकल्पिक। इसे जोड़ें ताकि जिनके पास आपका नंबर है वे आपको ढूँढ सकें। Montra इसे सत्यापित नहीं करता और किसी को नहीं दिखाता; केवल इसका फ़िंगरप्रिंट उपयोग होता है।';
+
+  @override
+  String get contactsPhoneLabel => 'फ़ोन नंबर';
+
+  @override
+  String get contactsPhoneHelp =>
+      'देश कोड के साथ, जैसे +91 98765 43210। बिना कोड के, आपके खाते का देश माना जाता है।';
+
+  @override
+  String get contactsPhoneSave => 'नंबर सहेजें';
+
+  @override
+  String get contactsPhoneRemove => 'नंबर हटाएँ';
+
+  @override
+  String get contactsPhoneSaved => 'फ़ोन नंबर सहेजा गया';
+
+  @override
+  String get contactsPhoneRemoved => 'फ़ोन नंबर हटाया गया';
+
+  @override
+  String get contactsPhoneInvalid =>
+      'देश कोड के साथ फ़ोन नंबर लिखें (+91 98765 43210), या 10 अंकों का भारतीय मोबाइल नंबर।';
+
+  @override
+  String contactsFindableBy(String kinds) {
+    return 'लोग आपको इनसे ढूँढ सकते हैं: $kinds।';
+  }
+
+  @override
+  String get contactsFindableByNone => 'अभी कोई आपको संपर्क से नहीं ढूँढ सकता।';
+
+  @override
+  String get contactsKindEmail => 'ईमेल';
+
+  @override
+  String get contactsKindPhone => 'फ़ोन नंबर';
+
+  @override
+  String get contactsPermissionNote =>
+      'ढूँढें पर टैप करने से आपके संपर्कों तक केवल-पढ़ने की पहुँच माँगी जाती है। ईमेल और नंबर मेमोरी में पढ़े जाते हैं, यहाँ हैश होते हैं और मिलाए जाते हैं; सूची खुद कभी अपलोड या सुरक्षित नहीं की जाती।';
+
+  @override
+  String get contactsFind => 'संपर्कों से दोस्त ढूँढें';
+
+  @override
+  String get contactsNeedConsent =>
+      'अपने संपर्क खोजने के लिए ऊपर संपर्कों से खोज चालू करें।';
+
+  @override
+  String contactsRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आज आप इसे $count बार और चला सकते हैं।',
+      one: 'आज आप इसे 1 बार और चला सकते हैं।',
+      zero: 'आज कोई खोज बाक़ी नहीं।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsPermissionDenied => 'संपर्कों की अनुमति नहीं दी गई';
+
+  @override
+  String get contactsPermissionDeniedBody =>
+      'इसके बिना Montra आपकी पता-पुस्तिका नहीं पढ़ सकता, इसलिए कुछ भी नहीं भेजा गया। आप अभी भी लोगों को उनके पूरे यूज़रनेम से ढूँढ सकते हैं, या सिस्टम सेटिंग में पहुँच दें और फिर कोशिश करें।';
+
+  @override
+  String get contactsOpenSettings => 'सेटिंग खोलें';
+
+  @override
+  String get contactsEmpty =>
+      'आपकी पता-पुस्तिका में कोई ऐसा ईमेल पता या फ़ोन नंबर नहीं है जिसे पढ़ा जा सके; कुछ भी नहीं भेजा गया।';
+
+  @override
+  String contactsCompared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़िंगरप्रिंट मिलाए गए।',
+      one: '1 फ़िंगरप्रिंट मिलाया गया।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count प्रविष्टियाँ पढ़ी नहीं जा सकीं और छोड़ दी गईं।',
+      one: '1 प्रविष्टि पढ़ी नहीं जा सकी और छोड़ दी गई।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsCapped(int max) {
+    return 'केवल पहले $max संपर्क मिलाए गए।';
+  }
+
+  @override
+  String get contactsMatchedByEmail => 'ईमेल से मिला';
+
+  @override
+  String get contactsMatchedByPhone => 'फ़ोन नंबर से मिला';
+
+  @override
+  String get contactsNone =>
+      'आपका कोई संपर्क संपर्कों से खोज चालू करके Montra पर नहीं है।';
+
+  @override
+  String get contactsNoneBody =>
+      'लोग यहाँ तभी दिखते हैं जब उन्होंने भी संपर्कों से खोज चालू की हो। आप उन्हें यूज़रनेम से अभी भी ढूँढ सकते हैं, या अपना साझा कर सकते हैं।';
+
+  @override
+  String get contactsError => 'आपके संपर्क खोजे नहीं जा सके';
+
+  @override
+  String get contactsRateLimited =>
+      'आपने आज की 5 खोजें इस्तेमाल कर ली हैं। कल फिर कोशिश करें।';
+
+  @override
+  String get contactsConsentRequired =>
+      'आपके खाते के लिए संपर्कों से खोज बंद है। पहले इसे चालू करें।';
+
+  @override
+  String get contactsNotTold =>
+      'जब तक आप अनुरोध न भेजें, किसी को नहीं बताया जाता कि वह मिला।';
+
+  @override
+  String get passkeysTitle => 'पासकी';
+
+  @override
+  String get passkeysSubtitle =>
+      'वेब पर चेहरे, फ़िंगरप्रिंट या डिवाइस PIN से साइन इन करें';
+
+  @override
+  String get passkeysIntro =>
+      'पासकी फ़िश नहीं की जा सकती और दो-चरणीय सत्यापन के रूप में गिनी जाती है। इन्हें किसी भरोसेमंद डिवाइस पर Montra वेब पोर्टल से जोड़ें; यहाँ आप इनका नाम बदल सकते हैं या हटा सकते हैं।';
+
+  @override
+  String get passkeysEmpty => 'आपने अभी तक कोई पासकी नहीं जोड़ी है।';
+
+  @override
+  String get passkeySynced => 'आपके डिवाइसों में सिंक होती है';
+
+  @override
+  String get passkeyDeviceBound => 'केवल यह डिवाइस';
+
+  @override
+  String passkeyAdded(String when) {
+    return '$when जोड़ी गई';
+  }
+
+  @override
+  String passkeyLastUsed(String when) {
+    return 'आख़िरी बार $when इस्तेमाल हुई';
+  }
+
+  @override
+  String get passkeyNeverUsed => 'अभी तक इस्तेमाल नहीं हुई';
+
+  @override
+  String get passkeyRename => 'नाम बदलें';
+
+  @override
+  String get passkeyRemove => 'हटाएँ';
+
+  @override
+  String get passkeyRenameTitle => 'पासकी का नाम बदलें';
+
+  @override
+  String get passkeyNameLabel => 'नाम';
+
+  @override
+  String get passkeyNameHelp =>
+      'कुछ ऐसा जो आप पहचान लें, जैसे “काम का लैपटॉप” या “फ़ोन”।';
+
+  @override
+  String get passkeyNameRequired => 'पासकी को एक नाम दें।';
+
+  @override
+  String get passkeyRenamed => 'पासकी का नाम बदल दिया गया।';
+
+  @override
+  String get passkeyRemoveConfirmTitle => 'यह पासकी हटाएँ?';
+
+  @override
+  String passkeyRemoveConfirmBody(String name) {
+    return '“$name” से अब साइन इन नहीं हो पाएगा। इसे अपने डिवाइस के पासवर्ड मैनेजर से भी हटा दें।';
+  }
+
+  @override
+  String get passkeyRemoveConfirm => 'पासकी हटाएँ';
+
+  @override
+  String get passkeyRemoved => 'पासकी हटा दी गई।';
+
+  @override
+  String get passkeyAlreadyRemoved => 'वह पासकी पहले ही हटा दी गई थी।';
+
+  @override
+  String get passkeyRemoveLast =>
+      'इस खाते में साइन इन करने का यह पासकी ही एकमात्र तरीका है। पहले पासवर्ड सेट करें।';
+
+  @override
+  String get linkedAccountsTitle => 'जुड़े खाते';
+
+  @override
+  String get linkedAccountsSubtitle =>
+      'अपने Google खाते से Montra में साइन इन करें';
+
+  @override
+  String get linkedGoogle => 'Google';
+
+  @override
+  String get linkedConnected => 'जुड़ा है';
+
+  @override
+  String get linkedNotConnected => 'जुड़ा नहीं है';
+
+  @override
+  String linkedConnectedAs(String email) {
+    return '$email के रूप में जुड़ा है';
+  }
+
+  @override
+  String get linkedConnect => 'Google जोड़ें';
+
+  @override
+  String get linkedDisconnect => 'हटाएँ';
+
+  @override
+  String get linkedDisconnectConfirmTitle => 'Google हटाएँ?';
+
+  @override
+  String get linkedDisconnectConfirmBody =>
+      'आप Google से साइन इन नहीं कर पाएँगे। आपका पासवर्ड और पासकी काम करती रहेंगी।';
+
+  @override
+  String get linkedDisconnected => 'Google हटा दिया गया।';
+
+  @override
+  String get linkedLastMethod =>
+      'इस खाते में साइन इन करने का Google ही एकमात्र तरीका है। पहले पासवर्ड सेट करें या पासकी जोड़ें।';
+
+  @override
+  String get linkedNoPassword =>
+      'आपके खाते में अभी कोई पासवर्ड नहीं है। सेट करने के लिए साइन-इन स्क्रीन पर “पासवर्ड भूल गए” का उपयोग करें।';
+
+  @override
+  String get googleUnavailable => 'Google साइन-इन अभी उपलब्ध नहीं है।';
+
+  @override
+  String get googleContinue => 'Google से जारी रखें';
+
+  @override
+  String get googleAgreeFirst =>
+      'Google से जारी रखने के लिए शर्तें स्वीकार करें और अपनी उम्र की पुष्टि करें।';
+
+  @override
+  String get googleBrowserFailed =>
+      'हम आपका ब्राउज़र नहीं खोल सके। फिर से प्रयास करें।';
+
+  @override
+  String get googleWaitingTitle => 'अपने ब्राउज़र में पूरा करें';
+
+  @override
+  String get googleWaitingBody =>
+      'ब्राउज़र में अपना Google खाता चुनें। अगर Montra अपने आप फिर नहीं खुलता, तो उस पेज का लिंक पेस्ट करें जो ऐप में पूरा करने को कहता है।';
+
+  @override
+  String get googlePasteLinkLabel => 'ब्राउज़र से लिंक';
+
+  @override
+  String get googleLinkInvalid => 'यह Montra का Google साइन-इन लिंक नहीं है।';
+
+  @override
+  String get googleLinkStale =>
+      'यह लिंक किसी दूसरे प्रयास का है। फिर से शुरू करें।';
+
+  @override
+  String get googleCallbackTitle => 'साइन-इन पूरा हो रहा है';
+
+  @override
+  String get googleCallbackPending => 'Google से जाँच हो रही है…';
+
+  @override
+  String get googleLinkRequiredTitle => 'आपका Montra खाता पहले से है';
+
+  @override
+  String googleLinkRequiredBody(String email) {
+    return '$email के लिए खाता पहले से मौजूद है। एक बार अपने पासवर्ड से साइन इन करें, फिर प्रोफ़ाइल → सुरक्षा से Google जोड़ें।';
+  }
+
+  @override
+  String get googleRegistrationRequiredTitle =>
+      'इस Google ईमेल का अभी कोई खाता नहीं है';
+
+  @override
+  String get googleRegistrationRequiredBody =>
+      'साइन-अप स्क्रीन से Google के साथ अपना Montra खाता बनाएँ।';
+
+  @override
+  String get googleLinkedNotice => 'Google आपके खाते से जुड़ गया है।';
+
+  @override
+  String get googleExpired =>
+      'यह Google साइन-इन प्रयास समाप्त हो गया है या पहले ही इस्तेमाल हो चुका है। फिर से शुरू करें।';
+
+  @override
+  String get googleRejected =>
+      'Google ने इस साइन-इन की पुष्टि नहीं की। फिर से शुरू करें।';
+
+  @override
+  String get googleUnverified =>
+      'अपने Google खाते का ईमेल पता सत्यापित करें, या किसी और तरीके से साइन इन करें।';
+
+  @override
+  String get googleNoFlow =>
+      'यह लिंक इस डिवाइस पर शुरू किए गए साइन-इन का नहीं है। साइन-इन स्क्रीन से फिर शुरू करें।';
+
+  @override
+  String get googleFinishedElsewhere =>
+      'यह साइन-इन ब्राउज़र में शुरू हुआ था। इसे वहीं पूरा करें।';
+
+  @override
+  String get goToSignUpButton => 'साइन अप पर जाएँ';
+
+  @override
+  String get cashCounterTotal => 'कुल गिनती';
+
+  @override
+  String get cashCounterEmpty =>
+      'अभी कोई मूल्यवर्ग नहीं। अपने पास के नोट और सिक्के जोड़ें।';
+
+  @override
+  String get cashCounterNote => 'नोट';
+
+  @override
+  String get cashCounterCoin => 'सिक्का';
+
+  @override
+  String cashCounterNoteName(String value) {
+    return '$value का नोट';
+  }
+
+  @override
+  String cashCounterCoinName(String value) {
+    return '$value का सिक्का';
+  }
+
+  @override
+  String cashCounterLess(String name) {
+    return 'एक $name कम';
+  }
+
+  @override
+  String cashCounterMore(String name) {
+    return 'एक $name और';
+  }
+
+  @override
+  String cashCounterQuantity(String name) {
+    return 'कितने $name';
+  }
+
+  @override
+  String get cashCounterSubtotal => 'उप-योग';
+
+  @override
+  String get cashCounterAddKind => 'नोट या सिक्का';
+
+  @override
+  String get cashCounterAddValue => 'मूल्यवर्ग जोड़ें';
+
+  @override
+  String get cashCounterAdd => 'जोड़ें';
+
+  @override
+  String get cashCounterAdded => 'मूल्यवर्ग जोड़ा गया।';
+
+  @override
+  String get cashCounterAddInvalid => 'नोट या सिक्के पर छपा मूल्य लिखें।';
+
+  @override
+  String get cashCounterAddDuplicate => 'यह मूल्यवर्ग काउंटर पर पहले से है।';
+
+  @override
+  String cashDrawerTitle(String name) {
+    return 'कैश ड्रॉअर: $name';
+  }
+
+  @override
+  String get cashDrawerDescription =>
+      'नोट और सिक्कों से अपनी नकदी गिनें, अंतर ईमानदारी से ठीक करें और उसे लिफ़ाफ़ों में बाँटें।';
+
+  @override
+  String cashDrawerBack(String name) {
+    return '$name पर वापस';
+  }
+
+  @override
+  String cashDrawerBackToDrawer(String name) {
+    return '$name के ड्रॉअर पर वापस';
+  }
+
+  @override
+  String get cashDrawerLoading => 'ड्रॉअर लोड हो रहा है…';
+
+  @override
+  String get cashDrawerError => 'हम यह ड्रॉअर लोड नहीं कर सके';
+
+  @override
+  String get cashDrawerNotFound => 'खाता नहीं मिला';
+
+  @override
+  String get cashDrawerNotFoundBody =>
+      'हो सकता है इसे हटा दिया गया हो, या लिंक गलत हो।';
+
+  @override
+  String get cashDrawerToAccounts => 'सभी खाते';
+
+  @override
+  String get cashDrawerNotCash => 'कैश ड्रॉअर नकद खातों के लिए है';
+
+  @override
+  String get cashDrawerNotCashBody =>
+      'नोट और सिक्के गिनना केवल नकद प्रकार के खातों पर होता है।';
+
+  @override
+  String get cashDrawerToAccount => 'खाते पर वापस';
+
+  @override
+  String get cashDrawerInactive => 'यह खाता संग्रहीत या बंद है';
+
+  @override
+  String get cashDrawerInactiveBody =>
+      'नकदी गिनने या लिफ़ाफ़े बदलने के लिए इसे बहाल करें।';
+
+  @override
+  String get cashDrawerCountCash => 'नकदी गिनें';
+
+  @override
+  String get cashDrawerAccountAction => 'कैश ड्रॉअर';
+
+  @override
+  String cashDrawerAccountLastCounted(String date) {
+    return 'आख़िरी गिनती $date';
+  }
+
+  @override
+  String get cashDrawerAccountNeverCounted => 'अभी गिना नहीं गया';
+
+  @override
+  String get cashDrawerSummaryTitle => 'ड्रॉअर';
+
+  @override
+  String get cashDrawerSummaryBalance => 'ट्रैक किया गया बैलेंस';
+
+  @override
+  String get cashDrawerSummaryLastCounted => 'आख़िरी गिनती';
+
+  @override
+  String get cashDrawerSummaryNever => 'कभी नहीं';
+
+  @override
+  String get cashDrawerSummaryLastDifference => 'आख़िरी गिनती का अंतर';
+
+  @override
+  String get cashDrawerStatusMatched => 'मेल खाया';
+
+  @override
+  String get cashDrawerStatusOpen => 'अंतर बाकी';
+
+  @override
+  String get cashDrawerStatusResolved => 'सुलझा';
+
+  @override
+  String get cashDrawerStatusLeft => 'जैसा है छोड़ा';
+
+  @override
+  String cashDrawerCountTitle(String name) {
+    return '$name गिनें';
+  }
+
+  @override
+  String cashDrawerCountTitleEnvelope(String name) {
+    return '$name लिफ़ाफ़ा गिनें';
+  }
+
+  @override
+  String get cashDrawerCountDescription =>
+      'हर नोट और सिक्के के लिए + और − दबाएँ, या संख्या लिखें। कुल साथ-साथ बदलता है।';
+
+  @override
+  String get cashDrawerCountWhat => 'आप क्या गिन रहे हैं?';
+
+  @override
+  String get cashDrawerCountWholeDrawer => 'पूरा ड्रॉअर';
+
+  @override
+  String cashDrawerCountCounterLabel(String name) {
+    return '$name गिनें';
+  }
+
+  @override
+  String get cashDrawerCountDone => 'हो गया';
+
+  @override
+  String get cashDrawerCountClear => 'फिर से शुरू करें';
+
+  @override
+  String get cashDrawerCountDenominationsError =>
+      'हम नोट और सिक्के लोड नहीं कर सके';
+
+  @override
+  String cashDrawerCountNoDefaults(String currency) {
+    return '$currency के लिए मानक नोट और सिक्के नहीं हैं';
+  }
+
+  @override
+  String get cashDrawerCountNoDefaultsBody =>
+      'नीचे अपने पास का हर नोट या सिक्का जोड़ें; हम अगली बार के लिए याद रखेंगे।';
+
+  @override
+  String get cashDrawerCountHiddenTitle => 'नोट और सिक्के दिखाएँ या छिपाएँ';
+
+  @override
+  String get cashDrawerCountHiddenHelp =>
+      'छिपे हुए सहेजे रहते हैं; जब चाहें फिर दिखाएँ।';
+
+  @override
+  String get cashDrawerCountCustom => 'आपके जोड़े हुए';
+
+  @override
+  String cashDrawerResultTitle(String name) {
+    return '$name की गिनती';
+  }
+
+  @override
+  String get cashDrawerResultMatchedTitle => 'गिना गया, मेल खाता है।';
+
+  @override
+  String get cashDrawerResultMatchedBody =>
+      'आपकी नकदी Montra के हिसाब से मेल खाती है। गिनती सहेज ली गई।';
+
+  @override
+  String get cashDrawerResultDifferenceAnnounce =>
+      'गिना गया। एक अंतर सुलझाना है।';
+
+  @override
+  String cashDrawerResultLess(String amount) {
+    return 'Montra की अपेक्षा से $amount कम।';
+  }
+
+  @override
+  String get cashDrawerResultLessBody =>
+      'जो दर्ज करना भूल गए वह जोड़ें, बाकी को अस्पष्ट दर्ज करें, या जैसा है छोड़ दें।';
+
+  @override
+  String cashDrawerResultMore(String amount) {
+    return 'Montra की अपेक्षा से $amount ज़्यादा।';
+  }
+
+  @override
+  String get cashDrawerResultMoreBody =>
+      'भूली हुई आय जोड़ें (रिफ़ंड, मिला पैसा या भूली ATM निकासी), बाकी को अस्पष्ट दर्ज करें, या जैसा है छोड़ दें।';
+
+  @override
+  String get cashDrawerResultResolvedTitle => 'सुलझ गया';
+
+  @override
+  String get cashDrawerResultResolvedBody =>
+      'ट्रैक किया गया बैलेंस अब आपकी गिनती के बराबर है।';
+
+  @override
+  String get cashDrawerResultLeftTitle => 'जैसा है छोड़ा';
+
+  @override
+  String get cashDrawerResultLeftBody =>
+      'गिनती खुले अंतर के साथ सहेजी गई। और कुछ नहीं बदला।';
+
+  @override
+  String get cashDrawerResultCounted => 'गिना गया';
+
+  @override
+  String get cashDrawerResultExpected => 'Montra की अपेक्षा';
+
+  @override
+  String cashDrawerResultExpectedEnvelope(String name) {
+    return '$name लिफ़ाफ़े में था';
+  }
+
+  @override
+  String get cashDrawerResultDifference => 'अंतर';
+
+  @override
+  String get cashDrawerResultToDrawer => 'ड्रॉअर पर वापस';
+
+  @override
+  String get cashDrawerResultCountAgain => 'फिर से गिनें';
+
+  @override
+  String get cashDrawerResolveTitle => 'अंतर सुलझाएँ';
+
+  @override
+  String get cashDrawerResolveDescription =>
+      'आइटम गिनती वाले दिन की तारीख़ के होते हैं, जब तक आप उससे पहले का दिन न चुनें।';
+
+  @override
+  String get cashDrawerResolveRemaining => 'अभी भी अस्पष्ट';
+
+  @override
+  String get cashDrawerResolveExplained => 'आपके आइटम पूरा अंतर समझाते हैं।';
+
+  @override
+  String get cashDrawerResolveForgottenExpenses => 'भूले हुए ख़र्च';
+
+  @override
+  String get cashDrawerResolveForgottenIncome => 'भूली हुई आय';
+
+  @override
+  String get cashDrawerResolveNoExpenses =>
+      'हर भूला ख़र्च जोड़ें: चाय, टिप, ऑटो की सवारी।';
+
+  @override
+  String get cashDrawerResolveNoIncome =>
+      'जो पैसा मिला पर दर्ज नहीं किया, उसे जोड़ें।';
+
+  @override
+  String get cashDrawerResolveAddExpense => 'भूला ख़र्च जोड़ें';
+
+  @override
+  String get cashDrawerResolveAddIncome => 'भूली आय जोड़ें';
+
+  @override
+  String cashDrawerResolveItemLegend(int n) {
+    return 'आइटम $n';
+  }
+
+  @override
+  String get cashDrawerResolveAmount => 'राशि';
+
+  @override
+  String get cashDrawerResolveAmountInvalid => 'शून्य से बड़ी राशि लिखें।';
+
+  @override
+  String get cashDrawerResolveCategory => 'श्रेणी';
+
+  @override
+  String get cashDrawerResolveNoCategory => 'कोई श्रेणी नहीं';
+
+  @override
+  String get cashDrawerResolveNote => 'नोट';
+
+  @override
+  String get cashDrawerResolveDate => 'तारीख़';
+
+  @override
+  String cashDrawerResolveRemoveItem(int n) {
+    return 'आइटम $n हटाएँ';
+  }
+
+  @override
+  String get cashDrawerResolveSave => 'सहेजें';
+
+  @override
+  String cashDrawerResolveUnexplained(String amount) {
+    return 'सहेजें और $amount अस्पष्ट दर्ज करें';
+  }
+
+  @override
+  String get cashDrawerResolveLeave => 'जैसा है छोड़ें';
+
+  @override
+  String get cashDrawerResolveUnexplainedHelp =>
+      'अस्पष्ट नकदी बैलेंस समायोजन के रूप में दर्ज होती है। एनालिटिक्स में यह अपनी अलग पंक्ति में दिखती है, किसी श्रेणी के अंदर नहीं।';
+
+  @override
+  String get cashDrawerEnvelopesTitle => 'लिफ़ाफ़े';
+
+  @override
+  String get cashDrawerEnvelopesDescription =>
+      'इस नकदी को लिफ़ाफ़ों में बाँटें। \"बिना बँटा\" के साथ ये हमेशा बैलेंस के बराबर होते हैं।';
+
+  @override
+  String get cashDrawerEnvelopesEmpty =>
+      'अभी कोई लिफ़ाफ़ा नहीं। किराया, राशन या स्कूल फ़ीस के लिए एक जोड़ें।';
+
+  @override
+  String get cashDrawerEnvelopesError => 'हम लिफ़ाफ़े लोड नहीं कर सके';
+
+  @override
+  String get cashDrawerEnvelopesUnassigned => 'बिना बँटा';
+
+  @override
+  String get cashDrawerEnvelopesSumNote => 'लिफ़ाफ़े और बिना बँटा मिलकर';
+
+  @override
+  String get cashDrawerEnvelopesTargetOf => 'मासिक लक्ष्य';
+
+  @override
+  String cashDrawerEnvelopesLinkedTo(String name) {
+    return '$name के ख़र्च इससे';
+  }
+
+  @override
+  String get cashDrawerEnvelopesNegative =>
+      'शून्य से नीचे: किसी और लिफ़ाफ़े से पैसा लाएँ।';
+
+  @override
+  String get cashDrawerEnvelopesAdd => 'लिफ़ाफ़ा जोड़ें';
+
+  @override
+  String get cashDrawerEnvelopesFill => 'लिफ़ाफ़े भरें';
+
+  @override
+  String get cashDrawerEnvelopesMove => 'पैसा खिसकाएँ';
+
+  @override
+  String cashDrawerEnvelopesCount(String name) {
+    return '$name गिनें';
+  }
+
+  @override
+  String cashDrawerEnvelopesEdit(String name) {
+    return '$name बदलें';
+  }
+
+  @override
+  String cashDrawerEnvelopesArchive(String name) {
+    return '$name संग्रहीत करें';
+  }
+
+  @override
+  String cashDrawerEnvelopesArchiveTitle(String name) {
+    return '$name संग्रहीत करें?';
+  }
+
+  @override
+  String get cashDrawerEnvelopesArchiveBody =>
+      'इसमें जो है वह \"बिना बँटा\" में लौट जाएगा। इसका इतिहास रहेगा।';
+
+  @override
+  String get cashDrawerEnvelopesArchiveConfirm => 'संग्रहीत करें';
+
+  @override
+  String get cashDrawerEnvelopesArchived => 'लिफ़ाफ़ा संग्रहीत हुआ।';
+
+  @override
+  String get cashDrawerEnvelopesAddTitle => 'लिफ़ाफ़ा जोड़ें';
+
+  @override
+  String get cashDrawerEnvelopesEditTitle => 'लिफ़ाफ़ा बदलें';
+
+  @override
+  String get cashDrawerEnvelopesFormHelp =>
+      'लिफ़ाफ़े नकदी को व्यवस्थित करते हैं। ये बैलेंस या श्रेणियाँ कभी नहीं बदलते।';
+
+  @override
+  String get cashDrawerEnvelopesName => 'नाम';
+
+  @override
+  String get cashDrawerEnvelopesNameRequired => 'नाम लिखें।';
+
+  @override
+  String get cashDrawerEnvelopesColor => 'रंग';
+
+  @override
+  String cashDrawerEnvelopesColorN(int n) {
+    return 'रंग $n';
+  }
+
+  @override
+  String get cashDrawerEnvelopesTarget => 'मासिक लक्ष्य';
+
+  @override
+  String get cashDrawerEnvelopesTargetInvalid =>
+      'शून्य से बड़ी राशि लिखें, या ख़ाली छोड़ें।';
+
+  @override
+  String get cashDrawerEnvelopesCategory => 'श्रेणी';
+
+  @override
+  String get cashDrawerEnvelopesCategoryHelp =>
+      'इस श्रेणी के नकद ख़र्च डिफ़ॉल्ट रूप से इसी लिफ़ाफ़े से होते हैं।';
+
+  @override
+  String get cashDrawerEnvelopesNoCategory => 'कोई नहीं';
+
+  @override
+  String get cashDrawerEnvelopesReset => 'हर महीने रीसेट करें';
+
+  @override
+  String get cashDrawerEnvelopesLeftover => 'रीसेट पर बचा हुआ';
+
+  @override
+  String get cashDrawerEnvelopesLeftoverKeep =>
+      'रहता है, और लक्ष्य ऊपर से जुड़ता है';
+
+  @override
+  String get cashDrawerEnvelopesLeftoverReturn =>
+      '\"बिना बँटा\" में लौटता है, फिर लिफ़ाफ़ा लक्ष्य तक भरता है';
+
+  @override
+  String get cashDrawerEnvelopesSave => 'लिफ़ाफ़ा सहेजें';
+
+  @override
+  String get cashDrawerEnvelopesSaved => 'लिफ़ाफ़ा सहेजा गया।';
+
+  @override
+  String get cashDrawerSplitTitle => 'लिफ़ाफ़े भरें';
+
+  @override
+  String get cashDrawerSplitDescription =>
+      'हर लिफ़ाफ़े में कितना है, तय करें। बाकी \"बिना बँटा\" में रहता है। ये लेन-देन नहीं, केवल बदलाव हैं।';
+
+  @override
+  String get cashDrawerSplitBalance => 'बाँटने के लिए बैलेंस:';
+
+  @override
+  String get cashDrawerSplitUnassigned => 'इसके बाद बिना बँटा';
+
+  @override
+  String get cashDrawerSplitOverBudget =>
+      'लिफ़ाफ़ों में बैलेंस से ज़्यादा है। किसी एक को कम करें।';
+
+  @override
+  String get cashDrawerSplitAmountInvalid => 'शून्य या धनात्मक राशि लिखें।';
+
+  @override
+  String get cashDrawerSplitSave => 'बँटवारा सहेजें';
+
+  @override
+  String get cashDrawerSplitSaved => 'लिफ़ाफ़े भर गए।';
+
+  @override
+  String get cashDrawerMoveTitle => 'लिफ़ाफ़ों के बीच पैसा खिसकाएँ';
+
+  @override
+  String get cashDrawerMoveDescription =>
+      'यह लेन-देन नहीं है: बैलेंस नहीं बदलता।';
+
+  @override
+  String get cashDrawerMoveFrom => 'से';
+
+  @override
+  String get cashDrawerMoveTo => 'में';
+
+  @override
+  String get cashDrawerMoveAmount => 'राशि';
+
+  @override
+  String get cashDrawerMoveAmountInvalid => 'शून्य से बड़ी राशि लिखें।';
+
+  @override
+  String get cashDrawerMoveSame => 'दो अलग लिफ़ाफ़े चुनें।';
+
+  @override
+  String get cashDrawerMoveSave => 'खिसकाएँ';
+
+  @override
+  String get cashDrawerMoveSaved => 'पैसा खिसकाया गया।';
+
+  @override
+  String get cashDrawerExpenseOpen => 'नकद ख़र्च जोड़ें';
+
+  @override
+  String get cashDrawerExpenseTitle => 'नकद ख़र्च जोड़ें';
+
+  @override
+  String get cashDrawerExpenseDescription =>
+      'चुनें कि यह किस लिफ़ाफ़े से दिया गया।';
+
+  @override
+  String get cashDrawerExpenseAmount => 'राशि';
+
+  @override
+  String get cashDrawerExpenseAmountInvalid => 'शून्य से बड़ी राशि लिखें।';
+
+  @override
+  String get cashDrawerExpenseCategory => 'श्रेणी';
+
+  @override
+  String get cashDrawerExpenseEnvelope => 'किससे दिया';
+
+  @override
+  String cashDrawerExpenseDefaultLinked(String name) {
+    return 'डिफ़ॉल्ट: $name';
+  }
+
+  @override
+  String get cashDrawerExpenseDefaultUnassigned => 'डिफ़ॉल्ट: बिना बँटा';
+
+  @override
+  String get cashDrawerExpenseNote => 'नोट';
+
+  @override
+  String get cashDrawerExpenseDate => 'तारीख़';
+
+  @override
+  String get cashDrawerExpenseSave => 'ख़र्च सहेजें';
+
+  @override
+  String cashDrawerExpenseSaved(String name, String balance) {
+    return 'सहेजा गया। $name में अब $balance है।';
+  }
+
+  @override
+  String get cashDrawerExpenseWarningTitle =>
+      'यह लिफ़ाफ़ा शून्य से नीचे चला जाएगा';
+
+  @override
+  String cashDrawerExpenseWarningBody(String available, String shortfall) {
+    return 'इसमें $available है; $shortfall कम है।';
+  }
+
+  @override
+  String get cashDrawerExpenseCoverFrom => 'कम राशि यहाँ से लें';
+
+  @override
+  String get cashDrawerExpenseCover => 'लें और सहेजें';
+
+  @override
+  String get cashDrawerExpenseAllowNegative => 'फिर भी सहेजें (शून्य से नीचे)';
+
+  @override
+  String get cashDrawerTransactionsTitle => 'हाल के नकद लेन-देन';
+
+  @override
+  String get cashDrawerTransactionsDescription =>
+      'लेन-देन किस लिफ़ाफ़े से हुआ, बदलें।';
+
+  @override
+  String get cashDrawerTransactionsEmpty => 'अभी कोई नकद लेन-देन नहीं।';
+
+  @override
+  String get cashDrawerTransactionsError => 'हम लेन-देन लोड नहीं कर सके';
+
+  @override
+  String cashDrawerTransactionsEnvelopeFor(String name) {
+    return '$name का लिफ़ाफ़ा';
+  }
+
+  @override
+  String get cashDrawerTransactionsMoved => 'लिफ़ाफ़ा बदला गया।';
+
+  @override
+  String get cashDrawerTransactionsTypeExpense => 'ख़र्च';
+
+  @override
+  String get cashDrawerTransactionsTypeIncome => 'आय';
+
+  @override
+  String get cashDrawerTransactionsTypeOther => 'लेन-देन';
+
+  @override
+  String get cashDrawerHistoryTitle => 'गिनती का इतिहास';
+
+  @override
+  String get cashDrawerHistoryEmpty => 'अभी कोई गिनती नहीं।';
+
+  @override
+  String get cashDrawerHistoryError => 'हम गिनती का इतिहास लोड नहीं कर सके';
+
+  @override
+  String get cashDrawerHistoryCounted => 'गिना';
+
+  @override
+  String get cashDrawerHistoryDifference => 'अंतर';
+
+  @override
+  String get cashDrawerHistoryChangedSince =>
+      'इस गिनती के बाद बैलेंस बदला (पिछली तारीख़ की प्रविष्टियाँ)।';
+
+  @override
+  String get cashDrawerHistoryMore => 'पुरानी गिनतियाँ दिखाएँ';
+
+  @override
+  String get cashDrawerLeakTitle => 'नकदी का रिसाव';
+
+  @override
+  String get cashDrawerLeakDescription =>
+      'आपकी गिनतियों से हर महीने की अस्पष्ट नकदी।';
+
+  @override
+  String get cashDrawerLeakError => 'हम नकदी का रिसाव लोड नहीं कर सके';
+
+  @override
+  String get cashDrawerLeakEmpty => 'अभी कोई आँकड़े नहीं।';
+
+  @override
+  String get cashDrawerLeakNone => 'पिछले छह महीनों में कोई अस्पष्ट नकदी नहीं।';
+
+  @override
+  String cashDrawerLeakSummary(String amount, String share) {
+    return 'पिछले छह महीनों में $amount अस्पष्ट: नकद ख़र्च का $share।';
+  }
+
+  @override
+  String get cashDrawerLeakMonth => 'महीना';
+
+  @override
+  String get cashDrawerLeakUnexplained => 'अस्पष्ट';
+
+  @override
+  String get cashDrawerLeakSpending => 'नकद ख़र्च';
+
+  @override
+  String get cashDrawerLeakShare => 'अस्पष्ट हिस्सा';
+
+  @override
+  String get cashDrawerAtmWithdrawAction => 'ATM से निकाले';
+
+  @override
+  String get cashDrawerAtmDepositAction => 'नकदी जमा की';
+
+  @override
+  String get cashDrawerAtmWithdrawTitle => 'ATM से निकाले';
+
+  @override
+  String get cashDrawerAtmWithdrawBody =>
+      'आपके बैंक से इस नकदी में ट्रांसफ़र के रूप में दर्ज। केवल ATM शुल्क ख़र्च गिना जाता है।';
+
+  @override
+  String get cashDrawerAtmDepositTitle => 'नकदी जमा की';
+
+  @override
+  String get cashDrawerAtmDepositBody =>
+      'इस नकदी से आपके बैंक में ट्रांसफ़र के रूप में दर्ज। यह ख़र्च नहीं है।';
+
+  @override
+  String get cashDrawerAtmFrom => 'किस खाते से';
+
+  @override
+  String get cashDrawerAtmTo => 'किस खाते में';
+
+  @override
+  String get cashDrawerAtmChooseBank => 'खाता चुनें';
+
+  @override
+  String get cashDrawerAtmBankRequired => 'खाता चुनें।';
+
+  @override
+  String cashDrawerAtmNoBanks(String currency) {
+    return 'आपका कोई और सक्रिय $currency खाता नहीं है।';
+  }
+
+  @override
+  String get cashDrawerAtmAmount => 'राशि';
+
+  @override
+  String get cashDrawerAtmAmountInvalid => 'शून्य से बड़ी राशि लिखें।';
+
+  @override
+  String get cashDrawerAtmFee => 'ATM शुल्क';
+
+  @override
+  String get cashDrawerAtmFeeHelp =>
+      'बैंक खाते से लिया जाता है और ख़र्च में गिना जाता है।';
+
+  @override
+  String get cashDrawerAtmDate => 'तारीख़';
+
+  @override
+  String get cashDrawerAtmNote => 'नोट';
+
+  @override
+  String get cashDrawerAtmSaveWithdraw => 'निकासी सहेजें';
+
+  @override
+  String get cashDrawerAtmSaveDeposit => 'जमा सहेजें';
+
+  @override
+  String get cashDrawerAtmWithdrawn => 'निकासी सहेजी गई।';
+
+  @override
+  String get cashDrawerAtmDeposited => 'जमा सहेजा गया।';
+
+  @override
+  String get cashDrawerReminderTitle => 'गिनती की याद';
+
+  @override
+  String get cashDrawerReminderDescription =>
+      'हम आपको गिनने की याद दिलाएँगे। याद-दिहानी में कभी राशि नहीं दिखती।';
+
+  @override
+  String get cashDrawerReminderFrequency => 'मुझे याद दिलाएँ';
+
+  @override
+  String get cashDrawerReminderOff => 'कभी नहीं';
+
+  @override
+  String get cashDrawerReminderWeekly => 'हर हफ़्ते';
+
+  @override
+  String get cashDrawerReminderBiweekly => 'हर दो हफ़्ते';
+
+  @override
+  String get cashDrawerReminderMonthly => 'हर महीने';
+
+  @override
+  String cashDrawerReminderNext(String date) {
+    return 'अगली याद-दिहानी $date';
+  }
+
+  @override
+  String get cashDrawerReminderSaved => 'याद-दिहानी सहेजी गई।';
+
+  @override
+  String get cashDrawerErrorsNotCashAccount =>
+      'कैश ड्रॉअर केवल नकद खातों पर काम करता है।';
+
+  @override
+  String get cashDrawerErrorsCountNotOpen =>
+      'इस गिनती में अब कोई खुला अंतर नहीं है। हमने इसे ताज़ा कर दिया है।';
+
+  @override
+  String get cashDrawerErrorsEnvelopeArchived => 'यह लिफ़ाफ़ा संग्रहीत है।';
+
+  @override
+  String get cashDrawerErrorsEnvelopeLimit =>
+      'एक ड्रॉअर में अधिकतम 30 लिफ़ाफ़े हो सकते हैं।';
+
+  @override
+  String get cashDrawerErrorsAtmCurrencyMismatch =>
+      'बैंक खाता और नकदी एक ही मुद्रा में होने चाहिए।';
+
+  @override
+  String get cashDrawerErrorsAccountInactive => 'यह खाता संग्रहीत या बंद है।';
+
+  @override
+  String get cashDrawerErrorsTransactionNotActive =>
+      'केवल पोस्ट या लंबित लेन-देन किसी लिफ़ाफ़े से होते हैं।';
+
+  @override
+  String cashDrawerErrorsEnvelopeSumMismatch(String total, String balance) {
+    return 'लिफ़ाफ़े और बिना बँटा मिलकर $total हैं, बैलेंस $balance नहीं।';
+  }
+
+  @override
+  String cashDrawerErrorsEnvelopeInsufficient(String available) {
+    return 'उस लिफ़ाफ़े में केवल $available है।';
+  }
+
+  @override
+  String cashDrawerErrorsEnvelopeWouldGoNegative(
+    String available,
+    String shortfall,
+  ) {
+    return 'लिफ़ाफ़े में $available है; $shortfall कम है।';
+  }
+
+  @override
+  String get cashDrawerErrorsEnvelopeBalanceChanged =>
+      'बाँटते समय बैलेंस बदल गया। हमने इसे फिर लोड किया है: दोबारा कोशिश करें।';
+
+  @override
+  String get cashDrawerErrorsEnvelopeNameTaken =>
+      'इस नाम का लिफ़ाफ़ा पहले से है।';
+
+  @override
+  String get cashDrawerErrorsEnvelopeCategoryTaken =>
+      'यह श्रेणी पहले से किसी और लिफ़ाफ़े से जुड़ी है।';
+
+  @override
+  String get cashDrawerErrorsChanged =>
+      'यह कहीं और बदल गया। हमने इसे फिर लोड किया है: दोबारा कोशिश करें।';
+
+  @override
+  String get cashDrawerErrorsNotFound =>
+      'यह नहीं मिला। हो सकता है इसे हटा दिया गया हो।';
+
+  @override
+  String get widgetCashDrawer => 'कैश ड्रॉअर';
+
+  @override
+  String get widgetCashDrawerHelp =>
+      'आपके नकद खाते: आख़िरी बार कब गिने गए और उनके लिफ़ाफ़े।';
+
+  @override
+  String get dashboardCashDrawerScope => 'नकद खाते, अभी की स्थिति';
+
+  @override
+  String get dashboardCashDrawerLoading => 'आपके कैश ड्रॉअर लोड हो रहे हैं…';
+
+  @override
+  String get dashboardCashDrawerError => 'हम आपके कैश ड्रॉअर लोड नहीं कर सके';
+
+  @override
+  String get dashboardCashDrawerEmpty => 'अभी कोई नकद खाता नहीं';
+
+  @override
+  String get dashboardCashDrawerEmptyBody =>
+      'नकदी गिनने और लिफ़ाफ़ों में बाँटने के लिए एक नकद खाता जोड़ें।';
+
+  @override
+  String get dashboardCashDrawerAdd => 'खाता जोड़ें';
+
+  @override
+  String dashboardCashDrawerLastCounted(String date) {
+    return 'आख़िरी गिनती $date';
+  }
+
+  @override
+  String get dashboardCashDrawerNeverCounted => 'अभी गिना नहीं गया';
+
+  @override
+  String dashboardCashDrawerCount(String name) {
+    return '$name गिनें';
+  }
+
+  @override
+  String dashboardCashDrawerEnvelopes(String name) {
+    return '$name के लिफ़ाफ़े';
+  }
+
+  @override
+  String get dashboardCashDrawerUnassigned => 'बिना बँटा';
+
+  @override
+  String dashboardCashDrawerAllEnvelopes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'सभी $count लिफ़ाफ़े देखें',
+      one: 'लिफ़ाफ़ा देखें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cashCounterTotalAnnounce(String amount) {
+    return '$amount गिना गया';
+  }
+
+  @override
+  String cashCounterRow(String name, String quantity, String subtotal) {
+    return '$name: $quantity, उप-योग $subtotal';
+  }
+
+  @override
+  String cashDrawerEnvelopesActions(String name) {
+    return '$name के लिए और विकल्प';
+  }
+
+  @override
+  String cashDrawerEnvelopesSumLabel(String amount) {
+    return 'लिफ़ाफ़े और बिना बँटा मिलकर $amount';
+  }
+
+  @override
+  String cashDrawerEnvelopesBalanceOf(String name, String amount) {
+    return '$name में $amount है';
+  }
+
+  @override
+  String cashDrawerSplitUnassignedValue(String amount) {
+    return 'इसके बाद बिना बँटा: $amount';
+  }
+
+  @override
+  String cashDrawerSplitBalanceValue(String amount) {
+    return 'बाँटने के लिए बैलेंस: $amount';
+  }
+
+  @override
+  String cashDrawerResolveRemainingValue(String amount) {
+    return 'अभी भी अस्पष्ट: $amount';
+  }
+
+  @override
+  String get cashDrawerResolveCategoryNone => 'कोई श्रेणी नहीं';
+
+  @override
+  String get cashDrawerLeakLegend => 'बार: हर महीने की अस्पष्ट नकदी';
+
+  @override
+  String cashDrawerLeakRow(
+    String month,
+    String unexplained,
+    String spending,
+    String share,
+  ) {
+    return '$month: $spending नकद ख़र्च में से $unexplained अस्पष्ट ($share)';
+  }
+
+  @override
+  String get cashDrawerLeakNoShare => '—';
+
+  @override
+  String cashDrawerHistoryChangedBy(String amount) {
+    return '$amount का बदलाव';
+  }
+
+  @override
+  String get cashDrawerAtmBankLabel => 'खाता';
+
+  @override
+  String get cashDrawerCountAddedSaveFailed =>
+      'हम यह मूल्यवर्ग अगली बार के लिए सहेज नहीं सके। यह इस गिनती के लिए काउंटर पर रहेगा।';
+
+  @override
+  String cashDrawerTransactionsEnvelopeValue(String name) {
+    return '$name से दिया';
+  }
+
+  @override
+  String get cashDrawerExpenseCoverUnassigned => 'बिना बँटा';
+
+  @override
+  String get analyticsUnexplainedCashLabel => 'अस्पष्ट नकदी';
+
+  @override
+  String get analyticsUnexplainedCashMissing =>
+      'गिनती में कम मिली नकदी, जिसकी कोई वजह दर्ज नहीं है। यह ख़र्च नहीं है और किसी श्रेणी में नहीं है।';
+
+  @override
+  String get analyticsUnexplainedCashExtra =>
+      'गिनती में ज़्यादा मिली नकदी, जिसकी कोई वजह दर्ज नहीं है। यह न आय है न ख़र्च, और किसी श्रेणी में नहीं है।';
+
+  @override
+  String get cashDrawerCountDetailTitle => 'नकदी की गिनती';
+
+  @override
+  String get cashDrawerCountDetailLoading => 'गिनती लोड हो रही है…';
+
+  @override
+  String get cashDrawerCountDetailNotFound => 'गिनती नहीं मिली';
+
+  @override
+  String get cashDrawerCountDetailNotFoundBody =>
+      'यह गिनती मौजूद नहीं है, या यह इस नकद खाते की गिनती नहीं है।';
+
+  @override
+  String get cashDrawerCountDetailWhen => 'गिनती का समय';
+
+  @override
+  String get cashDrawerEnvelopeLabel => 'लिफ़ाफ़ा';
+
+  @override
+  String get cashDrawerCountDetailStatus => 'स्थिति';
+
+  @override
+  String get cashDrawerCountDetailResolution => 'क्या किया गया';
+
+  @override
+  String get cashDrawerCountDetailNote => 'नोट';
+
+  @override
+  String get cashDrawerCountDetailOpenDifference => 'खुला छोड़ा गया अंतर';
+
+  @override
+  String get cashDrawerCountDetailLines => 'नोट और सिक्के';
+
+  @override
+  String get cashDrawerCountDetailNoLines =>
+      'कुछ नहीं गिना गया: ड्रॉअर ख़ाली था।';
+
+  @override
+  String cashDrawerCountDetailLine(String name, int quantity) {
+    return '$name × $quantity';
+  }
+
+  @override
+  String get cashDrawerCountDetailTransactions => 'इस गिनती के लिए दर्ज';
+
+  @override
+  String get cashDrawerCountDetailNoTransactions =>
+      'इस गिनती के लिए कुछ दर्ज नहीं हुआ।';
+
+  @override
+  String get cashDrawerResolutionForgotten => 'भूली हुई एंट्री दर्ज की गईं';
+
+  @override
+  String get cashDrawerResolutionUnexplained =>
+      'अंतर को अस्पष्ट के रूप में दर्ज किया गया';
+
+  @override
+  String get cashDrawerResolutionBoth =>
+      'भूली हुई एंट्री, और बाक़ी अस्पष्ट के रूप में';
+
+  @override
+  String get cashDrawerResolutionLeft => 'अंतर खुला छोड़ा गया';
+
+  @override
+  String get cashDrawerCountTxForgottenExpense => 'भूला हुआ ख़र्च';
+
+  @override
+  String get cashDrawerCountTxForgottenIncome => 'भूली हुई आय';
+
+  @override
+  String get cashDrawerCountTxAtm => 'ATM से निकासी (बैंक खाते से ट्रांसफ़र)';
+
+  @override
+  String get cashDrawerCountTxUnexplained => 'अस्पष्ट नकदी';
+
+  @override
+  String get cashDrawerCountTxVoided => 'रद्द';
+
+  @override
+  String get cashDrawerHistoryOpenHint => 'यह गिनती खोलें';
+
+  @override
+  String get cashDrawerResolveItemType => 'यह क्या था?';
+
+  @override
+  String get cashDrawerResolveTypeIncome => 'आय';
+
+  @override
+  String get cashDrawerResolveTypeAtm => 'ATM से निकासी';
+
+  @override
+  String get cashDrawerResolveAtmHelp =>
+      'बैंक खाते से निकाली गई नकदी। इसे उस खाते से ट्रांसफ़र के रूप में दर्ज किया जाता है, आय के रूप में नहीं। शुल्क बैंक खाते से लिया जाता है।';
+
+  @override
+  String get cashDrawerResolveFeeInvalid =>
+      'शून्य या उससे ज़्यादा शुल्क लिखें।';
+
+  @override
+  String get cashDrawerResolveReloaded =>
+      'यह गिनती कहीं और बदली गई। हमने नया संस्करण लोड किया है और आपकी एंट्री रखी हैं: जाँचें और फिर से सहेजें।';
+
+  @override
+  String get cashDrawerTxEnvelopeHelp =>
+      'नकदी इसी लिफ़ाफ़े से जाएगी। जब तक आप ख़ुद न चुनें, यह श्रेणी के लिफ़ाफ़े के साथ बदलता है।';
+
+  @override
+  String cashDrawerEnvelopeHolds(String amount) {
+    return 'इसमें $amount है';
+  }
+
+  @override
+  String get cashDrawerTxEnvelopeLoading => 'लिफ़ाफ़े लोड हो रहे हैं…';
+
+  @override
+  String get cashDrawerTxEnvelopeError =>
+      'इस नकद खाते के लिफ़ाफ़े लोड नहीं हो सके';
+
+  @override
+  String get cashDrawerTxEnvelopeErrorBody =>
+      'ख़र्च उसकी श्रेणी से जुड़े लिफ़ाफ़े से, नहीं तो बिना बँटे पैसों से दिया जाएगा।';
+
+  @override
+  String cashDrawerTransactionsWarningIntro(String name) {
+    return 'इस ख़र्च को $name में ले जाने से वह शून्य से नीचे चला जाएगा।';
+  }
+
+  @override
+  String get cashDrawerEnvelopesReloaded =>
+      'यह लिफ़ाफ़ा कहीं और बदला गया। हमने इसकी नई जानकारी लोड की है: जाँचें और फिर से सहेजें।';
+
+  @override
+  String get cashDrawerEnvelopesGone =>
+      'यह लिफ़ाफ़ा कहीं और संग्रहित किया गया या हटाया गया, इसलिए इसे बदला नहीं जा सकता।';
+
+  @override
+  String get cashDrawerEnvelopesArchiveReloaded =>
+      'यह लिफ़ाफ़ा कहीं और बदला गया। हमने ड्रॉअर फिर लोड किया है: जाँचें और फिर से संग्रहित करें।';
+
+  @override
+  String get cashDrawerAtmFillPrompt =>
+      'निकासी सहेजी गई। नई नकदी लिफ़ाफ़ों में रखें?';
+
+  @override
+  String get cashDrawerCountHiddenSaveFailed =>
+      'कौन से नोट और सिक्के दिखाने हैं, यह हम सहेज नहीं सके। फिर से कोशिश करें।';
+
+  @override
+  String get widgetThinkTwice => 'दो बार सोचें';
+
+  @override
+  String get widgetThinkTwiceHelp =>
+      'फ़ैसले के लिए तैयार चीज़ें और इस महीने बचाया गया पैसा।';
+
+  @override
+  String get homePlanThinkTwice => 'दो बार सोचें';
+
+  @override
+  String get calendarKindThinkTwice => 'दो बार सोचें: फ़ैसला';
+
+  @override
+  String get calendarStatusDecision => 'फ़ैसले का दिन';
+
+  @override
+  String get searchSectionWishlist => '\"दो बार सोचें\" की चीज़ें';
+
+  @override
+  String get notifCategoryThinkTwice => 'दो बार सोचें';
+
+  @override
+  String get limitsOpenWishlistLabel =>
+      '\"दो बार सोचें\" की इंतज़ार में या फ़ैसले के लिए तैयार चीज़ें';
+
+  @override
+  String get limitsOpenIousLabel => 'खुले उधार (उधार लेन-देन)';
+
+  @override
+  String get limitsOpenItemLoansLabel => 'उधार दी या ली गई खुली चीज़ें';
+
+  @override
+  String get limitsGiftsLabel => 'एक उपहार रजिस्टर में उपहार';
+
+  @override
+  String get limitsGiftFamiliesLabel => 'एक उपहार रजिस्टर में परिवार कार्ड';
+
+  @override
+  String get ttTitle => 'दो बार सोचें';
+
+  @override
+  String get ttIntro =>
+      'जो चीज़ खरीदना चाहते हैं उसे यहाँ रखें, कुछ समय रुकें, फिर अपने बजट और बिल देखकर फ़ैसला करें।';
+
+  @override
+  String get ttTabWaiting => 'इंतज़ार में';
+
+  @override
+  String get ttTabDecide => 'फ़ैसला करें';
+
+  @override
+  String get ttTabBought => 'खरीदी गईं';
+
+  @override
+  String get ttTabSkipped => 'छोड़ी गईं';
+
+  @override
+  String get ttAdd => 'चीज़ जोड़ें';
+
+  @override
+  String get ttAddFirst => 'अपनी पहली चीज़ जोड़ें';
+
+  @override
+  String get ttAddTitle => '\"दो बार सोचें\" में जोड़ें';
+
+  @override
+  String get ttEditTitle => 'चीज़ बदलें';
+
+  @override
+  String get ttItemTitle => '\"दो बार सोचें\" की चीज़';
+
+  @override
+  String get ttStatsTitle => '\"दो बार सोचें\" के आँकड़े';
+
+  @override
+  String get ttSettingsTitle => 'रुकने के नियम';
+
+  @override
+  String get ttDecisionTitle => 'फ़ैसला करें';
+
+  @override
+  String get ttDecisionLoading => 'आपका बजट और बिल लोड हो रहे हैं…';
+
+  @override
+  String get ttLoadingItems => 'आपकी \"दो बार सोचें\" सूची लोड हो रही है…';
+
+  @override
+  String get ttEmptyWaitingTitle => 'कुछ भी इंतज़ार में नहीं';
+
+  @override
+  String get ttEmptyWaitingBody =>
+      'जो चीज़ खरीदना चाहते हैं उसे जोड़ें। फ़ैसला करने से पहले Montra आपसे कुछ समय रुकने को कहता है।';
+
+  @override
+  String get ttEmptyDecideTitle => 'अभी कोई फ़ैसला बाकी नहीं';
+
+  @override
+  String get ttEmptyDecideBody =>
+      'जब किसी चीज़ का इंतज़ार पूरा होता है, वह यहाँ दिखती है।';
+
+  @override
+  String get ttEmptyBoughtTitle => 'आपकी सूची से कुछ नहीं खरीदा गया';
+
+  @override
+  String get ttEmptyBoughtBody =>
+      'जो चीज़ें आप खरीदने का फ़ैसला करते हैं वे यहाँ दिखती हैं, साथ में यह जाँच कि क्या वे खरीदने लायक थीं।';
+
+  @override
+  String get ttEmptySkippedTitle => 'अभी तक कुछ नहीं छोड़ा';
+
+  @override
+  String get ttEmptySkippedBody =>
+      'जो चीज़ें आप न खरीदने का फ़ैसला करते हैं वे यहाँ दिखती हैं और बचत में गिनी जाती हैं।';
+
+  @override
+  String get ttStatusWaiting => 'इंतज़ार में';
+
+  @override
+  String get ttStatusReady => 'फ़ैसले के लिए तैयार';
+
+  @override
+  String get ttStatusBought => 'खरीदी गई';
+
+  @override
+  String get ttStatusSkipped => 'छोड़ी गई';
+
+  @override
+  String get ttStatusReviewed => 'समीक्षा हो गई';
+
+  @override
+  String get ttStatusRemoved => 'हटाई गई';
+
+  @override
+  String get ttStatusUnknown => 'अज्ञात';
+
+  @override
+  String get ttImpulse => 'इंतज़ार पूरा होने से पहले खरीदी';
+
+  @override
+  String get ttReadyNow => 'फ़ैसले के लिए तैयार';
+
+  @override
+  String ttDecideIn(String time) {
+    return '$time में फ़ैसला करें';
+  }
+
+  @override
+  String ttDurationDaysHours(int days, int hours) {
+    return '$days दिन $hours घं';
+  }
+
+  @override
+  String ttDurationHoursMinutes(int hours, int minutes) {
+    return '$hours घं $minutes मि';
+  }
+
+  @override
+  String ttDurationMinutes(int minutes) {
+    return '$minutes मि';
+  }
+
+  @override
+  String ttWaitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count घंटे',
+      one: '1 घंटा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWaitHoursAdj(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count घंटे',
+      one: '1 घंटे',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWaitDaysAdj(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWaitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttPriceNow => 'अभी की कीमत';
+
+  @override
+  String ttPriceDown(String amount) {
+    return '↓ जोड़ने के बाद से $amount कम';
+  }
+
+  @override
+  String ttPriceUp(String amount) {
+    return '↑ जोड़ने के बाद से $amount ज़्यादा';
+  }
+
+  @override
+  String ttPriceDownSemantics(String amount) {
+    return 'जोड़ने के बाद से कीमत $amount कम हुई';
+  }
+
+  @override
+  String ttPriceUpSemantics(String amount) {
+    return 'जोड़ने के बाद से कीमत $amount बढ़ी';
+  }
+
+  @override
+  String get ttPriceSame => 'कीमत वही है जो जोड़ते समय थी';
+
+  @override
+  String ttKeptAmount(String amount) {
+    return '$amount बचाए';
+  }
+
+  @override
+  String ttBoughtOn(String date) {
+    return '$date को खरीदी';
+  }
+
+  @override
+  String ttReviewed(String answer) {
+    return 'आपने कहा: $answer';
+  }
+
+  @override
+  String ttDecideOn(String date) {
+    return 'आप $date को फ़ैसला करेंगे';
+  }
+
+  @override
+  String get ttNameLabel => 'आप क्या खरीदना चाहते हैं?';
+
+  @override
+  String get ttNameLabelShort => 'चीज़';
+
+  @override
+  String get ttPriceLabel => 'कीमत';
+
+  @override
+  String get ttPriceEditHelp => 'नई कीमत कीमतों के इतिहास में जुड़ जाती है।';
+
+  @override
+  String get ttCurrencyFixed => 'जोड़ने के बाद मुद्रा नहीं बदली जा सकती।';
+
+  @override
+  String get ttCategoryLabel => 'श्रेणी';
+
+  @override
+  String get ttCategoryEditHelp => 'श्रेणी बदलने से इंतज़ार नहीं बदलता।';
+
+  @override
+  String get ttLinkLabel => 'लिंक';
+
+  @override
+  String get ttLinkHelp =>
+      'सिर्फ़ https। Montra यह पेज कभी नहीं खोलता या पढ़ता।';
+
+  @override
+  String get ttLinkInvalid => 'https लिंक डालें (https://…)।';
+
+  @override
+  String get ttLinkOpen => 'ब्राउज़र में खोलें';
+
+  @override
+  String get ttLinkOpenFailed => 'आपका ब्राउज़र नहीं खुल सका।';
+
+  @override
+  String get ttLinkCopy => 'लिंक कॉपी करें';
+
+  @override
+  String get ttLinkCopied => 'लिंक कॉपी हो गया।';
+
+  @override
+  String get ttSharedLinkNotice =>
+      'यह लिंक उस ऐप से आया है जिससे आपने शेयर किया। Montra इसे नहीं खोलता।';
+
+  @override
+  String get ttShareNoLink => 'आपने जो शेयर किया उसमें कोई https लिंक नहीं था।';
+
+  @override
+  String get ttMerchantLabel => 'दुकान या ब्रांड';
+
+  @override
+  String get ttMerchantHelp => 'बाद में खरीदारी ढूँढने में मदद करता है।';
+
+  @override
+  String get ttReasonLabel => 'मुझे यह क्यों चाहिए';
+
+  @override
+  String get ttPhotoLabel => 'फ़ोटो';
+
+  @override
+  String get ttPhotoAdd => 'फ़ोटो जोड़ें';
+
+  @override
+  String get ttPhotoRemove => 'फ़ोटो हटाएँ';
+
+  @override
+  String get ttPhotoRetry => 'फ़ोटो फिर से लोड करें';
+
+  @override
+  String get ttPhotoLoading => 'फ़ोटो लोड हो रही है';
+
+  @override
+  String get ttPhotoUploading => 'फ़ोटो जोड़ी जा रही है…';
+
+  @override
+  String get ttPhotoHelp =>
+      'भेजने से पहले फ़ोटो से जगह और बाकी जानकारी हटा दी जाती है।';
+
+  @override
+  String get ttWaitSection => 'रुकने का समय';
+
+  @override
+  String get ttWaitEnterPrice => 'अपना इंतज़ार देखने के लिए कीमत डालें।';
+
+  @override
+  String get ttWaitPreviewLoading => 'आपका इंतज़ार तय किया जा रहा है…';
+
+  @override
+  String get ttWaitPreviewFailed =>
+      'इंतज़ार तय नहीं हो सका। आप ख़ुद चुन सकते हैं।';
+
+  @override
+  String ttWaitRule(String wait) {
+    return 'आपके नियमों के हिसाब से इंतज़ार $wait का है।';
+  }
+
+  @override
+  String ttWaitTier(String amount, String wait) {
+    return '$amount और उससे ऊपर की कीमत पर $wait इंतज़ार।';
+  }
+
+  @override
+  String ttWaitCategoryRaised(String wait) {
+    return 'इस श्रेणी के कम से कम $wait तक बढ़ाया गया।';
+  }
+
+  @override
+  String ttWaitNoRate(String currency) {
+    return 'इस मुद्रा से $currency की कोई विनिमय दर अभी नहीं है, इसलिए ख़ुद चुनें कि कितना रुकना है।';
+  }
+
+  @override
+  String ttWaitRate(
+    String compared,
+    String base,
+    String rate,
+    String quote,
+    String source,
+    String date,
+  ) {
+    return '$compared मानकर तुलना की गई: 1 $base = $rate $quote ($source, $date)।';
+  }
+
+  @override
+  String get ttRateSourceManual => 'आपकी अपनी दर';
+
+  @override
+  String get ttRateSourceEcb => 'यूरोपियन सेंट्रल बैंक';
+
+  @override
+  String get ttRateSourceProvider => 'दर देने वाली सेवा';
+
+  @override
+  String get ttRateSourceOther => 'अन्य स्रोत';
+
+  @override
+  String ttWaitUseRule(String wait) {
+    return 'मेरा नियम इस्तेमाल करें ($wait)';
+  }
+
+  @override
+  String get ttWaitCustom => 'इंतज़ार चुनें';
+
+  @override
+  String get ttWaitCustomHelp => 'नियम से कम रुकने के लिए पुष्टि करनी होगी।';
+
+  @override
+  String get ttWaitQuickChoices => 'तुरंत चुनें';
+
+  @override
+  String get ttWaitAmountLabel => 'कितनी देर';
+
+  @override
+  String get ttWaitUnitHours => 'घंटे';
+
+  @override
+  String get ttWaitUnitDays => 'दिन';
+
+  @override
+  String get ttWaitInvalid => '1 घंटे से 1 साल के बीच का इंतज़ार चुनें।';
+
+  @override
+  String get ttWaitApply => 'इंतज़ार तय करें';
+
+  @override
+  String get ttShorterWaitTitle => 'नियम से कम रुकें?';
+
+  @override
+  String ttShorterWaitBody(String chosen, String rule) {
+    return 'आपने $chosen चुना, पर आपका नियम $rule कहता है। कम इंतज़ार से जल्दबाज़ी में खरीदना आसान हो जाता है।';
+  }
+
+  @override
+  String get ttShorterWaitConfirm => 'कम रुकें';
+
+  @override
+  String get ttSave => 'सहेजें';
+
+  @override
+  String get ttAdded =>
+      'जोड़ दिया गया। इंतज़ार पूरा होने पर Montra आपसे फ़ैसला करने को कहेगा।';
+
+  @override
+  String get ttSaved => 'सहेज लिया गया।';
+
+  @override
+  String get ttNothingChanged => 'कुछ नहीं बदला।';
+
+  @override
+  String get ttEditClosedTitle => 'यह चीज़ अब बदली नहीं जा सकती';
+
+  @override
+  String get ttEditClosedBody =>
+      'सिर्फ़ इंतज़ार में या फ़ैसले के लिए तैयार चीज़ें बदली जा सकती हैं।';
+
+  @override
+  String get ttNotFoundTitle => 'चीज़ नहीं मिली';
+
+  @override
+  String get ttNotFoundBody =>
+      'शायद यह हटा दी गई है, या आपकी सूची में नहीं है।';
+
+  @override
+  String get ttDetailsTitle => 'विवरण';
+
+  @override
+  String get ttDetailAddedPrice => 'जोड़ते समय कीमत';
+
+  @override
+  String get ttDetailAdded => 'जोड़ी गई';
+
+  @override
+  String get ttDetailWait => 'इंतज़ार';
+
+  @override
+  String get ttDetailWaitEnds => 'फ़ैसले का समय';
+
+  @override
+  String get ttDetailDecided => 'फ़ैसला किया';
+
+  @override
+  String get ttDetailDecisionPrice => 'फ़ैसले के समय कीमत';
+
+  @override
+  String get ttWaitSourceRule => 'आपके नियमों से';
+
+  @override
+  String get ttWaitSourceLonger => 'आपके नियम से लंबा';
+
+  @override
+  String get ttWaitSourceShorter => 'आपके नियम से छोटा';
+
+  @override
+  String get ttWaitSourceNoRate => 'आपने चुना (कोई विनिमय दर नहीं)';
+
+  @override
+  String get ttPriceHistory => 'कीमतों का इतिहास';
+
+  @override
+  String get ttPriceAdded => 'जोड़ी गई';
+
+  @override
+  String get ttPriceUpdatedLabel => 'बदली गई';
+
+  @override
+  String get ttUpdatePrice => 'कीमत बदलें';
+
+  @override
+  String get ttUpdatePriceTitle => 'कीमत बदलें';
+
+  @override
+  String get ttUpdatePriceHelp =>
+      'नई कीमत आज की तारीख के साथ कीमतों के इतिहास में रखी जाती है।';
+
+  @override
+  String get ttPriceUpdatedDone => 'कीमत बदल दी गई।';
+
+  @override
+  String get ttDecideNow => 'अभी फ़ैसला करें';
+
+  @override
+  String get ttBuyNowAnyway => 'फिर भी अभी खरीदें';
+
+  @override
+  String get ttImpulseConfirmTitle => 'इंतज़ार पूरा होने से पहले खरीदें?';
+
+  @override
+  String ttImpulseConfirmBody(String wait) {
+    return 'आपने $wait का इंतज़ार तय किया था। अभी खरीदें?';
+  }
+
+  @override
+  String get ttImpulseConfirm => 'अभी खरीदें';
+
+  @override
+  String get ttBoughtDone =>
+      'खरीदी गई के रूप में दर्ज। जब खरीदारी आपके लेन-देन में दिखे तो उसे जोड़ें।';
+
+  @override
+  String get ttChangeWait => 'इंतज़ार बदलें';
+
+  @override
+  String get ttChangeWaitTitle => 'इंतज़ार बदलें';
+
+  @override
+  String get ttChangeWaitHelp => 'नया इंतज़ार अभी से गिना जाएगा।';
+
+  @override
+  String get ttWaitLonger => 'और रुकें';
+
+  @override
+  String ttWaitChanged(String date) {
+    return 'आप $date को फ़ैसला करेंगे।';
+  }
+
+  @override
+  String get ttWaitChangedPlain => 'इंतज़ार बदल दिया गया।';
+
+  @override
+  String get ttRemove => 'हटाएँ';
+
+  @override
+  String get ttRemoveTitle => 'यह चीज़ हटाएँ?';
+
+  @override
+  String get ttRemoveBody => 'यह कहीं नहीं गिनी जाएगी। इसका इतिहास रखा जाएगा।';
+
+  @override
+  String get ttRemoved => 'चीज़ हटा दी गई।';
+
+  @override
+  String get ttRemovedNotice => 'यह चीज़ हटा दी गई थी। यह कहीं नहीं गिनी जाती।';
+
+  @override
+  String get ttBuddySection => 'किसी दोस्त से पूछें';
+
+  @override
+  String get ttBuddyHelp =>
+      'एक दोस्त 👍 या 👎 में जवाब दे सकता है। उन्हें सिर्फ़ नाम, कीमत और लिंक दिखते हैं, और आप चाहें तो वजह भी। उनका जवाब सिर्फ़ आपको दिखता है।';
+
+  @override
+  String get ttBuddyAsk => 'किसी दोस्त से पूछें';
+
+  @override
+  String ttBuddyAskTitle(String name) {
+    return '$name से पूछें?';
+  }
+
+  @override
+  String get ttBuddyShareReason => 'उन्हें दिखाएँ कि मुझे यह क्यों चाहिए';
+
+  @override
+  String get ttBuddyAskConfirm => 'पूछें';
+
+  @override
+  String get ttBuddyAskedDone => 'आपके दोस्त से पूछ लिया गया है।';
+
+  @override
+  String ttBuddyAsked(String name) {
+    return 'आपने $name से पूछा';
+  }
+
+  @override
+  String get ttBuddyPending => 'उनके जवाब का इंतज़ार';
+
+  @override
+  String ttBuddySaid(String name, String answer) {
+    return '$name ने कहा: $answer';
+  }
+
+  @override
+  String get ttBuddySharedReason => 'वे देख सकते हैं कि आपको यह क्यों चाहिए।';
+
+  @override
+  String get ttBuddyNotSharedReason =>
+      'वे नहीं देख सकते कि आपको यह क्यों चाहिए।';
+
+  @override
+  String get ttBuddyWithdraw => 'सवाल वापस लें';
+
+  @override
+  String get ttBuddyWithdrawTitle => 'अपना सवाल वापस लें?';
+
+  @override
+  String ttBuddyWithdrawBody(String name) {
+    return '$name को यह चीज़ अब नहीं दिखेगी।';
+  }
+
+  @override
+  String get ttBuddyWithdrawn => 'सवाल वापस ले लिया गया।';
+
+  @override
+  String get ttBuddySomeone => 'आपका दोस्त';
+
+  @override
+  String get ttBuddyInboxTitle => 'आपसे पूछी गई राय';
+
+  @override
+  String get ttBuddyInboxEmptyTitle => 'अभी कोई सवाल नहीं';
+
+  @override
+  String get ttBuddyInboxEmptyBody =>
+      'जब कोई दोस्त किसी खरीदारी पर आपकी राय पूछेगा, वह यहाँ दिखेगी।';
+
+  @override
+  String get ttBuddyRequestTitle => 'दोस्त का सवाल';
+
+  @override
+  String ttBuddyAskedBy(String name) {
+    return '$name आपकी राय चाहते हैं';
+  }
+
+  @override
+  String get ttBuddyNotAnswered => 'जवाब नहीं दिया';
+
+  @override
+  String get ttBuddyTheirReason => 'उन्हें यह क्यों चाहिए';
+
+  @override
+  String get ttBuddyPrivacy =>
+      'आपको सिर्फ़ वही दिखता है जो उन्होंने साझा किया। आपका जवाब सिर्फ़ उन्हें दिखेगा।';
+
+  @override
+  String get ttBuddyAnswerPrompt => 'क्या उन्हें यह खरीदना चाहिए?';
+
+  @override
+  String get ttBuddyYesLabel => '👍 खरीद लें';
+
+  @override
+  String get ttBuddyNoLabel => '👎 छोड़ दें';
+
+  @override
+  String get ttBuddyYesSemantics => 'अंगूठा ऊपर: खरीद लें';
+
+  @override
+  String get ttBuddyNoSemantics => 'अंगूठा नीचे: छोड़ दें';
+
+  @override
+  String get ttBuddyCommentLabel => 'छोटी टिप्पणी';
+
+  @override
+  String get ttBuddyChooseAnswer => '👍 या 👎 चुनें।';
+
+  @override
+  String get ttBuddySend => 'जवाब भेजें';
+
+  @override
+  String get ttBuddyChangeAnswer => 'जवाब बदलें';
+
+  @override
+  String get ttBuddyAnswered => 'जवाब भेज दिया गया। सिर्फ़ उन्हें दिखेगा।';
+
+  @override
+  String get ttBuddyNotFoundTitle => 'सवाल नहीं मिला';
+
+  @override
+  String get ttBuddyNotFoundBody =>
+      'यह वापस ले लिया गया, या आपसे नहीं पूछा गया था।';
+
+  @override
+  String get ttPurchaseSection => 'आपकी खरीदारी';
+
+  @override
+  String get ttPurchaseLinked => 'एक लेन-देन से जुड़ी';
+
+  @override
+  String get ttPurchaseViewTx => 'लेन-देन देखें';
+
+  @override
+  String get ttPurchaseUnlink => 'अलग करें';
+
+  @override
+  String get ttPurchaseUnlinkTitle => 'खरीदारी अलग करें?';
+
+  @override
+  String get ttPurchaseUnlinkBody =>
+      'लेन-देन आपके रिकॉर्ड में रहेगा। बस अब यह इस चीज़ से जुड़ा नहीं रहेगा।';
+
+  @override
+  String get ttPurchaseUnlinked => 'खरीदारी अलग कर दी गई।';
+
+  @override
+  String get ttPurchaseMatchesTitle => 'ये इस खरीदारी जैसे लगते हैं';
+
+  @override
+  String get ttPurchaseMatchesEmpty =>
+      'अभी कोई मिलता-जुलता खर्च नहीं। Montra खरीदने के 14 दिन तक, कीमत के 10 % के अंदर, उसी श्रेणी या दुकान के खर्च ढूँढता है।';
+
+  @override
+  String get ttPurchaseMatchWhy => 'यह क्यों मिलता है';
+
+  @override
+  String get ttMatchAmount => 'कीमत के 10 % के अंदर';
+
+  @override
+  String get ttMatchCategory => 'वही श्रेणी';
+
+  @override
+  String get ttMatchMerchant => 'वही दुकान';
+
+  @override
+  String get ttMatchWithin14 => '14 दिनों के अंदर';
+
+  @override
+  String get ttMatchOther => 'अन्य कारण';
+
+  @override
+  String get ttPurchaseLinkThis => 'यह खरीदारी जोड़ें';
+
+  @override
+  String get ttPurchaseLinkManual => 'लेन-देन चुनें';
+
+  @override
+  String get ttPurchaseLinkedDone => 'खरीदारी जोड़ दी गई।';
+
+  @override
+  String get ttPurchaseRecord => 'खरीदारी दर्ज करें';
+
+  @override
+  String get ttPurchaseRecordTitle => 'खरीदारी दर्ज करें';
+
+  @override
+  String ttPurchaseRecordHelp(String amount) {
+    return 'इस चीज़ के नाम से, इसकी श्रेणी में $amount का खर्च जोड़ता है और उसे जोड़ देता है।';
+  }
+
+  @override
+  String get ttPurchaseAccount => 'खाता';
+
+  @override
+  String ttPurchaseAccountHelp(String currency) {
+    return '$currency में कोई खाता।';
+  }
+
+  @override
+  String get ttPurchaseAccountRequired => 'एक खाता चुनें।';
+
+  @override
+  String get ttPurchaseDate => 'तारीख';
+
+  @override
+  String get ttPurchaseRecorded => 'खरीदारी दर्ज करके जोड़ दी गई।';
+
+  @override
+  String get ttReviewSection => 'क्या यह सही खरीदारी थी?';
+
+  @override
+  String get ttReviewPrompt => 'वह खरीदारी कैसी रही?';
+
+  @override
+  String ttReviewDue(String date) {
+    return 'हम $date को पूछेंगे।';
+  }
+
+  @override
+  String get ttReviewWorthIt => 'सही थी';
+
+  @override
+  String get ttReviewMeh => 'ठीक-ठाक';
+
+  @override
+  String get ttReviewRegret => 'पछतावा';
+
+  @override
+  String get ttReviewNoteLabel => 'नोट';
+
+  @override
+  String get ttReviewSave => 'जवाब सहेजें';
+
+  @override
+  String get ttReviewSaved => 'धन्यवाद। आपका जवाब सहेज लिया गया।';
+
+  @override
+  String get ttReviewYourAnswer => 'आपका जवाब';
+
+  @override
+  String get ttKeptTitle => 'बचाया गया';
+
+  @override
+  String get ttKeptNote =>
+      'सूची की चीज़ों पर जो पैसा आपने खर्च न करने का फ़ैसला किया। इसे कहीं और आय या बचत में नहीं गिना जाता।';
+
+  @override
+  String get ttKeptEmpty =>
+      'अभी तक कुछ नहीं बचाया। किसी चीज़ को छोड़ें तो वह यहाँ गिनी जाएगी।';
+
+  @override
+  String ttKeptCurrency(String currency, String items) {
+    return '$currency · $items';
+  }
+
+  @override
+  String ttKeptItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें',
+      one: '1 चीज़',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttKeptThisMonth => 'इस महीने';
+
+  @override
+  String get ttKeptThisYear => 'इस साल';
+
+  @override
+  String get ttKeptAllTime => 'अब तक';
+
+  @override
+  String get ttReopen => 'फिर से खोलें';
+
+  @override
+  String get ttReopenTitle => 'यह चीज़ फिर से खोलें?';
+
+  @override
+  String get ttReopenBody =>
+      'यह फ़ैसला करें में वापस जाएगी और इसकी रकम बचत से हट जाएगी। इससे बना योजना वाला लक्ष्य योगदान रद्द हो जाएगा।';
+
+  @override
+  String get ttReopened => 'चीज़ फिर से खोली गई।';
+
+  @override
+  String get ttPlanIntoGoal => 'इसे किसी लक्ष्य में जोड़ने की योजना बनाएँ';
+
+  @override
+  String ttPlanInto(String goal) {
+    return '$goal में योजना';
+  }
+
+  @override
+  String get ttPlanRemoveGoal => 'किसी लक्ष्य में योजना न बनाएँ';
+
+  @override
+  String get ttPlanHelp =>
+      'लक्ष्य में एक योजना वाला योगदान जुड़ता है। Montra कभी पैसा नहीं भेजता: जब आप सच में बचाएँ तब इसे दर्ज करें।';
+
+  @override
+  String get ttPlannedDone => 'आपके लक्ष्य में योजना जोड़ दी गई।';
+
+  @override
+  String get ttPlanViewGoal => 'लक्ष्य देखें';
+
+  @override
+  String get ttGoalPickerTitle => 'एक लक्ष्य चुनें';
+
+  @override
+  String ttGoalPickerEmpty(String currency) {
+    return '$currency में कोई सक्रिय लक्ष्य नहीं। रकम कभी एक मुद्रा से दूसरी में नहीं बदली जाती।';
+  }
+
+  @override
+  String get ttPriceSection => 'कीमत';
+
+  @override
+  String get ttDecisionPriceAdded => 'जब आपने जोड़ा';
+
+  @override
+  String get ttDecisionBuddy => 'आपके दोस्त का जवाब';
+
+  @override
+  String get ttDecisionNotReady =>
+      'इंतज़ार अभी पूरा नहीं हुआ। आप फिर भी अभी खरीद सकते हैं या और रुक सकते हैं।';
+
+  @override
+  String ttDecisionAlready(String status) {
+    return 'यह चीज़ $status है।';
+  }
+
+  @override
+  String get ttViewItem => 'चीज़ देखें';
+
+  @override
+  String get ttBudgetCheck => 'बजट जाँच';
+
+  @override
+  String get ttBudgetNoCategory =>
+      'इस चीज़ की कोई श्रेणी नहीं, इसलिए कोई बजट लागू नहीं होता। बजट जाँच देखने के लिए श्रेणी जोड़ें।';
+
+  @override
+  String get ttBudgetNone => 'इस श्रेणी पर कोई सक्रिय बजट नहीं है।';
+
+  @override
+  String get ttBudgetOtherCurrency =>
+      'बजट दूसरी मुद्रा में है, इसलिए यह कीमत उसमें नहीं जोड़ी गई।';
+
+  @override
+  String get ttBudgetName => 'बजट';
+
+  @override
+  String get ttBudgetPeriod => 'अवधि';
+
+  @override
+  String get ttBudgetRemaining => 'इस अवधि में बचा';
+
+  @override
+  String get ttBudgetOverspent => 'इतना ज़्यादा';
+
+  @override
+  String get ttBudgetOverspentAfter => 'खरीदने के बाद इतना ज़्यादा';
+
+  @override
+  String get ttBudgetAfter => 'खरीदने के बाद बचा';
+
+  @override
+  String get ttBudgetPaceNow => 'अभी की रफ़्तार';
+
+  @override
+  String get ttBudgetPaceAfter => 'खरीदने के बाद रफ़्तार';
+
+  @override
+  String get ttBudgetView => 'बजट देखें';
+
+  @override
+  String get ttBeforeIncome => 'अगली आय से पहले';
+
+  @override
+  String get ttBeforeIncomeNoIncome =>
+      'अगले 3 महीनों में कोई आवर्ती आय तय नहीं है, इसलिए यह नहीं दिखाया जा सकता।';
+
+  @override
+  String ttBeforeIncomeNone(String name, String date) {
+    return '$date को आपकी अगली $name से पहले कुछ भी देय नहीं है।';
+  }
+
+  @override
+  String ttBeforeIncomeSummary(String total, String name, String date) {
+    return '$date को आपकी अगली $name से पहले $total के बिल देय हैं।';
+  }
+
+  @override
+  String ttBeforeIncomeWithoutAmount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count और की रकम तय नहीं है।',
+      one: '1 और की रकम तय नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttIncomeFallback => 'आय';
+
+  @override
+  String get ttAmountVaries => 'रकम बदलती है';
+
+  @override
+  String get ttHistory => 'आपका इतिहास';
+
+  @override
+  String ttHistoryText(int regret, int reviews, String category) {
+    return 'आपने $category की $reviews में से $regret खरीदारियों को “पछतावा” कहा।';
+  }
+
+  @override
+  String get ttNoteBudgetSame => 'बजट के आँकड़े बजट स्क्रीन जैसे ही हैं।';
+
+  @override
+  String get ttNoteBillsSame => 'बिल कैलेंडर जैसे ही हैं।';
+
+  @override
+  String get ttNoteCurrencies => 'अलग-अलग मुद्राओं की रकम कभी जोड़ी नहीं जाती।';
+
+  @override
+  String get ttBuy => 'खरीदें';
+
+  @override
+  String get ttBuyConfirmTitle => 'खरीदें?';
+
+  @override
+  String ttBuyConfirmBody(String price) {
+    return 'आप इसे लगभग $price में खरीदने का फ़ैसला करते हैं। फिर जब खरीदारी आपके लेन-देन में दिखे तो उसे जोड़ें।';
+  }
+
+  @override
+  String get ttSkip => 'छोड़ें';
+
+  @override
+  String get ttSkipTitle => 'छोड़ दें?';
+
+  @override
+  String ttSkipBody(String price) {
+    return '$price बचत में गिना जाएगा: सूची की चीज़ों पर जो पैसा आपने खर्च न करने का फ़ैसला किया। इसे आय या बचत में नहीं गिना जाता।';
+  }
+
+  @override
+  String get ttSkipConfirm => 'छोड़ें';
+
+  @override
+  String get ttSkippedDone => 'छोड़ दिया। यह बचत में गिना गया।';
+
+  @override
+  String get ttSkippedPlanned => 'छोड़ दिया और आपके लक्ष्य में योजना जोड़ दी।';
+
+  @override
+  String get ttDecisionsTitle => 'फ़ैसले';
+
+  @override
+  String get ttStatWaiting => 'इंतज़ार में';
+
+  @override
+  String get ttStatReady => 'फ़ैसले के लिए तैयार';
+
+  @override
+  String get ttStatBought => 'खरीदी गईं';
+
+  @override
+  String get ttStatSkipped => 'छोड़ी गईं';
+
+  @override
+  String get ttStatImpulse => 'इंतज़ार पूरा होने से पहले खरीदी गईं';
+
+  @override
+  String get ttStatAverageWait => 'औसत इंतज़ार';
+
+  @override
+  String get ttStatPriceDropped => 'इंतज़ार के दौरान कीमत घटी';
+
+  @override
+  String ttStatPriceDroppedValue(String percent, int count, int total) {
+    return '$percent ($total में से $count)';
+  }
+
+  @override
+  String get ttStatNone => 'अभी नहीं';
+
+  @override
+  String get ttRegretTitle => 'श्रेणी के हिसाब से पछतावा';
+
+  @override
+  String get ttRegretEmpty =>
+      'यह देखने के लिए खरीदारी के बाद “क्या यह सही खरीदारी थी?” का जवाब दें।';
+
+  @override
+  String get ttRegretNoCategory => 'कोई श्रेणी नहीं';
+
+  @override
+  String ttRegretRow(String percent, int regret, int reviews) {
+    return '$percent पर पछतावा ($reviews में से $regret)';
+  }
+
+  @override
+  String ttRegretBreakdown(int worth, int meh, int regret) {
+    return 'सही थी $worth · ठीक-ठाक $meh · पछतावा $regret';
+  }
+
+  @override
+  String ttRegretCurrentMin(String wait) {
+    return 'अभी कम से कम इंतज़ार: $wait';
+  }
+
+  @override
+  String get ttSuggestionWhy =>
+      'इसलिए दिखाया गया क्योंकि आपने इस श्रेणी में 5 या ज़्यादा बार जवाब दिया है।';
+
+  @override
+  String ttMakeWaitsLonger(String category) {
+    return '$category के लिए इंतज़ार लंबा करें';
+  }
+
+  @override
+  String ttMakeWaitsLongerBody(String category, String wait) {
+    return '$category की नई चीज़ें कम से कम $wait रुकेंगी। आप इसे अपने नियमों में बदल सकते हैं।';
+  }
+
+  @override
+  String get ttMakeWaitsLongerConfirm => 'लंबा करें';
+
+  @override
+  String get ttMakeWaitsLongerDone =>
+      'हो गया। इस श्रेणी की नई चीज़ें ज़्यादा रुकेंगी।';
+
+  @override
+  String get ttSettingsExisting =>
+      'जो चीज़ें आप पहले जोड़ चुके हैं उनका इंतज़ार वही रहेगा।';
+
+  @override
+  String get ttTiersTitle => 'कीमत के हिसाब से इंतज़ार';
+
+  @override
+  String get ttTiersHelp =>
+      'दूसरी मुद्रा की चीज़ों की तुलना बताई गई विनिमय दर से होती है। ज़्यादा कीमत पर कभी कम इंतज़ार नहीं होता।';
+
+  @override
+  String get ttSettingsCurrency => 'नियमों की मुद्रा';
+
+  @override
+  String get ttTierFirst => '0 से';
+
+  @override
+  String get ttTierFrom => 'से';
+
+  @override
+  String get ttTierWait => 'इंतज़ार';
+
+  @override
+  String ttTierWaitValue(String wait) {
+    return '$wait इंतज़ार';
+  }
+
+  @override
+  String get ttTierChangeWait => 'बदलें';
+
+  @override
+  String ttTierChangeWaitSemantics(int number) {
+    return 'स्तर $number का इंतज़ार बदलें';
+  }
+
+  @override
+  String get ttTierRemove => 'हटाएँ';
+
+  @override
+  String ttTierRemoveSemantics(int number) {
+    return 'स्तर $number हटाएँ';
+  }
+
+  @override
+  String get ttTierAdd => 'कीमत का स्तर जोड़ें';
+
+  @override
+  String get ttTierOrderWait =>
+      'ज़्यादा कीमत पर कम कीमत से कम इंतज़ार नहीं हो सकता।';
+
+  @override
+  String get ttRegretDaysTitle =>
+      '“क्या यह सही खरीदारी थी?” इतने समय बाद पूछें';
+
+  @override
+  String get ttSettingsSave => 'नियम सहेजें';
+
+  @override
+  String get ttSettingsSaved => 'नियम सहेज लिए गए।';
+
+  @override
+  String get ttCategoryWaitsTitle => 'श्रेणी के हिसाब से कम से कम इंतज़ार';
+
+  @override
+  String get ttCategoryWaitsHelp =>
+      'इन श्रेणियों की चीज़ें कीमत चाहे जो हो, कम से कम इतना रुकेंगी।';
+
+  @override
+  String get ttCategoryWaitEmpty => 'अभी कोई श्रेणी न्यूनतम नहीं।';
+
+  @override
+  String get ttCategoryWaitMin => 'कम से कम';
+
+  @override
+  String get ttCategoryWaitFromSuggestion =>
+      '“इंतज़ार लंबा करें” से जोड़ा गया।';
+
+  @override
+  String get ttCategoryWaitAdd => 'श्रेणी जोड़ें';
+
+  @override
+  String ttCategoryWaitEditTitle(String category) {
+    return '$category के लिए कम से कम इंतज़ार';
+  }
+
+  @override
+  String get ttCategoryWaitRemove => 'हटाएँ';
+
+  @override
+  String ttCategoryWaitRemoveTitle(String category) {
+    return '$category का न्यूनतम हटाएँ?';
+  }
+
+  @override
+  String get ttCategoryWaitRemoveBody =>
+      'तब इस श्रेणी की नई चीज़ें सिर्फ़ कीमत के हिसाब से रुकेंगी।';
+
+  @override
+  String get ttWidgetEmpty =>
+      'आपकी \"दो बार सोचें\" सूची में कुछ नहीं। जो चीज़ खरीदने का मन है उसे जोड़ें।';
+
+  @override
+  String ttWidgetReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें फ़ैसले के लिए तैयार',
+      one: '1 चीज़ फ़ैसले के लिए तैयार',
+      zero: 'कोई फ़ैसला बाकी नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWidgetWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें इंतज़ार में',
+      one: '1 चीज़ इंतज़ार में',
+      zero: 'कुछ भी इंतज़ार में नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWidgetNext(String date) {
+    return 'अगला फ़ैसला $date';
+  }
+
+  @override
+  String get ttWidgetKept => 'इस महीने बचाया';
+
+  @override
+  String get ttWidgetKeptNone => 'इस महीने अभी तक कुछ नहीं बचाया।';
+
+  @override
+  String get ttWidgetOpen => '\"दो बार सोचें\" खोलें';
+
+  @override
+  String get ttErrNoRate =>
+      'इस मुद्रा की कोई विनिमय दर अभी नहीं है, इसलिए ख़ुद चुनें कि कितना रुकना है।';
+
+  @override
+  String get ttErrShorterWait =>
+      'यह आपके रुकने के नियम से कम है। कम रुकने के लिए पुष्टि करें।';
+
+  @override
+  String ttErrLimit(String limit) {
+    return 'आप ज़्यादा से ज़्यादा $limit चीज़ें इंतज़ार में या फ़ैसले के लिए रख सकते हैं। पहले कुछ पर फ़ैसला करें या हटाएँ।';
+  }
+
+  @override
+  String get ttErrImpulse =>
+      'इंतज़ार पूरा नहीं हुआ। फिर भी अभी खरीदने के लिए पुष्टि करें।';
+
+  @override
+  String ttErrGoalCurrency(String currency) {
+    return '$currency वाला लक्ष्य चुनें: रकम कभी एक मुद्रा से दूसरी में नहीं बदली जाती।';
+  }
+
+  @override
+  String get ttErrAlreadyPlanned =>
+      'यह रकम पहले से किसी लक्ष्य में योजना में है।';
+
+  @override
+  String get ttErrBuddyFriend => 'अपने दोस्तों में से किसी को चुनें।';
+
+  @override
+  String get ttErrBuddyDeleted =>
+      'इस व्यक्ति ने अपना Montra खाता हटा दिया है, इसलिए आपका फ़ैसला साझा करने के लिए कोई नहीं है।';
+
+  @override
+  String get ttErrBuddyAsked =>
+      'आप इस चीज़ के बारे में पहले ही किसी से पूछ चुके हैं। पहले वह सवाल वापस लें।';
+
+  @override
+  String get ttErrTxLinked => 'यह लेन-देन पहले से किसी और चीज़ से जुड़ा है।';
+
+  @override
+  String get ttErrNotLinked => 'इस चीज़ से कोई खरीदारी नहीं जुड़ी है।';
+
+  @override
+  String get ttErrAlreadyLinked => 'इस चीज़ से पहले से एक खरीदारी जुड़ी है।';
+
+  @override
+  String ttErrStatus(String status) {
+    return 'यह चीज़ अब $status है, इसलिए यह नहीं हो सकता। रीफ़्रेश करने के लिए नीचे खींचें।';
+  }
+
+  @override
+  String get widgetLendBorrow => 'उधार लेन-देन';
+
+  @override
+  String get widgetLendBorrowHelp =>
+      'आपको मिलना है, आपको देना है और अगली वादे की तारीख';
+
+  @override
+  String get notifCategoryLendBorrow => 'उधार लेन-देन';
+
+  @override
+  String get calendarKindIouPromise => 'उधार लौटाने की वादे की तारीख';
+
+  @override
+  String get calendarKindItemDueBack => 'उधार दी चीज़ लौटाने की तारीख';
+
+  @override
+  String get searchSectionIous => 'उधार लेन-देन';
+
+  @override
+  String get txTypeLendingTransfer => 'उधार ट्रांसफ़र';
+
+  @override
+  String get txLendingTransferNote => 'उधार ट्रांसफ़र — कभी आय या खर्च नहीं';
+
+  @override
+  String get txLendingTransferNoteHelp =>
+      'उधार लेन-देन से दर्ज, उधार दिया या लिया गया पैसा, या उसका भुगतान। यह इस खाते का बैलेंस और बकाया बदलता है, पर कभी आय या खर्च में नहीं गिना जाता।';
+
+  @override
+  String get txKittyTransferNote => 'किटी ट्रांसफ़र — कभी आय या खर्च नहीं';
+
+  @override
+  String get txKittyTransferNoteHelp =>
+      'ग्रुप किटी में डाला गया, रखने वाले के रूप में मिला, या किटी बंद होने पर हिसाब किया गया पैसा। यह इस खाते का बैलेंस बदलता है, पर केवल किटी खर्चों में आपका हिस्सा ही खर्च गिना जाता है।';
+
+  @override
+  String get lbTitle => 'उधार लेन-देन';
+
+  @override
+  String get lbTogetherSubtitle => 'एक-से-एक दिया या लिया गया पैसा और सामान';
+
+  @override
+  String get lbNew => 'नया';
+
+  @override
+  String get lbNewTitle => 'आप क्या दर्ज करना चाहते हैं?';
+
+  @override
+  String get lbNewLentMoney => 'मैंने पैसे उधार दिए';
+
+  @override
+  String get lbNewBorrowedMoney => 'मैंने पैसे उधार लिए';
+
+  @override
+  String get lbNewLentThing => 'मैंने कोई चीज़ उधार दी';
+
+  @override
+  String get lbNewBorrowedThing => 'मैंने कोई चीज़ उधार ली';
+
+  @override
+  String get lbSeeAll => 'पूरा उधार लेन-देन देखें';
+
+  @override
+  String get lbLoadingSummary => 'उधार लेन-देन के कुल योग लोड हो रहे हैं';
+
+  @override
+  String get lbTabsLabel => 'दिखाएँ';
+
+  @override
+  String get lbTabMoney => 'पैसा';
+
+  @override
+  String get lbTabThings => 'सामान';
+
+  @override
+  String get lbTabSettled => 'चुकता';
+
+  @override
+  String get lbSettledMoney => 'चुकता, माफ़ और अस्वीकार किया गया पैसा';
+
+  @override
+  String get lbSettledMoneyEmpty => 'अभी कोई चुकता पैसे का रिकॉर्ड नहीं है।';
+
+  @override
+  String get lbClosedThings => 'लौटाया गया और बंद सामान';
+
+  @override
+  String get lbClosedThingsEmpty => 'अभी कोई लौटाई या बंद की गई चीज़ नहीं है।';
+
+  @override
+  String get lbMoneyEmptyTitle => 'कोई पैसा उधार दिया या लिया नहीं गया';
+
+  @override
+  String get lbMoneyEmptyBody =>
+      'आपने जो पैसा उधार दिया या लिया, उसे दर्ज करें। Montra पर किसी दोस्त के साथ आप दोनों इसकी पुष्टि करते हैं; किसी और के साथ यह निजी नोट रहता है।';
+
+  @override
+  String get lbThingsEmptyTitle => 'कोई सामान उधार दिया या लिया नहीं गया';
+
+  @override
+  String get lbThingsEmptyBody =>
+      'ड्रिल, किताब या किसी और के पास रखी किसी भी चीज़ का हिसाब रखें।';
+
+  @override
+  String get lbTotalsEmpty => 'अभी कुछ भी खुला नहीं है।';
+
+  @override
+  String get lbOwedToMe => 'मुझे मिलना है';
+
+  @override
+  String get lbIOwe => 'मुझे देना है';
+
+  @override
+  String get lbNet => 'शुद्ध';
+
+  @override
+  String lbOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खुले रिकॉर्ड',
+      one: '1 खुला रिकॉर्ड',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lbOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count की तारीख निकल गई',
+      one: '1 की तारीख निकल गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lbWaitingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें आपके जवाब का इंतज़ार कर रही हैं',
+      one: '1 चीज़ आपके जवाब का इंतज़ार कर रही है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lbNextPromise(String name, String date) {
+    return 'अगला वादा: $name, $date तक';
+  }
+
+  @override
+  String lbItemsSummary(int lent, int borrowed) {
+    return 'सामान: $lent उधार दिया, $borrowed उधार लिया';
+  }
+
+  @override
+  String lbItemsOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ों की लौटाने की तारीख निकल गई है',
+      one: '1 चीज़ की लौटाने की तारीख निकल गई है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lbRecordedNotGuaranteed =>
+      'रकम शामिल लोगों द्वारा दर्ज की गई है, इसकी गारंटी नहीं है।';
+
+  @override
+  String get lbNeverMovesMoney =>
+      'Montra कभी पैसा नहीं भेजता। यह आपका रखा हुआ रिकॉर्ड है।';
+
+  @override
+  String get lbDashEmpty => 'अभी कुछ उधार दिया या लिया नहीं गया।';
+
+  @override
+  String get lbOverdue => 'तारीख निकल गई';
+
+  @override
+  String get lbStatusDraft => 'ड्राफ़्ट (सिर्फ़ आप)';
+
+  @override
+  String get lbStatusPending => 'पुष्टि का इंतज़ार';
+
+  @override
+  String get lbStatusOpen => 'खुला';
+
+  @override
+  String get lbStatusSettled => 'चुकता';
+
+  @override
+  String get lbStatusDeclined => 'अस्वीकार';
+
+  @override
+  String get lbStatusForgiven => 'माफ़ किया';
+
+  @override
+  String get lbStatusUnknown => 'अन्य';
+
+  @override
+  String get lbRoleLender => 'आपको मिलना है';
+
+  @override
+  String get lbRoleBorrower => 'आपको देना है';
+
+  @override
+  String get lbVisibilityPrivate => 'निजी रिकॉर्ड';
+
+  @override
+  String get lbVisibilityShared => 'उनके साथ साझा';
+
+  @override
+  String get lbReadOnly => 'सिर्फ़ पढ़ने के लिए';
+
+  @override
+  String get lbWaitingConfirm => 'कृपया पुष्टि करें';
+
+  @override
+  String get lbWaitingReviewChange => 'एक बदलाव आपका इंतज़ार कर रहा है';
+
+  @override
+  String get lbWaitingConfirmRepayment => 'एक वापसी आपका इंतज़ार कर रही है';
+
+  @override
+  String get lbWaitingOther => 'आपका इंतज़ार';
+
+  @override
+  String get lbOriginGroup => 'समूह के बैलेंस से लाया गया';
+
+  @override
+  String get lbOriginItem => 'उधार दी चीज़ का मुआवज़ा';
+
+  @override
+  String get lbOriginLabel => 'कहाँ से आया';
+
+  @override
+  String get lbDeletedMember => 'हटाया गया सदस्य';
+
+  @override
+  String get lbMontraMember => 'Montra सदस्य';
+
+  @override
+  String get lbYou => 'आप';
+
+  @override
+  String get lbMember => 'दूसरा सदस्य';
+
+  @override
+  String get lbRemaining => 'बाकी';
+
+  @override
+  String get lbRemainingAfter => 'इसके बाद बाकी';
+
+  @override
+  String lbRemainingAfterValue(String amount) {
+    return 'इसके बाद बाकी: $amount';
+  }
+
+  @override
+  String lbPromisedBy(String date) {
+    return '$date तक का वादा';
+  }
+
+  @override
+  String lbSettledOn(String date) {
+    return '$date को चुकता हुआ';
+  }
+
+  @override
+  String lbForgivenOn(String date) {
+    return '$date को माफ़ किया गया';
+  }
+
+  @override
+  String lbLentTo(String name) {
+    return '$name को उधार दिया';
+  }
+
+  @override
+  String lbBorrowedFrom(String name) {
+    return '$name से उधार लिया';
+  }
+
+  @override
+  String lbDueBack(String date) {
+    return '$date तक लौटाना है';
+  }
+
+  @override
+  String get lbItemStatusLentOut => 'उधार दिया हुआ';
+
+  @override
+  String get lbItemStatusWithYou => 'आपके पास';
+
+  @override
+  String get lbItemStatusReturned => 'लौटाया गया';
+
+  @override
+  String get lbItemStatusClosed => 'बंद: खोया या खराब';
+
+  @override
+  String get lbItemStatusGivenAway => 'दे दिया गया';
+
+  @override
+  String get lbAckPendingLender => 'उनकी पुष्टि का इंतज़ार कि यह उनके पास है';
+
+  @override
+  String get lbAckPendingBorrower => 'कृपया पुष्टि करें कि यह आपके पास है';
+
+  @override
+  String get lbAckConfirmed => 'उधार लेने वाले ने पुष्टि की';
+
+  @override
+  String get lbAckDeclinedLender => 'उन्होंने कहा कि यह उनके पास नहीं है';
+
+  @override
+  String get lbAckDeclinedBorrower => 'आपने कहा कि यह आपके पास नहीं है';
+
+  @override
+  String get lbConditionGood => 'अच्छी';
+
+  @override
+  String get lbConditionFair => 'ठीक-ठाक';
+
+  @override
+  String get lbConditionWorn => 'घिसी हुई';
+
+  @override
+  String get lbOutcomeLost => 'खो गई';
+
+  @override
+  String get lbOutcomeDamaged => 'खराब हो गई';
+
+  @override
+  String get lbOutcomeLabel => 'क्या हुआ';
+
+  @override
+  String get lbTimelineTitle => 'इतिहास';
+
+  @override
+  String get lbTimelineEmpty => 'अभी कुछ नहीं हुआ है।';
+
+  @override
+  String lbTimelineBy(String actor, String when) {
+    return '$actor · $when';
+  }
+
+  @override
+  String get lbEvCreated => 'दर्ज किया';
+
+  @override
+  String get lbEvSent => 'पुष्टि के लिए भेजा';
+
+  @override
+  String get lbEvConfirmed => 'पुष्टि की';
+
+  @override
+  String get lbEvDeclined => 'अस्वीकार किया';
+
+  @override
+  String get lbEvMadePrivate => 'निजी रखा';
+
+  @override
+  String get lbEvTermsEdited => 'विवरण बदले';
+
+  @override
+  String get lbEvDetailsEdited => 'विवरण बदले';
+
+  @override
+  String get lbEvAccountLinked => 'खाते में दर्ज किया';
+
+  @override
+  String get lbEvChangeProposed => 'बदलाव का प्रस्ताव';
+
+  @override
+  String get lbEvChangeAccepted => 'बदलाव स्वीकार';
+
+  @override
+  String get lbEvChangeRejected => 'बदलाव अस्वीकार';
+
+  @override
+  String get lbEvChangeWithdrawn => 'बदलाव वापस लिया';
+
+  @override
+  String get lbEvRepaymentReported => 'वापसी की सूचना दी';
+
+  @override
+  String get lbEvRepaymentConfirmed => 'वापसी की पुष्टि';
+
+  @override
+  String get lbEvRepaymentRejected => 'वापसी अस्वीकार';
+
+  @override
+  String get lbEvSettled => 'चुकता हुआ';
+
+  @override
+  String get lbEvForgiven => 'माफ़ किया (दिए गए उपहार के रूप में दर्ज)';
+
+  @override
+  String get lbEvReminderSent => 'याद दिलाया';
+
+  @override
+  String get lbEvRemindersMuted => 'याद दिलाना बंद किया';
+
+  @override
+  String get lbEvRemindersUnmuted => 'याद दिलाना फिर चालू किया';
+
+  @override
+  String get lbEvConvertedFromGroup => 'समूह के बैलेंस से लाया गया';
+
+  @override
+  String get lbEvAcknowledged =>
+      'उधार लेने वाले ने पुष्टि की कि यह उनके पास है';
+
+  @override
+  String get lbEvAcknowledgementDeclined =>
+      'उधार लेने वाले ने कहा कि यह उनके पास नहीं है';
+
+  @override
+  String get lbEvReturned => 'लौटाया गया';
+
+  @override
+  String get lbEvClosedWithNote => 'बंद: खोया या खराब';
+
+  @override
+  String get lbEvCompensationRequested => 'मुआवज़ा माँगा';
+
+  @override
+  String get lbEvGivenAway => 'दे दिया गया';
+
+  @override
+  String get lbEvUpdated => 'अपडेट किया';
+
+  @override
+  String get lbWarnLinkedVoided =>
+      'जुड़ा हुआ खाते का लेन-देन अब मौजूद नहीं है। यह रिकॉर्ड जैसा है वैसा रहेगा।';
+
+  @override
+  String get lbWarnReadOnly =>
+      'यह रिकॉर्ड अब सिर्फ़ पढ़ने के लिए है। इसका इतिहास आप दोनों को दिखता रहेगा।';
+
+  @override
+  String get lbWarnCounterpartDeleted =>
+      'दूसरे व्यक्ति ने अपना खाता हटा दिया है। यह रिकॉर्ड अब सिर्फ़ आपके लिए निजी है।';
+
+  @override
+  String get lbEditTitle => 'रिकॉर्ड बदलें';
+
+  @override
+  String get lbEditNotAllowedTitle => 'इस रिकॉर्ड को बदला नहीं जा सकता';
+
+  @override
+  String get lbEditNotAllowedBody =>
+      'पुष्टि हो चुका साझा रिकॉर्ड तभी बदलता है जब दूसरा व्यक्ति स्वीकार करे। इसके बजाय रिकॉर्ड से बदलाव का प्रस्ताव दें।';
+
+  @override
+  String get lbDirectionLabel => 'दिशा';
+
+  @override
+  String get lbDirectionLent => 'मैंने दिया';
+
+  @override
+  String get lbDirectionBorrowed => 'मैंने लिया';
+
+  @override
+  String get lbItemDirectionLent => 'मैंने उधार दी';
+
+  @override
+  String get lbItemDirectionBorrowed => 'मैंने उधार ली';
+
+  @override
+  String get lbWhoLabel => 'किसके साथ';
+
+  @override
+  String get lbWhoFriend => 'Montra पर कोई दोस्त';
+
+  @override
+  String get lbWhoSomeoneElse => 'कोई और';
+
+  @override
+  String get lbFriendLabel => 'दोस्त';
+
+  @override
+  String get lbFriendPlaceholder => 'दोस्त चुनें';
+
+  @override
+  String get lbPersonRequired => 'दोस्त चुनें।';
+
+  @override
+  String get lbKeepPrivateLabel => 'इसे निजी रखें';
+
+  @override
+  String get lbKeepPrivateHelp =>
+      'सिर्फ़ आप इसे देखेंगे; आपके दोस्त से पुष्टि नहीं माँगी जाएगी।';
+
+  @override
+  String get lbItemSharedHelp =>
+      'आपका दोस्त इसे देखेगा और पुष्टि करेगा कि यह उनके पास है।';
+
+  @override
+  String get lbSendNowLabel => 'अभी पुष्टि के लिए भेजें';
+
+  @override
+  String get lbSendNowHelp =>
+      'आपका दोस्त इसे देखेगा और पुष्टि करेगा, अस्वीकार करेगा या बदलाव सुझाएगा।';
+
+  @override
+  String get lbDraftHelp =>
+      'ड्राफ़्ट के रूप में सहेजा जाएगा जिसे सिर्फ़ आप देखेंगे; बाद में भेजें।';
+
+  @override
+  String get lbNameLabel => 'उनका नाम';
+
+  @override
+  String get lbNameHelp => 'निजी रिकॉर्ड: सिर्फ़ आप इसे देखेंगे।';
+
+  @override
+  String get lbCurrencyFixed => 'रिकॉर्ड की मुद्रा नहीं बदलती।';
+
+  @override
+  String get lbGivenOnLabel => 'देने की तारीख';
+
+  @override
+  String get lbPromiseDateLabel => 'वादे की तारीख';
+
+  @override
+  String get lbPromiseDateHelp =>
+      'कब तक लौटाने का वादा है। आपको 3 दिन पहले और उसी दिन याद दिलाया जाएगा।';
+
+  @override
+  String get lbRateLabel => 'सालाना साधारण ब्याज';
+
+  @override
+  String get lbRateHelp =>
+      'वैकल्पिक, जैसे 12। बाकी रकम पर साधारण ब्याज, रोज़ के हिसाब से (actual/365), कभी चक्रवृद्धि नहीं। आप दोनों को इस पर सहमत होना होगा।';
+
+  @override
+  String get lbRateInvalid =>
+      '0.01 से 100 के बीच, अधिकतम दो दशमलव तक की दर दर्ज करें।';
+
+  @override
+  String lbRateYearly(String rate) {
+    return 'सालाना $rate % (साधारण)';
+  }
+
+  @override
+  String get lbNoInterest => 'कोई ब्याज नहीं';
+
+  @override
+  String get lbSharedTermsLabel => 'साझा शर्तें';
+
+  @override
+  String get lbSharedTermsHelp => 'ये आप दोनों को दिखेंगी।';
+
+  @override
+  String get lbPrivateNoteLabel => 'निजी नोट';
+
+  @override
+  String get lbPrivateNoteHelp =>
+      'यह नोट सिर्फ़ आपको दिखता है; दूसरे व्यक्ति को कभी नहीं दिखाया जाता।';
+
+  @override
+  String get lbAccountLabel => 'खाते में दर्ज करें';
+
+  @override
+  String get lbAccountNone => 'खाते में दर्ज न करें';
+
+  @override
+  String get lbAccountHelpLent =>
+      'पैसा उधार ट्रांसफ़र के रूप में इस खाते से जाएगा: बैलेंस घटेगा, लेकिन इसे कभी खर्च नहीं गिना जाएगा।';
+
+  @override
+  String get lbAccountHelpBorrowed =>
+      'पैसा उधार ट्रांसफ़र के रूप में इस खाते में आएगा: बैलेंस बढ़ेगा, लेकिन इसे कभी आय नहीं गिना जाएगा।';
+
+  @override
+  String get lbSaveRecord => 'रिकॉर्ड सहेजें';
+
+  @override
+  String get lbNothingChanged => 'कुछ नहीं बदला।';
+
+  @override
+  String get lbIouCreated => 'रिकॉर्ड सहेजा गया।';
+
+  @override
+  String get lbItemCreated => 'रिकॉर्ड सहेजा गया।';
+
+  @override
+  String get lbSaved => 'बदलाव सहेजे गए।';
+
+  @override
+  String get lbIouTitle => 'उधार';
+
+  @override
+  String get lbPersonLabel => 'व्यक्ति';
+
+  @override
+  String get lbPrincipalLabel => 'दी गई रकम';
+
+  @override
+  String get lbTransactionLabel => 'आपके खाते का रिकॉर्ड';
+
+  @override
+  String get lbTransactionView => 'लेन-देन देखें';
+
+  @override
+  String lbPendingConversion(String group) {
+    return 'पुष्टि होने पर यह $group में आपका बैलेंस यहाँ ले आएगा।';
+  }
+
+  @override
+  String lbDeclineReasonShown(String reason) {
+    return 'बताया गया कारण: $reason';
+  }
+
+  @override
+  String get lbConfirm => 'पुष्टि करें';
+
+  @override
+  String get lbConfirmHelp =>
+      'रकम, तारीखें और साझा शर्तें जाँचें। आप पुष्टि कर सकते हैं, अस्वीकार कर सकते हैं या बदलाव सुझा सकते हैं।';
+
+  @override
+  String get lbConfirmTitle => 'इस उधार की पुष्टि करें';
+
+  @override
+  String get lbConfirmOnly => 'पुष्टि करें';
+
+  @override
+  String get lbConfirmWithAccount => 'पुष्टि करें और खाते में दर्ज करें';
+
+  @override
+  String get lbConfirmedDone => 'उधार की पुष्टि हुई।';
+
+  @override
+  String get lbDecline => 'अस्वीकार करें';
+
+  @override
+  String get lbDeclineTitle => 'यह उधार अस्वीकार करें?';
+
+  @override
+  String get lbDeclineBody =>
+      'दूसरा व्यक्ति देखेगा कि आपने अस्वीकार किया, और कारण भी, अगर आप दें।';
+
+  @override
+  String get lbDeclineReasonLabel => 'कारण';
+
+  @override
+  String get lbDeclinedDone => 'अस्वीकार किया गया।';
+
+  @override
+  String get lbSend => 'पुष्टि के लिए भेजें';
+
+  @override
+  String get lbSentDone => 'पुष्टि के लिए भेजा गया।';
+
+  @override
+  String get lbKeepPrivate => 'निजी रखें';
+
+  @override
+  String get lbKeptPrivateDone => 'निजी रखा गया। सिर्फ़ आप इसे देखेंगे।';
+
+  @override
+  String get lbRecordRepayment => 'वापसी दर्ज करें';
+
+  @override
+  String get lbProposeChange => 'बदलाव का प्रस्ताव दें';
+
+  @override
+  String get lbSuggestChange => 'बदलाव सुझाएँ';
+
+  @override
+  String get lbSendReminder => 'याद दिलाएँ';
+
+  @override
+  String get lbForgive => 'माफ़ करें';
+
+  @override
+  String get lbLinkAccount => 'खाते में दर्ज करें';
+
+  @override
+  String get lbLinkAccountTitle => 'किस खाते में दर्ज करें?';
+
+  @override
+  String get lbLinkedDone => 'आपके खाते में दर्ज किया गया।';
+
+  @override
+  String get lbTheyMuted => 'उन्होंने इस उधार के लिए याद दिलाना बंद किया है।';
+
+  @override
+  String lbNextReminderAt(String when) {
+    return 'आप $when के बाद फिर याद दिला सकते हैं।';
+  }
+
+  @override
+  String get lbMuteLabel => 'इस उधार के लिए याद दिलाना बंद करें';
+
+  @override
+  String get lbMuteHelp =>
+      'उधार देने वाले को बताया जाएगा कि याद दिलाना बंद है, कारण नहीं।';
+
+  @override
+  String get lbMutedDone => 'याद दिलाना बंद किया गया।';
+
+  @override
+  String get lbUnmutedDone => 'याद दिलाना फिर चालू किया गया।';
+
+  @override
+  String get lbRemindTitle => 'याद दिलाएँ?';
+
+  @override
+  String get lbRemindBody =>
+      'उन्हें आपके साझा उधार के बारे में एक सामान्य याद दिलाने वाला संदेश मिलेगा, बिना रकम के। आप हर उधार के लिए हफ़्ते में एक बार याद दिला सकते हैं।';
+
+  @override
+  String get lbRemindSend => 'भेजें';
+
+  @override
+  String get lbRemindedDone => 'याद दिलाया गया।';
+
+  @override
+  String get lbProposalsTitle => 'प्रस्तावित बदलाव';
+
+  @override
+  String get lbProposalByYou => 'आपका प्रस्ताव';
+
+  @override
+  String lbProposalByThem(String name) {
+    return '$name का प्रस्ताव';
+  }
+
+  @override
+  String get lbProposalPending => 'जवाब का इंतज़ार';
+
+  @override
+  String get lbProposalAccepted => 'स्वीकार';
+
+  @override
+  String get lbProposalRejected => 'अस्वीकार';
+
+  @override
+  String get lbProposalWithdrawn => 'वापस लिया';
+
+  @override
+  String lbProposalMessage(String message) {
+    return 'संदेश: $message';
+  }
+
+  @override
+  String lbChangeAmount(String amount) {
+    return 'रकम: $amount';
+  }
+
+  @override
+  String lbChangeGivenOn(String date) {
+    return 'देने की तारीख: $date';
+  }
+
+  @override
+  String lbChangePromiseDate(String date) {
+    return 'वादे की तारीख: $date';
+  }
+
+  @override
+  String get lbChangeNoPromiseDate => 'कोई वादे की तारीख नहीं';
+
+  @override
+  String lbChangeRate(String rate) {
+    return 'ब्याज: सालाना $rate %';
+  }
+
+  @override
+  String get lbChangeNoInterest => 'कोई ब्याज नहीं';
+
+  @override
+  String lbChangeTerms(String terms) {
+    return 'साझा शर्तें: $terms';
+  }
+
+  @override
+  String get lbChangeNoTerms => 'कोई साझा शर्त नहीं';
+
+  @override
+  String get lbAccept => 'स्वीकार करें';
+
+  @override
+  String get lbReject => 'अस्वीकार करें';
+
+  @override
+  String get lbWithdraw => 'वापस लें';
+
+  @override
+  String get lbProposalAcceptedDone => 'बदलाव स्वीकार किया गया।';
+
+  @override
+  String get lbProposalRejectedDone => 'बदलाव अस्वीकार किया गया।';
+
+  @override
+  String get lbProposalWithdrawnDone => 'प्रस्ताव वापस लिया गया।';
+
+  @override
+  String get lbRepaymentsTitle => 'वापसियाँ';
+
+  @override
+  String get lbRepaymentsEmpty => 'अभी कोई वापसी नहीं।';
+
+  @override
+  String get lbRepaymentLabel => 'वापसी';
+
+  @override
+  String get lbRepaymentReported => 'उधार देने वाले का इंतज़ार';
+
+  @override
+  String get lbRepaymentConfirmed => 'पुष्टि हुई';
+
+  @override
+  String get lbRepaymentRejected => 'अस्वीकार';
+
+  @override
+  String get lbRecordedByYou => 'आपने दर्ज किया';
+
+  @override
+  String lbPaidInOtherCurrency(
+    String amount,
+    String rate,
+    String from,
+    String to,
+  ) {
+    return '$amount चुकाया; दर $rate $to प्रति $from (जैसा दर्ज किया)';
+  }
+
+  @override
+  String lbToInterest(String amount) {
+    return 'ब्याज में: $amount';
+  }
+
+  @override
+  String lbToPrincipal(String amount) {
+    return 'दी गई रकम में: $amount';
+  }
+
+  @override
+  String lbRejectReasonShown(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get lbRepaymentRejectTitle => 'यह वापसी अस्वीकार करें?';
+
+  @override
+  String get lbRepaymentRejectBody =>
+      'यह उधार में नहीं गिनी जाएगी। दूसरा व्यक्ति आपका कारण देखेगा, अगर आप दें।';
+
+  @override
+  String get lbRepaymentConfirmedDone => 'वापसी की पुष्टि हुई।';
+
+  @override
+  String get lbRepaymentRejectedDone => 'वापसी अस्वीकार की गई।';
+
+  @override
+  String get lbForgivenTitle => 'माफ़ किया गया';
+
+  @override
+  String lbForgivenWhole(String amount) {
+    return 'बाकी सब माफ़ किया: $amount';
+  }
+
+  @override
+  String lbForgivenPart(String amount) {
+    return 'कुछ हिस्सा माफ़ किया: $amount';
+  }
+
+  @override
+  String get lbRecordedAsGift => 'दिए गए उपहार के रूप में दर्ज';
+
+  @override
+  String get lbNoteTitle => 'निजी नोट';
+
+  @override
+  String get lbNoteAdd => 'जोड़ें';
+
+  @override
+  String get lbNoteEdit => 'बदलें';
+
+  @override
+  String get lbNoteEmpty => 'कोई नोट नहीं।';
+
+  @override
+  String get lbNoteSaved => 'नोट सहेजा गया।';
+
+  @override
+  String get lbActionNotAllowedTitle => 'यह अभी नहीं किया जा सकता';
+
+  @override
+  String get lbActionNotAllowedBody =>
+      'रिकॉर्ड बदल गया है या यह काम आपके लिए उपलब्ध नहीं है। अभी क्या कर सकते हैं, यह देखने के लिए वापस जाएँ।';
+
+  @override
+  String get lbCalcTitle => 'यह कैसे गिना गया';
+
+  @override
+  String lbCalcAsOf(String date) {
+    return '$date तक के आँकड़े';
+  }
+
+  @override
+  String get lbDayCountLabel => 'दिनों की गिनती';
+
+  @override
+  String get lbDayCountActual => 'वास्तविक दिन / 365';
+
+  @override
+  String get lbSimpleOnly =>
+      'सिर्फ़ साधारण ब्याज: यह कभी चक्रवृद्धि नहीं होता और कोई शुल्क नहीं है।';
+
+  @override
+  String get lbCompounding => 'ब्याज चक्रवृद्धि होता है।';
+
+  @override
+  String get lbCalcPeriods => 'अवधि के हिसाब से ब्याज';
+
+  @override
+  String lbCalcSegment(
+    String principal,
+    String rate,
+    int days,
+    String interest,
+  ) {
+    return '$principal × $rate % × $days/365 = $interest';
+  }
+
+  @override
+  String get lbInterestExact => 'ब्याज (सटीक)';
+
+  @override
+  String get lbInterestRounded => 'ब्याज (पूर्णांकित)';
+
+  @override
+  String get lbRoundingDifference => 'पूर्णांकन का अंतर';
+
+  @override
+  String get lbRoundingHelp =>
+      'सटीक में से पूर्णांकित घटाकर। ब्याज को मुद्रा की सबसे छोटी इकाई तक, आधे को शून्य से दूर की ओर पूर्णांकित किया जाता है।';
+
+  @override
+  String get lbRepaidLabel => 'वापस किया (पुष्टि हुई)';
+
+  @override
+  String get lbInterestPaid => 'ब्याज में चुकाया';
+
+  @override
+  String get lbPrincipalPaid => 'दी गई रकम में चुकाया';
+
+  @override
+  String get lbForgivenLabel => 'माफ़ किया';
+
+  @override
+  String get lbPrincipalRemaining => 'दी गई रकम में से बाकी';
+
+  @override
+  String get lbInterestOutstanding => 'बाकी ब्याज';
+
+  @override
+  String get lbRemainingFormula =>
+      'बाकी = दी गई रकम − पुष्टि हुई वापसियाँ − माफ़ की गई रकम।';
+
+  @override
+  String get lbRemainingFormulaInterest =>
+      'बाकी = दी गई रकम + ब्याज − पुष्टि हुई वापसियाँ − माफ़ की गई रकम। वापसी पहले ब्याज में जाती है, फिर दी गई रकम में।';
+
+  @override
+  String get lbRepayHelpLender =>
+      'आप उधार देने वाले हैं: वापसी तुरंत गिनी जाएगी और उन्हें बताया जाएगा।';
+
+  @override
+  String get lbRepayHelpBorrower =>
+      'आप उधार लेने वाले हैं: वापसी गिनी जाने से पहले उधार देने वाला इसकी पुष्टि करेगा।';
+
+  @override
+  String lbRepayAmountLabel(String currency) {
+    return '$currency में रकम';
+  }
+
+  @override
+  String get lbRepayAmountHelp => 'ज़्यादा से ज़्यादा बाकी रकम, ब्याज समेत।';
+
+  @override
+  String get lbPaidOnLabel => 'चुकाने की तारीख';
+
+  @override
+  String get lbMethodLabel => 'कैसे चुकाया';
+
+  @override
+  String get lbMethodHelp => 'जैसे नकद या UPI। Montra कभी पैसा नहीं भेजता।';
+
+  @override
+  String get lbOtherCurrencyLabel => 'दूसरी मुद्रा में चुकाया';
+
+  @override
+  String get lbOtherCurrencyHelp =>
+      'असल में चुकाई गई रकम रखी जाएगी और दोनों रकमों के बीच की दर दिखाई जाएगी।';
+
+  @override
+  String get lbOriginalCurrencyLabel => 'चुकाई गई मुद्रा';
+
+  @override
+  String get lbOriginalAmountLabel => 'असल में चुकाई गई रकम';
+
+  @override
+  String get lbRepayAccountHelpLender =>
+      'पैसा उधार ट्रांसफ़र के रूप में इस खाते में आएगा, कभी आय के रूप में नहीं।';
+
+  @override
+  String get lbRepayAccountHelpBorrower =>
+      'पैसा उधार ट्रांसफ़र के रूप में इस खाते से जाएगा, कभी खर्च के रूप में नहीं।';
+
+  @override
+  String get lbInterestFirst =>
+      'वापसी पहले ब्याज में जाती है, फिर दी गई रकम में।';
+
+  @override
+  String get lbRepaymentRecordedDone => 'वापसी दर्ज की गई।';
+
+  @override
+  String get lbRepaymentReportedDone =>
+      'वापसी पुष्टि के लिए उधार देने वाले को भेजी गई।';
+
+  @override
+  String lbProposeHelp(String name) {
+    return '$name बदलाव को स्वीकार या अस्वीकार करेंगे। तब तक रिकॉर्ड जैसा है वैसा रहेगा।';
+  }
+
+  @override
+  String get lbProposalMessageLabel => 'संदेश';
+
+  @override
+  String get lbProposalMessageHelp =>
+      'बदलाव के साथ दूसरे व्यक्ति को दिखाया जाएगा।';
+
+  @override
+  String get lbProposalSentDone =>
+      'बदलाव भेजा गया। वे इसे स्वीकार या अस्वीकार करेंगे।';
+
+  @override
+  String get lbForgiveHelp =>
+      'माफ़ किया गया हिस्सा दिए गए उपहार के रूप में दर्ज होगा और इतिहास में दिखेगा। उन्हें बताया जाएगा कि उधार अपडेट हुआ है।';
+
+  @override
+  String get lbForgiveAll => 'जो कुछ बाकी है';
+
+  @override
+  String get lbForgivePart => 'उसका कुछ हिस्सा';
+
+  @override
+  String get lbForgiveAmountLabel => 'माफ़ करने की रकम';
+
+  @override
+  String get lbForgiveConfirmTitle => 'यह रकम माफ़ करें?';
+
+  @override
+  String lbForgiveConfirmBody(String amount, String name) {
+    return 'आप $name पर बाकी रकम में से $amount माफ़ कर रहे हैं। यह दिए गए उपहार के रूप में दर्ज होगा और वापस नहीं लिया जा सकता।';
+  }
+
+  @override
+  String get lbForgivenDone =>
+      'माफ़ किया और दिए गए उपहार के रूप में दर्ज किया।';
+
+  @override
+  String get lbItemTitle => 'उधार की चीज़';
+
+  @override
+  String get lbItemEditTitle => 'चीज़ का रिकॉर्ड बदलें';
+
+  @override
+  String get lbItemNameLabel => 'यह क्या है?';
+
+  @override
+  String get lbItemNameHelp => 'जैसे ड्रिल या किताब।';
+
+  @override
+  String get lbConditionLabel => 'उधार देते समय हालत';
+
+  @override
+  String get lbConditionNoteLabel => 'हालत के बारे में';
+
+  @override
+  String get lbConditionLentLabel => 'उधार देते समय हालत';
+
+  @override
+  String get lbConditionReturnedLabel => 'लौटाते समय हालत';
+
+  @override
+  String lbConditionWhenLent(String condition) {
+    return 'उधार देते समय हालत: $condition';
+  }
+
+  @override
+  String get lbLentOnLabel => 'उधार देने की तारीख';
+
+  @override
+  String get lbBorrowedOnLabel => 'उधार लेने की तारीख';
+
+  @override
+  String get lbLentToLabel => 'किसे उधार दी';
+
+  @override
+  String get lbBorrowedFromLabel => 'किससे उधार ली';
+
+  @override
+  String get lbDueBackLabel => 'लौटाने की तारीख';
+
+  @override
+  String get lbReturnedOnLabel => 'लौटाने की तारीख';
+
+  @override
+  String get lbPhotoSection => 'फ़ोटो';
+
+  @override
+  String get lbPhotoHelp =>
+      'वैकल्पिक। अपलोड से पहले जगह और दूसरी जानकारी हटा दी जाती है।';
+
+  @override
+  String get lbPhotoAdd => 'फ़ोटो जोड़ें';
+
+  @override
+  String get lbPhotoReplace => 'फ़ोटो बदलें';
+
+  @override
+  String get lbPhotoRemove => 'फ़ोटो हटाएँ';
+
+  @override
+  String get lbPhotoLabel => 'चीज़ की फ़ोटो';
+
+  @override
+  String get lbPhotoLoading => 'फ़ोटो लोड हो रही है';
+
+  @override
+  String get lbPhotoRetry => 'फ़ोटो फिर से लोड करें';
+
+  @override
+  String get lbPhotoUploading => 'फ़ोटो अपलोड हो रही है';
+
+  @override
+  String get lbAckConfirm => 'यह मेरे पास है';
+
+  @override
+  String get lbAckDecline => 'यह मेरे पास नहीं है';
+
+  @override
+  String get lbAckDeclineTitle => 'यह आपके पास नहीं है?';
+
+  @override
+  String get lbAckDeclineBody =>
+      'उधार देने वाले को बताया जाएगा कि यह आपके पास नहीं है।';
+
+  @override
+  String get lbAckConfirmedDone => 'पुष्टि हुई।';
+
+  @override
+  String get lbAckDeclinedDone =>
+      'उधार देने वाले को बताया गया कि यह आपके पास नहीं है।';
+
+  @override
+  String get lbMarkReturned => 'लौटाया गया दर्ज करें';
+
+  @override
+  String get lbReturnedDone => 'लौटाया गया दर्ज किया।';
+
+  @override
+  String get lbCloseItem => 'खो गई या खराब हुई';
+
+  @override
+  String get lbCloseNoteLabel => 'नोट';
+
+  @override
+  String get lbCloseNoteHelp => 'यह नोट आप दोनों को दिखेगा।';
+
+  @override
+  String get lbCompensationAsk => 'मुआवज़ा माँगें';
+
+  @override
+  String get lbCompensationHelp =>
+      'इस रकम का एक पैसे का रिकॉर्ड बनता है जिसकी पुष्टि उधार लेने वाला करेगा।';
+
+  @override
+  String get lbCompensationAmountLabel => 'मुआवज़े की रकम';
+
+  @override
+  String get lbCompensationLabel => 'मुआवज़ा';
+
+  @override
+  String get lbCompensationView => 'पैसे का रिकॉर्ड देखें';
+
+  @override
+  String get lbClosedDone => 'खोया या खराब के रूप में दर्ज किया।';
+
+  @override
+  String get lbGiveAway => 'दे दें';
+
+  @override
+  String get lbGiveAwayTitle => 'इसे दे दें?';
+
+  @override
+  String get lbGiveAwayBody =>
+      'चीज़ हमेशा के लिए उनके पास रहेगी और रिकॉर्ड बंद हो जाएगा।';
+
+  @override
+  String get lbGivenAwayDone => 'दे दिया गया।';
+
+  @override
+  String lbErrLinkIneligible(String reason) {
+    return 'यह लेन-देन इस उधार से नहीं जोड़ा जा सकता: $reason';
+  }
+
+  @override
+  String get lbErrLinkAmountMismatch =>
+      'ठीक उधार की रकम और मुद्रा वाला लेन-देन चुनें।';
+
+  @override
+  String lbErrLinkAmountMismatchAmount(String amount) {
+    return 'ठीक $amount का लेन-देन चुनें।';
+  }
+
+  @override
+  String get lbErrTransactionAlreadyLinked =>
+      'यह लेन-देन पहले से उधार दिए, लिए या लौटाए गए पैसे के रूप में दर्ज है।';
+
+  @override
+  String get lbErrNoDeclinedTransfer =>
+      'इस उधार के लिए अब कोई ट्रांसफ़र तय करने को नहीं बचा है।';
+
+  @override
+  String get lbErrNotDeclined =>
+      'यहाँ सिर्फ़ मना किए गए उधार का ट्रांसफ़र तय होता है।';
+
+  @override
+  String get lbErrItemNotShared =>
+      'सिर्फ़ साझा चीज़ों के रिकॉर्ड में बदलाव का प्रस्ताव होता है। निजी रिकॉर्ड सीधे बदलें।';
+
+  @override
+  String get lbLinkReasonNeedExpense =>
+      'कोई खर्च चुनें (जो पैसा आपके खाते से गया)।';
+
+  @override
+  String get lbLinkReasonNeedIncome =>
+      'कोई आय चुनें (जो पैसा आपके खाते में आया)।';
+
+  @override
+  String get lbLinkReasonVoided => 'यह हटाया जा चुका है।';
+
+  @override
+  String get lbLinkReasonNotPosted => 'यह अभी बाकी है या ड्राफ़्ट है।';
+
+  @override
+  String get lbLinkReasonTransfer => 'यह किसी ट्रांसफ़र का हिस्सा है।';
+
+  @override
+  String get lbLinkReasonGroup => 'यह किसी ग्रुप खर्च या हिसाब से जुड़ा है।';
+
+  @override
+  String get lbLinkReasonRefunds => 'इससे रिफ़ंड या भरपाई जुड़ी है।';
+
+  @override
+  String get lbLinkReasonSubscription =>
+      'यह सब्सक्रिप्शन भुगतान के रूप में दर्ज है।';
+
+  @override
+  String get lbLinkReasonGoal => 'यह लक्ष्य में जमा के रूप में दर्ज है।';
+
+  @override
+  String get lbLinkReasonRecurring =>
+      'यह किसी दोहराए जाने वाले नियम से बना है।';
+
+  @override
+  String get lbLinkReasonAccountInactive => 'इसका खाता संग्रहित या बंद है।';
+
+  @override
+  String get lbLinkReasonOther => 'यह योग्य नहीं है।';
+
+  @override
+  String get lbLinkReasonLinkedElsewhere =>
+      'कोई दूसरी सुविधा इसका पहले से उपयोग कर रही है (लोन EMI, प्रतिपूर्ति, किटी, निवेश, उपहार, अपनी चीज़ या नकद लिफ़ाफ़ा)। पहले उसे वहाँ से अलग करें।';
+
+  @override
+  String get lbWaitingResolveTransfer => 'तय करें कि आपके ट्रांसफ़र का क्या हो';
+
+  @override
+  String get lbAckPendingOwnerBorrower =>
+      'उनके पुष्टि करने का इंतज़ार कि उन्होंने यह उधार दिया';
+
+  @override
+  String get lbAckPendingConfirmLent =>
+      'कृपया पुष्टि करें कि आपने यह उधार दिया';
+
+  @override
+  String get lbAckConfirmedByLender => 'उधार देने वाले ने पुष्टि की';
+
+  @override
+  String get lbAckConfirmedByYou => 'आपने पुष्टि की';
+
+  @override
+  String get lbAckDeclinedOwnerBorrower =>
+      'उन्होंने कहा कि उन्होंने यह उधार नहीं दिया';
+
+  @override
+  String get lbAckDeclinedNotLent => 'आपने कहा कि आपने यह उधार नहीं दिया';
+
+  @override
+  String get lbAckConfirmLent => 'मैंने यह उधार दिया';
+
+  @override
+  String get lbAckDeclineLent => 'मैंने यह उधार नहीं दिया';
+
+  @override
+  String get lbAckDeclineLentTitle => 'आपने यह उधार नहीं दिया?';
+
+  @override
+  String get lbAckDeclineLentBody =>
+      'उधार लेने वाले को बताया जाएगा कि आपने यह उधार नहीं दिया।';
+
+  @override
+  String get lbAckDeclinedLentDone =>
+      'उधार लेने वाले को बता दिया गया कि आपने यह उधार नहीं दिया।';
+
+  @override
+  String get lbEvConversionCancelled =>
+      'ग्रुप बैलेंस का स्थानांतरण वापस लिया गया (दूसरे व्यक्ति ने खाता हटा दिया)';
+
+  @override
+  String get lbEvDeclinedTransferVoided =>
+      'मना होने के बाद ट्रांसफ़र रद्द किया गया';
+
+  @override
+  String get lbEvDeclinedTransferKept => 'मना होने के बाद ट्रांसफ़र रखा गया';
+
+  @override
+  String get lbWarnDeclinedTransferOpen =>
+      'उन्होंने यह उधार मना कर दिया, पर आपका दर्ज किया लेन-देन ट्रांसफ़र अभी भी आपके खाते में है। यह उधार \"मुझे मिलना है\" या \"मुझे देना है\" में नहीं गिना जाता। अगर पैसा कभी गया ही नहीं तो ट्रांसफ़र रद्द करें, और गया था तो उसे रखें (यह कभी आय या खर्च नहीं गिना जाता)।';
+
+  @override
+  String get lbDeclinedTransferTitle => 'मना किए गए उधार का आपका ट्रांसफ़र';
+
+  @override
+  String get lbDeclinedTransferVoid => 'ट्रांसफ़र रद्द करें';
+
+  @override
+  String get lbDeclinedTransferKeep => 'इसे रखें';
+
+  @override
+  String get lbDeclinedTransferVoidTitle => 'ट्रांसफ़र रद्द करें?';
+
+  @override
+  String get lbDeclinedTransferVoidBody =>
+      'ऐसा तब करें जब पैसा कभी गया ही न हो। ट्रांसफ़र रद्द होगा और आपके खाते का बैलेंस पहले जैसा हो जाएगा।';
+
+  @override
+  String get lbDeclinedTransferKeepTitle => 'ट्रांसफ़र रखें?';
+
+  @override
+  String get lbDeclinedTransferKeepBody =>
+      'ऐसा तब करें जब पैसा सच में गया हो। यह आपके खाते में लेन-देन ट्रांसफ़र के रूप में रहेगा, कभी आय या खर्च नहीं, और यह चेतावनी बंद हो जाएगी।';
+
+  @override
+  String get lbDeclinedTransferVoidedDone => 'ट्रांसफ़र रद्द किया गया।';
+
+  @override
+  String get lbDeclinedTransferKeptDone => 'ट्रांसफ़र रखा गया।';
+
+  @override
+  String lbChangeItemName(String name) {
+    return 'नाम: $name';
+  }
+
+  @override
+  String get lbChangeNewPhoto => 'नई फ़ोटो';
+
+  @override
+  String get lbChangeNoPhoto => 'कोई फ़ोटो नहीं';
+
+  @override
+  String lbChangeConditionNote(String note) {
+    return 'हालत के बारे में: $note';
+  }
+
+  @override
+  String get lbChangeNoConditionNote => 'हालत के बारे में कोई नोट नहीं';
+
+  @override
+  String lbChangeDueBack(String date) {
+    return 'लौटाने की तारीख: $date';
+  }
+
+  @override
+  String get lbChangeNoDueBack => 'लौटाने की कोई तारीख नहीं';
+
+  @override
+  String get lbLinkNewTransfer => 'किसी खाते में नया लेन-देन ट्रांसफ़र';
+
+  @override
+  String get lbLinkNewTransferHelp =>
+      'Montra उस खाते में पैसा दर्ज करता है। इससे बैलेंस बदलता है, आय या खर्च कभी नहीं।';
+
+  @override
+  String get lbLinkExisting => 'मेरा पहले से दर्ज लेन-देन';
+
+  @override
+  String get lbLinkExistingHelp =>
+      'जैसे आपका आयात किया बैंक ट्रांसफ़र। यह लेन-देन ट्रांसफ़र बन जाता है, इसलिए दो बार नहीं गिना जाता और कभी आय या खर्च नहीं गिना जाता।';
+
+  @override
+  String get lbLinkExistingTitle => 'अपना लेन-देन चुनें';
+
+  @override
+  String get lbLinkExistingExplain =>
+      'ठीक इसी रकम के आपके लेन-देन, 30 दिनों के अंदर, सबसे पास वाले पहले। जिसे आप चुनेंगे वह लेन-देन ट्रांसफ़र बन जाएगा: आपका बैलेंस वही रहेगा और यह आय और खर्च से हट जाएगा।';
+
+  @override
+  String get lbLinkCandidatesEmptyTitle => 'कोई मेल खाता लेन-देन नहीं';
+
+  @override
+  String get lbLinkCandidatesEmptyBody =>
+      '30 दिनों के अंदर आपके किसी खर्च या आय की रकम ठीक यही नहीं है। वापस जाकर किसी खाते में नया ट्रांसफ़र दर्ज करें।';
+
+  @override
+  String get lbLinkCandidateExpense => 'खर्च';
+
+  @override
+  String get lbLinkCandidateIncome => 'आय';
+
+  @override
+  String get lbConfirmWithExisting =>
+      'पुष्टि करें और मेरा पहले से दर्ज लेन-देन जोड़ें';
+
+  @override
+  String get lbLinkedExistingDone =>
+      'जोड़ दिया गया। अब यह लेन-देन ट्रांसफ़र है।';
+
+  @override
+  String get lbForgiveRecordGift => 'इसे मेरे उपहार रजिस्टर में भी जोड़ें';
+
+  @override
+  String get lbForgiveRecordGiftHelp =>
+      'आपके निजी उपहार रजिस्टर में उन्हें दिए गए उपहार के रूप में दर्ज होगा। सिर्फ़ इस उधार के इतिहास में रखने के लिए इसे बंद करें।';
+
+  @override
+  String get lbSharedNoteLabel => 'नोट (आप दोनों देखेंगे)';
+
+  @override
+  String get lbItemSharedHelpBorrowed =>
+      'आपका दोस्त इसे देखेगा और पुष्टि करेगा कि उसने यह उधार दिया।';
+
+  @override
+  String lbItemProposeHelp(String name) {
+    return '$name बदलाव स्वीकार या अस्वीकार करेंगे। तब तक रिकॉर्ड जैसा है वैसा रहेगा। आपका निजी नोट इसमें शामिल नहीं है।';
+  }
+
+  @override
+  String get lbPersonNotFoundTitle => 'इस व्यक्ति के साथ कुछ दर्ज नहीं है';
+
+  @override
+  String get lbPersonNotFoundBody =>
+      'उनके साथ आपके देखने लायक कोई पैसा या चीज़ दर्ज नहीं है।';
+
+  @override
+  String get lbPersonNotFoundAction => 'उधार लेन-देन पर वापस जाएँ';
+
+  @override
+  String get lbPersonTitle => 'व्यक्ति';
+
+  @override
+  String get lbNetWithPerson => 'इस व्यक्ति के साथ शुद्ध';
+
+  @override
+  String get lbPersonNoMoney => 'इस व्यक्ति के साथ पैसे का कोई रिकॉर्ड नहीं।';
+
+  @override
+  String get lbPersonNoThings => 'इस व्यक्ति के साथ कोई सामान नहीं।';
+
+  @override
+  String get lbNewWithPerson => 'नया रिकॉर्ड';
+
+  @override
+  String get lbMoveToLendBorrow => 'उधार लेन-देन में ले जाएँ';
+
+  @override
+  String get lbMoveTitle => 'उधार लेन-देन में ले जाएँ';
+
+  @override
+  String lbMoveWith(String name, String group) {
+    return '$group में $name के साथ';
+  }
+
+  @override
+  String get lbMoveHelp =>
+      'दूसरा व्यक्ति स्वीकार करेगा। फिर समूह में \"उधार लेन-देन में ले जाया गया\" वाला एक मिलता-जुलता हिसाब दर्ज होगा और उतनी ही रकम का साझा उधार खुलेगा, ताकि आप में से कोई भी समूह छोड़ सके और कर्ज़ रिकॉर्ड में बना रहे।';
+
+  @override
+  String get lbMoveAmountHelp =>
+      'आप दोनों के बीच समूह जो बैलेंस सुझाता है, उसके लिए खाली छोड़ें।';
+
+  @override
+  String get lbMoveSubmit => 'उनसे स्वीकार करने को कहें';
+
+  @override
+  String get lbMoveSentDone => 'भेजा गया। उनके स्वीकार करने पर बैलेंस आ जाएगा।';
+
+  @override
+  String get lbMovedBadge => 'उधार लेन-देन में ले जाया गया';
+
+  @override
+  String get lbOpenIou => 'उधार लेन-देन में खोलें';
+
+  @override
+  String lbRecordedHeading(String currency) {
+    return '$currency में उधार लेन-देन';
+  }
+
+  @override
+  String get lbNetWorthWithRecorded => 'दर्ज उधार समेत कुल संपत्ति';
+
+  @override
+  String get lbErrRepaymentExceedsRemaining =>
+      'यह उस तारीख पर बाकी रकम (ब्याज समेत) से ज़्यादा है।';
+
+  @override
+  String lbErrRepaymentExceedsRemainingAmount(String remaining) {
+    return 'यह उस तारीख पर बाकी रकम (ब्याज समेत) से ज़्यादा है: $remaining।';
+  }
+
+  @override
+  String get lbErrDateBeforeGiven => 'यह तारीख पैसा देने से पहले की है।';
+
+  @override
+  String get lbErrTermsNeedAcceptance =>
+      'पुष्टि हो चुके उधार में बदलाव दूसरे व्यक्ति को स्वीकार करना होगा। इसके बजाय बदलाव का प्रस्ताव दें।';
+
+  @override
+  String get lbErrChangeBelowRepaid =>
+      'पहले से दर्ज वापसियाँ और माफ़ की गई रकम इस रकम से ज़्यादा हो जाएँगी।';
+
+  @override
+  String get lbErrReadOnly =>
+      'यह रिकॉर्ड अब सिर्फ़ पढ़ने के लिए है; इसका इतिहास दिखता रहेगा।';
+
+  @override
+  String get lbErrRemindersMuted =>
+      'उन्होंने इस उधार के लिए याद दिलाना बंद किया है।';
+
+  @override
+  String get lbErrReminderTooSoon =>
+      'आप हर उधार के लिए हफ़्ते में एक बार याद दिला सकते हैं।';
+
+  @override
+  String get lbErrNotShared =>
+      'सिर्फ़ साझा उधार पर प्रस्ताव दिए जा सकते हैं। निजी रिकॉर्ड को सीधे बदलें।';
+
+  @override
+  String get lbErrEditPendingDirectly => 'पुष्टि होने तक उधार को सीधे बदलें।';
+
+  @override
+  String get lbErrNoBalanceToMove =>
+      'आप दोनों के बीच ले जाने के लिए कोई बैलेंस नहीं है।';
+
+  @override
+  String get lbErrAmountExceedsGroupBalance =>
+      'रकम इस समूह में आप दोनों के बीच के बैलेंस से ज़्यादा है।';
+
+  @override
+  String lbErrAmountExceedsGroupBalanceMax(String max) {
+    return 'रकम इस समूह में आप दोनों के बीच के बैलेंस से ज़्यादा है (अधिकतम $max)।';
+  }
+
+  @override
+  String get lbErrSettlementConverted =>
+      'यह बैलेंस उधार लेन-देन में ले जाया गया है; इसे वहीं बदलें।';
+
+  @override
+  String get lbErrNotOpen => 'यह उधार अब खुला नहीं है।';
+
+  @override
+  String get lbErrNotPending => 'यह उधार पुष्टि का इंतज़ार नहीं कर रहा।';
+
+  @override
+  String get lbErrNotDraft => 'सिर्फ़ ड्राफ़्ट को भेजा या निजी रखा जा सकता है।';
+
+  @override
+  String get lbErrNotConfirmed =>
+      'खाते में दर्ज करने से पहले उधार की पुष्टि करें।';
+
+  @override
+  String get lbErrProposalPending =>
+      'एक प्रस्तावित बदलाव पहले से जवाब का इंतज़ार कर रहा है।';
+
+  @override
+  String get lbErrProposalAnswered =>
+      'इस प्रस्ताव का जवाब पहले ही दिया जा चुका है।';
+
+  @override
+  String get lbErrAccountAlreadyLinked =>
+      'यह पहले से आपके किसी खाते में दर्ज है।';
+
+  @override
+  String get lbErrConversionPending =>
+      'इस बैलेंस को ले जाने का अनुरोध पहले से पुष्टि का इंतज़ार कर रहा है।';
+
+  @override
+  String get lbErrGroupBalanceChanged =>
+      'समूह का बैलेंस बदल गया है। उधार लेन-देन में ले जाने का नया अनुरोध करें।';
+
+  @override
+  String get lbErrItemClosed => 'उधार की यह चीज़ पहले ही बंद हो चुकी है।';
+
+  @override
+  String get lbErrItemAnswered => 'इसका जवाब पहले ही दिया जा चुका है।';
+
+  @override
+  String get lbErrNothingRemaining => 'माफ़ करने को कुछ बाकी नहीं है।';
+
+  @override
+  String get lbErrRepaymentAnswered =>
+      'इस वापसी का जवाब पहले ही दिया जा चुका है।';
+
+  @override
+  String get lbErrRepaymentNotConfirmed =>
+      'खाते में दर्ज करने से पहले वापसी की पुष्टि करें।';
+
+  @override
+  String get lbErrRepaymentRejected => 'यह वापसी अस्वीकार की गई थी।';
+
+  @override
+  String lbErrLimitIous(String limit) {
+    return 'आप अधिकतम $limit खुले पैसे के रिकॉर्ड रख सकते हैं। जो पूरे हो गए हैं, उन्हें चुकता या माफ़ करें।';
+  }
+
+  @override
+  String lbErrLimitItems(String limit) {
+    return 'आप अधिकतम $limit खुली उधार की चीज़ें रख सकते हैं। जो पूरी हो गई हैं, उन्हें बंद करें।';
+  }
+
+  @override
+  String get calendarKindGiftEvent => 'उपहार का अवसर';
+
+  @override
+  String get calendarKindWarrantyEnd => 'वारंटी समाप्त';
+
+  @override
+  String get calendarKindReturnWindowEnd => 'वापसी की अवधि समाप्त';
+
+  @override
+  String get calendarKindServiceDue => 'सर्विस बाकी';
+
+  @override
+  String get calendarKindMoneyMapReview => 'मनी मैप की समीक्षा';
+
+  @override
+  String get homePlanGifts => 'उपहार';
+
+  @override
+  String get notifCategoryGiftRegister => 'उपहार रजिस्टर';
+
+  @override
+  String get searchSectionGiftFamilies => 'उपहार परिवार';
+
+  @override
+  String get searchSectionGiftEvents => 'उपहार के अवसर';
+
+  @override
+  String get widgetGiftEvents => 'उपहार के अवसर';
+
+  @override
+  String get widgetGiftEventsHelp =>
+      'आपके उपहार रजिस्टर के आने वाले अवसर, तय रकम के साथ';
+
+  @override
+  String get giftTitle => 'उपहार रजिस्टर';
+
+  @override
+  String get giftAdd => 'जोड़ें';
+
+  @override
+  String get giftAddTitle => 'उपहार रजिस्टर में जोड़ें';
+
+  @override
+  String get giftAddGave => 'मैंने दिया';
+
+  @override
+  String get giftAddReceived => 'मुझे मिला';
+
+  @override
+  String get giftAddEvent => 'अवसर जोड़ें';
+
+  @override
+  String get giftAddAtEvent => 'इस अवसर पर उपहार जोड़ें';
+
+  @override
+  String get giftAddedByYou => 'आपने जोड़ा';
+
+  @override
+  String get giftAddedByFormer => 'पहले के सह-संपादक ने जोड़ा';
+
+  @override
+  String giftAddedByName(String name) {
+    return '$name ने जोड़ा';
+  }
+
+  @override
+  String get giftAddedByLabel => 'किसने जोड़ा';
+
+  @override
+  String get giftSomeoneElse => 'एक Montra सदस्य';
+
+  @override
+  String get giftAllEvents => 'सभी उपहार अवसर';
+
+  @override
+  String get giftAlreadyDeposited => 'यह नकद पहले ही जमा हो चुका है।';
+
+  @override
+  String get giftAmount => 'रकम';
+
+  @override
+  String get giftArchive => 'संग्रहित करें';
+
+  @override
+  String get giftUnarchive => 'वापस लाएँ';
+
+  @override
+  String get giftArchived => 'संग्रहित';
+
+  @override
+  String get giftStatus => 'स्थिति';
+
+  @override
+  String get giftAtThisEvent => 'इस अवसर के उपहार';
+
+  @override
+  String giftCheckEntries(int count) {
+    return '$count प्रविष्टियाँ जाँचें';
+  }
+
+  @override
+  String get giftCity => 'शहर';
+
+  @override
+  String get giftCoEditorTitle => 'सह-संपादक';
+
+  @override
+  String get giftCoEditorHelp =>
+      'Montra पर अपने एक मित्र को पूरा रजिस्टर देखने और बदलने के लिए आमंत्रित करें; स्वीकार करने पर ही उन्हें पहुँच मिलती है। हर प्रविष्टि पर दिखता है कि किसने जोड़ी। हटाते ही उनकी पहुँच बंद हो जाती है; उनकी प्रविष्टियाँ बनी रहती हैं।';
+
+  @override
+  String get giftCoEditorAdd => 'सह-संपादक जोड़ें';
+
+  @override
+  String get giftCoEditorAddTitle => 'अपना उपहार रजिस्टर साझा करें?';
+
+  @override
+  String giftCoEditorAddBody(String name) {
+    return '$name आपका पूरा उपहार रजिस्टर देख और बदल सकेंगे।';
+  }
+
+  @override
+  String get giftCoEditorRemove => 'हटाएँ';
+
+  @override
+  String get giftCoEditorRemoveTitle => 'सह-संपादक को हटाएँ?';
+
+  @override
+  String get giftCoEditorRemoveBody =>
+      'उनकी पहुँच तुरंत बंद हो जाएगी। उनकी पिछली प्रविष्टियाँ \"पहले के सह-संपादक ने जोड़ा\" के साथ बनी रहेंगी।';
+
+  @override
+  String giftCoEditorSince(String date) {
+    return '$date से सह-संपादक';
+  }
+
+  @override
+  String giftYouCoEdit(String name) {
+    return 'आप $name का उपहार रजिस्टर सह-संपादित करते हैं।';
+  }
+
+  @override
+  String get giftLeave => 'सह-संपादन छोड़ें';
+
+  @override
+  String get giftLeaveTitle => 'यह रजिस्टर सह-संपादित करना छोड़ें?';
+
+  @override
+  String get giftLeaveBody =>
+      'आप इसे अब नहीं देख पाएँगे। आपकी प्रविष्टियाँ मालिक के पास रहेंगी।';
+
+  @override
+  String giftCount(int count) {
+    return '$count उपहार';
+  }
+
+  @override
+  String get giftCountEnvelopes => 'लिफ़ाफ़े गिनें';
+
+  @override
+  String giftCountSummary(String entries, String counted, String difference) {
+    return 'प्रविष्टियाँ $entries · गिना $counted · अंतर $difference';
+  }
+
+  @override
+  String get giftCountedBy => 'किसने गिना';
+
+  @override
+  String get giftCountedTotal => 'गिना गया नकद';
+
+  @override
+  String get giftCounterLabel => 'लिफ़ाफ़ों का नकद गिनें';
+
+  @override
+  String giftCreateCard(String name) {
+    return '\"$name\" का कार्ड बनाएँ';
+  }
+
+  @override
+  String giftNewCard(String name) {
+    return '$name (नया कार्ड)';
+  }
+
+  @override
+  String get giftCurrency => 'मुद्रा';
+
+  @override
+  String get giftDashEmpty => 'अगले 30 दिनों में कोई उपहार अवसर नहीं।';
+
+  @override
+  String giftDashPlanned(String amounts) {
+    return 'तय: $amounts';
+  }
+
+  @override
+  String get giftDate => 'तारीख़';
+
+  @override
+  String get giftDateEvent => 'अवसर की तारीख़';
+
+  @override
+  String get giftDateToday => 'आज';
+
+  @override
+  String get giftDefaultCurrency => 'मुख्य मुद्रा';
+
+  @override
+  String get giftDeposit => 'जमा करें';
+
+  @override
+  String get giftDepositHelp =>
+      'वैकल्पिक: इसे इस खाते में आय (मिले उपहार) के रूप में दर्ज करता है।';
+
+  @override
+  String get giftDepositIncomplete => 'हर हिस्से के लिए खाता और रकम चुनें।';
+
+  @override
+  String get giftDepositIntro =>
+      'गिने गए नकद को \"मिले उपहार\" श्रेणी में आय के रूप में एक खाते में, या कई खातों में बाँटकर दर्ज करता है। हिस्सों का जोड़ गिने गए नकद के बराबर होना चाहिए।';
+
+  @override
+  String get giftDepositSplit => 'दूसरे खाते में भी बाँटें';
+
+  @override
+  String get giftDepositStart => 'नकद जमा करें';
+
+  @override
+  String get giftDepositTitle => 'जमा करें (वैकल्पिक)';
+
+  @override
+  String get giftDeposited => 'जमा हो गया।';
+
+  @override
+  String get giftDepositedInto => 'किस खाते में जमा';
+
+  @override
+  String get giftDifference => 'अंतर';
+
+  @override
+  String giftDifferenceLine(String entries, String counted, String difference) {
+    return 'प्रविष्टियाँ $entries · गिना $counted · $difference का अंतर';
+  }
+
+  @override
+  String get giftMatched => 'कोई अंतर नहीं';
+
+  @override
+  String get giftDirectionGiven => 'दिया';
+
+  @override
+  String get giftDirectionReceived => 'मिला';
+
+  @override
+  String get giftEntriesCash => 'दर्ज नकद';
+
+  @override
+  String giftEntriesCashValue(String amount, int count) {
+    return '$count लिफ़ाफ़ों में $amount';
+  }
+
+  @override
+  String get giftEntriesItems => 'दर्ज चीज़ें';
+
+  @override
+  String get giftEntriesEmpty => 'अभी कोई लिफ़ाफ़ा दर्ज नहीं।';
+
+  @override
+  String get giftEntriesTitle => 'प्रविष्टियाँ';
+
+  @override
+  String get giftEntryDeleteTitle => 'यह प्रविष्टि हटाएँ';
+
+  @override
+  String get giftEntryDeleteBody =>
+      'गलती से दर्ज यह प्रविष्टि हटाएँ? जुड़ा हुआ लेन-देन आपके लेन-देन में बना रहेगा।';
+
+  @override
+  String giftEnvelopeCount(int count) {
+    return '$count लिफ़ाफ़े';
+  }
+
+  @override
+  String get giftEnvelopeHint =>
+      'परिवार लिखें, आगे दबाएँ, रकम लिखें और Enter दबाएँ। लिफ़ाफ़े का नंबर अपने-आप बढ़ता है।';
+
+  @override
+  String get giftEnvelopeItem => 'नकद नहीं, कोई चीज़';
+
+  @override
+  String get giftEnvelopeNumber => 'लिफ़ाफ़ा नं.';
+
+  @override
+  String giftEnvelopeNumberShort(int number) {
+    return 'लिफ़ाफ़ा $number';
+  }
+
+  @override
+  String get giftEnvelopeSave => 'सहेजें';
+
+  @override
+  String get giftEnvelopesIntro =>
+      'हर लिफ़ाफ़ा जल्दी दर्ज करें, फिर कुल को गिने गए नकद से मिलाएँ।';
+
+  @override
+  String get giftEnvelopesTitle => 'लिफ़ाफ़े';
+
+  @override
+  String giftRunningTotal(String total, int count) {
+    return 'कुल $total, $count लिफ़ाफ़े';
+  }
+
+  @override
+  String get giftErrCoEditorExists =>
+      'आपके रजिस्टर में पहले से एक सह-संपादक है। पहले उन्हें हटाएँ।';
+
+  @override
+  String get giftErrCoEditorFriend => 'अपने किसी मित्र को चुनें।';
+
+  @override
+  String get giftErrCountFirst => 'पहले नकद गिनें, फिर जमा करें।';
+
+  @override
+  String get giftErrCurrencyMismatch =>
+      'वह लेन-देन उपहार से अलग मुद्रा में है।';
+
+  @override
+  String giftErrDepositMismatch(String counted, String splits) {
+    return 'जमा की रकम गिने गए नकद ($counted) के बराबर होनी चाहिए; हिस्सों का जोड़ $splits है।';
+  }
+
+  @override
+  String get giftErrDeposited =>
+      'इस मुद्रा का नकद पहले ही गिना और जमा हो चुका है।';
+
+  @override
+  String giftErrEnvelopeTaken(String number) {
+    return 'लिफ़ाफ़ा $number इस अवसर पर पहले ही दर्ज है।';
+  }
+
+  @override
+  String get giftErrEventHasGifts =>
+      'इस अवसर पर उपहार दर्ज हैं। पहले उन्हें हटाएँ।';
+
+  @override
+  String get giftErrFamilyHasGifts =>
+      'इस परिवार के उपहार दर्ज हैं। कार्ड को संग्रहित करें।';
+
+  @override
+  String get giftErrIsOurs =>
+      'अपने अवसर के उपहार \"मिला\" के रूप में दर्ज होते हैं (लिफ़ाफ़े गिनें)।';
+
+  @override
+  String giftErrLimit(String limit) {
+    return 'आप इनमें से अधिकतम $limit रख सकते हैं।';
+  }
+
+  @override
+  String get giftErrNotOurs => 'लिफ़ाफ़ों की गिनती आपके अपने अवसरों के लिए है।';
+
+  @override
+  String get giftErrNothingToDeposit => 'कोई नकद नहीं गिना गया।';
+
+  @override
+  String get giftErrOwnerLeave =>
+      'यह आपका अपना रजिस्टर है। अपने सह-संपादक को हटाएँ।';
+
+  @override
+  String get giftErrPdfTooLarge =>
+      'PDF के लिए बहुत ज़्यादा पंक्तियाँ। CSV चुनें।';
+
+  @override
+  String get giftErrTransactionLinked =>
+      'यह लेन-देन पहले से किसी और उपहार से जुड़ा है।';
+
+  @override
+  String get giftErrTransactionType =>
+      'दिए गए उपहार से खर्च, या मिले उपहार से आय जोड़ें।';
+
+  @override
+  String giftEstimatedAmount(String amount) {
+    return '$amount (अनुमानित)';
+  }
+
+  @override
+  String get giftEstimatedHelp => 'हर जगह \"अनुमानित\" लिखा जाता है।';
+
+  @override
+  String get giftEstimatedValue => 'अनुमानित मूल्य';
+
+  @override
+  String giftItemsEstimated(String amount) {
+    return '$amount की चीज़ें (अनुमानित)';
+  }
+
+  @override
+  String get giftEvent => 'अवसर';
+
+  @override
+  String get giftEventDate => 'तारीख़';
+
+  @override
+  String get giftEventDeleteTitle => 'यह अवसर मिटाएँ?';
+
+  @override
+  String get giftEventDeleteBody =>
+      'केवल बिना उपहार वाला अवसर मिटाया जा सकता है।';
+
+  @override
+  String get giftEventEdit => 'अवसर बदलें';
+
+  @override
+  String get giftEventName => 'अवसर का नाम';
+
+  @override
+  String get giftEventNameHint => 'नेहा की शादी';
+
+  @override
+  String get giftEventNone => 'कोई अवसर नहीं';
+
+  @override
+  String get giftEventRequired => 'नाम और तारीख़ लिखें।';
+
+  @override
+  String get giftEventTitle => 'अवसर';
+
+  @override
+  String get giftEventType => 'प्रकार';
+
+  @override
+  String get giftEventsTitle => 'उपहार के अवसर';
+
+  @override
+  String get giftExport => 'निर्यात';
+
+  @override
+  String get giftExportCsv => 'CSV (स्प्रेडशीट)';
+
+  @override
+  String get giftExportPdf => 'PDF';
+
+  @override
+  String get giftExportEvent => 'इस अवसर के उपहार निर्यात करें';
+
+  @override
+  String get giftExportRegister => 'रजिस्टर निर्यात करें';
+
+  @override
+  String get giftExporting => 'फ़ाइल तैयार हो रही है…';
+
+  @override
+  String get giftFamiliesEmpty => 'अभी कोई परिवार कार्ड नहीं';
+
+  @override
+  String get giftFamiliesEmptyBody =>
+      'जिन परिवारों और लोगों से उपहार का लेन-देन होता है, उन्हें जोड़ें। ये निजी रहते हैं।';
+
+  @override
+  String get giftFamiliesNoMatch => 'कोई परिवार नहीं मिला';
+
+  @override
+  String get giftFamiliesPrivate =>
+      'सिर्फ़ आपके (और आपके सह-संपादक के) लिए। कभी Montra उपयोगकर्ताओं से मिलाया या संपर्क नहीं किया जाता।';
+
+  @override
+  String get giftFamiliesTitle => 'परिवार';
+
+  @override
+  String get giftFamily => 'परिवार या व्यक्ति';
+
+  @override
+  String get giftFamilyAdd => 'परिवार जोड़ें';
+
+  @override
+  String get giftFamilyEdit => 'परिवार बदलें';
+
+  @override
+  String get giftFamilyDeleteTitle => 'यह कार्ड मिटाएँ?';
+
+  @override
+  String get giftFamilyDeleteBody =>
+      'इस कार्ड पर कोई उपहार नहीं है, इसलिए इसे मिटाया जा सकता है।';
+
+  @override
+  String get giftFamilyKeepHint =>
+      'उपहार वाला कार्ड संग्रहित हो सकता है, मिटाया नहीं जा सकता।';
+
+  @override
+  String get giftFamilyName => 'नाम';
+
+  @override
+  String get giftFamilyRequired => 'परिवार चुनें या नाम लिखें।';
+
+  @override
+  String get giftFamilyTitle => 'परिवार';
+
+  @override
+  String get giftFinish => 'पूरा करें';
+
+  @override
+  String get giftFinishTitle => 'गिनती पूरी करें';
+
+  @override
+  String get giftGiftsLabel => 'उपहार';
+
+  @override
+  String giftGivenRecorded(int count) {
+    return '$count दिए गए उपहार दर्ज हैं।';
+  }
+
+  @override
+  String giftHistoryLine(String what, String date) {
+    return '$date को $what';
+  }
+
+  @override
+  String giftHistoryLineAt(String what, String event, String date) {
+    return '$event पर $what ($date)';
+  }
+
+  @override
+  String get giftHostFamily => 'मेज़बान परिवार';
+
+  @override
+  String get giftHostFamilyNone => 'कोई मेज़बान परिवार नहीं';
+
+  @override
+  String get giftItemName => 'चीज़ क्या है?';
+
+  @override
+  String get giftItemRequired => 'बताएँ कि चीज़ क्या है।';
+
+  @override
+  String get giftKindCash => 'नकद';
+
+  @override
+  String get giftKindItem => 'चीज़';
+
+  @override
+  String giftLastGift(String date) {
+    return 'आख़िरी उपहार: $date';
+  }
+
+  @override
+  String giftLimitOf(int count, int max) {
+    return '$max में से $count';
+  }
+
+  @override
+  String get giftLimitsTitle => 'उचित उपयोग';
+
+  @override
+  String get giftLoading => 'उपहार रजिस्टर लोड हो रहा है';
+
+  @override
+  String get giftLoadMore => 'और दिखाएँ';
+
+  @override
+  String get giftManage => 'प्रबंधित करें';
+
+  @override
+  String get giftManageSeasons => 'उपहार के मौसम प्रबंधित करें';
+
+  @override
+  String get giftMarkGiven => 'दिया हुआ दर्ज करें';
+
+  @override
+  String get giftMarkedGiven => 'दिया हुआ दर्ज हो गया।';
+
+  @override
+  String get giftMembers => 'सदस्य';
+
+  @override
+  String get giftMembersHelp => 'हर पंक्ति में एक नाम';
+
+  @override
+  String get giftMoreActions => 'और विकल्प';
+
+  @override
+  String get giftMyRegister => 'मेरा रजिस्टर';
+
+  @override
+  String giftTheirRegister(String name) {
+    return '$name का रजिस्टर (सह-संपादक)';
+  }
+
+  @override
+  String get giftRegisterLabel => 'रजिस्टर';
+
+  @override
+  String get giftNameRequired => 'नाम लिखें।';
+
+  @override
+  String get giftNoHostedEvents => 'अभी उनके किसी अवसर की जानकारी नहीं।';
+
+  @override
+  String get giftNoPlanned => 'अभी कोई रकम तय नहीं।';
+
+  @override
+  String get giftNoneAtEvent => 'इस अवसर पर अभी कोई उपहार दर्ज नहीं।';
+
+  @override
+  String get giftNotFoundTitle => 'उपलब्ध नहीं';
+
+  @override
+  String get giftNotFoundBody =>
+      'यह किसी ऐसे उपहार रजिस्टर में नहीं है जिसे आप खोल सकें। हो सकता है यह हटा दिया गया हो, या आपकी सह-संपादक पहुँच खत्म हो गई हो।';
+
+  @override
+  String get giftNote => 'टिप्पणी';
+
+  @override
+  String get giftNoteHint => 'माँ के साथ, हम दोनों की ओर से दिया';
+
+  @override
+  String get giftNotes => 'टिप्पणियाँ';
+
+  @override
+  String get giftNothingYet => 'अभी कुछ दर्ज नहीं।';
+
+  @override
+  String get giftPaidFrom => 'किस खाते से दिया';
+
+  @override
+  String get giftPaidFromHelp =>
+      'वैकल्पिक: इसे इस खाते में खर्च (दिए गए उपहार) के रूप में दर्ज करता है।';
+
+  @override
+  String get giftPaidFromNone => 'किसी खाते में दर्ज नहीं';
+
+  @override
+  String get giftPastEmpty => 'कोई पिछला अवसर नहीं।';
+
+  @override
+  String giftPercentValue(int percent) {
+    return '$percent प्रतिशत';
+  }
+
+  @override
+  String get giftPhoto => 'उपहार की फ़ोटो';
+
+  @override
+  String get giftPhotoAdd => 'फ़ोटो जोड़ें';
+
+  @override
+  String get giftPhotoReplace => 'फ़ोटो बदलें';
+
+  @override
+  String get giftPhotoUploading => 'अपलोड हो रहा है…';
+
+  @override
+  String get giftPickEvent => 'अवसर चुनें';
+
+  @override
+  String get giftPickFamily => 'परिवार चुनें';
+
+  @override
+  String get giftPlanned => 'तय रकम';
+
+  @override
+  String get giftPlannedAmount => 'तय रकम';
+
+  @override
+  String get giftPlannedSaved => 'तय रकम सहेजी गई।';
+
+  @override
+  String get giftPrefilledPlanned => 'तय रकम भरी गई है; ज़रूरत हो तो बदलें।';
+
+  @override
+  String get giftPrivacyNote =>
+      'आपका उपहार रजिस्टर निजी है: इसे केवल आप और आपका सह-संपादक देख सकते हैं।';
+
+  @override
+  String get giftQuietHint => 'शोक के अवसर पर सुझाव पहले से बंद रहते हैं।';
+
+  @override
+  String get giftQuietNote => 'शोक के अवसर का एक शांत रिकॉर्ड।';
+
+  @override
+  String get giftRecentEmpty => 'अभी कोई उपहार दर्ज नहीं।';
+
+  @override
+  String get giftRecentTitle => 'हाल की प्रविष्टियाँ';
+
+  @override
+  String giftReciprocityTitle(String family) {
+    return '$family के साथ इतिहास';
+  }
+
+  @override
+  String get giftRecordNotice =>
+      'यह सिर्फ़ एक रिकॉर्ड है, चुकाने के लिए कोई पैसा नहीं।';
+
+  @override
+  String get giftRelation => 'रिश्ता';
+
+  @override
+  String get giftRelationCloseFamily => 'करीबी परिवार';
+
+  @override
+  String get giftRelationRelative => 'रिश्तेदार';
+
+  @override
+  String get giftRelationFriend => 'मित्र';
+
+  @override
+  String get giftRelationColleague => 'सहकर्मी';
+
+  @override
+  String get giftRelationNeighbour => 'पड़ोसी';
+
+  @override
+  String get giftRelationOther => 'अन्य';
+
+  @override
+  String get giftRelationNone => 'तय नहीं';
+
+  @override
+  String get giftRelationTableTitle => 'रिश्ते के हिसाब से रकम';
+
+  @override
+  String get giftRelationTableHelp =>
+      '\"रिश्ते के हिसाब से तय\" नियम में, और जब किसी परिवार के साथ कोई इतिहास न हो, तब इस्तेमाल होती है।';
+
+  @override
+  String get giftRuleTitle => 'सुझाव का नियम';
+
+  @override
+  String get giftRuleMatchLast => 'जितना उन्होंने पिछली बार दिया, उतना';
+
+  @override
+  String giftRuleLastPlusPercent(int percent) {
+    return 'उन्होंने पिछली बार जो दिया + $percent %';
+  }
+
+  @override
+  String get giftRuleRelationTable => 'रिश्ते के हिसाब से तय';
+
+  @override
+  String get giftRuleAverage => 'उनके दिए उपहारों का औसत';
+
+  @override
+  String get giftSaveCount => 'गिनती सहेजें';
+
+  @override
+  String get giftSaved => 'उपहार सहेजा गया।';
+
+  @override
+  String get giftSavedCount => 'सहेजी गई गिनती';
+
+  @override
+  String get giftSearchFamilies => 'परिवार खोजें';
+
+  @override
+  String get giftSeasonAdd => 'मौसम जोड़ें';
+
+  @override
+  String get giftSeasonAddCurrency => 'दूसरी मुद्रा में बजट';
+
+  @override
+  String get giftSeasonAlert100 => 'बजट पूरा इस्तेमाल हुआ';
+
+  @override
+  String get giftSeasonAlert80 => 'बजट का 80 % इस्तेमाल हुआ';
+
+  @override
+  String get giftSeasonAlertsTitle => 'सूचनाएँ';
+
+  @override
+  String get giftSeasonBudget => 'बजट';
+
+  @override
+  String get giftSeasonBudgets => 'हर मुद्रा का बजट';
+
+  @override
+  String get giftSeasonDeleteTitle => 'यह मौसम मिटाएँ?';
+
+  @override
+  String get giftSeasonDeleteBody =>
+      'इसका बजट हट जाएगा; उपहार और अवसर बने रहेंगे।';
+
+  @override
+  String get giftSeasonEdit => 'मौसम बदलें';
+
+  @override
+  String get giftSeasonEnd => 'खत्म होने की तारीख़';
+
+  @override
+  String get giftSeasonExplain =>
+      'मौसम में तय रकम और दिए गए उपहार इसके बजट में गिने जाते हैं। 80 % और 100 % पर सूचना मिलती है।';
+
+  @override
+  String get giftSeasonName => 'मौसम का नाम';
+
+  @override
+  String get giftSeasonNameHint => 'शादियों का मौसम नवंबर–फ़रवरी';
+
+  @override
+  String get giftSeasonNoAlerts => 'अभी कोई सूचना नहीं।';
+
+  @override
+  String get giftSeasonNothingYet => 'अभी कुछ तय या दिया नहीं गया।';
+
+  @override
+  String giftSeasonPercent(int percent) {
+    return 'बजट का $percent % इस्तेमाल हुआ';
+  }
+
+  @override
+  String get giftSeasonRequired => 'नाम, शुरू और अंत की तारीख़ लिखें।';
+
+  @override
+  String giftSeasonSplit(String given, String planned) {
+    return 'दिया $given · तय $planned';
+  }
+
+  @override
+  String get giftSeasonStart => 'शुरू होने की तारीख़';
+
+  @override
+  String get giftSeasonTitle => 'मौसम';
+
+  @override
+  String giftSeasonUsed(String used, String budget) {
+    return '$budget में से $used';
+  }
+
+  @override
+  String giftSeasonUsedNoBudget(String used) {
+    return '$used (इस मुद्रा में कोई बजट नहीं)';
+  }
+
+  @override
+  String get giftSeasonsEmpty => 'अभी कोई उपहार मौसम नहीं';
+
+  @override
+  String get giftSeasonsEmptyBody =>
+      'तारीख़ों की अवधि और बजट तय करें, जैसे शादियों के मौसम के लिए।';
+
+  @override
+  String get giftSeasonsNoneCurrent => 'अभी कोई मौसम नहीं चल रहा।';
+
+  @override
+  String get giftSeasonsTitle => 'उपहार के मौसम';
+
+  @override
+  String get giftSeeAll => 'उपहार रजिस्टर खोलें';
+
+  @override
+  String get giftSettingsSaved => 'सेटिंग्स सहेजी गईं।';
+
+  @override
+  String get giftSettingsTitle => 'उपहार रजिस्टर सेटिंग्स';
+
+  @override
+  String get giftShagunRounding => 'शगुन राउंडिंग';
+
+  @override
+  String get giftShagunRoundingHelp =>
+      'निकटतम सौ तक राउंड करें, फिर 1 जोड़ें ताकि अंत में 1 आए (₹500 → ₹501)।';
+
+  @override
+  String get giftShowArchived => 'संग्रहित कार्ड दिखाएँ';
+
+  @override
+  String get giftSideOurs => 'हमारा अवसर';
+
+  @override
+  String get giftSideTheirs => 'उनका अवसर';
+
+  @override
+  String giftStepAverage(int count, String sum, String amount) {
+    return 'उनके दिए $count नकद उपहारों का औसत (कुल $sum) = $amount';
+  }
+
+  @override
+  String giftStepLastReceived(String amount, String date) {
+    return 'उन्होंने पिछली बार $date को $amount दिए।';
+  }
+
+  @override
+  String giftStepLastReceivedAt(String amount, String event, String date) {
+    return 'उन्होंने पिछली बार $event ($date) पर $amount दिए।';
+  }
+
+  @override
+  String get giftStepNoHistory =>
+      'इस मुद्रा में उनसे अभी कोई नकद उपहार नहीं मिला, इसलिए उनके रिश्ते की रकम ली गई।';
+
+  @override
+  String giftStepPercent(int percent, String amount) {
+    return '+ $percent % = $amount';
+  }
+
+  @override
+  String giftStepRelation(String relation, String amount) {
+    return '$relation के लिए आपकी रकम: $amount';
+  }
+
+  @override
+  String giftStepResult(String amount) {
+    return 'सुझाव: $amount';
+  }
+
+  @override
+  String giftStepRounding(String from, String step, String amount) {
+    return 'शगुन राउंडिंग: $from को निकटतम $step तक, फिर +1 = $amount';
+  }
+
+  @override
+  String get giftSuggestedTitle => 'सुझाई गई रकम';
+
+  @override
+  String get giftSuggestionNoFamily =>
+      'सुझाव देखने के लिए मेज़बान परिवार चुनें।';
+
+  @override
+  String get giftSuggestionNoHistory =>
+      'कोई सुझाव नहीं: इस मुद्रा में उनसे कुछ नहीं मिला और उनके रिश्ते की कोई रकम तय नहीं।';
+
+  @override
+  String get giftSuggestionNoRelation =>
+      'कोई सुझाव नहीं: परिवार कार्ड पर उनका रिश्ता चुनें।';
+
+  @override
+  String get giftSuggestionNoRelationAmount =>
+      'कोई सुझाव नहीं: सेटिंग्स में उनके रिश्ते की रकम तय करें।';
+
+  @override
+  String get giftSuggestionOff => 'इस अवसर के लिए सुझाव बंद हैं।';
+
+  @override
+  String get giftSuggestionsSwitch => 'रकम सुझाएँ';
+
+  @override
+  String get giftTabPast => 'पिछले';
+
+  @override
+  String get giftTabUpcoming => 'आने वाले';
+
+  @override
+  String get giftTheirEvents => 'उनके अवसर';
+
+  @override
+  String giftTheyGaveTotal(String currency) {
+    return 'उन्होंने आपको दिया ($currency)';
+  }
+
+  @override
+  String giftYouGaveTotal(String currency) {
+    return 'आपने उन्हें दिया ($currency)';
+  }
+
+  @override
+  String get giftTheyGaveYou => 'उन्होंने आपको दिया';
+
+  @override
+  String get giftYouGaveThem => 'आपने उन्हें दिया';
+
+  @override
+  String get giftTypeBirthday => 'जन्मदिन';
+
+  @override
+  String get giftTypeCondolence => 'शोक';
+
+  @override
+  String get giftTypeEngagement => 'सगाई';
+
+  @override
+  String get giftTypeFestival => 'त्योहार';
+
+  @override
+  String get giftTypeHousewarming => 'गृह प्रवेश';
+
+  @override
+  String get giftTypeNamingCeremony => 'नामकरण';
+
+  @override
+  String get giftTypeOther => 'अन्य';
+
+  @override
+  String get giftTypeWedding => 'शादी';
+
+  @override
+  String get giftTypeTotal => 'कुल लिखें';
+
+  @override
+  String get giftUseCounter => 'नोट और सिक्के गिनें';
+
+  @override
+  String get giftUpcomingEmpty => 'कोई आने वाला अवसर नहीं।';
+
+  @override
+  String get giftUpcomingTitle => 'आने वाले अवसर';
+
+  @override
+  String get giftUseSuggestion => 'यह रकम तय करें';
+
+  @override
+  String get giftWhyThisNumber => 'यह रकम क्यों';
+
+  @override
+  String giftPlannedShort(String amount) {
+    return 'तय $amount';
+  }
+
+  @override
+  String budgetAlertGiftSeason(String name, int percent, String currency) {
+    return 'उपहार मौसम “$name” $percent % पर ($currency)';
+  }
+
+  @override
+  String budgetAlertGiftSeasonAny(String name, int percent) {
+    return 'उपहार मौसम “$name” $percent % पर';
+  }
+
+  @override
+  String get giftAccountRequired => 'दर्ज करने के लिए खाता चुनें।';
+
+  @override
+  String get giftCoEditorInvite => 'सह-संपादक आमंत्रित करें';
+
+  @override
+  String giftCoEditorInviteBody(String name) {
+    return '$name के स्वीकार करने पर वे आपका पूरा उपहार रजिस्टर देख और बदल सकेंगे। तब तक वे इसका कुछ नहीं देख पाएँगे, और आप आमंत्रण वापस ले सकते हैं।';
+  }
+
+  @override
+  String get giftCoEditorInviteSend => 'आमंत्रण भेजें';
+
+  @override
+  String giftCoEditorInviteTitle(String name) {
+    return '$name को सह-संपादन के लिए आमंत्रित करें?';
+  }
+
+  @override
+  String get giftCoEditorRemoved =>
+      'सह-संपादक हटाया गया। उनकी पहुँच खत्म हो गई है।';
+
+  @override
+  String get giftCountChanged =>
+      'गिनती कहीं और बदली गई थी, इसलिए हमने नई गिनती लोड की है। उसे जाँचें और फिर से सहेजें।';
+
+  @override
+  String get giftCountsNowhere => 'यह किसी भी कुल में नहीं गिना जाता।';
+
+  @override
+  String get giftEditTitle => 'उपहार बदलें';
+
+  @override
+  String get giftEditVoided =>
+      'यह उपहार रद्द है। बदलने के लिए पहले इसे वापस लाएँ।';
+
+  @override
+  String get giftEntryRestore => 'यह प्रविष्टि वापस लाएँ';
+
+  @override
+  String get giftEntryVoid => 'यह प्रविष्टि रद्द करें';
+
+  @override
+  String get giftErrEnvelopeNumberTaken =>
+      'यह लिफ़ाफ़ा नंबर इस अवसर पर पहले ही दर्ज है।';
+
+  @override
+  String get giftErrGiftNotVoided => 'यह उपहार रद्द नहीं है।';
+
+  @override
+  String get giftErrGiftVoided => 'यह उपहार रद्द है। पहले इसे वापस लाएँ।';
+
+  @override
+  String get giftErrInvitationAnswered =>
+      'इस आमंत्रण का जवाब पहले ही दिया जा चुका है या इसे वापस ले लिया गया है।';
+
+  @override
+  String get giftErrInvitationPending =>
+      'आपने पहले ही किसी को आमंत्रित किया है। पहले वह आमंत्रण वापस लें।';
+
+  @override
+  String get giftEventCreateAndChoose => 'बनाएँ और चुनें';
+
+  @override
+  String get giftEventNew => 'नया अवसर';
+
+  @override
+  String get giftInvitationAccept => 'स्वीकार करें';
+
+  @override
+  String giftInvitationAcceptFor(String name) {
+    return '$name का आमंत्रण स्वीकार करें';
+  }
+
+  @override
+  String giftInvitationAccepted(String name) {
+    return 'अब आप $name का उपहार रजिस्टर सह-संपादित करते हैं।';
+  }
+
+  @override
+  String get giftInvitationDecline => 'अस्वीकार करें';
+
+  @override
+  String get giftInvitationDeclineBody =>
+      'उनके रजिस्टर का कुछ भी आपसे साझा नहीं होगा। उन्हें बताया जाएगा कि आमंत्रण अस्वीकार हुआ।';
+
+  @override
+  String giftInvitationDeclineFor(String name) {
+    return '$name का आमंत्रण अस्वीकार करें';
+  }
+
+  @override
+  String get giftInvitationDeclineTitle => 'यह आमंत्रण अस्वीकार करें?';
+
+  @override
+  String get giftInvitationDeclined => 'आमंत्रण अस्वीकार किया गया।';
+
+  @override
+  String giftInvitationFrom(String name) {
+    return '$name ने आपको अपना उपहार रजिस्टर सह-संपादित करने के लिए आमंत्रित किया है';
+  }
+
+  @override
+  String get giftInvitationGone => 'यह आमंत्रण अब उपलब्ध नहीं है।';
+
+  @override
+  String get giftInvitationHelp =>
+      'स्वीकार करने पर आप उनका पूरा रजिस्टर देख और बदल सकेंगे, और आप जो जोड़ेंगे वह उन्हें दिखेगा। आप कभी भी सह-संपादन छोड़ सकते हैं।';
+
+  @override
+  String get giftInvitationNotFriends =>
+      'आप तभी स्वीकार कर सकते हैं जब आप दोनों मित्र हों।';
+
+  @override
+  String get giftInvitationsEmpty => 'कोई आमंत्रण नहीं';
+
+  @override
+  String get giftInvitationsEmptyBody =>
+      'जब कोई मित्र आपको अपना उपहार रजिस्टर सह-संपादित करने के लिए आमंत्रित करेगा, तो वह यहाँ दिखेगा।';
+
+  @override
+  String get giftInvitationsLoading => 'आमंत्रण लोड हो रहे हैं';
+
+  @override
+  String giftInvitationsPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'उपहार रजिस्टर सह-संपादित करने के $count आमंत्रण',
+      one: 'उपहार रजिस्टर सह-संपादित करने का 1 आमंत्रण',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftInvitationsPendingBody => 'स्वीकार या अस्वीकार करें';
+
+  @override
+  String get giftInvitationsTitle => 'सह-संपादन के आमंत्रण';
+
+  @override
+  String get giftInviteCancel => 'आमंत्रण वापस लें';
+
+  @override
+  String giftInviteCancelBody(String name) {
+    return '$name अब इसे स्वीकार नहीं कर पाएँगे।';
+  }
+
+  @override
+  String get giftInviteCancelTitle => 'आमंत्रण वापस लें?';
+
+  @override
+  String get giftInviteCancelled => 'आमंत्रण वापस लिया गया।';
+
+  @override
+  String get giftInviteGone =>
+      'आमंत्रण का जवाब पहले ही दिया जा चुका है, इसलिए हमने नई जानकारी लोड की है।';
+
+  @override
+  String giftInvitePendingTo(String name) {
+    return '$name को भेजे आमंत्रण के जवाब का इंतज़ार है';
+  }
+
+  @override
+  String giftInviteSent(String name) {
+    return '$name को आमंत्रण भेजा गया। स्वीकार करने पर ही उन्हें पहुँच मिलेगी।';
+  }
+
+  @override
+  String giftInvitedOn(String date) {
+    return '$date को आमंत्रित किया';
+  }
+
+  @override
+  String get giftLeft => 'आपने सह-संपादन छोड़ दिया। आपकी पहुँच खत्म हो गई है।';
+
+  @override
+  String giftLinkHelpExpense(String currency) {
+    return '$currency में आपके अपने खर्च, जो किसी और उपहार से नहीं जुड़े।';
+  }
+
+  @override
+  String giftLinkHelpIncome(String currency) {
+    return '$currency में आपकी अपनी आय, जो किसी और उपहार से नहीं जुड़ी।';
+  }
+
+  @override
+  String get giftLinkRequired => 'जोड़ने के लिए लेन-देन चुनें।';
+
+  @override
+  String get giftOpenOwnedItem => 'मेरी चीज़ें में यह चीज़ खोलें';
+
+  @override
+  String get giftPaymentLinkExpense => 'पहले से दर्ज कोई खर्च जोड़ें';
+
+  @override
+  String get giftPaymentLinkIncome => 'पहले से दर्ज कोई आय जोड़ें';
+
+  @override
+  String get giftPaymentNone => 'कोई लेन-देन नहीं';
+
+  @override
+  String get giftPaymentRecordExpense => 'नया खर्च दर्ज करें';
+
+  @override
+  String get giftPaymentRecordIncome => 'नई आय दर्ज करें';
+
+  @override
+  String get giftPhotoAttached => 'फ़ोटो जुड़ी है';
+
+  @override
+  String get giftPhotoRemove => 'फ़ोटो हटाएँ';
+
+  @override
+  String get giftPickAccount => 'खाता चुनें';
+
+  @override
+  String get giftPickEventEmpty => 'अभी कोई अवसर नहीं।';
+
+  @override
+  String get giftPickTransaction => 'लेन-देन चुनें';
+
+  @override
+  String get giftPickTransactionEmpty => 'जोड़ने के लिए कोई लेन-देन नहीं';
+
+  @override
+  String get giftPickTransactionExpense => 'खर्च जोड़ें';
+
+  @override
+  String get giftPickTransactionIncome => 'आय जोड़ें';
+
+  @override
+  String get giftPickTransactionLoading => 'आपके लेन-देन लोड हो रहे हैं';
+
+  @override
+  String get giftPickTransactionSearch => 'विवरण, टिप्पणी या व्यापारी खोजें';
+
+  @override
+  String get giftRecountHelp => 'फिर से सहेजने पर सहेजी गई गिनती बदल जाएगी।';
+
+  @override
+  String get giftRestore => 'वापस लाएँ';
+
+  @override
+  String get giftRestoredDone => 'उपहार वापस लाया गया। यह फिर से गिना जाएगा।';
+
+  @override
+  String giftRuleEventOnly(String rule) {
+    return '$rule (सिर्फ़ इस अवसर के लिए)';
+  }
+
+  @override
+  String giftRuleEventOwn(String rule) {
+    return 'इस अवसर के अपने नियम से निकाला गया: $rule।';
+  }
+
+  @override
+  String get giftRuleOverrideEvent => 'इस अवसर के लिए अलग नियम';
+
+  @override
+  String get giftRuleOverrideRegister => 'मेरे रजिस्टर का नियम इस्तेमाल करें';
+
+  @override
+  String giftRuleOverrideRegisterNow(String rule) {
+    return 'अभी: $rule';
+  }
+
+  @override
+  String giftRuleWithRounding(String rule) {
+    return '$rule, शगुन राउंडिंग';
+  }
+
+  @override
+  String giftSeasonAlertIn(String alert, String currency) {
+    return '$alert ($currency)';
+  }
+
+  @override
+  String giftSeasonAlertReached(String date) {
+    return '$date को पहुँचा';
+  }
+
+  @override
+  String get giftTransaction => 'लेन-देन';
+
+  @override
+  String get giftTransactionExpense => 'खर्च';
+
+  @override
+  String get giftTransactionIncome => 'आय';
+
+  @override
+  String get giftTransactionLinked => 'जुड़ा हुआ लेन-देन';
+
+  @override
+  String get giftUpdated => 'उपहार बदला गया।';
+
+  @override
+  String get giftVoid => 'रद्द करें';
+
+  @override
+  String get giftVoidBody =>
+      'यह इतिहास में “रद्द” के निशान के साथ बना रहेगा, पर कुल, परिवार के साथ इतिहास, सुझाव, मौसम या लिफ़ाफ़ों के कुल में नहीं गिना जाएगा। जुड़ा लेन-देन आपके लेन-देन में बना रहेगा। आप इसे वापस ला सकते हैं।';
+
+  @override
+  String get giftVoidConfirm => 'उपहार रद्द करें';
+
+  @override
+  String get giftVoidReason => 'कारण';
+
+  @override
+  String get giftVoidReasonHint => 'दो बार दर्ज हुआ';
+
+  @override
+  String get giftVoidTitle => 'यह उपहार रद्द करें?';
+
+  @override
+  String get giftVoided => 'रद्द';
+
+  @override
+  String get giftVoidedByFormer => 'पहले के सह-संपादक ने रद्द किया';
+
+  @override
+  String giftVoidedByName(String name) {
+    return '$name ने रद्द किया';
+  }
+
+  @override
+  String get giftVoidedByYou => 'आपने रद्द किया';
+
+  @override
+  String get giftVoidedDone => 'उपहार रद्द किया गया। अब यह नहीं गिना जाएगा।';
+
+  @override
+  String giftVoidedOn(String date) {
+    return '$date को रद्द किया गया';
+  }
+
+  @override
+  String giftVoidedReason(String reason) {
+    return 'रद्द: $reason';
+  }
+
+  @override
+  String get widgetKitty => 'किटी';
+
+  @override
+  String get widgetKittyHelp => 'आपकी खुली किटी, हाथ में नकद और आपकी स्थिति';
+
+  @override
+  String get notifCategoryKitty => 'किटी';
+
+  @override
+  String get ktTitle => 'किटी';
+
+  @override
+  String get ktSectionTitle => 'किटी';
+
+  @override
+  String get ktSeeAll => 'सभी किटी देखें';
+
+  @override
+  String get ktLoading => 'किटी लोड हो रही हैं';
+
+  @override
+  String get ktNew => 'नई किटी';
+
+  @override
+  String get ktCreate => 'किटी बनाएं';
+
+  @override
+  String get ktCreated => 'किटी बन गई।';
+
+  @override
+  String get ktSaved => 'किटी सहेजी गई।';
+
+  @override
+  String get ktSettingsTitle => 'किटी सेटिंग';
+
+  @override
+  String get ktGroupEmpty =>
+      'अभी कोई किटी नहीं है। पहले से पैसे एक पूल में इकट्ठा करें जिसे एक सदस्य रखता है।';
+
+  @override
+  String get ktTabOpen => 'खुली';
+
+  @override
+  String get ktTabClosed => 'बंद';
+
+  @override
+  String get ktEmptyOpenTitle => 'कोई खुली किटी नहीं';
+
+  @override
+  String get ktEmptyOpenBody =>
+      'पहले से पैसे इकट्ठा करने और उससे साझा खर्च चुकाने के लिए एक शुरू करें।';
+
+  @override
+  String get ktEmptyClosed => 'अभी कोई बंद किटी नहीं।';
+
+  @override
+  String get ktSomeone => 'कोई';
+
+  @override
+  String get ktDeletedMember => 'हटाया गया सदस्य';
+
+  @override
+  String get ktSystemActor => 'Montra';
+
+  @override
+  String get ktStateDraft => 'ड्राफ़्ट';
+
+  @override
+  String get ktStateCollecting => 'इकट्ठा हो रही है';
+
+  @override
+  String get ktStateActive => 'सक्रिय';
+
+  @override
+  String get ktStateClosing => 'बंद हो रही है';
+
+  @override
+  String get ktStateClosed => 'बंद';
+
+  @override
+  String get ktStateCancelled => 'रद्द';
+
+  @override
+  String get ktStateOther => 'अन्य';
+
+  @override
+  String get ktRuleByUsage => 'इस्तेमाल के हिसाब से लौटाएं';
+
+  @override
+  String get ktRuleEqually => 'बराबर लौटाएं';
+
+  @override
+  String get ktRuleByContribution => 'योगदान के हिसाब से लौटाएं';
+
+  @override
+  String get ktRuleRollOver => 'आगे ले जाएं';
+
+  @override
+  String get ktRuleDonate => 'दान या ट्रीट';
+
+  @override
+  String get ktRuleByUsageHelp =>
+      'हर व्यक्ति को ठीक उतना वापस मिलता है जितना उसने डाला, उसके खर्च के हिस्से को घटाकर।';
+
+  @override
+  String get ktRuleEquallyHelp =>
+      'बची नकदी बराबर बांटी जाती है, चाहे किसी ने कितना भी इस्तेमाल किया हो।';
+
+  @override
+  String get ktRuleByContributionHelp =>
+      'बची नकदी हर व्यक्ति के डाले गए पैसे के अनुपात में बांटी जाती है।';
+
+  @override
+  String get ktRuleRollOverHelp =>
+      'बचा पैसा अगली अवधि के लिए रहता है, या इस समूह की दूसरी किटी में चला जाता है।';
+
+  @override
+  String get ktRuleDonateHelp =>
+      'बचा पैसा एक समूह खर्च पर लगता है, जैसे विदाई का खाना। सबको मंज़ूरी देनी होगी।';
+
+  @override
+  String get ktPledgeEqual => 'बराबर';
+
+  @override
+  String get ktPledgeCustom => 'अलग-अलग राशि';
+
+  @override
+  String get ktPledgeShares => 'हिस्सों के हिसाब से';
+
+  @override
+  String get ktMethodCash => 'नकद';
+
+  @override
+  String get ktMethodUpi => 'UPI';
+
+  @override
+  String get ktMethodBank => 'बैंक ट्रांसफ़र';
+
+  @override
+  String get ktMethodOther => 'अन्य';
+
+  @override
+  String get ktMethodLabel => 'कैसे चुकाया';
+
+  @override
+  String get ktMethodHelp => 'सिर्फ़ एक लेबल। Montra कभी पैसे नहीं भेजता।';
+
+  @override
+  String get ktTreatmentLabel => 'बिना कारण के अंतर';
+
+  @override
+  String get ktTreatmentHolder => 'रखने वाला उठाएगा';
+
+  @override
+  String get ktTreatmentSplit => 'बराबर बांटें';
+
+  @override
+  String get ktTreatmentHolderHelp =>
+      'ज़्यादा नकदी रखने वाले को मिलती है; कम नकदी रखने वाले पर बकाया होती है।';
+
+  @override
+  String get ktTreatmentSplitHelp => 'अंतर सदस्यों में बराबर बांटा जाता है।';
+
+  @override
+  String get ktBasisLabel => 'टॉप-अप कैसे बांटें';
+
+  @override
+  String get ktBasisPledge => 'वादे के तरीके से';
+
+  @override
+  String get ktBasisSpend => 'अब तक के हर व्यक्ति के खर्च से';
+
+  @override
+  String get ktContribReported => 'रखने वाले की पुष्टि बाकी';
+
+  @override
+  String get ktContribConfirmed => 'पुष्टि हुई';
+
+  @override
+  String get ktContribDisputed => 'नहीं मिला';
+
+  @override
+  String get ktContribVoided => 'रद्द';
+
+  @override
+  String get ktSettleProposed => 'चुकाना है';
+
+  @override
+  String get ktSettleReported => 'चुकाया बताया';
+
+  @override
+  String get ktSettleConfirmed => 'पुष्टि हुई';
+
+  @override
+  String get ktSettleDisputed => 'विवादित';
+
+  @override
+  String get ktSettleWaived => 'छोड़ दिया';
+
+  @override
+  String get ktSettleMoved => 'समूह बैलेंस में ले जाया गया';
+
+  @override
+  String get ktSettleCancelled => 'रद्द';
+
+  @override
+  String get ktCountMatches => 'गिना, मेल खाता है';
+
+  @override
+  String get ktCountMissedExpense => 'छूटा हुआ खर्च';
+
+  @override
+  String get ktCountMissedContribution => 'छूटा हुआ योगदान';
+
+  @override
+  String get ktCountUnexplained => 'बिना कारण';
+
+  @override
+  String get ktCountMissedExpenseHelp =>
+      'खर्च अभी जोड़ें; जब तक नहीं जोड़ेंगे कुछ नहीं बदलेगा।';
+
+  @override
+  String get ktCountMissedContributionHelp =>
+      'योगदान अभी दर्ज करें; जब तक नहीं करेंगे कुछ नहीं बदलेगा।';
+
+  @override
+  String get ktCountUnexplainedHelp =>
+      'एक अंतर के रूप में दर्ज होगा जिसे हर सदस्य देख सकता है।';
+
+  @override
+  String ktEvCreated(String actor) {
+    return '$actor ने किटी बनाई';
+  }
+
+  @override
+  String ktEvHolderAsked(String actor, String subject) {
+    return '$actor ने $subject से पैसे रखने को कहा';
+  }
+
+  @override
+  String ktEvHolderAccepted(String actor) {
+    return '$actor ने पैसे रखना स्वीकार किया';
+  }
+
+  @override
+  String ktEvHolderDeclined(String actor) {
+    return '$actor ने पैसे रखने से मना किया';
+  }
+
+  @override
+  String get ktEvCollecting => 'इकट्ठा करना शुरू हुआ';
+
+  @override
+  String get ktEvSpending => 'खर्च करना शुरू हुआ';
+
+  @override
+  String ktEvMemberAdded(String actor, String subject) {
+    return '$actor ने $subject को जोड़ा';
+  }
+
+  @override
+  String ktEvSettings(String actor) {
+    return '$actor ने सेटिंग बदली';
+  }
+
+  @override
+  String ktEvContribReported(String subject) {
+    return '$subject ने एक योगदान बताया';
+  }
+
+  @override
+  String ktEvContribRecorded(String actor, String subject) {
+    return '$actor ने $subject का योगदान दर्ज किया';
+  }
+
+  @override
+  String ktEvContribConfirmed(String actor, String subject) {
+    return '$actor ने $subject के योगदान की पुष्टि की';
+  }
+
+  @override
+  String ktEvContribDisputed(String actor, String subject) {
+    return '$actor ने $subject का योगदान नहीं मिला बताया';
+  }
+
+  @override
+  String ktEvContribVoided(String actor, String subject) {
+    return '$actor ने $subject का योगदान रद्द किया';
+  }
+
+  @override
+  String ktEvExpenseAdded(String actor) {
+    return '$actor ने किटी से एक खर्च चुकाया';
+  }
+
+  @override
+  String ktEvExpenseEdited(String actor) {
+    return '$actor ने किटी का एक खर्च बदला';
+  }
+
+  @override
+  String ktEvExpenseDeleted(String actor) {
+    return '$actor ने किटी का एक खर्च हटाया';
+  }
+
+  @override
+  String ktEvTopUp(String actor) {
+    return '$actor ने टॉप-अप मांगा';
+  }
+
+  @override
+  String get ktEvLowBalance => 'किटी में पैसे कम हो गए';
+
+  @override
+  String ktEvCounted(String actor) {
+    return '$actor ने नकदी गिनी';
+  }
+
+  @override
+  String get ktEvDiscrepancy => 'एक अंतर दर्ज हुआ';
+
+  @override
+  String ktEvHandoverAsked(String actor, String subject) {
+    return '$actor ने $subject से किटी संभालने को कहा';
+  }
+
+  @override
+  String ktEvHandoverAccepted(String subject) {
+    return '$subject ने किटी संभाली';
+  }
+
+  @override
+  String ktEvHandoverDeclined(String actor) {
+    return '$actor ने सौंपना अस्वीकार किया';
+  }
+
+  @override
+  String ktEvHandoverCancelled(String actor) {
+    return '$actor ने सौंपना रद्द किया';
+  }
+
+  @override
+  String ktEvCloseStarted(String actor) {
+    return '$actor ने किटी बंद करना शुरू किया';
+  }
+
+  @override
+  String get ktEvClosed => 'किटी बंद हो गई';
+
+  @override
+  String ktEvCancelled(String actor) {
+    return '$actor ने किटी रद्द की';
+  }
+
+  @override
+  String ktEvSettleReported(String actor) {
+    return '$actor ने हिसाब का भुगतान बताया';
+  }
+
+  @override
+  String ktEvSettleConfirmed(String actor) {
+    return '$actor ने हिसाब के भुगतान की पुष्टि की';
+  }
+
+  @override
+  String ktEvSettleDisputed(String actor) {
+    return '$actor ने हिसाब के भुगतान पर आपत्ति की';
+  }
+
+  @override
+  String ktEvSettleWaived(String actor) {
+    return '$actor ने हिसाब का भुगतान छोड़ दिया';
+  }
+
+  @override
+  String ktEvMoved(String actor) {
+    return '$actor ने एक स्थिति समूह बैलेंस में ले जाई';
+  }
+
+  @override
+  String ktEvTreatApproved(String actor) {
+    return '$actor ने ट्रीट को मंज़ूरी दी';
+  }
+
+  @override
+  String get ktEvTreatRecorded => 'ट्रीट दर्ज हुई';
+
+  @override
+  String get ktEvRolledOver => 'बचा पैसा आगे ले जाया गया';
+
+  @override
+  String get ktEvPeriodClosed => 'यह अवधि बंद हुई';
+
+  @override
+  String get ktEvPeriodStarted => 'नई अवधि शुरू हुई';
+
+  @override
+  String get ktEvCarriedIn => 'बचा पैसा आया';
+
+  @override
+  String get ktEvTreatCancelled =>
+      'रखने वाले के खाता हटाने से ट्रीट वापस ली गई';
+
+  @override
+  String ktEvOther(String actor) {
+    return '$actor ने एक बदलाव किया';
+  }
+
+  @override
+  String get ktErrInsufficient => 'किटी में इसके लिए पर्याप्त नकदी नहीं है।';
+
+  @override
+  String ktErrInsufficientAmount(String available) {
+    return 'किटी में सिर्फ़ $available हैं।';
+  }
+
+  @override
+  String get ktErrPayerFixed =>
+      'चुकाने वाला किटी और लोगों के बीच नहीं बदल सकता। खर्च हटाकर दोबारा जोड़ें।';
+
+  @override
+  String get ktErrMemberRequired =>
+      'किटी खर्च बांटने वाले सभी लोग किटी में होने चाहिए।';
+
+  @override
+  String ktErrCurrency(String currency) {
+    return 'यह किटी $currency में है। $currency में चुकाई राशि और समूह मुद्रा की दर डालें।';
+  }
+
+  @override
+  String get ktErrNotOpen => 'यह किटी अब खर्च नहीं लेती।';
+
+  @override
+  String get ktErrState => 'इस किटी की अभी की स्थिति में यह नहीं हो सकता।';
+
+  @override
+  String get ktErrContributionState => 'यह योगदान अभी ऐसा नहीं कर सकता।';
+
+  @override
+  String get ktErrHandoverPending =>
+      'सौंपने का एक अनुरोध पहले से जवाब का इंतज़ार कर रहा है।';
+
+  @override
+  String get ktErrHandoverState => 'इस सौंपने का जवाब पहले ही दिया जा चुका है।';
+
+  @override
+  String get ktErrSettlementState => 'यह हिसाब अभी ऐसा नहीं कर सकता।';
+
+  @override
+  String get ktErrInUse =>
+      'जिस किटी में पुष्टि हुआ पैसा या खर्च है उसे रद्द नहीं किया जा सकता। उसे बंद करें।';
+
+  @override
+  String get ktErrContributionsPending =>
+      'बंद करने से पहले इंतज़ार कर रहे योगदानों की पुष्टि करें या उन्हें नहीं मिला बताएं।';
+
+  @override
+  String get ktErrRolloverTarget =>
+      'इस समूह की उसी रखने वाले और मुद्रा वाली दूसरी खुली किटी में आगे ले जाएं।';
+
+  @override
+  String get ktErrMoveCurrency =>
+      'सिर्फ़ समूह मुद्रा वाली किटी ही स्थिति समूह बैलेंस में ले जा सकती है। इसका सीधे हिसाब करें।';
+
+  @override
+  String get ktErrPositionZero => 'आपके पास ले जाने को कुछ नहीं है।';
+
+  @override
+  String get ktErrHolderPosition =>
+      'रखने वाला किटी की नकदी रखता है; सिर्फ़ सदस्य अपनी स्थिति ले जा सकते हैं।';
+
+  @override
+  String get ktErrCountDiffers => 'गिनती हाथ में नकद से अलग है। कारण बताएं।';
+
+  @override
+  String get ktErrNoMembers => 'इस किटी में कोई सक्रिय सदस्य नहीं है।';
+
+  @override
+  String get ktErrPositionOpen =>
+      'छोड़ने से पहले अपनी किटी स्थिति का हिसाब करें या उसे समूह बैलेंस में ले जाएं।';
+
+  @override
+  String get ktErrHandOverFirst =>
+      'छोड़ने से पहले किटी किसी दूसरे सदस्य को सौंपें।';
+
+  @override
+  String get ktErrActive => 'पहले समूह की सक्रिय किटी बंद करें।';
+
+  @override
+  String get ktDeclineTreat => 'मना करें';
+
+  @override
+  String get ktDeclineTreatTitle => 'ट्रीट से मना करें?';
+
+  @override
+  String get ktDeclineTreatBody =>
+      'बंद करने की योजना रखने वाले और एडमिन के पास दूसरा नियम चुनने के लिए लौटती है। सबको बताया जाता है कि ट्रीट मना हुई।';
+
+  @override
+  String get ktTreatDeclinedDone =>
+      'ट्रीट मना की गई। रखने वाले या एडमिन दूसरा नियम चुनेंगे।';
+
+  @override
+  String get ktChangeCloseRule => 'दूसरा नियम चुनें';
+
+  @override
+  String get ktCloseRuleChangedDone =>
+      'इस नियम से बंद करने की योजना फिर बनाई गई।';
+
+  @override
+  String get ktCloseWithRuleTitle => 'इसके बजाय इस नियम से बंद करें?';
+
+  @override
+  String get ktAwaitingRuleTitle => 'इस किटी के लिए बंद करने का नियम चुनना है';
+
+  @override
+  String get ktAwaitingRuleManager =>
+      'ट्रीट मना हुई या रखने वाले बदले। चुनें कि किटी कैसे बंद हो; तब तक कोई नया खर्च नहीं होगा।';
+
+  @override
+  String get ktAwaitingRuleMember =>
+      'रखने वाले या ग्रुप एडमिन चुनेंगे कि किटी कैसे बंद हो। तब तक कोई नया खर्च नहीं होगा।';
+
+  @override
+  String ktTreatRate(String rate, String to, String from, String amount) {
+    return 'ग्रुप में 1 $from = $rate $to की दर से दर्ज: $amount';
+  }
+
+  @override
+  String get ktFxRateLooking => 'Montra की दर देख रहे हैं…';
+
+  @override
+  String ktFxRateLabel(String to, String from) {
+    return 'दर (1 $from में $to)';
+  }
+
+  @override
+  String ktFxRateHelp(String from, String to) {
+    return 'रकम इस दर पर $from से $to में बदली जाती है, और दर उसके साथ रखी जाती है।';
+  }
+
+  @override
+  String ktFxRateMontra(String rate, String to, String from) {
+    return 'Montra की दर: 1 $from = $rate $to। दूसरी दर इस्तेमाल की हो तो बदलें।';
+  }
+
+  @override
+  String ktFxRateNone(String from, String to) {
+    return 'Montra के पास $from से $to की दर नहीं है। अपनी दर डालें।';
+  }
+
+  @override
+  String ktMoveRateBody(String currency) {
+    return 'यह किटी दूसरी मुद्रा में है। ग्रुप बैलेंस $currency में हैं, इसलिए बदलने की दर पुष्ट करें।';
+  }
+
+  @override
+  String get ktMoveClosingBody =>
+      'इस किटी में आपके हिसाब \"कौन किसका देनदार\" में आपके और रखने वाले के बीच बैलेंस बन जाते हैं, ताकि किटी बंद हो सके।';
+
+  @override
+  String get ktResolvedConfirmed =>
+      'Montra ने पुष्ट किया: भुगतान बताए जाने के बाद लेने वाले ने अपना खाता हटा दिया।';
+
+  @override
+  String get ktResolvedWaived =>
+      'Montra ने माफ़ किया: पुष्ट करने वाले ने अपना खाता हटा दिया।';
+
+  @override
+  String get ktAddMissedExpense => 'छूटा खर्च जोड़ें';
+
+  @override
+  String get ktAddMissedExpenseHelp =>
+      'इस किटी से भुगतान वाला नया खर्च खुलता है। जोड़ने के बाद फिर गिनें।';
+
+  @override
+  String ktEvCloseRuleChanged(String actor) {
+    return '$actor ने बंद करने का दूसरा नियम चुना';
+  }
+
+  @override
+  String ktEvTreatDeclined(String actor) {
+    return '$actor ने ट्रीट से मना किया';
+  }
+
+  @override
+  String get ktEvSettlementResolved =>
+      'किसी के खाता हटाने से एक हिसाब निपटाया गया';
+
+  @override
+  String get ktErrRolloverHolder =>
+      'केवल उसी रखने वाले की किटी में ले जाएँ: बचा पैसा उन्हीं के पास रहता है। पहले एक सौंपें, या बचा पैसा लौटाएँ।';
+
+  @override
+  String get ktErrRolloverCurrency =>
+      'केवल उसी मुद्रा की किटी में ले जाएँ। इसके बजाय बचा पैसा लौटाएँ।';
+
+  @override
+  String get ktErrFxRateRequired =>
+      'यह किटी दूसरी मुद्रा में है। बदलने की दर डालें।';
+
+  @override
+  String get ktErrTreatPending =>
+      'पहले सब ट्रीट का जवाब दें। उसके बाद आप अपना लेन-देन ग्रुप बैलेंस में डाल सकते हैं।';
+
+  @override
+  String get ktErrTreatAnswered => 'आप इस ट्रीट का जवाब दे चुके हैं।';
+
+  @override
+  String get ktErrCounterpartyDeleted =>
+      'रखने वाले ने अपना खाता हटा दिया, इसलिए यह ग्रुप बैलेंस नहीं बन सकता। जो मिला उसे पुष्ट करें या माफ़ करें।';
+
+  @override
+  String get ktErrHolderDeleted =>
+      'रखने वाले ने अपना खाता हटा दिया। ट्रीट चुनने से पहले किसी दूसरे सदस्य से किटी सँभालने को कहें।';
+
+  @override
+  String get ktNotFoundTitle => 'यह किटी उपलब्ध नहीं है';
+
+  @override
+  String get ktNotFoundBody =>
+      'हो सकता है इसे हटा दिया गया हो, या आप अब इसके ग्रुप में नहीं हैं।';
+
+  @override
+  String get ktDeniedTitle => 'आप यहाँ यह नहीं कर सकते';
+
+  @override
+  String get ktBackToKitty => 'किटी पर लौटें';
+
+  @override
+  String get ktBackToKitties => 'ग्रुप की किटियों पर लौटें';
+
+  @override
+  String ktErrLimit(String limit) {
+    return 'इस समूह में अधिकतम खुली किटी ($limit) हैं। पहले एक बंद करें।';
+  }
+
+  @override
+  String get ktLowBalance => 'पैसे कम हैं';
+
+  @override
+  String ktToConfirmCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पुष्टि बाकी',
+      one: '1 पुष्टि बाकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ktHeldByYou => 'आपके पास है';
+
+  @override
+  String ktHeldBy(String name) {
+    return '$name के पास है';
+  }
+
+  @override
+  String get ktCashOnHand => 'हाथ में नकद';
+
+  @override
+  String ktCashOnHandIs(String amount) {
+    return 'हाथ में नकद: $amount';
+  }
+
+  @override
+  String ktConfirmedOfPledged(String confirmed, String pledged) {
+    return '$pledged के वादे में से $confirmed की पुष्टि';
+  }
+
+  @override
+  String ktPaidCount(int paid, int total) {
+    return '$total में से $paid ने चुकाया';
+  }
+
+  @override
+  String ktPaidFromKittyNamed(String name) {
+    return 'किटी से चुकाया: $name';
+  }
+
+  @override
+  String ktKittyOwesYou(String amount) {
+    return 'किटी पर आपके $amount बकाया हैं';
+  }
+
+  @override
+  String ktYouOweKitty(String amount) {
+    return 'आप पर किटी के $amount बकाया हैं';
+  }
+
+  @override
+  String ktKittyOwesThem(String amount) {
+    return 'किटी पर इनके $amount बकाया हैं';
+  }
+
+  @override
+  String ktTheyOweKitty(String amount) {
+    return 'इन पर किटी के $amount बकाया हैं';
+  }
+
+  @override
+  String get ktEven => 'किटी से बराबर';
+
+  @override
+  String get ktFormIntro =>
+      'सब पहले पैसे डालते हैं, एक सदस्य उसे रखता है, और साझा खर्च उसी से चुकाए जाते हैं।';
+
+  @override
+  String get ktNameLabel => 'नाम';
+
+  @override
+  String get ktNameHelp => 'जैसे \"गोवा ट्रिप खाना\"';
+
+  @override
+  String get ktCurrencyHelp =>
+      'एक किटी एक ही मुद्रा रखती है। दूसरी मुद्रा के लिए दूसरी किटी बनाएं।';
+
+  @override
+  String get ktHolderLabel => 'रखने वाला';
+
+  @override
+  String get ktHolderHelpMe => 'पैसे आप रखेंगे।';
+
+  @override
+  String get ktHolderHelpOther =>
+      'इकट्ठा करना शुरू होने से पहले उन्हें स्वीकार करना होगा।';
+
+  @override
+  String get ktPledgeSection => 'वादे';
+
+  @override
+  String get ktChangePledges => 'सदस्य और वादे बदलें';
+
+  @override
+  String get ktPledgesLocked =>
+      'सदस्य और वादे सिर्फ़ ड्राफ़्ट में बदल सकते हैं। इसके बजाय टॉप-अप मांगें।';
+
+  @override
+  String get ktEqualEach => 'हर व्यक्ति से एक जैसी राशि';
+
+  @override
+  String get ktEqualTotal => 'कुल राशि बराबर बांटें';
+
+  @override
+  String get ktPledgeEach => 'हर व्यक्ति डालेगा';
+
+  @override
+  String get ktPledgeTotal => 'कुल इकट्ठा करना है';
+
+  @override
+  String get ktSharesHelp => 'नीचे हर सदस्य के हिस्से से बांटें (डिफ़ॉल्ट 1)।';
+
+  @override
+  String get ktMembersIncluded => 'इस किटी के सदस्य';
+
+  @override
+  String ktPledgeFor(String name) {
+    return '$name का वादा';
+  }
+
+  @override
+  String ktSharesFor(String name) {
+    return '$name के हिस्से';
+  }
+
+  @override
+  String get ktSharesInvalid => '0 से 1000 तक की पूर्ण संख्या डालें।';
+
+  @override
+  String get ktNeedMembers => 'कम से कम एक सदस्य चुनें।';
+
+  @override
+  String get ktAlertSection => 'कम बैलेंस की सूचना';
+
+  @override
+  String get ktAlertLabel => 'हाथ में नकद इससे कम होने पर सूचना दें';
+
+  @override
+  String get ktAlertHelp =>
+      'किटी में पैसे कम होने पर रखने वाले और एडमिन को बताया जाता है।';
+
+  @override
+  String get ktCloseRuleLabel => 'बंद करने का नियम';
+
+  @override
+  String get ktRepeatSection => 'दोहराएं';
+
+  @override
+  String get ktRepeatMonthly => 'हर महीने दोहराएं';
+
+  @override
+  String get ktRepeatHelp =>
+      'हर महीना अपने आप बंद होता है और नई अवधि शुरू होती है।';
+
+  @override
+  String get ktLeftoverCarry => 'बचा पैसा अगले महीने में ले जाएं';
+
+  @override
+  String get ktLeftoverReturn => 'हर महीने बचा पैसा लौटाएं';
+
+  @override
+  String get ktStartNow => 'अभी इकट्ठा करना शुरू करें';
+
+  @override
+  String get ktStartNowHelp => 'सदस्यों को बताया जाएगा कि उन्हें जोड़ा गया है।';
+
+  @override
+  String ktStartNowHelpOther(String name) {
+    return '$name के पैसे रखना स्वीकार करते ही इकट्ठा करना शुरू होगा।';
+  }
+
+  @override
+  String get ktNeverMovesMoney =>
+      'Montra कभी पैसे नहीं रखता या भेजता। राशियां शामिल लोगों द्वारा दर्ज की जाती हैं।';
+
+  @override
+  String get ktCannotEdit => 'आप अभी इस किटी की सेटिंग नहीं बदल सकते।';
+
+  @override
+  String get ktMoreActions => 'किटी के और काम';
+
+  @override
+  String get ktTabOverview => 'सारांश';
+
+  @override
+  String get ktTabContributions => 'योगदान';
+
+  @override
+  String get ktTabExpenses => 'खर्च';
+
+  @override
+  String get ktTabMembers => 'सदस्य';
+
+  @override
+  String get ktTabHistory => 'इतिहास';
+
+  @override
+  String get ktAskedToHoldTitle => 'आपसे इस किटी के पैसे रखने को कहा गया है';
+
+  @override
+  String get ktAskedToHoldBody =>
+      'बिना सहमति कोई पैसे नहीं रखता। तभी स्वीकार करें जब आप इसे रखेंगे।';
+
+  @override
+  String get ktAcceptHolding => 'रखना स्वीकार करें';
+
+  @override
+  String get ktDeclineHolding => 'मना करें';
+
+  @override
+  String get ktDeclineHoldingTitle => 'पैसे रखने से मना करें?';
+
+  @override
+  String get ktDeclineHoldingBody =>
+      'दूसरा रखने वाला चुने जाने तक किटी ड्राफ़्ट रहेगी।';
+
+  @override
+  String get ktAcceptedHoldingDone => 'अब यह किटी आपके पास है।';
+
+  @override
+  String get ktDeclinedHoldingDone => 'आपने यह किटी रखने से मना किया।';
+
+  @override
+  String ktHolderDeclinedBanner(String name) {
+    return '$name ने पैसे रखने से मना किया। सेटिंग में दूसरा रखने वाला चुनें।';
+  }
+
+  @override
+  String ktWaitingForHolder(String name) {
+    return '$name के पैसे रखना स्वीकार करने का इंतज़ार है।';
+  }
+
+  @override
+  String get ktHandoverToYouTitle => 'आपसे यह किटी संभालने को कहा गया है';
+
+  @override
+  String ktHandoverToYouBody(String name) {
+    return '$name आपको किटी सौंपना चाहते हैं। जितनी राशि आपको सच में मिली उसकी पुष्टि करें।';
+  }
+
+  @override
+  String ktHandoverWaiting(String name) {
+    return '$name के सौंपना स्वीकार करने का इंतज़ार है।';
+  }
+
+  @override
+  String ktHandoverInProgress(String from, String to) {
+    return '$from किटी $to को सौंप रहे हैं।';
+  }
+
+  @override
+  String get ktCancelHandover => 'सौंपना रद्द करें';
+
+  @override
+  String ktEvHolderReplacementAsked(String actor, String subject) {
+    return '$actor ने $subject से उस होल्डर की जगह लेने को कहा जिसने अपना खाता हटा दिया';
+  }
+
+  @override
+  String ktEvHolderReplaced(String actor, String subject) {
+    return '$actor ने $subject से किटी संभाल ली';
+  }
+
+  @override
+  String get ktReplaceHolderTitle => 'होल्डर ने अपना खाता हटा दिया है';
+
+  @override
+  String get ktReplaceHolderBody =>
+      'ग्रुप एडमिन के रूप में आप किसी दूसरे सदस्य से किटी संभालने को कह सकते हैं। उन्हें स्वीकार करना होगा। फिर हाथ में मौजूद नकद, हटाए गए सदस्य के नाम अंतर के रूप में दर्ज होगा, जिसका नुकसान वही उठाते हैं।';
+
+  @override
+  String get ktReplaceHolder => 'नया होल्डर चुनें';
+
+  @override
+  String get ktReplaceHolderSent => 'उनसे किटी संभालने को कहा गया';
+
+  @override
+  String get ktReplacementToYouTitle => 'आपसे यह किटी संभालने को कहा गया है';
+
+  @override
+  String ktReplacementToYouBody(String amount) {
+    return 'होल्डर ने अपना खाता हटा दिया है, इसलिए कुछ भी सौंपा नहीं जा सकता। स्वीकार करने पर हाथ में मौजूद नकद ($amount) उनके नाम अंतर के रूप में दर्ज होगा।';
+  }
+
+  @override
+  String ktReplacementWaiting(String to) {
+    return '$to के हटाए गए होल्डर की जगह लेने का इंतज़ार है।';
+  }
+
+  @override
+  String get ktAcceptReplacementTitle => 'यह किटी संभालें?';
+
+  @override
+  String get ktAccept => 'स्वीकार करें';
+
+  @override
+  String get ktDecline => 'मना करें';
+
+  @override
+  String get ktLowBalanceBody =>
+      'इस किटी में पैसे कम हैं। आगे खर्च हो तो टॉप-अप मांगें।';
+
+  @override
+  String get ktClosingTitle => 'यह किटी बंद हो रही है';
+
+  @override
+  String get ktClosingBody => 'कोई नया खर्च नहीं। अपना हिसाब देखें।';
+
+  @override
+  String get ktOpenSettleUp => 'हिसाब खोलें';
+
+  @override
+  String get ktViewerBanner =>
+      'आप इस किटी में नहीं हैं। आप इसका कुल देख सकते हैं पर इसके खर्च में शामिल नहीं।';
+
+  @override
+  String get ktStartCollecting => 'इकट्ठा करना शुरू करें';
+
+  @override
+  String get ktStartedDone => 'इकट्ठा करना शुरू हुआ।';
+
+  @override
+  String get ktIvePaid => 'मैंने चुका दिया';
+
+  @override
+  String get ktRecordContribution => 'योगदान दर्ज करें';
+
+  @override
+  String get ktAddExpense => 'किटी से खर्च जोड़ें';
+
+  @override
+  String get ktStartSpending => 'खर्च करना शुरू करें';
+
+  @override
+  String get ktSpendingDone => 'खर्च करना शुरू हुआ।';
+
+  @override
+  String get ktCountCash => 'नकदी गिनें';
+
+  @override
+  String get ktRequestTopUp => 'टॉप-अप मांगें';
+
+  @override
+  String get ktHandOver => 'सौंपें';
+
+  @override
+  String get ktHandOverTitle => 'किटी किसे सौंपें';
+
+  @override
+  String get ktHandOverSent =>
+      'सौंपने का अनुरोध भेजा। उन्हें स्वीकार करना होगा।';
+
+  @override
+  String get ktAcceptHandoverTitle => 'किटी संभालें';
+
+  @override
+  String ktAcceptHandoverBody(String amount) {
+    return 'हाथ में नकद $amount होना चाहिए। जितना सच में मिला वह डालें; कोई भी अंतर दर्ज होगा।';
+  }
+
+  @override
+  String get ktAmountReceived => 'मिली राशि';
+
+  @override
+  String get ktHandoverAcceptedDone => 'अब यह किटी आपके पास है।';
+
+  @override
+  String get ktHandoverDeclinedDone => 'सौंपना अस्वीकार किया।';
+
+  @override
+  String get ktHandoverCancelledDone => 'सौंपना रद्द किया।';
+
+  @override
+  String get ktMovePosition => 'मेरी स्थिति समूह बैलेंस में ले जाएं';
+
+  @override
+  String get ktMovePositionTitle => 'अपनी स्थिति ले जाएं?';
+
+  @override
+  String get ktMovePositionBody =>
+      'आपकी पूरी किटी स्थिति \"किसका किस पर बकाया\" में आपके और रखने वाले के बीच बैलेंस बन जाती है।';
+
+  @override
+  String get ktMovedDone => 'समूह बैलेंस में ले जाया गया।';
+
+  @override
+  String get ktCloseKitty => 'किटी बंद करें';
+
+  @override
+  String get ktViewClosePlan => 'बंद करने की योजना और हिसाब';
+
+  @override
+  String get ktCancelKitty => 'किटी रद्द करें';
+
+  @override
+  String get ktCancelTitle => 'यह किटी रद्द करें?';
+
+  @override
+  String get ktCancelBody =>
+      'सिर्फ़ तब जब कुछ भी पुष्ट या खर्च न हुआ हो। यह इतिहास में रहेगी।';
+
+  @override
+  String get ktCancelledDone => 'किटी रद्द हुई।';
+
+  @override
+  String ktPeriodLine(int number, String range) {
+    return 'अवधि $number: $range';
+  }
+
+  @override
+  String get ktCollectionTitle => 'इकट्ठा करना';
+
+  @override
+  String get ktHolderAccountTitle => 'पैसे आप कहां रखते हैं';
+
+  @override
+  String get ktHolderAccountNone =>
+      'चुना नहीं। खाता चुनें ताकि उसका बैलेंस दिखाए कि दूसरों का कितना है।';
+
+  @override
+  String get ktHolderAccountChosen =>
+      'उस खाते के नीचे \"दूसरों के लिए रखा\" के रूप में दिखता है।';
+
+  @override
+  String get ktHolderAccountSaved => 'खाता सहेजा गया।';
+
+  @override
+  String get ktAddMember => 'सदस्य जोड़ें';
+
+  @override
+  String get ktEveryoneIn => 'समूह के सभी लोग पहले से इस किटी में हैं।';
+
+  @override
+  String get ktLateJoinerBody =>
+      'देर से जुड़ने वाला इस वादे से शुरू करेगा (खाली हो तो 0)।';
+
+  @override
+  String get ktMemberAdded => 'सदस्य जोड़ा गया।';
+
+  @override
+  String get ktNextPeriod => 'अगली अवधि खोलें';
+
+  @override
+  String get ktCashOnHandHelp => 'रखने वाले के पास अभी कितना होना चाहिए।';
+
+  @override
+  String get ktHowWorkedOut => 'यह कैसे निकाला गया';
+
+  @override
+  String get ktBreakContributions => 'पुष्ट योगदान';
+
+  @override
+  String get ktBreakExpenses => 'किटी खर्च (घटाया)';
+
+  @override
+  String get ktBreakAdvances => 'रखने वाले का अग्रिम (जोड़ा)';
+
+  @override
+  String get ktBreakRefunds => 'लौटाई गई राशि';
+
+  @override
+  String get ktBreakTopUps => 'हिसाब के टॉप-अप मिले';
+
+  @override
+  String get ktBreakDiscrepancies => 'दर्ज अंतर';
+
+  @override
+  String get ktBreakCarry => 'आगे लाया गया';
+
+  @override
+  String get ktBreakTotal => 'हाथ में नकद';
+
+  @override
+  String get ktMyPositionTitle => 'आपकी स्थिति';
+
+  @override
+  String ktPledgeSummary(String pledge, String confirmed) {
+    return 'आपका वादा: $pledge · पुष्ट: $confirmed';
+  }
+
+  @override
+  String ktPendingLine(String amount) {
+    return '$amount रखने वाले की पुष्टि का इंतज़ार कर रहा है';
+  }
+
+  @override
+  String get ktPositionHelp =>
+      'स्थिति: जो डाला गया उसमें से किटी खर्च का हिस्सा घटाकर। योगदान रखा गया पैसा है, खर्च नहीं।';
+
+  @override
+  String get ktAdvances => 'अग्रिम';
+
+  @override
+  String get ktEveryoneConfirmed => 'सबका पुष्ट कुल';
+
+  @override
+  String get ktToConfirmTitle => 'पुष्टि करनी है';
+
+  @override
+  String get ktConfirmReceived => 'मिलने की पुष्टि करें';
+
+  @override
+  String get ktNotReceived => 'नहीं मिला';
+
+  @override
+  String get ktMyContributions => 'आपके योगदान';
+
+  @override
+  String get ktMyContributionsEmpty => 'आपने अभी कोई योगदान नहीं बताया।';
+
+  @override
+  String get ktAllContributions => 'सबके योगदान';
+
+  @override
+  String get ktWithdraw => 'वापस लें';
+
+  @override
+  String get ktVoid => 'रद्द करें';
+
+  @override
+  String get ktTopUpsTitle => 'टॉप-अप अनुरोध';
+
+  @override
+  String ktTopUpLine(String amount) {
+    return '$amount का टॉप-अप';
+  }
+
+  @override
+  String ktPaidInOriginal(String amount, String rate) {
+    return '$amount चुकाया, दर $rate';
+  }
+
+  @override
+  String ktDisputeNoteShown(String note) {
+    return 'नोट: $note';
+  }
+
+  @override
+  String ktVoidReasonShown(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get ktConfirmOnly => 'पुष्टि करें';
+
+  @override
+  String get ktConfirmWithAccount => 'पुष्टि करें और खाते में दर्ज करें';
+
+  @override
+  String get ktAccountTransferHelp =>
+      'किटी ट्रांसफ़र के रूप में दर्ज होगा, आय या खर्च के रूप में नहीं।';
+
+  @override
+  String get ktConfirmedDone => 'योगदान की पुष्टि हुई।';
+
+  @override
+  String get ktDisputeBody => 'आप दोनों देखेंगे कि यह नहीं मिला।';
+
+  @override
+  String get ktNoteLabel => 'नोट';
+
+  @override
+  String get ktDisputedDone => 'नहीं मिला बताया गया।';
+
+  @override
+  String get ktVoidTitle => 'यह योगदान रद्द करें?';
+
+  @override
+  String get ktVoidBody => 'कारण बताएं। रद्द करना इतिहास में दिखता रहेगा।';
+
+  @override
+  String get ktWithdrawTitle => 'यह योगदान वापस लें?';
+
+  @override
+  String get ktWithdrawBody =>
+      'इसकी अभी पुष्टि नहीं हुई, इसलिए हाथ में नकद नहीं बदलेगा।';
+
+  @override
+  String get ktVoidReason => 'कारण';
+
+  @override
+  String get ktVoidedDone => 'योगदान रद्द हुआ।';
+
+  @override
+  String get ktExpensesEmpty => 'अभी कोई किटी खर्च नहीं';
+
+  @override
+  String get ktExpensesEmptyBody => 'इस किटी से चुकाए खर्च यहां दिखेंगे।';
+
+  @override
+  String ktYourShare(String amount) {
+    return 'आपका हिस्सा: $amount';
+  }
+
+  @override
+  String ktAdvanceLine(String amount) {
+    return 'रखने वाले का अग्रिम: $amount';
+  }
+
+  @override
+  String get ktExpenseDisputed => 'विवादित';
+
+  @override
+  String get ktExpenseDeleted => 'हटाया गया';
+
+  @override
+  String get ktNotYetPaid => 'अभी नहीं चुकाया';
+
+  @override
+  String get ktNotYetPaidHelp =>
+      'यह सूची सिर्फ़ आप (रखने वाले) और समूह एडमिन देखते हैं। बाकी सिर्फ़ यह देखते हैं कि कितनों ने चुकाया।';
+
+  @override
+  String get ktHolderBadge => 'रखने वाला';
+
+  @override
+  String get ktFormerMember => 'अब समूह में नहीं';
+
+  @override
+  String get ktPaidBadge => 'चुकाया';
+
+  @override
+  String get ktNotPaidBadge => 'अभी नहीं चुकाया';
+
+  @override
+  String get ktPledge => 'वादा';
+
+  @override
+  String get ktContributed => 'योगदान दिया';
+
+  @override
+  String get ktPendingLabel => 'पुष्टि बाकी';
+
+  @override
+  String get ktShareOfExpenses => 'किटी खर्च का हिस्सा';
+
+  @override
+  String get ktHoldersTitle => 'रखने वाले';
+
+  @override
+  String ktHolderSince(String from) {
+    return '$from से';
+  }
+
+  @override
+  String ktHolderFromTo(String from, String to) {
+    return '$from से $to तक';
+  }
+
+  @override
+  String get ktHandoversTitle => 'सौंपना';
+
+  @override
+  String ktHandoverLine(String from, String to) {
+    return '$from से $to';
+  }
+
+  @override
+  String get ktHandoverPending => 'इंतज़ार';
+
+  @override
+  String get ktHandoverAccepted => 'स्वीकार';
+
+  @override
+  String get ktHandoverDeclined => 'अस्वीकार';
+
+  @override
+  String get ktHandoverCancelled => 'रद्द';
+
+  @override
+  String ktExpectedAmount(String amount) {
+    return 'अपेक्षित $amount';
+  }
+
+  @override
+  String ktReceivedAmount(String amount) {
+    return 'मिला $amount';
+  }
+
+  @override
+  String get ktCountsTitle => 'नकदी गिनती';
+
+  @override
+  String ktCountedLine(String counted, String expected) {
+    return 'गिना $counted, अपेक्षित $expected';
+  }
+
+  @override
+  String get ktDiscrepanciesTitle => 'दर्ज अंतर';
+
+  @override
+  String get ktDiscrepanciesHelp =>
+      'हर सदस्य इन्हें देख सकता है, किसने और कब दर्ज किया उसके साथ।';
+
+  @override
+  String ktCashOver(String amount) {
+    return 'नकद $amount ज़्यादा';
+  }
+
+  @override
+  String ktCashShort(String amount) {
+    return 'नकद $amount कम';
+  }
+
+  @override
+  String ktAttributedTo(String name) {
+    return '$name के नाम';
+  }
+
+  @override
+  String ktRecordedBy(String name) {
+    return '$name ने दर्ज किया';
+  }
+
+  @override
+  String get ktHistoryTitle => 'इतिहास';
+
+  @override
+  String get ktHistoryEmpty => 'अभी कुछ नहीं हुआ।';
+
+  @override
+  String get ktCannotContribute =>
+      'आप अभी इस किटी के लिए योगदान दर्ज नहीं कर सकते।';
+
+  @override
+  String get ktCannotCount => 'खुली किटी की नकदी सिर्फ़ रखने वाला गिन सकता है।';
+
+  @override
+  String get ktCannotTopUp =>
+      'टॉप-अप सिर्फ़ रखने वाला या समूह एडमिन मांग सकता है।';
+
+  @override
+  String get ktFromWhom => 'किससे';
+
+  @override
+  String get ktChooseMember => 'चुनें किसने चुकाया।';
+
+  @override
+  String get ktChooseCurrency => 'चुकाई गई मुद्रा चुनें।';
+
+  @override
+  String get ktRecordHelp =>
+      'आपको मिला पैसा। इसकी तुरंत पुष्टि होगी और सदस्य को बताया जाएगा।';
+
+  @override
+  String get ktReportHelp =>
+      'रखने वाले की पुष्टि के बाद गिना जाएगा। आंशिक भुगतान ठीक है।';
+
+  @override
+  String get ktForeignLabel => 'दूसरी मुद्रा में चुकाया';
+
+  @override
+  String ktForeignHelp(String currency) {
+    return 'किटी $currency रखती है; आपकी इस्तेमाल की गई दर योगदान के साथ दिखेगी।';
+  }
+
+  @override
+  String get ktPaidCurrency => 'चुकाई गई मुद्रा';
+
+  @override
+  String get ktAmountPaid => 'चुकाई राशि';
+
+  @override
+  String ktRateLabel(String from, String to) {
+    return '1 $from के लिए $to';
+  }
+
+  @override
+  String get ktRateHelp =>
+      'आपकी इस्तेमाल की गई सटीक दर। यह योगदान के साथ दिखाई जाएगी।';
+
+  @override
+  String get ktRateInvalid => '83.25 जैसी दर डालें।';
+
+  @override
+  String get ktPaidOn => 'चुकाने की तारीख';
+
+  @override
+  String get ktRecordInAccount => 'मेरे किसी खाते में दर्ज करें';
+
+  @override
+  String get ktReport => 'भुगतान बताएं';
+
+  @override
+  String get ktRecordedDone => 'योगदान दर्ज हुआ।';
+
+  @override
+  String get ktReportedDone => 'बता दिया। रखने वाला पुष्टि करेगा।';
+
+  @override
+  String get ktExpectedCash => 'हाथ में नकद इतना होना चाहिए';
+
+  @override
+  String get ktCountByNotes => 'नोट और सिक्के गिनें';
+
+  @override
+  String get ktCountByNotesHelp =>
+      'बैंक खाते में रखे पैसे के लिए कुल डालने हेतु बंद करें।';
+
+  @override
+  String ktCountCounterLabel(String name) {
+    return '$name गिनें';
+  }
+
+  @override
+  String get ktCountedTotal => 'कुल गिना';
+
+  @override
+  String get ktCountMissing => 'जो गिना वह डालें।';
+
+  @override
+  String get ktCountMatchesLive => 'हाथ में नकद से मेल खाता है।';
+
+  @override
+  String ktCountOver(String amount) {
+    return 'हाथ में नकद से $amount ज़्यादा';
+  }
+
+  @override
+  String ktCountShort(String amount) {
+    return 'हाथ में नकद से $amount कम';
+  }
+
+  @override
+  String get ktCountWhy => 'अंतर क्यों है?';
+
+  @override
+  String get ktSaveCount => 'गिनती सहेजें';
+
+  @override
+  String get ktCountSaved => 'गिनती सहेजी गई।';
+
+  @override
+  String get ktTopUpTotal => 'कुल इकट्ठा करना है';
+
+  @override
+  String get ktPreviewShares => 'हर व्यक्ति का हिस्सा देखें';
+
+  @override
+  String get ktEachShare => 'हर व्यक्ति का हिस्सा';
+
+  @override
+  String get ktPreviewRule =>
+      'सटीक निकाला गया; बचे पैसे पहले सूचीबद्ध सदस्यों को जाते हैं।';
+
+  @override
+  String get ktSendTopUp => 'टॉप-अप अनुरोध भेजें';
+
+  @override
+  String get ktPreviewFirst => 'भेजने से पहले हिस्से देखें।';
+
+  @override
+  String get ktTopUpSent => 'टॉप-अप मांगा गया।';
+
+  @override
+  String get ktClosePlanTitle => 'बंद करने की योजना';
+
+  @override
+  String get ktPlanFrozen => 'यह योजना बंद करना शुरू होने पर तय हुई।';
+
+  @override
+  String get ktPlanPreview =>
+      'अभी बंद करने पर क्या मिलेगा। तुलना के लिए दूसरा नियम चुनें।';
+
+  @override
+  String get ktPlanSummary => 'सारांश';
+
+  @override
+  String get ktLeftover => 'बांटने को बचा';
+
+  @override
+  String get ktTreatAmount => 'ट्रीट पर खर्च';
+
+  @override
+  String get ktPlanSumsToZero => 'जांचा गया: योजना ठीक शून्य पर बराबर होती है।';
+
+  @override
+  String ktPlanSumOff(String amount) {
+    return 'योजना में $amount का अंतर है। रीफ़्रेश करके फिर कोशिश करें।';
+  }
+
+  @override
+  String ktPlanComputed(String when) {
+    return '$when को निकाला गया';
+  }
+
+  @override
+  String get ktWhoPaysWhom => 'कौन किसे क्या लौटाएगा';
+
+  @override
+  String get ktNoTransfers => 'किसी को किसी को कुछ नहीं देना है।';
+
+  @override
+  String ktTransferLine(String from, String to, String amount) {
+    return '$from → $to: $amount';
+  }
+
+  @override
+  String get ktRefund => 'रखने वाले से वापसी';
+
+  @override
+  String get ktTopUpKind => 'रखने वाले को टॉप-अप';
+
+  @override
+  String get ktPerPerson => 'प्रति व्यक्ति';
+
+  @override
+  String get ktPerPersonHelp =>
+      'किसी व्यक्ति को खोलकर देखें कि उनकी संख्या कैसे निकली।';
+
+  @override
+  String get ktLineHolder => 'नकदी रखते हैं और बाकी देते या लेते हैं';
+
+  @override
+  String ktLineGetsBack(String amount) {
+    return '$amount वापस मिलेंगे';
+  }
+
+  @override
+  String ktLinePays(String amount) {
+    return '$amount देंगे';
+  }
+
+  @override
+  String get ktLineNothing => 'कोई हिसाब नहीं';
+
+  @override
+  String get ktHiddenValue => 'सिर्फ़ रखने वाला और एडमिन देखते हैं';
+
+  @override
+  String get ktArContributed => 'डाला';
+
+  @override
+  String get ktArShares => 'खर्च का हिस्सा (−)';
+
+  @override
+  String get ktArAdjustments => 'समायोजन (±)';
+
+  @override
+  String get ktArPosition => '= स्थिति';
+
+  @override
+  String get ktArAdvances => 'अग्रिम (+)';
+
+  @override
+  String get ktArNet => '= कुल';
+
+  @override
+  String get ktArRule => 'बंद करने के नियम का बदलाव (±)';
+
+  @override
+  String get ktArTreat => 'ट्रीट का हिस्सा (−)';
+
+  @override
+  String get ktArRemainder => 'राउंडिंग का बचा (±)';
+
+  @override
+  String get ktArEntitlement => '= अंत में मिलेगा';
+
+  @override
+  String get ktArSettle => 'हिसाब';
+
+  @override
+  String get ktChooseRolloverTarget =>
+      'बचा पैसा किस किटी में ले जाना है, चुनें।';
+
+  @override
+  String get ktTreatNeeded => 'बताएं बचा पैसा किस पर खर्च होगा।';
+
+  @override
+  String get ktCloseTitle => 'यह किटी बंद करें?';
+
+  @override
+  String ktCloseBody(String rule) {
+    return 'नए खर्च रुकेंगे और \"$rule\" के हिसाब से योजना तय होगी। वापसी और टॉप-अप पुष्टि वाले हिसाब बनेंगे।';
+  }
+
+  @override
+  String get ktCloseStarted => 'बंद करना शुरू हुआ।';
+
+  @override
+  String get ktStartClosing => 'बंद करना शुरू करें';
+
+  @override
+  String get ktNoRolloverTarget =>
+      'इस समूह में उसी रखने वाले और मुद्रा वाली कोई दूसरी खुली किटी नहीं है।';
+
+  @override
+  String get ktRolloverInto => 'बचा पैसा इसमें ले जाएं';
+
+  @override
+  String get ktTreatLabel => 'बचा पैसा किस पर खर्च होगा?';
+
+  @override
+  String get ktTreatHelp =>
+      'जैसे विदाई का खाना। हर सदस्य को मंज़ूरी देनी होगी।';
+
+  @override
+  String get ktTreatTitle => 'ट्रीट';
+
+  @override
+  String ktTreatApprovals(int approved, int total) {
+    return '$total में से $approved ने मंज़ूरी दी';
+  }
+
+  @override
+  String get ktApproveTreat => 'ट्रीट को मंज़ूरी दें';
+
+  @override
+  String get ktTreatYouApproved => 'आपने मंज़ूरी दी।';
+
+  @override
+  String get ktTreatApprovedDone => 'ट्रीट को मंज़ूरी दी।';
+
+  @override
+  String get ktSettlementsTitle => 'हिसाब';
+
+  @override
+  String get ktSettleReport => 'मैंने चुका दिया';
+
+  @override
+  String get ktSettleConfirm => 'मिलने की पुष्टि करें';
+
+  @override
+  String get ktSettleDispute => 'नहीं मिला';
+
+  @override
+  String get ktSettleWaive => 'छोड़ दें';
+
+  @override
+  String get ktSettleMove => 'समूह बैलेंस में ले जाएं';
+
+  @override
+  String get ktWaiveBody => 'यह राशि आपको नहीं मिलेगी।';
+
+  @override
+  String get ktMoveSettlementBody =>
+      'यह राशि अभी चुकाने के बजाय \"किसका किस पर बकाया\" में बैलेंस बन जाएगी।';
+
+  @override
+  String get ktHowPaid => 'आपने कैसे चुकाया?';
+
+  @override
+  String get ktSettleDone => 'हिसाब अपडेट हुआ।';
+
+  @override
+  String get ktDashEmpty => 'आप किसी खुली किटी में नहीं हैं।';
+
+  @override
+  String get ktDashOpenGroups => 'समूह खोलें';
+
+  @override
+  String ktHeldForOthers(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दूसरों के लिए रखा: $count किटी में $amount',
+      one: 'दूसरों के लिए रखा: 1 किटी में $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ktHeldNoAccount(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दूसरों के लिए रखा (कोई खाता नहीं चुना): $count किटी में $amount',
+      one: 'दूसरों के लिए रखा (कोई खाता नहीं चुना): 1 किटी में $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ktHeldHelp =>
+      'किटी का पैसा आपका नहीं है: यह कभी आपकी आय या खर्च नहीं है।';
+
+  @override
+  String ktHeldEntry(String held, String cash) {
+    return 'दूसरों के लिए $held · हाथ में नकद $cash';
+  }
+
+  @override
+  String get ktPaidFromKitty => 'किटी से चुकाया';
+
+  @override
+  String get ktPaidFromKittyHelp => 'किसी व्यक्ति के बजाय किटी चुकाती है।';
+
+  @override
+  String ktPaidFromKittyCash(String name, String amount) {
+    return '$name · हाथ में नकद $amount';
+  }
+
+  @override
+  String get ktWhichKitty => 'कौन सी किटी';
+
+  @override
+  String get ktPaidFromKittyNote =>
+      'भागीदार डिफ़ॉल्ट रूप से किटी के सदस्य हैं। समूह बैलेंस नहीं बदलते; सदस्यों की किटी स्थिति बदलती है।';
+
+  @override
+  String get ktPayerFixedNote => 'बदलाव में चुकाने वाला नहीं बदल सकता।';
+
+  @override
+  String get ktShortTitle => 'किटी में पर्याप्त नहीं';
+
+  @override
+  String ktShortAskAdvance(String available, String extra) {
+    return 'किटी में सिर्फ़ $available हैं। क्या बाकी $extra आपने खुद चुकाए?';
+  }
+
+  @override
+  String ktShortRefused(String available, String extra) {
+    return 'किटी में सिर्फ़ $available हैं, $extra कम। पहले टॉप-अप मांगें।';
+  }
+
+  @override
+  String get ktShortYes => 'हां, मैंने चुकाया';
+
+  @override
+  String get ktShortNo => 'नहीं, योगदान दर्ज करें';
+
+  @override
+  String get ktAdvanceByHolder => 'रखने वाले का अग्रिम';
+
+  @override
+  String get ktBalanceMoved => 'किटी से लाया गया';
+
+  @override
+  String get txTypeKittyTransfer => 'किटी ट्रांसफ़र';
+
+  @override
+  String get txDescCodeAtmWithdrawal => 'ATM निकासी';
+
+  @override
+  String get txDescCodeCashDeposit => 'नकदी जमा';
+
+  @override
+  String get txDescCodeAtmFee => 'ATM शुल्क';
+
+  @override
+  String get txDescCodeCashCountUnexplained => 'नकदी का अस्पष्ट अंतर';
+
+  @override
+  String get homePlanThingsIOwn => 'मेरी चीज़ें';
+
+  @override
+  String get notifCategoryOwnership => 'मेरी चीज़ें';
+
+  @override
+  String get searchSectionOwnedItems => 'मेरी चीज़ें';
+
+  @override
+  String get widgetOwnership => 'मेरी चीज़ें';
+
+  @override
+  String get widgetOwnershipHelp =>
+      'जल्द ख़त्म होने वाली वापसी अवधि, वारंटी और कवर, और बाकी सर्विस';
+
+  @override
+  String get lbFromThingsIOwn => 'मेरी चीज़ें से';
+
+  @override
+  String get lbFromThingsIOwnPlaceholder => 'अपनी कोई चीज़ चुनें';
+
+  @override
+  String get lbFromThingsIOwnHelp =>
+      'वापस आने तक यह चीज़ मेरी चीज़ें में उधार दी गई दिखेगी।';
+
+  @override
+  String get ttThingsIOwnSection => 'मेरी चीज़ें';
+
+  @override
+  String get ttThingsIOwnHelp =>
+      'इसकी वारंटी, वापसी की अवधि, सर्विस और प्रति उपयोग लागत पर नज़र रखें।';
+
+  @override
+  String get ttThingsIOwnTracked =>
+      'यह ख़रीद मेरी चीज़ें में दर्ज है। पछतावे का सवाल वहाँ भी दिखता है।';
+
+  @override
+  String get ttViewInThingsIOwn => 'मेरी चीज़ें में देखें';
+
+  @override
+  String get tioTitle => 'मेरी चीज़ें';
+
+  @override
+  String get tioItemTitle => 'चीज़';
+
+  @override
+  String get tioNewTitle => 'चीज़ दर्ज करें';
+
+  @override
+  String get tioEditTitle => 'चीज़ बदलें';
+
+  @override
+  String get tioAdd => 'चीज़ जोड़ें';
+
+  @override
+  String get tioAddFirst => 'अपनी पहली चीज़ दर्ज करें';
+
+  @override
+  String get tioTrackThisItem => 'यह चीज़ दर्ज करें';
+
+  @override
+  String get tioInventoryTitle => 'घर की सूची';
+
+  @override
+  String get tioSettingsTitle => 'मेरी चीज़ें की सेटिंग';
+
+  @override
+  String get tioSearchLabel => 'नाम, मॉडल या सीरियल नंबर खोजें';
+
+  @override
+  String get tioFilterLabel => 'दिखाएँ';
+
+  @override
+  String get tioRoomFilterLabel => 'कमरा';
+
+  @override
+  String get tioAllRooms => 'सभी कमरे';
+
+  @override
+  String get tioFilterActive => 'इस्तेमाल में';
+
+  @override
+  String get tioFilterReturnable => 'अभी लौटा सकते हैं';
+
+  @override
+  String get tioFilterWarrantyEnding => '60 दिनों में वारंटी ख़त्म';
+
+  @override
+  String get tioFilterServiceDue => 'सर्विस बाकी';
+
+  @override
+  String get tioFilterEnded => 'ख़त्म';
+
+  @override
+  String get tioFilterAll => 'सभी';
+
+  @override
+  String get tioLoadingItems => 'आपकी चीज़ें लोड हो रही हैं';
+
+  @override
+  String get tioLoadingItem => 'चीज़ लोड हो रही है';
+
+  @override
+  String get tioLoadingInventory => 'सूची लोड हो रही है';
+
+  @override
+  String get tioPrefillLoading => 'ख़रीद से जानकारी भरी जा रही है';
+
+  @override
+  String get tioEmptyTitle => 'अभी कुछ दर्ज नहीं';
+
+  @override
+  String get tioEmptyBody =>
+      'ख़रीदी गई चीज़ें जोड़ें ताकि उनकी वापसी की अवधि, वारंटी, सर्विस और कुल लागत एक जगह रहे।';
+
+  @override
+  String get tioEmptyReturnableTitle => 'लौटाने को कुछ नहीं';
+
+  @override
+  String get tioEmptyReturnableBody =>
+      'आज कोई भी चीज़ वापसी की अवधि में नहीं है।';
+
+  @override
+  String get tioEmptyWarrantyTitle => 'जल्द कोई वारंटी ख़त्म नहीं हो रही';
+
+  @override
+  String get tioEmptyWarrantyBody =>
+      'अगले 60 दिनों में कोई वारंटी या कवर ख़त्म नहीं हो रहा।';
+
+  @override
+  String get tioEmptyServiceTitle => 'कोई सर्विस बाकी नहीं';
+
+  @override
+  String get tioEmptyServiceBody =>
+      'अभी या जल्द किसी चीज़ की सर्विस बाकी नहीं।';
+
+  @override
+  String get tioEmptyEndedTitle => 'कुछ ख़त्म नहीं हुआ';
+
+  @override
+  String get tioEmptyEndedBody =>
+      'जो चीज़ें आप बेचते, देते, फेंकते या खोते हैं वे अपने इतिहास के साथ यहाँ दिखती हैं।';
+
+  @override
+  String get tioEmptySearchTitle => 'कोई मिलती चीज़ नहीं';
+
+  @override
+  String get tioEmptySearchBody => 'कोई दूसरा शब्द, कमरा या फ़िल्टर आज़माएँ।';
+
+  @override
+  String get tioNotFoundTitle => 'चीज़ नहीं मिली';
+
+  @override
+  String get tioNotFoundBody => 'शायद यह हटा दी गई है, या यह आपकी नहीं है।';
+
+  @override
+  String get tioStatusOwned => 'अपने पास';
+
+  @override
+  String get tioStatusLent => 'उधार दी गई';
+
+  @override
+  String get tioStatusInRepair => 'मरम्मत में';
+
+  @override
+  String get tioStatusSold => 'बेच दी';
+
+  @override
+  String get tioStatusGivenAway => 'दे दी';
+
+  @override
+  String get tioStatusDiscarded => 'फेंक दी';
+
+  @override
+  String get tioStatusLost => 'खो गई';
+
+  @override
+  String get tioStatusStolen => 'चोरी हो गई';
+
+  @override
+  String get tioStatusUnknown => 'अज्ञात';
+
+  @override
+  String get tioStatusLabel => 'स्थिति';
+
+  @override
+  String get tioBadgeReturnable => 'लौटा सकते हैं';
+
+  @override
+  String get tioBadgeInWarranty => 'वारंटी में';
+
+  @override
+  String get tioBadgeExtendedWarranty => 'बढ़ी हुई वारंटी';
+
+  @override
+  String get tioBadgeInsured => 'बीमित';
+
+  @override
+  String get tioBadgeOutOfWarranty => 'वारंटी से बाहर';
+
+  @override
+  String get tioServiceDueBadge => 'सर्विस बाकी';
+
+  @override
+  String get tioWarningVoidedShort => 'ख़र्च हटाया गया';
+
+  @override
+  String get tioWarningVoided =>
+      'जिस ख़र्च से यह चीज़ आई थी, वह हटा दिया गया। चीज़ अपने इतिहास के साथ बनी रहती है।';
+
+  @override
+  String get tioEstimated => 'अनुमानित';
+
+  @override
+  String get tioEstimatedSemantics => 'अनुमानित आंकड़ा';
+
+  @override
+  String get tioPhotoLabel => 'चीज़ की फ़ोटो';
+
+  @override
+  String tioBoughtOn(String date) {
+    return 'ख़रीदी $date';
+  }
+
+  @override
+  String get tioValueLabel => 'क़ीमत';
+
+  @override
+  String get tioNameLabel => 'नाम';
+
+  @override
+  String get tioPriceLabel => 'दाम';
+
+  @override
+  String get tioPriceHelp => 'आपने कितना दिया (उपहार के लिए 0)।';
+
+  @override
+  String get tioPriceShareHelp =>
+      'ख़र्च में इस चीज़ का हिस्सा। एक ख़र्च की चीज़ें मिलकर उससे ज़्यादा नहीं हो सकतीं।';
+
+  @override
+  String get tioCurrencyFixed => 'ख़रीद की मुद्रा ही रहती है।';
+
+  @override
+  String get tioPurchasedOn => 'ख़रीद की तारीख़';
+
+  @override
+  String get tioSellerLabel => 'विक्रेता';
+
+  @override
+  String get tioCategoryLabel => 'श्रेणी';
+
+  @override
+  String get tioRoomLabel => 'कमरा या जगह';
+
+  @override
+  String get tioRoomHelp => 'यह कहाँ रखी है, घर की सूची के लिए।';
+
+  @override
+  String get tioModelLabel => 'मॉडल';
+
+  @override
+  String get tioSerialLabel => 'सीरियल नंबर';
+
+  @override
+  String get tioSerialHelp =>
+      'सीरियल और मॉडल नंबर ठीक हैं। कार्ड, खाता या पॉलिसी नंबर कभी न डालें।';
+
+  @override
+  String tioSerialValue(String serial) {
+    return 'सीरियल $serial';
+  }
+
+  @override
+  String get tioNotesLabel => 'नोट';
+
+  @override
+  String get tioNoSecretsHelp =>
+      'कार्ड, खाता या पॉलिसी नंबर, PIN या पासवर्ड कभी न डालें।';
+
+  @override
+  String get tioCoverSection => 'वापसी की अवधि और वारंटी';
+
+  @override
+  String get tioReturnWindowLabel => 'वापसी की अवधि';
+
+  @override
+  String get tioReturnNone => 'कोई नहीं';
+
+  @override
+  String tioReturnDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tioWarrantyMonths => 'वारंटी (महीनों में)';
+
+  @override
+  String get tioWarrantyStartsLabel => 'वारंटी शुरू होती है';
+
+  @override
+  String get tioWarrantyFromPurchase => 'ख़रीद की तारीख़';
+
+  @override
+  String get tioWarrantyFromInstallation => 'इंस्टॉलेशन की तारीख़';
+
+  @override
+  String get tioInstalledOn => 'इंस्टॉलेशन की तारीख़';
+
+  @override
+  String get tioExtendedSection => 'बढ़ी हुई वारंटी या बीमा';
+
+  @override
+  String get tioUsageSection => 'प्रति उपयोग लागत';
+
+  @override
+  String get tioUsageMethodLabel => 'उपयोग ऐसे गिनें';
+
+  @override
+  String get tioUsageNone => 'न गिनें';
+
+  @override
+  String get tioUsageCheckIns => '\"इस्तेमाल किया\" टैप';
+
+  @override
+  String get tioUsageEstimated => 'कितनी बार (अनुमानित)';
+
+  @override
+  String get tioUsageReadings => 'रीडिंग (किमी या घंटे)';
+
+  @override
+  String get tioUsageEstimateCount => 'लगभग कितनी बार';
+
+  @override
+  String get tioUsageEstimateHelp =>
+      'ख़रीद से अब तक के उपयोग इसी से निकाले जाते हैं और हमेशा अनुमानित दिखते हैं।';
+
+  @override
+  String get tioUsageEstimatePeriod => 'हर';
+
+  @override
+  String get tioUsageUnitLabel => 'रीडिंग की इकाई';
+
+  @override
+  String get tioPerDay => 'दिन';
+
+  @override
+  String get tioPerWeek => 'हफ़्ता';
+
+  @override
+  String get tioPerMonth => 'महीना';
+
+  @override
+  String get tioUnitKm => 'किमी';
+
+  @override
+  String get tioUnitHours => 'घंटे';
+
+  @override
+  String get tioValueSection => 'सूची के लिए क़ीमत';
+
+  @override
+  String get tioCurrentValue => 'अभी की क़ीमत';
+
+  @override
+  String get tioCurrentValueHelp =>
+      'अभी इसकी क़ीमत, अगर पता हो। वरना ख़रीद का दाम लिया जाता है।';
+
+  @override
+  String get tioDepreciationYears => 'इतने सालों में मूल्यह्रास';
+
+  @override
+  String get tioDepreciationHelp =>
+      'इतने सालों में सीधी रेखा में शून्य तक मूल्यह्रास। तब क़ीमत हमेशा अनुमानित दिखती है।';
+
+  @override
+  String get tioDocsSection => 'फ़ोटो और दस्तावेज़';
+
+  @override
+  String get tioDocsHelp =>
+      'अपलोड से पहले फ़ोटो से जगह और दूसरी जानकारी हटा दी जाती है।';
+
+  @override
+  String get tioDocsEmpty => 'अभी कोई फ़ोटो या दस्तावेज़ नहीं।';
+
+  @override
+  String get tioDocAdd => 'फ़ोटो या दस्तावेज़ जोड़ें';
+
+  @override
+  String get tioDocAdded => 'जोड़ दिया।';
+
+  @override
+  String get tioDocInvoice => 'बिल';
+
+  @override
+  String get tioDocWarrantyCard => 'वारंटी कार्ड';
+
+  @override
+  String get tioDocPhoto => 'फ़ोटो';
+
+  @override
+  String get tioDocJobCard => 'जॉब कार्ड';
+
+  @override
+  String get tioDocOther => 'दूसरा दस्तावेज़';
+
+  @override
+  String get tioSaveItem => 'चीज़ सहेजें';
+
+  @override
+  String get tioCreated => 'चीज़ दर्ज हो गई।';
+
+  @override
+  String get tioSaved => 'सहेज लिया।';
+
+  @override
+  String get tioNothingChanged => 'कुछ नहीं बदला।';
+
+  @override
+  String get tioWholeNumber => 'पूर्ण संख्या डालें।';
+
+  @override
+  String get tioChoose => 'चुनें';
+
+  @override
+  String get tioRemove => 'हटाएँ';
+
+  @override
+  String get tioRemoved => 'हटा दिया।';
+
+  @override
+  String tioRemoveTitle(String what) {
+    return '$what हटाएँ?';
+  }
+
+  @override
+  String get tioRemoveBody => 'चीज़ के इतिहास में इस बदलाव का रिकॉर्ड रहता है।';
+
+  @override
+  String get tioOpen => 'खोलें';
+
+  @override
+  String get tioViewTracked => 'दर्ज चीज़ देखें';
+
+  @override
+  String get tioFromTransaction => 'आपके ख़र्च से';
+
+  @override
+  String get tioFromReceipt => 'आपकी रसीद से';
+
+  @override
+  String get tioFromWishlist => 'दो बार सोचें से';
+
+  @override
+  String get tioPrefillHelp =>
+      'नाम, दाम, तारीख़ और विक्रेता भर दिए गए हैं। जाँच लें और वारंटी जोड़ें।';
+
+  @override
+  String tioInvoicePages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'रसीद के $count पन्ने बिल बन जाते हैं।',
+      one: 'रसीद का पन्ना बिल बन जाता है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioSharesUsed(String used, String amount) {
+    return 'इस $amount ख़र्च में से $used दूसरी चीज़ें पहले ही ले चुकी हैं।';
+  }
+
+  @override
+  String tioAlreadyTrackedLine(String name) {
+    return 'इससे पहले से दर्ज: $name';
+  }
+
+  @override
+  String get tioCoverageAdd => 'बढ़ी हुई वारंटी या बीमा जोड़ें';
+
+  @override
+  String get tioCoverageEdit => 'कवर बदलें';
+
+  @override
+  String get tioCoverageKindLabel => 'प्रकार';
+
+  @override
+  String get tioCoverageExtended => 'बढ़ी हुई वारंटी';
+
+  @override
+  String get tioCoverageInsurance => 'बीमा';
+
+  @override
+  String get tioCoverageProvider => 'प्रदाता';
+
+  @override
+  String get tioCoverageStarts => 'शुरू होने की तारीख़';
+
+  @override
+  String get tioCoverageEnds => 'ख़त्म होने की तारीख़';
+
+  @override
+  String tioCoverageEndsOn(String date) {
+    return '$date को ख़त्म';
+  }
+
+  @override
+  String get tioCoverageEnded => 'ख़त्म';
+
+  @override
+  String get tioCoveragePolicyRef => 'पॉलिसी नंबर के आख़िरी 4 अक्षर';
+
+  @override
+  String get tioCoveragePolicyHelp =>
+      'सिर्फ़ आख़िरी 4 अक्षर या अंक रखे जाते हैं, पूरा नंबर कभी नहीं।';
+
+  @override
+  String tioCoveragePolicyEnding(String ref) {
+    return 'पॉलिसी जिसके अंत में $ref';
+  }
+
+  @override
+  String get tioCoverageCost => 'लागत';
+
+  @override
+  String get tioCoverageLinkTx => 'इसका ख़र्च जोड़ें';
+
+  @override
+  String get tioCoverageLinkTxHelp => 'लागत को कुल लागत में जोड़ता है';
+
+  @override
+  String get tioLinkedTransaction => 'ख़र्च';
+
+  @override
+  String get tioLinkedReceipt => 'रसीद';
+
+  @override
+  String get tioWarrantyLabel => 'वारंटी';
+
+  @override
+  String tioWarrantyValue(int months, String start, String end) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months महीने',
+      one: '1 महीना',
+    );
+    return '$start से $_temp0, $end तक';
+  }
+
+  @override
+  String get tioWarrantyCarriedOver =>
+      'जिस चीज़ की जगह यह आई, उससे आगे बढ़ाई गई।';
+
+  @override
+  String get tioNoWarranty => 'कोई वारंटी दर्ज नहीं।';
+
+  @override
+  String tioReturnUntil(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String tioReturnClosesOn(String date) {
+    return 'वापसी की अवधि $date को बंद';
+  }
+
+  @override
+  String get tioSchedulesTitle => 'सर्विस का समय';
+
+  @override
+  String get tioSchedulesEmpty => 'अभी कोई सर्विस समय तय नहीं।';
+
+  @override
+  String get tioScheduleAdd => 'सर्विस का समय जोड़ें';
+
+  @override
+  String get tioScheduleEdit => 'सर्विस का समय बदलें';
+
+  @override
+  String get tioScheduleLabel => 'नाम';
+
+  @override
+  String get tioScheduleLabelHelp => 'जैसे \"AC सर्विस\" या \"कार सर्विस\"।';
+
+  @override
+  String get tioScheduleEveryMonths => 'कितने महीनों में';
+
+  @override
+  String tioScheduleEveryUsage(String unit) {
+    return 'कितने $unit में';
+  }
+
+  @override
+  String get tioScheduleWhicheverFirst => 'दोनों हों तो जो पहले आए।';
+
+  @override
+  String get tioScheduleNoUnit =>
+      'किमी या घंटों से तय करने के लिए, चीज़ के उपयोग रीडिंग से गिनें।';
+
+  @override
+  String get tioScheduleNeedsEvery => 'महीने, उपयोग या दोनों डालें।';
+
+  @override
+  String get tioScheduleLastService => 'पिछली सर्विस';
+
+  @override
+  String get tioSchedulePurchaseDate => 'ख़रीद की तारीख़';
+
+  @override
+  String tioScheduleLastReading(String unit) {
+    return 'पिछली सर्विस पर रीडिंग ($unit)';
+  }
+
+  @override
+  String tioEveryMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'हर $months महीने',
+      one: 'हर महीने',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioEveryUsage(String every, String unit) {
+    return 'हर $every $unit';
+  }
+
+  @override
+  String tioNextDueOn(String date) {
+    return 'अगली $date';
+  }
+
+  @override
+  String tioNextDueAt(String reading, String unit) {
+    return 'अगली $reading $unit पर';
+  }
+
+  @override
+  String get tioServicesTitle => 'सर्विस और मरम्मत';
+
+  @override
+  String get tioServicesEmpty => 'अभी कोई सर्विस या मरम्मत नहीं।';
+
+  @override
+  String get tioServiceAdd => 'सर्विस या मरम्मत जोड़ें';
+
+  @override
+  String get tioServiceAdded => 'सर्विस सहेज ली।';
+
+  @override
+  String get tioServiceKindLabel => 'प्रकार';
+
+  @override
+  String get tioServiceScheduled => 'तय सर्विस';
+
+  @override
+  String get tioServiceRepair => 'मरम्मत';
+
+  @override
+  String get tioServicePart => 'पुर्ज़ा बदलना';
+
+  @override
+  String get tioServiceCleaning => 'सफ़ाई';
+
+  @override
+  String get tioServiceDate => 'तारीख़';
+
+  @override
+  String get tioServiceProvider => 'सर्विस सेंटर या व्यक्ति';
+
+  @override
+  String get tioServiceSchedule => 'किस समय के लिए';
+
+  @override
+  String get tioServiceNoSchedule => 'कोई नहीं';
+
+  @override
+  String get tioServiceCostLabel => 'लागत';
+
+  @override
+  String get tioServiceCostNone => 'कोई लागत नहीं';
+
+  @override
+  String get tioServiceCostTyped => 'लिखें';
+
+  @override
+  String get tioServiceCostLinked => 'ख़र्च जोड़ें';
+
+  @override
+  String get tioServiceCostNew => 'नया ख़र्च दर्ज करें';
+
+  @override
+  String get tioServiceCost => 'लागत';
+
+  @override
+  String get tioServiceLinkTx => 'ख़र्च';
+
+  @override
+  String get tioServiceAccount => 'खाता';
+
+  @override
+  String get tioServiceUnderWarranty => 'वारंटी में हुई';
+
+  @override
+  String get tioUnderWarranty => 'वारंटी में';
+
+  @override
+  String get tioVoided => 'रद्द';
+
+  @override
+  String get tioServiceVoid => 'रद्द करें';
+
+  @override
+  String get tioServiceVoidTitle => 'यह सर्विस रद्द करें?';
+
+  @override
+  String get tioServiceVoidBody =>
+      'यह कुल लागत में नहीं गिनी जाएगी। इसका रिकॉर्ड रहता है।';
+
+  @override
+  String get tioServiceVoided => 'सर्विस रद्द।';
+
+  @override
+  String get tioUsageTitle => 'उपयोग';
+
+  @override
+  String get tioUsedIt => 'इस्तेमाल किया';
+
+  @override
+  String get tioUsedItDone => 'उपयोग दर्ज हुआ।';
+
+  @override
+  String get tioReadingAdd => 'रीडिंग जोड़ें';
+
+  @override
+  String get tioReadingDone => 'रीडिंग सहेज ली।';
+
+  @override
+  String tioReadingLabel(String unit) {
+    return 'रीडिंग ($unit)';
+  }
+
+  @override
+  String tioReadingLatest(String reading) {
+    return 'पिछली रीडिंग: $reading';
+  }
+
+  @override
+  String get tioReadingDate => 'तारीख़';
+
+  @override
+  String get tioReadingWord => 'रीडिंग';
+
+  @override
+  String get tioCheckInWord => 'उपयोग';
+
+  @override
+  String get tioCheckInsCount => '\"इस्तेमाल किया\" टैप';
+
+  @override
+  String get tioLatestReading => 'ताज़ा रीडिंग';
+
+  @override
+  String get tioFromPriceBook => 'मेरी दाम-पुस्तिका से';
+
+  @override
+  String get tioCostTitle => 'कुल स्वामित्व लागत';
+
+  @override
+  String get tioCostPerCurrencyNote =>
+      'हर मुद्रा अलग दिखाई जाती है, कभी जोड़ी नहीं जाती।';
+
+  @override
+  String get tioCostPurchase => 'ख़रीद';
+
+  @override
+  String get tioCostExtendedWarranty => 'बढ़ी हुई वारंटी';
+
+  @override
+  String get tioCostInsurance => 'बीमा';
+
+  @override
+  String get tioCostService => 'सर्विस या मरम्मत';
+
+  @override
+  String get tioCostAccessory => 'एक्सेसरी';
+
+  @override
+  String get tioCostSale => 'इतने में बेची';
+
+  @override
+  String tioCostTotal(String currency) {
+    return '$currency में कुल';
+  }
+
+  @override
+  String get tioCostPerUseTitle => 'प्रति उपयोग लागत';
+
+  @override
+  String get tioCostPerUseNone => 'अभी कोई उपयोग नहीं';
+
+  @override
+  String tioCostPerUseNow(String amount, String unit) {
+    return '$amount $unit';
+  }
+
+  @override
+  String tioCostPerUseDownFrom(String amount, String unit, String first) {
+    return '$amount $unit, पहले महीने के $first से कम';
+  }
+
+  @override
+  String get tioPerUse => 'प्रति उपयोग';
+
+  @override
+  String get tioPerKm => 'प्रति किमी';
+
+  @override
+  String get tioPerHour => 'प्रति घंटा';
+
+  @override
+  String tioUsesCheckIns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count उपयोग दर्ज',
+      one: '1 उपयोग दर्ज',
+      zero: 'कोई उपयोग दर्ज नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioUsesEstimated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ख़रीद से लगभग $count उपयोग (अनुमानित)',
+      one: 'ख़रीद से लगभग 1 उपयोग (अनुमानित)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioUsesDistance(String uses, String unit) {
+    return 'पहली रीडिंग से $uses $unit';
+  }
+
+  @override
+  String tioCurveSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count महीनों में हर महीने के अंत की प्रति उपयोग लागत: उपयोग बढ़ने पर यह घटती है।',
+      one: '1 महीने की प्रति उपयोग लागत।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioCurveRowUses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count उपयोग',
+      one: '1 उपयोग',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioCostPerUseExcluded(String currencies) {
+    return '$currencies की लागत यहाँ नहीं गिनी जाती (कभी बदली नहीं जाती)।';
+  }
+
+  @override
+  String get tioValueTitle => 'क़ीमत';
+
+  @override
+  String get tioValuePurchase => 'ख़रीद का दाम';
+
+  @override
+  String get tioValueCurrent => 'आपकी डाली अभी की क़ीमत';
+
+  @override
+  String get tioValueDepreciated => 'सीधी रेखा मूल्यह्रास';
+
+  @override
+  String tioValueAsOf(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get tioLentNotice =>
+      'उधार लेन-देन से उधार दी गई। वहाँ लौटने पर यह वापस बदलेगी।';
+
+  @override
+  String tioLentNoticeDue(String date) {
+    return 'उधार लेन-देन से उधार दी गई, $date तक वापस आनी है।';
+  }
+
+  @override
+  String get tioOpenLoan => 'उधार देखें';
+
+  @override
+  String get tioReplacedBy => 'इसकी जगह आई';
+
+  @override
+  String get tioReplaces => 'इसकी जगह ली';
+
+  @override
+  String get tioAccessoryOf => 'इसकी एक्सेसरी';
+
+  @override
+  String get tioAccessory => 'एक्सेसरी';
+
+  @override
+  String get tioCheckItNowTitle => 'अभी जाँच लें';
+
+  @override
+  String tioCheckItNowBody(String date) {
+    return 'वारंटी $date को ख़त्म होगी। कोई दिक़्क़त? कवर ख़त्म होने से पहले मुफ़्त जाँच करवा लें।';
+  }
+
+  @override
+  String get tioCheckAnyIssues => 'कोई दिक़्क़त देखें';
+
+  @override
+  String get tioCheckBookCheckup => 'मुफ़्त जाँच बुक करें';
+
+  @override
+  String get tioCheckGatherDocuments => 'बिल और वारंटी कार्ड पास रखें';
+
+  @override
+  String get tioDetailsTitle => 'विवरण';
+
+  @override
+  String get tioRepair => 'मरम्मत के लिए भेजें';
+
+  @override
+  String get tioRepairDone => 'मरम्मत में दर्ज।';
+
+  @override
+  String get tioBack => 'मरम्मत से वापस';
+
+  @override
+  String get tioBackDone => 'मरम्मत से वापस।';
+
+  @override
+  String get tioRegretTitle => 'पछतावे का सवाल';
+
+  @override
+  String get tioRegretPrompt => 'क्या यह सही ख़रीद थी?';
+
+  @override
+  String tioRegretDue(String date) {
+    return '$date से पूछा जा रहा है';
+  }
+
+  @override
+  String get tioRegretWorthIt => 'सही थी';
+
+  @override
+  String get tioRegretMeh => 'ठीक-ठाक';
+
+  @override
+  String get tioRegretRegret => 'पछतावा है';
+
+  @override
+  String get tioRegretSave => 'जवाब सहेजें';
+
+  @override
+  String get tioRegretSaved => 'जवाब सहेज लिया।';
+
+  @override
+  String get tioRegretYourAnswer => 'आपका जवाब';
+
+  @override
+  String get tioOpenThinkTwice => 'दो बार सोचें में खोलें';
+
+  @override
+  String get tioClaimsTitle => 'क्लेम';
+
+  @override
+  String get tioClaimsEmpty => 'कोई क्लेम दर्ज नहीं।';
+
+  @override
+  String get tioClaimLog => 'क्लेम दर्ज करें';
+
+  @override
+  String get tioClaimLogged => 'क्लेम दर्ज हुआ।';
+
+  @override
+  String get tioClaimUpdate => 'क्लेम अपडेट करें';
+
+  @override
+  String get tioClaimKindLabel => 'प्रकार';
+
+  @override
+  String get tioClaimKindWarranty => 'वारंटी क्लेम';
+
+  @override
+  String get tioClaimKindInsurance => 'बीमा क्लेम';
+
+  @override
+  String get tioClaimStatusLabel => 'स्थिति';
+
+  @override
+  String get tioClaimOpen => 'खुला';
+
+  @override
+  String get tioClaimApproved => 'मंज़ूर';
+
+  @override
+  String get tioClaimRejected => 'नामंज़ूर';
+
+  @override
+  String get tioClaimRepaired => 'ठीक हो गई';
+
+  @override
+  String get tioClaimReplaced => 'बदल दी गई';
+
+  @override
+  String get tioClaimOpenedOn => 'खुलने की तारीख़';
+
+  @override
+  String get tioClaimClosedOn => 'बंद होने की तारीख़';
+
+  @override
+  String get tioClaimReference => 'संदर्भ';
+
+  @override
+  String get tioClaimIssue => 'दिक़्क़त बताएँ';
+
+  @override
+  String get tioClaimOutcome => 'नतीजा';
+
+  @override
+  String tioClaimOpenedOnValue(String date) {
+    return '$date को खुला';
+  }
+
+  @override
+  String tioClaimClosedOnValue(String date) {
+    return '$date को बंद';
+  }
+
+  @override
+  String tioClaimReferenceValue(String ref) {
+    return 'संदर्भ $ref';
+  }
+
+  @override
+  String tioClaimOutcomeValue(String outcome) {
+    return 'नतीजा: $outcome';
+  }
+
+  @override
+  String get tioOpenReplacement => 'बदली गई चीज़ खोलें';
+
+  @override
+  String get tioReplacementTitle => 'बदली गई चीज़ दर्ज करें';
+
+  @override
+  String get tioReplacementHelp =>
+      'बदली गई चीज़ एक नई चीज़ बनती है और वारंटी उसी पर रहती है।';
+
+  @override
+  String get tioReplacementReceived => 'मिलने की तारीख़';
+
+  @override
+  String get tioReplacementSave => 'नई चीज़ बनाएँ';
+
+  @override
+  String get tioReplacementDone => 'बदली गई चीज़ दर्ज हुई।';
+
+  @override
+  String get tioClaimPackTitle => 'क्लेम पैक';
+
+  @override
+  String get tioClaimPackCreate => 'क्लेम पैक बनाएँ';
+
+  @override
+  String get tioClaimPacksTitle => 'क्लेम पैक';
+
+  @override
+  String get tioClaimPackAlways =>
+      'हमेशा शामिल: चीज़ का नाम, मॉडल, ख़रीद की तारीख़, विक्रेता और वारंटी की तारीख़ें।';
+
+  @override
+  String get tioClaimPackChoose => 'यह भी शामिल करें';
+
+  @override
+  String get tioClaimPackForClaim => 'किस क्लेम के लिए';
+
+  @override
+  String get tioClaimPackNoClaim => 'कोई क्लेम नहीं';
+
+  @override
+  String get tioClaimPackNothing => 'शामिल करने के लिए कम से कम एक चीज़ चुनें।';
+
+  @override
+  String get tioClaimPackIssueNeeded => 'दिक़्क़त बताएँ, या इसे हटा दें।';
+
+  @override
+  String get tioClaimPackReady => 'क्लेम पैक तैयार';
+
+  @override
+  String tioClaimPackPrivate(String when) {
+    return 'यह निजी है: कोई सार्वजनिक लिंक नहीं। $when से पहले डाउनलोड करके शेयर करें।';
+  }
+
+  @override
+  String get tioClaimPackShare => 'डाउनलोड करके शेयर करें';
+
+  @override
+  String tioClaimPackMade(String when) {
+    return '$when को बना';
+  }
+
+  @override
+  String tioClaimPackExpires(String when) {
+    return '$when तक उपलब्ध';
+  }
+
+  @override
+  String get tioClaimPackExpired => 'समय ख़त्म';
+
+  @override
+  String get tioPartInvoice => 'बिल';
+
+  @override
+  String get tioPartWarrantyCard => 'वारंटी कार्ड';
+
+  @override
+  String get tioPartPhotos => 'फ़ोटो';
+
+  @override
+  String get tioPartSerial => 'सीरियल नंबर';
+
+  @override
+  String get tioPartServiceHistory => 'सर्विस का इतिहास';
+
+  @override
+  String get tioPartIssue => 'दिक़्क़त का विवरण';
+
+  @override
+  String get tioEndTitle => 'जीवन का अंत';
+
+  @override
+  String get tioEndHelp =>
+      'रिमाइंडर बंद हो जाते हैं और चीज़ का इतिहास रहता है।';
+
+  @override
+  String get tioEndSave => 'दर्ज करें';
+
+  @override
+  String get tioEndDone => 'दर्ज हो गया।';
+
+  @override
+  String get tioEndKindLabel => 'क्या हुआ';
+
+  @override
+  String get tioEndSold => 'बेच दी';
+
+  @override
+  String get tioEndGivenAway => 'दे दी';
+
+  @override
+  String get tioEndDiscarded => 'फेंक दी';
+
+  @override
+  String get tioEndLost => 'खो गई';
+
+  @override
+  String get tioEndStolen => 'चोरी हो गई';
+
+  @override
+  String get tioEndDate => 'तारीख़';
+
+  @override
+  String get tioEndSalePrice => 'बिक्री का दाम';
+
+  @override
+  String get tioEndBuyer => 'ख़रीदार';
+
+  @override
+  String get tioEndIncomeLabel => 'पैसे दर्ज करें';
+
+  @override
+  String get tioEndIncomeNone => 'दर्ज न करें';
+
+  @override
+  String get tioEndIncomeNew => 'नई आय के रूप में';
+
+  @override
+  String get tioEndIncomeLinked => 'आय जोड़ें';
+
+  @override
+  String get tioEndIncome => 'आय';
+
+  @override
+  String get tioEndInsuranceClaim => 'बीमा क्लेम';
+
+  @override
+  String get tioEndNoClaim => 'कोई नहीं';
+
+  @override
+  String get tioEndedTitle => 'जीवन ख़त्म';
+
+  @override
+  String get tioEndedNote => 'रिमाइंडर बंद हो गए हैं। इतिहास रखा गया है।';
+
+  @override
+  String get tioEndRecordGift =>
+      'गिफ़्ट रजिस्टर में दिए गए उपहार के रूप में भी दर्ज करें';
+
+  @override
+  String get tioEndRecordGiftHelp =>
+      'यह आइटम और उसका अनुमानित मूल्य आपके अपने गिफ़्ट रजिस्टर में सहेजा जाएगा।';
+
+  @override
+  String get tioEndGiftFamily => 'किसे दिया';
+
+  @override
+  String get tioEndGiftValue => 'अनुमानित मूल्य';
+
+  @override
+  String get tioEndGiftValueHelp =>
+      'अनुमानित: खरीद मूल्य, जब तक आप इसे न बदलें।';
+
+  @override
+  String get tioEndGiftNote => 'उपहार पर नोट';
+
+  @override
+  String get tioEndedGift => 'गिफ़्ट रजिस्टर';
+
+  @override
+  String get tioEndedGiftRecorded => 'दिए गए उपहार के रूप में दर्ज';
+
+  @override
+  String get tioErrGiftFamily => 'उपहार के लिए कोई परिवार चुनें या नाम लिखें।';
+
+  @override
+  String get tioErrGiftValue =>
+      'आइटम का अनुमानित मूल्य दर्ज करें (शून्य से अधिक)।';
+
+  @override
+  String get tioErrGiftUnavailable =>
+      'केवल दिया गया आइटम ही उपहार के रूप में दर्ज हो सकता है।';
+
+  @override
+  String get tioTimelineTitle => 'समयरेखा';
+
+  @override
+  String get tioTimelinePurchased => 'ख़रीदी';
+
+  @override
+  String tioTimelineService(String kind) {
+    return '$kind';
+  }
+
+  @override
+  String tioTimelineClaim(String status) {
+    return 'क्लेम: $status';
+  }
+
+  @override
+  String tioTimelineReading(String reading) {
+    return 'रीडिंग $reading';
+  }
+
+  @override
+  String get tioTimelineCheckIn => 'इस्तेमाल किया';
+
+  @override
+  String get tioTimelineCoverage => 'कवर जोड़ा';
+
+  @override
+  String get tioEventLent => 'उधार दी';
+
+  @override
+  String get tioEventReturned => 'उधार से वापस आई';
+
+  @override
+  String get tioEventInRepair => 'मरम्मत के लिए भेजी';
+
+  @override
+  String get tioEventBack => 'मरम्मत से वापस';
+
+  @override
+  String get tioEventClaimOpened => 'क्लेम खुला';
+
+  @override
+  String get tioEventClaimUpdated => 'क्लेम अपडेट हुआ';
+
+  @override
+  String get tioEventReplaced => 'क्लेम में बदली गई';
+
+  @override
+  String get tioEventReplacementCreated => 'बदली गई चीज़ के रूप में बनी';
+
+  @override
+  String tioEventEnded(String status) {
+    return 'जीवन ख़त्म: $status';
+  }
+
+  @override
+  String tioEventStatus(String status) {
+    return 'अब $status';
+  }
+
+  @override
+  String get tioInventoryGroupBy => 'इसके हिसाब से';
+
+  @override
+  String get tioInventoryByRoom => 'कमरा';
+
+  @override
+  String get tioInventoryByCategory => 'श्रेणी';
+
+  @override
+  String get tioInventoryValuation => 'क़ीमत';
+
+  @override
+  String get tioInventoryValueNow => 'अभी की क़ीमत';
+
+  @override
+  String get tioInventoryPurchasePrice => 'ख़रीद का दाम';
+
+  @override
+  String get tioInventoryValueHelp =>
+      'अभी की क़ीमत में आपकी डाली क़ीमत, या चालू होने पर सीधी रेखा मूल्यह्रास (हमेशा अनुमानित), वरना ख़रीद का दाम लिया जाता है।';
+
+  @override
+  String get tioInventoryEmptyTitle => 'सूची में कुछ नहीं';
+
+  @override
+  String get tioInventoryEmptyBody =>
+      'आपकी, उधार दी गई या मरम्मत में चीज़ें यहाँ दिखती हैं।';
+
+  @override
+  String tioInventoryTotals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ों का कुल',
+      one: '1 चीज़ का कुल',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioInventoryTotalIn(String currency) {
+    return '$currency में';
+  }
+
+  @override
+  String tioInventoryGroupTotal(String currency) {
+    return '$currency में कुल';
+  }
+
+  @override
+  String get tioInventoryUnassigned => 'तय नहीं';
+
+  @override
+  String get tioInventoryExport => 'बीमा के लिए निर्यात';
+
+  @override
+  String get tioInventoryPhotos => 'फ़ोटो शामिल करें (PDF)';
+
+  @override
+  String get tioInventoryExportPdf => 'PDF निर्यात करें';
+
+  @override
+  String get tioInventoryExportCsv => 'CSV निर्यात करें';
+
+  @override
+  String get tioInventoryExportHelp =>
+      'फ़ाइल निजी है और फ़ोन की शेयर शीट से शेयर होती है। कोई सार्वजनिक लिंक नहीं।';
+
+  @override
+  String get tioPromptTitle => 'वारंटी दर्ज करें?';
+
+  @override
+  String get tioPromptBody =>
+      'इसकी वापसी की अवधि, वारंटी और सर्विस मेरी चीज़ें में रखें।';
+
+  @override
+  String tioPromptWhy(String threshold) {
+    return 'यह क्यों दिख रहा है: ख़र्च $threshold या उससे ज़्यादा है।';
+  }
+
+  @override
+  String tioPromptWhyCategory(String category, String threshold) {
+    return 'यह क्यों दिख रहा है: $threshold या उससे ज़्यादा का $category ख़र्च।';
+  }
+
+  @override
+  String get tioPromptReasonDisabled => 'यह सुझाव बंद है।';
+
+  @override
+  String tioPromptReasonBelow(String threshold) {
+    return '$threshold से कम।';
+  }
+
+  @override
+  String get tioPromptReasonCurrency => 'दूसरी मुद्रा में।';
+
+  @override
+  String get tioPromptReasonCategory => 'दर्ज होने वाली श्रेणी में नहीं।';
+
+  @override
+  String get tioPromptReasonDismissed => 'आपने दोबारा न पूछने को कहा।';
+
+  @override
+  String get tioPromptReasonTracked => 'पहले से दर्ज।';
+
+  @override
+  String get tioPromptReasonNotExpense => 'ख़र्च नहीं है।';
+
+  @override
+  String get tioPromptDontAsk => 'दोबारा न पूछें';
+
+  @override
+  String get tioPromptDismissed => 'इस ख़र्च के लिए दोबारा नहीं पूछेंगे।';
+
+  @override
+  String get tioPromptSettingsHelp =>
+      'इलेक्ट्रॉनिक्स जैसी श्रेणी में बड़ा ख़र्च होने पर \"वारंटी दर्ज करें?\" का सुझाव दिख सकता है।';
+
+  @override
+  String get tioPromptEnabled => '\"वारंटी दर्ज करें?\" सुझाव दिखाएँ';
+
+  @override
+  String get tioPromptThreshold => 'इस रक़म से';
+
+  @override
+  String get tioPromptThresholdHelp =>
+      'इस मुद्रा में इतने या उससे ज़्यादा के ख़र्च।';
+
+  @override
+  String get tioPromptCategories => 'श्रेणियाँ';
+
+  @override
+  String get tioPromptDefaultCategories => 'डिफ़ॉल्ट नाम';
+
+  @override
+  String get tioPromptChosenCategories => 'जो मैं चुनूँ';
+
+  @override
+  String tioPromptDefaultList(String names) {
+    return 'इन नामों वाली श्रेणियाँ: $names';
+  }
+
+  @override
+  String get tioPromptNoCategories => 'अभी आपकी कोई ख़र्च श्रेणी नहीं।';
+
+  @override
+  String get tioWidgetEmpty =>
+      'वापसी की अवधि, वारंटी और सर्विस यहाँ देखने के लिए अपनी ख़रीदी चीज़ें दर्ज करें।';
+
+  @override
+  String tioWidgetActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें',
+      one: '1 चीज़',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioWidgetReturnable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लौटा सकते हैं',
+      one: '1 लौटा सकते हैं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioWidgetLent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count उधार',
+      one: '1 उधार',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioWidgetInRepair(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मरम्मत में',
+      one: '1 मरम्मत में',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tioWidgetNothingSoon => 'जल्द कुछ ख़त्म या बाकी नहीं।';
+
+  @override
+  String get tioWidgetCoverageEnding => 'जल्द ख़त्म';
+
+  @override
+  String get tioWidgetServiceDue => 'सर्विस बाकी';
+
+  @override
+  String get tioWidgetOpen => 'मेरी चीज़ें खोलें';
+
+  @override
+  String get tioSoonReturnWindow => 'वापसी की अवधि';
+
+  @override
+  String get tioSoonWarranty => 'वारंटी';
+
+  @override
+  String get tioSoonExtendedWarranty => 'बढ़ी हुई वारंटी';
+
+  @override
+  String get tioSoonInsurance => 'बीमा';
+
+  @override
+  String get tioSoonService => 'सर्विस';
+
+  @override
+  String get tioPickerTitle => 'चीज़ चुनें';
+
+  @override
+  String get tioPickerHelp =>
+      'अभी आपकी चीज़ें। उधार दी गई, मरम्मत वाली और ख़त्म चीज़ें उधार नहीं दी जा सकतीं।';
+
+  @override
+  String get tioPickerEmptyTitle => 'उधार देने को कुछ नहीं';
+
+  @override
+  String get tioPickerEmptyBody =>
+      'मेरी चीज़ें में दर्ज और आपके पास मौजूद चीज़ें यहाँ दिखती हैं।';
+
+  @override
+  String get tioErrMaskedOnly =>
+      'पॉलिसी नंबर के सिर्फ़ आख़िरी 4 अक्षर या अंक रखें।';
+
+  @override
+  String get tioErrPriceShareExceeded =>
+      'इस ख़र्च की चीज़ें मिलकर उसकी रक़म से ज़्यादा हो जाएँगी।';
+
+  @override
+  String tioErrPriceShareExceededLeft(String remaining) {
+    return 'इस ख़र्च की चीज़ें मिलकर उसकी रक़म से ज़्यादा हो जाएँगी। ज़्यादा से ज़्यादा $remaining बचा है।';
+  }
+
+  @override
+  String get tioErrItemOnLoan =>
+      'यह चीज़ उधार लेन-देन से उधार दी गई है। पहले वहाँ इसे लौटा हुआ दर्ज करें।';
+
+  @override
+  String get tioErrItemEnded =>
+      'इस चीज़ का जीवन ख़त्म हो चुका है, इसलिए यह बदली नहीं जा सकती। इसका इतिहास रखा गया है।';
+
+  @override
+  String tioErrClaimPartEmpty(String part) {
+    return '$part के लिए शामिल करने को कुछ नहीं। इसे हटाएँ या पहले चीज़ में जोड़ें।';
+  }
+
+  @override
+  String get tioErrUsageUnitRequired =>
+      'पहले तय करें कि इस चीज़ का उपयोग कैसे मापा जाए (किमी या घंटे)।';
+
+  @override
+  String tioErrNotAvailable(String status) {
+    return 'यह चीज़ अभी उधार नहीं दी जा सकती (यह $status है)।';
+  }
+
+  @override
+  String get tioErrAlreadyTracked =>
+      'यह ख़रीद पहले से मेरी चीज़ें में दर्ज है।';
+
+  @override
+  String get tioErrClaimClosed => 'यह क्लेम बंद है और बदला नहीं जा सकता।';
+
+  @override
+  String tioErrTooManyClaims(String limit) {
+    return 'एक चीज़ में ज़्यादा से ज़्यादा $limit क्लेम रह सकते हैं।';
+  }
+
+  @override
+  String tioErrTooManyDocuments(String limit) {
+    return 'एक चीज़ में ज़्यादा से ज़्यादा $limit फ़ोटो और दस्तावेज़ रह सकते हैं।';
+  }
+
+  @override
+  String tioErrTooManySchedules(String limit) {
+    return 'एक चीज़ के ज़्यादा से ज़्यादा $limit सर्विस समय हो सकते हैं।';
+  }
+
+  @override
+  String get tioErrClaimPackTooLarge =>
+      'चुने गए दस्तावेज़ एक क्लेम पैक (40 MB) के लिए बहुत बड़े हैं। कुछ फ़ोटो हटाएँ।';
+
+  @override
+  String get tioErrInventoryTooLarge =>
+      'सूची PDF के लिए बहुत बड़ी है। इसकी जगह CSV निर्यात करें।';
+
+  @override
+  String get tioErrDocumentAttached => 'यह फ़ाइल पहले से इस चीज़ से जुड़ी है।';
+
+  @override
+  String tioErrLimitItems(String limit) {
+    return 'आप ज़्यादा से ज़्यादा $limit चीज़ें दर्ज कर सकते हैं। पहले कुछ ख़त्म करें।';
+  }
+
+  @override
+  String get limitsOwnedItemsLabel => 'मेरी चीज़ें में चीज़ें';
+
+  @override
+  String get mmTitle => 'मनी मैप';
+
+  @override
+  String get mmProfileSubtitle =>
+      'भरोसेमंद लोगों के लिए आपकी वित्तीय जानकारी का नक्शा, सिर्फ़ आपके नियमों पर';
+
+  @override
+  String get mmDisclaimer =>
+      'यह वसीयत या कानूनी नामांकन नहीं है। अपने बैंक और बीमा कंपनी के पास भी नामांकन अपडेट करें।';
+
+  @override
+  String get mmSecretHint =>
+      'पासवर्ड, PIN, OTP, CVV या पूरे खाता, कार्ड, पॉलिसी, आधार या PAN नंबर कभी न लिखें। सिर्फ़ आख़िरी 4 अक्षर रखें। नोट में फ़ोन नंबर + और देश के कोड के साथ लिखें (जैसे +91 98765 43210)।';
+
+  @override
+  String get mmExplainerTitle => 'अगर आपको कुछ हो जाए';
+
+  @override
+  String get mmExplainerWhat =>
+      'मनी मैप आपकी वित्तीय ज़िंदगी का एक व्यवस्थित नक्शा है: कौन-से बैंक, पॉलिसी और निवेश हैं, किसे आपको पैसे देने हैं, कौन-से बिल चलते रहेंगे और दस्तावेज़ कहाँ रखे हैं। ज़्यादा से ज़्यादा 3 भरोसेमंद दोस्त इसे पा सकते हैं।';
+
+  @override
+  String get mmExplainerNeverTitle => 'क्या कभी सेव नहीं होता';
+
+  @override
+  String get mmExplainerNever =>
+      'कोई पासवर्ड, PIN, OTP, CVV, नेट-बैंकिंग ID, पूरा खाता, कार्ड या पॉलिसी नंबर, आधार या PAN नहीं। सिर्फ़ लेबल और आख़िरी 4 अक्षर। आप जो भी लिखते हैं वह एन्क्रिप्ट होता है।';
+
+  @override
+  String get mmExplainerReleaseTitle => 'जानकारी कैसे दी जाती है';
+
+  @override
+  String get mmExplainerRelease =>
+      'जानकारी मिलने तक आपके संपर्क सिर्फ़ आपका नाम देखते हैं। अगर आप चुनी गई अवधि तक साइन इन या चेक-इन का जवाब नहीं देते, तो कोई संपर्क एक्सेस माँग सकता है। प्रतीक्षा अवधि में आप मना कर सकते हैं। कोई भी साइन-इन इसे रद्द कर देता है।';
+
+  @override
+  String get mmStart => 'मेरा मनी मैप शुरू करें';
+
+  @override
+  String get mmReleaseStateTitle => 'जानकारी देने की स्थिति';
+
+  @override
+  String get mmStateActive => 'आप सक्रिय हैं';
+
+  @override
+  String get mmStateCheckIn => 'चेक-इन बाकी';
+
+  @override
+  String get mmStateMayRequest => 'संपर्क माँग सकते हैं';
+
+  @override
+  String get mmStateWaiting => 'प्रतीक्षा अवधि';
+
+  @override
+  String get mmStateReleased => 'दे दिया गया';
+
+  @override
+  String get mmStateOther => 'अज्ञात';
+
+  @override
+  String mmCompleteness(int filled, int relevant, int percent) {
+    return '$relevant में से $filled हिस्से भरे · $percent%';
+  }
+
+  @override
+  String mmLastReviewed(String date) {
+    return 'आख़िरी समीक्षा $date';
+  }
+
+  @override
+  String mmNextReview(String date) {
+    return 'अगली समीक्षा $date';
+  }
+
+  @override
+  String get mmMarkReviewed => 'समीक्षा हो गई';
+
+  @override
+  String get mmReviewed => 'समीक्षा दर्ज हो गई।';
+
+  @override
+  String get mmSectionsTitle => 'हिस्से';
+
+  @override
+  String get mmSectionNotRelevant => 'आपके लिए ज़रूरी नहीं';
+
+  @override
+  String mmSectionCounts(int entries, int automatic) {
+    return '$entries प्रविष्टियाँ · $automatic मॉन्ट्रा से लाइव';
+  }
+
+  @override
+  String get mmLetterWritten => 'लिखा हुआ';
+
+  @override
+  String get mmLetterNotWritten => 'अभी नहीं लिखा';
+
+  @override
+  String get mmSecAccounts => 'खाते';
+
+  @override
+  String get mmSecInsurance => 'बीमा';
+
+  @override
+  String get mmSecInvestments => 'निवेश';
+
+  @override
+  String get mmSecLiabilities => 'कर्ज़ और देनदारियाँ';
+
+  @override
+  String get mmSecOwedToMe => 'मुझे मिलने वाला पैसा';
+
+  @override
+  String get mmSecRecurring => 'नियमित भुगतान';
+
+  @override
+  String get mmSecValuables => 'कीमती चीज़ें और दस्तावेज़';
+
+  @override
+  String get mmSecPeople => 'किनसे संपर्क करें';
+
+  @override
+  String get mmSecLetter => 'एक पत्र';
+
+  @override
+  String get mmSecAccountsHint =>
+      'मॉन्ट्रा के बैंक खाते, और वे खाते जो आप यहाँ ट्रैक नहीं करते।';
+
+  @override
+  String get mmSecInsuranceHint =>
+      'जीवन, स्वास्थ्य, वाहन और घर की पॉलिसी: बीमा कंपनी, आख़िरी 4, नामांकित, नवीनीकरण और पॉलिसी कहाँ रखी है।';
+
+  @override
+  String get mmSecInvestmentsHint =>
+      'FD, PPF, EPF, म्यूचुअल फ़ंड, शेयर, सोना, संपत्ति और NPS, संस्था और नामांकित के साथ। निवेश में आपकी होल्डिंग अपने आप जुड़ती हैं, सिर्फ़ नाम के साथ।';
+
+  @override
+  String get mmSecLiabilitiesHint =>
+      'घर और कार लोन, मॉन्ट्रा के क्रेडिट कार्ड और उधार-लेनदेन के अनौपचारिक कर्ज़।';
+
+  @override
+  String get mmSecOwedToMeHint =>
+      'उधार-लेनदेन के खुले हिसाब, अपने आप अपडेट होते हैं।';
+
+  @override
+  String get mmSecRecurringHint =>
+      'बिल, सब्सक्रिप्शन और नियमित भुगतान, हर एक पर जारी रखें, रद्द करें या बाद में तय करें।';
+
+  @override
+  String get mmSecValuablesHint =>
+      'लॉकर, संपत्ति के कागज़ और मेरी चीज़ें की ज़रूरी चीज़ें।';
+
+  @override
+  String get mmSecPeopleHint =>
+      'CA, बीमा एजेंट, वकील, कंपनी HR: नाम, भूमिका और संपर्क का तरीका।';
+
+  @override
+  String get mmSecLetterHint => 'अपने भरोसेमंद संपर्कों के लिए एक पत्र।';
+
+  @override
+  String get mmRelevant => 'मेरे लिए ज़रूरी';
+
+  @override
+  String get mmRelevantHint =>
+      'जो हिस्से ज़रूरी नहीं हैं वे गिने नहीं जाते और कभी साझा नहीं होते।';
+
+  @override
+  String get mmPullFromMontra => 'मॉन्ट्रा से जोड़ें';
+
+  @override
+  String get mmPullHint =>
+      'चुने गए रिकॉर्ड लाइव रहते हैं: नाम बदलते ही दिखता है। कॉपी सिर्फ़ जानकारी देते समय बनती है।';
+
+  @override
+  String mmIncludeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रिकॉर्ड जोड़ें',
+      one: '1 रिकॉर्ड जोड़ें',
+      zero: 'जोड़ें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mmIncluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रिकॉर्ड जुड़ गए।',
+      one: '1 रिकॉर्ड जुड़ गया।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mmAlreadyIncluded => 'जुड़ा हुआ';
+
+  @override
+  String get mmSourcesEmpty => 'इस हिस्से के लिए मॉन्ट्रा में कुछ नहीं है।';
+
+  @override
+  String get mmEntriesTitle => 'प्रविष्टियाँ';
+
+  @override
+  String get mmEntriesEmpty => 'अभी यहाँ कुछ नहीं';
+
+  @override
+  String get mmEntriesEmptyBody =>
+      'प्रविष्टि जोड़ें या मॉन्ट्रा से रिकॉर्ड लें।';
+
+  @override
+  String get mmAutomaticTitle => 'अपने आप शामिल';
+
+  @override
+  String get mmAutomaticHint =>
+      'Montra में पहले से मौजूद खुले हिसाब, लोन और निवेश अपने आप अपडेट होते हैं।';
+
+  @override
+  String get mmAddEntry => 'प्रविष्टि जोड़ें';
+
+  @override
+  String mmAddEntryTo(String section) {
+    return '$section में जोड़ें';
+  }
+
+  @override
+  String get mmEditEntry => 'प्रविष्टि बदलें';
+
+  @override
+  String get mmEntryGone => 'यह प्रविष्टि अब आपके मैप में नहीं है।';
+
+  @override
+  String get mmEntrySaved => 'सेव हो गया।';
+
+  @override
+  String get mmEntryDeleted => 'प्रविष्टि हटा दी गई।';
+
+  @override
+  String get mmDeleteEntry => 'प्रविष्टि हटाएँ';
+
+  @override
+  String get mmDeleteEntryTitle => 'यह प्रविष्टि हटाएँ?';
+
+  @override
+  String get mmDeleteEntryBody => 'आपने जो लिखा वह हमेशा के लिए मिट जाएगा।';
+
+  @override
+  String get mmFromMontra => 'मॉन्ट्रा से';
+
+  @override
+  String get mmLiveHint =>
+      'यह रिकॉर्ड जानकारी देने तक लाइव रहता है। अपने संपर्कों के लिए नोट या फ़ैसला जोड़ें।';
+
+  @override
+  String get mmPeopleReachHint => 'फ़ोन नंबर या ईमेल पता लिखें।';
+
+  @override
+  String get mmLast4Help => 'सिर्फ़ आख़िरी 4 अक्षर या अंक';
+
+  @override
+  String get mmFieldType => 'प्रकार';
+
+  @override
+  String get mmFieldLabel => 'लेबल';
+
+  @override
+  String get mmFieldName => 'नाम';
+
+  @override
+  String get mmFieldInstitution => 'बैंक, बीमा कंपनी या प्लेटफ़ॉर्म';
+
+  @override
+  String get mmFieldBranch => 'शाखा';
+
+  @override
+  String get mmFieldLast4 => 'आख़िरी 4';
+
+  @override
+  String get mmFieldNominee => 'नामांकित';
+
+  @override
+  String get mmFieldSumAssured => 'बीमा राशि (लेबल के रूप में)';
+
+  @override
+  String get mmFieldRenewalOn => 'नवीनीकरण की तारीख़';
+
+  @override
+  String get mmFieldLocation => 'कहाँ रखा है';
+
+  @override
+  String get mmFieldRole => 'भूमिका';
+
+  @override
+  String get mmFieldPhone => 'फ़ोन';
+
+  @override
+  String get mmFieldEmail => 'ईमेल';
+
+  @override
+  String get mmFieldFrequency => 'कितनी बार';
+
+  @override
+  String get mmFieldDecision => 'क्या होना चाहिए';
+
+  @override
+  String get mmFieldNote => 'संपर्कों के लिए नोट';
+
+  @override
+  String get mmDecisionContinue => 'जारी रखें';
+
+  @override
+  String get mmDecisionCancel => 'रद्द करें';
+
+  @override
+  String get mmDecisionLater => 'बाद में तय करें';
+
+  @override
+  String get mmTypeSavings => 'बचत';
+
+  @override
+  String get mmTypeCurrent => 'चालू';
+
+  @override
+  String get mmTypeSalary => 'वेतन';
+
+  @override
+  String get mmTypeNri => 'NRI';
+
+  @override
+  String get mmTypePostOffice => 'डाकघर';
+
+  @override
+  String get mmTypeWallet => 'वॉलेट';
+
+  @override
+  String get mmTypeLife => 'जीवन';
+
+  @override
+  String get mmTypeHealth => 'स्वास्थ्य';
+
+  @override
+  String get mmTypeVehicle => 'वाहन';
+
+  @override
+  String get mmTypeHome => 'घर';
+
+  @override
+  String get mmTypeFd => 'सावधि जमा (FD)';
+
+  @override
+  String get mmTypePpf => 'PPF';
+
+  @override
+  String get mmTypeEpf => 'EPF';
+
+  @override
+  String get mmTypeMutualFunds => 'म्यूचुअल फ़ंड';
+
+  @override
+  String get mmTypeStocks => 'शेयर';
+
+  @override
+  String get mmTypeGold => 'सोना';
+
+  @override
+  String get mmTypeRealEstate => 'अचल संपत्ति';
+
+  @override
+  String get mmTypeNps => 'NPS';
+
+  @override
+  String get mmTypeBonds => 'बॉन्ड';
+
+  @override
+  String get mmTypeHomeLoan => 'होम लोन';
+
+  @override
+  String get mmTypeCarLoan => 'कार लोन';
+
+  @override
+  String get mmTypePersonalLoan => 'पर्सनल लोन';
+
+  @override
+  String get mmTypeEducationLoan => 'शिक्षा लोन';
+
+  @override
+  String get mmTypeGoldLoan => 'गोल्ड लोन';
+
+  @override
+  String get mmTypeCreditCard => 'क्रेडिट कार्ड';
+
+  @override
+  String get mmTypeInformal => 'अनौपचारिक';
+
+  @override
+  String get mmTypeDeposit => 'जमा राशि';
+
+  @override
+  String get mmTypeBill => 'बिल';
+
+  @override
+  String get mmTypeSubscription => 'सब्सक्रिप्शन';
+
+  @override
+  String get mmTypePremium => 'बीमा प्रीमियम';
+
+  @override
+  String get mmTypeRent => 'किराया';
+
+  @override
+  String get mmTypeSip => 'SIP';
+
+  @override
+  String get mmTypeLocker => 'लॉकर';
+
+  @override
+  String get mmTypePropertyPapers => 'संपत्ति के कागज़';
+
+  @override
+  String get mmTypeJewellery => 'गहने';
+
+  @override
+  String get mmTypeVehiclePapers => 'वाहन के कागज़';
+
+  @override
+  String get mmTypeDocuments => 'दस्तावेज़';
+
+  @override
+  String get mmTypeOther => 'अन्य';
+
+  @override
+  String get mmRoleCa => 'चार्टर्ड अकाउंटेंट';
+
+  @override
+  String get mmRoleInsuranceAgent => 'बीमा एजेंट';
+
+  @override
+  String get mmRoleLawyer => 'वकील';
+
+  @override
+  String get mmRoleEmployerHr => 'कंपनी HR';
+
+  @override
+  String get mmRoleFinancialAdvisor => 'वित्तीय सलाहकार';
+
+  @override
+  String get mmRoleFamily => 'परिवार';
+
+  @override
+  String get mmUntitled => 'बिना नाम';
+
+  @override
+  String mmEnding(String digits) {
+    return 'आख़िरी अंक $digits';
+  }
+
+  @override
+  String mmNextEmi(String date) {
+    return 'अगली EMI $date';
+  }
+
+  @override
+  String mmNextDate(String date) {
+    return 'अगली $date';
+  }
+
+  @override
+  String mmNomineeIs(String name) {
+    return 'नामांकित: $name';
+  }
+
+  @override
+  String mmSumAssuredIs(String label) {
+    return 'बीमा राशि: $label';
+  }
+
+  @override
+  String mmRenewsOn(String date) {
+    return 'नवीनीकरण $date';
+  }
+
+  @override
+  String mmKeptAt(String place) {
+    return 'रखा है: $place';
+  }
+
+  @override
+  String get mmOwedToYou => 'आपको मिलना है';
+
+  @override
+  String get mmYouOwe => 'आपको देना है';
+
+  @override
+  String get mmNotAvailable => 'अब मॉन्ट्रा में नहीं';
+
+  @override
+  String get mmLiveAccount => 'खाता';
+
+  @override
+  String get mmLiveBill => 'बिल';
+
+  @override
+  String get mmLiveSubscription => 'सब्सक्रिप्शन';
+
+  @override
+  String get mmLiveRecurring => 'नियमित';
+
+  @override
+  String get mmLiveOwnedItem => 'मेरी चीज़';
+
+  @override
+  String get mmLiveIou => 'उधार';
+
+  @override
+  String get mmLiveLoan => 'लोन';
+
+  @override
+  String get mmLiveHolding => 'निवेश';
+
+  @override
+  String mmHoldingValueAsOf(String amount, String date) {
+    return '$date तक $amount';
+  }
+
+  @override
+  String mmHoldingAtCost(String amount) {
+    return '$amount लागत पर (अभी कोई मूल्य नहीं डाला)';
+  }
+
+  @override
+  String get mmHoldingStale => 'मूल्य 90 दिन से पुराना';
+
+  @override
+  String mmHoldingMatures(String date) {
+    return '$date को परिपक्व';
+  }
+
+  @override
+  String get mmLetterLabel => 'आपका पत्र';
+
+  @override
+  String get mmLetterSaved => 'पत्र सेव हो गया।';
+
+  @override
+  String get mmContactsTitle => 'भरोसेमंद संपर्क';
+
+  @override
+  String get mmContactsHint =>
+      'ज़्यादा से ज़्यादा 3 मॉन्ट्रा दोस्त। जानकारी मिलने तक वे सिर्फ़ आपका नाम देखते हैं।';
+
+  @override
+  String get mmContactsEmpty => 'अभी कोई भरोसेमंद संपर्क नहीं।';
+
+  @override
+  String get mmAddContact => 'भरोसेमंद संपर्क जोड़ें';
+
+  @override
+  String get mmContactLimitNote =>
+      'आपके 3 भरोसेमंद संपर्क हैं, जो सबसे ज़्यादा हैं।';
+
+  @override
+  String get mmContactInvited => 'आमंत्रित';
+
+  @override
+  String get mmContactAccepted => 'स्वीकार किया';
+
+  @override
+  String get mmContactDeclined => 'मना किया';
+
+  @override
+  String get mmContactRemoved => 'हटाया गया';
+
+  @override
+  String mmContactSees(String sections) {
+    return 'देख सकते हैं: $sections';
+  }
+
+  @override
+  String mmSharedOn(String date) {
+    return '$date को अभी साझा किया';
+  }
+
+  @override
+  String mmReleasedOn(String date) {
+    return '$date को दिया गया';
+  }
+
+  @override
+  String mmChooseSectionsFor(String name) {
+    return '$name क्या देख सकते हैं?';
+  }
+
+  @override
+  String mmContactAdded(String name) {
+    return '$name से आपका भरोसेमंद संपर्क बनने को कहा गया।';
+  }
+
+  @override
+  String mmPreviewAs(String name) {
+    return '$name के रूप में देखें';
+  }
+
+  @override
+  String get mmShareNow => 'अभी साझा करें';
+
+  @override
+  String get mmShareAgain => 'नई कॉपी साझा करें';
+
+  @override
+  String get mmStopSharing => 'साझा करना बंद करें';
+
+  @override
+  String get mmChangeSections => 'वे क्या देखें बदलें';
+
+  @override
+  String get mmRemoveContact => 'संपर्क हटाएँ';
+
+  @override
+  String mmShareTitle(String name) {
+    return 'अपना मनी मैप अभी $name के साथ साझा करें?';
+  }
+
+  @override
+  String get mmShareBody =>
+      'उन्हें उनके हिस्सों की केवल-पढ़ने वाली कॉपी मिलेगी। आप कभी भी साझा करना बंद कर सकते हैं, लेकिन डाउनलोड की गई कॉपी वापस नहीं ली जा सकती।';
+
+  @override
+  String mmShared(String name) {
+    return '$name के साथ साझा किया।';
+  }
+
+  @override
+  String get mmUnshared => 'साझा करना बंद। एक्सेस तुरंत ख़त्म।';
+
+  @override
+  String get mmSectionsSaved => 'हिस्से सेव हो गए।';
+
+  @override
+  String mmRemoveTitle(String name) {
+    return '$name को हटाएँ?';
+  }
+
+  @override
+  String get mmRemoveBody =>
+      'उनके पास की हर कॉपी तुरंत वापस ली जाएगी और उन्हें बताया जाएगा कि वे अब आपके भरोसेमंद संपर्क नहीं हैं।';
+
+  @override
+  String get mmContactRemovedDone => 'संपर्क हटा दिया गया।';
+
+  @override
+  String get mmRulesTitle => 'जानकारी देने के नियम';
+
+  @override
+  String mmRulesSummary(int inactivity, int waiting) {
+    return 'आपके बिना $inactivity दिन बाद · $waiting दिन की प्रतीक्षा अवधि';
+  }
+
+  @override
+  String get mmRulesOff => 'अपने आप जानकारी देना बंद है';
+
+  @override
+  String mmRulesIntro(int checkIns, int graceDays) {
+    return 'अगर आप चुनी गई अवधि तक साइन इन या चेक-इन का जवाब नहीं देते, तो मॉन्ट्रा $graceDays दिनों में ईमेल, पुश और ऐप में $checkIns चेक-इन भेजता है। तभी कोई संपर्क एक्सेस माँग सकता है।';
+  }
+
+  @override
+  String get mmRulesEnabled => 'इन नियमों पर जानकारी दें';
+
+  @override
+  String get mmRulesEnabledHint =>
+      'बंद: अपने आप कुछ नहीं दिया जाता। आप फिर भी अभी साझा कर सकते हैं।';
+
+  @override
+  String get mmRulesInactivity => 'निष्क्रियता अवधि';
+
+  @override
+  String get mmRulesWaiting => 'प्रतीक्षा अवधि';
+
+  @override
+  String get mmRulesWaitingHint =>
+      'किसी संपर्क के माँगने के बाद, आप इतने समय तक मना कर सकते हैं।';
+
+  @override
+  String mmDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mmRulesTwo => 'दो संपर्कों को माँगना होगा';
+
+  @override
+  String get mmRulesTwoHint => 'बंद: कोई एक संपर्क माँग सकता है।';
+
+  @override
+  String get mmRulesNotify => 'जब वे माँग सकें तो मेरे संपर्कों को बताएँ';
+
+  @override
+  String get mmRulesNotifyHint =>
+      'लोगों को चिंता न हो, इसलिए डिफ़ॉल्ट रूप से बंद।';
+
+  @override
+  String get mmDownloadsWarning =>
+      'जानकारी देने के बाद, संपर्कों द्वारा डाउनलोड की गई कॉपी वापस नहीं ली जा सकती, भले आप एक्सेस वापस ले लें।';
+
+  @override
+  String get mmConsentLabel =>
+      'मैं समझता/समझती हूँ कि जानकारी कैसे दी जाती है और सहमत हूँ';
+
+  @override
+  String mmConsentVersion(String version) {
+    return 'सहमति संस्करण $version';
+  }
+
+  @override
+  String get mmConsentRequired =>
+      'नियम सेव करने के लिए जानकारी देने के तरीके पर सहमति दें।';
+
+  @override
+  String get mmRulesSaved => 'नियम सेव हो गए।';
+
+  @override
+  String get mmAccessLogTitle => 'एक्सेस लॉग';
+
+  @override
+  String get mmAccessLogSubtitle =>
+      'आपके संपर्कों का हर देखना और डाउनलोड, माँग और फ़ैसले।';
+
+  @override
+  String get mmAccessLogEmpty => 'अभी कुछ नहीं हुआ।';
+
+  @override
+  String get mmLogYou => 'आप';
+
+  @override
+  String get mmLogMontra => 'मॉन्ट्रा';
+
+  @override
+  String mmLogNominated(String who) {
+    return '$who ने भरोसेमंद संपर्क चुना';
+  }
+
+  @override
+  String mmLogAccepted(String who) {
+    return '$who ने स्वीकार किया';
+  }
+
+  @override
+  String mmLogDeclined(String who) {
+    return '$who ने मना किया';
+  }
+
+  @override
+  String mmLogRemoved(String who) {
+    return '$who ने संपर्क हटाया';
+  }
+
+  @override
+  String mmLogSections(String who) {
+    return '$who ने संपर्क के देखने वाले हिस्से बदले';
+  }
+
+  @override
+  String mmLogRequested(String who) {
+    return '$who ने एक्सेस माँगा';
+  }
+
+  @override
+  String mmLogDenied(String who) {
+    return '$who ने माँग मना की';
+  }
+
+  @override
+  String get mmLogCancelled => 'एक माँग रद्द हुई';
+
+  @override
+  String get mmLogReleased => 'आपका मनी मैप दे दिया गया';
+
+  @override
+  String mmLogViewed(String who) {
+    return '$who ने आपका मनी मैप देखा';
+  }
+
+  @override
+  String mmLogDownloaded(String who) {
+    return '$who ने PDF कॉपी डाउनलोड की';
+  }
+
+  @override
+  String mmLogShared(String who) {
+    return '$who ने अभी कॉपी साझा की';
+  }
+
+  @override
+  String mmLogShareRevoked(String who) {
+    return '$who ने साझा करना बंद किया';
+  }
+
+  @override
+  String mmLogRevoked(String who) {
+    return '$who ने दी गई जानकारी वापस ली';
+  }
+
+  @override
+  String mmLogCheckInSent(String attempt) {
+    return 'चेक-इन $attempt भेजा गया';
+  }
+
+  @override
+  String mmLogCheckedIn(String who) {
+    return '$who ने मौजूदगी पक्की की';
+  }
+
+  @override
+  String mmLogRulesSaved(String who) {
+    return '$who ने नियम सेव किए';
+  }
+
+  @override
+  String get mmImHere => 'मैं यहाँ हूँ';
+
+  @override
+  String get mmCheckedIn => 'धन्यवाद। बाकी जानकारी देना रद्द कर दिया गया।';
+
+  @override
+  String get mmCheckInTitle => 'क्या आप ठीक हैं?';
+
+  @override
+  String get mmCheckInBody =>
+      'पुष्टि के लिए \'मैं यहाँ हूँ\' दबाएँ। कोई भी साइन-इन भी गिना जाता है।';
+
+  @override
+  String get mmMayRequestTitle => 'आपके संपर्क अब एक्सेस माँग सकते हैं';
+
+  @override
+  String get mmMayRequestBody =>
+      'आपने चेक-इन का जवाब नहीं दिया। रद्द करने के लिए \'मैं यहाँ हूँ\' दबाएँ।';
+
+  @override
+  String get mmWaitingTitle => 'किसी ने आपके मनी मैप का एक्सेस माँगा';
+
+  @override
+  String mmWaitingBody(String date) {
+    return 'जब तक आप मना न करें या साइन इन न करें, यह $date को दे दिया जाएगा।';
+  }
+
+  @override
+  String mmRequestFrom(String name) {
+    return '$name की माँग';
+  }
+
+  @override
+  String get mmDeny => 'मना करें';
+
+  @override
+  String get mmDenyTitle => 'यह माँग मना करें?';
+
+  @override
+  String mmDenyBody(String name) {
+    return '$name को बताया जाएगा कि एक्सेस नहीं दिया गया, और वे 30 दिन तक फिर से नहीं माँग सकते।';
+  }
+
+  @override
+  String get mmDenied => 'माँग मना कर दी गई।';
+
+  @override
+  String mmReleasedBanner(String date) {
+    return 'आपका मनी मैप $date को दे दिया गया';
+  }
+
+  @override
+  String get mmReleasedBody =>
+      'किसने देखा, एक्सेस लॉग में देखें। वापस लेने पर एक्सेस तुरंत ख़त्म होता है।';
+
+  @override
+  String get mmRevoke => 'वापस लें';
+
+  @override
+  String get mmRevokeTitle => 'एक्सेस अभी वापस लें?';
+
+  @override
+  String get mmRevokeBody =>
+      'आपके संपर्कों का एक्सेस तुरंत ख़त्म होगा और उन्हें बताया जाएगा। पहले डाउनलोड की गई कॉपी वापस नहीं ली जा सकती।';
+
+  @override
+  String get mmRevoked => 'एक्सेस वापस ले लिया गया।';
+
+  @override
+  String get mmPreviewTitle => 'पूर्वावलोकन';
+
+  @override
+  String mmPreviewAsOf(String date) {
+    return '$date का पूर्वावलोकन: बिल्कुल वही जो वे देखेंगे';
+  }
+
+  @override
+  String mmSnapshotAsOf(String date) {
+    return '$date की स्थिति';
+  }
+
+  @override
+  String mmDocumentOwner(String name) {
+    return '$name का मनी मैप';
+  }
+
+  @override
+  String get mmDocumentEmpty => 'इस कॉपी में कोई हिस्सा साझा नहीं है।';
+
+  @override
+  String get mmSectionNothing => 'इस हिस्से में कुछ नहीं।';
+
+  @override
+  String get mmSnapshotTitle => 'मनी मैप कॉपी';
+
+  @override
+  String get mmDownloadPdf => 'PDF डाउनलोड करें';
+
+  @override
+  String get mmDownloading => 'PDF तैयार हो रहा है…';
+
+  @override
+  String get mmTrustedTitle => 'जो आप पर भरोसा करते हैं';
+
+  @override
+  String get mmTrustedSubtitle => 'जिन्होंने आपको भरोसेमंद संपर्क चुना';
+
+  @override
+  String get mmTrustedIntro =>
+      'जब तक मनी मैप आपको दिया या साझा न किया जाए, आप सिर्फ़ उनका नाम देखते हैं।';
+
+  @override
+  String get mmTrustedEmpty => 'अभी किसी ने आपको नहीं चुना';
+
+  @override
+  String get mmTrustedEmptyBody =>
+      'जब कोई दोस्त आपको भरोसेमंद संपर्क चुनेगा, वे यहाँ दिखेंगे।';
+
+  @override
+  String get mmTrustedNothing => 'कुछ नहीं दिखता';
+
+  @override
+  String get mmTrustedCanRequest => 'माँग सकते हैं';
+
+  @override
+  String get mmTrustedWaiting => 'प्रतीक्षा';
+
+  @override
+  String get mmTrustedReleased => 'दिया गया';
+
+  @override
+  String mmTrustedInvitedBody(String name) {
+    return '$name ने आपको भरोसेमंद संपर्क चुना है। अभी आपको कुछ नहीं दिखेगा; उनका मैप सिर्फ़ उनके नियमों पर साझा होगा।';
+  }
+
+  @override
+  String get mmTrustedNothingBody =>
+      'कुछ नहीं दिखता। आप तभी एक्सेस माँग पाएँगे जब वे चेक-इन का जवाब देना बंद कर दें।';
+
+  @override
+  String get mmTrustedCanRequestBody =>
+      'उन्होंने चेक-इन का जवाब नहीं दिया। आप एक बार एक्सेस माँग सकते हैं।';
+
+  @override
+  String get mmTrustedWaitingBody =>
+      'एक्सेस माँगा गया है। प्रतीक्षा अवधि में वे मना कर सकते हैं।';
+
+  @override
+  String mmTrustedReleasedBody(String date) {
+    return 'केवल-पढ़ने वाली कॉपी उपलब्ध है ($date तक की)।';
+  }
+
+  @override
+  String mmTrustedBlocked(String date) {
+    return 'आपकी माँग मना हुई। आप $date के बाद फिर माँग सकते हैं।';
+  }
+
+  @override
+  String get mmAccept => 'स्वीकार करें';
+
+  @override
+  String get mmDecline => 'मना करें';
+
+  @override
+  String get mmTrustedAccepted => 'अब आप भरोसेमंद संपर्क हैं।';
+
+  @override
+  String get mmTrustedDeclined => 'मना कर दिया।';
+
+  @override
+  String get mmRequestAccess => 'एक्सेस माँगें';
+
+  @override
+  String mmRequestTitle(String name) {
+    return '$name के मनी मैप का एक्सेस माँगें?';
+  }
+
+  @override
+  String get mmRequestBody =>
+      'उन्हें हर माध्यम से बताया जाएगा और वे प्रतीक्षा अवधि में मना कर सकते हैं। आप एक बार माँग सकते हैं।';
+
+  @override
+  String get mmRequestNote => 'नोट (वैकल्पिक)';
+
+  @override
+  String get mmRequested => 'माँग भेज दी गई।';
+
+  @override
+  String get mmOpenCopy => 'कॉपी खोलें';
+
+  @override
+  String get mmErrNotStarted => 'पहले अपना मनी मैप शुरू करें।';
+
+  @override
+  String get mmErrFieldNotAllowed => 'यह हिस्सा यह फ़ील्ड इस्तेमाल नहीं करता।';
+
+  @override
+  String get mmErrInvalidPhone =>
+      '10 अंक लिखें, या + और देश का कोड (जैसे +91 22 2345 6789)।';
+
+  @override
+  String get mmErrInvalidEmail => 'ईमेल पता लिखें।';
+
+  @override
+  String get mmErrInvalidDate => 'तारीख़ चुनें।';
+
+  @override
+  String get mmErrSourceNotAvailable =>
+      'यह रिकॉर्ड संग्रहीत, बंद, रद्द या ख़त्म है, इसलिए जोड़ा नहीं जा सकता।';
+
+  @override
+  String get mmErrAlreadyInMap => 'यह रिकॉर्ड पहले से इस हिस्से में है।';
+
+  @override
+  String get mmErrContactLimit =>
+      'आप ज़्यादा से ज़्यादा 3 भरोसेमंद संपर्क चुन सकते हैं।';
+
+  @override
+  String get mmErrAlreadyContact =>
+      'यह व्यक्ति पहले से आपका भरोसेमंद संपर्क है।';
+
+  @override
+  String get mmErrContactNotAccepted => 'उन्होंने अभी स्वीकार नहीं किया।';
+
+  @override
+  String get mmErrNothingShared => 'इस संपर्क के साथ कुछ साझा नहीं है।';
+
+  @override
+  String get mmErrTwoContactsNeeded =>
+      'दो संपर्कों से माँग ज़रूरी करने से पहले कम से कम दो भरोसेमंद संपर्क चुनें।';
+
+  @override
+  String get mmErrConsentOutdated =>
+      'नियम सेव करने से पहले जानकारी देने का तरीका देखें और स्वीकार करें।';
+
+  @override
+  String get mmErrRequestClosed => 'इस माँग का जवाब पहले ही दिया जा चुका है।';
+
+  @override
+  String get mmErrNotReleased => 'आपका मनी मैप दिया नहीं गया है।';
+
+  @override
+  String get mmErrAlreadyAnswered => 'आप पहले ही जवाब दे चुके हैं।';
+
+  @override
+  String get mmErrAlreadyRequested =>
+      'आप पहले ही माँग चुके हैं। हर संपर्क एक बार माँग सकता है।';
+
+  @override
+  String get mmErrRequestBlocked =>
+      'आपकी पिछली माँग मना हुई थी। आप बाद में फिर माँग सकते हैं।';
+
+  @override
+  String get mmErrNotRequestable => 'आप अभी एक्सेस नहीं माँग सकते।';
+
+  @override
+  String get mmErrContainsSecret =>
+      'पासवर्ड, PIN, OTP, CVV, नेट-बैंकिंग ID, पूरे खाता, कार्ड या पॉलिसी नंबर, आधार या PAN कभी न लिखें। सिर्फ़ आख़िरी 4 अक्षर रखें।';
+
+  @override
+  String get mmErrMaskedOnly => 'सिर्फ़ आख़िरी 4 अक्षर या अंक रखें।';
+
+  @override
+  String get mmVersionConflict =>
+      'यह कहीं और बदला गया। हमने इसे फिर से लोड किया: दोबारा कोशिश करें।';
+
+  @override
+  String get mmMaskedTitle => 'कुछ टेक्स्ट छिपाया गया है';
+
+  @override
+  String get mmMaskedNotice =>
+      'कुछ टेक्स्ट पूरे खाते या कार्ड नंबर, पासवर्ड या किसी ID जैसा दिखा, इसलिए उसे यहाँ और हर कॉपी में छिपाया गया है (••••)। इसे बदलने के लिए मॉन्ट्रा में रिकॉर्ड का नाम बदलें या प्रविष्टि बदलें।';
+
+  @override
+  String get mmSectionMasked => 'इस हिस्से का कुछ टेक्स्ट छिपाया गया है।';
+
+  @override
+  String get mmRemoveSwitchesMode =>
+      '“दो संपर्कों को माँगना होगा” चालू है। दो से कम संपर्क बचने पर कोई एक संपर्क माँग सकेगा, और हम आपको बताएँगे।';
+
+  @override
+  String get mmPhoneHelp =>
+      '10 अंक, या + और देश का कोड (जैसे +91 22 2345 6789)।';
+
+  @override
+  String get mmSecretFieldHint => 'पासवर्ड या पूरे नंबर कभी न लिखें।';
+
+  @override
+  String get mmNotFoundTitle => 'नहीं मिला';
+
+  @override
+  String get mmNotFoundBody =>
+      'हो सकता है इसे हटा दिया गया हो, या आपकी इस तक पहुँच नहीं है।';
+
+  @override
+  String get mmBackToMap => 'मनी मैप पर वापस जाएँ';
+
+  @override
+  String get mmSnapshotNotFound => 'यह कॉपी उपलब्ध नहीं है';
+
+  @override
+  String get mmSnapshotNotFoundBody =>
+      'हो सकता है पहुँच वापस ले ली गई हो, या यह आपके साथ कभी साझा नहीं की गई।';
+
+  @override
+  String get mmSnapshotLogged =>
+      'आप यह कॉपी कब खोलते या डाउनलोड करते हैं, यह वह व्यक्ति देख सकता है। PDF पर आपका नाम और तारीख होती है।';
+
+  @override
+  String get mmTrustedExplainer =>
+      'स्वीकार करने पर आपको अभी कुछ नहीं दिखेगा। अगर वे चेक-इन का जवाब देना बंद कर दें, तो आप उनका मनी मैप माँग सकते हैं, और वे इसे मना कर सकते हैं।';
+
+  @override
+  String mmTrustedWaitingMine(String name) {
+    return 'आपने माँगा है। $name की प्रतीक्षा अवधि ख़त्म होने का इंतज़ार है।';
+  }
+
+  @override
+  String mmContactInvitedOn(String date) {
+    return '$date को नामित किया';
+  }
+
+  @override
+  String mmContactAcceptedOn(String date) {
+    return '$date को स्वीकार किया';
+  }
+
+  @override
+  String mmOpenCopyNamed(String name) {
+    return '$name का मनी मैप खोलें';
+  }
+
+  @override
+  String get mmLast4Kept => 'सिर्फ़ आख़िरी 4 अक्षर रखे गए।';
+
+  @override
+  String mmLivePromised(String date) {
+    return '$date तक का वादा';
+  }
+
+  @override
+  String mmDenyNamed(String name) {
+    return '$name की माँग मना करें';
+  }
+
+  @override
+  String get notifCategoryMoneyMap => 'मनी मैप';
+
+  @override
+  String get privacyConsentMoneyMap => 'मनी मैप जानकारी देना';
+
+  @override
+  String get privacyConsentMoneyMapBody =>
+      'मनी मैप के नियम सेव करते समय दर्ज हुई। इसे वापस लेने पर अपने आप जानकारी देना बंद हो जाता है।';
+
+  @override
+  String get pbTitle => 'मेरी मूल्य पुस्तिका';
+
+  @override
+  String get pbProductTitle => 'ट्रैक किया गया सामान';
+
+  @override
+  String get pbInflationTitle => 'मेरी महंगाई';
+
+  @override
+  String get pbSettingsTitle => 'मूल्य पुस्तिका सेटिंग्स';
+
+  @override
+  String get pbAddProduct => 'सामान जोड़ें';
+
+  @override
+  String get pbAddFirst => 'अपना पहला सामान ट्रैक करें';
+
+  @override
+  String get pbSearchLabel => 'नाम या समूह खोजें';
+
+  @override
+  String get pbFilterLabel => 'दिखाएँ';
+
+  @override
+  String get pbFilterActive => 'सक्रिय';
+
+  @override
+  String get pbFilterArchived => 'संग्रहित';
+
+  @override
+  String get pbFilterAll => 'सभी';
+
+  @override
+  String get pbLoadingProducts => 'आपकी मूल्य पुस्तिका लोड हो रही है';
+
+  @override
+  String get pbLoadingProduct => 'सामान लोड हो रहा है';
+
+  @override
+  String get pbLoadingInflation => 'मेरी महंगाई की गणना हो रही है';
+
+  @override
+  String get pbLoadingFuel => 'ईंधन रिकॉर्ड लोड हो रहे हैं';
+
+  @override
+  String get pbLoadingSuggestions =>
+      'इस रसीद पर ट्रैक किए गए सामान खोजे जा रहे हैं';
+
+  @override
+  String get pbNoGroup => 'कोई समूह नहीं';
+
+  @override
+  String pbNoPricesYet(String unit) {
+    return 'अभी कोई कीमत नहीं (प्रति $unit)';
+  }
+
+  @override
+  String get pbKindSeen => 'देखा, खरीदा नहीं';
+
+  @override
+  String get pbKindSeenShort => 'कीमत जाँच';
+
+  @override
+  String get pbKindBought => 'खरीदा';
+
+  @override
+  String get pbKindLabel => 'खरीदा या कीमत जाँच';
+
+  @override
+  String get pbArchived => 'संग्रहित';
+
+  @override
+  String get pbEmptyTitle => 'अभी कोई ट्रैक किया गया सामान नहीं';
+
+  @override
+  String get pbEmptyBody =>
+      'बार-बार खरीदी जाने वाली चीज़ों (दूध, चावल, पेट्रोल, बाल कटवाना) के लिए आप जो चुकाते हैं उसे ट्रैक करें और अपनी खुद की महंगाई देखें। कीमतें केवल आपके अपने रिकॉर्ड से आती हैं।';
+
+  @override
+  String get pbEmptySearchTitle => 'कुछ नहीं मिला';
+
+  @override
+  String get pbEmptySearchBody => 'कोई दूसरा नाम या समूह आज़माएँ।';
+
+  @override
+  String get pbEmptyArchivedTitle => 'कोई संग्रहित सामान नहीं';
+
+  @override
+  String get pbEmptyArchivedBody =>
+      'संग्रहित सामान की कीमतें रखी रहती हैं और उसे वापस लाया जा सकता है।';
+
+  @override
+  String get pbNotFoundTitle => 'नहीं मिला';
+
+  @override
+  String get pbNotFoundBody => 'यह रिकॉर्ड मौजूद नहीं है या आपका नहीं है।';
+
+  @override
+  String pbPerUnit(String amount, String unit) {
+    return '$amount/$unit';
+  }
+
+  @override
+  String pbPerUnitOnly(String unit) {
+    return 'प्रति $unit';
+  }
+
+  @override
+  String pbRoundedFrom(String exact) {
+    return '$exact से पूर्णांकित';
+  }
+
+  @override
+  String pbRoundedSemantics(String shown, String exact) {
+    return '$shown, $exact से पूर्णांकित';
+  }
+
+  @override
+  String pbChange12m(String percent) {
+    return '12 महीनों में $percent';
+  }
+
+  @override
+  String pbChange12mSemantics(String change) {
+    return '12 महीनों में $change';
+  }
+
+  @override
+  String pbChangeUpSemantics(String percent) {
+    return '$percent प्रतिशत बढ़ा';
+  }
+
+  @override
+  String pbChangeDownSemantics(String percent) {
+    return '$percent प्रतिशत घटा';
+  }
+
+  @override
+  String get pbChangeFlatSemantics => 'कोई बदलाव नहीं';
+
+  @override
+  String get pbFlagShrinkflation => 'पैक छोटा हुआ';
+
+  @override
+  String get pbFlagAboveUsual => 'आपकी सामान्य कीमत से ज़्यादा';
+
+  @override
+  String pbHintAbove(String usual, String current, String percent) {
+    return 'आप आमतौर पर $usual चुकाते हैं। यह $current है ($percent)।';
+  }
+
+  @override
+  String pbHintWithin(String usual, String current, String percent) {
+    return 'आपकी सामान्य कीमत के भीतर: आप आमतौर पर $usual चुकाते हैं। यह $current है ($percent)।';
+  }
+
+  @override
+  String pbHintRule(int count, int threshold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खरीदी गई कीमतों',
+      one: 'खरीदी गई कीमत',
+    );
+    return 'सामान्य कीमत इससे पहले की आपकी पिछली $_temp0 की माध्यिका प्रति-इकाई कीमत है, किसी भी दुकान पर। संकेत इससे $threshold % या ज़्यादा होने पर दिखता है।';
+  }
+
+  @override
+  String get pbHintBasisTitle => 'जिन कीमतों का उपयोग हुआ';
+
+  @override
+  String get pbHintNotYet =>
+      'अभी सामान्य-कीमत संकेत नहीं: इसके लिए इस मुद्रा में कम से कम 3 पहले की खरीदी गई कीमतें चाहिए।';
+
+  @override
+  String pbShrinkflationLine(String from, String to, String percent) {
+    return 'पैक छोटा हुआ: उसी कीमत पर $from → $to। प्रति इकाई यह $percent है।';
+  }
+
+  @override
+  String pbPackChangeLine(String from, String to, String percent) {
+    return 'पैक का आकार बदला: $from → $to। प्रति इकाई: $percent।';
+  }
+
+  @override
+  String pbPackChangeDetail(
+    String store,
+    String fromPrice,
+    String fromOn,
+    String toPrice,
+    String toOn,
+    String packChange,
+  ) {
+    return '$store पर: $fromOn को $fromPrice प्रति पैक, $toOn को $toPrice प्रति पैक (प्रति पैक $packChange)।';
+  }
+
+  @override
+  String get pbChartTitle => 'दुकान के अनुसार प्रति-इकाई कीमत';
+
+  @override
+  String pbChartSummary(int stores, int points) {
+    return 'हर दुकान की एक रेखा। दुकानें: $stores। कीमतें: $points। कीमत जाँच खोखले निशान से दिखाई जाती हैं।';
+  }
+
+  @override
+  String get pbNoStore => 'कोई दुकान नहीं';
+
+  @override
+  String get pbCheapestTitle => 'पिछले 90 दिनों में सबसे सस्ता';
+
+  @override
+  String pbCheapestDetail(String on, int considered, int stores) {
+    return '$on को। तुलना की गई खरीदी कीमतें: $considered। तुलना की गई दुकानें: $stores।';
+  }
+
+  @override
+  String get pbPackChangesTitle => 'पैक के आकार में बदलाव';
+
+  @override
+  String get pbPointsTitle => 'कीमतें';
+
+  @override
+  String get pbPointsEmpty =>
+      'अभी कोई कीमत नहीं। खरीदते या जाँचते समय एक जोड़ें।';
+
+  @override
+  String pbPointsOlder(int shown, int total) {
+    return 'पुरानी कीमतें दिखाएँ ($total में से $shown दिख रही हैं)';
+  }
+
+  @override
+  String get pbChangesTitle => '12 महीने का बदलाव';
+
+  @override
+  String pbChangeEarlier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खरीदी कीमतें',
+      one: '1 खरीदी कीमत',
+    );
+    return 'पुराना औसत: उससे पहले के 12 महीनों में $_temp0';
+  }
+
+  @override
+  String pbChangeRecent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खरीदी कीमतें',
+      one: '1 खरीदी कीमत',
+    );
+    return 'नया औसत: पिछले 12 महीनों में $_temp0';
+  }
+
+  @override
+  String pbChangeFormula(String percent) {
+    return 'बदलाव = नया औसत ÷ पुराना औसत − 1 = $percent %';
+  }
+
+  @override
+  String pbLatestPerUnit(String unit) {
+    return 'प्रति $unit नवीनतम कीमत';
+  }
+
+  @override
+  String get pbUnitLabel => 'इकाई';
+
+  @override
+  String get pbDefaultPackLabel => 'सामान्य पैक आकार';
+
+  @override
+  String get pbDefaultPackHelp => 'उदाहरण के लिए ml के साथ 500। 3 दशमलव तक।';
+
+  @override
+  String get pbPackUnitLabel => 'पैक इकाई';
+
+  @override
+  String get pbGroupLabel => 'समूह';
+
+  @override
+  String get pbGroupHint => 'उदाहरण के लिए दूध';
+
+  @override
+  String get pbGroupHelp =>
+      'एक समूह के सामान की तुलना साथ-साथ होती है, जैसे दूध के ब्रांड।';
+
+  @override
+  String get pbNameLabel => 'नाम';
+
+  @override
+  String get pbNameHint => 'उदाहरण के लिए अमूल ताज़ा दूध';
+
+  @override
+  String get pbNotesLabel => 'नोट्स';
+
+  @override
+  String get pbVehicleLabel => 'वाहन';
+
+  @override
+  String get pbVehicleMissing => 'कोई वाहन जुड़ा नहीं';
+
+  @override
+  String get pbPointCount => 'दर्ज कीमतें';
+
+  @override
+  String get pbPriceCheck => 'कीमत जाँच';
+
+  @override
+  String get pbAddPrice => 'कीमत जोड़ें';
+
+  @override
+  String get pbAddFill => 'ईंधन भराई जोड़ें';
+
+  @override
+  String get pbVehicleFuelOpen => 'वाहन ईंधन';
+
+  @override
+  String get pbArchive => 'संग्रहित करें';
+
+  @override
+  String get pbRestore => 'वापस लाएँ';
+
+  @override
+  String get pbArchiveConfirmTitle => 'यह सामान संग्रहित करें?';
+
+  @override
+  String get pbArchiveConfirmBody =>
+      'यह सूची और रसीद सुझावों से हट जाएगा। इसकी कीमतें रखी रहेंगी और इसे वापस लाया जा सकता है।';
+
+  @override
+  String get pbArchivedDone => 'सामान संग्रहित किया गया';
+
+  @override
+  String get pbRestoredDone => 'सामान वापस लाया गया';
+
+  @override
+  String get pbArchivedNotice =>
+      'यह सामान संग्रहित है। कीमतें जोड़ने के लिए इसे वापस लाएँ।';
+
+  @override
+  String pbRuleLine(String match, String pattern) {
+    return '$match “$pattern”';
+  }
+
+  @override
+  String get pbRuleAnyStore => 'किसी भी दुकान पर';
+
+  @override
+  String get pbRuleStores => 'केवल इन दुकानों पर';
+
+  @override
+  String get pbRulesSection => 'रसीदों से अपने-आप लेना';
+
+  @override
+  String get pbRulesHelp =>
+      'किसी नियम से मेल खाने वाली जाँची गई रसीद की पंक्तियाँ इस सामान के लिए सुझाई जाती हैं। मिलान में बड़े-छोटे अक्षर का फ़र्क नहीं पड़ता।';
+
+  @override
+  String get pbRuleAdd => 'नियम जोड़ें';
+
+  @override
+  String pbRuleTitle(int n) {
+    return 'नियम $n';
+  }
+
+  @override
+  String pbRuleRemove(int n) {
+    return 'नियम $n हटाएँ';
+  }
+
+  @override
+  String get pbRuleMatchLabel => 'पंक्ति का पाठ';
+
+  @override
+  String get pbRulePatternLabel => 'पाठ';
+
+  @override
+  String get pbRulePatternHelp => 'उदाहरण के लिए TAAZA 500ML';
+
+  @override
+  String get pbRuleStoreAdd => 'दुकान जोड़ें';
+
+  @override
+  String pbRuleStoreRemove(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get pbMatchContains => 'में शामिल है';
+
+  @override
+  String get pbMatchStartsWith => 'से शुरू होता है';
+
+  @override
+  String get pbMatchEquals => 'बराबर है';
+
+  @override
+  String get pbPointOptions => 'कीमत';
+
+  @override
+  String get pbPointTapHint => 'बदलें या हटाएँ';
+
+  @override
+  String get pbEditPoint => 'कीमत बदलें';
+
+  @override
+  String get pbDeletePoint => 'कीमत हटाएँ';
+
+  @override
+  String get pbDeletePointTitle => 'यह कीमत हटाएँ?';
+
+  @override
+  String get pbDeletePointBody =>
+      'गलती से दर्ज कीमत के लिए इसका उपयोग करें। यह इतिहास और मेरी महंगाई से हट जाएगी।';
+
+  @override
+  String get pbDeleteFillBody =>
+      'गलती से दर्ज ईंधन भराई के लिए इसका उपयोग करें। इसकी ओडोमीटर रीडिंग भी वाहन से हट जाएगी।';
+
+  @override
+  String get pbPointDeleted => 'कीमत हटाई गई';
+
+  @override
+  String pbPaidLine(String paid, String quantity, String pack) {
+    return '$quantity × $pack के लिए $paid';
+  }
+
+  @override
+  String pbFormula(
+    String paid,
+    String quantity,
+    String pack,
+    String factor,
+    String total,
+    String exact,
+    String rounded,
+  ) {
+    return '$paid ÷ ($quantity × $pack × $factor) = $paid ÷ $total = $exact → $rounded';
+  }
+
+  @override
+  String pbDiscountLine(String mrp, String discount) {
+    return 'MRP $mrp प्रति पैक · छूट $discount';
+  }
+
+  @override
+  String pbOdometerValue(int km) {
+    return 'ओडोमीटर $km km';
+  }
+
+  @override
+  String get pbPartialFill => 'आंशिक भराई';
+
+  @override
+  String get pbFullTank => 'पूरी टंकी भरी';
+
+  @override
+  String get pbFullTankHelp =>
+      'माइलेज केवल दो पूरी टंकी भराइयों के बीच मापा जाता है; आंशिक भराई अगली में जुड़ जाती है।';
+
+  @override
+  String pbPerLitreValue(String price) {
+    return '$price/L';
+  }
+
+  @override
+  String get pbSourceManual => 'हाथ से';
+
+  @override
+  String get pbSourceTransaction => 'एक खर्च से';
+
+  @override
+  String get pbSourceReceipt => 'एक रसीद से';
+
+  @override
+  String get pbSourceFuel => 'ईंधन भराई';
+
+  @override
+  String get pbNewTitle => 'सामान ट्रैक करें';
+
+  @override
+  String get pbEditTitle => 'सामान बदलें';
+
+  @override
+  String get pbCreated => 'सामान जोड़ा गया';
+
+  @override
+  String get pbSaved => 'सहेजा गया';
+
+  @override
+  String get pbSave => 'सहेजें';
+
+  @override
+  String get pbCreate => 'सामान जोड़ें';
+
+  @override
+  String get pbFromReceiptLine =>
+      'रसीद की एक पंक्ति से भरा गया। नाम, इकाई और पैक आकार जाँच लें।';
+
+  @override
+  String get pbUnitLockedHelp =>
+      'इकाई नहीं बदल सकती: इस सामान की कीमतें दर्ज हैं।';
+
+  @override
+  String get pbFuelUnitHelp => 'ईंधन लीटर में ट्रैक होता है।';
+
+  @override
+  String get pbQuantityInvalid => '0 से बड़ी संख्या दर्ज करें, 3 दशमलव तक।';
+
+  @override
+  String get pbFuelSection => 'ईंधन मोड';
+
+  @override
+  String get pbFuelMode => 'यह किसी वाहन का ईंधन है';
+
+  @override
+  String get pbFuelModeHelp =>
+      'ईंधन भराई में लीटर, ओडोमीटर और पूरी टंकी दर्ज होती है, माइलेज और प्रति km लागत के लिए।';
+
+  @override
+  String get pbFuelNeedsLitres =>
+      'केवल लीटर में मापा जाने वाला सामान ईंधन हो सकता है।';
+
+  @override
+  String get pbVehiclePlaceholder => 'वाहन चुनें';
+
+  @override
+  String get pbVehicleHelp => 'मेरी चीज़ें में km रीडिंग वाला वाहन।';
+
+  @override
+  String get pbVehicleRequired => 'चुनें कि यह ईंधन किस वाहन का है।';
+
+  @override
+  String pbVehicleFills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भराइयाँ',
+      one: '1 भराई',
+      zero: 'अभी कोई भराई नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pbVehicleNotEligible =>
+      'उपलब्ध नहीं: समाप्त, या km में नहीं मापा जाता';
+
+  @override
+  String get pbVehicleNone =>
+      'अभी कोई वाहन नहीं। मेरी चीज़ें में km रीडिंग वाला वाहन जोड़ें।';
+
+  @override
+  String get pbPointAdded => 'कीमत जोड़ी गई';
+
+  @override
+  String get pbPointSaved => 'कीमत सहेजी गई';
+
+  @override
+  String get pbEditPointTitle => 'कीमत बदलें';
+
+  @override
+  String get pbPriceCheckTitle => 'कीमत जाँच';
+
+  @override
+  String get pbAddPriceTitle => 'कीमत जोड़ें';
+
+  @override
+  String get pbPointConflict =>
+      'यह कीमत कहीं और बदली गई। नया संस्करण लोड हो गया है; जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get pbFromTransactionLocked =>
+      'यह कीमत एक खर्च से है: इसकी राशि और तारीख उस लेन-देन के अनुसार रहती हैं।';
+
+  @override
+  String get pbSeenHelp =>
+      'बिना खरीदे देखी गई कीमत। यह इतिहास में खोखले निशान से दिखती है और मेरी महंगाई में कभी नहीं गिनी जाती।';
+
+  @override
+  String get pbPaidSeenLabel => 'देखी गई कीमत';
+
+  @override
+  String get pbPaidLabel => 'कुल भुगतान';
+
+  @override
+  String get pbPaidHelp => 'छूट के बाद आपने असल में जो चुकाया।';
+
+  @override
+  String get pbCurrencyLabel => 'मुद्रा';
+
+  @override
+  String get pbCurrencyHelp =>
+      'सामान का इतिहास हर मुद्रा के लिए अलग रखा जाता है।';
+
+  @override
+  String get pbQuantityLabel => 'पैक';
+
+  @override
+  String get pbQuantityHelp => 'आपने कितने पैक खरीदे।';
+
+  @override
+  String get pbLitresLabel => 'लीटर';
+
+  @override
+  String get pbPackSizeLabel => 'पैक आकार';
+
+  @override
+  String get pbStoreLabel => 'दुकान';
+
+  @override
+  String get pbStoreNone => 'कोई दुकान नहीं';
+
+  @override
+  String get pbDateLabel => 'तारीख';
+
+  @override
+  String get pbOdometerLabel => 'ओडोमीटर (km)';
+
+  @override
+  String get pbWholeKm => 'km की पूर्ण संख्या दर्ज करें।';
+
+  @override
+  String get pbMrpLabel => 'MRP (प्रति पैक छपी कीमत)';
+
+  @override
+  String get pbMrpHelp => 'वैकल्पिक: आपको मिली छूट दिखाता है।';
+
+  @override
+  String get pbNoteLabel => 'नोट';
+
+  @override
+  String get pbSavePrice => 'कीमत सहेजें';
+
+  @override
+  String get pbDone => 'हो गया';
+
+  @override
+  String pbFillTotalFormula(
+    String litres,
+    String price,
+    String exact,
+    String paid,
+  ) {
+    return 'कुल = $litres L × $price = $exact → $paid';
+  }
+
+  @override
+  String get pbFillAdded => 'ईंधन भराई जोड़ी गई';
+
+  @override
+  String get pbAddFillTitle => 'ईंधन भराई जोड़ें';
+
+  @override
+  String get pbFillPriceMode => 'प्रति लीटर कीमत या कुल';
+
+  @override
+  String get pbFillPerLitre => 'प्रति लीटर कीमत';
+
+  @override
+  String get pbFillTotal => 'कुल भुगतान';
+
+  @override
+  String get pbFillPerLitreHelp =>
+      'कुल = लीटर × कीमत, मुद्रा के अनुसार पूर्णांकित; पूर्णांकन दिखाया जाता है।';
+
+  @override
+  String get pbOdometerHelp =>
+      'रीडिंग तारीख के साथ बढ़नी चाहिए। रीडिंग मेरी चीज़ें में वाहन पर भी जाती है।';
+
+  @override
+  String get pbSaveFill => 'भराई सहेजें';
+
+  @override
+  String get pbInflationIntro =>
+      'आपकी अपनी महंगाई: आपने असल में जो कीमतें चुकाईं वे कैसे बदलीं, आपके खर्च के भार के साथ। कीमत जाँच कभी नहीं गिनी जाती।';
+
+  @override
+  String pbInflationPeriods(String recent, String earlier) {
+    return 'पिछले 12 महीने: $recent। तुलना: $earlier।';
+  }
+
+  @override
+  String get pbInflationEmptyTitle => 'अभी मेरी महंगाई का आँकड़ा नहीं';
+
+  @override
+  String get pbInflationEmptyBody =>
+      'कोई सामान तब गिना जाता है जब उसकी खरीदी कीमत पिछले 12 महीनों और उससे पहले के 12 महीनों, दोनों में हो।';
+
+  @override
+  String get pbNotInBasketTitle => 'टोकरी में नहीं';
+
+  @override
+  String get pbNotInBasketHelp =>
+      'सामान की दोनों अवधियों में खरीदी कीमत होनी चाहिए।';
+
+  @override
+  String get pbNotInBasketNoRecent => 'पिछले 12 महीनों में कोई खरीद नहीं';
+
+  @override
+  String get pbNotInBasketNoEarlier =>
+      'उससे पहले के 12 महीनों में कोई खरीद नहीं';
+
+  @override
+  String get pbNotInBasketNone =>
+      'अभी कोई खरीद नहीं (कीमत जाँच नहीं गिनी जाती)';
+
+  @override
+  String get pbSnapshotSaved => 'इतिहास में सहेजा गया';
+
+  @override
+  String get pbBenchmarkRemoveTitle => 'आधिकारिक आँकड़ा हटाएँ?';
+
+  @override
+  String get pbBenchmarkRemoveBody => 'केवल आपका लिखा आँकड़ा हटेगा।';
+
+  @override
+  String get pbBenchmarkRemove => 'हटाएँ';
+
+  @override
+  String pbInflationCurrency(String currency) {
+    return '$currency में मेरी महंगाई';
+  }
+
+  @override
+  String get pbInflationNoRate => 'अभी कोई आँकड़ा नहीं';
+
+  @override
+  String pbInflationRateSemantics(String currency, String rate) {
+    return '$currency में मेरी महंगाई: $rate';
+  }
+
+  @override
+  String pbCoverageNoSpending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामानों',
+      one: '1 सामान',
+    );
+    return 'आपके ट्रैक किए $_temp0 पर आधारित।';
+  }
+
+  @override
+  String pbCoverageLine(int count, String coverage) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामानों',
+      one: '1 सामान',
+    );
+    return 'आपके ट्रैक किए $_temp0 पर आधारित, पिछले साल के आपके खर्च का $coverage%।';
+  }
+
+  @override
+  String get pbLowCoverage =>
+      'यह आपके खर्च का छोटा हिस्सा (10 % से कम) है, इसलिए यह आपकी कुल लागत नहीं दर्शा सकता।';
+
+  @override
+  String get pbBasketEarlierTotal => 'टोकरी, उससे पहले के 12 महीने';
+
+  @override
+  String get pbBasketRecentTotal => 'टोकरी, पिछले 12 महीने';
+
+  @override
+  String get pbSpendingTotal => 'आपका सारा खर्च, पिछले 12 महीने';
+
+  @override
+  String get pbInflationMethod =>
+      'भार = सामान का पहले का खर्च ÷ टोकरी का पहले का खर्च। बदलाव = नया औसत ÷ पुराना औसत − 1। योगदान = भार × बदलाव। मेरी महंगाई = योगदानों का जोड़।';
+
+  @override
+  String get pbInflationTable => 'तालिका';
+
+  @override
+  String pbInflationSum(String rate) {
+    return 'योगदानों का जोड़ = $rate';
+  }
+
+  @override
+  String get pbBenchmarkNone => 'कोई आधिकारिक आँकड़ा दर्ज नहीं।';
+
+  @override
+  String pbBenchmarkLine(String label, String rate) {
+    return '$label: $rate (आपके द्वारा लिखा गया)';
+  }
+
+  @override
+  String pbBenchmarkNotedLine(String on) {
+    return '$on को दर्ज';
+  }
+
+  @override
+  String get pbBenchmarkNeverFetched =>
+      'Montra कभी आधिकारिक आँकड़ा नहीं लाता; यहाँ का कोई भी आँकड़ा आपका लिखा हुआ है।';
+
+  @override
+  String get pbBenchmarkAdd => 'आधिकारिक आँकड़ा जोड़ें';
+
+  @override
+  String get pbBenchmarkEdit => 'आधिकारिक आँकड़ा बदलें';
+
+  @override
+  String get pbSnapshotSave => 'इतिहास में सहेजें';
+
+  @override
+  String get pbRowEarlierSpend => 'पहले का खर्च';
+
+  @override
+  String pbRowSpendPoints(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कीमतें',
+      one: '1 कीमत',
+    );
+    return '$amount ($_temp0)';
+  }
+
+  @override
+  String get pbRowWeight => 'भार';
+
+  @override
+  String get pbRowOldAverage => 'पुराना औसत';
+
+  @override
+  String get pbRowNewAverage => 'नया औसत';
+
+  @override
+  String get pbRowRecentSpend => 'हाल का खर्च';
+
+  @override
+  String get pbRowChange => 'बदलाव';
+
+  @override
+  String get pbRowContribution => 'योगदान';
+
+  @override
+  String get pbHistoryTitle => 'इतिहास';
+
+  @override
+  String get pbHistoryEmpty =>
+      'अभी कुछ सहेजा नहीं गया। समय के साथ तुलना के लिए मेरी महंगाई सहेजें।';
+
+  @override
+  String pbHistoryLine(String on, String currency) {
+    return '$on · $currency';
+  }
+
+  @override
+  String pbHistoryRate(String rate, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान',
+      one: '1 सामान',
+    );
+    return '$rate · $_temp0';
+  }
+
+  @override
+  String get pbBenchmarkSaved => 'आधिकारिक आँकड़ा सहेजा गया';
+
+  @override
+  String pbBenchmarkTitle(String currency) {
+    return '$currency का आधिकारिक आँकड़ा';
+  }
+
+  @override
+  String get pbBenchmarkLabel => 'नाम';
+
+  @override
+  String get pbBenchmarkLabelHint => 'उदाहरण के लिए आधिकारिक CPI';
+
+  @override
+  String get pbBenchmarkRate => 'दर';
+
+  @override
+  String get pbBenchmarkRateInvalid =>
+      '5.4 जैसा प्रतिशत दर्ज करें (2 दशमलव तक)।';
+
+  @override
+  String get pbBenchmarkNotedOn => 'प्रकाशित या दर्ज करने की तारीख';
+
+  @override
+  String get pbVehicleFuelTitle => 'वाहन ईंधन';
+
+  @override
+  String get pbChooseFuel => 'कौन सा ईंधन?';
+
+  @override
+  String get pbVehicleNotEligibleLong =>
+      'इस वाहन में नई भराई नहीं जोड़ी जा सकती: मेरी चीज़ें में यह समाप्त हो चुका है, या km में नहीं मापा जाता।';
+
+  @override
+  String get pbMileageMethod =>
+      'माइलेज केवल दो पूरी टंकी भराइयों के बीच मापा जाता है (आंशिक भराई अगली में जुड़ती है)। प्रति km लागत = ईंधन लागत ÷ दूरी।';
+
+  @override
+  String get pbFuelSummary => 'सारांश';
+
+  @override
+  String get pbKmPerLitre => 'माइलेज';
+
+  @override
+  String get pbMileageNotYet => 'अभी मापा नहीं गया: दो पूरी टंकी भराई चाहिए।';
+
+  @override
+  String pbKmPerLitreValue(String value) {
+    return '$value km/L';
+  }
+
+  @override
+  String pbKmPerLitreFormula(int km, String litres, String value) {
+    return '$km km ÷ $litres L = $value km/L';
+  }
+
+  @override
+  String get pbDistance => 'मापी गई दूरी';
+
+  @override
+  String pbKmValue(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get pbLitresMeasured => 'मापे गए लीटर';
+
+  @override
+  String pbCostPerKmIn(String currency) {
+    return 'प्रति km लागत ($currency)';
+  }
+
+  @override
+  String pbCostPerKmFormula(String cost, int km, String exact) {
+    return '$cost ÷ $km km = $exact';
+  }
+
+  @override
+  String pbPendingFills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भराइयाँ',
+      one: '1 भराई',
+    );
+    return '$_temp0 अगली पूरी टंकी का इंतज़ार कर रही हैं, उसके बाद माइलेज में गिनी जाएँगी।';
+  }
+
+  @override
+  String get pbMileageTrend => 'माइलेज का रुझान';
+
+  @override
+  String pbMileageChartSummary(int count) {
+    return '$count पूरी-से-पूरी मापों में km/L, सबसे पुराना पहले।';
+  }
+
+  @override
+  String get pbMonthlyFuel => 'मासिक ईंधन खर्च';
+
+  @override
+  String pbMonthLine(String spent, String litres, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भराइयाँ',
+      one: '1 भराई',
+    );
+    return '$spent · $litres L · $_temp0';
+  }
+
+  @override
+  String get pbFillsTitle => 'ईंधन भराइयाँ';
+
+  @override
+  String get pbFillsEmpty => 'अभी कोई भराई नहीं।';
+
+  @override
+  String pbLitresValue(String litres) {
+    return '$litres L';
+  }
+
+  @override
+  String get pbFillPending => 'पूरी टंकी का इंतज़ार';
+
+  @override
+  String pbSegmentOdometer(int from, int to, int km) {
+    return '$from → $to km = $km km';
+  }
+
+  @override
+  String pbSegmentLitres(String litres, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भराइयों',
+      one: '1 भराई',
+    );
+    return '$_temp0 में $litres L';
+  }
+
+  @override
+  String get pbSegmentMixed =>
+      'प्रति km लागत नहीं दिखाई गई: ये भराइयाँ अलग-अलग मुद्राओं में हैं।';
+
+  @override
+  String pbSegmentCost(String cost) {
+    return 'ईंधन लागत $cost';
+  }
+
+  @override
+  String get pbHintSettingsIntro =>
+      'कीमत जोड़ने पर Montra उसकी तुलना आपकी पिछली 5 खरीदी कीमतों (कम से कम 3 चाहिए) की माध्यिका प्रति-इकाई कीमत से करता है और सामान्य से ज़्यादा होने पर बताता है।';
+
+  @override
+  String get pbThresholdLabel => 'संकेत कब दिखाएँ';
+
+  @override
+  String get pbThresholdDown => 'कम करें';
+
+  @override
+  String get pbThresholdUp => 'बढ़ाएँ';
+
+  @override
+  String pbThresholdValue(int pct) {
+    return 'सामान्य से $pct % ज़्यादा';
+  }
+
+  @override
+  String pbThresholdHelp(int pct) {
+    return 'संकेत तब दिखता है जब नई कीमत आपकी सामान्य कीमत से कम से कम $pct % ज़्यादा हो। 5 से 50 % चुनें।';
+  }
+
+  @override
+  String get pbHintInsights => 'इनसाइट्स में भी दिखाएँ';
+
+  @override
+  String get pbHintInsightsHelp =>
+      'इनसाइट्स में “आपने सामान्य से ज़्यादा चुकाया” जोड़ता है, उसी व्याख्या के साथ।';
+
+  @override
+  String pbReceiptFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस रसीद पर $count ट्रैक किए गए सामान मिले।',
+      one: 'इस रसीद पर 1 ट्रैक किया गया सामान मिला।',
+    );
+    return '$_temp0 कीमतें जोड़ें?';
+  }
+
+  @override
+  String pbReceiptAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियाँ',
+      one: '1 पंक्ति',
+    );
+    return '$_temp0 पहले से आपकी मूल्य पुस्तिका में है।';
+  }
+
+  @override
+  String pbReceiptTrackable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियाँ',
+      one: '1 पंक्ति',
+    );
+    return '$_temp0 ट्रैक की जा सकती हैं।';
+  }
+
+  @override
+  String get pbReceiptReview => 'कीमतें देखें';
+
+  @override
+  String get pbReceiptOpen => 'खोलें';
+
+  @override
+  String get pbReceiptNothingChosen =>
+      'जोड़ने के लिए कम से कम एक पंक्ति चुनें।';
+
+  @override
+  String pbReceiptPricesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कीमतें जोड़ी गईं',
+      one: '1 कीमत जोड़ी गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pbReceiptTitle => 'इस रसीद की कीमतें';
+
+  @override
+  String get pbReceiptHelp =>
+      'केवल आपके जाँचे गए मानों से। हर पैक आकार और मात्रा की पुष्टि करें या बदलें; कीमत पंक्ति की राशि है।';
+
+  @override
+  String get pbReceiptNoLines => 'इस रसीद में कोई पंक्ति नहीं है।';
+
+  @override
+  String pbReceiptLineUntitled(int position) {
+    return 'पंक्ति $position';
+  }
+
+  @override
+  String get pbReceiptNoPrice => 'कोई कीमत नहीं';
+
+  @override
+  String pbReceiptLineQty(String qty) {
+    return 'मात्रा $qty';
+  }
+
+  @override
+  String get pbReceiptAddPrices => 'कीमतें जोड़ें';
+
+  @override
+  String get pbTrackThisProduct => 'यह सामान ट्रैक करें';
+
+  @override
+  String get pbReceiptAlreadyAdded => 'पहले से इसके कीमत इतिहास में';
+
+  @override
+  String get pbReceiptNoPriceHelp =>
+      'इस पंक्ति में कीमत नहीं है, इसलिए इसे जोड़ा नहीं जा सकता।';
+
+  @override
+  String get pbReceiptArchived =>
+      'संग्रहित: कीमतें जोड़ने के लिए इसे वापस लाएँ';
+
+  @override
+  String pbReceiptMatched(String match, String pattern) {
+    return 'मिलान: $match “$pattern”';
+  }
+
+  @override
+  String get pbReceiptProduct => 'सामान';
+
+  @override
+  String get pbReceiptPreview => 'इन मानों के साथ प्रति इकाई:';
+
+  @override
+  String get pbReceiptPreviewAfterSave =>
+      'जोड़ने पर प्रति-इकाई कीमत निकाली जाएगी।';
+
+  @override
+  String get pbOpenProduct => 'सामान खोलें';
+
+  @override
+  String get pbAddToPriceBook => 'मूल्य पुस्तिका में जोड़ें';
+
+  @override
+  String get pbChooseProduct => 'सामान चुनें';
+
+  @override
+  String get pbChooseProductFirst => 'पहले सामान चुनें।';
+
+  @override
+  String get pbProductLabel => 'सामान';
+
+  @override
+  String get pbFromTransactionHelp =>
+      'कीमत इस खर्च की राशि है (समूह खर्च में आपका हिस्सा), उसकी तारीख, मुद्रा और दुकान के साथ। आपने कितना खरीदा, दर्ज करें।';
+
+  @override
+  String get pbFromTransactionFill =>
+      'जुड़े वाहन की ईंधन भराई के रूप में दर्ज: कुल राशि खर्च की राशि है।';
+
+  @override
+  String get pbErrNameTaken => 'आप इस नाम का सामान पहले से ट्रैक करते हैं।';
+
+  @override
+  String get pbErrPriceAlreadyAdded =>
+      'यह खरीद पहले से इस सामान के कीमत इतिहास में है।';
+
+  @override
+  String get pbErrProductArchived =>
+      'यह सामान संग्रहित है। कीमतें जोड़ने से पहले इसे वापस लाएँ।';
+
+  @override
+  String get pbErrProductNotArchived => 'यह सामान संग्रहित नहीं है।';
+
+  @override
+  String get pbErrLinkedToTransaction =>
+      'यह कीमत एक खर्च से है: इसकी जगह खर्च बदलें।';
+
+  @override
+  String get pbErrFuelUnit => 'ईंधन लीटर (L) में ट्रैक होता है।';
+
+  @override
+  String get pbErrUnitDimension =>
+      'सामान की इकाई जैसी ही इकाई चुनें (g या kg, ml या L)।';
+
+  @override
+  String get pbErrUnitLocked => 'कीमतें दर्ज होने के बाद इकाई नहीं बदल सकती।';
+
+  @override
+  String pbErrUnitLockedTo(String unit) {
+    return 'इकाई $unit ही रहेगी: इस सामान की कीमतें पहले से दर्ज हैं।';
+  }
+
+  @override
+  String get pbErrFuelHasFills =>
+      'इस सामान की ईंधन भराइयाँ दर्ज हैं, इसलिए यह ईंधन मोड में ही रहेगा।';
+
+  @override
+  String get pbErrBasketEmpty =>
+      'इस मुद्रा में अभी मेरी महंगाई का आँकड़ा नहीं है।';
+
+  @override
+  String get pbErrSnapshotExists =>
+      'आप आज इस मुद्रा में मेरी महंगाई पहले ही सहेज चुके हैं।';
+
+  @override
+  String get pbErrVehicleEnded =>
+      'मेरी चीज़ें में इस वाहन का जीवन समाप्त हो चुका है।';
+
+  @override
+  String get pbErrVehicleNeedsKm =>
+      'पहले मेरी चीज़ें में इस वाहन का उपयोग km रीडिंग पर सेट करें।';
+
+  @override
+  String get pbErrNotFuel => 'पहले इस सामान के लिए ईंधन मोड चालू करें।';
+
+  @override
+  String get pbErrFuelVehicleRequired =>
+      'भराई जोड़ने के लिए इस ईंधन को मेरी चीज़ें के किसी वाहन से जोड़ें।';
+
+  @override
+  String get pbErrOdometerOrder =>
+      'ओडोमीटर रीडिंग तारीख के साथ बढ़नी चाहिए। इस रीडिंग को अपनी दूसरी भराइयों से मिलाएँ।';
+
+  @override
+  String pbErrLimitProducts(String limit) {
+    return 'आप ज़्यादा से ज़्यादा $limit सामान ट्रैक कर सकते हैं।';
+  }
+
+  @override
+  String pbErrLimitPoints(String limit) {
+    return 'आप ज़्यादा से ज़्यादा $limit कीमतें रख सकते हैं। गलती से दर्ज कीमतें हटाएँ।';
+  }
+
+  @override
+  String get pbUnitPiece => 'नग';
+
+  @override
+  String get pbUnitPack => 'पैक';
+
+  @override
+  String get pbUnitHour => 'घंटा';
+
+  @override
+  String get pbUnitVisit => 'बार';
+
+  @override
+  String get pbUnitMonth => 'महीना';
+
+  @override
+  String get homePlanPriceBook => 'मूल्य पुस्तिका';
+
+  @override
+  String get searchSectionTrackedProducts => 'ट्रैक किए गए सामान';
+
+  @override
+  String get limitsTrackedProductsLabel => 'मूल्य पुस्तिका के सामान';
+
+  @override
+  String get limitsPricePointsLabel => 'मूल्य पुस्तिका की कीमतें';
+
+  @override
+  String get insightSubtypePriceAboveUsual => 'सामान्य से ज़्यादा चुकाया';
+
+  @override
+  String get insightRulePriceAboveUsual =>
+      'प्रति-इकाई कीमत आपकी पिछली 5 खरीदी कीमतों (3 चाहिए) की माध्यिका से कम से कम आपके चुने प्रतिशत जितनी ज़्यादा।';
+
+  @override
+  String insightMsgPriceAboveUsualTitle(String product) {
+    return 'आपने $product के लिए सामान्य से ज़्यादा चुकाया';
+  }
+
+  @override
+  String insightMsgPriceAboveUsualBody(
+    String usual,
+    String unit,
+    String product,
+    String on,
+    String perUnit,
+    String percent,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खरीदों',
+      one: 'खरीद',
+    );
+    return 'आप $product के लिए आमतौर पर $usual/$unit चुकाते हैं। $on को आपने $perUnit/$unit चुकाया (+$percent %)। सामान्य कीमत इससे पहले की आपकी पिछली $_temp0 की माध्यिका प्रति-इकाई कीमत है, किसी भी दुकान पर।';
+  }
+
+  @override
+  String get insightOpenTrackedProduct => 'मूल्य पुस्तिका में खोलें';
+
+  @override
+  String get insightAmountPerUnit => 'प्रति-इकाई कीमत';
+
+  @override
+  String get insightRefTrackedProduct => 'ट्रैक किया गया सामान';
+
+  @override
+  String get insightRefPricePoint => 'आपकी मूल्य पुस्तिका में कीमत';
+
+  @override
+  String groupActivitySplitwiseImported(String actor, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रिकॉर्ड',
+      one: '1 रिकॉर्ड',
+    );
+    return '$actor ने Splitwise से $_temp0 इंपोर्ट किए।';
+  }
+
+  @override
+  String groupActivitySplitwiseUndone(String actor, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रिकॉर्ड हटाए गए',
+      one: '1 रिकॉर्ड हटाया गया',
+    );
+    return '$actor ने एक Splitwise इंपोर्ट वापस लिया ($_temp0)।';
+  }
+
+  @override
+  String get swiTitle => 'Splitwise से इंपोर्ट करें';
+
+  @override
+  String get swiEntryAdmin =>
+      'किसी Splitwise ग्रुप का पूरा इतिहास इस ग्रुप में लाएँ, बैलेंस बिल्कुल वही रहेंगे।';
+
+  @override
+  String get swiEntryMember => 'देखें कि Splitwise से क्या इंपोर्ट हुआ।';
+
+  @override
+  String get swiHistoryIntro =>
+      'इस ग्रुप में Splitwise ग्रुप एक्सपोर्ट के इंपोर्ट। कोई इंपोर्ट तब तक वापस लिया जा सकता है जब तक कोई सदस्य उसका कोई रिकॉर्ड न बदले।';
+
+  @override
+  String get swiNewImport => 'नया इंपोर्ट';
+
+  @override
+  String get swiHistoryEmpty => 'अभी तक कुछ इंपोर्ट नहीं हुआ';
+
+  @override
+  String get swiHistoryEmptyAdmin =>
+      'Splitwise से ग्रुप को स्प्रेडशीट (CSV) के रूप में एक्सपोर्ट करें और यहाँ इंपोर्ट करें।';
+
+  @override
+  String get swiAdminsOnly =>
+      'केवल ग्रुप एडमिन Splitwise से इंपोर्ट कर सकते हैं या इंपोर्ट वापस ले सकते हैं। आप देख सकते हैं कि क्या इंपोर्ट हुआ।';
+
+  @override
+  String get swiArchivedNote =>
+      'यह ग्रुप आर्काइव है। Splitwise से इंपोर्ट करने के लिए इसे वापस लाएँ।';
+
+  @override
+  String get swiStatusDraft => 'ड्राफ़्ट';
+
+  @override
+  String get swiStatusImported => 'इंपोर्ट हुआ';
+
+  @override
+  String get swiStatusUndone => 'वापस लिया गया';
+
+  @override
+  String get swiStatusDiscarded => 'रद्द किया गया';
+
+  @override
+  String get swiStatusUnknown => 'अज्ञात';
+
+  @override
+  String get swiUntitledFile => 'Splitwise एक्सपोर्ट';
+
+  @override
+  String swiCounts(int expenses, int payments, int skipped) {
+    return 'खर्च: $expenses · भुगतान: $payments · छोड़ी गईं: $skipped';
+  }
+
+  @override
+  String swiImportedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रिकॉर्ड इंपोर्ट हुए',
+      one: '1 रिकॉर्ड इंपोर्ट हुआ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swiStartedOn(String date, String name) {
+    return '$date को $name ने शुरू किया';
+  }
+
+  @override
+  String swiImportedOn(String date) {
+    return '$date को इंपोर्ट हुआ';
+  }
+
+  @override
+  String swiUndoneOn(String date) {
+    return '$date को वापस लिया गया';
+  }
+
+  @override
+  String get swiContinueDraft => 'जारी रखें';
+
+  @override
+  String get swiOpenImport => 'खोलें';
+
+  @override
+  String get swiUndo => 'इंपोर्ट वापस लें';
+
+  @override
+  String get swiUndoTitle => 'यह इंपोर्ट वापस लें?';
+
+  @override
+  String swiUndoBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रिकॉर्ड',
+      one: 'रिकॉर्ड',
+    );
+    return 'इससे इसके जोड़े गए $_temp0 हट जाएँगे और ग्रुप बिल्कुल पहले जैसा हो जाएगा। उनका इतिहास रखा जाएगा।';
+  }
+
+  @override
+  String get swiUndoneSnack => 'इंपोर्ट वापस लिया गया।';
+
+  @override
+  String swiUndoBlocked(String reason) {
+    return 'वापस नहीं लिया जा सकता: $reason';
+  }
+
+  @override
+  String get swiUndoBlockedExpenseChanged =>
+      'किसी सदस्य ने इंपोर्ट हुआ खर्च बदला है।';
+
+  @override
+  String get swiUndoBlockedSettlementChanged =>
+      'किसी सदस्य ने इंपोर्ट हुआ भुगतान बदला है।';
+
+  @override
+  String get swiUndoBlockedCommented =>
+      'किसी सदस्य ने इंपोर्ट हुए रिकॉर्ड पर टिप्पणी की है।';
+
+  @override
+  String get swiUndoBlockedDisputed =>
+      'किसी सदस्य ने इंपोर्ट हुए रिकॉर्ड पर सवाल उठाया है।';
+
+  @override
+  String get swiUndoBlockedPersonalRecord =>
+      'किसी सदस्य ने इंपोर्ट हुए रिकॉर्ड को अपने निजी रिकॉर्ड से जोड़ा है।';
+
+  @override
+  String get swiUndoBlockedOther =>
+      'किसी सदस्य ने इंपोर्ट हुआ रिकॉर्ड बदला है।';
+
+  @override
+  String get swiNewTitle => 'नया Splitwise इंपोर्ट';
+
+  @override
+  String get swiNewIntro =>
+      'Splitwise में ग्रुप खोलें और Export as spreadsheet चुनें, फिर CSV फ़ाइल सेव करें। Montra उसे पढ़ता है, आप हर नाम को किसी सदस्य से मिलाते हैं, प्रीव्यू जाँचते हैं और पुष्टि करते हैं।';
+
+  @override
+  String get swiNewPrivacy =>
+      'फ़ाइल सिर्फ़ आपके लिए निजी रहती है। आपकी पुष्टि तक कुछ भी इंपोर्ट नहीं होता।';
+
+  @override
+  String get swiFileLabel => 'Splitwise एक्सपोर्ट (CSV)';
+
+  @override
+  String get swiChooseFile => 'CSV फ़ाइल चुनें';
+
+  @override
+  String get swiFileRequired => 'पहले Splitwise एक्सपोर्ट चुनें।';
+
+  @override
+  String get swiReadFile => 'अपलोड करें और पढ़ें';
+
+  @override
+  String get swiReadAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get swiStepMap => 'नाम मिलाएँ';
+
+  @override
+  String get swiStepRates => 'दरें';
+
+  @override
+  String get swiStepPreview => 'प्रीव्यू';
+
+  @override
+  String swiStepOf(int step, int total, String name) {
+    return 'चरण $step / $total: $name';
+  }
+
+  @override
+  String get swiMapIntro =>
+      'फ़ाइल के हर नाम को इस ग्रुप के किसी सदस्य से मिलाएँ। बिल्कुल एक जैसे नाम सुझाए जाते हैं।';
+
+  @override
+  String swiMapLabel(String name) {
+    return '“$name” के लिए सदस्य';
+  }
+
+  @override
+  String get swiNotMapped => 'मिलाया नहीं गया';
+
+  @override
+  String get swiSuggested => 'सुझाया गया: वही नाम';
+
+  @override
+  String get swiUnmappedTitle => 'पहले इन लोगों को आमंत्रित करें';
+
+  @override
+  String swiUnmappedBody(String names) {
+    return 'अभी मिलाए नहीं गए: $names। अगर वे ग्रुप में नहीं हैं, तो पहले उन्हें आमंत्रित करें, फिर यहाँ मिलाएँ।';
+  }
+
+  @override
+  String get swiInviteMembers => 'सदस्य आमंत्रित करें';
+
+  @override
+  String swiRatesIntro(String currency) {
+    return 'कुछ पंक्तियाँ दूसरी मुद्रा में हैं। हर मुद्रा के लिए एक दर डालें: एक इकाई $currency में कितनी है। पंक्तियों की मूल रकम बनी रहती है, और आपकी डाली दर हर बदले गए रिकॉर्ड पर दिखती है।';
+  }
+
+  @override
+  String swiRateLabel(String from, String to) {
+    return '1 $from = कितने $to';
+  }
+
+  @override
+  String get swiRateHelp => 'यह दर आप डालते हैं, Montra नहीं ढूँढता।';
+
+  @override
+  String get swiRateRequired => 'दर डालें।';
+
+  @override
+  String get swiRateInvalid => 'एक धनात्मक संख्या डालें, जैसे 83.25।';
+
+  @override
+  String get swiPreviewIntro =>
+      'पुष्टि करने से पहले ये संख्याएँ जाँचें। तब तक कुछ भी इंपोर्ट नहीं होता।';
+
+  @override
+  String get swiSummaryTitle => 'क्या इंपोर्ट होगा';
+
+  @override
+  String get swiPreviewExpenses => 'खर्च';
+
+  @override
+  String get swiPreviewNetExpenses => 'इंपोर्ट (नेट) प्रविष्टियाँ';
+
+  @override
+  String get swiPreviewPayments => 'भुगतान';
+
+  @override
+  String get swiPreviewAlready => 'पहले ही इंपोर्ट हो चुकी (छोड़ी गईं)';
+
+  @override
+  String get swiPreviewSkipped => 'छोड़ी गई पंक्तियाँ';
+
+  @override
+  String get swiPreviewDates => 'तारीख़ें';
+
+  @override
+  String get swiPreviewCurrencies => 'मुद्राएँ';
+
+  @override
+  String get swiNetExplain =>
+      'कई भुगतानकर्ताओं वाली पंक्तियाँ एक बैलेंस बनाए रखने वाली प्रविष्टि बनती हैं, जिस पर “इंपोर्ट (नेट)” लिखा होता है: हर भुगतानकर्ता अपना नेट चुकाता है और पूरी लागत नोट्स में रहती है।';
+
+  @override
+  String swiChecksTitle(String currency) {
+    return '$currency में बैलेंस';
+  }
+
+  @override
+  String get swiColImported => 'इंपोर्ट';
+
+  @override
+  String get swiColFileTotal => 'फ़ाइल का कुल';
+
+  @override
+  String get swiColDifference => 'अंतर';
+
+  @override
+  String get swiEqual => 'बराबर';
+
+  @override
+  String get swiNotEqual => 'अलग है';
+
+  @override
+  String swiMemberCheckSemantics(
+    String name,
+    String imported,
+    String total,
+    String difference,
+    String status,
+  ) {
+    return '$name: इंपोर्ट $imported, फ़ाइल का कुल $total, अंतर $difference, $status';
+  }
+
+  @override
+  String swiMissingTotal(String currency) {
+    return 'फ़ाइल में $currency की पंक्तियाँ हैं पर उसकी Total balance पंक्ति नहीं है।';
+  }
+
+  @override
+  String get swiBalanced =>
+      'हर सदस्य का इंपोर्ट बैलेंस फ़ाइल की Total balance पंक्ति के बराबर है।';
+
+  @override
+  String get swiNotBalanced =>
+      'कुछ बैलेंस फ़ाइल की Total balance पंक्ति से मेल नहीं खाते, इसलिए यह फ़ाइल इंपोर्ट नहीं हो सकती। Splitwise से ग्रुप दोबारा एक्सपोर्ट करें और फिर कोशिश करें।';
+
+  @override
+  String get swiGroupChangeTitle => 'ग्रुप बैलेंस में बदलाव';
+
+  @override
+  String swiGroupChangeOwed(String amount) {
+    return '$amount और मिलने हैं';
+  }
+
+  @override
+  String swiGroupChangeOwes(String amount) {
+    return '$amount और देने हैं';
+  }
+
+  @override
+  String get swiGroupChangeNone => 'कोई बदलाव नहीं';
+
+  @override
+  String swiSkippedTitle(int count) {
+    return 'छोड़ी गई पंक्तियाँ ($count)';
+  }
+
+  @override
+  String swiSkippedLine(int line, String description) {
+    return 'पंक्ति $line: $description';
+  }
+
+  @override
+  String swiSkippedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count और छोड़ी गई पंक्तियाँ सूची में नहीं हैं।',
+      one: '1 और छोड़ी गई पंक्ति सूची में नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get swiShowAll => 'सभी दिखाएँ';
+
+  @override
+  String get swiSkipZeroRow => 'इस पंक्ति में किसी का कुछ बकाया नहीं';
+
+  @override
+  String get swiSkipUnknownCurrency => 'अज्ञात मुद्रा';
+
+  @override
+  String get swiSkipInvalidDate => 'तारीख़ पढ़ी नहीं जा सकी';
+
+  @override
+  String get swiSkipInvalidAmount => 'कोई रकम पढ़ी नहीं जा सकी';
+
+  @override
+  String get swiSkipUnbalanced => 'सदस्यों की रकमों का जोड़ शून्य नहीं है';
+
+  @override
+  String get swiSkipPaymentShape => 'भुगतान ठीक दो लोगों के बीच होना चाहिए';
+
+  @override
+  String get swiSkipMalformed => 'पंक्ति पढ़ी नहीं जा सकी';
+
+  @override
+  String get swiSkipConvertedTooSmall => 'बदलने के बाद बहुत छोटी रकम';
+
+  @override
+  String get swiSkipOther => 'इंपोर्ट नहीं की जा सकती';
+
+  @override
+  String get swiBlockersTitle => 'पुष्टि करने से पहले';
+
+  @override
+  String get swiBlockNotAdmin =>
+      'केवल ग्रुप एडमिन इंपोर्ट की पुष्टि कर सकते हैं।';
+
+  @override
+  String get swiBlockArchived => 'ग्रुप आर्काइव है।';
+
+  @override
+  String get swiBlockAlreadyImported =>
+      'यह फ़ाइल पहले ही ग्रुप में इंपोर्ट हो चुकी है।';
+
+  @override
+  String get swiBlockMembersUnmapped => 'हर नाम को किसी सदस्य से मिलाएँ।';
+
+  @override
+  String get swiBlockRateRequired => 'हर दूसरी मुद्रा के लिए दर डालें।';
+
+  @override
+  String get swiBlockTotalsMismatch =>
+      'बैलेंस फ़ाइल की Total balance पंक्ति से मेल नहीं खाते।';
+
+  @override
+  String get swiBlockNothing => 'इंपोर्ट करने के लिए कुछ नया नहीं है।';
+
+  @override
+  String get swiBlockOther => 'इस इंपोर्ट की अभी पुष्टि नहीं हो सकती।';
+
+  @override
+  String get swiDuplicate =>
+      'यह फ़ाइल पहले ही इस ग्रुप में इंपोर्ट हो चुकी है, इसलिए कुछ नया इंपोर्ट नहीं होगा।';
+
+  @override
+  String get swiOpenDuplicate => 'वह इंपोर्ट खोलें';
+
+  @override
+  String get swiConfirm => 'इंपोर्ट की पुष्टि करें';
+
+  @override
+  String get swiConfirmTitle => 'इस ग्रुप में इंपोर्ट करें?';
+
+  @override
+  String get swiConfirmBody =>
+      'सब कुछ एक साथ जुड़ेगा, या कुछ भी नहीं। सदस्यों को हर पंक्ति की सूचना नहीं, बल्कि एक गतिविधि दिखेगी। जब तक कोई इंपोर्ट हुआ रिकॉर्ड न बदले, आप इसे वापस ले सकते हैं।';
+
+  @override
+  String get swiDiscard => 'ड्राफ़्ट रद्द करें';
+
+  @override
+  String get swiDiscardTitle => 'यह ड्राफ़्ट रद्द करें?';
+
+  @override
+  String get swiDiscardBody =>
+      'कुछ भी इंपोर्ट नहीं हुआ है। आप बाद में फ़ाइल फिर से अपलोड कर सकते हैं।';
+
+  @override
+  String get swiDiscardedSnack => 'ड्राफ़्ट रद्द किया गया।';
+
+  @override
+  String get swiImportedTitle => 'Splitwise से इंपोर्ट हुआ';
+
+  @override
+  String swiImportedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ग्रुप में $count रिकॉर्ड जोड़े गए।',
+      one: 'ग्रुप में 1 रिकॉर्ड जोड़ा गया।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get swiUndoneTitle => 'यह इंपोर्ट वापस लिया गया';
+
+  @override
+  String get swiUndoneBody =>
+      'इसके रिकॉर्ड ग्रुप से हटा दिए गए। उनका इतिहास रखा गया है।';
+
+  @override
+  String get swiDiscardedBody =>
+      'यह ड्राफ़्ट रद्द किया गया। कुछ भी इंपोर्ट नहीं हुआ।';
+
+  @override
+  String get swiDraftReadOnly =>
+      'यह इंपोर्ट अभी ड्राफ़्ट है। केवल ग्रुप एडमिन इसे आगे बढ़ा सकते हैं।';
+
+  @override
+  String swiImportedBy(String name) {
+    return '$name द्वारा';
+  }
+
+  @override
+  String get swiSeeExpenses => 'ग्रुप के खर्च देखें';
+
+  @override
+  String get swiHistory => 'इंपोर्ट का इतिहास';
+
+  @override
+  String get swiChipImported => 'Splitwise से इंपोर्ट';
+
+  @override
+  String get swiChipNet => 'इंपोर्ट (नेट)';
+
+  @override
+  String get swiErrFileInvalid => 'यह फ़ाइल इंपोर्ट नहीं हो सकती।';
+
+  @override
+  String get swiErrFileEmpty => 'फ़ाइल खाली है।';
+
+  @override
+  String get swiErrFileMalformed =>
+      'फ़ाइल पढ़ने योग्य CSV एक्सपोर्ट नहीं है। Splitwise से ग्रुप दोबारा एक्सपोर्ट करें।';
+
+  @override
+  String get swiErrNotSplitwise =>
+      'यह Splitwise ग्रुप एक्सपोर्ट नहीं है। Splitwise में ग्रुप खोलें और Export as spreadsheet चुनें।';
+
+  @override
+  String get swiErrTooLarge => 'Splitwise इंपोर्ट के लिए फ़ाइल बहुत बड़ी है।';
+
+  @override
+  String swiErrTooManyRows(String max) {
+    return 'फ़ाइल में $max से ज़्यादा पंक्तियाँ हैं। कम अवधि का एक्सपोर्ट करें।';
+  }
+
+  @override
+  String swiErrTooManyColumns(String max) {
+    return 'Splitwise एक्सपोर्ट में ज़्यादा से ज़्यादा $max सदस्य हो सकते हैं।';
+  }
+
+  @override
+  String swiErrCellTooLong(String line) {
+    return 'पंक्ति $line का एक सेल बहुत लंबा है।';
+  }
+
+  @override
+  String swiErrDuplicateMember(String name) {
+    return 'दो सदस्य कॉलम का नाम “$name” है।';
+  }
+
+  @override
+  String get swiErrNoTotalRow =>
+      'फ़ाइल में Total balance पंक्ति नहीं है। Splitwise से पूरा ग्रुप एक्सपोर्ट करें।';
+
+  @override
+  String swiErrMembersUnmapped(String names) {
+    return 'पहले हर नाम को किसी सदस्य से मिलाएँ: $names। जो ग्रुप में नहीं हैं, उन्हें पहले आमंत्रित करें।';
+  }
+
+  @override
+  String swiErrRateRequired(String currencies) {
+    return '$currencies के लिए दर डालें।';
+  }
+
+  @override
+  String get swiErrTotalsMismatch =>
+      'दोबारा बने बैलेंस फ़ाइल की Total balance पंक्ति से मेल नहीं खाते, इसलिए कुछ भी इंपोर्ट नहीं हुआ।';
+
+  @override
+  String get swiErrNothingToImport =>
+      'इस फ़ाइल की हर पंक्ति पहले ही इंपोर्ट हो चुकी है या छोड़ दी गई है।';
+
+  @override
+  String get swiErrFileAlreadyImported =>
+      'यह फ़ाइल पहले ही इस ग्रुप में इंपोर्ट हो चुकी है।';
+
+  @override
+  String get swiErrRowsAlreadyImported =>
+      'इनमें से कुछ पंक्तियाँ इस बीच इंपोर्ट हो गईं। इंपोर्ट दोबारा खोलें।';
+
+  @override
+  String get swiErrNotDraft =>
+      'इस इंपोर्ट की पहले ही पुष्टि हो चुकी है या यह रद्द हो चुका है।';
+
+  @override
+  String get swiErrNotImported =>
+      'केवल इंपोर्ट हुआ बैच ही वापस लिया जा सकता है।';
+
+  @override
+  String swiErrNameUnknown(String name) {
+    return '“$name” इस फ़ाइल का सदस्य कॉलम नहीं है। फ़ाइल फिर से अपलोड करें।';
+  }
+
+  @override
+  String swiErrMemberNotActive(String name) {
+    return '“$name” को ग्रुप के किसी मौजूदा सदस्य से मिलाएँ। अगर वे ग्रुप में नहीं हैं, तो पहले उन्हें आमंत्रित करें।';
+  }
+
+  @override
+  String swiErrMemberTwice(String name, String other) {
+    return '“$name” और “$other” दोनों एक ही सदस्य नहीं हो सकते। इनमें से एक के लिए कोई दूसरा सदस्य चुनें।';
+  }
+
+  @override
+  String swiErrRateCurrency(String currency) {
+    return '$currency इस फ़ाइल की ग्रुप के अलावा कोई मुद्रा नहीं है।';
+  }
+
+  @override
+  String swiErrRateInvalidFor(String currency) {
+    return '$currency के लिए शून्य से ज़्यादा सटीक दर डालें।';
+  }
+
+  @override
+  String get swiGroupNotFoundTitle => 'ग्रुप नहीं मिला';
+
+  @override
+  String get swiGroupNotFoundBody =>
+      'हो सकता है इसे हटा दिया गया हो, या आप अब इसके सदस्य नहीं हैं।';
+
+  @override
+  String get swiImportNotFoundTitle => 'इंपोर्ट नहीं मिला';
+
+  @override
+  String get swiImportNotFoundBody =>
+      'हो सकता है यह किसी दूसरे ग्रुप का हो, या लिंक गलत हो।';
+
+  @override
+  String get swiBackToGroups => 'ग्रुप्स पर वापस जाएँ';
+
+  @override
+  String get swiPreviewGroupCurrency => 'ग्रुप की मुद्रा';
+
+  @override
+  String ttBuddyShareDecision(String name) {
+    return '$name के साथ मेरा फ़ैसला साझा करें';
+  }
+
+  @override
+  String ttBuddyShareDecisionHelp(String name) {
+    return '$name सिर्फ़ यह देखेंगे कि आप अभी इंतज़ार में हैं, आपने ख़रीदा या छोड़ा, और कुछ नहीं।';
+  }
+
+  @override
+  String ttBuddyTheySee(String name, String decision) {
+    return '$name को दिखता है: $decision';
+  }
+
+  @override
+  String get ttBuddyShareDecisionOn => 'आपका फ़ैसला साझा किया गया।';
+
+  @override
+  String get ttBuddyShareDecisionOff => 'आपका फ़ैसला अब साझा नहीं है।';
+
+  @override
+  String get ttBuddyDeletedNoShare =>
+      'इस व्यक्ति ने अपना Montra खाता हटा दिया है, इसलिए आपका फ़ैसला किसी के साथ साझा नहीं है।';
+
+  @override
+  String get ttBuddyAskShareDecision => 'मेरा फ़ैसला भी साझा करें';
+
+  @override
+  String get ttBuddyAskShareDecisionHelp =>
+      'आपका दोस्त सिर्फ़ “अभी इंतज़ार”, “ख़रीदा” या “छोड़ा” देखेगा, और कुछ नहीं। आप इसे बाद में बदल सकते हैं।';
+
+  @override
+  String get ttSharedDecisionWaiting => 'अभी इंतज़ार';
+
+  @override
+  String get ttSharedDecisionBought => 'ख़रीदा';
+
+  @override
+  String get ttSharedDecisionSkipped => 'छोड़ा';
+
+  @override
+  String ttBuddyTheirDecision(String decision) {
+    return 'उनका फ़ैसला: $decision';
+  }
+
+  @override
+  String get ttPartyDeleted => 'हटाया गया सदस्य';
+
+  @override
+  String get ttPartyMontraMember => 'Montra सदस्य';
+
+  @override
+  String ttPossiblePurchase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count संभावित ख़रीदारियाँ मिलीं: जाँचें और एक जोड़ें',
+      one: 'संभावित ख़रीदारी मिली: जाँचें और उसे जोड़ें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWidgetPossiblePurchases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count संभावित ख़रीदारियाँ मिलीं: जाँचें और उन्हें जोड़ें',
+      one: '1 संभावित ख़रीदारी मिली: जाँचें और उसे जोड़ें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttSettingsPurchaseAlerts =>
+      'जब कोई ख़रीदारी हुई लगे, तो मुझे बताएँ';
+
+  @override
+  String get ttSettingsPurchaseAlertsHelp =>
+      'एक सूचना आएगी: “आपकी \"दो बार सोचें\" सूची की कोई ख़रीदारी शायद हो चुकी है।” “संभावित ख़रीदारी मिली” संदेश चीज़ पर हर हाल में दिखता है।';
+
+  @override
+  String get tioAccessoriesTitle => 'एक्सेसरी';
+
+  @override
+  String get tioAccessoriesHelp =>
+      'इनकी क़ीमतें इस चीज़ की कुल लागत में गिनी जाती हैं। किसी एक्सेसरी की अपनी एक्सेसरी नहीं हो सकती।';
+
+  @override
+  String get tioAccessoriesEmpty => 'अभी कोई एक्सेसरी नहीं जुड़ी है।';
+
+  @override
+  String get tioAccessoryNone => 'एक्सेसरी नहीं है';
+
+  @override
+  String get tioAccessoryOfHelp =>
+      'तब इसकी क़ीमत उस चीज़ की कुल लागत में गिनी जाएगी। सिर्फ़ वे चीज़ें चुनी जा सकती हैं जो ख़ुद एक्सेसरी नहीं हैं।';
+
+  @override
+  String tioAccessoryLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'इस चीज़ की अपनी $count एक्सेसरी हैं, इसलिए यह किसी दूसरी चीज़ की एक्सेसरी नहीं बन सकती।',
+      one: 'इस चीज़ की अपनी 1 एक्सेसरी है, इसलिए यह किसी दूसरी चीज़ की एक्सेसरी नहीं बन सकती।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tioAccessoryLoading => 'आपकी चीज़ें लोड हो रही हैं…';
+
+  @override
+  String get tioAccessoryLoadError => 'हम आपकी चीज़ें लोड नहीं कर सके।';
+
+  @override
+  String get tioAccessoryLink => 'एक्सेसरी जोड़ें';
+
+  @override
+  String tioAccessoryLinkHelp(String name) {
+    return '$name से जोड़ने के लिए अपनी कोई चीज़ चुनें। तब इसकी क़ीमत इस चीज़ की कुल लागत में गिनी जाएगी। सिर्फ़ वे चीज़ें जोड़ी जा सकती हैं जो ख़ुद एक्सेसरी नहीं हैं और जिनकी अपनी कोई एक्सेसरी नहीं है।';
+  }
+
+  @override
+  String get tioAccessoryNoCandidates =>
+      'आपकी कोई दूसरी चीज़ नहीं जोड़ी जा सकती: जो चीज़ पहले से एक्सेसरी है, या जिसकी अपनी एक्सेसरी हैं, वह एक्सेसरी नहीं बन सकती।';
+
+  @override
+  String get tioAccessoryLinked => 'एक्सेसरी जोड़ दी गई।';
+
+  @override
+  String get tioAccessoryUnlink => 'अलग करें';
+
+  @override
+  String tioAccessoryUnlinkNamed(String name) {
+    return '$name अलग करें';
+  }
+
+  @override
+  String get tioAccessoryUnlinkTitle => 'यह एक्सेसरी अलग करें?';
+
+  @override
+  String tioAccessoryUnlinkBody(String name, String parent) {
+    return '$name मेरी चीज़ें में रहेगी, लेकिन इसकी क़ीमत अब $parent की कुल लागत में नहीं गिनी जाएगी।';
+  }
+
+  @override
+  String get tioAccessoryUnlinked => 'एक्सेसरी अलग कर दी गई।';
+
+  @override
+  String get tioErrAccessoryParentInvalid => 'अपनी कोई चीज़ चुनें।';
+
+  @override
+  String get tioErrAccessoryOfItself =>
+      'कोई चीज़ अपनी ही एक्सेसरी नहीं हो सकती।';
+
+  @override
+  String get tioErrAccessoryParentIsAccessory =>
+      'वह चीज़ ख़ुद एक एक्सेसरी है। मुख्य चीज़ चुनें।';
+
+  @override
+  String get tioErrAccessoryHasAccessories =>
+      'इस चीज़ की अपनी एक्सेसरी हैं, इसलिए यह एक्सेसरी नहीं बन सकती।';
+
+  @override
+  String get tioErrAccessoryParentEnded =>
+      'उस चीज़ का जीवन ख़त्म हो चुका है। कोई ऐसी चीज़ चुनें जो अभी आपके पास है।';
+
+  @override
+  String get tioServiceJobCardAdd => 'जॉब कार्ड जोड़ें';
+
+  @override
+  String get tioServiceJobCardHelp =>
+      'जॉब कार्ड की फ़ोटो या PDF। आप एक से ज़्यादा जोड़ सकते हैं।';
+
+  @override
+  String tioServiceJobCardAttached(String name) {
+    return 'जॉब कार्ड: $name';
+  }
+
+  @override
+  String tioServiceJobCardRemove(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get tioServiceJobCardUnnamed => 'बिना नाम की फ़ाइल';
+
+  @override
+  String get tioFuelAndMileage => 'ईंधन और माइलेज';
+
+  @override
+  String get tioFuelAndMileageHelp =>
+      'मूल्य पुस्तिका में ईंधन भरवाने से माइलेज और प्रति km लागत मिलती है, और उनकी ओडोमीटर रीडिंग यहाँ जुड़ती है।';
+
+  @override
+  String get pbErrFuelFillRequired =>
+      'यह ईंधन एक वाहन से जुड़ा है: इसे लीटर और ओडोमीटर रीडिंग के साथ ईंधन भरवाने के रूप में दर्ज करें, ताकि माइलेज में यह गिना जाए। क़ीमत की जाँच अब भी जोड़ी जा सकती है।';
+
+  @override
+  String get pbReceiptFillUpRequired =>
+      'किसी वाहन का ईंधन: इसे सामान के पेज पर लीटर और ओडोमीटर रीडिंग के साथ ईंधन भरवाने के रूप में दर्ज करें।';
+
+  @override
+  String pbReceiptFillUpLink(String name) {
+    return '$name के लिए ईंधन भरवाना दर्ज करें';
+  }
+
+  @override
+  String get pbFillsOnlyTitle => 'ख़रीदा गया ईंधन, ईंधन भरवाना है';
+
+  @override
+  String pbFillsOnlyBody(String vehicle) {
+    return 'यह ईंधन $vehicle से जुड़ा है, इसलिए ख़रीद को लीटर और ओडोमीटर रीडिंग के साथ ईंधन भरवाने के रूप में दर्ज किया जाता है, ताकि माइलेज में यह गिना जाए। यहाँ आप क़ीमत की जाँच (देखी, ख़रीदी नहीं) जोड़ सकते हैं।';
+  }
+
+  @override
+  String get pbRecordFillInstead => 'इसके बजाय ईंधन भरवाना दर्ज करें';
+
+  @override
+  String get pbSeenFuelNote =>
+      'वाहन से जुड़े ईंधन की क़ीमत की जाँच, क़ीमत की जाँच ही रहती है: ख़रीद को ईंधन भरवाने के रूप में दर्ज करें।';
+
+  @override
+  String pbReceiptFillUps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'वाहन के ईंधन की $count पंक्तियों को ईंधन भरवाने के रूप में दर्ज करना है।',
+      one: 'वाहन के ईंधन की 1 पंक्ति को ईंधन भरवाने के रूप में दर्ज करना है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pbChartCurrency(String currency) {
+    return '$currency में क़ीमतें';
+  }
+
+  @override
+  String pbChartRange(String from, String to) {
+    return '$from से $to तक।';
+  }
+
+  @override
+  String pbChartLineStyle(String store, int number) {
+    return '$store: रेखा $number';
+  }
+
+  @override
+  String get pbNewPrefillLoading => 'रसीद की पंक्ति पढ़ी जा रही है…';
+
+  @override
+  String get pbNewPrefillError => 'हम रसीद की पंक्ति नहीं पढ़ सके';
+
+  @override
+  String get pbNewSourceUnusable => 'यह रसीद सामान नहीं भर सकती';
+
+  @override
+  String get pbNewSourceUnusableBody =>
+      'शायद इसकी समीक्षा अभी नहीं हुई है, या यह आपकी नहीं है। आप फिर भी हाथ से सामान ट्रैक कर सकते हैं।';
+
+  @override
+  String get pbNewByHand => 'हाथ से सामान ट्रैक करें';
+
+  @override
+  String get pbNewLineUnavailable =>
+      'रसीद की वह पंक्ति सामान शुरू नहीं कर सकती (शायद वह पहले से किसी से मेल खाती है)। सामान हाथ से भरें।';
+
+  @override
+  String get autoTitle => 'ऑटोमेशन नियम';
+
+  @override
+  String get autoIntro =>
+      'जब कोई लेन-देन ऐसा दिखे, तो यह करें। नियम आपके श्रेणी नियमों के बाद इसी क्रम में चलते हैं, और अपने ही बदलावों पर कभी नहीं चलते।';
+
+  @override
+  String get autoLoading => 'आपके नियम लोड हो रहे हैं…';
+
+  @override
+  String get autoLoadingRule => 'नियम लोड हो रहा है…';
+
+  @override
+  String get autoLoadingRun => 'रन लोड हो रहा है…';
+
+  @override
+  String get autoLoadingSuggestions => 'प्रस्ताव लोड हो रहे हैं…';
+
+  @override
+  String get autoNotFound => 'नहीं मिला';
+
+  @override
+  String get autoNotFoundBody =>
+      'हो सकता है यह हटा दिया गया हो, या यह आपका न हो।';
+
+  @override
+  String get autoRuleNotFound => 'नियम नहीं मिला';
+
+  @override
+  String get autoRunNotFound => 'रन नहीं मिला';
+
+  @override
+  String get autoBackToRules => 'नियमों पर वापस जाएँ';
+
+  @override
+  String get autoNewRule => 'नया नियम';
+
+  @override
+  String get autoEditRule => 'नियम संपादित करें';
+
+  @override
+  String get autoEmptyTitle => 'अभी कोई नियम नहीं';
+
+  @override
+  String get autoEmptyBody =>
+      'मेल खाने वाले लेन-देन को अपने आप श्रेणी देने, टैग करने, चिह्नित करने या बँटवारे का प्रस्ताव देने के लिए नियम बनाएँ।';
+
+  @override
+  String autoRuleCount(int count, int max) {
+    return '$max में से $count नियम';
+  }
+
+  @override
+  String get autoOrderHint =>
+      'किसी नियम को उसके हैंडल से खींचें, या उसके मेनू में ऊपर ले जाएँ और नीचे ले जाएँ का उपयोग करें।';
+
+  @override
+  String get autoDragHandle => 'क्रम बदलने के लिए खींचें';
+
+  @override
+  String get autoMoveUp => 'ऊपर ले जाएँ';
+
+  @override
+  String get autoMoveDown => 'नीचे ले जाएँ';
+
+  @override
+  String autoReordered(String name, int position) {
+    return '$name अब क्रमांक $position पर है';
+  }
+
+  @override
+  String autoRulePosition(int position, String name) {
+    return '$position. $name';
+  }
+
+  @override
+  String autoRuleSummary(int conditions, int actions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      conditions,
+      locale: localeName,
+      other: '$conditions शर्तें',
+      one: '1 शर्त',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      actions,
+      locale: localeName,
+      other: '$actions कार्रवाइयाँ',
+      one: '1 कार्रवाई',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String autoStatsMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'पिछले 30 दिनों में $count मेल',
+      one: 'पिछले 30 दिनों में 1 मेल',
+      zero: 'पिछले 30 दिनों में कोई मेल नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoStatsLastMatched(String when) {
+    return 'आखिरी मेल $when';
+  }
+
+  @override
+  String get autoStatsNeverMatched => 'कभी मेल नहीं हुआ';
+
+  @override
+  String get autoRuleOff => 'बंद';
+
+  @override
+  String autoEnableRule(String name) {
+    return 'नियम $name चालू';
+  }
+
+  @override
+  String autoRuleEnabled(String name) {
+    return '$name चालू है';
+  }
+
+  @override
+  String autoRuleDisabled(String name) {
+    return '$name बंद है';
+  }
+
+  @override
+  String autoRuleActions(String name) {
+    return '$name के लिए कार्रवाइयाँ';
+  }
+
+  @override
+  String get autoDuplicate => 'प्रतिलिपि बनाएँ';
+
+  @override
+  String autoDuplicated(String name) {
+    return '$name के रूप में कॉपी किया गया (चालू करने तक बंद)';
+  }
+
+  @override
+  String get autoApplyToPast => 'पिछले लेन-देन पर लागू करें';
+
+  @override
+  String autoDeleteTitle(String name) {
+    return '$name हटाएँ?';
+  }
+
+  @override
+  String get autoDeleteBody =>
+      'नियम चलना बंद कर देगा। इसके किए गए बदलाव बने रहेंगे, और उनके इतिहास में इसका नाम रहेगा।';
+
+  @override
+  String autoDeleted(String name) {
+    return '$name हटाया गया';
+  }
+
+  @override
+  String get autoSuggestionsTitle => 'समूह प्रस्ताव';
+
+  @override
+  String get autoSuggestionsEntryHint =>
+      'वे लेन-देन जिन्हें किसी नियम ने समूह में जोड़ने का प्रस्ताव दिया';
+
+  @override
+  String autoSuggestionsPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आपकी प्रतीक्षा में',
+      one: '1 आपकी प्रतीक्षा में',
+      zero: 'कुछ भी प्रतीक्षा में नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoRecentRuns => 'हाल के पिछले-लेन-देन रन';
+
+  @override
+  String get autoRunsEmpty =>
+      'अभी कोई रन नहीं। कोई नियम खोलें और पिछले लेन-देन पर लागू करें चुनें।';
+
+  @override
+  String autoRunChangedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बदले',
+      one: '1 बदला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoFieldDescription => 'विवरण';
+
+  @override
+  String get autoFieldMerchant => 'व्यापारी';
+
+  @override
+  String get autoFieldAmount => 'राशि';
+
+  @override
+  String get autoFieldType => 'प्रकार';
+
+  @override
+  String get autoFieldAccount => 'खाता';
+
+  @override
+  String get autoFieldCategory => 'श्रेणी';
+
+  @override
+  String get autoFieldTag => 'टैग';
+
+  @override
+  String get autoFieldPaymentMethod => 'भुगतान का तरीका';
+
+  @override
+  String get autoFieldDayOfWeek => 'सप्ताह का दिन';
+
+  @override
+  String get autoFieldDayOfMonth => 'महीने का दिन';
+
+  @override
+  String get autoFieldCurrency => 'मुद्रा';
+
+  @override
+  String get autoFieldSource => 'स्रोत';
+
+  @override
+  String get autoOpContains => 'में शामिल है';
+
+  @override
+  String get autoOpStartsWith => 'से शुरू होता है';
+
+  @override
+  String get autoOpEquals => 'बराबर है';
+
+  @override
+  String get autoOpIs => 'है';
+
+  @override
+  String get autoOpIsNot => 'नहीं है';
+
+  @override
+  String get autoOpBetween => 'के बीच';
+
+  @override
+  String get autoOpAbove => 'से अधिक';
+
+  @override
+  String get autoOpBelow => 'से कम';
+
+  @override
+  String get autoOpIsUncategorized => 'बिना श्रेणी का है';
+
+  @override
+  String get autoOpHas => 'में है';
+
+  @override
+  String get autoOpLacks => 'में नहीं है';
+
+  @override
+  String get autoActionSetCategory => 'श्रेणी तय करें';
+
+  @override
+  String get autoActionSetMerchant => 'व्यापारी तय करें';
+
+  @override
+  String get autoActionAddTags => 'टैग जोड़ें';
+
+  @override
+  String get autoActionRemoveTags => 'टैग हटाएँ';
+
+  @override
+  String get autoActionAppendNote => 'नोट जोड़ें';
+
+  @override
+  String get autoActionMarkReimbursable => 'प्रतिपूर्ति योग्य चिह्नित करें';
+
+  @override
+  String get autoActionAssignEnvelope => 'नकद लिफ़ाफ़े से भुगतान';
+
+  @override
+  String get autoActionProposeGroup => 'समूह में जोड़ने का प्रस्ताव';
+
+  @override
+  String get autoActionNotify => 'मुझे सूचित करें';
+
+  @override
+  String get autoActionStop => 'बाद के नियम न चलाएँ';
+
+  @override
+  String get autoSourceManual => 'हाथ से जोड़े गए';
+
+  @override
+  String get autoSourceImport => 'आयात';
+
+  @override
+  String get autoSourceReceipt => 'रसीदें';
+
+  @override
+  String get autoSourceRecurring => 'आवर्ती';
+
+  @override
+  String get autoSourceIntegration => 'एकीकरण';
+
+  @override
+  String get autoTypeExpense => 'खर्च';
+
+  @override
+  String get autoTypeIncome => 'आय';
+
+  @override
+  String get autoTypeRefund => 'धनवापसी';
+
+  @override
+  String get autoTypeReimbursement => 'प्रतिपूर्ति';
+
+  @override
+  String get autoRunQueued => 'शुरू होने की प्रतीक्षा';
+
+  @override
+  String get autoRunRunning => 'चल रहा है';
+
+  @override
+  String get autoRunCompleted => 'पूरा हुआ';
+
+  @override
+  String get autoRunFailed => 'विफल';
+
+  @override
+  String get autoRunCancelled => 'रद्द';
+
+  @override
+  String get autoRunUnknown => 'अज्ञात';
+
+  @override
+  String get autoUndoNone => 'पूर्ववत नहीं किया';
+
+  @override
+  String get autoUndoQueued => 'पूर्ववत शुरू होने की प्रतीक्षा';
+
+  @override
+  String get autoUndoRunning => 'पूर्ववत हो रहा है';
+
+  @override
+  String get autoUndoCompleted => 'पूर्ववत किया गया';
+
+  @override
+  String get autoUndoFailed => 'पूर्ववत विफल';
+
+  @override
+  String get autoSkipManualValue =>
+      'आपने इसे हाथ से तय किया है, और नियम आपके तय किए मान नहीं बदलता';
+
+  @override
+  String get autoSkipCategoryUnavailable => 'श्रेणी संग्रहीत है या नहीं रही';
+
+  @override
+  String get autoSkipCategoryTypeMismatch =>
+      'श्रेणी इस लेन-देन के प्रकार से मेल नहीं खाती';
+
+  @override
+  String get autoSkipMerchantUnavailable => 'व्यापारी संग्रहीत है या नहीं रहा';
+
+  @override
+  String get autoSkipTagUnavailable => 'टैग संग्रहीत है या नहीं रहा';
+
+  @override
+  String get autoSkipNotesTooLong => 'नोट बहुत लंबा हो जाएगा';
+
+  @override
+  String get autoSkipActionUnavailable => 'यह कार्रवाई यहाँ उपलब्ध नहीं है';
+
+  @override
+  String get autoSkipNotAnExpense => 'यह खर्च नहीं है';
+
+  @override
+  String get autoSkipNotCashAccount => 'यह नकद खाते में नहीं है';
+
+  @override
+  String get autoSkipEnvelopeOtherAccount =>
+      'लिफ़ाफ़ा किसी दूसरे नकद खाते का है';
+
+  @override
+  String get autoSkipEnvelopeUnavailable => 'लिफ़ाफ़ा संग्रहीत है या नहीं रहा';
+
+  @override
+  String get autoSkipGroupUnavailable => 'अब आप समूह के सक्रिय सदस्य नहीं हैं';
+
+  @override
+  String get autoSkipAlreadyProposed =>
+      'इसे इस समूह के लिए पहले ही प्रस्तावित किया गया था';
+
+  @override
+  String get autoSkipNotForPast =>
+      'पिछले लेन-देन के लिए सूचनाएँ नहीं भेजी जातीं';
+
+  @override
+  String get autoSkipOther => 'इसे लागू नहीं किया जा सका';
+
+  @override
+  String autoSkipLine(String action, String reason) {
+    return '$action छोड़ा गया: $reason';
+  }
+
+  @override
+  String autoEffectProposal(String group) {
+    return '$group के लिए प्रस्तावित। आपकी पुष्टि तक कुछ भी साझा नहीं होता।';
+  }
+
+  @override
+  String get autoEffectNotify => 'आपको सूचित किया जाएगा';
+
+  @override
+  String get autoEffectOther => 'कोई और प्रभाव';
+
+  @override
+  String get autoGroupUnknown => 'एक समूह';
+
+  @override
+  String get autoValueNone => 'कोई नहीं';
+
+  @override
+  String get autoValueUnavailable => 'उपलब्ध नहीं';
+
+  @override
+  String get autoEnvelopeNoChoice =>
+      'कोई चयन नहीं (श्रेणी लिफ़ाफ़ा या बिना आवंटन)';
+
+  @override
+  String get autoEnvelopeUnassignedChosen => 'बिना आवंटन (चुना गया)';
+
+  @override
+  String autoChangeCategory(String from, String to) {
+    return 'श्रेणी $from → $to';
+  }
+
+  @override
+  String autoChangeMerchant(String from, String to) {
+    return 'व्यापारी $from → $to';
+  }
+
+  @override
+  String autoChangeTagAdded(String name) {
+    return 'टैग $name जोड़ा';
+  }
+
+  @override
+  String autoChangeTagRemoved(String name) {
+    return 'टैग $name हटाया';
+  }
+
+  @override
+  String get autoChangeNote => 'नोट जोड़ा गया';
+
+  @override
+  String get autoChangeReimbursable => 'प्रतिपूर्ति योग्य चिह्नित';
+
+  @override
+  String autoChangeReimbursablePayer(String payer) {
+    return 'प्रतिपूर्ति योग्य चिह्नित ($payer)';
+  }
+
+  @override
+  String get autoChangeNotReimbursable => 'अब प्रतिपूर्ति योग्य नहीं';
+
+  @override
+  String autoChangeEnvelope(String from, String to) {
+    return 'लिफ़ाफ़ा $from → $to';
+  }
+
+  @override
+  String get autoChangeOther => 'कोई और बदलाव';
+
+  @override
+  String get autoUndoSkippedEdited => 'आपने इसे हाथ से बदला';
+
+  @override
+  String get autoUndoSkippedChanged => 'इसके बाद यह बदल गया';
+
+  @override
+  String get autoUndoSkippedUnavailable => 'पुराना मान अब उपलब्ध नहीं है';
+
+  @override
+  String get autoUndoSkippedOther => 'इसे पूर्ववत नहीं किया जा सका';
+
+  @override
+  String get autoTriggerCreated => 'जोड़े जाने पर';
+
+  @override
+  String get autoTriggerEdited => 'आपके संपादित करने पर';
+
+  @override
+  String get autoTriggerApply => 'पिछले लेन-देन पर लागू';
+
+  @override
+  String get autoTriggerOther => 'ऑटोमेशन';
+
+  @override
+  String get autoSuggestionPending => 'आपकी प्रतीक्षा में';
+
+  @override
+  String get autoSuggestionConfirmed => 'पुष्टि की गई';
+
+  @override
+  String get autoSuggestionDismissed => 'खारिज';
+
+  @override
+  String get autoSuggestionWithdrawn => 'वापस लिया गया';
+
+  @override
+  String get autoErrRulesChanged =>
+      'इस सूची को खोलने के बाद आपके नियम बदल गए। इसे फिर से लोड किया गया है; दोबारा कोशिश करें।';
+
+  @override
+  String get autoErrRunInProgress =>
+      'कोई रन या पूर्ववत चल रहा है। उसके पूरा होने की प्रतीक्षा करें, या उसे रद्द करें।';
+
+  @override
+  String get autoErrRunFinished => 'यह रन पहले ही पूरा हो चुका है।';
+
+  @override
+  String get autoErrRunNotFinished =>
+      'पूर्ववत करने से पहले रन के पूरा होने की प्रतीक्षा करें, या उसे रद्द करें।';
+
+  @override
+  String get autoErrRunAlreadyUndone =>
+      'यह रन पहले ही पूर्ववत हो चुका है या हो रहा है।';
+
+  @override
+  String get autoErrSuggestionNotPending =>
+      'यह प्रस्ताव पहले ही पुष्ट, खारिज या वापस लिया जा चुका है। सूची फिर से लोड की गई है।';
+
+  @override
+  String get autoErrGroupUnavailable =>
+      'अब आप इस समूह के सक्रिय सदस्य नहीं हैं, या यह संग्रहीत है।';
+
+  @override
+  String get autoErrTransactionNotActive =>
+      'यह लेन-देन हटा दिया गया या अब खर्च नहीं है, इसलिए इसे समूह में नहीं जोड़ा जा सकता।';
+
+  @override
+  String get autoErrActionUnavailable => 'यह कार्रवाई यहाँ उपलब्ध नहीं है।';
+
+  @override
+  String autoErrRangeTooLarge(String limit) {
+    return 'इस तारीख सीमा में $limit से अधिक लेन-देन हैं। छोटी सीमा चुनें।';
+  }
+
+  @override
+  String autoErrRuleLimit(String limit) {
+    return 'आप अधिकतम $limit नियम रख सकते हैं। दूसरा जोड़ने के लिए एक हटाएँ।';
+  }
+
+  @override
+  String autoErrTooMany(String max) {
+    return 'अधिकतम $max का उपयोग करें।';
+  }
+
+  @override
+  String get autoErrInvalid => 'यह मान जाँचें।';
+
+  @override
+  String get autoErrUnsupportedOperator =>
+      'यह जाँच इस फ़ील्ड पर लागू नहीं होती।';
+
+  @override
+  String autoErrOutOfRange(String min, String max) {
+    return '$min से $max तक चुनें।';
+  }
+
+  @override
+  String get autoErrRangeOrder => 'अंत शुरुआत से पहले नहीं हो सकता।';
+
+  @override
+  String get autoErrDuplicateAction =>
+      'हर कार्रवाई एक नियम में एक बार ही इस्तेमाल हो सकती है।';
+
+  @override
+  String get autoErrStopNotLast =>
+      'बाद के नियम न चलाएँ अंतिम कार्रवाई होनी चाहिए।';
+
+  @override
+  String get autoErrContainsSecret =>
+      'Montra में कार्ड नंबर, CVV, PIN या OTP न रखें।';
+
+  @override
+  String get autoErrInvalidCharacters => 'सादा पाठ इस्तेमाल करें।';
+
+  @override
+  String get autoErrReferenceNotFound => 'अपना कोई एक चुनें; यह अब नहीं है।';
+
+  @override
+  String get autoErrVersionConflict =>
+      'यह कहीं और बदल गया। इसे फिर से लोड किया गया है; जाँचें और दोबारा कोशिश करें।';
+
+  @override
+  String get autoErrRuleChangedPreviewAgain =>
+      'पूर्वावलोकन के बाद नियम बदल गया। लागू करने से पहले फिर से पूर्वावलोकन करें।';
+
+  @override
+  String autoTransactionMeta(String account, String date) {
+    return '$account · $date';
+  }
+
+  @override
+  String get autoPreviewTitle => 'लाइव पूर्वावलोकन';
+
+  @override
+  String get autoPreviewHint =>
+      'पिछले 90 दिनों में यह नियम क्या बदलेगा। पूर्वावलोकन से कुछ भी सहेजा या बदला नहीं जाता।';
+
+  @override
+  String get autoPreviewLoading => 'पूर्वावलोकन अपडेट हो रहा है';
+
+  @override
+  String get autoPreviewIncomplete =>
+      'यह देखने के लिए कि यह क्या बदलेगा, नियम पूरा करें।';
+
+  @override
+  String autoPreviewCounts(int scanned, int matched, int changed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scanned,
+      locale: localeName,
+      other: '$scanned लेन-देन जाँचे',
+      one: '1 लेन-देन जाँचा',
+    );
+    return '$_temp0 · $matched मेल · $changed बदलेंगे';
+  }
+
+  @override
+  String autoPreviewRange(String range) {
+    return 'अवधि: $range';
+  }
+
+  @override
+  String autoPreviewProposals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count समूह प्रस्ताव',
+      one: '1 समूह प्रस्ताव',
+    );
+    return '$_temp0 (आपकी पुष्टि तक कुछ भी साझा नहीं होता)';
+  }
+
+  @override
+  String get autoPreviewNoMatches => 'इस अवधि में कोई लेन-देन मेल नहीं खाता।';
+
+  @override
+  String get autoPreviewNothingChanges => 'मेल खाता है, पर कुछ नहीं बदलेगा';
+
+  @override
+  String autoPreviewTruncated(int count) {
+    return 'पहले $count मेल दिखाए जा रहे हैं; ऊपर की गिनती सभी को शामिल करती है।';
+  }
+
+  @override
+  String get autoUntitledRule => 'बिना नाम का नियम';
+
+  @override
+  String autoSaved(String name) {
+    return '$name सहेजा गया';
+  }
+
+  @override
+  String get autoSave => 'नियम सहेजें';
+
+  @override
+  String get autoSaving => 'सहेजा जा रहा है…';
+
+  @override
+  String get autoRuleName => 'नियम का नाम';
+
+  @override
+  String get autoRuleOn => 'नियम चालू है';
+
+  @override
+  String get autoWhenTitle => 'जब कोई लेन-देन मेल खाए';
+
+  @override
+  String get autoMatchLabel => 'मेल';
+
+  @override
+  String get autoMatchAll => 'सभी शर्तें';
+
+  @override
+  String get autoMatchAny => 'कोई भी शर्त';
+
+  @override
+  String autoConditionNumber(int number) {
+    return 'शर्त $number';
+  }
+
+  @override
+  String autoRemoveCondition(int number) {
+    return 'शर्त $number हटाएँ';
+  }
+
+  @override
+  String get autoConditionField => 'किसे देखती है';
+
+  @override
+  String get autoConditionOperator => 'जाँच';
+
+  @override
+  String get autoConditionText => 'पाठ';
+
+  @override
+  String get autoConditionTextHelp =>
+      'शाब्दिक पाठ, बड़े-छोटे अक्षर से फ़र्क नहीं';
+
+  @override
+  String get autoConditionAmount => 'राशि';
+
+  @override
+  String get autoConditionAmountFrom => 'न्यूनतम राशि';
+
+  @override
+  String get autoConditionAmountTo => 'अधिकतम राशि';
+
+  @override
+  String get autoConditionDay => 'दिन';
+
+  @override
+  String get autoConditionDayFrom => 'पहला दिन';
+
+  @override
+  String get autoConditionDayTo => 'अंतिम दिन';
+
+  @override
+  String get autoChoose => 'चुनें';
+
+  @override
+  String autoAddCondition(int count, int max) {
+    return 'शर्त जोड़ें ($max में से $count)';
+  }
+
+  @override
+  String get autoThenTitle => 'फिर यह करें';
+
+  @override
+  String get autoActionsOrderHint =>
+      'कार्रवाइयाँ इसी क्रम में चलती हैं। हर एक का एक बार उपयोग हो सकता है।';
+
+  @override
+  String autoActionNumber(int number, String kind) {
+    return '$number. $kind';
+  }
+
+  @override
+  String autoActionMenu(int number) {
+    return 'कार्रवाई $number के विकल्प';
+  }
+
+  @override
+  String get autoRemove => 'हटाएँ';
+
+  @override
+  String get autoAddAction => 'कार्रवाई जोड़ें';
+
+  @override
+  String autoAddActionCount(int count, int max) {
+    return 'कार्रवाई जोड़ें ($max में से $count)';
+  }
+
+  @override
+  String get autoNotAvailableHere => 'यहाँ उपलब्ध नहीं';
+
+  @override
+  String get autoEnvelopeLabel => 'लिफ़ाफ़ा';
+
+  @override
+  String get autoEnvelopeHelp =>
+      'केवल इस लिफ़ाफ़े के नकद खाते के लेन-देन पर लागू होता है';
+
+  @override
+  String get autoEnvelopePickerTitle => 'लिफ़ाफ़ा चुनें';
+
+  @override
+  String get autoEnvelopePickerEmpty =>
+      'अभी कोई नकद लिफ़ाफ़ा नहीं। किसी नकद खाते के कैश ड्रॉअर में लिफ़ाफ़े जोड़ें।';
+
+  @override
+  String get autoGroupLabel => 'समूह';
+
+  @override
+  String get autoProposeHelp =>
+      'बराबर बँटवारा। समूह प्रस्तावों में आपकी पुष्टि तक कुछ भी साझा नहीं होता।';
+
+  @override
+  String get autoTagsLabel => 'टैग';
+
+  @override
+  String get autoNoteLabel => 'नोट';
+
+  @override
+  String get autoNoteHelp => 'एक बार, नई पंक्ति में जोड़ा जाता है';
+
+  @override
+  String get autoPayerLabel => 'कौन वापस भुगतान करेगा';
+
+  @override
+  String get autoPayerHelp => 'उदाहरण के लिए, आपका नियोक्ता';
+
+  @override
+  String get autoNotifyHelp =>
+      'आपको सूचना मिलती है: \"किसी नियम ने आपके लिए एक लेन-देन चिह्नित किया।\" इसमें कभी राशि या व्यापारी का नाम नहीं होता।';
+
+  @override
+  String get autoStopHelp =>
+      'मेल खाने वाले लेन-देन के लिए इसके बाद के नियम छोड़ दिए जाते हैं।';
+
+  @override
+  String get autoSourcesTitle => 'इन स्रोतों के लेन-देन पर चलाएँ';
+
+  @override
+  String get autoSourcesRequired => 'कम से कम एक स्रोत चुनें।';
+
+  @override
+  String get autoRunOnEdit => 'लेन-देन संपादित करने पर भी चलाएँ';
+
+  @override
+  String get autoOverwriteManual => 'मेरे हाथ से तय किए मान बदलें';
+
+  @override
+  String get autoOverwriteManualHelp =>
+      'बंद: आपकी खुद चुनी श्रेणी, व्यापारी या लिफ़ाफ़ा कभी नहीं बदला जाता।';
+
+  @override
+  String get autoApplySavedHint =>
+      'इस नियम का सहेजा गया संस्करण लागू होता है। पहले अपने बदलाव सहेजें।';
+
+  @override
+  String get autoApplyTitle => 'पिछले लेन-देन पर लागू करें';
+
+  @override
+  String get autoApplyIntro =>
+      'तारीख सीमा चुनें और ठीक-ठीक देखें कि क्या बदलेगा। आपकी पुष्टि तक कुछ नहीं बदलता, और बाद में आप पूरा रन पूर्ववत कर सकते हैं।';
+
+  @override
+  String get autoApplyFrom => 'से';
+
+  @override
+  String get autoApplyTo => 'तक';
+
+  @override
+  String get autoApplyPreview => 'इस अवधि का पूर्वावलोकन';
+
+  @override
+  String get autoApplyPreviewStale =>
+      'अवधि या नियम बदल गया। लागू करने के लिए फिर से पूर्वावलोकन करें।';
+
+  @override
+  String autoApplyStart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेन-देन पर लागू करें',
+      one: '1 लेन-देन पर लागू करें',
+      zero: 'लागू करें (कुछ नहीं बदलेगा)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoApplyStarting => 'शुरू हो रहा है…';
+
+  @override
+  String autoApplyConfirmTitle(String name) {
+    return '$name लागू करें?';
+  }
+
+  @override
+  String autoApplyConfirmBody(int changed, int matched, String range) {
+    return 'यह $range के $matched मेल खाने वाले लेन-देन में से $changed को ठीक पूर्वावलोकन के अनुसार बदलेगा। बाद में आप पूरा रन पूर्ववत कर सकते हैं।';
+  }
+
+  @override
+  String get autoApplyConfirm => 'लागू करें';
+
+  @override
+  String get autoRunTitle => 'पिछले पर लागू';
+
+  @override
+  String autoRunRange(String range) {
+    return 'अवधि: $range';
+  }
+
+  @override
+  String get autoRunProgressLabel => 'प्रगति';
+
+  @override
+  String autoRunProgress(int processed, int total) {
+    return '$total में से $processed जाँचे';
+  }
+
+  @override
+  String get autoRunWorkingHint =>
+      'आप यह स्क्रीन छोड़ सकते हैं; पूरा होने पर हम आपको सूचित करेंगे।';
+
+  @override
+  String get autoRunCancel => 'रन रद्द करें';
+
+  @override
+  String get autoRunCancelTitle => 'यह रन रद्द करें?';
+
+  @override
+  String get autoRunCancelBody =>
+      'पहले बदले गए लेन-देन बदले ही रहेंगे; बाद में आप उन्हें पूर्ववत कर सकते हैं।';
+
+  @override
+  String get autoRunSummary => 'सारांश';
+
+  @override
+  String get autoRunChecked => 'जाँचे गए';
+
+  @override
+  String get autoRunMatched => 'मेल खाए';
+
+  @override
+  String get autoRunChanged => 'बदले गए';
+
+  @override
+  String get autoRunStarted => 'शुरू हुआ';
+
+  @override
+  String get autoRunFinished => 'पूरा हुआ';
+
+  @override
+  String get autoRunFailedBody =>
+      'किसी समस्या के कारण रन रुक गया। अब तक के बदलाव पूर्ववत किए जा सकते हैं।';
+
+  @override
+  String autoRunCancelledBody(int processed, int total) {
+    return '$total में से $processed जाँचने के बाद रद्द किया गया।';
+  }
+
+  @override
+  String get autoRunNothingChanged => 'कुछ भी बदलने की ज़रूरत नहीं थी।';
+
+  @override
+  String get autoRunUndo => 'यह रन पूर्ववत करें';
+
+  @override
+  String get autoRunUndoTitle => 'यह रन पूर्ववत करें?';
+
+  @override
+  String autoRunUndoBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बदलाव पहले जैसे हो जाएँगे।',
+      one: '1 बदलाव पहले जैसा हो जाएगा।',
+    );
+    return '$_temp0 उसके बाद हाथ से किए गए आपके बदलाव वैसे ही रहेंगे।';
+  }
+
+  @override
+  String get autoRunUndoHint => 'रन के बाद हाथ से बदले गए फ़ील्ड रखे जाते हैं।';
+
+  @override
+  String get autoUndoProgressLabel => 'पूर्ववत प्रगति';
+
+  @override
+  String autoUndoProgress(int done, int total) {
+    return '$total में से $done पूरे';
+  }
+
+  @override
+  String autoUndoDone(int undone, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      undone,
+      locale: localeName,
+      other: '$undone बदलाव',
+      one: '1 बदलाव',
+    );
+    return 'पूर्ववत: $_temp0। रखे गए: $skipped जिन्हें आपने बाद में बदला।';
+  }
+
+  @override
+  String get autoUndoFailedBody =>
+      'किसी समस्या के कारण पूर्ववत रुक गया। आप फिर से कोशिश कर सकते हैं।';
+
+  @override
+  String get autoOpenRule => 'नियम खोलें';
+
+  @override
+  String get autoSuggestionsIntro =>
+      'किसी नियम ने इन लेन-देन को समूह में जोड़ने का प्रस्ताव दिया। आपकी पुष्टि तक कुछ भी साझा नहीं होता।';
+
+  @override
+  String get autoSuggestionsEmpty => 'कोई प्रस्ताव प्रतीक्षा में नहीं';
+
+  @override
+  String get autoSuggestionsEmptyBody =>
+      'जब कोई नियम किसी लेन-देन को समूह में जोड़ने का प्रस्ताव देता है, तो वह यहाँ प्रतीक्षा करता है। आपकी पुष्टि तक कुछ भी साझा नहीं होता।';
+
+  @override
+  String autoSuggestionGroup(String group) {
+    return '$group में जोड़ें';
+  }
+
+  @override
+  String autoSuggestionSplit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सदस्यों में बराबर बँटवारा',
+      one: 'बराबर बँटवारा (1 सदस्य)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoSuggestionByRule(String name) {
+    return 'नियम $name द्वारा प्रस्तावित';
+  }
+
+  @override
+  String autoConvertedNote(String currency) {
+    return 'दूसरी मुद्रा में: उसकी तारीख की Montra दर पर $currency में बदला गया।';
+  }
+
+  @override
+  String get autoConfirm => 'पुष्टि करें';
+
+  @override
+  String get autoDismiss => 'खारिज करें';
+
+  @override
+  String autoConfirmTitle(String group) {
+    return '$group के साथ साझा करें?';
+  }
+
+  @override
+  String autoConfirmBody(
+    String what,
+    String amount,
+    String date,
+    String group,
+    int count,
+  ) {
+    return '$date का $what, $amount $group में जोड़ा जाएगा और $count सदस्यों में बराबर बाँटा जाएगा। वे इसे देखेंगे।';
+  }
+
+  @override
+  String get autoConfirmShare => 'समूह में जोड़ें';
+
+  @override
+  String autoConfirmed(String group) {
+    return '$group में जोड़ा गया';
+  }
+
+  @override
+  String get autoDismissed => 'प्रस्ताव खारिज किया गया';
+
+  @override
+  String get autoHistoryTitle => 'ऑटोमेशन';
+
+  @override
+  String autoHistoryByRule(String name) {
+    return 'नियम $name द्वारा बदला गया';
+  }
+
+  @override
+  String autoHistoryByDeletedRule(String name) {
+    return 'नियम $name द्वारा बदला गया (हटाया गया)';
+  }
+
+  @override
+  String autoHistoryWhen(String trigger, String when) {
+    return '$trigger · $when';
+  }
+
+  @override
+  String get autoHistoryChangeUndone => 'पूर्ववत किया गया';
+
+  @override
+  String autoHistoryChangeKept(String reason) {
+    return 'रखा गया: $reason';
+  }
+
+  @override
+  String autoHistoryProposal(String group, String status) {
+    return '$group के लिए प्रस्तावित ($status)';
+  }
+
+  @override
+  String get autoHistoryNotified => 'आपको सूचित किया गया';
+
+  @override
+  String get autoHistoryStopped => 'बाद के नियम छोड़ दिए गए';
+
+  @override
+  String get autoHistoryUndo => 'पूर्ववत करें';
+
+  @override
+  String get autoHistoryUndoAll => 'सब पूर्ववत करें';
+
+  @override
+  String autoHistoryUndoTitle(String name) {
+    return '$name के बदलाव पूर्ववत करें?';
+  }
+
+  @override
+  String get autoHistoryUndoAllTitle => 'सभी ऑटोमेशन बदलाव पूर्ववत करें?';
+
+  @override
+  String get autoHistoryUndoBody =>
+      'फ़ील्ड पहले जैसे हो जाएँगे। उसके बाद हाथ से किए गए बदलाव रखे जाएँगे, और लंबित समूह प्रस्ताव वापस ले लिए जाएँगे।';
+
+  @override
+  String autoHistoryUndone(int undone, int skipped) {
+    return 'पूर्ववत: $undone। रखे गए: $skipped।';
+  }
+
+  @override
+  String get notifCategoryAutomation => 'ऑटोमेशन नियम';
+
+  @override
+  String get limitsAutomationRulesLabel => 'ऑटोमेशन नियम';
+
+  @override
+  String get limitsAutomationApplyLabel => 'पिछले-लेन-देन रन में लेन-देन';
+
+  @override
+  String get profileAutomationSubtitle => 'जब लेन-देन ऐसा दिखे, तो यह करें';
+
+  @override
+  String get widgetLoans => 'लोन';
+
+  @override
+  String get widgetLoansHelp =>
+      'हर मुद्रा में लोन का बकाया, अगली EMI और कर्ज़-मुक्त होने की तारीख';
+
+  @override
+  String get calendarKindEmiDue => 'EMI देय';
+
+  @override
+  String get searchSectionLoans => 'लोन';
+
+  @override
+  String get notifCategoryLoans => 'लोन और EMI';
+
+  @override
+  String get homePlanLoans => 'लोन';
+
+  @override
+  String get loansTitle => 'लोन';
+
+  @override
+  String get loansAdd => 'लोन जोड़ें';
+
+  @override
+  String get loansAddFirst => 'अपना पहला लोन जोड़ें';
+
+  @override
+  String get loansAddTitle => 'लोन जोड़ें';
+
+  @override
+  String get loansEditTitle => 'लोन की शर्तें बदलें';
+
+  @override
+  String get loansDetailTitle => 'लोन';
+
+  @override
+  String get loansLoading => 'आपके लोन लोड हो रहे हैं';
+
+  @override
+  String get loansLoadingOne => 'लोन लोड हो रहा है';
+
+  @override
+  String get loansFilterLabel => 'लोन दिखाएँ';
+
+  @override
+  String get loansFilterActive => 'चालू';
+
+  @override
+  String get loansFilterClosed => 'बंद';
+
+  @override
+  String get loansFilterArchived => 'संग्रहीत';
+
+  @override
+  String get loansFilterAll => 'सभी';
+
+  @override
+  String get loansEmptyTitle => 'अभी कोई लोन नहीं';
+
+  @override
+  String get loansEmptyBody =>
+      'होम, कार, शिक्षा या कोई भी लोन जोड़ें और उसका पूरा EMI शेड्यूल, हर EMI में ब्याज और कर्ज़-मुक्त होने की तारीख देखें।';
+
+  @override
+  String get loansEmptyClosedTitle => 'कोई बंद लोन नहीं';
+
+  @override
+  String get loansEmptyClosedBody =>
+      'जो लोन आप चुका देते हैं या फ़ोरक्लोज़ करते हैं, वे यहाँ दिखते हैं।';
+
+  @override
+  String get loansEmptyArchivedTitle => 'कोई संग्रहीत लोन नहीं';
+
+  @override
+  String get loansEmptyArchivedBody =>
+      'संग्रहीत लोन रिकॉर्ड के रूप में रखे जाते हैं और यहाँ दिखते हैं।';
+
+  @override
+  String get loansOutstandingLabel => 'शेड्यूल के अनुसार बकाया';
+
+  @override
+  String get loansMonthlyEmiLabel => 'मासिक EMI';
+
+  @override
+  String loansDebtFreeIn(String currency) {
+    return 'शेड्यूल के अनुसार कर्ज़-मुक्त ($currency)';
+  }
+
+  @override
+  String get loansNeverAdded =>
+      'अलग-अलग मुद्राओं की राशियाँ अलग दिखाई जाती हैं, कभी जोड़ी नहीं जातीं।';
+
+  @override
+  String loansOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count EMI बकाया',
+      one: '1 EMI बकाया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansTileOutstanding(String amount) {
+    return 'बकाया: $amount';
+  }
+
+  @override
+  String loansTileEmi(String amount) {
+    return 'EMI: $amount';
+  }
+
+  @override
+  String loansTileNextDue(int number, String date, String amount) {
+    return 'अगली: EMI #$number, $date को, $amount';
+  }
+
+  @override
+  String loansTileDebtFree(String date) {
+    return '$date तक कर्ज़-मुक्त';
+  }
+
+  @override
+  String get loansMethodLender => 'लेंडर का शेड्यूल';
+
+  @override
+  String get loansMethodFormula => 'Montra का फ़ॉर्मूला';
+
+  @override
+  String get loansTypeLabel => 'लोन का प्रकार';
+
+  @override
+  String get loansTypeHome => 'होम लोन';
+
+  @override
+  String get loansTypeCar => 'कार लोन';
+
+  @override
+  String get loansTypeTwoWheeler => 'दोपहिया लोन';
+
+  @override
+  String get loansTypeEducation => 'शिक्षा लोन';
+
+  @override
+  String get loansTypePersonal => 'पर्सनल लोन';
+
+  @override
+  String get loansTypeGold => 'गोल्ड लोन';
+
+  @override
+  String get loansTypeConsumerDurable => 'कंज़्यूमर ड्यूरेबल EMI';
+
+  @override
+  String get loansTypeNoCostEmi => 'नो-कॉस्ट EMI';
+
+  @override
+  String get loansTypeLoanAgainstProperty => 'संपत्ति पर लोन';
+
+  @override
+  String get loansTypeOther => 'अन्य लोन';
+
+  @override
+  String get loansStateActive => 'चालू';
+
+  @override
+  String get loansStatePaused => 'रुका हुआ (मोरेटोरियम)';
+
+  @override
+  String get loansStateClosed => 'बंद';
+
+  @override
+  String get loansStateArchived => 'संग्रहीत';
+
+  @override
+  String get loansStateUnknown => 'अज्ञात';
+
+  @override
+  String get loansClosedForeclosed => 'बंद: फ़ोरक्लोज़ किया गया';
+
+  @override
+  String get loansClosedRepaid => 'बंद: चुका दिया गया';
+
+  @override
+  String get loansClosedTitle => 'यह लोन बंद है';
+
+  @override
+  String get loansNotFoundTitle => 'लोन नहीं मिला';
+
+  @override
+  String get loansNotFoundBody =>
+      'हो सकता है इसे हटा दिया गया हो, या लिंक गलत हो।';
+
+  @override
+  String get loansBackToList => 'लोन पर वापस';
+
+  @override
+  String get loansUseChangeEmi => 'इसकी जगह EMI बदलें';
+
+  @override
+  String get loansStatusUpcoming => 'आने वाली';
+
+  @override
+  String get loansStatusDue => 'जल्द देय';
+
+  @override
+  String get loansStatusPaid => 'चुकाई गई';
+
+  @override
+  String get loansStatusPartiallyPaid => 'आंशिक चुकाई गई';
+
+  @override
+  String get loansStatusOverdue => 'बकाया';
+
+  @override
+  String get loansStatusSkipped => 'छोड़ी गई (मोरेटोरियम)';
+
+  @override
+  String get loansRowFinal => 'आख़िरी किस्त';
+
+  @override
+  String get loansRowMoratoriumCapitalized =>
+      'मोरेटोरियम: ब्याज लोन में जोड़ा गया';
+
+  @override
+  String get loansRowMoratoriumInterestPaid => 'मोरेटोरियम: केवल ब्याज';
+
+  @override
+  String get loansRowForeclosure => 'फ़ोरक्लोज़र';
+
+  @override
+  String get loansEventPrepayment => 'आंशिक पूर्व-भुगतान';
+
+  @override
+  String get loansEventRateChange => 'ब्याज दर में बदलाव';
+
+  @override
+  String get loansEventMoratorium => 'मोरेटोरियम';
+
+  @override
+  String get loansEventForeclosure => 'फ़ोरक्लोज़र';
+
+  @override
+  String get loansEventOther => 'बदलाव';
+
+  @override
+  String get loansModeLabel => 'क्या बदलेगा';
+
+  @override
+  String get loansModeReduceTenure => 'EMI वही रखें, अवधि घटाएँ';
+
+  @override
+  String get loansModeReduceEmi => 'अंतिम तारीख वही रखें, EMI घटाएँ';
+
+  @override
+  String get loansModeKeepEmi => 'EMI वही रखें, अवधि बदलें';
+
+  @override
+  String get loansModeChangeEmi => 'EMI बदलें, अवधि वही रखें';
+
+  @override
+  String get loansModeExtendTenure => 'बाद में EMI वही रखें, अवधि बढ़ाएँ';
+
+  @override
+  String get loansModeKeepEndDate => 'अंतिम तारीख वही रखें, बाद में EMI बढ़ाएँ';
+
+  @override
+  String get loansEventStatusPlanned => 'योजना में';
+
+  @override
+  String get loansEventStatusRecorded => 'दर्ज';
+
+  @override
+  String get loansEventStatusVoided => 'रद्द';
+
+  @override
+  String get loansEventsTitle => 'इस लोन में बदलाव';
+
+  @override
+  String get loansEventsEmpty =>
+      'कोई पूर्व-भुगतान, दर बदलाव, मोरेटोरियम या फ़ोरक्लोज़र दर्ज नहीं है।';
+
+  @override
+  String loansEventFrom(int number) {
+    return 'EMI #$number से';
+  }
+
+  @override
+  String loansEventMonthly(String amount) {
+    return 'हर महीने $amount';
+  }
+
+  @override
+  String get loansEventConfirm => 'मैंने यह भुगतान किया';
+
+  @override
+  String get loansEventConfirmed => 'पूर्व-भुगतान की पुष्टि हो गई।';
+
+  @override
+  String get loansEventVoid => 'रद्द करें';
+
+  @override
+  String get loansEventVoided => 'बदलाव रद्द किया गया। यह इतिहास में रहेगा।';
+
+  @override
+  String get loansVoidTitle => 'यह बदलाव रद्द करें?';
+
+  @override
+  String get loansVoidBody =>
+      'शेड्यूल इसके बिना फिर से गिना जाएगा। बदलाव लोन के इतिहास में रहेगा। फ़ोरक्लोज़र रद्द करने से लोन फिर खुल जाता है।';
+
+  @override
+  String get loansVoidReason => 'कारण';
+
+  @override
+  String loansVoidReasonShown(String reason) {
+    return 'रद्द: $reason';
+  }
+
+  @override
+  String get loansMoratoriumCapitalize => 'ब्याज लोन में जोड़ें';
+
+  @override
+  String get loansMoratoriumPay => 'हर महीने ब्याज चुकाएँ';
+
+  @override
+  String get loansMoratoriumInterest => 'मोरेटोरियम के दौरान ब्याज';
+
+  @override
+  String get loansMoratoriumMonths => 'महीने';
+
+  @override
+  String get loansMoratoriumMonthsInvalid => '1 से 36 महीने लिखें।';
+
+  @override
+  String get loansWarnUnlinkedPast =>
+      'कुछ देय EMI किसी भुगतान से नहीं जुड़ी हैं।';
+
+  @override
+  String get loansWarnAccountDiffers =>
+      'शेड्यूल और खाते का बैलेंस अलग है। नीचे देखें।';
+
+  @override
+  String get loansWarnLenderFormulaDiffers =>
+      'लेंडर की तालिका Montra के फ़ॉर्मूले से अलग है। शेड्यूल हर पंक्ति पर अंतर दिखाता है।';
+
+  @override
+  String get loansWarnLenderPrincipalDiffers =>
+      'लेंडर की तालिका इस लोन से अलग मूलधन चुकाती है।';
+
+  @override
+  String get loansWarnPlannedPassed =>
+      'एक योजनाबद्ध पूर्व-भुगतान की तारीख निकल गई है। अगर आपने किया है तो पुष्टि करें, नहीं तो रद्द करें।';
+
+  @override
+  String get loansWarnLinkedVoided =>
+      'किसी EMI से जुड़ा भुगतान रद्द हो गया। वह EMI अब उससे कवर नहीं है।';
+
+  @override
+  String get loansWarnOther => 'इस लोन में कुछ देखने लायक है।';
+
+  @override
+  String get loansTimelineTitle => 'टाइमलाइन';
+
+  @override
+  String get loansTimelineLoading => 'टाइमलाइन लोड हो रही है';
+
+  @override
+  String get loansTimelineEmpty => 'इस लोन में अभी कुछ नहीं हुआ है।';
+
+  @override
+  String get loansTimelineCreated => 'लोन जोड़ा गया';
+
+  @override
+  String get loansTimelineTermsUpdated => 'विवरण बदले गए';
+
+  @override
+  String get loansTimelineTermsUpdatedSchedule =>
+      'शर्तें बदलीं और शेड्यूल फिर से गिना गया';
+
+  @override
+  String loansTimelineEventRecorded(String kind) {
+    return '$kind दर्ज किया गया';
+  }
+
+  @override
+  String loansTimelineEventPlanned(String kind) {
+    return '$kind की योजना बनी';
+  }
+
+  @override
+  String loansTimelineEventConfirmed(String kind) {
+    return '$kind की पुष्टि हुई';
+  }
+
+  @override
+  String loansTimelineEventVoided(String kind) {
+    return '$kind रद्द किया गया';
+  }
+
+  @override
+  String loansTimelineLinksAdded(String numbers) {
+    return 'EMI $numbers से भुगतान जोड़े गए';
+  }
+
+  @override
+  String get loansTimelineLinksAddedPlain => 'भुगतान जोड़े गए';
+
+  @override
+  String loansTimelineLinkRemoved(String number) {
+    return 'EMI #$number से भुगतान हटाया गया';
+  }
+
+  @override
+  String get loansTimelineLinkRemovedPlain => 'भुगतान हटाया गया';
+
+  @override
+  String loansTimelinePaidThrough(String number) {
+    return 'ट्रैकिंग से पहले #$number तक की EMI चुकाई गई मानी गईं';
+  }
+
+  @override
+  String get loansTimelineLenderReplaced => 'लेंडर की तालिका सहेजी गई';
+
+  @override
+  String get loansTimelineMethodLender => 'लेंडर के शेड्यूल पर बदला गया';
+
+  @override
+  String get loansTimelineMethodFormula => 'Montra के फ़ॉर्मूले पर बदला गया';
+
+  @override
+  String get loansTimelineArchived => 'संग्रहीत किया गया';
+
+  @override
+  String get loansTimelineUnarchived => 'वापस लाया गया';
+
+  @override
+  String get loansTimelineClosedForeclosed => 'फ़ोरक्लोज़र से बंद';
+
+  @override
+  String get loansTimelineClosedRepaid => 'बंद: हर EMI चुकाई गई';
+
+  @override
+  String get loansTimelineReopened => 'फिर खोला गया';
+
+  @override
+  String get loansTimelineOther => 'अपडेट किया गया';
+
+  @override
+  String get loansFigEmi => 'EMI';
+
+  @override
+  String get loansFigTenureFromEmi => 'आपकी EMI से अवधि';
+
+  @override
+  String get loansFigTotalInterest => 'कुल ब्याज';
+
+  @override
+  String get loansFigTotalPaid => 'कुल भुगतान';
+
+  @override
+  String get loansFigOutstanding => 'शेड्यूल के अनुसार बकाया';
+
+  @override
+  String get loansFigEndDate => 'आख़िरी EMI';
+
+  @override
+  String get loansFigRounding => 'राउंडिंग अंतर (आख़िरी EMI)';
+
+  @override
+  String get loansFigFinanced => 'फ़ाइनेंस की गई राशि';
+
+  @override
+  String get loansFigNoCostDiscount => 'शुरुआती छूट';
+
+  @override
+  String get loansFigRealCost => 'असल लागत';
+
+  @override
+  String get loansFigAccountDifference => 'अंतर';
+
+  @override
+  String get loansFigLenderDifference => 'लेंडर बनाम फ़ॉर्मूला ब्याज';
+
+  @override
+  String get loansFigRowInterest => 'एक EMI का ब्याज';
+
+  @override
+  String get loansFigInterestSaved => 'बचा ब्याज';
+
+  @override
+  String get loansFigMonthsSaved => 'कम EMI';
+
+  @override
+  String get loansFigEmiChange => 'EMI में बदलाव';
+
+  @override
+  String get loansFigPlannerBudget => 'मासिक बजट';
+
+  @override
+  String get loansFigPlannerTotalInterest => 'योजना का कुल ब्याज';
+
+  @override
+  String get loansFigDebtFreeDate => 'कर्ज़-मुक्त होने का महीना';
+
+  @override
+  String get loansFigFyInterest => 'साल में चुकाया ब्याज';
+
+  @override
+  String get loansFigFyPrincipal => 'साल में चुकाया मूलधन';
+
+  @override
+  String get loansFigOther => 'आँकड़ा';
+
+  @override
+  String get loansInPrincipal => 'मूलधन';
+
+  @override
+  String get loansInAnnualRate => 'सालाना दर (%)';
+
+  @override
+  String get loansInMonthlyRate => 'मासिक दर';
+
+  @override
+  String get loansInTenure => 'EMI की संख्या';
+
+  @override
+  String get loansInEmi => 'EMI';
+
+  @override
+  String get loansInPrice => 'सामान की कीमत';
+
+  @override
+  String get loansInFinanced => 'फ़ाइनेंस की गई राशि';
+
+  @override
+  String get loansInProcessingFee => 'प्रोसेसिंग फ़ीस';
+
+  @override
+  String get loansInGst => 'GST';
+
+  @override
+  String get loansInInstallments => 'किस्तें';
+
+  @override
+  String get loansInInterestRows => 'हर पंक्ति का ब्याज';
+
+  @override
+  String get loansInInstallmentsSum => 'किस्तों का जोड़';
+
+  @override
+  String get loansInPrepaidSum => 'पूर्व-भुगतानों का जोड़';
+
+  @override
+  String get loansInLastInstallment => 'आख़िरी किस्त';
+
+  @override
+  String get loansInEmiInEffect => 'लागू EMI';
+
+  @override
+  String get loansInLastDue => 'आख़िरी देय तारीख';
+
+  @override
+  String get loansInToday => 'आज';
+
+  @override
+  String get loansInScheduleOutstanding => 'शेड्यूल के अनुसार बकाया';
+
+  @override
+  String get loansInAccountOwed => 'खाते के अनुसार बकाया';
+
+  @override
+  String get loansInLenderInterest => 'लेंडर का कुल ब्याज';
+
+  @override
+  String get loansInFormulaInterest => 'Montra के फ़ॉर्मूले का ब्याज';
+
+  @override
+  String get loansInBeforeInterest => 'पहले का ब्याज';
+
+  @override
+  String get loansInAfterInterest => 'बाद का ब्याज';
+
+  @override
+  String get loansInBeforeInstallments => 'पहले की EMI संख्या';
+
+  @override
+  String get loansInAfterInstallments => 'बाद की EMI संख्या';
+
+  @override
+  String get loansInBeforeEmi => 'पहले की EMI';
+
+  @override
+  String get loansInAfterEmi => 'बाद की EMI';
+
+  @override
+  String get loansInMinimums => 'न्यूनतम भुगतान';
+
+  @override
+  String get loansInExtra => 'हर महीने अतिरिक्त';
+
+  @override
+  String get loansInMonths => 'महीने';
+
+  @override
+  String get loansInMonthlyInterestRows => 'हर महीने का ब्याज';
+
+  @override
+  String get loansInFrom => 'से';
+
+  @override
+  String get loansInTo => 'तक';
+
+  @override
+  String get loansInOpening => 'शुरुआती बकाया';
+
+  @override
+  String get loansInOther => 'इनपुट';
+
+  @override
+  String get loansRoundUp => 'मुद्रा की सबसे छोटी इकाई तक ऊपर राउंड किया गया';
+
+  @override
+  String get loansRoundHalfAway =>
+      'सबसे नज़दीकी छोटी इकाई तक राउंड किया गया (आधा शून्य से दूर)';
+
+  @override
+  String get loansRoundDownRemainderLast =>
+      'नीचे राउंड किया गया; बचा हिस्सा आख़िरी किस्त में';
+
+  @override
+  String get loansRoundNone => 'कोई राउंडिंग नहीं';
+
+  @override
+  String get loansRoundOther => 'सर्वर के नियम से राउंड किया गया';
+
+  @override
+  String get loansEstimateBadge => 'अनुमान';
+
+  @override
+  String loansEstimateBecause(String assumption) {
+    return 'यह अनुमान है: $assumption';
+  }
+
+  @override
+  String get loansEstimateLenderBalance =>
+      'लेंडर की तालिका के बकाये पर Montra का फ़ॉर्मूला लगाया गया है, इसलिए लेंडर के अपने आँकड़े अलग हो सकते हैं।';
+
+  @override
+  String get loansEstimatePlanner =>
+      'यह योजना के साथ दी गई मान्यताओं पर आधारित है।';
+
+  @override
+  String get loansEstimateOther => 'यह एक मान्यता पर आधारित है।';
+
+  @override
+  String get loansExplainShow => 'दिखाएँ कि यह कैसे गिना गया';
+
+  @override
+  String get loansExplainHide => 'गणना छिपाएँ';
+
+  @override
+  String get loansExplainFormula => 'फ़ॉर्मूला';
+
+  @override
+  String get loansExplainInputs => 'इनपुट';
+
+  @override
+  String loansExplainInputLine(String label, String symbol, String value) {
+    return '$label ($symbol) = $value';
+  }
+
+  @override
+  String get loansExplainExact => 'राउंडिंग से पहले सटीक मान';
+
+  @override
+  String get loansExplainResult => 'दिखाया गया मान';
+
+  @override
+  String get loansExplainRounding => 'राउंडिंग';
+
+  @override
+  String get loansStrategyAvalanche => 'एवलांच';
+
+  @override
+  String get loansStrategySnowball => 'स्नोबॉल';
+
+  @override
+  String get loansStrategyCustom => 'आपका क्रम';
+
+  @override
+  String get loansStrategyMinimum => 'केवल न्यूनतम';
+
+  @override
+  String get loansStrategyAvalancheHelp =>
+      'अतिरिक्त पैसा पहले सबसे ऊँची दर वाले कर्ज़ में।';
+
+  @override
+  String get loansStrategySnowballHelp =>
+      'अतिरिक्त पैसा पहले सबसे छोटे बकाये में।';
+
+  @override
+  String get loansStrategyCustomHelp => 'अतिरिक्त पैसा आपके तय क्रम में।';
+
+  @override
+  String get loansStrategyMinimumHelp => 'तुलना के लिए केवल न्यूनतम भुगतान।';
+
+  @override
+  String get loansAssumeRatesFixed => 'दरें आज जैसी ही रहती हैं।';
+
+  @override
+  String get loansAssumeLoanMinimum =>
+      'लोन का न्यूनतम भुगतान उसकी मौजूदा EMI है।';
+
+  @override
+  String get loansAssumeCardMinimum =>
+      'कार्ड का न्यूनतम भुगतान आपके लिखे नियम से।';
+
+  @override
+  String get loansAssumeMoratoriums => 'मोरेटोरियम को नहीं गिना गया।';
+
+  @override
+  String get loansAssumeMonthlyInterest =>
+      'ब्याज हर महीने शुरुआती बकाये पर लगता है।';
+
+  @override
+  String get loansAssumeOther => 'एक और मान्यता लागू है।';
+
+  @override
+  String get loansExcludedOtherCurrency =>
+      'दूसरी मुद्रा (एक बार में एक मुद्रा की योजना)';
+
+  @override
+  String get loansExcludedCardTerms => 'कार्ड का APR और न्यूनतम देय नहीं लिखा';
+
+  @override
+  String get loansExcludedByYou => 'आपने बाहर रखा';
+
+  @override
+  String get loansExcludedNothingOwed => 'कुछ बकाया नहीं';
+
+  @override
+  String get loansExcludedOther => 'शामिल नहीं';
+
+  @override
+  String get loansCsvColumns => 'कॉलम पहचाने नहीं गए';
+
+  @override
+  String get loansCsvNumber =>
+      'किस्त संख्या पढ़ी नहीं जा सकी या क्रम में नहीं है';
+
+  @override
+  String get loansCsvDate => 'तारीख पढ़ी नहीं जा सकी';
+
+  @override
+  String get loansCsvAmount => 'राशि पढ़ी नहीं जा सकी';
+
+  @override
+  String get loansCsvSum => 'किस्त ब्याज + मूलधन के बराबर नहीं है';
+
+  @override
+  String get loansCsvOther => 'पंक्ति पढ़ी नहीं जा सकी';
+
+  @override
+  String get loansReasonSameAccount => 'इस लोन के खाते में भुगतान';
+
+  @override
+  String get loansReasonSamePayee => 'पाने वाले या विवरण में लेंडर का नाम';
+
+  @override
+  String get loansReasonOther => 'EMI से मेल खाता है';
+
+  @override
+  String get loansErrEmiBelowInterest =>
+      'यह EMI रखने से लोन कभी नहीं चुकेगा: यह महीने का ब्याज भी नहीं भरती। इसकी जगह EMI बदलना चुनें।';
+
+  @override
+  String get loansErrTenureLimit =>
+      'इस EMI पर लोन 600 किस्तों से आगे चला जाएगा। इसकी जगह EMI बदलना चुनें।';
+
+  @override
+  String get loansErrPrepaymentExceedsBalance =>
+      'इससे पूरा बचा लोन चुक जाता है। इसकी जगह फ़ोरक्लोज़र दर्ज करें।';
+
+  @override
+  String get loansErrEventAfterEnd => 'तब तक लोन पहले ही चुक चुका होगा।';
+
+  @override
+  String loansErrEventAfterEndAt(String number) {
+    return 'तब तक लोन पहले ही चुक चुका होगा (आख़िरी EMI #$number है)।';
+  }
+
+  @override
+  String get loansErrBeforeFirst =>
+      'यह पहली EMI से पहले है। इसकी जगह लोन की राशि या तारीखें बदलें।';
+
+  @override
+  String get loansErrMoratoriumPastEnd =>
+      'अंतिम तारीख रखने से इस मोरेटोरियम के बाद कोई EMI नहीं बचती। इसकी जगह अवधि बढ़ाना चुनें।';
+
+  @override
+  String get loansErrEventsOverlap =>
+      'यह लोन के किसी दूसरे बदलाव से टकराता है।';
+
+  @override
+  String get loansErrBalanceTooLarge =>
+      'बकाया इतना बढ़ जाएगा कि Montra दर्ज नहीं कर सकता।';
+
+  @override
+  String get loansErrLenderRow =>
+      'लेंडर की तालिका की एक पंक्ति सही नहीं बैठती: किस्त = ब्याज + मूलधन, संख्याएँ क्रम में और तारीखें बढ़ती हुई।';
+
+  @override
+  String loansErrLenderRowAt(String number) {
+    return 'लेंडर की तालिका की पंक्ति #$number सही नहीं बैठती: किस्त = ब्याज + मूलधन, संख्याएँ क्रम में और तारीखें बढ़ती हुई।';
+  }
+
+  @override
+  String get loansErrEventNotSupported =>
+      'यह बदलाव इस लोन पर दर्ज नहीं हो सकता: लेंडर के शेड्यूल पर केवल दर्ज पूर्व-भुगतान और फ़ोरक्लोज़र, और नो-कॉस्ट EMI पर केवल फ़ोरक्लोज़र।';
+
+  @override
+  String get loansErrClosed =>
+      'यह लोन बंद है। बदलने के लिए इसका फ़ोरक्लोज़र रद्द करें या कोई भुगतान वापस जोड़ें।';
+
+  @override
+  String get loansErrArchived =>
+      'यह लोन संग्रहीत है। बदलने के लिए इसे वापस लाएँ; इसका इतिहास रखा गया है।';
+
+  @override
+  String get loansErrAccountNotLiability =>
+      'लोन या क्रेडिट कार्ड खाता चुनें: लोन किसी देनदारी खाते से जुड़ता है।';
+
+  @override
+  String get loansErrCurrencyMismatch =>
+      'लोन अपने खाते की मुद्रा रखता है। उसी मुद्रा का खाता चुनें।';
+
+  @override
+  String loansErrCurrencyMismatchIs(String currency) {
+    return 'लोन अपने खाते की मुद्रा ($currency) रखता है। उसी मुद्रा का खाता चुनें।';
+  }
+
+  @override
+  String get loansErrLinkedInstallmentsRemoved =>
+      'इस बदलाव से वे EMI हट जाएँगी जिनसे भुगतान जुड़े हैं। पहले उन्हें हटाएँ।';
+
+  @override
+  String get loansErrInstallmentNotPayable =>
+      'यह EMI भुगतान नहीं माँगती (छोड़ा गया महीना या शेड्यूल में नहीं)।';
+
+  @override
+  String loansErrInstallmentNotPayableAt(String number) {
+    return 'EMI #$number भुगतान नहीं माँगती (छोड़ा गया महीना या शेड्यूल में नहीं)।';
+  }
+
+  @override
+  String get loansErrLinkExceedsTransaction =>
+      'इस भुगतान में जितना बचा है उससे ज़्यादा लगाया जाएगा।';
+
+  @override
+  String get loansErrTransactionNotPosted =>
+      'पोस्ट किया हुआ भुगतान चुनें (रद्द या हटाया हुआ नहीं)।';
+
+  @override
+  String get loansErrTransactionCurrency => 'लोन की मुद्रा में भुगतान चुनें।';
+
+  @override
+  String get loansErrTransactionAdjustment => 'बैलेंस समायोजन भुगतान नहीं है।';
+
+  @override
+  String get loansErrEventNotPlanned =>
+      'केवल वह योजनाबद्ध एक-बार का पूर्व-भुगतान पुष्टि हो सकता है जिसकी तारीख आ गई हो।';
+
+  @override
+  String get loansErrEventAlreadyVoided => 'यह बदलाव पहले ही रद्द हो चुका है।';
+
+  @override
+  String get loansErrInstallmentCovered =>
+      'यह EMI पहले ही पूरी चुकाई जा चुकी है।';
+
+  @override
+  String loansErrInstallmentCoveredAt(String number) {
+    return 'EMI #$number पहले ही पूरी चुकाई जा चुकी है।';
+  }
+
+  @override
+  String get loansErrLinkExists => 'यह भुगतान पहले ही इस EMI से जुड़ा है।';
+
+  @override
+  String loansErrLimit(String limit) {
+    return 'आप $limit चालू लोन तक ट्रैक कर सकते हैं। जिसकी ज़रूरत नहीं, उसे संग्रहीत करें।';
+  }
+
+  @override
+  String get loansErrMaskedOnly =>
+      'लोन संदर्भ के केवल आख़िरी 4 अक्षर या अंक रखें, पूरा नंबर कभी नहीं।';
+
+  @override
+  String get loansErrContainsSecret =>
+      'टेक्स्ट से कार्ड, खाता या लोन नंबर हटाएँ। Montra इन्हें सहेजता नहीं।';
+
+  @override
+  String get loansLenderLabel => 'लेंडर';
+
+  @override
+  String get loansLenderHelp =>
+      'जिस नाम से आप इसे जानते हैं, जैसे \"HDFC होम लोन\"।';
+
+  @override
+  String get loansRefLabel => 'संदर्भ (आख़िरी 4)';
+
+  @override
+  String get loansRefHelp =>
+      'लोन नंबर के केवल आख़िरी 4 अक्षर या अंक। पूरा नंबर कभी नहीं।';
+
+  @override
+  String loansRefShown(String ref) {
+    return 'संदर्भ …$ref';
+  }
+
+  @override
+  String get loansAccountLabel => 'देनदारी खाता';
+
+  @override
+  String get loansAccountPlaceholder => 'लोन या कार्ड खाता चुनें';
+
+  @override
+  String get loansAccountHelp =>
+      'लोन इस खाते से जुड़ता है और इसकी मुद्रा लेता है। लोन की वजह से इसका बैलेंस कभी नहीं बदलता।';
+
+  @override
+  String get loansAccountRequired => 'वह खाता चुनें जिससे यह लोन जुड़ा है।';
+
+  @override
+  String get loansAccountPickerTitle => 'लोन या कार्ड खाता';
+
+  @override
+  String get loansAccountPickerEmpty =>
+      'अभी कोई लोन या क्रेडिट कार्ड खाता नहीं। इस लोन के लिए एक बनाएँ।';
+
+  @override
+  String get loansCreateAccount => 'लोन खाता बनाएँ';
+
+  @override
+  String get loansCreateAccountTitle => 'नया लोन खाता';
+
+  @override
+  String get loansCreateAccountBody =>
+      'लोन खाते में आपका बकाया रहता है। आज का बकाया लिखें; यह ऋण होने के कारण नेगेटिव बैलेंस के रूप में सहेजा जाता है।';
+
+  @override
+  String get loansCreateAccountName => 'खाते का नाम';
+
+  @override
+  String get loansCreateAccountOwed => 'आज का बकाया';
+
+  @override
+  String get loansCreateAccountOwedHelp => 'जैसा लेंडर के स्टेटमेंट में है।';
+
+  @override
+  String get loansCreateAccountSave => 'खाता बनाएँ';
+
+  @override
+  String get loansPreviewCurrencyLabel => 'पूर्वावलोकन की मुद्रा';
+
+  @override
+  String get loansPreviewCurrencyHelp =>
+      'जब तक आप खाता नहीं चुनते। लोन अपने खाते की मुद्रा लेता है।';
+
+  @override
+  String get loansPrincipalLabel => 'उधार ली गई राशि';
+
+  @override
+  String get loansPriceLabel => 'सामान की कीमत';
+
+  @override
+  String get loansRateLabel => 'सालाना ब्याज दर';
+
+  @override
+  String get loansRateHelp => 'स्वीकृति पत्र के अनुसार, जैसे 8.5। 0 भी चलेगा।';
+
+  @override
+  String get loansRateInvalid => '0 से 100 तक दर लिखें, अधिकतम 4 दशमलव।';
+
+  @override
+  String get loansStartLabel => 'वितरण की तारीख';
+
+  @override
+  String get loansStartHelp => 'जब लेंडर ने लोन की राशि दी।';
+
+  @override
+  String get loansEmiDayLabel => 'महीने में EMI का दिन';
+
+  @override
+  String get loansEmiDayHelp => '1 से 31। छोटे महीनों में महीने का आख़िरी दिन।';
+
+  @override
+  String get loansEmiDayInvalid => '1 से 31 तक दिन लिखें।';
+
+  @override
+  String get loansFirstDueLabel => 'पहली EMI की तारीख';
+
+  @override
+  String get loansFirstDueDefault => 'अगले महीने का EMI दिन';
+
+  @override
+  String get loansTermByLabel => 'शेड्यूल किससे निकालें';
+
+  @override
+  String get loansTermByTenure => 'अवधि';
+
+  @override
+  String get loansTermByEmi => 'EMI';
+
+  @override
+  String get loansTenureFieldLabel => 'अवधि (EMI की संख्या)';
+
+  @override
+  String get loansTenureHelp => 'जैसे 20 साल के लिए 240।';
+
+  @override
+  String get loansTenureInvalid => '1 से 600 EMI लिखें।';
+
+  @override
+  String get loansTenureLabel => 'अवधि';
+
+  @override
+  String get loansEmiFieldLabel => 'आपकी EMI';
+
+  @override
+  String get loansEmiFieldHelp =>
+      'जैसी आपका लेंडर लेता है। अवधि इसी से निकलती है।';
+
+  @override
+  String get loansFeeLabel => 'प्रोसेसिंग फ़ीस';
+
+  @override
+  String get loansFeeHelp => 'एक बार चुकाई; शेड्यूल का हिस्सा नहीं।';
+
+  @override
+  String get loansGstLabel => 'ब्याज पर GST';
+
+  @override
+  String get loansGstHelp => 'अपने कार्ड स्टेटमेंट से: दर लेंडर पर निर्भर है।';
+
+  @override
+  String get loansPaidThroughLabel => 'पहले से चुकाई गई EMI';
+
+  @override
+  String loansPaidThroughHelp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count EMI पहले से देय हैं। यहाँ ट्रैक करने से पहले आपने कितनी चुकाईं?',
+      one: '1 EMI पहले से देय है। यहाँ ट्रैक करने से पहले आपने कितनी चुकाईं?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansPaidThroughHelpPlain =>
+      'इस संख्या तक की EMI ट्रैकिंग से पहले चुकाई गई दिखती हैं।';
+
+  @override
+  String get loansPaidThroughInvalid => '0 से 600 तक संख्या लिखें।';
+
+  @override
+  String loansPaidThroughAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'मैंने सभी $count चुका दीं',
+      one: 'मैंने चुका दी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansNotesLabel => 'नोट';
+
+  @override
+  String get loansNotesHelp => 'निजी। कार्ड, खाता या लोन नंबर न लिखें।';
+
+  @override
+  String get loansNeverChangesBalance =>
+      'Montra लोन की वजह से कभी पैसे नहीं भेजता और न आपके खाते का बैलेंस बदलता है: लोन आपके रिकॉर्ड के साथ एक योजना है।';
+
+  @override
+  String get loansSave => 'लोन सहेजें';
+
+  @override
+  String get loansCreated => 'लोन जोड़ा गया।';
+
+  @override
+  String get loansSaved => 'लोन सहेजा गया।';
+
+  @override
+  String get loansEditArchivedTitle => 'यह लोन संग्रहीत है';
+
+  @override
+  String get loansPreviewTitle => 'शेड्यूल पूर्वावलोकन';
+
+  @override
+  String get loansPreviewNote =>
+      'आपके लिखते ही अपडेट होता है। लोन सहेजें दबाने तक कुछ सहेजा नहीं जाता।';
+
+  @override
+  String get loansPreviewEditNote =>
+      'इन शर्तों से बनने वाला शेड्यूल, दर्ज बदलाव लगाने से पहले। सहेजें दबाने तक कुछ सहेजा नहीं जाता।';
+
+  @override
+  String get loansPreviewLoading => 'शेड्यूल निकाला जा रहा है';
+
+  @override
+  String get loansPreviewEmpty =>
+      'शेड्यूल देखने के लिए राशि, दर, वितरण तारीख, EMI दिन और अवधि (या EMI) भरें।';
+
+  @override
+  String get loansFirstEmiLabel => 'पहली EMI';
+
+  @override
+  String loansMonthsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count महीने',
+      one: '1 महीना',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansPastDueNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count EMI पहले से देय हैं। बताएँ कि कितनी चुकाईं (\"पहले से चुकाई गई EMI\"), या सहेजने के बाद उन्हें भुगतानों से मिलाएँ।',
+      one: '1 EMI पहले से देय है। अगर चुका दी है तो बताएँ (\"पहले से चुकाई गई EMI\"), या सहेजने के बाद उसे भुगतान से मिलाएँ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansShowRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'सभी $count पंक्तियाँ दिखाएँ',
+      one: '1 पंक्ति दिखाएँ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansHideRows => 'पंक्तियाँ छिपाएँ';
+
+  @override
+  String loansShowAllRows(int count) {
+    return 'सभी $count पंक्तियाँ दिखाएँ';
+  }
+
+  @override
+  String get loansNoCostTitle => 'नो-कॉस्ट EMI: असल लागत';
+
+  @override
+  String get loansNoCostPrice => 'सामान की कीमत (EMI का जोड़)';
+
+  @override
+  String loansRowTitle(int number, String date) {
+    return 'EMI #$number · $date';
+  }
+
+  @override
+  String loansRowDue(String amount) {
+    return 'देय $amount';
+  }
+
+  @override
+  String loansRowPrincipal(String amount) {
+    return 'मूलधन $amount';
+  }
+
+  @override
+  String loansRowClosing(String amount) {
+    return 'बाद में बकाया $amount';
+  }
+
+  @override
+  String loansRowPrepaid(String amount) {
+    return 'पूर्व-भुगतान $amount';
+  }
+
+  @override
+  String loansRowCapitalized(String amount) {
+    return 'जोड़ा गया ब्याज $amount';
+  }
+
+  @override
+  String loansRowCharge(String amount) {
+    return 'शुल्क $amount';
+  }
+
+  @override
+  String get loansRowInterest => 'ब्याज';
+
+  @override
+  String loansRowInterestShort(String amount) {
+    return 'ब्याज $amount';
+  }
+
+  @override
+  String get loansMoreActions => 'और विकल्प';
+
+  @override
+  String get loansEditTerms => 'शर्तें बदलें';
+
+  @override
+  String get loansLenderPaste => 'लेंडर का शेड्यूल इस्तेमाल करें';
+
+  @override
+  String get loansUseFormula => 'Montra का फ़ॉर्मूला इस्तेमाल करें';
+
+  @override
+  String get loansUseFormulaTitle => 'Montra के फ़ॉर्मूले पर वापस जाएँ?';
+
+  @override
+  String get loansUseFormulaBody =>
+      'शेड्यूल लोन की शर्तों और बदलावों से फिर गिना जाएगा। लेंडर की तालिकाएँ रखी जाएँगी।';
+
+  @override
+  String get loansFormulaUsed => 'अब Montra का फ़ॉर्मूला इस्तेमाल हो रहा है।';
+
+  @override
+  String get loansArchive => 'संग्रहीत करें';
+
+  @override
+  String get loansArchiveTitle => 'यह लोन संग्रहीत करें?';
+
+  @override
+  String get loansArchiveBody =>
+      'यह रिकॉर्ड के रूप में रहेगा, पर सूचियों, प्लानर और रिमाइंडर से हट जाएगा। आप इसे वापस ला सकते हैं।';
+
+  @override
+  String get loansArchived => 'लोन संग्रहीत किया गया।';
+
+  @override
+  String get loansUnarchive => 'वापस लाएँ';
+
+  @override
+  String get loansUnarchived => 'लोन वापस लाया गया।';
+
+  @override
+  String get loansArchivedNotice =>
+      'यह लोन संग्रहीत है: रिकॉर्ड के रूप में रखा गया, सूचियों, प्लानर और रिमाइंडर से बाहर।';
+
+  @override
+  String get loansSummaryTitle => 'सारांश';
+
+  @override
+  String get loansEmiInEffect => 'अभी की EMI';
+
+  @override
+  String get loansRateInEffect => 'अभी की दर';
+
+  @override
+  String get loansNextDueLabel => 'अगली EMI';
+
+  @override
+  String loansNextDueValue(int number, String date, String amount) {
+    return '#$number, $date को, $amount';
+  }
+
+  @override
+  String get loansInstallmentsLabel => 'चुकाई गई EMI';
+
+  @override
+  String loansInstallmentsValue(int paid, int total) {
+    return '$total में से $paid';
+  }
+
+  @override
+  String get loansDebtFreeLabel => 'शेड्यूल के अनुसार कर्ज़-मुक्त';
+
+  @override
+  String get loansPrepaidLabel => 'पूर्व-भुगतान (योजनाबद्ध सहित)';
+
+  @override
+  String get loansCapitalizedLabel => 'जोड़ा गया मोरेटोरियम ब्याज';
+
+  @override
+  String get loansChargesLabel => 'फ़ोरक्लोज़र शुल्क';
+
+  @override
+  String get loansSeeSchedule => 'शेड्यूल देखें';
+
+  @override
+  String get loansNotAdvice =>
+      'ये आँकड़े सिर्फ़ संख्याएँ बताते हैं। ये क्या चुकाएँ या उधार लें, इसकी सलाह नहीं हैं।';
+
+  @override
+  String get loansAccountCheckTitle => 'शेड्यूल और खाता';
+
+  @override
+  String get loansScheduleSays => 'शेड्यूल के अनुसार बकाया';
+
+  @override
+  String loansAccountSays(String name) {
+    return '$name के अनुसार बकाया';
+  }
+
+  @override
+  String loansSharedAccount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस खाते पर $count खुले लोन हैं; उनके शेड्यूल जोड़े गए हैं।',
+      one: 'इस खाते पर 1 खुला लोन है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansAccountMatches => 'दोनों मेल खाते हैं।';
+
+  @override
+  String get loansAccountDiffersBody =>
+      'आपके खाते का बैलेंस ही सही रिकॉर्ड है। अगर शेड्यूल सही है तो आप दर्ज समायोजन से खाता ठीक कर सकते हैं; Montra खुद कभी नहीं बदलता।';
+
+  @override
+  String get loansAdjustAccount => 'खाते का बैलेंस समायोजित करें';
+
+  @override
+  String get loansCardPurchaseTitle => 'कार्ड ख़रीद से';
+
+  @override
+  String get loansCardPurchaseCard => 'कार्ड';
+
+  @override
+  String get loansCardPurchaseDate => 'ख़रीद की तारीख़';
+
+  @override
+  String get loansCardPurchaseAmount => 'ख़रीद की राशि';
+
+  @override
+  String get loansCardPurchaseKind => 'EMI का प्रकार';
+
+  @override
+  String get loansCardAccountNotCompared =>
+      'यह लोन एक कार्ड EMI है। कार्ड के बैलेंस में दूसरे ख़र्च भी शामिल हैं, इसलिए इसकी तुलना इस शेड्यूल से नहीं की जाती।';
+
+  @override
+  String loansPlannerInLoans(String amount) {
+    return 'इस कार्ड की EMI ($amount) लोन के रूप में योजना में हैं और इस बैलेंस में शामिल नहीं हैं।';
+  }
+
+  @override
+  String get loansScheduleTitle => 'शेड्यूल';
+
+  @override
+  String get loansWhatIfTitle => 'अगर ऐसा हो तो';
+
+  @override
+  String get loansWhatIfSub =>
+      'अतिरिक्त भुगतान या दर बदलाव आज़माएँ। कुछ सहेजा नहीं जाता।';
+
+  @override
+  String get loansRecordChange => 'बदलाव दर्ज करें';
+
+  @override
+  String get loansRecordChangeSub =>
+      'पूर्व-भुगतान, दर बदलाव, मोरेटोरियम या फ़ोरक्लोज़र';
+
+  @override
+  String get loansMatchTitle => 'EMI भुगतान मिलाएँ';
+
+  @override
+  String loansMatchPast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पिछली EMI मिलाएँ',
+      one: '1 पिछली EMI मिलाएँ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansYearsTitle => 'वित्त वर्ष के अनुसार';
+
+  @override
+  String get loansPlannerTitle => 'कर्ज़-मुक्त प्लानर';
+
+  @override
+  String get loansScheduleLoading => 'शेड्यूल लोड हो रहा है';
+
+  @override
+  String get loansScheduleEmpty => 'इस शेड्यूल में कोई पंक्ति नहीं है।';
+
+  @override
+  String get loansScheduledPrincipal => 'शेड्यूल से चुकाया गया मूलधन';
+
+  @override
+  String get loansLenderRowsDiffering => 'फ़ॉर्मूले से अलग पंक्तियाँ';
+
+  @override
+  String get loansLenderPrincipalDifference => 'लेंडर का मूलधन घटा इस लोन का';
+
+  @override
+  String get loansLinkNeverChangesBalance =>
+      'किसी भुगतान को EMI से जोड़ना सिर्फ़ रिकॉर्ड है: किसी खाते का बैलेंस नहीं बदलता।';
+
+  @override
+  String get loansPaidAmount => 'चुकाया';
+
+  @override
+  String get loansPaidBeforeTracking => 'Montra में ट्रैकिंग से पहले चुकाई';
+
+  @override
+  String get loansFormulaMissing =>
+      'Montra के फ़ॉर्मूले में इस संख्या की पंक्ति नहीं है।';
+
+  @override
+  String loansFormulaRow(String installment, String diff, String interestDiff) {
+    return 'Montra का फ़ॉर्मूला: $installment (लेंडर घटा फ़ॉर्मूला: $diff; ब्याज $interestDiff)';
+  }
+
+  @override
+  String get loansLinkedPayment => 'भुगतान';
+
+  @override
+  String get loansLinkNotCounting => 'गिना नहीं गया (रद्द)';
+
+  @override
+  String get loansUnlink => 'हटाएँ';
+
+  @override
+  String get loansUnlinkTitle => 'यह भुगतान हटाएँ?';
+
+  @override
+  String loansUnlinkBody(int number) {
+    return 'EMI #$number अब इस भुगतान को नहीं गिनेगी। जुड़ाव इतिहास में रहेगा; कोई बैलेंस नहीं बदलता।';
+  }
+
+  @override
+  String get loansUnlinked => 'भुगतान हटाया गया।';
+
+  @override
+  String loansLinkPayment(int number) {
+    return 'EMI #$number से भुगतान जोड़ें';
+  }
+
+  @override
+  String loansLinkPickTitle(int number) {
+    return 'EMI #$number का भुगतान';
+  }
+
+  @override
+  String loansLinkConfirmTitle(int number) {
+    return 'यह EMI #$number है';
+  }
+
+  @override
+  String get loansLinkConfirmBody =>
+      'भुगतान रिकॉर्ड के रूप में जुड़ता है। जितना कवर करता है उतना गिनने के लिए राशि ख़ाली छोड़ें।';
+
+  @override
+  String get loansLinkAmount => 'इस EMI के लिए राशि';
+
+  @override
+  String get loansLinkAmountHelp =>
+      'आंशिक भुगतान के लिए, या जब एक भुगतान कई EMI कवर करे।';
+
+  @override
+  String get loansLinkConfirm => 'जोड़ें';
+
+  @override
+  String loansLinked(int number) {
+    return 'EMI #$number से जोड़ा गया।';
+  }
+
+  @override
+  String get loansMatchLoading => 'EMI भुगतान खोजे जा रहे हैं';
+
+  @override
+  String get loansMatchRule =>
+      'ये क्यों दिख रहे हैं: इस लोन के खाते में भुगतान, या पाने वाले/विवरण में लेंडर का नाम, EMI के ±1 % और देय तारीख के ±5 दिन में, सबसे नज़दीकी पहले।';
+
+  @override
+  String get loansMatchEmptyTitle => 'कोई मेल खाता भुगतान नहीं';
+
+  @override
+  String get loansMatchEmptyBody =>
+      'कोई भुगतान बिना चुकाई EMI जैसा नहीं दिखता। आप शेड्यूल से फिर भी जोड़ सकते हैं।';
+
+  @override
+  String get loansMatchDue => 'EMI';
+
+  @override
+  String get loansMatchRemaining => 'अभी देय';
+
+  @override
+  String loansMatchWhy(String reasons, String days, String off) {
+    return 'क्यों: $reasons; $days; EMI से $off अंतर';
+  }
+
+  @override
+  String get loansMatchOnDay => 'देय तारीख पर';
+
+  @override
+  String loansMatchDaysBefore(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'देय तारीख से $days दिन पहले',
+      one: 'देय तारीख से 1 दिन पहले',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansMatchDaysAfter(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'देय तारीख के $days दिन बाद',
+      one: 'देय तारीख के 1 दिन बाद',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansThisIsEmi(int number) {
+    return 'यह EMI #$number है';
+  }
+
+  @override
+  String loansRecordTitle(String kind) {
+    return 'दर्ज करें: $kind';
+  }
+
+  @override
+  String get loansPrepaymentIntro =>
+      'आंशिक पूर्व-भुगतान अपनी तारीख पर मूलधन घटाता है। दर्ज करने से पहले पुराना और नया शेड्यूल देखें।';
+
+  @override
+  String get loansRateChangeIntro =>
+      'फ़्लोटिंग दर का बदलाव किसी EMI से लागू होता है। EMI वही रखने से अवधि बदलती है (भारत में आम तरीका)।';
+
+  @override
+  String get loansMoratoriumIntro =>
+      'चुने गए महीनों में EMI छोड़ी जाती हैं। ब्याज लोन में जुड़ता है, जब तक आप उसे हर महीने न चुकाएँ।';
+
+  @override
+  String get loansForeclosureIntro =>
+      'फ़ोरक्लोज़र एक तारीख पर बचा सब कुछ लेंडर के शुल्क के साथ चुकाता है और लोन बंद करता है।';
+
+  @override
+  String get loansPlannedLabel => 'अभी नहीं चुकाया: योजना के रूप में दर्ज करें';
+
+  @override
+  String get loansPlannedHelp => 'भुगतान करने पर बाद में पुष्टि करें।';
+
+  @override
+  String get loansPreviewChange => 'बदलाव का पूर्वावलोकन';
+
+  @override
+  String get loansPreviewFirst =>
+      'दर्ज करने से पहले पुराना और नया शेड्यूल देखने के लिए पूर्वावलोकन करें।';
+
+  @override
+  String get loansRecordNote =>
+      'दर्ज करने से शेड्यूल फिर गिना जाता है और यह टाइमलाइन में जुड़ता है।';
+
+  @override
+  String get loansForeclosureCloses =>
+      'फ़ोरक्लोज़र दर्ज करने से लोन बंद हो जाता है। बाद में रद्द करके लोन फिर खोल सकते हैं।';
+
+  @override
+  String get loansRecordConfirm => 'यह बदलाव दर्ज करें';
+
+  @override
+  String get loansEventRecorded => 'बदलाव दर्ज किया गया।';
+
+  @override
+  String get loansEventFromLabel => 'EMI संख्या से';
+
+  @override
+  String get loansEventFromHelp =>
+      'पहली EMI जिस पर बदलाव असर करता है (शेड्यूल देखें)।';
+
+  @override
+  String get loansInstallmentInvalid => 'EMI संख्या लिखें।';
+
+  @override
+  String get loansEventOnHelp =>
+      'पहली EMI पर या उसके बाद। यह उससे पहले की आख़िरी देय EMI के बाद लगता है।';
+
+  @override
+  String get loansPrepaymentOnLabel => 'पूर्व-भुगतान की तारीख';
+
+  @override
+  String get loansMonthlyFromLabel => 'हर महीने, इस तारीख से';
+
+  @override
+  String get loansForeclosureOnLabel => 'फ़ोरक्लोज़र की तारीख';
+
+  @override
+  String get loansPrepaymentAmountLabel => 'पूर्व-भुगतान राशि';
+
+  @override
+  String get loansExtraMonthlyLabel => 'हर महीने अतिरिक्त';
+
+  @override
+  String get loansExtraMonthlyHelp => 'न्यूनतम भुगतानों के ऊपर हर महीने।';
+
+  @override
+  String get loansMonthlyReducesTenure =>
+      'मासिक अतिरिक्त भुगतान EMI वही रखता है और अवधि घटाता है।';
+
+  @override
+  String get loansNewRateLabel => 'नई सालाना दर';
+
+  @override
+  String get loansForeclosureChargeLabel => 'फ़ोरक्लोज़र शुल्क';
+
+  @override
+  String get loansForeclosureChargeHelp => 'जैसा लेंडर लेता है; न हो तो 0।';
+
+  @override
+  String get loansEventPaymentLabel => 'भुगतान';
+
+  @override
+  String get loansEventPaymentNone => 'जुड़ा नहीं';
+
+  @override
+  String get loansEventPaymentHelp =>
+      'अपने लेन-देन से भुगतान जोड़ें (सिर्फ़ रिकॉर्ड; कोई बैलेंस नहीं बदलता)।';
+
+  @override
+  String get loansNoteLabel => 'नोट';
+
+  @override
+  String get loansWhatIfNever =>
+      '\"अगर ऐसा हो तो\" कभी सहेजा नहीं जाता। सिर्फ़ लागू करें दबाने पर दर्ज होता है।';
+
+  @override
+  String get loansScenarioLabel => 'आज़माएँ';
+
+  @override
+  String get loansScenarioOnce => 'एक बार अतिरिक्त भुगतान';
+
+  @override
+  String get loansScenarioMonthly => 'हर महीने ज़्यादा भुगतान';
+
+  @override
+  String get loansScenarioRate => 'दर बदलाव';
+
+  @override
+  String get loansScenarioMoratorium => 'मोरेटोरियम';
+
+  @override
+  String get loansWhatIfRun => 'असर देखें';
+
+  @override
+  String get loansCompareBefore => 'अभी';
+
+  @override
+  String get loansCompareAfter => 'बदलाव के साथ';
+
+  @override
+  String get loansCompareInstallments => 'किस्तें';
+
+  @override
+  String get loansCompareRemainingInterest => 'अभी चुकाना बाकी ब्याज';
+
+  @override
+  String loansCompareFrom(int number) {
+    return 'बदलाव EMI #$number से लागू होता है।';
+  }
+
+  @override
+  String get loansApply => 'लागू करें';
+
+  @override
+  String get loansApplyTitle => 'यह \"अगर ऐसा हो तो\" लागू करें?';
+
+  @override
+  String get loansApplyPlannedBody =>
+      'पूर्व-भुगतान योजना के रूप में दर्ज होगा: यह शेड्यूल में आपकी योजना की तरह दिखेगा। भुगतान करने पर पुष्टि करें।';
+
+  @override
+  String get loansApplyBody =>
+      'बदलाव लोन पर दर्ज होगा और शेड्यूल फिर गिना जाएगा।';
+
+  @override
+  String get loansAppliedPlanned =>
+      'योजनाबद्ध पूर्व-भुगतान के रूप में दर्ज किया गया।';
+
+  @override
+  String get loansYearsLoading => 'वित्त वर्ष लोड हो रहे हैं';
+
+  @override
+  String get loansYearsEmpty => 'अभी कोई वित्त वर्ष नहीं।';
+
+  @override
+  String get loansYearsIntro =>
+      'हर वित्त वर्ष (अप्रैल से मार्च) में ब्याज और मूलधन: शेड्यूल क्या माँगता है और क्या चुकाया गया (जुड़े भुगतान, पहले ब्याज; ट्रैकिंग से पहले चुकाई EMI; दर्ज पूर्व-भुगतान)।';
+
+  @override
+  String loansYearTitle(String fy) {
+    return 'वित्त वर्ष $fy';
+  }
+
+  @override
+  String get loansYearRange => 'अवधि';
+
+  @override
+  String get loansYearInterestPaid => 'चुकाया ब्याज';
+
+  @override
+  String get loansYearPrincipalPaid => 'चुकाया मूलधन';
+
+  @override
+  String get loansYearInterestScheduled => 'शेड्यूल के अनुसार ब्याज';
+
+  @override
+  String get loansYearPrincipalScheduled => 'शेड्यूल के अनुसार मूलधन';
+
+  @override
+  String get loansYearsNotTaxAdvice =>
+      'ये लोन के आँकड़े हैं, कर सलाह नहीं: आप क्या दावा कर सकते हैं यह आप पर लागू कर नियमों पर निर्भर है।';
+
+  @override
+  String get loansLenderTitle => 'लेंडर का शेड्यूल';
+
+  @override
+  String get loansLenderIntro =>
+      'अगर आपका बैंक अलग तरह से राउंड करता है या दैनिक बकाया इस्तेमाल करता है, तो उसकी EMI तालिका चिपकाएँ। फिर Montra लेंडर के आँकड़े इस्तेमाल करेगा और हर पंक्ति के साथ अपना फ़ॉर्मूला दिखाएगा।';
+
+  @override
+  String get loansLenderInUse =>
+      'यह लोन लेंडर का शेड्यूल इस्तेमाल करता है। नई तालिका चिपकाने से यह बदलेगा (पुरानी तालिकाएँ रखी जाती हैं)।';
+
+  @override
+  String get loansLenderPasteLabel => 'लेंडर की तालिका';
+
+  @override
+  String get loansLenderPasteHelp =>
+      'कॉमा, सेमीकोलन या टैब से अलग: संख्या, तारीख, EMI, ब्याज, मूलधन (हेडर पंक्ति मदद करती है; बकाया कॉलम छोड़ा जाता है)।';
+
+  @override
+  String get loansLenderRead => 'तालिका पढ़ें';
+
+  @override
+  String get loansLenderReading => 'तालिका पढ़ी जा रही है';
+
+  @override
+  String loansLenderProblems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियाँ पढ़ी नहीं जा सकीं',
+      one: '1 पंक्ति पढ़ी नहीं जा सकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansLenderProblemLine(int line, String problem) {
+    return 'पंक्ति $line: $problem';
+  }
+
+  @override
+  String loansLenderRowsRead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियाँ पढ़ी गईं',
+      one: '1 पंक्ति पढ़ी गई',
+      zero: 'कोई पंक्ति नहीं पढ़ी गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansLenderNothingRead =>
+      'कुछ पढ़ा नहीं जा सका। कॉलम जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get loansLenderSaveNote =>
+      'सहेजने से ये पंक्तियाँ लोन का शेड्यूल बन जाएँगी। उससे पहले कुछ सहेजा नहीं जाता।';
+
+  @override
+  String get loansLenderSave => 'ये पंक्तियाँ इस्तेमाल करें';
+
+  @override
+  String get loansLenderSaved => 'लेंडर का शेड्यूल इस्तेमाल हो रहा है।';
+
+  @override
+  String get loansPlannerLoading => 'आपके कर्ज़ लोड हो रहे हैं';
+
+  @override
+  String get loansPlannerEmptyTitle => 'योजना के लिए कोई कर्ज़ नहीं';
+
+  @override
+  String get loansPlannerEmptyBody =>
+      'खुले लोन और बकाया वाले क्रेडिट कार्ड यहाँ दिखते हैं।';
+
+  @override
+  String get loansPlannerIntro =>
+      'हर महीने: हर बकाये पर ब्याज, सब पर न्यूनतम भुगतान, और बजट का बाकी हिस्सा क्रम के पहले कर्ज़ में; वह चुकने पर अगले में। यह अनुमान है, सलाह नहीं।';
+
+  @override
+  String get loansPlannerCurrency => 'इस मुद्रा में योजना';
+
+  @override
+  String get loansPlannerCurrencyHelp =>
+      'एक बार में एक मुद्रा: दूसरी मुद्राओं के कर्ज़ बाहर रहते हैं, बदले नहीं जाते।';
+
+  @override
+  String get loansPlannerDebts => 'कर्ज़';
+
+  @override
+  String get loansDebtLoan => 'लोन';
+
+  @override
+  String get loansDebtCard => 'क्रेडिट कार्ड';
+
+  @override
+  String loansDebtMinimum(String amount) {
+    return 'न्यूनतम $amount';
+  }
+
+  @override
+  String get loansCardTermsNeeded =>
+      'इसे शामिल करने के लिए कार्ड का APR और न्यूनतम देय लिखें।';
+
+  @override
+  String get loansCardApr => 'APR (सालाना)';
+
+  @override
+  String get loansCardMinPercent => 'न्यूनतम देय (बकाये का %)';
+
+  @override
+  String get loansCardMinFloor => 'हर महीने कम से कम';
+
+  @override
+  String get loansPlannerStrategy => 'रणनीति';
+
+  @override
+  String get loansCustomOrderHelp =>
+      'अतिरिक्त पैसा पहले कर्ज़ में, फिर अगले में। कर्ज़ों को ऊपर या नीचे करें।';
+
+  @override
+  String loansMoveUp(String name) {
+    return '$name को ऊपर करें';
+  }
+
+  @override
+  String loansMoveDown(String name) {
+    return '$name को नीचे करें';
+  }
+
+  @override
+  String get loansPlannerRun => 'योजना अपडेट करें';
+
+  @override
+  String get loansPlannerRunning => 'योजना निकाली जा रही है';
+
+  @override
+  String get loansPlannerSave => 'सेटिंग सहेजें';
+
+  @override
+  String get loansPlannerSaved => 'प्लानर सेटिंग सहेजी गईं।';
+
+  @override
+  String get loansPlannerStale =>
+      'आपने सेटिंग बदलीं। असर देखने के लिए योजना अपडेट करें।';
+
+  @override
+  String get loansPlannerAssumptions => 'यह योजना मानती है:';
+
+  @override
+  String get loansNeverFinishesTitle => 'यह योजना कभी पूरी नहीं होती';
+
+  @override
+  String loansNeverFinishesBody(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'इस बजट पर कर्ज़ $months महीनों में नहीं चुकते।',
+      one: 'इस बजट पर कर्ज़ 1 महीने में नहीं चुकते।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansNeverFinishesDiverging =>
+      'एक बकाया बढ़ता रहता है: उसके भुगतान कभी उसका ब्याज नहीं भरते। हर महीने ज़्यादा पैसा, या कार्ड की अलग शर्तें, इसे बदल सकती हैं।';
+
+  @override
+  String get loansNeverFinishesShort => 'इस बजट पर कभी नहीं';
+
+  @override
+  String loansPlanTitle(String strategy) {
+    return 'योजना: $strategy';
+  }
+
+  @override
+  String get loansPlanMonths => 'कर्ज़-मुक्त होने तक महीने';
+
+  @override
+  String get loansCompareStrategies => 'रणनीतियाँ साथ-साथ';
+
+  @override
+  String loansCompareDebtFree(String month) {
+    return '$month में कर्ज़-मुक्त';
+  }
+
+  @override
+  String loansCompareInterest(String amount) {
+    return 'कुल ब्याज $amount';
+  }
+
+  @override
+  String loansCompareSaved(String amount) {
+    return 'केवल न्यूनतम से $amount कम ब्याज';
+  }
+
+  @override
+  String get loansPlanDebts => 'हर कर्ज़';
+
+  @override
+  String loansDebtStart(String amount) {
+    return 'अभी बकाया $amount';
+  }
+
+  @override
+  String loansDebtInterest(String amount) {
+    return 'ब्याज $amount';
+  }
+
+  @override
+  String loansDebtPaidOff(String month) {
+    return '$month में चुकता';
+  }
+
+  @override
+  String get loansExcludedTitle => 'इस योजना में नहीं';
+
+  @override
+  String get loansChartTitle => 'हर कर्ज़ का बकाया';
+
+  @override
+  String loansChartSummary(int debts, int months, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      debts,
+      locale: localeName,
+      other: '$debts कर्ज़',
+      one: '1 कर्ज़',
+    );
+    return '$_temp0, $months महीनों तक हर महीने। सब $date में शून्य होते हैं।';
+  }
+
+  @override
+  String loansChartSummaryNever(int debts, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      debts,
+      locale: localeName,
+      other: '$debts कर्ज़',
+      one: '1 कर्ज़',
+    );
+    return '$_temp0, $months महीनों तक हर महीने। इस बजट पर सब शून्य नहीं होते।';
+  }
+
+  @override
+  String loansChartMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count और कर्ज़ तालिका में हैं',
+      one: '1 और कर्ज़ तालिका में है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansTableDebtBalance(String name, String amount) {
+    return '$name: $amount';
+  }
+
+  @override
+  String loansShowMoreMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'और दिखाएँ ($count महीने बाकी)',
+      one: '1 और महीना दिखाएँ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansMonthTableTitle => 'महीने-दर-महीने';
+
+  @override
+  String loansMonthRow(
+    String opening,
+    String interest,
+    String payment,
+    String closing,
+  ) {
+    return 'बकाया $opening · ब्याज $interest · चुकाया $payment · बचा $closing';
+  }
+
+  @override
+  String get loansWidgetEmpty =>
+      'बकाया, अगली EMI और कर्ज़-मुक्त होने की तारीख देखने के लिए लोन जोड़ें।';
+
+  @override
+  String loansWidgetActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खुले लोन',
+      one: '1 खुला लोन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansWidgetOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count EMI बकाया',
+      one: '1 EMI बकाया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansWidgetDueSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count EMI जल्द देय',
+      one: '1 EMI जल्द देय',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansWidgetNext(String lender, int number) {
+    return 'अगली: $lender EMI #$number';
+  }
+
+  @override
+  String get loansWidgetOpen => 'लोन खोलें';
+
+  @override
+  String get auditLinkedToClaim =>
+      'प्रतिपूर्ति दावे से जोड़ा गया (अब प्रतिपूर्ति)';
+
+  @override
+  String get auditUnlinkedFromClaim => 'प्रतिपूर्ति दावे से हटाया गया (अब आय)';
+
+  @override
+  String get calendarKindDepositMaturity => 'जमा की परिपक्वता';
+
+  @override
+  String get homePlanInvestments => 'निवेश';
+
+  @override
+  String get notifCategoryInvestments => 'निवेश';
+
+  @override
+  String get searchSectionHoldings => 'निवेश';
+
+  @override
+  String get widgetNetWorth => 'कुल संपत्ति';
+
+  @override
+  String get widgetNetWorthHelp =>
+      'हर मुद्रा में आज की कुल संपत्ति: खाते, वे निवेश जो किसी खाते में नहीं गिने गए, और दर्ज उधार व दावे।';
+
+  @override
+  String get invTitle => 'निवेश';
+
+  @override
+  String get invAdd => 'निवेश जोड़ें';
+
+  @override
+  String get invAllocationByCurrency => 'मुद्रा के अनुसार बँटवारा';
+
+  @override
+  String get invAllocationByType => 'प्रकार के अनुसार बँटवारा';
+
+  @override
+  String get invAmount => 'राशि';
+
+  @override
+  String get invArchive => 'संग्रहित करें';
+
+  @override
+  String get invAsPerBank => 'बैंक के अनुसार';
+
+  @override
+  String get invAsPerTerms => 'इन शर्तों के अनुसार';
+
+  @override
+  String get invByUnits =>
+      'यूनिट × एनएवी या क़ीमत (सोना: ग्राम × प्रति ग्राम क़ीमत)';
+
+  @override
+  String get invCashPart => 'उसका बैलेंस नकद हिस्सा है';
+
+  @override
+  String get invCountedInAccount => 'अपने खाते में गिना गया';
+
+  @override
+  String get invCurrenciesSeparate =>
+      'अलग-अलग मुद्राओं की राशियाँ कभी आपस में नहीं जोड़ी जातीं।';
+
+  @override
+  String get invCurrency => 'मुद्रा';
+
+  @override
+  String get invDate => 'तारीख़ (YYYY-MM-DD)';
+
+  @override
+  String get invEmptyTitle => 'अभी कोई निवेश नहीं';
+
+  @override
+  String get invEmptyBody =>
+      'एफ़डी, फ़ंड, शेयर, सोना या आपकी कोई भी चीज़ जोड़ें।';
+
+  @override
+  String get invErrAccountNotEligible =>
+      'उसी मुद्रा का कोई संपत्ति खाता जोड़ें जो बंद न हो।';
+
+  @override
+  String get invErrAlreadyVoided => 'यह पहले से रद्द है।';
+
+  @override
+  String get invErrArchived => 'बदलने से पहले इस निवेश को वापस लाएँ।';
+
+  @override
+  String get invErrEnded => 'यह निवेश समाप्त हो चुका है।';
+
+  @override
+  String get invErrMaskedOnly =>
+      'सिर्फ़ नाम रखें। मॉन्ट्रा कभी खाता या फ़ोलियो नंबर नहीं रखता; ज़्यादा से ज़्यादा आख़िरी 4 अक्षर रखें।';
+
+  @override
+  String get invErrNoMaturityDate =>
+      'इस निवेश की कोई परिपक्वता तारीख़ नहीं है।';
+
+  @override
+  String get invErrNotArchived => 'यह निवेश संग्रहित नहीं है।';
+
+  @override
+  String get invErrRenewalNotSupported =>
+      'सिर्फ़ सावधि या आवर्ती जमा का नवीनीकरण हो सकता है।';
+
+  @override
+  String get invErrSipRecorded => 'यह किस्त पहले से दर्ज है।';
+
+  @override
+  String get invErrTermsInvalid => 'जमा की ये शर्तें सीमा से बाहर हैं।';
+
+  @override
+  String get invErrTransactionLinked =>
+      'यह लेन-देन पहले से किसी और प्रवाह से जुड़ा है।';
+
+  @override
+  String get invErrTransactionMismatch =>
+      'यह लेन-देन मेल नहीं खाता: वही राशि और मुद्रा, निवेश, एसआईपी या शुल्क के लिए बाहर गया पैसा और भुनाने या भुगतान के लिए आया पैसा।';
+
+  @override
+  String get invExactValue => 'सटीक मूल्य';
+
+  @override
+  String get invFlowFee => 'शुल्क';
+
+  @override
+  String get invFlowInvest => 'निवेश';
+
+  @override
+  String get invFlowKind => 'प्रकार';
+
+  @override
+  String get invFlowPayout => 'लाभांश, ब्याज या भुगतान';
+
+  @override
+  String get invFlowRedeem => 'भुनाना या बेचना';
+
+  @override
+  String get invFlowSip => 'एसआईपी किस्त';
+
+  @override
+  String get invFlowsTitle => 'नकद प्रवाह';
+
+  @override
+  String get invGain => 'लाभ';
+
+  @override
+  String get invGoldDigital => 'डिजिटल सोना';
+
+  @override
+  String get invGoldForm => 'सोने का रूप';
+
+  @override
+  String get invGoldPhysical => 'भौतिक सोना';
+
+  @override
+  String get invGoldSgb => 'सॉवरेन गोल्ड बॉन्ड';
+
+  @override
+  String get invHoldingTitle => 'निवेश';
+
+  @override
+  String get invHoldingsTitle => 'आपके निवेश';
+
+  @override
+  String get invInstallment => 'मासिक किस्त';
+
+  @override
+  String get invInstitution => 'बैंक, फ़ंड हाउस या ब्रोकर (वैकल्पिक)';
+
+  @override
+  String get invInterest => 'ब्याज';
+
+  @override
+  String get invInvested => 'लगाया गया';
+
+  @override
+  String get invLabel => 'नाम';
+
+  @override
+  String get invLabelHelp => 'सिर्फ़ एक नाम। कभी खाता या फ़ोलियो नंबर न डालें।';
+
+  @override
+  String get invLabelRequired => 'नाम डालें।';
+
+  @override
+  String get invLinked => 'लेन-देन से जुड़ा';
+
+  @override
+  String get invLinkedAccount => 'जुड़ा खाता';
+
+  @override
+  String get invMaturities => 'परिपक्वताएँ';
+
+  @override
+  String get invMaturity => 'परिपक्वता';
+
+  @override
+  String get invMonths => 'अवधि (महीने)';
+
+  @override
+  String get invNetInvested => 'कुल लगाया गया';
+
+  @override
+  String get invNetWorthEmpty =>
+      'अपनी कुल संपत्ति देखने के लिए कोई खाता या निवेश जोड़ें।';
+
+  @override
+  String get invNetWorthTitle => 'कुल संपत्ति';
+
+  @override
+  String get invNewTitle => 'निवेश जोड़ें';
+
+  @override
+  String get invNoDoubleCountingTitle => 'कुछ भी दो बार नहीं गिना जाता';
+
+  @override
+  String get invNoDoubleCountingRule =>
+      'हर खाता अपना बैलेंस एक बार गिनता है। निवेश खाते से जुड़ा निवेश अपना मूल्य लगाए गए हिस्से के रूप में जोड़ता है, जबकि खाते का बैलेंस नकद हिस्सा है। जो निवेश अपने खाते में पहले से गिना गया चिह्नित है, वह कुछ और नहीं जोड़ता। उधार और दावे दर्ज किए गए हैं, गारंटी नहीं।';
+
+  @override
+  String get invNoFlows => 'अभी कोई प्रवाह नहीं।';
+
+  @override
+  String get invNoValues => 'अभी कोई मूल्य नहीं डाला।';
+
+  @override
+  String get invNotAdvice =>
+      'मॉन्ट्रा बताता है कि आँकड़े क्या हैं। यह क्या ख़रीदें या बेचें, इसकी सलाह नहीं देता।';
+
+  @override
+  String get invNwAssets => 'खाते: संपत्ति';
+
+  @override
+  String get invNwClaims => 'वापस मिलने वाले दावे (दर्ज)';
+
+  @override
+  String get invNwHoldings => 'निवेश (खाते में नहीं)';
+
+  @override
+  String get invNwIOwe => 'आपको देना है (दर्ज)';
+
+  @override
+  String get invNwLiabilities => 'खाते: कार्ड और लोन पर बकाया';
+
+  @override
+  String get invNwOwedToMe => 'आपको मिलना है (दर्ज)';
+
+  @override
+  String get invNwTotal => 'कुल';
+
+  @override
+  String get invOpenNetWorth => 'कुल संपत्ति';
+
+  @override
+  String get invOpening => 'शुरुआत में लगाई गई राशि (वैकल्पिक)';
+
+  @override
+  String get invPreviewMaturity => 'परिपक्वता देखें';
+
+  @override
+  String get invPrice => 'एनएवी, क़ीमत या प्रति ग्राम क़ीमत';
+
+  @override
+  String get invPrincipal => 'मूलधन';
+
+  @override
+  String get invRatePercent => 'वार्षिक दर (%)';
+
+  @override
+  String get invRecordFlow => 'प्रवाह दर्ज करें';
+
+  @override
+  String get invRecordPayout => 'परिपक्वता भुगतान दर्ज करें';
+
+  @override
+  String get invRecordedNote =>
+      'उधार और प्रतिपूर्ति दावे दर्ज किए गए हैं, गारंटी नहीं।';
+
+  @override
+  String get invRef => 'नंबर के आख़िरी 4 अक्षर (वैकल्पिक)';
+
+  @override
+  String get invRefHelp =>
+      'मॉन्ट्रा ज़्यादा से ज़्यादा आख़िरी 4 अक्षर या अंक रखता है।';
+
+  @override
+  String get invReminderHelp =>
+      'पहले से बंद। याद में कभी राशि या नाम नहीं होते।';
+
+  @override
+  String get invReminderSetting =>
+      'हर महीने मुझे मूल्य अपडेट करने की याद दिलाएँ';
+
+  @override
+  String get invRenewals => 'नवीनीकरण';
+
+  @override
+  String get invRestore => 'वापस लाएँ';
+
+  @override
+  String get invRounding => 'पूर्णांकन';
+
+  @override
+  String get invSave => 'सहेजें';
+
+  @override
+  String get invSchedule => 'परिपक्वता शेड्यूल';
+
+  @override
+  String get invShowCalculation => 'गणना दिखाएँ';
+
+  @override
+  String get invSipAccept => 'दर्ज करें';
+
+  @override
+  String get invSipAmount => 'एसआईपी राशि (वैकल्पिक)';
+
+  @override
+  String get invSipHelp =>
+      'मासिक शेड्यूल: मॉन्ट्रा मेल खाते लेन-देन सुझाता है।';
+
+  @override
+  String get invSipRecorded => 'दर्ज';
+
+  @override
+  String get invSipTitle => 'किस्तें और मेल खाते लेन-देन';
+
+  @override
+  String get invStale => 'पुराना';
+
+  @override
+  String get invStaleTitle => 'अपडेट करने लायक़ मूल्य';
+
+  @override
+  String get invStartedOn => 'शुरुआत की तारीख़ (YYYY-MM-DD)';
+
+  @override
+  String get invStatus => 'स्थिति';
+
+  @override
+  String get invStatusActive => 'सक्रिय';
+
+  @override
+  String get invStatusClosed => 'बंद';
+
+  @override
+  String get invStatusMatured => 'परिपक्व';
+
+  @override
+  String get invStatusRenewed => 'नवीनीकृत';
+
+  @override
+  String get invToday => 'आज';
+
+  @override
+  String get invType => 'प्रकार';
+
+  @override
+  String get invTypeEpf => 'ईपीएफ़';
+
+  @override
+  String get invTypeFd => 'सावधि जमा (एफ़डी)';
+
+  @override
+  String get invTypeGold => 'सोना';
+
+  @override
+  String get invTypeMutualFund => 'म्यूचुअल फ़ंड';
+
+  @override
+  String get invTypeNps => 'एनपीएस';
+
+  @override
+  String get invTypeOther => 'अन्य';
+
+  @override
+  String get invTypePpf => 'पीपीएफ़';
+
+  @override
+  String get invTypeRd => 'आवर्ती जमा (आरडी)';
+
+  @override
+  String get invTypeRealEstate => 'अचल संपत्ति';
+
+  @override
+  String get invTypeStock => 'शेयर';
+
+  @override
+  String get invUnits => 'यूनिट या ग्राम';
+
+  @override
+  String get invUpdateValue => 'मूल्य अपडेट करें';
+
+  @override
+  String get invValue => 'मूल्य';
+
+  @override
+  String get invValueAtCost => 'लागत पर (अभी कोई मूल्य नहीं)';
+
+  @override
+  String get invValueSource => 'मूल्य का स्रोत';
+
+  @override
+  String get invValuesTitle => 'मूल्य';
+
+  @override
+  String get invVoid => 'रद्द करें';
+
+  @override
+  String get invVoided => 'रद्द';
+
+  @override
+  String get invXirrNoSignChange =>
+      'एक्सआईआरआर के लिए लगाया और वापस आया पैसा (या मूल्य) चाहिए।';
+
+  @override
+  String get invXirrNoSolution => 'कोई दर इन प्रवाहों को बराबर नहीं करती।';
+
+  @override
+  String get invXirrNoValue =>
+      'पहले मूल्य डालें: लागत पर मूल्य से रिटर्न का पता नहीं चलता।';
+
+  @override
+  String get invXirrNotEnough => 'पर्याप्त डेटा नहीं';
+
+  @override
+  String get invXirrShowFlows => 'इस्तेमाल हुए प्रवाह दिखाएँ';
+
+  @override
+  String get invXirrTooFewFlows =>
+      'एक्सआईआरआर के लिए कम से कम दो प्रवाह चाहिए।';
+
+  @override
+  String get invXirrValueFlow => 'मूल्य (आख़िरी आवक)';
+
+  @override
+  String invBreakdownOn(String date) {
+    return '$date का ब्योरा';
+  }
+
+  @override
+  String invEstimateAt(String rate) {
+    return '$rate % पर अनुमान';
+  }
+
+  @override
+  String invInCurrency(String currency) {
+    return '$currency में';
+  }
+
+  @override
+  String invMaturesOn(String date) {
+    return '$date को परिपक्व';
+  }
+
+  @override
+  String invRoundingValue(String exact, String rounded, String difference) {
+    return '$exact → $rounded (अंतर $difference)';
+  }
+
+  @override
+  String invSipDue(String date) {
+    return '$date को बकाया';
+  }
+
+  @override
+  String invSipMatches(int count) {
+    return '$count मेल खाते लेन-देन';
+  }
+
+  @override
+  String invStaleLine(String date, int days) {
+    return 'आख़िरी मूल्य $date ($days दिन पहले)';
+  }
+
+  @override
+  String invValueAsOf(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String invXirrRate(String rate) {
+    return '$rate % सालाना';
+  }
+
+  @override
+  String get invEdit => 'संपादित करें';
+
+  @override
+  String get invEditTitle => 'निवेश संपादित करें';
+
+  @override
+  String get invTransaction => 'आपका लेन-देन (वैकल्पिक)';
+
+  @override
+  String get invTransactionHelp =>
+      'वही राशि और मुद्रा: निवेश, SIP या शुल्क के लिए बाहर गया पैसा, भुनाने या भुगतान के लिए आया पैसा।';
+
+  @override
+  String get invNoTransaction => 'लेन-देन न जोड़ें';
+
+  @override
+  String get invNoCandidates =>
+      'इस राशि और तारीख से आपका कोई लेन-देन मेल नहीं खाता।';
+
+  @override
+  String get invCandidatesError => 'मेल खाते लेन-देन लोड नहीं हो सके।';
+
+  @override
+  String get invTermsTitle => 'जमा की शर्तें';
+
+  @override
+  String get invTermsHelp =>
+      'दर या अवधि बदलने पर परिपक्वता की राशि फिर से गिनी जाती है।';
+
+  @override
+  String get invSipSchedule => 'मासिक SIP';
+
+  @override
+  String get invSipEditAmount => 'SIP राशि';
+
+  @override
+  String get invSipStart => 'SIP शुरू होने की तारीख (YYYY-MM-DD)';
+
+  @override
+  String get invSipEnd => 'SIP खत्म होने की तारीख (वैकल्पिक, YYYY-MM-DD)';
+
+  @override
+  String get invSipDayInvalid => '1 से 28 के बीच का दिन चुनें।';
+
+  @override
+  String get invWholeNumber => 'पूर्ण संख्या दर्ज करें।';
+
+  @override
+  String get invClose => 'बंद करें';
+
+  @override
+  String get invCloseTitle => 'यह निवेश बंद करें';
+
+  @override
+  String get invCloseHelp =>
+      'जब आपने इसे पूरा भुना या बेच दिया हो, तब इसका उपयोग करें।';
+
+  @override
+  String get invCloseDate => 'बंद करने की तारीख़ (YYYY-MM-DD)';
+
+  @override
+  String get invRecordMaturity => 'परिपक्वता दर्ज करें';
+
+  @override
+  String get invMaturePayout => 'भुगतान मिला';
+
+  @override
+  String get invMatureRenewal => 'नवीनीकृत';
+
+  @override
+  String get invMatureDate => 'परिपक्वता की तारीख़ (YYYY-MM-DD)';
+
+  @override
+  String get invMatureAmount => 'मिली राशि (वैकल्पिक)';
+
+  @override
+  String get invRenewAmount => 'नवीनीकृत राशि (वैकल्पिक)';
+
+  @override
+  String get invRenewHelp => 'नवीनीकरण इससे जुड़ी एक नई जमा शुरू करता है।';
+
+  @override
+  String get invTenureDays => 'अतिरिक्त दिन';
+
+  @override
+  String get invCompounding => 'चक्रवृद्धि';
+
+  @override
+  String get invCompMonthly => 'मासिक';
+
+  @override
+  String get invCompQuarterly => 'तिमाही';
+
+  @override
+  String get invCompHalfYearly => 'छमाही';
+
+  @override
+  String get invCompYearly => 'वार्षिक';
+
+  @override
+  String get invCompSimple => 'साधारण ब्याज';
+
+  @override
+  String get invSchedCompounding => 'ब्याज जुड़ा';
+
+  @override
+  String get invSchedInstallment => 'किस्त';
+
+  @override
+  String get invSchedMaturity => 'परिपक्वता';
+
+  @override
+  String get invInstitutionRow => 'संस्था';
+
+  @override
+  String get invRefRow => 'संदर्भ';
+
+  @override
+  String get invProjectionFrom => 'शुरुआती शेष';
+
+  @override
+  String get invProjectionContribution => 'वार्षिक योगदान';
+
+  @override
+  String get invProjectionYears => 'वर्ष';
+
+  @override
+  String get invProjectionTo => 'तक';
+
+  @override
+  String get invNotes => 'नोट्स (वैकल्पिक)';
+
+  @override
+  String get invMaturityDate => 'परिपक्वता की तारीख़ (YYYY-MM-DD, वैकल्पिक)';
+
+  @override
+  String get invBankMaturity => 'बैंक की परिपक्वता राशि (वैकल्पिक)';
+
+  @override
+  String get invBankMaturityHelp =>
+      'अगर बैंक का आँकड़ा अलग है, तो उसे “बैंक के अनुसार” दिखाया जाता है।';
+
+  @override
+  String get invOpeningUnits => 'शुरुआत में यूनिट (वैकल्पिक, 4 दशमलव तक)';
+
+  @override
+  String get invProjectionRate => 'अनुमान दर (%, वैकल्पिक)';
+
+  @override
+  String get invProjectionRateHelp =>
+      'केवल अनुमान के लिए, जिसे अनुमान ही लिखा जाता है।';
+
+  @override
+  String get invProjectionContrib => 'अनुमान के लिए वार्षिक योगदान (वैकल्पिक)';
+
+  @override
+  String get invSipDay => 'महीने में SIP का दिन (1–28)';
+
+  @override
+  String get invAccountNone => 'कोई जुड़ा खाता नहीं';
+
+  @override
+  String get invAccountHelp =>
+      'वैकल्पिक। उसी मुद्रा का एक संपत्ति खाता जो बंद न हो।';
+
+  @override
+  String get invCountedSwitch => 'इस खाते में पहले से गिना गया';
+
+  @override
+  String get invCountedHelp =>
+      'अगर खाते के शेष में यह निवेश पहले से शामिल है तो चालू करें, ताकि यह दो बार न गिना जाए।';
+
+  @override
+  String get invGrams => 'ग्राम (4 दशमलव तक)';
+
+  @override
+  String get invPricePerGram => 'प्रति ग्राम कीमत';
+
+  @override
+  String get invUnitsDecimals => 'यूनिट (4 दशमलव तक)';
+
+  @override
+  String get invNavPrice => 'NAV या प्रति यूनिट कीमत';
+
+  @override
+  String get invByGrams => 'ग्राम × प्रति ग्राम कीमत';
+
+  @override
+  String get invPeriods => 'चक्रवृद्धि अवधियाँ';
+
+  @override
+  String get invRange => 'अवधि';
+
+  @override
+  String get invDisplayCurrency => 'बदला हुआ कुल';
+
+  @override
+  String get invDisplayNone => 'न बदलें';
+
+  @override
+  String get invMaturityDueNow => 'अभी देय';
+
+  @override
+  String invTenureValue(int months, int days) {
+    return '$months महीने, $days दिन';
+  }
+
+  @override
+  String invPeriodsValue(int periods, int perYear) {
+    return '$periods (साल में $perYear)';
+  }
+
+  @override
+  String invXirrFormula(String formula) {
+    return 'सूत्र: $formula';
+  }
+
+  @override
+  String invXirrExcluded(int count) {
+    return 'मूल्य की तारीख़ के बाद के $count प्रवाह शामिल नहीं हैं।';
+  }
+
+  @override
+  String invChartSummary(int count, String from, String to) {
+    return 'चार्ट: $from से $to तक $count मूल्य। नीचे की सूची में हर मूल्य है।';
+  }
+
+  @override
+  String invDays(int count) {
+    return '$count दिन';
+  }
+
+  @override
+  String invConvertedTotal(String currency) {
+    return '$currency में बदला हुआ कुल';
+  }
+
+  @override
+  String invConvertedRate(
+    String base,
+    String rate,
+    String quote,
+    String source,
+    String date,
+  ) {
+    return '1 $base = $rate $quote ($source, $date)';
+  }
+
+  @override
+  String invUnconverted(String currencies) {
+    return 'छोड़ा गया (कोई दर नहीं): $currencies';
+  }
+
+  @override
+  String invRatePolicy(String date) {
+    return '$date या उससे पहले की सबसे नई दर।';
+  }
+
+  @override
+  String invMaturityInDays(int days, String date) {
+    return '$days दिन में ($date)';
+  }
+
+  @override
+  String invProjectionYear(int year) {
+    return 'वर्ष $year';
+  }
+
+  @override
+  String invErrRecordLimit(String resource, String limit) {
+    String _temp0 = intl.Intl.selectLogic(resource, {
+      'holdings':
+          'आप अधिकतम $limit निवेश रख सकते हैं। जिनकी अब ज़रूरत नहीं, उन्हें संग्रहित करें।',
+      'other': 'इस निवेश में $limit प्रविष्टियाँ पूरी हो गई हैं।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get claimsTitle => 'प्रतिपूर्ति दावे';
+
+  @override
+  String get claimsNew => 'नया दावा';
+
+  @override
+  String get claimsTabOpen => 'खुले';
+
+  @override
+  String get claimsTabSubmitted => 'जमा किए गए';
+
+  @override
+  String get claimsTabPaid => 'भुगतान हुए';
+
+  @override
+  String get claimsTabCancelled => 'रद्द';
+
+  @override
+  String get claimsEmptyOpen =>
+      'कोई मसौदा दावा नहीं। प्रतिपूर्ति योग्य चिह्नित खर्चों से एक शुरू करें।';
+
+  @override
+  String get claimsEmptyOther => 'यहाँ अभी कोई दावा नहीं।';
+
+  @override
+  String claimsItemsCount(int count) {
+    return '$count खर्च';
+  }
+
+  @override
+  String claimsWaitingDays(int count) {
+    return '$count दिन से इंतज़ार';
+  }
+
+  @override
+  String get claimsStatusDraft => 'मसौदा';
+
+  @override
+  String get claimsStatusSubmitted => 'जमा किया गया';
+
+  @override
+  String get claimsStatusApproved => 'स्वीकृत';
+
+  @override
+  String get claimsStatusPaid => 'भुगतान हुआ';
+
+  @override
+  String get claimsStatusClosed => 'बंद';
+
+  @override
+  String get claimsStatusCancelled => 'रद्द';
+
+  @override
+  String get claimsOwedTitle => 'नियोक्ताओं पर बकाया';
+
+  @override
+  String get claimsOwedEmpty => 'अभी कुछ बकाया नहीं है।';
+
+  @override
+  String get claimsOwedApproved => 'स्वीकृत, भुगतान बाकी';
+
+  @override
+  String get claimsOwedSubmitted => 'जमा किया गया';
+
+  @override
+  String get claimsOwedTotal => 'कुल';
+
+  @override
+  String get claimsOwedLabel => 'दर्ज किया गया, गारंटी नहीं।';
+
+  @override
+  String claimsOpenCount(int count) {
+    return '$count खुले दावे';
+  }
+
+  @override
+  String claimsOldest(int count) {
+    return 'सबसे पुराना $count दिन से इंतज़ार में है';
+  }
+
+  @override
+  String get claimsSettingsNet => 'खर्च प्रतिपूर्ति घटाकर दिखाएँ';
+
+  @override
+  String get claimsSettingsNetHelp =>
+      'डैशबोर्ड, एनालिटिक्स और रिपोर्ट में नियोक्ता द्वारा लौटाई रकम खर्च से घटाई जाती है।';
+
+  @override
+  String get claimsSettingsReminders => 'दावा 30 दिन इंतज़ार करे तो याद दिलाएँ';
+
+  @override
+  String get claimsBuilderTitle => 'नया प्रतिपूर्ति दावा';
+
+  @override
+  String get claimsFieldTitle => 'शीर्षक';
+
+  @override
+  String get claimsFieldPayer => 'भुगतानकर्ता';
+
+  @override
+  String get claimsFieldNewPayer => 'नए भुगतानकर्ता का नाम';
+
+  @override
+  String get claimsFieldCurrency => 'दावे की मुद्रा (जैसे INR)';
+
+  @override
+  String get claimsFieldNotes => 'नोट्स';
+
+  @override
+  String get claimsChoosePayer =>
+      'बिना दावे वाले प्रतिपूर्ति योग्य खर्च देखने के लिए भुगतानकर्ता चुनें।';
+
+  @override
+  String get claimsNoUnclaimed =>
+      'इस भुगतानकर्ता के कोई बिना दावे वाले प्रतिपूर्ति योग्य खर्च नहीं।';
+
+  @override
+  String claimsRateLabel(String claim, String expense) {
+    return 'दर (1 $expense पर $claim)';
+  }
+
+  @override
+  String get claimsRateRequired => 'इस खर्च के लिए विनिमय दर दर्ज करें।';
+
+  @override
+  String get claimsTitleRequired => 'दावे को शीर्षक दें।';
+
+  @override
+  String get claimsPayerRequired => 'भुगतानकर्ता चुनें या नया नाम लिखें।';
+
+  @override
+  String get claimsSave => 'दावा सहेजें';
+
+  @override
+  String get claimsSaved => 'दावा मसौदे के रूप में सहेजा गया';
+
+  @override
+  String get claimsTotals => 'कुल';
+
+  @override
+  String get claimsClaimed => 'दावा किया';
+
+  @override
+  String get claimsApproved => 'स्वीकृत';
+
+  @override
+  String get claimsRejected => 'अस्वीकृत';
+
+  @override
+  String get claimsPaid => 'भुगतान हुआ';
+
+  @override
+  String get claimsOutstanding => 'बाकी';
+
+  @override
+  String get claimsOtherIncome => 'अन्य आय';
+
+  @override
+  String get claimsWrittenOff => 'छोड़ा गया';
+
+  @override
+  String get claimsFormula =>
+      'बाकी = स्वीकृत − भुगतान। अस्वीकृत खर्च कभी नहीं गिने जाते।';
+
+  @override
+  String get claimsItems => 'खर्च';
+
+  @override
+  String claimsItemRate(String rate, String delta) {
+    return 'दर $rate (पूर्णांकन $delta)';
+  }
+
+  @override
+  String get claimsItemRejectedNotClaimed => 'अस्वीकृत · फिर से बिना दावे का';
+
+  @override
+  String get claimsItemRejectedWrittenOff => 'अस्वीकृत · छोड़ दिया गया';
+
+  @override
+  String get claimsItemReimbursed => 'लौटाया';
+
+  @override
+  String get claimsRemoveItem => 'दावे से हटाएँ';
+
+  @override
+  String get claimsPayments => 'भुगतान';
+
+  @override
+  String get claimsNoPayments => 'अभी कोई भुगतान नहीं।';
+
+  @override
+  String get claimsPaymentRecorded => 'खाते में दर्ज';
+
+  @override
+  String get claimsPaymentLinked => 'जुड़ा हुआ लेन-देन';
+
+  @override
+  String get claimsRemovePayment => 'भुगतान हटाएँ';
+
+  @override
+  String get claimsRemovePaymentBody =>
+      'यह दावे के इतिहास में रहता है। इसका लेन-देन फिर से आय बन जाता है।';
+
+  @override
+  String get claimsTimeline => 'स्थिति समयरेखा';
+
+  @override
+  String get claimsPacks => 'दावा पैक';
+
+  @override
+  String get claimsNoPacks => 'अभी कोई दावा पैक नहीं।';
+
+  @override
+  String get claimsPackSummaryOnly => 'केवल सारांश';
+
+  @override
+  String get claimsDownloadPdf => 'PDF साझा करें';
+
+  @override
+  String get claimsDownloadCsv => 'CSV साझा करें';
+
+  @override
+  String get claimsPackExpired => 'समाप्त: फिर से बनाएँ';
+
+  @override
+  String get claimsActionSubmit => 'जमा करें';
+
+  @override
+  String get claimsActionApprove => 'स्वीकृति दर्ज करें';
+
+  @override
+  String get claimsActionPayment => 'भुगतान दर्ज करें';
+
+  @override
+  String get claimsActionClose => 'बंद करें';
+
+  @override
+  String get claimsActionCancel => 'दावा रद्द करें';
+
+  @override
+  String get claimsActionExport => 'दावा पैक निर्यात करें';
+
+  @override
+  String get claimsSubmitBody => 'जमा होने के बाद इसके खर्च नहीं बदलते।';
+
+  @override
+  String get claimsCancelBody =>
+      'इसके खर्च फिर से बिना दावे के हो जाते हैं। दावा रद्द के रूप में रखा जाता है।';
+
+  @override
+  String get claimsCloseBody => 'बंद दावे का इतिहास रहता है।';
+
+  @override
+  String get claimsCloseWriteOff => 'बाकी रकम की उम्मीद छोड़ दें';
+
+  @override
+  String get claimsApproveTitle => 'स्वीकृति दर्ज करें';
+
+  @override
+  String get claimsApproveFull => 'स्वीकृत';
+
+  @override
+  String get claimsApproveReject => 'अस्वीकृत';
+
+  @override
+  String claimsApprovedAmount(String amount) {
+    return 'स्वीकृत रकम (अधिकतम $amount)';
+  }
+
+  @override
+  String get claimsRejectWriteOff => 'बिना दावे का करने के बजाय छोड़ दें';
+
+  @override
+  String get claimsPaymentTitle => 'भुगतान दर्ज करें';
+
+  @override
+  String get claimsPaymentRecord => 'खाते में दर्ज करें';
+
+  @override
+  String get claimsPaymentLink => 'लेन-देन जोड़ें';
+
+  @override
+  String get claimsPaymentAccount => 'खाता';
+
+  @override
+  String get claimsPaymentAmount => 'मिली रकम';
+
+  @override
+  String get claimsPaymentExtra => 'बाकी से अधिक रकम को अन्य आय मानें';
+
+  @override
+  String get claimsPaymentNoCandidates =>
+      'स्वीकृति की तारीख के पास इस मुद्रा में कोई आने वाला लेन-देन नहीं।';
+
+  @override
+  String get claimsPackParts => 'शामिल करें';
+
+  @override
+  String get claimsPartReceipts => 'रसीदें';
+
+  @override
+  String get claimsPartCategories => 'श्रेणियाँ';
+
+  @override
+  String get claimsPartDescriptions => 'विवरण';
+
+  @override
+  String get claimsPartNotes => 'नोट्स';
+
+  @override
+  String get claimsPartCsv => 'CSV फ़ाइल भी';
+
+  @override
+  String get claimsPackCreate => 'पैक बनाएँ';
+
+  @override
+  String get claimsDone => 'सहेजा गया';
+
+  @override
+  String claimsEvent(String event, String date) {
+    return '$date को $event';
+  }
+
+  @override
+  String get claimsErrExpenseInClaim =>
+      'कोई खर्च पहले से दूसरे दावे में है। एक खर्च केवल एक खुले दावे में हो सकता है।';
+
+  @override
+  String get claimsErrOverpaid =>
+      'यह बाकी रकम से अधिक है। अतिरिक्त को अन्य आय मानें, या कम दर्ज करें।';
+
+  @override
+  String get claimsErrFxRate =>
+      'दूसरी मुद्रा के खर्च के लिए दावे की विनिमय दर चाहिए।';
+
+  @override
+  String get claimsErrNotFullyPaid =>
+      'इस दावे पर अभी पैसा बाकी है। भुगतान दर्ज करें, या बाकी छोड़ दें।';
+
+  @override
+  String get claimsErrPartEmpty =>
+      'चुने गए किसी हिस्से में शामिल करने को कुछ नहीं है। उसे हटाएँ।';
+
+  @override
+  String get claimsErrApprovedAbove =>
+      'स्वीकृत रकम खर्च की दावा रकम से अधिक नहीं हो सकती।';
+
+  @override
+  String get claimsErrHasPayments =>
+      'रद्द करने से पहले इस दावे के भुगतान हटाएँ।';
+
+  @override
+  String get claimsErrNotReimbursable =>
+      'केवल आपके पोस्ट किए गए खर्च ही प्रतिपूर्ति योग्य चिह्नित या दावे में जोड़े जा सकते हैं।';
+
+  @override
+  String get claimsErrLimit => 'आप अधिकतम 200 खुले दावे रख सकते हैं।';
+
+  @override
+  String get claimsMarkReimbursable => 'प्रतिपूर्ति योग्य चिह्नित करें';
+
+  @override
+  String get claimsUnmarkReimbursable => 'प्रतिपूर्ति चिह्न हटाएँ';
+
+  @override
+  String claimsMarked(int count) {
+    return '$count प्रतिपूर्ति योग्य चिह्नित';
+  }
+
+  @override
+  String claimsReimbursableChip(String payer) {
+    return 'प्रतिपूर्ति योग्य · $payer';
+  }
+
+  @override
+  String get claimsFilterReimbursable => 'केवल प्रतिपूर्ति योग्य';
+
+  @override
+  String get claimsFilterUnclaimed => 'प्रतिपूर्ति योग्य, अभी दावा नहीं किया';
+
+  @override
+  String claimsUnmarked(int count) {
+    return '$count अब प्रतिपूर्ति योग्य नहीं';
+  }
+
+  @override
+  String get claimsUnmarkBody =>
+      'चुने गए खर्च अब प्रतिपूर्ति योग्य नहीं रहेंगे। दावे में शामिल खर्च दावे से हटने तक चिह्नित रहता है।';
+
+  @override
+  String get claimsDetailStatus => 'स्थिति';
+
+  @override
+  String get claimsDetailPeriod => 'अवधि';
+
+  @override
+  String get claimsDetailReference => 'संदर्भ';
+
+  @override
+  String get claimsDetailWaiting => 'इंतज़ार';
+
+  @override
+  String get claimsDetailSubmittedOn => 'जमा करने की तारीख';
+
+  @override
+  String get claimsDetailApprovedOn => 'स्वीकृति की तारीख';
+
+  @override
+  String get claimsDetailPaidOn => 'भुगतान की तारीख';
+
+  @override
+  String get claimsDetailClosedOn => 'बंद करने की तारीख';
+
+  @override
+  String claimsItemApprovedOf(String amount) {
+    return 'स्वीकृत $amount';
+  }
+
+  @override
+  String claimsItemReimbursedOf(String amount) {
+    return 'लौटाया $amount';
+  }
+
+  @override
+  String claimsItemExpenseOf(String amount) {
+    return 'खर्च $amount';
+  }
+
+  @override
+  String get claimsItemReceipt => 'रसीद संलग्न';
+
+  @override
+  String claimsPackCreatedOn(String date) {
+    return '$date को बनाया गया';
+  }
+
+  @override
+  String get claimsApproveDate => 'स्वीकृति की तारीख';
+
+  @override
+  String get claimsErrLinkedPayment =>
+      'यह भुगतान एक प्रतिपूर्ति दावे से जुड़ा है। पहले इसे दावे से हटाएँ।';
+
+  @override
+  String get claimsErrLinkedItem =>
+      'यह खर्च एक प्रतिपूर्ति दावे में है। पहले इसे दावे से हटाएँ।';
+
+  @override
+  String get claimsErrPayerMismatch =>
+      'कोई खर्च किसी दूसरे भुगतानकर्ता के लिए प्रतिपूर्ति योग्य चिह्नित है। पहले उसका भुगतानकर्ता बदलें।';
+
+  @override
+  String get claimsErrPayerArchived =>
+      'यह भुगतानकर्ता संग्रहीत है। उसे वापस लाएँ या कोई दूसरा चुनें।';
+
+  @override
+  String get claimsErrPayerExists => 'इस नाम का भुगतानकर्ता पहले से है।';
+
+  @override
+  String get claimsErrNotDraft =>
+      'केवल मसौदा दावे के खर्च बदल सकते हैं। दावा फिर से लोड किया गया है।';
+
+  @override
+  String get claimsErrStatusInvalid =>
+      'इस दावे की स्थिति बदल गई है, इसलिए यह कदम अभी संभव नहीं। दावा फिर से लोड किया गया है।';
+
+  @override
+  String get claimsErrNotApproved =>
+      'दावा स्वीकृत होने के बाद भुगतान दर्ज करें।';
+
+  @override
+  String get claimsErrEmpty => 'पहले दावे में कम से कम एक खर्च जोड़ें।';
+
+  @override
+  String get claimsErrHasItems =>
+      'भुगतानकर्ता और मुद्रा केवल बिना खर्च वाले मसौदे में बदलते हैं।';
+
+  @override
+  String get claimsErrNothingToAdd =>
+      'इस अवधि में इस भुगतानकर्ता के कोई बिना दावे वाले प्रतिपूर्ति योग्य खर्च नहीं हैं।';
+
+  @override
+  String claimsErrTooManyItems(String max) {
+    return 'एक दावे में अधिकतम $max खर्च हो सकते हैं।';
+  }
+
+  @override
+  String claimsErrOverpaidAmount(String amount) {
+    return 'यह बाकी $amount से अधिक है। अतिरिक्त को अन्य आय मानें, या कम दर्ज करें।';
+  }
+
+  @override
+  String claimsErrFxRateFor(String currency) {
+    return '$currency के खर्च के लिए दावे की विनिमय दर चाहिए।';
+  }
+
+  @override
+  String claimsErrApprovedAboveAmount(String amount) {
+    return 'स्वीकृत रकम अधिकतम $amount हो सकती है।';
+  }
+
+  @override
+  String get claimsErrPackTooLarge =>
+      'एक दावा पैक के लिए रसीदें बहुत बड़ी हैं। रसीदें हटाएँ या दावे को बाँटें।';
+
+  @override
+  String get claimsErrPaymentLocked =>
+      'बंद या रद्द दावे के भुगतान नहीं बदल सकते।';
+
+  @override
+  String get claimsErrPaymentIneligible =>
+      'यह लेन-देन दावे का भुगतान नहीं कर सकता। दावे की मुद्रा में कोई पोस्ट की गई आय चुनें।';
+
+  @override
+  String claimsErrPaymentCurrency(String currency) {
+    return 'भुगतान दावे की मुद्रा $currency में होना चाहिए।';
+  }
+
+  @override
+  String get claimsEventCreated => 'बनाया गया';
+
+  @override
+  String get claimsEventEdited => 'बदला गया';
+
+  @override
+  String get claimsEventItemAdded => 'खर्च जोड़े गए';
+
+  @override
+  String get claimsEventItemRemoved => 'खर्च हटाया गया';
+
+  @override
+  String get claimsEventSubmitted => 'जमा किया गया';
+
+  @override
+  String get claimsEventApproved => 'स्वीकृति दर्ज की गई';
+
+  @override
+  String get claimsEventPaymentRecorded => 'भुगतान दर्ज किया गया';
+
+  @override
+  String get claimsEventPaymentRemoved => 'भुगतान हटाया गया';
+
+  @override
+  String get claimsEventPaid => 'पूरा भुगतान हुआ';
+
+  @override
+  String get claimsEventClosed => 'बंद किया गया';
+
+  @override
+  String get claimsEventCancelled => 'रद्द किया गया';
+
+  @override
+  String get claimsEventPackCreated => 'दावा पैक बनाया गया';
+
+  @override
+  String get claimsEventReminderSent => 'याद दिलाया गया';
+
+  @override
+  String get claimsEventOther => 'अपडेट किया गया';
+
+  @override
+  String get claimsNotFoundTitle => 'दावा नहीं मिला';
+
+  @override
+  String get claimsNotFoundBody =>
+      'शायद इसे हटा दिया गया है, या यह आपका नहीं है।';
+
+  @override
+  String get claimsBackToList => 'दावों पर वापस जाएँ';
+
+  @override
+  String get claimsPaymentDate => 'मिलने की तारीख';
+
+  @override
+  String get claimsPaymentNote => 'नोट (वैकल्पिक)';
+
+  @override
+  String get claimsPaymentCandidate => 'आने वाला लेन-देन';
+
+  @override
+  String claimsPaymentChooseAccount(String currency) {
+    return '$currency में कोई खाता चुनें।';
+  }
+
+  @override
+  String get claimsPaymentChooseCandidate => 'कोई आने वाला लेन-देन चुनें।';
+
+  @override
+  String claimsPaymentOtherIncomeOf(String amount) {
+    return '$amount अन्य आय के रूप में';
+  }
+
+  @override
+  String get claimsPaymentVoidToo =>
+      'Montra द्वारा दर्ज प्रतिपूर्ति लेन-देन भी रद्द करें';
+
+  @override
+  String get claimsPaymentRemoved => 'हटाया गया';
+
+  @override
+  String claimsAmountTooHigh(String amount) {
+    return 'अधिकतम $amount।';
+  }
+
+  @override
+  String get claimsModeHand => 'खर्च चुनें';
+
+  @override
+  String get claimsModeRange => 'एक तारीख सीमा के सभी';
+
+  @override
+  String get claimsRangeFrom => 'खर्च कब से';
+
+  @override
+  String get claimsRangeTo => 'खर्च कब तक';
+
+  @override
+  String get claimsRangeRequired => 'पहला और आखिरी दिन चुनें।';
+
+  @override
+  String get claimsRangeOrder => 'सीमा शुरू होने से पहले खत्म होती है।';
+
+  @override
+  String claimsRangeCount(int count) {
+    return 'इस सीमा के $count बिना दावे वाले खर्च जोड़े जाएँगे।';
+  }
+
+  @override
+  String get claimsFieldPeriodFrom => 'दावे की अवधि कब से (वैकल्पिक)';
+
+  @override
+  String get claimsFieldPeriodTo => 'दावे की अवधि कब तक (वैकल्पिक)';
+
+  @override
+  String get claimsFieldReference => 'भुगतानकर्ता का दावा संदर्भ (वैकल्पिक)';
+
+  @override
+  String get claimsCurrencyRequired =>
+      'तीन अक्षरों का मुद्रा कोड लिखें, जैसे INR।';
+
+  @override
+  String get claimsRatesTitle => 'विनिमय दरें';
+
+  @override
+  String get claimsRateInvalid => 'धनात्मक दर लिखें, जैसे 83.25।';
+
+  @override
+  String claimsRateConverted(String amount, String rate) {
+    return '≈ $amount, दर $rate';
+  }
+
+  @override
+  String get claimsExpensesError => 'खर्च लोड नहीं हो सके।';
+
+  @override
+  String get claimsSettingsError => 'दावा सेटिंग लोड नहीं हो सकीं।';
+
+  @override
+  String get claimsViewNet =>
+      'खर्च, दावों से नियोक्ताओं द्वारा लौटाई रकम घटाकर दिखाया गया है।';
+
+  @override
+  String claimsViewNetAmount(String amount) {
+    return 'खर्च, दावों से नियोक्ताओं द्वारा लौटाई रकम ($amount) घटाकर दिखाया गया है।';
+  }
+
+  @override
+  String get claimsViewGross =>
+      'खर्च में दावों से नियोक्ताओं द्वारा लौटाई रकम शामिल है।';
+
+  @override
+  String get claimsOwedByEmployers => 'नियोक्ताओं पर बकाया';
+
+  @override
+  String get claimsActionEdit => 'बदलें';
+
+  @override
+  String get claimsActionAddItems => 'खर्च जोड़ें';
+
+  @override
+  String get claimsEditTitle => 'दावा बदलें';
+
+  @override
+  String get claimsEditSaved => 'दावा अपडेट किया गया';
+
+  @override
+  String get claimsEditNotAllowed => 'रद्द किए गए दावे को बदला नहीं जा सकता।';
+
+  @override
+  String get claimsPayerLocked =>
+      'भुगतानकर्ता और मुद्रा तभी बदलते हैं जब मसौदे में कोई खर्च न हो।';
+
+  @override
+  String get claimsAddItemsTitle => 'दावे में खर्च जोड़ें';
+
+  @override
+  String get claimsAddItemsSave => 'दावे में जोड़ें';
+
+  @override
+  String get claimsAddItemsNotDraft =>
+      'खर्च केवल मसौदा दावे में जोड़े जा सकते हैं।';
+
+  @override
+  String get claimsItemsAdded => 'खर्च जोड़े गए';
+
+  @override
+  String get claimsChooseItems => 'कम से कम एक खर्च चुनें।';
+
+  @override
+  String claimsErrPayerLimit(String limit) {
+    return 'आप अधिकतम $limit भुगतानकर्ता नाम रख सकते हैं, संग्रहीत नाम मिलाकर। कोई मौजूदा भुगतानकर्ता चुनें।';
+  }
+
+  @override
+  String get widgetClaims => 'प्रतिपूर्ति दावे';
+
+  @override
+  String get widgetClaimsHelp =>
+      'नियोक्ताओं पर आपका बकाया और पैसे का इंतज़ार कर रहे दावे।';
+
+  @override
+  String get searchSectionClaims => 'प्रतिपूर्ति दावे';
+
+  @override
+  String get notifCategoryClaims => 'प्रतिपूर्ति दावे';
+
+  @override
+  String get limitsOpenClaims => 'खुले प्रतिपूर्ति दावे';
+
+  @override
+  String get limitsClaimPayers => 'प्रतिपूर्ति भुगतानकर्ता';
+
+  @override
+  String get limitsTaxSaverEntries =>
+      'हर वित्त वर्ष में टैक्स सेवर प्रविष्टियाँ';
+
+  @override
+  String get calendarKindCardDue => 'कार्ड भुगतान देय';
+
+  @override
+  String get calendarKindCardStatement => 'कार्ड स्टेटमेंट';
+
+  @override
+  String get widgetCards => 'क्रेडिट कार्ड';
+
+  @override
+  String get widgetCardsHelp =>
+      'आपके कार्डों पर बकाया, हर सीमा का कितना उपयोग हुआ और अगली देय तिथि।';
+
+  @override
+  String get homePlanCards => 'कार्ड';
+
+  @override
+  String get searchSectionCards => 'क्रेडिट कार्ड';
+
+  @override
+  String get limitsCards => 'प्रबंधित क्रेडिट कार्ड';
+
+  @override
+  String get limitsHoldings => 'निवेश (संग्रहित नहीं)';
+
+  @override
+  String get notifCategoryCards => 'क्रेडिट कार्ड';
+
+  @override
+  String get cardsTitle => 'क्रेडिट कार्ड';
+
+  @override
+  String get cardsDetailTitle => 'कार्ड';
+
+  @override
+  String get cardsLoading => 'कार्ड लोड हो रहे हैं';
+
+  @override
+  String get cardsEmptyTitle => 'अभी कोई क्रेडिट कार्ड नहीं';
+
+  @override
+  String get cardsEmptyBody =>
+      'स्टेटमेंट दिन और देय दिन के साथ एक क्रेडिट कार्ड खाता जोड़ें, फिर अपने स्टेटमेंट से उसे यहाँ प्रबंधित करें। Montra कभी आपके बैंक से नहीं जुड़ता।';
+
+  @override
+  String get cardsAddAccount => 'क्रेडिट कार्ड खाता जोड़ें';
+
+  @override
+  String get cardsNoneManaged =>
+      'अभी यहाँ कोई कार्ड प्रबंधित नहीं है। नीचे अपने किसी क्रेडिट कार्ड खाते को चुनें।';
+
+  @override
+  String get cardsManageTitle => 'कार्ड प्रबंधित करें';
+
+  @override
+  String get cardsManageIntro =>
+      'आपके क्रेडिट कार्ड खाते जो अभी यहाँ प्रबंधित नहीं हैं।';
+
+  @override
+  String cardsManageNamed(String name) {
+    return '$name प्रबंधित करें';
+  }
+
+  @override
+  String get cardsManageBody =>
+      'बिलिंग चक्र के लिए स्टेटमेंट दिन और देय दिन ज़रूरी हैं। क्रेडिट सीमा और आख़िरी 4 अंक वैकल्पिक हैं और खाते पर सहेजे जाते हैं।';
+
+  @override
+  String get cardsManageAction => 'यह कार्ड प्रबंधित करें';
+
+  @override
+  String get cardsManaged => 'कार्ड अब यहाँ प्रबंधित है';
+
+  @override
+  String get cardsArchivedTitle => 'संग्रहित कार्ड';
+
+  @override
+  String get cardsArchivedLabel => 'संग्रहित';
+
+  @override
+  String get cardsRestore => 'वापस लाएँ';
+
+  @override
+  String cardsRestoreNamed(String name) {
+    return '$name वापस लाएँ';
+  }
+
+  @override
+  String get cardsRestored => 'कार्ड वापस लाया गया';
+
+  @override
+  String cardsFairUse(int count, int max) {
+    return '$max में से $count कार्ड प्रबंधित (उचित उपयोग)।';
+  }
+
+  @override
+  String get cardsNotLinked =>
+      'यहाँ सब कुछ आपके अपने स्टेटमेंट और लेन-देन से आता है। Montra कभी आपके बैंक से नहीं जुड़ता, पैसे नहीं भेजता और कभी पूरा कार्ड नंबर नहीं माँगता।';
+
+  @override
+  String get cardsNeedsCycleDays => 'स्टेटमेंट दिन और देय दिन सेट करें';
+
+  @override
+  String get cardsNeedsCycleDaysBody =>
+      'बिलिंग चक्र, देय तिथियाँ और स्टेटमेंट के लिए इस कार्ड का स्टेटमेंट दिन और देय दिन चाहिए। उन्हें कार्ड सेटिंग्स में सेट करें।';
+
+  @override
+  String get cardsBalance => 'शेष राशि';
+
+  @override
+  String get cardsNoLimit =>
+      'कितनी सीमा उपयोग हुई यह देखने के लिए कार्ड सेटिंग्स में क्रेडिट सीमा सेट करें।';
+
+  @override
+  String get cardsUtilizationLabel => 'उपयोग की गई सीमा';
+
+  @override
+  String cardsUtilizationUsed(String percent) {
+    return 'सीमा का $percent % उपयोग हुआ';
+  }
+
+  @override
+  String cardsOutstandingOfLimit(String outstanding, String limit) {
+    return '$limit की सीमा में से $outstanding बकाया';
+  }
+
+  @override
+  String get cardsUtilizationNote =>
+      'सीमा का 30 % से ज़्यादा उपयोग में है। कुछ ऋणदाता इसे देखते हैं; यह केवल एक सूचना है।';
+
+  @override
+  String get cardsHowCalculated => 'इसकी गणना कैसे होती है?';
+
+  @override
+  String cardsInterestFree(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return 'आज ख़र्च करें, $date तक चुकाएँ — $_temp0';
+  }
+
+  @override
+  String cardsNextDue(String date) {
+    return 'अगली देय तिथि $date';
+  }
+
+  @override
+  String get cardsNextDueLabel => 'अगली देय तिथि';
+
+  @override
+  String get cardsEstimate => 'अनुमान';
+
+  @override
+  String get cardsEstimateNote =>
+      'अनुमान — सटीक आँकड़ों के लिए अपना स्टेटमेंट दर्ज करें।';
+
+  @override
+  String get cardsEstimateAmount => 'Montra का चक्र कुल';
+
+  @override
+  String get cardsStatusPaidInFull => 'पूरा चुकाया';
+
+  @override
+  String get cardsStatusMinimumPaid => 'न्यूनतम चुकाया';
+
+  @override
+  String get cardsStatusPartiallyPaid => 'आंशिक रूप से चुकाया';
+
+  @override
+  String get cardsStatusUnpaid => 'अदत्त';
+
+  @override
+  String get cardsStatusOverdue => 'अतिदेय';
+
+  @override
+  String get cardsStatusNotRecorded => 'स्टेटमेंट दर्ज नहीं';
+
+  @override
+  String get cardsStatusLabel => 'स्थिति';
+
+  @override
+  String get cardsMoreActions => 'कार्ड के और विकल्प';
+
+  @override
+  String get cardsSettingsTitle => 'कार्ड सेटिंग्स';
+
+  @override
+  String get cardsArchive => 'कार्ड संग्रहित करें';
+
+  @override
+  String get cardsArchiveTitle => 'यह कार्ड संग्रहित करें?';
+
+  @override
+  String get cardsArchiveBody =>
+      'यह अवलोकन, रिमाइंडर, कैलेंडर और कर्ज़-मुक्त योजनाकार से हट जाएगा। स्टेटमेंट, शुल्क टैग और EMI रखे जाते हैं, और खाता नहीं बदलता। आप इसे बाद में वापस ला सकते हैं।';
+
+  @override
+  String get cardsArchived => 'कार्ड संग्रहित किया गया';
+
+  @override
+  String get cardsArchivedNotice =>
+      'यह कार्ड संग्रहित है: यह अवलोकन, रिमाइंडर या कैलेंडर में नहीं है। इसका इतिहास रखा गया है।';
+
+  @override
+  String get cardsNotFoundTitle => 'कार्ड नहीं मिला';
+
+  @override
+  String get cardsNotFoundBody => 'यह कार्ड मौजूद नहीं है या आपका नहीं है।';
+
+  @override
+  String get cardsOpenOverview => 'क्रेडिट कार्ड खोलें';
+
+  @override
+  String get cardsOpenCard => 'कार्ड खोलें';
+
+  @override
+  String get cardsBilledTitle => 'पिछला स्टेटमेंट (बिल किया गया)';
+
+  @override
+  String get cardsUnbilledTitle => 'मौजूदा चक्र (बिल नहीं हुआ)';
+
+  @override
+  String get cardsCycleLabel => 'चक्र';
+
+  @override
+  String get cardsStatementAmount => 'स्टेटमेंट राशि';
+
+  @override
+  String get cardsStatementAmountHelp =>
+      'आपके बैंक के स्टेटमेंट पर कुल देय राशि।';
+
+  @override
+  String get cardsMinimumDue => 'न्यूनतम देय';
+
+  @override
+  String get cardsDueDateLabel => 'देय तिथि';
+
+  @override
+  String get cardsDueDateHelp =>
+      'स्टेटमेंट पर छपी हुई: स्टेटमेंट तिथि के बाद, 90 दिनों के भीतर।';
+
+  @override
+  String get cardsPaidOnTime => 'देय तिथि तक चुकाया';
+
+  @override
+  String get cardsPaidAfterDue => 'देय तिथि के बाद चुकाया';
+
+  @override
+  String get cardsRemaining => 'अभी चुकाना बाक़ी';
+
+  @override
+  String get cardsMontraTotal => 'Montra का चक्र कुल';
+
+  @override
+  String get cardsMontraTotalWas => 'इस चक्र के लिए Montra का कुल:';
+
+  @override
+  String get cardsDifference => 'स्टेटमेंट − Montra';
+
+  @override
+  String cardsDifferenceShort(String amount) {
+    return 'अंतर $amount';
+  }
+
+  @override
+  String get cardsNoDifference => 'कोई अंतर नहीं';
+
+  @override
+  String get cardsCompareCycle => 'Montra से तुलना करें';
+
+  @override
+  String get cardsSpends => 'ख़र्च';
+
+  @override
+  String get cardsCredits => 'रिफ़ंड और क्रेडिट';
+
+  @override
+  String cardsCycleTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेन-देन',
+      one: '1 लेन-देन',
+    );
+    return 'चक्र कुल ($_temp0)';
+  }
+
+  @override
+  String get cardsPaymentsNotCounted => 'भुगतान (ख़र्च में नहीं गिने जाते)';
+
+  @override
+  String get cardsCycleEmpty => 'इस चक्र में कोई लेन-देन नहीं।';
+
+  @override
+  String get cardsTxnSpend => 'ख़र्च';
+
+  @override
+  String get cardsTxnCredit => 'रिफ़ंड या क्रेडिट';
+
+  @override
+  String get cardsTxnPayment => 'भुगतान';
+
+  @override
+  String get cardsTxnNotCounted => 'गिना नहीं गया';
+
+  @override
+  String get cardsTxnPending => 'लंबित';
+
+  @override
+  String get cardsRecordStatement => 'स्टेटमेंट दर्ज करें';
+
+  @override
+  String get cardsRecordStatementSub => 'अपने बैंक के PDF या SMS से';
+
+  @override
+  String get cardsEditStatement => 'स्टेटमेंट बदलें';
+
+  @override
+  String get cardsRecordPayment => 'भुगतान दर्ज करें';
+
+  @override
+  String get cardsRecordPaymentSub => 'आपके किसी खाते से किया गया भुगतान';
+
+  @override
+  String get cardsAddFee => 'शुल्क जोड़ें';
+
+  @override
+  String get cardsEmiAction => 'ख़रीद को EMI में बदलें';
+
+  @override
+  String get cardsEmiActionSub =>
+      'एक जुड़ा हुआ ऋण बनाता है; शेष राशि नहीं बदलती';
+
+  @override
+  String get cardsStatementsTitle => 'स्टेटमेंट';
+
+  @override
+  String get cardsStatementsEmpty => 'अभी कोई बंद चक्र नहीं।';
+
+  @override
+  String cardsStatementOn(String date) {
+    return '$date का स्टेटमेंट';
+  }
+
+  @override
+  String get cardsHistory => 'इतिहास';
+
+  @override
+  String get cardsHistoryTitle => 'स्टेटमेंट इतिहास';
+
+  @override
+  String get cardsHistoryEmpty => 'कोई संशोधन नहीं।';
+
+  @override
+  String cardsRevision(int revision, String change) {
+    return 'संशोधन $revision · $change';
+  }
+
+  @override
+  String get cardsChangeRecorded => 'दर्ज किया गया';
+
+  @override
+  String get cardsChangeEdited => 'बदला गया';
+
+  @override
+  String get cardsChangeVoided => 'रद्द किया गया';
+
+  @override
+  String get cardsChangeOther => 'बदला गया';
+
+  @override
+  String get cardsChangedOn => 'तिथि';
+
+  @override
+  String get cardsVoided => 'रद्द';
+
+  @override
+  String get cardsFeesTitle => 'शुल्क और ब्याज';
+
+  @override
+  String get cardsFeesEmpty => 'पिछले 12 महीनों में कोई शुल्क दर्ज नहीं।';
+
+  @override
+  String get cardsFeeFinanceCharge => 'वित्त शुल्क';
+
+  @override
+  String get cardsFeeLateFee => 'विलंब शुल्क';
+
+  @override
+  String get cardsFeeGst => 'GST';
+
+  @override
+  String get cardsFeeAnnualFee => 'वार्षिक शुल्क';
+
+  @override
+  String get cardsFeeOther => 'अन्य शुल्क';
+
+  @override
+  String get cardsFeeRemove => 'शुल्क टैग हटाएँ';
+
+  @override
+  String get cardsFeeRemoveTitle => 'यह शुल्क टैग हटाएँ?';
+
+  @override
+  String get cardsFeeRemoveBody =>
+      'लेन-देन बना रहता है; केवल उसका शुल्क टैग हटता है (इतिहास में रखा जाता है)।';
+
+  @override
+  String get cardsFeeRemoved => 'शुल्क टैग हटाया गया';
+
+  @override
+  String get cardsFeeIntro =>
+      'इस कार्ड पर पहले से मौजूद किसी शुल्क को टैग करें, या कार्ड पर नए शुल्क को ख़र्च के रूप में दर्ज करें।';
+
+  @override
+  String get cardsFeeKind => 'शुल्क का प्रकार';
+
+  @override
+  String get cardsFeeExisting => 'इस कार्ड पर पहले से मौजूद शुल्क';
+
+  @override
+  String get cardsFeeNew => 'नया शुल्क';
+
+  @override
+  String get cardsFeeCharge => 'शुल्क';
+
+  @override
+  String get cardsPickCharge => 'इस कार्ड पर एक शुल्क चुनें';
+
+  @override
+  String get cardsFeeAmount => 'लिया गया शुल्क';
+
+  @override
+  String get cardsFeeRecorded => 'शुल्क दर्ज किया गया';
+
+  @override
+  String get cardsEmisTitle => 'कार्ड EMI';
+
+  @override
+  String get cardsEmisEmpty => 'कोई ख़रीद EMI में नहीं बदली गई।';
+
+  @override
+  String get cardsEmiPurchase => 'ख़रीद';
+
+  @override
+  String get cardsPickPurchase => 'इस कार्ड पर एक ख़रीद चुनें';
+
+  @override
+  String get cardsEmiNoCost => 'नो-कॉस्ट EMI';
+
+  @override
+  String get cardsEmiNoCostHelp =>
+      '0 %: बैंक का ब्याज छूट से बराबर हो जाता है।';
+
+  @override
+  String get cardsEmiStandard => 'सामान्य EMI';
+
+  @override
+  String cardsEmiMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months महीने',
+      one: '1 महीना',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardsEmiIntro =>
+      'ऋण और EMI योजनाकार में ख़रीद से जुड़ा ठीक एक ऋण बनाता है, जिसकी पहली EMI नीचे दी गई तारीख़ पर है (पहले से वह उस स्टेटमेंट की देय तिथि होती है जिसमें यह ख़रीद शामिल है)। कोई शेष राशि नहीं बदलती।';
+
+  @override
+  String get cardsEmiTenure => 'अवधि (महीने)';
+
+  @override
+  String cardsEmiTenureInvalid(int max) {
+    return '1 से $max महीने दर्ज करें।';
+  }
+
+  @override
+  String get cardsEmiRate => 'सालाना ब्याज दर';
+
+  @override
+  String get cardsEmiProcessingFee => 'प्रोसेसिंग शुल्क';
+
+  @override
+  String get cardsEmiGst => 'ब्याज पर GST';
+
+  @override
+  String get cardsEmiGstHelp => 'जैसा आपके स्टेटमेंट पर दिखाया गया है।';
+
+  @override
+  String get cardsEmiCreate => 'EMI बनाएँ';
+
+  @override
+  String get cardsEmiCreated => 'कार्ड EMI बनाई गई';
+
+  @override
+  String get cardsEmiUnavailableTitle => 'कार्ड EMI उपलब्ध नहीं हैं';
+
+  @override
+  String get cardsEmiUnavailableBody =>
+      'इस सर्वर पर अभी कार्ड EMI नहीं बनाई जा सकतीं।';
+
+  @override
+  String get cardsStatementIntro =>
+      'अपने बैंक के स्टेटमेंट PDF या SMS से आँकड़े लिखें। Montra इनकी तुलना अपने चक्र कुल से करता है।';
+
+  @override
+  String get cardsStatementDate => 'स्टेटमेंट तिथि';
+
+  @override
+  String get cardsRewardPoints => 'रिवॉर्ड पॉइंट';
+
+  @override
+  String get cardsRewardPointsInvalid =>
+      '1,000,000,000 तक की पूर्ण संख्या दर्ज करें।';
+
+  @override
+  String get cardsStatementRecorded => 'स्टेटमेंट दर्ज किया गया';
+
+  @override
+  String get cardsStatementSaved =>
+      'स्टेटमेंट सहेजा गया; पिछला संस्करण इतिहास में रखा गया';
+
+  @override
+  String get cardsStatementVoided =>
+      'स्टेटमेंट रद्द किया गया; यह इतिहास में रखा गया';
+
+  @override
+  String get cardsStatementNotFoundTitle => 'स्टेटमेंट नहीं मिला';
+
+  @override
+  String get cardsStatementNotFoundBody =>
+      'यह स्टेटमेंट अब इस कार्ड पर दर्ज नहीं है। हो सकता है इसे रद्द किया गया हो।';
+
+  @override
+  String get cardsAllRecordedTitle => 'हर स्टेटमेंट दर्ज है';
+
+  @override
+  String get cardsAllRecordedBody =>
+      'पिछले 12 में से हर बंद चक्र का स्टेटमेंट दर्ज है। किसी को कार्ड की स्टेटमेंट सूची से बदलें।';
+
+  @override
+  String get cardsVoid => 'स्टेटमेंट रद्द करें';
+
+  @override
+  String get cardsVoidTitle => 'यह स्टेटमेंट रद्द करें?';
+
+  @override
+  String get cardsVoidBody =>
+      'यह इतिहास में रखा जाता है। जब तक आप स्टेटमेंट दर्ज नहीं करते, चक्र फिर से Montra का अनुमान दिखाएगा।';
+
+  @override
+  String get cardsBankSide => 'स्टेटमेंट';
+
+  @override
+  String get cardsMontraSide => 'Montra की ओर: गिने गए लेन-देन';
+
+  @override
+  String get cardsWhy => 'आँकड़े अलग क्यों हो सकते हैं';
+
+  @override
+  String get cardsPaymentsTitle => 'इस चक्र में भुगतान';
+
+  @override
+  String get cardsPaymentsNeverCounted =>
+      'भुगतान और सुधार कभी ख़र्च में नहीं गिने जाते।';
+
+  @override
+  String get cardsPaymentsEmpty => 'इस चक्र में कोई भुगतान नहीं।';
+
+  @override
+  String get cardsBeforeStart => 'चक्र से ठीक पहले';
+
+  @override
+  String get cardsBeforeStartBody =>
+      'चक्र शुरू होने से 5 दिन पहले गिने गए। हो सकता है आपके बैंक ने इन्हें इस स्टेटमेंट में बिल किया हो।';
+
+  @override
+  String get cardsAfterEnd => 'स्टेटमेंट तिथि के ठीक बाद';
+
+  @override
+  String get cardsAfterEndBody =>
+      'स्टेटमेंट तिथि के 5 दिन बाद गिने गए। हो सकता है आपके बैंक ने इन्हें इस स्टेटमेंट में बिल किया हो।';
+
+  @override
+  String get cardsBoundaryEmpty => 'कोई नहीं।';
+
+  @override
+  String get cardsExplainsDifference => 'अंतर को समझाता है';
+
+  @override
+  String get cardsCarriedFromPrevious => 'पिछले स्टेटमेंट से बाक़ी';
+
+  @override
+  String get cardsExplainMatches =>
+      'स्टेटमेंट Montra के चक्र कुल से मेल खाता है।';
+
+  @override
+  String get cardsExplainDifferenceShown =>
+      'स्टेटमेंट और Montra का कुल अलग हैं। हर ओर के लेन-देन नीचे दिए गए हैं।';
+
+  @override
+  String get cardsExplainCarriedBalance =>
+      'इस स्टेटमेंट तिथि तक पिछले स्टेटमेंट का कुछ हिस्सा नहीं चुकाया गया था; बैंक इसे स्टेटमेंट राशि में शामिल करते हैं।';
+
+  @override
+  String get cardsExplainBoundaryMatches =>
+      'चक्र के ठीक बाहर का एक लेन-देन अंतर के बराबर है: हो सकता है आपके बैंक ने इसे इस स्टेटमेंट में बिल किया हो।';
+
+  @override
+  String get cardsExplainNotRecorded =>
+      'कोई स्टेटमेंट दर्ज नहीं है: राशि Montra का अनुमान है। सटीक आँकड़ों के लिए अपना स्टेटमेंट दर्ज करें।';
+
+  @override
+  String get cardsExplainOther => 'कोई और कारण (देखने के लिए ऐप अपडेट करें)।';
+
+  @override
+  String get cardsPaymentIntro =>
+      'अपने किसी खाते से इस कार्ड को किया गया भुगतान दर्ज करें। यह ट्रांसफ़र के रूप में सहेजा जाता है; Montra कभी पैसे नहीं भेजता।';
+
+  @override
+  String get cardsPaymentFrom => 'किस खाते से चुकाया';
+
+  @override
+  String get cardsPaymentAmount => 'चुकाई गई राशि';
+
+  @override
+  String cardsPayRemaining(String amount) {
+    return 'बाक़ी: $amount';
+  }
+
+  @override
+  String cardsPayMinimum(String amount) {
+    return 'न्यूनतम देय: $amount';
+  }
+
+  @override
+  String get cardsPaymentDescription => 'क्रेडिट कार्ड भुगतान';
+
+  @override
+  String get cardsPaymentRecorded => 'भुगतान दर्ज किया गया';
+
+  @override
+  String get cardsSettingsCard => 'कार्ड';
+
+  @override
+  String get cardsLimitLabel => 'क्रेडिट सीमा';
+
+  @override
+  String get cardsLimitHelp => 'हटाने के लिए ख़ाली छोड़ें।';
+
+  @override
+  String get cardsStatementDay => 'स्टेटमेंट दिन';
+
+  @override
+  String get cardsStatementDayHelp =>
+      'महीने का वह दिन जब आपका स्टेटमेंट बनता है। छोटे महीने में उसका आख़िरी दिन लिया जाता है।';
+
+  @override
+  String get cardsDueDay => 'देय दिन';
+
+  @override
+  String get cardsDueDayHelp => 'महीने का वह दिन जब आपका भुगतान देय होता है।';
+
+  @override
+  String cardsDayOfMonth(int day) {
+    return 'दिन $day';
+  }
+
+  @override
+  String get cardsLast4Label => 'आख़िरी 4 अंक';
+
+  @override
+  String get cardsLast4Help =>
+      'केवल आख़िरी 4 अंक, एक लेबल के रूप में। पूरा कार्ड नंबर कभी न डालें।';
+
+  @override
+  String get cardsLast4Invalid => 'ठीक 4 अंक दर्ज करें।';
+
+  @override
+  String get cardsSettingsPlanner => 'कर्ज़-मुक्त योजनाकार के लिए';
+
+  @override
+  String get cardsPlannerOnly =>
+      'केवल कर्ज़-मुक्त योजनाकार इनका उपयोग करता है। Montra कभी इनसे स्टेटमेंट या न्यूनतम देय का अनुमान नहीं लगाता।';
+
+  @override
+  String get cardsApr => 'वार्षिक प्रतिशत दर (APR)';
+
+  @override
+  String get cardsAprHelp => 'आपके कार्ड की शर्तों के अनुसार, 4 दशमलव तक।';
+
+  @override
+  String get cardsMinDueRule =>
+      'न्यूनतम-देय नियम: शेष राशि का यह प्रतिशत, और कम से कम इतना। दोनों भरें या कोई नहीं।';
+
+  @override
+  String get cardsMinDuePercent => 'शेष राशि का प्रतिशत';
+
+  @override
+  String get cardsMinDueFloor => 'कम से कम';
+
+  @override
+  String get cardsPercentInvalid => '3.5 जैसा प्रतिशत दर्ज करें।';
+
+  @override
+  String get cardsSettingsReminders => 'रिमाइंडर';
+
+  @override
+  String get cardsRemindDue => 'कार्ड भुगतान 3 दिनों में देय है';
+
+  @override
+  String get cardsRemindStatement =>
+      'कार्ड स्टेटमेंट दर्ज करने के लिए तैयार है';
+
+  @override
+  String get cardsRemindOverdue => 'कार्ड भुगतान अतिदेय है';
+
+  @override
+  String get cardsSettingsSaved => 'कार्ड सेटिंग्स सहेजी गईं';
+
+  @override
+  String get cardsWidgetEmpty => 'अभी कोई क्रेडिट कार्ड प्रबंधित नहीं।';
+
+  @override
+  String cardsWidgetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कार्ड',
+      one: '1 कार्ड',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardsWidgetOverdue(int count) {
+    return '$count अतिदेय';
+  }
+
+  @override
+  String cardsWidgetDueSoon(int count) {
+    return '$count 7 दिनों में देय';
+  }
+
+  @override
+  String cardsWidgetToRecord(int count) {
+    return '$count स्टेटमेंट की प्रतीक्षा में';
+  }
+
+  @override
+  String cardsWidgetNeedsSetup(int count) {
+    return '$count को चक्र दिन चाहिए';
+  }
+
+  @override
+  String cardsWidgetNext(String name) {
+    return 'अगली देय · $name';
+  }
+
+  @override
+  String get cardsWidgetOpen => 'क्रेडिट कार्ड खोलें';
+
+  @override
+  String cardsOutstandingIn(String currency) {
+    return 'बकाया ($currency)';
+  }
+
+  @override
+  String get cardsErrNotCreditCard =>
+      'केवल क्रेडिट कार्ड खाते को कार्ड के रूप में प्रबंधित किया जा सकता है।';
+
+  @override
+  String get cardsErrAccountInactive =>
+      'यह खाता संग्रहित या बंद है। सक्रिय क्रेडिट कार्ड खाते का उपयोग करें।';
+
+  @override
+  String get cardsErrCycleDaysMissing =>
+      'पहले स्टेटमेंट दिन और देय दिन सेट करें।';
+
+  @override
+  String get cardsErrArchived =>
+      'यह कार्ड संग्रहित है। बदलने के लिए इसे वापस लाएँ।';
+
+  @override
+  String get cardsErrMinDueRuleIncomplete =>
+      'प्रतिशत और न्यूनतम राशि दोनों भरें, या कोई नहीं।';
+
+  @override
+  String get cardsErrNotStatementDate =>
+      'यह इस कार्ड की स्टेटमेंट तिथियों में से नहीं है।';
+
+  @override
+  String get cardsErrStatementInFuture =>
+      'स्टेटमेंट तिथि भविष्य में नहीं हो सकती।';
+
+  @override
+  String get cardsErrMinimumAboveAmount =>
+      'न्यूनतम देय स्टेटमेंट राशि से ज़्यादा नहीं हो सकता।';
+
+  @override
+  String get cardsErrDueDateInvalid =>
+      'देय तिथि स्टेटमेंट तिथि के बाद और उससे 90 दिनों के भीतर होनी चाहिए।';
+
+  @override
+  String get cardsErrStatementExists =>
+      'इस तिथि का स्टेटमेंट पहले से दर्ज है। उसे बदलें।';
+
+  @override
+  String get cardsErrStatementVoided =>
+      'यह स्टेटमेंट रद्द किया गया था और बदला नहीं जा सकता।';
+
+  @override
+  String get cardsErrFeeNotSpend =>
+      'केवल इस कार्ड पर लगे शुल्क को शुल्क के रूप में टैग किया जा सकता है।';
+
+  @override
+  String get cardsErrFeeExists => 'यह शुल्क पहले से टैग है।';
+
+  @override
+  String get cardsErrEmiNotPurchase =>
+      'केवल इस कार्ड पर पोस्ट की गई ख़रीद EMI बन सकती है।';
+
+  @override
+  String get cardsErrEmiExists => 'यह ख़रीद पहले से कार्ड EMI है।';
+
+  @override
+  String get cardsErrEmiRateNotAllowed =>
+      'नो-कॉस्ट EMI की कोई ब्याज दर नहीं होती। दर ख़ाली छोड़ें।';
+
+  @override
+  String get cardsStatusPaidLate => 'देर से चुकाया';
+
+  @override
+  String get cardsStatusPaidLateNote =>
+      'देय तिथि के बाद चुकाया गया। आपका बैंक विलंब शुल्क और ब्याज ले सकता है।';
+
+  @override
+  String get cardsVoidedStatementsTitle => 'रद्द किए गए स्टेटमेंट';
+
+  @override
+  String cardsVoidedOn(String date) {
+    return '$date को रद्द किया गया';
+  }
+
+  @override
+  String get cardsEmiFirstDue => 'पहली EMI की तारीख़';
+
+  @override
+  String get cardsEmiFirstDueHelp =>
+      'ख़रीद की तारीख़ के बाद और उससे एक साल के अंदर। उस स्टेटमेंट की देय तिथि भरी गई है जिसमें यह ख़रीद शामिल है।';
+
+  @override
+  String get cardsEmiFirstDueDefault => 'ख़रीद वाले स्टेटमेंट की देय तिथि';
+
+  @override
+  String get cardsEmiFirstDueInvalid =>
+      'ख़रीद की तारीख़ के बाद और उससे एक साल के अंदर की तारीख़ चुनें।';
+
+  @override
+  String cardsErrEmiTenureTooLong(String max) {
+    return 'यह EMI अधिकतम $max महीने चल सकती है।';
+  }
+
+  @override
+  String get cardsErrEmiFirstDueInvalid =>
+      'पहली EMI ख़रीद की तारीख़ के बाद और उससे एक साल के अंदर होनी चाहिए।';
+
+  @override
+  String cardsErrEmiFirstDueInvalidOn(String date) {
+    return 'पहली EMI ख़रीद की तारीख़ ($date) के बाद और उससे एक साल के अंदर होनी चाहिए।';
+  }
+
+  @override
+  String cardsErrEmiLoanLimit(String limit) {
+    return 'आप $limit चालू लोन तक ट्रैक कर सकते हैं। पहले ऋण और EMI योजनाकार में एक लोन बंद या संग्रहीत करें।';
+  }
+
+  @override
+  String get cardsErrEmiTermsInvalid =>
+      'ऋण और EMI योजनाकार इन EMI शर्तों का उपयोग नहीं कर सकता। अवधि, दर और राशियाँ जाँचें।';
+
+  @override
+  String get cardsErrMaskedOnly =>
+      'केवल आख़िरी 4 अंक दर्ज करें। पूरा कार्ड नंबर कभी सहेजा नहीं जाता।';
+
+  @override
+  String cardsErrLimit(String limit) {
+    return 'आप अधिकतम $limit कार्ड प्रबंधित कर सकते हैं। पहले एक संग्रहित करें।';
+  }
+
+  @override
+  String get notifCategoryYearInReview => 'साल की समीक्षा';
+
+  @override
+  String get homeYearInReview => 'साल की समीक्षा';
+
+  @override
+  String get yirTitle => 'साल की समीक्षा';
+
+  @override
+  String get yirLoading => 'आपकी समीक्षा लोड हो रही है';
+
+  @override
+  String get yirIntro =>
+      'आपके अपने रिकॉर्ड से गिनी गई समीक्षा। हर आँकड़ा बताता है कि उसे कैसे गिना गया।';
+
+  @override
+  String get yirFeaturedTitle => 'आपके लिए तैयार';
+
+  @override
+  String get yirOpenRecap => 'समीक्षा खोलें';
+
+  @override
+  String yirOpenPeriod(String period) {
+    return '$period की समीक्षा खोलें';
+  }
+
+  @override
+  String get yirEmptyTitle => 'अभी समीक्षा के लिए कुछ नहीं';
+
+  @override
+  String get yirEmptyBody =>
+      'आपकी समीक्षा आपके दर्ज किए लेन-देन से गिनी जाती है। कुछ लेन-देन जोड़ें और फिर आएँ।';
+
+  @override
+  String yirNextYearOpens(String date) {
+    return 'इस साल की समीक्षा $date को खुलेगी।';
+  }
+
+  @override
+  String get yirYearsTitle => 'कैलेंडर वर्ष';
+
+  @override
+  String get yirFinancialYearsTitle => 'वित्त वर्ष';
+
+  @override
+  String get yirMonthsTitle => 'महीने';
+
+  @override
+  String yirFy(String fy) {
+    return 'वित्त वर्ष $fy';
+  }
+
+  @override
+  String yirSoFar(String period) {
+    return '$period (अब तक)';
+  }
+
+  @override
+  String get yirSettingsTitle => 'समीक्षा सेटिंग';
+
+  @override
+  String get yirYearlyNotification => 'साल की समीक्षा तैयार होने पर बताएँ';
+
+  @override
+  String get yirYearlyNotificationHint => '1 जनवरी को।';
+
+  @override
+  String get yirMonthlyNotification => 'मासिक समीक्षा तैयार होने पर बताएँ';
+
+  @override
+  String get yirMonthlyNotificationHint =>
+      'हर महीने की 1 तारीख़ को, पिछले महीने के लिए। जब तक आप चालू न करें, बंद रहता है।';
+
+  @override
+  String get yirPinned => 'समीक्षा कार्ड पूरे साल होम पर रखें';
+
+  @override
+  String get yirPinnedHint => 'वरना यह 1 दिसंबर से 31 जनवरी तक दिखता है।';
+
+  @override
+  String get yirSaved => 'सहेजा गया।';
+
+  @override
+  String get yirNotAvailableTitle => 'अभी खुली नहीं';
+
+  @override
+  String yirNotAvailableOn(String date) {
+    return 'यह समीक्षा $date को खुलेगी।';
+  }
+
+  @override
+  String get yirNotAvailable => 'यह समीक्षा अभी खुली नहीं है।';
+
+  @override
+  String get yirAllRecaps => 'सभी समीक्षाएँ';
+
+  @override
+  String get yirNothingTitle => 'इस अवधि के लिए दिखाने को कुछ नहीं';
+
+  @override
+  String get yirNothingBody =>
+      'इस अवधि में अभी कोई रिकॉर्ड नहीं है। बिना डेटा वाले हिस्से छिपे रहते हैं, कभी शून्य नहीं दिखाए जाते।';
+
+  @override
+  String get yirStory => 'कहानी';
+
+  @override
+  String get yirSummary => 'सारांश';
+
+  @override
+  String get yirPrevious => 'पिछला';
+
+  @override
+  String get yirNext => 'अगला';
+
+  @override
+  String yirScreenOf(int index, int total) {
+    return 'स्क्रीन $index / $total';
+  }
+
+  @override
+  String get yirSeeSummary => 'सब कुछ एक पेज पर देखें';
+
+  @override
+  String get yirReducedMotionNote =>
+      'मोशन कम करना चालू है, इसलिए सारांश एक पेज पर दिखाया जा रहा है।';
+
+  @override
+  String yirIntroTitle(String period) {
+    return '$period की समीक्षा';
+  }
+
+  @override
+  String yirRange(String from, String to) {
+    return '$from से $to तक';
+  }
+
+  @override
+  String get yirIntroSoFar =>
+      'अब तक: यह अवधि अभी ख़त्म नहीं हुई है, इसलिए आँकड़े अभी बदलेंगे।';
+
+  @override
+  String get yirOutroTitle => 'यह रही आपकी समीक्षा';
+
+  @override
+  String get yirOutroBody =>
+      'हर आँकड़ा आपके अपने रिकॉर्ड से आया। गिनती और प्रतिशत वाला कार्ड शेयर करें, या सब कुछ एक पेज पर देखें।';
+
+  @override
+  String get yirSecMoney => 'आया और गया पैसा';
+
+  @override
+  String get yirSecTopCategories => 'शीर्ष श्रेणियाँ';
+
+  @override
+  String get yirSecTopMerchants => 'शीर्ष व्यापारी';
+
+  @override
+  String get yirSecMonths => 'सबसे बड़े और सबसे शांत महीने';
+
+  @override
+  String get yirSecNoSpend => 'बिना ख़र्च वाले दिन';
+
+  @override
+  String get yirSecSubscriptions => 'सदस्यताएँ';
+
+  @override
+  String get yirSecGoals => 'लक्ष्य';
+
+  @override
+  String get yirSecThinkTwice => 'थिंक ट्वाइस';
+
+  @override
+  String get yirSecGroups => 'समूह';
+
+  @override
+  String get yirSecCashDrawer => 'कैश ड्रॉअर';
+
+  @override
+  String get yirSecLoanInterest => 'लोन ब्याज';
+
+  @override
+  String get yirSecCardInterest => 'कार्ड ब्याज';
+
+  @override
+  String get yirSecNetWorth => 'नेट वर्थ';
+
+  @override
+  String get yirSecReimbursements => 'प्रतिपूर्ति';
+
+  @override
+  String yirInCurrency(String currency) {
+    return '$currency में';
+  }
+
+  @override
+  String yirMoneyIn(String amount) {
+    return 'आया पैसा: $amount';
+  }
+
+  @override
+  String yirMoneyOut(String amount) {
+    return 'गया पैसा: $amount';
+  }
+
+  @override
+  String yirNet(String amount) {
+    return 'अंतर: $amount';
+  }
+
+  @override
+  String yirSavingsRate(String percent) {
+    return 'आय का $percent बचाया';
+  }
+
+  @override
+  String yirTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेन-देन',
+      one: '1 लेन-देन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirRankedRow(int rank, String name) {
+    return '$rank. $name';
+  }
+
+  @override
+  String yirShareOfSpending(String percent) {
+    return 'ख़र्च का $percent';
+  }
+
+  @override
+  String yirBiggestMonth(String month, String amount) {
+    return 'सबसे बड़ा महीना: $month, $amount';
+  }
+
+  @override
+  String yirQuietestMonth(String month, String amount) {
+    return 'सबसे शांत महीना: $month, $amount';
+  }
+
+  @override
+  String yirNoSpendDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन बिना ख़र्च',
+      one: '1 दिन बिना ख़र्च',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirNoSpendShare(String percent, int count) {
+    return 'गिने गए $count दिनों का $percent';
+  }
+
+  @override
+  String yirLongestStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'सबसे लंबी लड़ी: $count दिन',
+      one: 'सबसे लंबी लड़ी: 1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirSubscriptionCost(String amount) {
+    return 'सदस्यताओं पर भुगतान: $amount';
+  }
+
+  @override
+  String yirSubscriptionPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भुगतान',
+      one: '1 भुगतान',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirSubscriptionsCancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सदस्यताएँ रद्द कीं',
+      one: '1 सदस्यता रद्द की',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirGoalsReached(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लक्ष्य पूरे',
+      one: '1 लक्ष्य पूरा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirItemsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें नहीं ख़रीदीं',
+      one: '1 चीज़ नहीं ख़रीदी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirKept(String amount) {
+    return 'बचाया: $amount';
+  }
+
+  @override
+  String yirGroupExpenses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count समूह ख़र्च बाँटे',
+      one: '1 समूह ख़र्च बाँटा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirSettleUps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count हिसाब निपटाए',
+      one: '1 हिसाब निपटाया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirUnexplainedCash(String amount) {
+    return 'बिना वजह का नकद: $amount';
+  }
+
+  @override
+  String yirLoanInterest(String amount) {
+    return 'चुकाया गया लोन ब्याज: $amount';
+  }
+
+  @override
+  String yirCardInterest(String amount) {
+    return 'चुकाया गया कार्ड ब्याज: $amount';
+  }
+
+  @override
+  String yirRecordsCounted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रिकॉर्ड से',
+      one: '1 रिकॉर्ड से',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirNetWorthFromTo(String start, String end) {
+    return '$start से $end तक';
+  }
+
+  @override
+  String yirNetWorthChange(String amount) {
+    return 'बदलाव: $amount';
+  }
+
+  @override
+  String yirNetWorthChangePercent(String amount, String percent) {
+    return 'बदलाव: $amount ($percent)';
+  }
+
+  @override
+  String get yirNetWorthLive => 'अवधि चलते रहने तक अंतिम मूल्य आज का है।';
+
+  @override
+  String yirRecovered(String amount) {
+    return 'वापस मिला: $amount';
+  }
+
+  @override
+  String yirClaims(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count क्लेम से',
+      one: '1 क्लेम से',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yirHowWeCounted => 'हमने कैसे गिना';
+
+  @override
+  String yirHowWeCountedFor(String figure) {
+    return 'हमने कैसे गिना: $figure';
+  }
+
+  @override
+  String yirSource(String source) {
+    return 'यही आँकड़ा: $source';
+  }
+
+  @override
+  String get yirFigMoneyIn => 'आया पैसा';
+
+  @override
+  String get yirFigMoneyOut => 'गया पैसा';
+
+  @override
+  String get yirFigSavingsRate => 'बचत दर';
+
+  @override
+  String get yirFigTopCategories => 'शीर्ष श्रेणियाँ';
+
+  @override
+  String get yirFigTopMerchants => 'शीर्ष व्यापारी';
+
+  @override
+  String get yirFigBiggestMonth => 'सबसे बड़ा महीना';
+
+  @override
+  String get yirFigQuietestMonth => 'सबसे शांत महीना';
+
+  @override
+  String get yirFigNoSpendDays => 'बिना ख़र्च वाले दिन';
+
+  @override
+  String get yirFigLongestStreak => 'सबसे लंबी लड़ी';
+
+  @override
+  String get yirFigSubscriptionCost => 'सदस्यताओं की लागत';
+
+  @override
+  String get yirFigSubscriptionsCancelled => 'रद्द की गई सदस्यताएँ';
+
+  @override
+  String get yirFigGoalsReached => 'पूरे हुए लक्ष्य';
+
+  @override
+  String get yirFigKept => 'बचाया';
+
+  @override
+  String get yirFigGroupExpenses => 'बाँटे गए समूह ख़र्च';
+
+  @override
+  String get yirFigSettleUps => 'हिसाब-निपटान';
+
+  @override
+  String get yirFigUnexplainedCash => 'बिना वजह का नकद';
+
+  @override
+  String get yirFigLoanInterest => 'लोन ब्याज';
+
+  @override
+  String get yirFigCardInterest => 'कार्ड ब्याज';
+
+  @override
+  String get yirFigNetWorthChange => 'नेट वर्थ में बदलाव';
+
+  @override
+  String get yirFigReimbursementsRecovered => 'वापस मिली प्रतिपूर्ति';
+
+  @override
+  String get yirRuleMoneyIn =>
+      'इस अवधि की तारीख़ वाली आय, और किसी प्रतिपूर्ति का वह हिस्सा जो क्लेम का भुगतान नहीं है। आपके खातों के बीच ट्रांसफ़र, बैलेंस समायोजन और शुरुआती बैलेंस कभी नहीं गिने जाते। हर मुद्रा अलग दिखाई जाती है और कभी दूसरी में जोड़ी नहीं जाती।';
+
+  @override
+  String get yirRuleMoneyOut =>
+      'इस अवधि की तारीख़ वाले ख़र्च और समूह ख़र्चों में आपका हिस्सा, रिफ़ंड और प्रतिपूर्ति घटाकर (आपके प्रतिपूर्ति व्यू में शुद्ध ख़र्च)। ट्रांसफ़र कभी नहीं गिने जाते। हर मुद्रा अलग दिखाई जाती है।';
+
+  @override
+  String get yirRuleSavingsRate =>
+      '(आया पैसा − गया पैसा) ÷ आया पैसा, एक ही मुद्रा में, प्रतिशत के दो दशमलव तक पूर्णांकित। केवल तभी दिखाया जाता है जब आय हुई हो।';
+
+  @override
+  String get yirRuleTopCategories =>
+      'हर मुद्रा में सबसे ज़्यादा शुद्ध ख़र्च वाली आपकी पाँच श्रेणियाँ, उप-श्रेणियाँ अपनी मूल श्रेणी में गिनी जाती हैं, और हर एक का उस मुद्रा के ख़र्च में हिस्सा।';
+
+  @override
+  String get yirRuleTopMerchants =>
+      'हर मुद्रा में सबसे ज़्यादा शुद्ध ख़र्च वाले आपके पाँच व्यापारी।';
+
+  @override
+  String get yirRuleBiggestMonth =>
+      'हर मुद्रा में सबसे ज़्यादा शुद्ध ख़र्च वाला महीना (बराबरी होने पर पहले वाला महीना)।';
+
+  @override
+  String get yirRuleQuietestMonth =>
+      'हर मुद्रा में, ख़र्च वाले महीनों में से सबसे कम शुद्ध ख़र्च वाला महीना।';
+
+  @override
+  String get yirRuleNoSpendDays =>
+      'आपके टाइम ज़ोन में वे दिन जिनमें किसी भी मुद्रा में न कोई ख़र्च था, न समूह ख़र्च का हिस्सा, अवधि के पहले दिन (या आपके पहले दर्ज लेन-देन) से उसके आख़िरी दिन या आज तक। ट्रांसफ़र, रिफ़ंड और समायोजन ख़र्च नहीं हैं।';
+
+  @override
+  String get yirRuleLongestStreak =>
+      'लगातार बिना ख़र्च वाले दिनों की सबसे लंबी लड़ी (दो बराबर हों तो पहले वाली)।';
+
+  @override
+  String get yirRuleSubscriptionCost =>
+      'आपकी सदस्यताओं से जुड़े और इस अवधि की तारीख़ वाले भुगतान, हर मुद्रा में अलग।';
+
+  @override
+  String get yirRuleSubscriptionsCancelled =>
+      'वे सदस्यताएँ जिनकी रद्द होने की तारीख़ इस अवधि में है।';
+
+  @override
+  String get yirRuleGoalsReached =>
+      'इस अवधि में पूरे हुए आपके लक्ष्य (रद्द किए गए लक्ष्य नहीं गिने जाते)।';
+
+  @override
+  String get yirRuleKept =>
+      'थिंक ट्वाइस की वे चीज़ें जिन्हें आपने इस अवधि में न ख़रीदने का फ़ैसला किया, उस समय की क़ीमत पर। यह रक़म कहीं और आय या बचत नहीं गिनी जाती।';
+
+  @override
+  String get yirRuleGroupExpenses =>
+      'इस अवधि की तारीख़ वाले समूह ख़र्च जिनमें आपका हिस्सा था या आपने भुगतान किया (हटाए गए ख़र्च नहीं गिने जाते)।';
+
+  @override
+  String get yirRuleSettleUps =>
+      'इस अवधि की तारीख़ वाले पुष्ट हिसाब-निपटान जो आपने चुकाए या पाए।';
+
+  @override
+  String get yirRuleUnexplainedCash =>
+      'कैश ड्रॉअर की वे गिनतियाँ जो बिना वजह दर्ज हुईं: ग़ायब नकद, मिले अतिरिक्त नकद को घटाकर। यह कभी ख़र्च का हिस्सा नहीं होता।';
+
+  @override
+  String get yirRuleLoanInterest =>
+      'इस अवधि में देय लोन किस्तों का वह ब्याज जो चुकाया गया (भुगतान पहले ब्याज चुकाते हैं), जैसा हर लोन के वित्त वर्ष दिखाते हैं।';
+
+  @override
+  String get yirRuleCardInterest =>
+      'इस अवधि में आपके क्रेडिट कार्ड पर लगा ब्याज, जैसा क्रेडिट कार्ड मैनेजर दर्ज करता है।';
+
+  @override
+  String get yirRuleNetWorthChange =>
+      'अंत की नेट वर्थ (अवधि चलते रहने तक आज की, वरना उसका आख़िरी दैनिक स्नैपशॉट) में से अवधि के आपके पहले दैनिक स्नैपशॉट की नेट वर्थ घटाकर, हर मुद्रा में अलग।';
+
+  @override
+  String get yirRuleReimbursementsRecovered =>
+      'इस अवधि में आपके प्रतिपूर्ति क्लेम पर मिले भुगतान, हर मुद्रा में अलग।';
+
+  @override
+  String get yirShare => 'कार्ड शेयर करें';
+
+  @override
+  String get yirShareTitle => 'शेयर कार्ड';
+
+  @override
+  String get yirShareIntro =>
+      'कार्ड इसी फ़ोन पर बनता है। इसमें गिनती और प्रतिशत दिखते हैं; Montra पर कुछ भी अपलोड नहीं होता।';
+
+  @override
+  String get yirShareShowAmounts => 'इस कार्ड पर रक़में दिखाएँ';
+
+  @override
+  String get yirShareShowAmountsHint =>
+      'डिफ़ॉल्ट रूप से बंद, सिर्फ़ इस कार्ड के लिए। यह सहेजा नहीं जाता।';
+
+  @override
+  String get yirShareNothing =>
+      'इस अवधि के कार्ड पर लगाने के लिए कोई गिनती या प्रतिशत नहीं है।';
+
+  @override
+  String get yirShareFooter => 'Montra से गिना गया';
+
+  @override
+  String get yirShareImage => 'इमेज शेयर करें';
+
+  @override
+  String get yirShareFailed => 'कार्ड शेयर नहीं हो सका। फिर से कोशिश करें।';
+
+  @override
+  String yirShareMoneyLine(String currency, String moneyIn, String moneyOut) {
+    return '$currency: आया $moneyIn, गया $moneyOut';
+  }
+
+  @override
+  String get yirCardTitle => 'आपके साल की समीक्षा';
+
+  @override
+  String yirCardBody(String period) {
+    return 'आपकी $period की समीक्षा देखने के लिए तैयार है।';
+  }
+
+  @override
+  String yirCardBodySoFar(String period) {
+    return '$period में अब तक का हाल देखें।';
+  }
+
+  @override
+  String get qaddTitle => 'झटपट जोड़ें';
+
+  @override
+  String get qaddProfileSubtitle =>
+      'टेम्पलेट और पसंदीदा, जो एक टैप में दर्ज करते हैं';
+
+  @override
+  String get qaddLimitsTemplates => 'झटपट जोड़ें के टेम्पलेट';
+
+  @override
+  String get qaddLimitsPins => 'झटपट जोड़ें के पसंदीदा';
+
+  @override
+  String get qaddRowLabel => 'पसंदीदा: एक टैप में जोड़ें';
+
+  @override
+  String get qaddManage => 'प्रबंधित करें';
+
+  @override
+  String get qaddManageSemantics => 'झटपट जोड़ें के टेम्पलेट प्रबंधित करें';
+
+  @override
+  String qaddPillOneTap(String name, String amount) {
+    return '$name जोड़ें, $amount';
+  }
+
+  @override
+  String qaddPillAskAmount(String name) {
+    return '$name जोड़ें, राशि लिखें';
+  }
+
+  @override
+  String qaddPillNeedsFixing(String name) {
+    return '$name, ठीक करना ज़रूरी है';
+  }
+
+  @override
+  String qaddSuggestionPill(String name) {
+    return '$name सहेजें?';
+  }
+
+  @override
+  String qaddSuggestionSemantics(String name, String amount) {
+    return 'सुझाव: $name, $amount, को पसंदीदा के रूप में सहेजें';
+  }
+
+  @override
+  String qaddUsed(String amount, String name) {
+    return '$amount जोड़ा गया · $name।';
+  }
+
+  @override
+  String get qaddUsedDuplicate => 'यह पहले दर्ज किए गए लेन-देन जैसा लगता है।';
+
+  @override
+  String get qaddUndo => 'पूर्ववत करें';
+
+  @override
+  String get qaddUndone => 'हटा दिया गया। आपके बैलेंस और बजट पहले जैसे हैं।';
+
+  @override
+  String get qaddView => 'देखें';
+
+  @override
+  String get qaddAddNow => 'जोड़ें';
+
+  @override
+  String get qaddOpenFullForm => 'पूरे फ़ॉर्म में खोलें';
+
+  @override
+  String qaddAmountSent(String amount) {
+    return 'भेजी गई राशि: $amount';
+  }
+
+  @override
+  String get qaddAmountReceived => 'प्राप्त राशि';
+
+  @override
+  String get qaddAmountReceivedHelp =>
+      'खातों की मुद्राएँ अलग हैं, इसलिए हर बार पहुँचने वाली राशि लिखें।';
+
+  @override
+  String get qaddNeedsFixing => 'ठीक करना ज़रूरी है';
+
+  @override
+  String get qaddNeedsFixingBody =>
+      'यह टेम्पलेट किसी संग्रहित या हटाई गई चीज़ से जुड़ा है, इसलिए ठीक किए बिना यह एक टैप में नहीं जोड़ सकता।';
+
+  @override
+  String get qaddEditTemplate => 'टेम्पलेट संपादित करें';
+
+  @override
+  String get qaddFixNow => 'ठीक करें';
+
+  @override
+  String get qaddFixHelp =>
+      'नीचे के हिस्से फिर से चुनें और सहेजें। जो हिस्से अब भी काम करते हैं, वे पहले से भरे हैं।';
+
+  @override
+  String get qaddProblemAccountInactive => 'खाता संग्रहित या बंद है।';
+
+  @override
+  String get qaddProblemToAccountInactive =>
+      'जिस खाते में पैसा जाता है, वह संग्रहित या बंद है।';
+
+  @override
+  String get qaddProblemCurrencyChanged =>
+      'खाते की मुद्रा बदल गई है, इसलिए सहेजी गई राशि अब सही नहीं है।';
+
+  @override
+  String get qaddProblemCategoryUnavailable =>
+      'श्रेणी संग्रहित की गई या हटा दी गई।';
+
+  @override
+  String get qaddProblemCategoryMismatch =>
+      'श्रेणी अब इस प्रकार के लिए सही नहीं है।';
+
+  @override
+  String get qaddProblemMerchantUnavailable =>
+      'व्यापारी संग्रहित किया गया या हटा दिया गया।';
+
+  @override
+  String get qaddProblemPaymentMethodUnavailable =>
+      'भुगतान का तरीका हटा दिया गया।';
+
+  @override
+  String get qaddProblemTagUnavailable =>
+      'एक टैग संग्रहित किया गया या हटा दिया गया।';
+
+  @override
+  String get qaddProblemOther =>
+      'इस टेम्पलेट में इस्तेमाल हुई कोई चीज़ अब उपलब्ध नहीं है।';
+
+  @override
+  String get qaddSuggestionTitle => 'पसंदीदा के रूप में सहेजें?';
+
+  @override
+  String qaddSuggestionBody(String name, String amount, int times, int days) {
+    return 'आपने पिछले $days दिनों में $name को $amount के लिए $times बार दर्ज किया।';
+  }
+
+  @override
+  String qaddSuggestionWould(String category, String account) {
+    return 'यह सहेजा जाएगा: $category · $account।';
+  }
+
+  @override
+  String get qaddSuggestionPinsFull =>
+      'आपके पास पहले से अधिकतम पसंदीदा हैं, इसलिए यह टेम्पलेट के रूप में सहेजा जाएगा जिसे आप बाद में पिन कर सकते हैं।';
+
+  @override
+  String get qaddSuggestionSave => 'पसंदीदा के रूप में सहेजें';
+
+  @override
+  String get qaddSuggestionSaveTemplate => 'टेम्पलेट के रूप में सहेजें';
+
+  @override
+  String get qaddSuggestionDismiss => 'यह सुझाव फिर न दिखाएँ';
+
+  @override
+  String get qaddSuggestionLater => 'अभी नहीं';
+
+  @override
+  String get qaddSuggestionDismissed => 'ठीक है। यह सुझाव फिर नहीं दिखेगा।';
+
+  @override
+  String get qaddSavedFavourite => 'आपके पसंदीदा में सहेजा गया।';
+
+  @override
+  String get qaddSavedTemplate => 'टेम्पलेट के रूप में सहेजा गया।';
+
+  @override
+  String get qaddSaved => 'टेम्पलेट सहेजा गया।';
+
+  @override
+  String get qaddSavedNeedsFixing =>
+      'सहेजा गया। एक टैप में जोड़ने से पहले इसे ठीक करना ज़रूरी है।';
+
+  @override
+  String get qaddIntro =>
+      'उन लेन-देन के टेम्पलेट जिन्हें आप बार-बार जोड़ते हैं। होम से एक टैप में दर्ज करने के लिए 8 तक को पसंदीदा के रूप में पिन करें।';
+
+  @override
+  String get qaddLoading => 'आपके टेम्पलेट लोड हो रहे हैं';
+
+  @override
+  String get qaddEmptyTitle => 'अभी कोई टेम्पलेट नहीं';
+
+  @override
+  String get qaddEmptyBody =>
+      'जो आप अक्सर जोड़ते हैं, जैसे रोज़ की चाय या मेट्रो का किराया, उसे सहेजें और एक टैप में दर्ज करें। आप किसी भी लेन-देन को उसके पेज से टेम्पलेट के रूप में सहेज सकते हैं।';
+
+  @override
+  String get qaddNew => 'नया टेम्पलेट';
+
+  @override
+  String get qaddNewTitle => 'नया टेम्पलेट';
+
+  @override
+  String get qaddEditTitle => 'टेम्पलेट संपादित करें';
+
+  @override
+  String qaddCountTemplates(int count, int max) {
+    return '$max में से $count टेम्पलेट';
+  }
+
+  @override
+  String qaddCountFavourites(int count, int max) {
+    return '$max में से $count पसंदीदा';
+  }
+
+  @override
+  String get qaddSortLabel => 'क्रम';
+
+  @override
+  String get qaddSortPinned => 'पसंदीदा पहले';
+
+  @override
+  String get qaddSortMostUsed => 'सबसे ज़्यादा इस्तेमाल';
+
+  @override
+  String get qaddSortRecent => 'हाल में इस्तेमाल';
+
+  @override
+  String get qaddSortName => 'नाम';
+
+  @override
+  String get qaddTypeLabel => 'प्रकार';
+
+  @override
+  String get qaddTypeOther => 'टेम्पलेट';
+
+  @override
+  String qaddActionsFor(String name) {
+    return '$name के लिए कार्रवाइयाँ';
+  }
+
+  @override
+  String get qaddUseNow => 'अभी जोड़ें';
+
+  @override
+  String get qaddPin => 'पसंदीदा के रूप में पिन करें';
+
+  @override
+  String get qaddUnpin => 'पिन हटाएँ';
+
+  @override
+  String get qaddMoveUp => 'ऊपर ले जाएँ';
+
+  @override
+  String get qaddMoveDown => 'नीचे ले जाएँ';
+
+  @override
+  String get qaddAmountAsked => 'राशि हर बार पूछी जाती है';
+
+  @override
+  String get qaddReceivedAsked =>
+      'प्राप्त राशि हर बार पूछी जाती है (अलग मुद्राएँ)';
+
+  @override
+  String qaddUsage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बार इस्तेमाल हुआ',
+      one: 'एक बार इस्तेमाल हुआ',
+      zero: 'अभी इस्तेमाल नहीं हुआ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String qaddLastUsed(String date) {
+    return 'पिछली बार $date को';
+  }
+
+  @override
+  String qaddFavouriteAt(int position) {
+    return 'पसंदीदा $position';
+  }
+
+  @override
+  String get qaddDeleteTitle => 'यह टेम्पलेट हटाएँ?';
+
+  @override
+  String qaddDeleteBody(String name) {
+    return '\"$name\" हटा दिया जाएगा। इससे दर्ज हुए लेन-देन वैसे ही रहेंगे।';
+  }
+
+  @override
+  String get qaddDeleted => 'टेम्पलेट हटा दिया गया।';
+
+  @override
+  String get qaddNameLabel => 'नाम';
+
+  @override
+  String get qaddNameHelp => 'पसंदीदा पर दिखता है। 40 अक्षर तक।';
+
+  @override
+  String get qaddNameRequired => 'टेम्पलेट को एक नाम दें।';
+
+  @override
+  String get qaddAmountHelp =>
+      'हर बार राशि पूछी जाए, इसके लिए इसे खाली छोड़ें।';
+
+  @override
+  String get qaddAmountHelpCrossCurrency =>
+      'हर बार पूछा जाए, इसके लिए इसे खाली छोड़ें। प्राप्त राशि हमेशा पूछी जाती है, क्योंकि खातों की मुद्राएँ अलग हैं।';
+
+  @override
+  String get qaddChooseTags => 'टैग चुनें';
+
+  @override
+  String get qaddPinSwitch => 'पसंदीदा के रूप में पिन करें';
+
+  @override
+  String get qaddPinSwitchHelp =>
+      'पसंदीदा होम और लेन-देन जोड़ने की स्क्रीन पर दिखते हैं। आप 8 तक पिन कर सकते हैं।';
+
+  @override
+  String get qaddSaveAsTemplate => 'टेम्पलेट के रूप में सहेजें';
+
+  @override
+  String get qaddSaveAsTemplateBody =>
+      'इस लेन-देन का खाता, श्रेणी, व्यापारी, भुगतान का तरीका, टैग, विवरण और नोट्स रखता है, ताकि आप इसे फिर से जल्दी जोड़ सकें।';
+
+  @override
+  String get qaddKeepAmount => 'राशि रखें';
+
+  @override
+  String get qaddKeepAmountHelp =>
+      'हर बार राशि पूछी जाए, इसके लिए इसे बंद करें।';
+
+  @override
+  String get qaddErrNeedsFixing =>
+      'यह टेम्पलेट किसी संग्रहित या हटाई गई चीज़ से जुड़ा है। इसे संपादित करें या पूरा फ़ॉर्म खोलें।';
+
+  @override
+  String get qaddErrAmountRequired =>
+      'इस टेम्पलेट को इस्तेमाल करने के लिए राशि लिखें।';
+
+  @override
+  String get qaddErrToAmountRequired =>
+      'इस टेम्पलेट को इस्तेमाल करने के लिए प्राप्त राशि लिखें।';
+
+  @override
+  String qaddErrPinLimit(String limit) {
+    return 'आप $limit तक पसंदीदा पिन कर सकते हैं। पहले एक का पिन हटाएँ।';
+  }
+
+  @override
+  String qaddErrRecordLimit(String limit) {
+    return 'आप $limit तक टेम्पलेट रख सकते हैं। जिनकी ज़रूरत नहीं, उन्हें हटाएँ।';
+  }
+
+  @override
+  String get qaddErrTypeUnsupported =>
+      'केवल खर्च, आय या ट्रांसफ़र को टेम्पलेट के रूप में सहेजा जा सकता है।';
+
+  @override
+  String qaddErrAmountCurrencyChanged(String currency) {
+    return 'राशि खाते की मुद्रा ($currency) में फिर से लिखें।';
+  }
+
+  @override
+  String get qaddErrAccountInactive =>
+      'यह खाता संग्रहित या बंद है। दूसरा खाता चुनें या इसे बहाल करें।';
+
+  @override
+  String get qaddErrContainsSecret =>
+      'टेम्पलेट में कभी कार्ड नंबर, CVV, PIN या OTP न रखें।';
+
+  @override
+  String get qaddErrChangedElsewhere =>
+      'इसे कहीं और बदला गया था, इसलिए नया संस्करण लोड किया गया। फिर कोशिश करें।';
+
+  @override
+  String get qaddErrNotFound => 'यह टेम्पलेट अब मौजूद नहीं है।';
+
+  @override
+  String get calendarKindPremiumDue => 'प्रीमियम देय';
+
+  @override
+  String get calendarKindPolicyEnds => 'पॉलिसी समाप्त';
+
+  @override
+  String get homePlanInsurance => 'बीमा';
+
+  @override
+  String get limitsPolicies => 'बीमा पॉलिसियाँ (हटाए जाने तक)';
+
+  @override
+  String get mmLivePolicy => 'पॉलिसी';
+
+  @override
+  String get notifCategoryInsurance => 'बीमा';
+
+  @override
+  String get searchSectionPolicies => 'बीमा पॉलिसियाँ';
+
+  @override
+  String get widgetInsurance => 'आने वाले प्रीमियम';
+
+  @override
+  String get widgetInsuranceHelp =>
+      'हर पॉलिसी का अगला प्रीमियम जो अगले 30 दिनों में देय है या जिसकी तारीख़ निकल चुकी है।';
+
+  @override
+  String get insTitle => 'बीमा';
+
+  @override
+  String get insLoading => 'आपकी पॉलिसियाँ लोड हो रही हैं…';
+
+  @override
+  String get insAddPolicy => 'पॉलिसी जोड़ें';
+
+  @override
+  String get insEmptyTitle => 'अभी कोई पॉलिसी नहीं';
+
+  @override
+  String get insEmptyBody =>
+      'आने वाले प्रीमियम, नवीनीकरण और दर्ज कवर देखने के लिए अपनी जीवन, स्वास्थ्य, मोटर और दूसरी पॉलिसियाँ जोड़ें।';
+
+  @override
+  String get insUpcomingTitle => 'आने वाले प्रीमियम';
+
+  @override
+  String get insNothingDue => 'अगले 60 दिनों में कोई प्रीमियम देय नहीं है।';
+
+  @override
+  String insCountsLine(int active, int inGrace, int lapsed) {
+    return '$active सक्रिय · $inGrace छूट अवधि में · $lapsed व्यपगत';
+  }
+
+  @override
+  String insCoverTitle(String currency) {
+    return '$currency में दर्ज कवर';
+  }
+
+  @override
+  String get insLifeCover => 'जीवन कवर (टर्म और बचत से जुड़ा)';
+
+  @override
+  String get insHealthCover => 'स्वास्थ्य कवर';
+
+  @override
+  String get insCurrenciesSeparate =>
+      'अलग-अलग मुद्राओं की राशियाँ अलग दिखाई जाती हैं और कभी जोड़ी नहीं जातीं।';
+
+  @override
+  String get insTargetMet => 'लक्ष्य पूरा';
+
+  @override
+  String insTargetBelow(String amount) {
+    return 'आपके लक्ष्य से $amount कम';
+  }
+
+  @override
+  String get insNoTarget =>
+      'कोई लक्ष्य तय नहीं। तुलना के लिए अपना लक्ष्य तय करें।';
+
+  @override
+  String insYourTarget(String amount) {
+    return 'आपका लक्ष्य: $amount';
+  }
+
+  @override
+  String get insSetTarget => 'अपना लक्ष्य तय करें';
+
+  @override
+  String get insChangeTarget => 'अपना लक्ष्य बदलें';
+
+  @override
+  String get insTargetLifeTitle => 'आपका जीवन कवर लक्ष्य';
+
+  @override
+  String get insTargetHealthTitle => 'आपका स्वास्थ्य कवर लक्ष्य';
+
+  @override
+  String get insTargetHelp =>
+      'यह आपका अपना आँकड़ा है। Montra कभी नहीं बताता कि आपको कितना कवर चाहिए।';
+
+  @override
+  String insTargetAmount(String currency) {
+    return 'लक्ष्य ($currency)';
+  }
+
+  @override
+  String get insRemoveTarget => 'लक्ष्य हटाएँ';
+
+  @override
+  String get insAmountInvalid => 'राशि दर्ज करें, जैसे 500000।';
+
+  @override
+  String insPremiumsPerYearTitle(String currency) {
+    return '$currency में सालाना प्रीमियम';
+  }
+
+  @override
+  String get insPremiumsPerYearTotal => 'कुल सालाना';
+
+  @override
+  String insPremiumTimes(String premium, String total, int times) {
+    return '$premium × $times = $total';
+  }
+
+  @override
+  String insSinglePremiumsLeftOut(int count) {
+    return '$count एकल प्रीमियम वाली पॉलिसियाँ शामिल नहीं हैं (सालाना ख़र्च नहीं)।';
+  }
+
+  @override
+  String get insEndingSoonTitle => 'जल्द समाप्त';
+
+  @override
+  String get insRenewHint =>
+      'इसे नवीनीकृत करें या दर्ज करें कि यह कैसे समाप्त हुई';
+
+  @override
+  String get insPoliciesTitle => 'पॉलिसियाँ';
+
+  @override
+  String get insFilterOpen => 'चालू';
+
+  @override
+  String get insFilterEnded => 'समाप्त';
+
+  @override
+  String get insFilterAll => 'सभी';
+
+  @override
+  String get insNoPolicies => 'यहाँ कोई पॉलिसी नहीं।';
+
+  @override
+  String get insNoEnded => 'कोई समाप्त पॉलिसी नहीं।';
+
+  @override
+  String insNextPremium(String date) {
+    return 'अगला प्रीमियम $date';
+  }
+
+  @override
+  String get insTermEnded => 'अवधि समाप्त';
+
+  @override
+  String get insRemindersTitle => 'याद दिलाने की सूचनाएँ';
+
+  @override
+  String get insRemindDue => 'प्रीमियम देय';
+
+  @override
+  String get insRemindDueHelp =>
+      'प्रीमियम देय होने से 30 दिन, 7 दिन और 1 दिन पहले।';
+
+  @override
+  String get insRemindGrace => 'छूट अवधि में';
+
+  @override
+  String get insRemindGraceHelp =>
+      'जब प्रीमियम की तारीख़ निकल जाए और छूट के दिन शुरू हो जाएँ।';
+
+  @override
+  String get insRemindEnds => 'पॉलिसी समाप्त';
+
+  @override
+  String get insRemindEndsHelp => 'पॉलिसी की अवधि समाप्त होने से 30 दिन पहले।';
+
+  @override
+  String get insOpen => 'बीमा खोलें';
+
+  @override
+  String get insCardEmpty =>
+      'आने वाले प्रीमियम देखने के लिए अपनी पॉलिसियाँ जोड़ें।';
+
+  @override
+  String get insCardNothingDue => 'अगले 30 दिनों में कोई प्रीमियम देय नहीं है।';
+
+  @override
+  String insCardMore(int count) {
+    return '$count और बाकी';
+  }
+
+  @override
+  String get hcTitle => 'पैसों की सेहत जाँच';
+
+  @override
+  String get hcShortcut => 'सेहत जाँच';
+
+  @override
+  String get hcLoading => 'आपकी सेहत जाँच तैयार हो रही है…';
+
+  @override
+  String get hcDescription =>
+      'आपके अपने पैसों के कुछ पैमानों की छोटी सूची: हर एक का आँकड़ा, वह कैसे निकाला गया और कैसे बदला। क्या मायने रखता है, यह आप तय करें।';
+
+  @override
+  String get hcSettingsTooltip => 'सेहत जाँच सेटिंग';
+
+  @override
+  String get hcHeroTitle => 'अच्छे दायरे वाले पैमाने';
+
+  @override
+  String hcHeadline(int good, int shown) {
+    return '$shown में से $good अच्छे दायरे में';
+  }
+
+  @override
+  String hcHeroCounts(int watch, int attention, int notEnough) {
+    return '$watch पर नज़र · $attention पर ध्यान · $notEnough के लिए पर्याप्त जानकारी नहीं';
+  }
+
+  @override
+  String get hcNoteRules =>
+      'दायरे आम नियम हैं, लक्ष्य नहीं: सेटिंग में कोई भी सीमा बदलें। यहाँ कुछ भी सलाह नहीं है।';
+
+  @override
+  String hcNoteBase(String currency) {
+    return 'सिर्फ़ आपकी मूल मुद्रा $currency के आँकड़े गिने जाते हैं; दूसरी मुद्राएँ \"शामिल नहीं\" में दिखती हैं और कभी बदली नहीं जातीं।';
+  }
+
+  @override
+  String get hcLiquidDefault =>
+      'जब तक आप न चुनें, आपके सक्रिय नक़द, बैंक, बचत और वॉलेट खाते तरल माने जाते हैं।';
+
+  @override
+  String get hcSaveSnapshot => 'स्नैपशॉट सहेजें';
+
+  @override
+  String get hcSnapshotSaved => 'स्नैपशॉट सहेजा गया';
+
+  @override
+  String get hcSavedToday =>
+      'आपने आज एक स्नैपशॉट सहेज लिया है; अगला कल सहेज सकते हैं।';
+
+  @override
+  String hcLastSnapshot(String date) {
+    return 'पिछला स्नैपशॉट: $date।';
+  }
+
+  @override
+  String get hcNoSnapshot => 'अभी कोई स्नैपशॉट नहीं सहेजा गया।';
+
+  @override
+  String hcNextMonthly(String date) {
+    return '$date को आपके लिए एक स्नैपशॉट सहेजा जाएगा।';
+  }
+
+  @override
+  String get hcAllHidden => 'हर पैमाना छिपा है। सेटिंग में पैमाने दिखाएँ।';
+
+  @override
+  String get hcHiddenTitle => 'छिपे पैमाने';
+
+  @override
+  String get hcEmptyHint =>
+      'ज़्यादातर पैमानों को और रिकॉर्ड चाहिए: ये आपके खातों, लेन-देन, बजट, बिल, लोन, कार्ड और पॉलिसियों से निकाले जाते हैं।';
+
+  @override
+  String get hcMeasureCushion => 'सुरक्षा कुशन';
+
+  @override
+  String get hcMeasureSavingsRate => 'बचत दर';
+
+  @override
+  String get hcMeasureDebtLoad => 'क़र्ज़ का बोझ';
+
+  @override
+  String get hcMeasureCardUtilization => 'कार्ड उपयोग';
+
+  @override
+  String get hcMeasureBudgetsKept => 'बजट में रहे';
+
+  @override
+  String get hcMeasureBillsOnTime => 'समय पर बिल';
+
+  @override
+  String get hcMeasureCoverOnRecord => 'दर्ज बीमा कवर';
+
+  @override
+  String get hcMeasureRecordsUpToDate => 'रिकॉर्ड अद्यतन';
+
+  @override
+  String get hcMeasureUnknown => 'पैमाना';
+
+  @override
+  String get hcBandGood => 'अच्छा';
+
+  @override
+  String get hcBandWatch => 'नज़र रखें';
+
+  @override
+  String get hcBandAttention => 'ध्यान दें';
+
+  @override
+  String get hcBandNotEnoughData => 'पर्याप्त जानकारी नहीं';
+
+  @override
+  String get hcBandHidden => 'छिपा';
+
+  @override
+  String hcFigureMonths(String value) {
+    return '$value महीने';
+  }
+
+  @override
+  String hcFigureRecords(int days, String share) {
+    return 'पिछले लेन-देन के बाद $days दिन · $share बिना श्रेणी';
+  }
+
+  @override
+  String hcFigureCover(int count, int of) {
+    return '$of में से $count दर्ज';
+  }
+
+  @override
+  String get hcRuleOfThumb => 'आम नियम।';
+
+  @override
+  String get hcYourThreshold => 'आपकी अपनी सीमा।';
+
+  @override
+  String hcThresholdsHigher(String good, String attention) {
+    return '$good या ज़्यादा पर अच्छा · $attention से $good तक नज़र रखें · $attention से कम पर ध्यान दें।';
+  }
+
+  @override
+  String hcThresholdsLower(String good, String attention) {
+    return '$good या कम पर अच्छा · $good से ऊपर $attention तक नज़र रखें · $attention से ऊपर ध्यान दें।';
+  }
+
+  @override
+  String hcThresholdsMonths(String good, String attention) {
+    return '$good महीने या ज़्यादा पर अच्छा · $attention से $good तक नज़र रखें · $attention महीने से कम पर ध्यान दें।';
+  }
+
+  @override
+  String hcThresholdsCover(String kinds) {
+    return 'जब हर चाहा गया कवर ($kinds) दर्ज हो तो अच्छा · कुछ हों तो नज़र रखें · कोई न हो तो ध्यान दें।';
+  }
+
+  @override
+  String hcThresholdsRecords(int goodDays, String share, int attentionDays) {
+    return '$goodDays दिन के अंदर और ज़्यादा से ज़्यादा $share बिना श्रेणी पर अच्छा · $attentionDays दिन के बाद ध्यान दें · बाक़ी में नज़र रखें।';
+  }
+
+  @override
+  String get hcCoverHealth => 'स्वास्थ्य';
+
+  @override
+  String get hcCoverLife => 'जीवन';
+
+  @override
+  String get hcHowWorkedOut => 'यह कैसे निकाला गया';
+
+  @override
+  String get hcHistory => 'इतिहास';
+
+  @override
+  String get hcGoToInputs => 'वहाँ जाएँ जहाँ यह है';
+
+  @override
+  String get hcChooseEssentials => 'ज़रूरी श्रेणियाँ चुनें';
+
+  @override
+  String hcNotIncluded(String currencies) {
+    return 'शामिल नहीं (दूसरी मुद्राएँ): $currencies।';
+  }
+
+  @override
+  String get hcRoundingDown =>
+      'दिखाए गए आख़िरी अंक तक नीचे की ओर पूर्णांकित, ताकि आँकड़ा असल से बेहतर न दिखे।';
+
+  @override
+  String get hcRoundingUp =>
+      'दिखाए गए आख़िरी अंक तक ऊपर की ओर पूर्णांकित, ताकि आँकड़ा असल से बेहतर न दिखे।';
+
+  @override
+  String get hcCountedRecords => 'गिने गए रिकॉर्ड';
+
+  @override
+  String get hcYes => 'हाँ';
+
+  @override
+  String get hcNo => 'नहीं';
+
+  @override
+  String get hcFormulaCushion =>
+      'आज आपके तरल खातों का बैलेंस ÷ (पिछले 3 पूरे महीनों का ज़रूरी ख़र्च ÷ 3), महीनों में।';
+
+  @override
+  String get hcFormulaSavingsRate =>
+      '(आमदनी − ख़र्च) ÷ आमदनी, पिछले 3 पूरे महीनों में। ट्रांसफ़र कभी आमदनी या ख़र्च नहीं; रिफ़ंड ख़र्च घटाते हैं।';
+
+  @override
+  String get hcFormulaDebtLoad =>
+      '(खुले लोन की मासिक EMI + हर कार्ड के ताज़ा स्टेटमेंट की न्यूनतम देय राशि) ÷ (पिछले 3 पूरे महीनों की आमदनी ÷ 3)। कार्ड EMI एक बार गिनी जाती है, कार्ड की न्यूनतम देय राशि में।';
+
+  @override
+  String get hcFormulaCardUtilization =>
+      'क्रेडिट सीमा वाले कार्डों पर बकाया ÷ उनकी सीमाएँ।';
+
+  @override
+  String get hcFormulaBudgetsKept =>
+      'अपनी सीमा में रही बजट अवधियाँ ÷ बजट अवधियाँ, हर बजट की पिछली 3 बंद अवधियों में।';
+
+  @override
+  String get hcFormulaBillsOnTime =>
+      'नियत तारीख़ को या उससे पहले चुकाए बिल ÷ देय बिल, पिछले 3 पूरे महीनों में। छोड़े गए बिल देय नहीं थे।';
+
+  @override
+  String get hcFormulaCoverOnRecord =>
+      'आप जो कवर दर्ज चाहते हैं (स्वास्थ्य, जीवन) उनमें से कितनों की सक्रिय पॉलिसी बीमा में दर्ज है।';
+
+  @override
+  String get hcFormulaRecordsUpToDate =>
+      'आख़िरी लेन-देन के बाद के दिन, और पिछले 30 दिनों के आमदनी, ख़र्च और रिफ़ंड लेन-देन में बिना श्रेणी वालों का हिस्सा।';
+
+  @override
+  String hcPeriodMonths(String from, String to) {
+    return '$from से $to तक (पिछले 3 पूरे महीने)।';
+  }
+
+  @override
+  String hcPeriodBudgets(String from, String to) {
+    return '$from से $to तक (हर बजट की पिछली 3 बंद अवधियाँ)।';
+  }
+
+  @override
+  String hcPeriod30Days(String from, String to) {
+    return '$from से $to तक (पिछले 30 दिन)।';
+  }
+
+  @override
+  String hcPeriodToday(String from) {
+    return '$from तक।';
+  }
+
+  @override
+  String get hcInputLiquidBalance => 'आज तरल बैलेंस';
+
+  @override
+  String get hcInputEssentialSpending => 'ज़रूरी ख़र्च, 3 महीने';
+
+  @override
+  String get hcInputIncome => 'आमदनी, 3 महीने';
+
+  @override
+  String get hcInputSpending => 'ख़र्च, 3 महीने';
+
+  @override
+  String get hcInputMonthsRecorded => 'रिकॉर्ड वाले महीने (3 में से)';
+
+  @override
+  String get hcInputMonthsCounted => 'जितने महीनों का औसत';
+
+  @override
+  String get hcInputMonthlyEmis => 'मासिक EMI';
+
+  @override
+  String get hcInputCardMinimumDues => 'कार्ड की न्यूनतम देय राशि';
+
+  @override
+  String get hcInputCardsOutstanding => 'सीमा वाले कार्डों पर बकाया';
+
+  @override
+  String get hcInputCardsLimits => 'उनकी क्रेडिट सीमाएँ';
+
+  @override
+  String get hcInputCardsWithoutLimit => 'बिना सीमा वाले कार्ड (छोड़े गए)';
+
+  @override
+  String get hcInputBudgetPeriodsKept => 'सीमा में रही बजट अवधियाँ';
+
+  @override
+  String get hcInputBudgetPeriods => 'बजट अवधियाँ';
+
+  @override
+  String get hcInputBillsPaidOnTime => 'समय पर चुकाए बिल';
+
+  @override
+  String get hcInputBillsDue => 'देय बिल';
+
+  @override
+  String get hcInputBillsPaymentDateUnknown =>
+      'चुकाए बिल जिनका भुगतान जुड़ा नहीं (छोड़े गए)';
+
+  @override
+  String get hcInputHealthCover => 'सक्रिय स्वास्थ्य पॉलिसी दर्ज';
+
+  @override
+  String get hcInputLifeCover => 'सक्रिय जीवन पॉलिसी दर्ज';
+
+  @override
+  String get hcInputDaysSinceLast => 'आख़िरी लेन-देन के बाद के दिन';
+
+  @override
+  String get hcInputLastTransaction => 'आख़िरी लेन-देन';
+
+  @override
+  String get hcInputTransactions30 => 'पिछले 30 दिनों के लेन-देन';
+
+  @override
+  String get hcInputUncategorized30 => 'उनमें बिना श्रेणी वाले';
+
+  @override
+  String get hcPartNoLimit => 'क्रेडिट सीमा दर्ज नहीं: छोड़ा गया';
+
+  @override
+  String get hcPartNoStatement =>
+      'स्टेटमेंट दर्ज नहीं: न्यूनतम देय राशि नहीं है';
+
+  @override
+  String get hcPartBilledToCard =>
+      'कार्ड EMI: एक बार गिनी गई, कार्ड की न्यूनतम देय राशि में';
+
+  @override
+  String get hcPartMoratorium => 'मोरेटोरियम में: अभी कोई EMI देय नहीं';
+
+  @override
+  String get hcReasonEssentialNotChosen =>
+      'पहले चुनें कि कौन-सी ख़र्च श्रेणियाँ ज़रूरी हैं: कुशन अंदाज़ा नहीं लगाता।';
+
+  @override
+  String get hcReasonNoLiquidAccounts =>
+      'आपकी मूल मुद्रा में कोई तरल खाता नहीं।';
+
+  @override
+  String get hcReasonNoEssentialSpending =>
+      'पिछले 3 पूरे महीनों में कोई ज़रूरी ख़र्च दर्ज नहीं हुआ।';
+
+  @override
+  String get hcReasonMonthsNotRecorded =>
+      'पिछले 3 पूरे महीनों में से हर महीने आपकी मूल मुद्रा में रिकॉर्ड नहीं हैं।';
+
+  @override
+  String get hcReasonNoIncome =>
+      'पिछले 3 पूरे महीनों में कोई आमदनी दर्ज नहीं हुई।';
+
+  @override
+  String get hcReasonCardStatementMissing =>
+      'जिस कार्ड पर बकाया है उसका कोई स्टेटमेंट दर्ज नहीं, इसलिए उसकी न्यूनतम देय राशि नहीं है।';
+
+  @override
+  String get hcReasonNoCards =>
+      'कार्ड में कोई क्रेडिट कार्ड संभाला नहीं जा रहा।';
+
+  @override
+  String get hcReasonNoCardLimits =>
+      'आपके किसी कार्ड की क्रेडिट सीमा दर्ज नहीं।';
+
+  @override
+  String get hcReasonNoClosedBudgetPeriods =>
+      'आपकी मूल मुद्रा में किसी बजट की कोई बंद अवधि अभी नहीं।';
+
+  @override
+  String get hcReasonNoBillsDue =>
+      'पिछले 3 पूरे महीनों में कोई बिल देय नहीं हुआ।';
+
+  @override
+  String get hcReasonNoTransactions => 'अभी कोई लेन-देन दर्ज नहीं हुआ।';
+
+  @override
+  String get hcReasonSourceUnavailable =>
+      'इस पैमाने की जानकारी अभी उपलब्ध नहीं।';
+
+  @override
+  String get hcHistoryTitle => 'इतिहास';
+
+  @override
+  String get hcHistoryHelp =>
+      'हर महीने की 1 तारीख़ को सहेजे गए स्नैपशॉट और जो आपने सहेजे, उनसे। स्नैपशॉट आँकड़े रखते हैं, रिकॉर्ड नहीं।';
+
+  @override
+  String get hcHistoryLoading => 'इतिहास लोड हो रहा है…';
+
+  @override
+  String get hcHistoryEmpty => 'अभी कोई स्नैपशॉट नहीं';
+
+  @override
+  String get hcHistoryEmptyBody =>
+      'सेहत जाँच पर एक स्नैपशॉट सहेजें, या 1 तारीख़ को आपके लिए सहेजे जाने वाले का इंतज़ार करें।';
+
+  @override
+  String hcHistorySummary(int count, String from, String to) {
+    return '$from से $to तक $count स्नैपशॉट।';
+  }
+
+  @override
+  String get hcHistoryMonthly => 'मासिक';
+
+  @override
+  String get hcHistoryManual => 'आपके द्वारा';
+
+  @override
+  String get hcHistoryNoFigure => 'कोई आँकड़ा नहीं';
+
+  @override
+  String hcHistoryRow(String date, String kind, String figure, String band) {
+    return '$date · $kind · $figure · $band';
+  }
+
+  @override
+  String get hcSettingsTitle => 'सेहत जाँच सेटिंग';
+
+  @override
+  String get hcSettingsLoading => 'आपकी सेटिंग लोड हो रही है…';
+
+  @override
+  String get hcSettingsSaved => 'सेहत जाँच सेटिंग सहेजी गई';
+
+  @override
+  String get hcSettingsSave => 'सेटिंग सहेजें';
+
+  @override
+  String get hcSettingsInvalid =>
+      'ज़्यादा से ज़्यादा दो दशमलव वाली संख्या लिखें।';
+
+  @override
+  String get hcSettingsThresholds => 'सीमाएँ';
+
+  @override
+  String get hcSettingsThresholdsHelp =>
+      'सीमा बदलने से सिर्फ़ दायरा बदलता है, आँकड़ा कभी नहीं। प्रतिशत संख्या में लिखें (30 मतलब 30 %)।';
+
+  @override
+  String hcSettingsRuleIs(String text) {
+    return 'आम नियम: $text';
+  }
+
+  @override
+  String get hcSettingsUseRule => 'आम नियम अपनाएँ';
+
+  @override
+  String get hcSettingsGood => 'अच्छे की सीमा';
+
+  @override
+  String get hcSettingsAttention => 'ध्यान की सीमा';
+
+  @override
+  String get hcSettingsGoodDays => 'इतने (दिन) के अंदर अच्छा';
+
+  @override
+  String get hcSettingsGoodShare => 'ज़्यादा से ज़्यादा बिना श्रेणी (%)';
+
+  @override
+  String get hcSettingsAttentionDays => 'इतने (दिन) के बाद ध्यान दें';
+
+  @override
+  String get hcSettingsRequireHealth => 'मुझे स्वास्थ्य कवर दर्ज चाहिए';
+
+  @override
+  String get hcSettingsRequireLife => 'मुझे जीवन कवर दर्ज चाहिए';
+
+  @override
+  String get hcSettingsLiquid => 'तरल खाते';
+
+  @override
+  String get hcSettingsLiquidDefault => 'तय खाते';
+
+  @override
+  String get hcSettingsLiquidChosen => 'मेरे चुने खाते';
+
+  @override
+  String get hcSettingsLiabilities => 'कार्ड और लोन कभी तरल नहीं होते।';
+
+  @override
+  String get hcSettingsEssential => 'ज़रूरी श्रेणियाँ';
+
+  @override
+  String get hcSettingsEssentialHelp =>
+      'वह ख़र्च जिसके मुक़ाबले कुशन मापा जाता है, जैसे किराया, राशन और बिजली-पानी। आपके लिए कुछ नहीं चुना गया। श्रेणी में उसकी उप-श्रेणियाँ शामिल हैं।';
+
+  @override
+  String get hcSettingsNoCategories => 'आपकी कोई सक्रिय ख़र्च श्रेणी नहीं।';
+
+  @override
+  String get hcSettingsHidden => 'छिपे पैमाने';
+
+  @override
+  String hcSettingsHide(String name) {
+    return '$name छिपाएँ';
+  }
+
+  @override
+  String get hcSettingsNotify => 'जब मेरी मासिक सेहत जाँच तैयार हो तो बताएँ';
+
+  @override
+  String get hcSettingsNotifyHelp =>
+      'शुरू में बंद। 1 तारीख़ के स्नैपशॉट के बाद महीने में एक बार; इसमें कभी कोई आँकड़ा नहीं होता।';
+
+  @override
+  String get hcErrorSavedToday =>
+      'आपने आज एक स्नैपशॉट पहले ही सहेज लिया है। अगला कल सहेज सकते हैं।';
+
+  @override
+  String get hcErrorThresholdOrder =>
+      'अच्छे की सीमा ध्यान वाली सीमा के अच्छे तरफ़ होनी चाहिए।';
+
+  @override
+  String get hcErrorThresholdRange => 'कोई सीमा दायरे से बाहर है।';
+
+  @override
+  String get hcErrorCoverRequired => 'स्वास्थ्य, जीवन या दोनों चुनें।';
+
+  @override
+  String get hcErrorLiabilityNotLiquid => 'कार्ड और लोन कभी तरल नहीं होते।';
+
+  @override
+  String get hcErrorChangedElsewhere =>
+      'आपकी सेटिंग कहीं और बदली गई। अभी सहेजी गई सेटिंग लोड की गई: अपने बदलाव फिर से करें।';
+
+  @override
+  String get hcCardNoAttention => 'कोई पैमाना ध्यान वाले दायरे में नहीं है।';
+
+  @override
+  String hcCardAttention(String names) {
+    return 'ध्यान दें: $names।';
+  }
+
+  @override
+  String get hcCardNote =>
+      'आम नियम, सलाह नहीं: हर सूत्र के लिए सेहत जाँच खोलें।';
+
+  @override
+  String get hcCardOpen => 'सेहत जाँच खोलें';
+
+  @override
+  String get widgetHealthCheck => 'पैसों की सेहत जाँच';
+
+  @override
+  String get widgetHealthCheckHelp =>
+      'सेहत जाँच के कितने पैमाने अच्छे दायरे में हैं, और किन पर ध्यान देना है। कोई स्कोर नहीं।';
+
+  @override
+  String get notifCategoryHealthCheck => 'सेहत जाँच';
+
+  @override
+  String get insKindTermLife => 'टर्म जीवन बीमा';
+
+  @override
+  String get insKindSavingsLife => 'बचत से जुड़ा जीवन बीमा';
+
+  @override
+  String get insKindHealth => 'स्वास्थ्य';
+
+  @override
+  String get insKindAccident => 'व्यक्तिगत दुर्घटना';
+
+  @override
+  String get insKindCritical => 'गंभीर बीमारी';
+
+  @override
+  String get insKindMotor => 'मोटर';
+
+  @override
+  String get insKindHome => 'घर';
+
+  @override
+  String get insKindTravel => 'यात्रा';
+
+  @override
+  String get insKindOther => 'अन्य';
+
+  @override
+  String get insFreqMonthly => 'मासिक';
+
+  @override
+  String get insFreqQuarterly => 'तिमाही';
+
+  @override
+  String get insFreqHalfYearly => 'छमाही';
+
+  @override
+  String get insFreqYearly => 'सालाना';
+
+  @override
+  String get insFreqOnce => 'एक बार (एकल प्रीमियम)';
+
+  @override
+  String get insStatusActive => 'सक्रिय';
+
+  @override
+  String get insStatusInGrace => 'छूट अवधि में';
+
+  @override
+  String get insStatusLapsed => 'व्यपगत (जैसा दर्ज है)';
+
+  @override
+  String get insStatusMatured => 'परिपक्व';
+
+  @override
+  String get insStatusSurrendered => 'सरेंडर की गई';
+
+  @override
+  String get insStatusClaimedOut => 'दावा पूरा';
+
+  @override
+  String get insStatusClosed => 'बंद';
+
+  @override
+  String insStatusSemantics(String status) {
+    return 'पॉलिसी की स्थिति: $status';
+  }
+
+  @override
+  String get insDuePaid => 'भुगतान हुआ';
+
+  @override
+  String get insDueToday => 'आज देय';
+
+  @override
+  String get insDueInGrace => 'छूट अवधि में';
+
+  @override
+  String get insDueOverdue => 'बकाया (व्यपगत)';
+
+  @override
+  String get insDueMissed => 'पुनर्स्थापन से पहले छूटा';
+
+  @override
+  String get insDueUpcoming => 'आने वाला';
+
+  @override
+  String get insDueTodayText => 'आज देय';
+
+  @override
+  String insDueInDays(int days) {
+    return '$days दिन में देय';
+  }
+
+  @override
+  String insDaysPastDue(int days) {
+    return 'तारीख़ निकले $days दिन';
+  }
+
+  @override
+  String get insEndsToday => 'आज समाप्त';
+
+  @override
+  String insEndsInDays(int days) {
+    return '$days दिन में समाप्त';
+  }
+
+  @override
+  String insEndedDaysAgo(int days) {
+    return '$days दिन पहले समाप्त';
+  }
+
+  @override
+  String get insClaimFiled => 'दायर';
+
+  @override
+  String get insClaimInReview => 'समीक्षा में';
+
+  @override
+  String get insClaimSettled => 'निपटाया गया';
+
+  @override
+  String get insClaimPartlySettled => 'आंशिक निपटान';
+
+  @override
+  String get insClaimRejected => 'अस्वीकृत';
+
+  @override
+  String get insClaimWithdrawn => 'वापस लिया गया';
+
+  @override
+  String get insNewTitle => 'पॉलिसी जोड़ें';
+
+  @override
+  String get insEditTitle => 'पॉलिसी बदलें';
+
+  @override
+  String get insKind => 'पॉलिसी का प्रकार';
+
+  @override
+  String get insCurrency => 'मुद्रा';
+
+  @override
+  String get insCurrencyHelp =>
+      'कवर और प्रीमियम की मुद्रा। बाद में यह नहीं बदल सकती।';
+
+  @override
+  String get insLabel => 'लेबल';
+
+  @override
+  String get insLabelHelp =>
+      'ऐसा नाम जिसे आप पहचानें, जैसे \"परिवार स्वास्थ्य फ़्लोटर\"। पॉलिसी नंबर नहीं।';
+
+  @override
+  String get insLabelRequired => 'लेबल दर्ज करें।';
+
+  @override
+  String get insInsurer => 'बीमा कंपनी';
+
+  @override
+  String get insRefLast4 => 'पॉलिसी नंबर के आख़िरी 4 अक्षर';
+
+  @override
+  String get insRefLast4Help =>
+      'वैकल्पिक। Montra कभी पूरा पॉलिसी नंबर नहीं रखता, सिर्फ़ आख़िरी 4 अक्षर या अंक ताकि आप पॉलिसियों में फ़र्क कर सकें।';
+
+  @override
+  String get insCoveredPeople => 'किसे कवर मिलता है';
+
+  @override
+  String get insNominees => 'नामांकित व्यक्ति';
+
+  @override
+  String get insNamesHelp =>
+      'सिर्फ़ नाम, अधिकतम 10। नाम लिखें और जोड़ें दबाएँ।';
+
+  @override
+  String get insNamesFull => 'आप अधिकतम 10 नाम जोड़ सकते हैं।';
+
+  @override
+  String insNameAdd(String field) {
+    return '$field में जोड़ें';
+  }
+
+  @override
+  String insNameRemove(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get insTermSection => 'अवधि और कवर';
+
+  @override
+  String get insStartOn => 'शुरू होने की तारीख़';
+
+  @override
+  String get insStartRequired => 'शुरू होने की तारीख़ चुनें।';
+
+  @override
+  String get insNoEndDate => 'कोई समाप्ति तिथि नहीं (आजीवन)';
+
+  @override
+  String get insNoEndDateHelp =>
+      'बिना समाप्ति तिथि वाली पॉलिसी कभी समाप्त नहीं होती।';
+
+  @override
+  String get insEndOn => 'समाप्ति तिथि';
+
+  @override
+  String insCoverAmount(String currency) {
+    return 'कवर राशि (बीमित राशि, $currency)';
+  }
+
+  @override
+  String get insCoverHelp =>
+      'वैकल्पिक। पॉलिसी सक्रिय या छूट अवधि में रहने तक यह दर्ज कवर में गिनी जाती है।';
+
+  @override
+  String get insPremiumSection => 'प्रीमियम';
+
+  @override
+  String get insPaysPremium => 'मैं इस पॉलिसी का प्रीमियम देता/देती हूँ';
+
+  @override
+  String get insPaysPremiumHelp =>
+      'ऐसे कवर के लिए बंद करें जिसका भुगतान आप ख़ुद नहीं करते, जैसे नियोक्ता की पॉलिसी।';
+
+  @override
+  String insPremiumAmount(String currency) {
+    return 'प्रीमियम ($currency)';
+  }
+
+  @override
+  String get insPremiumRequired => 'प्रीमियम की राशि दर्ज करें।';
+
+  @override
+  String get insFrequency => 'कितनी बार भुगतान होता है';
+
+  @override
+  String get insFrequencyChangeHelp =>
+      'इसे बदलने पर पहले भरे गए प्रीमियम बने रहते हैं और उनके बाद वाले अगली प्रीमियम तारीख़ से फिर से बनते हैं।';
+
+  @override
+  String get insFirstDueOn => 'पहले प्रीमियम की तारीख़';
+
+  @override
+  String get insFirstDueDefault => 'शुरू होने की तारीख़';
+
+  @override
+  String get insFirstDueHelp =>
+      'बाद के प्रीमियम महीने का यही दिन रखते हैं; छोटे महीने में उसका आख़िरी दिन।';
+
+  @override
+  String get insNextDueOn => 'अगले प्रीमियम की तारीख़';
+
+  @override
+  String get insNextDueKeep => 'अनुसूची वैसी ही रखें';
+
+  @override
+  String get insNextDueHelp =>
+      'वैकल्पिक। अनुसूची इसी तारीख़ से चलती है। तब ज़रूरी है जब आप आवृत्ति बदलें और कोई प्रीमियम बाकी न हो।';
+
+  @override
+  String get insGraceDays => 'छूट के दिन';
+
+  @override
+  String get insGraceHelp =>
+      'देय तारीख़ के बाद कितने दिन तक पॉलिसी व्यपगत नहीं मानी जाती (0 से 365)।';
+
+  @override
+  String get insGraceInvalid => '0 से 365 के बीच छूट के दिन दर्ज करें।';
+
+  @override
+  String get insContactSection => 'एजेंट और नोट';
+
+  @override
+  String get insAgentLabel => 'एजेंट या हेल्पलाइन';
+
+  @override
+  String get insAgentPhone => 'एजेंट या हेल्पलाइन फ़ोन';
+
+  @override
+  String get insAgentPhoneHelp =>
+      '+ और देश कोड के साथ, 10 अंक, छोटा हेल्पलाइन नंबर या टोल-फ़्री 1800 नंबर।';
+
+  @override
+  String get insTopUpNote => 'टॉप-अप (पाठ के रूप में)';
+
+  @override
+  String get insRoomRentNote => 'कमरे के किराए की सीमा (पाठ के रूप में)';
+
+  @override
+  String get insVehicle => 'वाहन';
+
+  @override
+  String get insVehicleHelp =>
+      'वैकल्पिक: Things I Own में वह वाहन जिसे यह पॉलिसी कवर करती है।';
+
+  @override
+  String get insVehicleError =>
+      'आपकी चीज़ें लोड नहीं हो सकीं। आप वाहन के बिना भी सहेज सकते हैं।';
+
+  @override
+  String get insVehicleNone => 'कोई वाहन नहीं';
+
+  @override
+  String get insNotes => 'नोट';
+
+  @override
+  String get insSave => 'सहेजें';
+
+  @override
+  String get insTermsLocked =>
+      'यह पॉलिसी समाप्त हो चुकी है, इसलिए इसकी तारीख़ें, कवर और प्रीमियम वैसे ही रहेंगे। बदलने के लिए इसे फिर से खोलें।';
+
+  @override
+  String get insPolicy => 'पॉलिसी';
+
+  @override
+  String get insEdit => 'बदलें';
+
+  @override
+  String get insReinstate => 'पुनर्स्थापित करें';
+
+  @override
+  String get insReinstateTitle => 'यह पॉलिसी पुनर्स्थापित करें?';
+
+  @override
+  String get insReinstateBody =>
+      'यह आज से सक्रिय हो जाएगी। अब तक बिना भुगतान वाले प्रीमियम इसे व्यपगत नहीं करेंगे और अब भी भरे जा सकते हैं; अगला प्रीमियम इसकी स्थिति तय करेगा।';
+
+  @override
+  String get insReinstated => 'पॉलिसी पुनर्स्थापित की गई।';
+
+  @override
+  String get insRenew => 'नवीनीकृत करें';
+
+  @override
+  String get insRenewTitle => 'नई अवधि के लिए नवीनीकृत करें';
+
+  @override
+  String get insRenewHelp =>
+      'नई अवधि की अपनी तारीख़ें, प्रीमियम और कवर होंगे। पिछली अवधि और उसके भुगतान इतिहास में रहेंगे।';
+
+  @override
+  String get insRenewDatesRequired =>
+      'नई अवधि की शुरुआत और समाप्ति तारीख़ें चुनें।';
+
+  @override
+  String get insEnd => 'समाप्ति दर्ज करें';
+
+  @override
+  String get insEndTitle => 'यह पॉलिसी कैसे समाप्त हुई?';
+
+  @override
+  String get insEndHelp =>
+      'इसका इतिहास बना रहेगा। ग़लती होने पर आप इसे फिर से खोल सकते हैं।';
+
+  @override
+  String get insEndHow => 'यह';
+
+  @override
+  String get insEndDate => 'तारीख़';
+
+  @override
+  String get insDateRequired => 'तारीख़ चुनें।';
+
+  @override
+  String get insReopen => 'फिर से खोलें';
+
+  @override
+  String get insReopened => 'पॉलिसी फिर से खोली गई।';
+
+  @override
+  String get insDelete => 'हटाएँ';
+
+  @override
+  String get insDeleteTitle => 'यह पॉलिसी हटाएँ?';
+
+  @override
+  String get insDeleteBody =>
+      'इसकी अवधियाँ, भुगतान, दावे और दस्तावेज़ों के लिंक हमेशा के लिए हट जाएँगे। जुड़े लेन-देन और आपकी फ़ाइलें वैसी ही रहेंगी।';
+
+  @override
+  String get insDeleted => 'पॉलिसी हटा दी गई।';
+
+  @override
+  String get insDetailsTitle => 'विवरण';
+
+  @override
+  String get insRefRow => 'पॉलिसी नंबर का अंत';
+
+  @override
+  String insRefSemantics(String last4) {
+    return '$last4 पर ख़त्म होने वाला पॉलिसी नंबर';
+  }
+
+  @override
+  String get insCoverRow => 'कवर (बीमित राशि)';
+
+  @override
+  String insCoverValue(String amount) {
+    return 'कवर $amount';
+  }
+
+  @override
+  String get insPremiumRow => 'प्रीमियम';
+
+  @override
+  String get insPremiumPerYear => 'सालाना प्रीमियम';
+
+  @override
+  String get insTermRow => 'अवधि';
+
+  @override
+  String insTermRange(String start, String end) {
+    return '$start से $end';
+  }
+
+  @override
+  String insTermNoEnd(String start) {
+    return '$start से, कोई समाप्ति तिथि नहीं';
+  }
+
+  @override
+  String insGraceDaysValue(int days) {
+    return '$days दिन';
+  }
+
+  @override
+  String get insReinstatedOn => 'पुनर्स्थापित होने की तारीख़';
+
+  @override
+  String get insNextPremiumTitle => 'अगला प्रीमियम';
+
+  @override
+  String get insNoScheduleText =>
+      'कोई प्रीमियम अनुसूची नहीं: आप इस पॉलिसी का प्रीमियम नहीं देते।';
+
+  @override
+  String get insScheduleDone => 'इस अवधि के सभी प्रीमियम भरे जा चुके हैं।';
+
+  @override
+  String insGraceEnds(String date) {
+    return 'छूट $date को समाप्त';
+  }
+
+  @override
+  String insLapsedOn(String date) {
+    return '$date से व्यपगत (जैसा दर्ज है)';
+  }
+
+  @override
+  String insEndedOn(String date) {
+    return '$date को समाप्त';
+  }
+
+  @override
+  String get insScheduleTitle => 'प्रीमियम अनुसूची';
+
+  @override
+  String get insPay => 'भुगतान दर्ज करें';
+
+  @override
+  String insPaidOn(String date) {
+    return '$date को भुगतान';
+  }
+
+  @override
+  String insAddToTaxSaver(String category) {
+    return 'टैक्स सेवर में जोड़ें ($category)';
+  }
+
+  @override
+  String get insRemovePayment => 'भुगतान हटाएँ';
+
+  @override
+  String get insRemovePaymentTitle => 'यह भुगतान हटाएँ?';
+
+  @override
+  String get insRemovePaymentBody =>
+      'प्रीमियम फिर से बिना भुगतान का हो जाएगा। भुगतान इतिहास में रहेगा और लेन-देन नहीं बदलेगा।';
+
+  @override
+  String get insPaymentRemoved => 'भुगतान हटाया गया।';
+
+  @override
+  String get insPaymentsTitle => 'भुगतान';
+
+  @override
+  String insPaymentFor(String date, int term) {
+    return '$date का प्रीमियम (अवधि $term)';
+  }
+
+  @override
+  String get insPaymentLinked => 'जुड़ा लेन-देन';
+
+  @override
+  String get insPaymentRecorded => 'देय पंक्ति से दर्ज';
+
+  @override
+  String get insPaymentRemovedState => 'हटाया गया';
+
+  @override
+  String get insPaymentVoided => 'लेन-देन रद्द: भुगतान नहीं';
+
+  @override
+  String get insTermsTitle => 'अवधियाँ';
+
+  @override
+  String insTermNumber(int number) {
+    return 'अवधि $number';
+  }
+
+  @override
+  String get insTermCurrent => 'वर्तमान';
+
+  @override
+  String get insClaimsTitle => 'दावे';
+
+  @override
+  String get insAddClaim => 'दावा दर्ज करें';
+
+  @override
+  String get insEditClaim => 'दावा बदलें';
+
+  @override
+  String get insNoClaims => 'कोई दावा दर्ज नहीं।';
+
+  @override
+  String get insClaimDate => 'दावे की तारीख़';
+
+  @override
+  String get insClaimWhatFor => 'यह किसके लिए है';
+
+  @override
+  String insClaimedAmount(String currency) {
+    return 'दावा की गई राशि ($currency)';
+  }
+
+  @override
+  String insClaimedValue(String amount) {
+    return 'दावा $amount';
+  }
+
+  @override
+  String insSettledAmount(String currency) {
+    return 'निपटान राशि ($currency)';
+  }
+
+  @override
+  String insSettledValue(String amount) {
+    return 'निपटान $amount';
+  }
+
+  @override
+  String get insClaimStatus => 'स्थिति';
+
+  @override
+  String get insClaimRequired =>
+      'बताएँ कि दावा किसके लिए है और कितनी राशि का है।';
+
+  @override
+  String get insClaimTransaction => 'मिली राशि';
+
+  @override
+  String get insClaimTransactionHelp =>
+      'वैकल्पिक: आपका आय लेन-देन जिसमें निपटान की राशि मिली।';
+
+  @override
+  String get insClaimTransactionNone => 'जुड़ा नहीं';
+
+  @override
+  String get insClaimTransactionLinked => 'जुड़ा लेन-देन';
+
+  @override
+  String get insClaimDeleteTitle => 'यह दावा हटाएँ?';
+
+  @override
+  String get insClaimDeleteBody =>
+      'यह लॉग से हट जाएगा। इसकी फ़ाइलें आपकी फ़ाइलों में रहेंगी और जुड़ा लेन-देन नहीं बदलेगा।';
+
+  @override
+  String get insClaimDeleted => 'दावा हटाया गया।';
+
+  @override
+  String get insDocumentsTitle => 'दस्तावेज़';
+
+  @override
+  String get insNoDocuments => 'कोई दस्तावेज़ नहीं जुड़ा।';
+
+  @override
+  String get insAddDocument => 'दस्तावेज़ जोड़ें';
+
+  @override
+  String get insDocumentAttached => 'दस्तावेज़ जोड़ा गया।';
+
+  @override
+  String get insDocumentDetached => 'दस्तावेज़ अलग किया गया।';
+
+  @override
+  String get insDocumentUnnamed => 'दस्तावेज़';
+
+  @override
+  String get insDocumentProcessing => 'प्रोसेस हो रहा है';
+
+  @override
+  String get insDetach => 'अलग करें';
+
+  @override
+  String get insDetachTitle => 'यह दस्तावेज़ अलग करें?';
+
+  @override
+  String get insDetachBody => 'फ़ाइल आपकी फ़ाइलों में बनी रहेगी।';
+
+  @override
+  String insDetachNamed(String name) {
+    return '$name अलग करें';
+  }
+
+  @override
+  String insPayTitle(String date) {
+    return '$date का प्रीमियम भरें';
+  }
+
+  @override
+  String get insPayLink => 'लेन-देन जोड़ें';
+
+  @override
+  String get insPayRecord => 'ख़र्च दर्ज करें';
+
+  @override
+  String get insCandidatesHelp =>
+      'देय तारीख़ के आसपास आपके दर्ज ख़र्च जो अभी किसी प्रीमियम से नहीं जुड़े। सही राशि वाले पहले।';
+
+  @override
+  String get insNoCandidates =>
+      'कोई मेल खाता ख़र्च नहीं मिला। इसकी जगह ख़र्च दर्ज करें।';
+
+  @override
+  String get insExactAmount => 'सही राशि';
+
+  @override
+  String get insPickTransaction => 'वह लेन-देन चुनें जिससे भुगतान हुआ।';
+
+  @override
+  String get insRecordHelp =>
+      'Montra आपके खाते में ख़र्च दर्ज करता है और उसे इस प्रीमियम से जोड़ता है।';
+
+  @override
+  String get insAccount => 'खाता';
+
+  @override
+  String get insPickAccount => 'खाता चुनें';
+
+  @override
+  String get insNoAccounts => 'इस मुद्रा में आपका कोई चालू खाता नहीं है।';
+
+  @override
+  String get insPaidOnLabel => 'भुगतान की तारीख़';
+
+  @override
+  String get insErrPremiumAfterEnd =>
+      'प्रीमियम की तारीख़ समाप्ति तिथि से पहले होनी चाहिए।';
+
+  @override
+  String get insErrNextDueRequired =>
+      'अगले प्रीमियम की तारीख़ दर्ज करें: नई अनुसूची उसी से चलेगी।';
+
+  @override
+  String get insErrPolicyEnded =>
+      'यह पॉलिसी समाप्त हो चुकी है। इसकी अवधि या प्रीमियम बदलने से पहले इसे फिर से खोलें।';
+
+  @override
+  String get insErrRenewalOverlaps =>
+      'नई अवधि मौजूदा अवधि के समाप्त होने के दिन या उसके बाद शुरू होनी चाहिए।';
+
+  @override
+  String get insErrPremiumPaid => 'यह प्रीमियम पहले ही भरा जा चुका है।';
+
+  @override
+  String get insErrNotADueDate =>
+      'पॉलिसी की प्रीमियम तारीख़ों में से एक चुनें।';
+
+  @override
+  String get insErrNoSchedule =>
+      'इस पॉलिसी की कोई प्रीमियम अनुसूची नहीं है। पहले प्रीमियम और उसकी आवृत्ति जोड़ें।';
+
+  @override
+  String get insErrAlreadyRemoved => 'यह भुगतान पहले ही हटाया जा चुका है।';
+
+  @override
+  String get insErrExpenseUnavailable =>
+      'ख़र्च दर्ज करना अभी उपलब्ध नहीं है। इसकी जगह कोई मौजूदा लेन-देन जोड़ें।';
+
+  @override
+  String get insErrClaimTxMismatch =>
+      'पॉलिसी की मुद्रा में अपना दर्ज आय लेन-देन चुनें।';
+
+  @override
+  String get insErrClaimTxLinked =>
+      'यह लेन-देन पहले से किसी दूसरे दावे से जुड़ा है।';
+
+  @override
+  String get insErrSettledRequired => 'निपटान की राशि दर्ज करें।';
+
+  @override
+  String get insErrSettledNotAllowed =>
+      'सिर्फ़ निपटाए गए या आंशिक रूप से निपटाए गए दावे में निपटान राशि होती है।';
+
+  @override
+  String get insErrSettledNotPartial =>
+      'आंशिक निपटान में दावा की गई राशि से कम राशि मिलती है।';
+
+  @override
+  String get insErrClaimNotSettled =>
+      'सिर्फ़ निपटाया गया या आंशिक रूप से निपटाया गया दावा मिली राशि से जुड़ता है।';
+
+  @override
+  String get insErrWrongFilePurpose =>
+      'बीमा दस्तावेज़ के रूप में अपलोड की गई फ़ाइल जोड़ें।';
+
+  @override
+  String get insErrDocumentNotReady =>
+      'यह फ़ाइल अभी तैयार नहीं है। अपलोड पूरा करें, फिर जोड़ें।';
+
+  @override
+  String get insErrMaskedOnly =>
+      'सिर्फ़ लेबल या आख़िरी 4 अक्षर रखें। Montra कभी पूरा पॉलिसी नंबर नहीं रखता।';
+
+  @override
+  String get insErrContainsSecret =>
+      'यहाँ कभी पॉलिसी, कार्ड या खाता नंबर, CVV, PIN, OTP या पासवर्ड न रखें।';
+
+  @override
+  String get insErrInvalidPhone =>
+      '+ और देश कोड के साथ फ़ोन नंबर, 10 अंक, छोटा हेल्पलाइन नंबर या टोल-फ़्री 1800 नंबर दर्ज करें।';
+
+  @override
+  String get insErrTransactionLinked =>
+      'यह लेन-देन पहले से किसी दूसरे प्रीमियम का भुगतान करता है।';
+
+  @override
+  String get insErrTransactionMismatch =>
+      'यह लेन-देन प्रीमियम नहीं भर सकता: पॉलिसी की मुद्रा में अपना दर्ज ख़र्च चुनें।';
+
+  @override
+  String get insErrAccountNotEligible =>
+      'पॉलिसी की मुद्रा में ऐसा खाता चुनें जो बंद न हो।';
+
+  @override
+  String get insErrRenewalNotSupported =>
+      'सिर्फ़ स्वास्थ्य, मोटर, घर और यात्रा पॉलिसियाँ नई अवधि के लिए नवीनीकृत होती हैं।';
+
+  @override
+  String get insErrDocumentAttached => 'यह फ़ाइल पहले से जुड़ी है।';
+
+  @override
+  String get insErrTooManyNames => 'अधिकतम 10 नाम जोड़ें।';
+
+  @override
+  String insErrRecordLimit(String limit) {
+    return 'आप यहाँ $limit की सीमा तक पहुँच गए हैं। जिनकी अब ज़रूरत नहीं, उन्हें हटाएँ।';
+  }
+
+  @override
+  String get forecastTitle => 'नकदी प्रवाह पूर्वानुमान';
+
+  @override
+  String get forecastHomeShortcut => 'पूर्वानुमान';
+
+  @override
+  String get forecastWidgetTitle => 'ख़र्च के लिए सुरक्षित';
+
+  @override
+  String get forecastWidgetHelp =>
+      'अगली आय तक आप कितना ख़र्च कर सकते हैं, केवल तय और नियोजित मदों से।';
+
+  @override
+  String get forecastCalendarLowBalance => 'आगे बैलेंस कम';
+
+  @override
+  String get forecastNotifCategory => 'नकदी प्रवाह पूर्वानुमान';
+
+  @override
+  String get forecastOpen => 'पूर्वानुमान खोलें';
+
+  @override
+  String get forecastPlannedTitle => 'नियोजित मदें';
+
+  @override
+  String get forecastSettingsTitle => 'पूर्वानुमान सेटिंग्स';
+
+  @override
+  String get forecastEmptyTitle => 'अनुमान के लिए कोई खाता नहीं';
+
+  @override
+  String get forecastEmptyBody =>
+      'अपने बैलेंस कहाँ जा रहे हैं यह देखने के लिए एक खाता जोड़ें।';
+
+  @override
+  String get forecastEmptyAction => 'खातों पर जाएँ';
+
+  @override
+  String get forecastCardNoAccounts =>
+      'ख़र्च के लिए क्या सुरक्षित है यह देखने के लिए एक खाता जोड़ें।';
+
+  @override
+  String get forecastHorizonLabel => 'कितना आगे तक';
+
+  @override
+  String forecastDays(int days) {
+    return '$days दिन';
+  }
+
+  @override
+  String get forecastIncludePending => 'लंबित लेन-देन शामिल करें';
+
+  @override
+  String get forecastIncludePendingHelp =>
+      'आज के बैलेंस आपके दर्ज बैलेंस हैं, जिनमें लंबित लेन-देन शामिल हैं। इन्हें बाहर रखने के लिए इसे बंद करें।';
+
+  @override
+  String forecastPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लंबित लेन-देन',
+      one: '1 लंबित लेन-देन',
+      zero: 'कोई लंबित लेन-देन नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String forecastRange(String range) {
+    return '$range का पूर्वानुमान';
+  }
+
+  @override
+  String get forecastWhatIfTitle => 'क्या-हो-अगर: कुछ भी सहेजा नहीं जाता';
+
+  @override
+  String forecastWhatIfBody(int off, int added) {
+    String _temp0 = intl.Intl.pluralLogic(
+      off,
+      locale: localeName,
+      other: '$off मदें बंद',
+      one: '1 मद बंद',
+      zero: 'कोई मद बंद नहीं',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      added,
+      locale: localeName,
+      other: '$added जोड़ी गईं',
+      one: '1 जोड़ी गई',
+      zero: 'कोई नहीं जोड़ी गई',
+    );
+    return '$_temp0, $_temp1। यह केवल इस दृश्य को बदलता है; आपके रिकॉर्ड जैसे हैं वैसे ही रहते हैं।';
+  }
+
+  @override
+  String get forecastWhatIfReset => 'रीसेट करें';
+
+  @override
+  String forecastWhatIfAdded(String direction, String amount, String date) {
+    return '$direction · $amount · $date';
+  }
+
+  @override
+  String forecastWhatIfRemove(String label) {
+    return 'इस क्या-हो-अगर से $label हटाएँ';
+  }
+
+  @override
+  String get forecastWhatIfAdd => 'क्या-हो-अगर मद जोड़ें';
+
+  @override
+  String get forecastWhatIfSheetNote =>
+      'ऐसी आय या ख़र्च का असर देखें जो नियोजित नहीं है। कुछ भी सहेजा नहीं जाता।';
+
+  @override
+  String get forecastWhatIfTry => 'असर दिखाएँ';
+
+  @override
+  String get forecastSpendingDefault =>
+      'जब तक आप अपने ख़र्च वाले खाते नहीं चुनते, आपके रोज़मर्रा के खाते इस्तेमाल हो रहे हैं।';
+
+  @override
+  String get forecastChooseSpending => 'ख़र्च वाले खाते चुनें';
+
+  @override
+  String get forecastSafeTitle => 'ख़र्च के लिए सुरक्षित';
+
+  @override
+  String get forecastSafeNone =>
+      'अभी कोई ख़र्च वाला खाता नहीं है, इसलिए ख़र्च के लिए सुरक्षित राशि नहीं है।';
+
+  @override
+  String forecastSafeCurrency(String currency) {
+    return '$currency में ख़र्च के लिए सुरक्षित';
+  }
+
+  @override
+  String get forecastShortLabel => 'कमी';
+
+  @override
+  String forecastShortBy(String amount, String date) {
+    return '$date से पहले $amount की कमी';
+  }
+
+  @override
+  String forecastSafeUntil(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String forecastNoIncome(int days, String date) {
+    return 'अगले $days दिनों में कोई आय तय नहीं है, इसलिए $date तक सब कुछ गिना गया है।';
+  }
+
+  @override
+  String forecastNextIncome(String date) {
+    return 'अगली आय: $date';
+  }
+
+  @override
+  String forecastShowFormula(String currency) {
+    return 'यह कैसे निकाला गया ($currency)';
+  }
+
+  @override
+  String get forecastFormula => 'बैलेंस − बाहर जाने वाला पैसा − बफ़र';
+
+  @override
+  String get forecastFormulaBalance => 'आपके ख़र्च वाले खातों का आज का बैलेंस';
+
+  @override
+  String get forecastFormulaOutflows => '− तय और नियोजित बाहर जाने वाला पैसा';
+
+  @override
+  String get forecastFormulaBuffers => '− बफ़र';
+
+  @override
+  String get forecastFormulaResult => '= ख़र्च के लिए सुरक्षित';
+
+  @override
+  String get forecastFormulaShort => '= कमी';
+
+  @override
+  String get forecastWindow => 'अवधि';
+
+  @override
+  String get forecastFormulaAccounts => 'ख़र्च वाले खाते';
+
+  @override
+  String forecastBufferOf(String amount) {
+    return 'बफ़र $amount';
+  }
+
+  @override
+  String forecastFormulaItems(int count) {
+    return 'गिना गया बाहर जाने वाला पैसा ($count)';
+  }
+
+  @override
+  String get forecastFormulaNoItems =>
+      'इस अवधि में कोई तय या नियोजित बाहर जाने वाला पैसा नहीं है।';
+
+  @override
+  String get forecastIncomeNotCounted =>
+      'आज अपेक्षित या बकाया: दर्ज करने तक नहीं गिना जाता';
+
+  @override
+  String forecastItemOn(String label, String kind, String date) {
+    return '$label · $kind · $date';
+  }
+
+  @override
+  String get forecastLowTitle => 'कम बैलेंस';
+
+  @override
+  String get forecastNoLowDays =>
+      'किसी भी खाते का अनुमानित बैलेंस उसके बफ़र से कम नहीं है।';
+
+  @override
+  String forecastLowDaysSummary(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कम बैलेंस वाले दिन',
+      one: '1 कम बैलेंस वाला दिन',
+    );
+    return '$_temp0, पहला $date को';
+  }
+
+  @override
+  String forecastStretch(String range, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return '$range ($_temp0)';
+  }
+
+  @override
+  String forecastStretchLowest(String amount, String date) {
+    return '$date को सबसे कम $amount';
+  }
+
+  @override
+  String get forecastChartTitle => 'अनुमानित बैलेंस';
+
+  @override
+  String forecastChartSummary(
+    String name,
+    String opening,
+    String closing,
+    String date,
+    String lowest,
+    String lowestDate,
+    int low,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      low,
+      locale: localeName,
+      other: '$low कम बैलेंस वाले दिन।',
+      one: '1 कम बैलेंस वाला दिन।',
+      zero: 'कोई कम बैलेंस वाला दिन नहीं।',
+    );
+    return '$name: आज $opening, $date को $closing। $lowestDate को सबसे कम $lowest। $_temp0';
+  }
+
+  @override
+  String get forecastLegendBalance => 'अनुमानित बैलेंस';
+
+  @override
+  String get forecastLegendBuffer => 'बफ़र (टूटी रेखा)';
+
+  @override
+  String get forecastLegendLow => 'कम बैलेंस वाला दिन (त्रिकोण)';
+
+  @override
+  String get forecastLowLabel => 'कम';
+
+  @override
+  String forecastDayChange(String amount) {
+    return 'बदलाव $amount';
+  }
+
+  @override
+  String get forecastOpening => 'आज';
+
+  @override
+  String get forecastPendingNet => 'आज के बैलेंस का लंबित हिस्सा';
+
+  @override
+  String forecastClosing(String date) {
+    return '$date को';
+  }
+
+  @override
+  String forecastLowestOn(String date) {
+    return 'सबसे निचला बिंदु, $date को';
+  }
+
+  @override
+  String get forecastBuffer => 'बफ़र';
+
+  @override
+  String get forecastLiabilityNote =>
+      'कार्ड और ऋण का कोई बफ़र नहीं होता और वे कभी कम नहीं होते; ऋणात्मक बैलेंस बकाया राशि है।';
+
+  @override
+  String forecastAccountLowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'बफ़र से नीचे $count दिन',
+      one: 'बफ़र से नीचे 1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get forecastCurrencyTitle => 'मुद्रा के अनुसार कुल';
+
+  @override
+  String forecastCurrencyAccounts(String currency, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खाते',
+      one: '1 खाता',
+    );
+    return '$currency: $_temp0 (कार्ड और ऋण शामिल नहीं)';
+  }
+
+  @override
+  String forecastItemsTitle(int count) {
+    return 'गिनी गई मदें ($count)';
+  }
+
+  @override
+  String get forecastNoItems => 'इस अवधि में कोई तय या नियोजित मद नहीं है।';
+
+  @override
+  String forecastWeekOf(String date) {
+    return '$date वाला सप्ताह';
+  }
+
+  @override
+  String forecastKindOn(String kind, String date) {
+    return '$kind · $date';
+  }
+
+  @override
+  String forecastIntoAccount(String account) {
+    return '$account में';
+  }
+
+  @override
+  String forecastFromAccount(String account) {
+    return '$account से';
+  }
+
+  @override
+  String forecastTransferAccounts(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String forecastAccountLine(String account) {
+    return 'खाता: $account';
+  }
+
+  @override
+  String get forecastAccountFromDefault => 'आपके डिफ़ॉल्ट खाते से लिया गया';
+
+  @override
+  String forecastOverdue(String date) {
+    return '$date से बकाया: आज गिना गया';
+  }
+
+  @override
+  String get forecastOpenSource => 'खोलें';
+
+  @override
+  String forecastOpenSourceOf(String label) {
+    return '$label खोलें';
+  }
+
+  @override
+  String forecastCountItem(String label) {
+    return 'पूर्वानुमान में $label गिनें';
+  }
+
+  @override
+  String get forecastCounted => 'गिना गया';
+
+  @override
+  String get forecastCountAgain => 'फिर से गिनें';
+
+  @override
+  String get forecastExcludedTitle => 'नहीं गिना गया';
+
+  @override
+  String forecastExcludedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मदें कुल से बाहर रखी गईं।',
+      one: '1 मद कुल से बाहर रखी गई।',
+      zero: 'कोई मद कुल से बाहर नहीं रखी गई।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get forecastNotesTitle => 'यह पूर्वानुमान कैसे बनता है';
+
+  @override
+  String get forecastDefaultAccountNote =>
+      'कुछ मदों में कोई खाता नहीं है, इसलिए वे आपके डिफ़ॉल्ट खाते से ली गई हैं।';
+
+  @override
+  String get forecastNoteOnlyScheduled =>
+      'केवल तय और नियोजित मदें गिनी जाती हैं; रोज़मर्रा के ख़र्च का अनुमान नहीं लगाया जाता।';
+
+  @override
+  String get forecastNoteCurrenciesSeparate =>
+      'हर मुद्रा अलग दिखाई जाती है; मुद्राओं को कभी जोड़ा नहीं जाता।';
+
+  @override
+  String get forecastNotePendingIncluded =>
+      'आज के बैलेंस में लंबित लेन-देन शामिल हैं।';
+
+  @override
+  String get forecastNotePendingExcluded =>
+      'आज के बैलेंस से लंबित लेन-देन बाहर रखे गए हैं।';
+
+  @override
+  String get forecastNoteEstimates =>
+      'बदलने वाली राशियाँ अनुमान हैं और उन पर यह लिखा है।';
+
+  @override
+  String get forecastNoteOverdue => 'बकाया बिना चुकाई मदें आज गिनी जाती हैं।';
+
+  @override
+  String get forecastKindBill => 'बिल';
+
+  @override
+  String get forecastKindRecurring => 'आवर्ती';
+
+  @override
+  String get forecastKindSubscription => 'सदस्यता';
+
+  @override
+  String get forecastKindLoanEmi => 'ऋण EMI';
+
+  @override
+  String get forecastKindCardDue => 'कार्ड देय';
+
+  @override
+  String get forecastKindSip => 'SIP किस्त';
+
+  @override
+  String get forecastKindDepositMaturity => 'जमा परिपक्वता';
+
+  @override
+  String get forecastKindInsurancePremium => 'बीमा प्रीमियम';
+
+  @override
+  String get forecastKindPlanned => 'नियोजित मद';
+
+  @override
+  String get forecastKindWhatIf => 'क्या-हो-अगर मद';
+
+  @override
+  String get forecastKindOther => 'अन्य';
+
+  @override
+  String get forecastReasonAmountUnknown => 'राशि अज्ञात';
+
+  @override
+  String get forecastReasonNoAccount =>
+      'कोई खाता नहीं: पूर्वानुमान सेटिंग्स में डिफ़ॉल्ट खाता चुनें';
+
+  @override
+  String get forecastReasonAccountInactive => 'इसका खाता संग्रहीत या बंद है';
+
+  @override
+  String get forecastReasonCurrencyMismatch =>
+      'इसकी मुद्रा इसके खाते की मुद्रा नहीं है';
+
+  @override
+  String get forecastReasonBilledToCard =>
+      'क्रेडिट कार्ड पर बिल किया गया: उस कार्ड के देय में एक बार गिना गया';
+
+  @override
+  String get forecastReasonSwitchedOff => 'इस क्या-हो-अगर में बंद';
+
+  @override
+  String get forecastReasonOther => 'बाहर रखा गया';
+
+  @override
+  String get forecastBasisLastAmount => 'अनुमान, पिछली राशि';
+
+  @override
+  String get forecastBasisExpected => 'अनुमान, अपेक्षित राशि';
+
+  @override
+  String get forecastStateUpcoming => 'आगामी';
+
+  @override
+  String get forecastStateDueToday => 'आज देय';
+
+  @override
+  String get forecastStatePastDue => 'क्या यह हुआ?';
+
+  @override
+  String get forecastStateDone => 'पूरा';
+
+  @override
+  String get forecastDirectionIn => 'आने वाला पैसा';
+
+  @override
+  String get forecastDirectionOut => 'जाने वाला पैसा';
+
+  @override
+  String get forecastIncome => 'आय';
+
+  @override
+  String get forecastExpense => 'ख़र्च';
+
+  @override
+  String get forecastLabelField => 'नाम';
+
+  @override
+  String get forecastAccountField => 'खाता';
+
+  @override
+  String get forecastAmountField => 'राशि';
+
+  @override
+  String get forecastDateField => 'तारीख़';
+
+  @override
+  String get forecastNotesField => 'नोट्स (वैकल्पिक)';
+
+  @override
+  String get forecastChooseAccount => 'एक खाता चुनें।';
+
+  @override
+  String get forecastChooseDate => 'एक तारीख़ चुनें।';
+
+  @override
+  String get forecastPlannedAdd => 'नियोजित मद जोड़ें';
+
+  @override
+  String get forecastPlannedEdit => 'नियोजित मद संपादित करें';
+
+  @override
+  String get forecastPlannedEmptyTitle => 'कोई नियोजित मद नहीं';
+
+  @override
+  String get forecastPlannedEmptyBody =>
+      'कोई एक बार की अपेक्षित आय या ख़र्च जोड़ें, जैसे बोनस या स्कूल फ़ीस। इसे पूरा चिह्नित करने तक यह पूर्वानुमान में गिना जाता है।';
+
+  @override
+  String get forecastPlannedIntro =>
+      'नियोजित मद लेन-देन नहीं है और कभी बैलेंस नहीं बदलती। असली लेन-देन दर्ज होने पर मद को पूरा चिह्नित करें या उसे जोड़ें।';
+
+  @override
+  String forecastPlannedOpenTab(int count) {
+    return 'खुली ($count)';
+  }
+
+  @override
+  String forecastPlannedDoneTab(int count) {
+    return 'पूरी ($count)';
+  }
+
+  @override
+  String get forecastPlannedNoneOpen => 'कोई खुली नियोजित मद नहीं।';
+
+  @override
+  String get forecastPlannedNoneDone =>
+      'अभी तक कोई नियोजित मद पूरी चिह्नित नहीं।';
+
+  @override
+  String forecastPlannedLine(String direction, String date, String account) {
+    return '$direction · $date · $account';
+  }
+
+  @override
+  String get forecastPlannedLinkedNote => 'एक लेन-देन से जुड़ी';
+
+  @override
+  String get forecastPlannedAccountInactive =>
+      'इसका खाता संग्रहीत या बंद है, इसलिए दूसरा खाता चुनने तक यह पूर्वानुमान से बाहर है।';
+
+  @override
+  String get forecastPlannedDidItHappen => 'क्या यह हुआ?';
+
+  @override
+  String get forecastPlannedPastDueBody =>
+      'इसकी तारीख़ बीत चुकी है, इसलिए यह आज गिनी जाती है। इसे पूरा चिह्नित करें, हुए लेन-देन से जोड़ें, या हटाएँ।';
+
+  @override
+  String get forecastPlannedMarkDone => 'पूरा चिह्नित करें';
+
+  @override
+  String get forecastPlannedLink => 'लेन-देन जोड़ें';
+
+  @override
+  String get forecastPlannedReopen => 'फिर से खोलें';
+
+  @override
+  String get forecastPlannedRemove => 'हटाएँ';
+
+  @override
+  String forecastPlannedEditOf(String label) {
+    return '$label संपादित करें';
+  }
+
+  @override
+  String forecastPlannedRemoveOf(String label) {
+    return '$label हटाएँ';
+  }
+
+  @override
+  String get forecastPlannedRemoveTitle => 'यह नियोजित मद हटाएँ?';
+
+  @override
+  String forecastPlannedRemoveBody(String label) {
+    return '\"$label\" पूर्वानुमान और इस सूची से हट जाएगी। यह आपके डेटा निर्यात में बनी रहेगी।';
+  }
+
+  @override
+  String get forecastPlannedRemoved => 'नियोजित मद हटाई गई।';
+
+  @override
+  String get forecastPlannedMarkedDone =>
+      'पूरा चिह्नित। यह पूर्वानुमान से हट गई है।';
+
+  @override
+  String get forecastPlannedLinked => 'जोड़ी गई और पूरा चिह्नित।';
+
+  @override
+  String get forecastPlannedReopened =>
+      'फिर से खोली गई। यह पूर्वानुमान में वापस है।';
+
+  @override
+  String get forecastPlannedSaved => 'नियोजित मद सहेजी गई।';
+
+  @override
+  String forecastPlannedLinkTitle(String label) {
+    return '\"$label\" कौन सा लेन-देन था?';
+  }
+
+  @override
+  String get forecastPlannedNoCandidates =>
+      'अभी कोई मिलता-जुलता लेन-देन नहीं। पहले लेन-देन दर्ज करें, या बिना लेन-देन के मद को पूरा चिह्नित करें।';
+
+  @override
+  String get forecastPlannedTransaction => 'लेन-देन';
+
+  @override
+  String get forecastSameAmount => 'समान राशि';
+
+  @override
+  String get forecastSameAccount => 'समान खाता';
+
+  @override
+  String get forecastPlannedFormNote =>
+      'एक बार की अपेक्षित आय या ख़र्च। पूरा चिह्नित करने तक यह अपनी तारीख़ पर पूर्वानुमान में गिनी जाती है।';
+
+  @override
+  String get forecastPlannedLabelHelp =>
+      'जैसे \"बोनस\" या \"स्कूल फ़ीस\"। कभी कार्ड या खाता संख्या नहीं।';
+
+  @override
+  String get forecastPlannedDateHelp => 'आज से दो साल आगे तक।';
+
+  @override
+  String get forecastSettingsAccounts => 'खाते';
+
+  @override
+  String get forecastSettingsAccountsHelp =>
+      'ख़र्च वाले खाते ख़र्च के लिए सुरक्षित राशि में गिने जाते हैं। बफ़र वह बैलेंस है जिससे नीचे आप नहीं जाना चाहते।';
+
+  @override
+  String get forecastSettingsDefaultSpending =>
+      'अपनी पसंद सहेजने तक, आपके रोज़मर्रा के खाते (नकद, बैंक, वॉलेट, UPI, डेबिट और प्रीपेड) आपके ख़र्च वाले खाते हैं।';
+
+  @override
+  String get forecastSettingsNoAccounts => 'आपका कोई सक्रिय खाता नहीं है।';
+
+  @override
+  String get forecastSettingsSaved => 'पूर्वानुमान सेटिंग्स सहेजी गईं।';
+
+  @override
+  String get forecastLiabilityDisabled =>
+      'कार्ड और ऋण पूर्वानुमान में दिखते हैं, पर वे ख़र्च वाले खाते नहीं हो सकते, उनका कोई बफ़र नहीं होता और वे डिफ़ॉल्ट खाता नहीं हो सकते।';
+
+  @override
+  String get forecastSpendingAccount => 'ख़र्च वाला खाता';
+
+  @override
+  String get forecastSpendingAccountHelp =>
+      'ख़र्च के लिए सुरक्षित राशि में गिना जाता है';
+
+  @override
+  String forecastBufferField(String name) {
+    return '$name का बफ़र';
+  }
+
+  @override
+  String get forecastBufferHelp =>
+      'कोई नहीं के लिए ख़ाली छोड़ें। इससे नीचे का दिन कम बैलेंस वाला दिन है।';
+
+  @override
+  String get forecastDefaultAccount => 'बिना खाते वाली मदों के लिए डिफ़ॉल्ट';
+
+  @override
+  String forecastDefaultAccountHelp(String currency) {
+    return 'जिन ऋण EMI, कार्ड देय और बिलों में कोई खाता नहीं है वे इससे लिए जाते हैं। हर मुद्रा के लिए एक ($currency)।';
+  }
+
+  @override
+  String get forecastAlertsTitle => 'अलर्ट (डिफ़ॉल्ट रूप से बंद)';
+
+  @override
+  String get forecastAlertLowTitle => 'आगे बैलेंस कम';
+
+  @override
+  String get forecastAlertLowBody =>
+      '\"A balance may run low in the coming days.\" भेजता है। हर खाते के लिए हर कम बैलेंस वाली अवधि में अधिकतम एक बार।';
+
+  @override
+  String get forecastAlertPlannedTitle => 'नियोजित मद की तारीख़ बीती';
+
+  @override
+  String get forecastAlertPlannedBody =>
+      '\"A planned item\'s date has passed.\" भेजता है। हर मद के लिए एक बार।';
+
+  @override
+  String forecastErrDateOutOfRange(String min, String max) {
+    return '$min से $max के बीच की तारीख़ चुनें।';
+  }
+
+  @override
+  String get forecastErrAmountForCurrency =>
+      'राशि फिर से दर्ज करें: नया खाता दूसरी मुद्रा का है।';
+
+  @override
+  String get forecastErrMismatch =>
+      'वह लेन-देन इस नियोजित मद से मेल नहीं खाता।';
+
+  @override
+  String get forecastErrMismatchCurrency => 'वह लेन-देन दूसरी मुद्रा में है।';
+
+  @override
+  String get forecastErrMismatchDirection =>
+      'वह लेन-देन उल्टी दिशा में है (जाने की जगह आने वाला पैसा, या उल्टा)।';
+
+  @override
+  String get forecastErrMismatchStatus =>
+      'वह लेन-देन पोस्ट या लंबित नहीं है, इसलिए जोड़ा नहीं जा सकता।';
+
+  @override
+  String get forecastErrAlreadyLinked =>
+      'वह लेन-देन पहले से किसी दूसरी नियोजित मद से जुड़ा है।';
+
+  @override
+  String get forecastErrItemDone => 'यह नियोजित मद पहले से पूरी चिह्नित है।';
+
+  @override
+  String get forecastErrItemOpen => 'यह नियोजित मद पहले से खुली है।';
+
+  @override
+  String get forecastErrLiabilityNoBuffer =>
+      'कार्ड और ऋण ख़र्च वाले खाते नहीं हो सकते, उनका बफ़र नहीं हो सकता और वे डिफ़ॉल्ट खाता नहीं हो सकते।';
+
+  @override
+  String get forecastErrOneDefault =>
+      'हर मुद्रा के लिए अधिकतम एक डिफ़ॉल्ट खाता चुनें।';
+
+  @override
+  String get homePlanShopping => 'ख़रीदारी सूचियाँ';
+
+  @override
+  String get shopTitle => 'ख़रीदारी सूचियाँ';
+
+  @override
+  String get shopNewList => 'नई सूची';
+
+  @override
+  String get shopLoading => 'आपकी ख़रीदारी सूचियाँ लोड हो रही हैं…';
+
+  @override
+  String get shopListLoading => 'सूची लोड हो रही है…';
+
+  @override
+  String get shopFilterLabel => 'कौन-सी सूचियाँ';
+
+  @override
+  String get shopFilterActive => 'सक्रिय';
+
+  @override
+  String get shopFilterDone => 'पूरी हुईं';
+
+  @override
+  String get shopFilterArchived => 'संग्रहित';
+
+  @override
+  String get shopEmptyTitle => 'अभी कोई ख़रीदारी सूची नहीं';
+
+  @override
+  String get shopEmptyBody =>
+      'अगली ख़रीदारी के लिए सूची शुरू करें। इसे किसी दोस्त या अपने घर के लोगों के साथ साझा करें।';
+
+  @override
+  String get shopEmptyDone => 'अभी कोई पूरी हुई सूची नहीं';
+
+  @override
+  String get shopEmptyArchived => 'कोई संग्रहित सूची नहीं';
+
+  @override
+  String get shopNeverBalance =>
+      'सूची से कभी कोई बैलेंस नहीं बदलता। केवल आपकी दर्ज की गई ख़रीद से बदलता है।';
+
+  @override
+  String get shopNotFoundTitle => 'सूची नहीं मिली';
+
+  @override
+  String get shopNotFoundBody =>
+      'शायद इसे हटा दिया गया है, या अब यह आपके साथ साझा नहीं है।';
+
+  @override
+  String get shopStatusOpen => 'खुली';
+
+  @override
+  String get shopStatusShopping => 'अभी ख़रीदारी चल रही है';
+
+  @override
+  String get shopStatusDone => 'पूरी';
+
+  @override
+  String get shopStatusArchived => 'संग्रहित';
+
+  @override
+  String get shopUsuals => 'रोज़मर्रा की';
+
+  @override
+  String shopSharedBy(String name) {
+    return '$name ने साझा की';
+  }
+
+  @override
+  String shopSharedPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'साझा · $count लोग',
+      one: 'साझा · 1 व्यक्ति',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shopAtStore(String store) {
+    return '$store पर';
+  }
+
+  @override
+  String shopPlannedFor(String date) {
+    return '$date के लिए तय';
+  }
+
+  @override
+  String shopTickedOf(int ticked, int count) {
+    return '$count में से $ticked टिक';
+  }
+
+  @override
+  String get shopTotalsLabel => 'कुल';
+
+  @override
+  String get shopTotalEstimated => 'अनुमानित कुल';
+
+  @override
+  String get shopTotalTicked => 'टिक की गईं';
+
+  @override
+  String get shopTotalRemaining => 'अभी लेना बाक़ी';
+
+  @override
+  String shopNoEstimateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ों का कोई अनुमान नहीं है',
+      one: '1 चीज़ का कोई अनुमान नहीं है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopAllEstimated => 'हर चीज़ का अनुमान है';
+
+  @override
+  String shopBudgetLeft(String name) {
+    return 'इस अवधि में $name में बचा';
+  }
+
+  @override
+  String shopBudgetOver(String name) {
+    return 'इस अवधि में $name से इतना ज़्यादा';
+  }
+
+  @override
+  String shopBudgetPaused(String name) {
+    return '$name रुका हुआ है: इस अवधि में दिखाने को कुछ नहीं।';
+  }
+
+  @override
+  String get shopBudgetOtherCurrency =>
+      'बजट दूसरी मुद्रा में है, इसलिए आँकड़े साथ-साथ दिखाए गए हैं, उनकी तुलना नहीं की गई।';
+
+  @override
+  String get shopToGet => 'लेनी हैं';
+
+  @override
+  String get shopInBasket => 'टोकरी में';
+
+  @override
+  String get shopItemsEmpty => 'इस सूची में अभी कुछ नहीं है। पहली चीज़ जोड़ें।';
+
+  @override
+  String shopQuantityUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String shopTickItem(String name) {
+    return '$name टिक करें';
+  }
+
+  @override
+  String shopUntickItem(String name) {
+    return '$name का टिक हटाएँ';
+  }
+
+  @override
+  String shopTickedBy(String name) {
+    return '$name ने टिक किया';
+  }
+
+  @override
+  String get shopTickedByYou => 'आपने टिक किया';
+
+  @override
+  String shopTickedByFormer(String name) {
+    return '$name ने टिक किया (अब इस सूची में नहीं)';
+  }
+
+  @override
+  String get shopTickedByDeleted => 'हटाए गए खाते ने टिक किया';
+
+  @override
+  String shopAddedBy(String name) {
+    return '$name ने जोड़ा';
+  }
+
+  @override
+  String shopAddedByFormer(String name) {
+    return '$name ने जोड़ा (अब इस सूची में नहीं)';
+  }
+
+  @override
+  String shopEditItem(String name) {
+    return '$name बदलें';
+  }
+
+  @override
+  String shopEstimateLastPrice(String date) {
+    return 'अनुमान, पिछली क़ीमत · $date';
+  }
+
+  @override
+  String get shopEstimateTyped => 'आपका अनुमान';
+
+  @override
+  String get shopNoEstimateNotLinked =>
+      'कोई अनुमान नहीं: एक लिखें या प्राइस बुक का उत्पाद जोड़ें';
+
+  @override
+  String get shopNoEstimateNoPrice =>
+      'कोई अनुमान नहीं: अभी तक कोई क़ीमत नहीं चुकाई';
+
+  @override
+  String get shopNoEstimateOtherCurrency =>
+      'कोई अनुमान नहीं: पिछली बार दूसरी मुद्रा में ख़रीदा (कभी बदला नहीं जाता)';
+
+  @override
+  String get shopNoEstimateUnit =>
+      'कोई अनुमान नहीं: इकाई उत्पाद की इकाई से मेल नहीं खाती';
+
+  @override
+  String get shopWhyThisNumber => 'यह संख्या क्यों';
+
+  @override
+  String shopEstimateFormula(
+    String perUnit,
+    String unit,
+    String units,
+    String exact,
+    String amount,
+  ) {
+    return 'प्रति $unit $perUnit × $units $unit = $exact, $amount तक पूर्णांकित';
+  }
+
+  @override
+  String shopLinkedTo(String product) {
+    return 'आपकी प्राइस बुक में $product से जुड़ा';
+  }
+
+  @override
+  String get shopLinkedOther =>
+      'किसी और की प्राइस बुक से जुड़ा: आप केवल अनुमान देखते हैं';
+
+  @override
+  String get shopAddItem => 'चीज़ जोड़ें';
+
+  @override
+  String get shopAdd => 'जोड़ें';
+
+  @override
+  String shopItemAdded(String name) {
+    return '$name जोड़ा गया';
+  }
+
+  @override
+  String get shopItemNameRequired => 'चीज़ का नाम लिखें।';
+
+  @override
+  String shopSuggestProduct(String name) {
+    return '$name · आपकी प्राइस बुक';
+  }
+
+  @override
+  String shopSuggestItem(String name) {
+    return '$name · पिछली सूची';
+  }
+
+  @override
+  String get shopFieldItem => 'चीज़';
+
+  @override
+  String get shopFieldQuantity => 'मात्रा';
+
+  @override
+  String get shopFieldUnit => 'इकाई';
+
+  @override
+  String get shopUnitNone => 'कोई इकाई नहीं';
+
+  @override
+  String get shopFieldNote => 'नोट';
+
+  @override
+  String get shopFieldEstimate => 'इस पंक्ति के लिए आपका अनुमान (वैकल्पिक)';
+
+  @override
+  String get shopFieldEstimateHelp =>
+      'अपनी प्राइस बुक की पिछली क़ीमत इस्तेमाल करने के लिए ख़ाली छोड़ें।';
+
+  @override
+  String get shopEditItemTitle => 'चीज़ बदलें';
+
+  @override
+  String get shopSaveItem => 'चीज़ सहेजें';
+
+  @override
+  String get shopUnlinkProduct => 'उत्पाद से अलग करें';
+
+  @override
+  String get shopRemoveItem => 'चीज़ हटाएँ';
+
+  @override
+  String shopRemoveItemTitle(String name) {
+    return '$name हटाएँ?';
+  }
+
+  @override
+  String get shopRemoveItemBody => 'यह सूची के सभी लोगों के लिए हट जाएगी।';
+
+  @override
+  String get shopUnitKg => 'किग्रा';
+
+  @override
+  String get shopUnitG => 'ग्रा';
+
+  @override
+  String get shopUnitL => 'ली';
+
+  @override
+  String get shopUnitMl => 'मिली';
+
+  @override
+  String get shopUnitPiece => 'नग';
+
+  @override
+  String get shopUnitPack => 'पैक';
+
+  @override
+  String get shopUnitKm => 'किमी';
+
+  @override
+  String get shopUnitHour => 'घंटा';
+
+  @override
+  String get shopUnitVisit => 'बार';
+
+  @override
+  String get shopUnitMonth => 'महीना';
+
+  @override
+  String get shopCreateTitle => 'नई ख़रीदारी सूची';
+
+  @override
+  String get shopSettingsTitle => 'सूची की सेटिंग';
+
+  @override
+  String get shopFromUsuals => 'रोज़मर्रा की सूची से शुरू करें';
+
+  @override
+  String get shopFromUsualsNone => 'ख़ाली शुरू करें';
+
+  @override
+  String get shopFieldName => 'नाम';
+
+  @override
+  String get shopNameRequired => 'सूची को एक नाम दें।';
+
+  @override
+  String get shopFieldStore => 'दुकान (वैकल्पिक)';
+
+  @override
+  String get shopFieldStoreHelp => 'आपकी दर्ज की गई ख़रीद का व्यापारी बनती है।';
+
+  @override
+  String get shopFieldPlanned => 'तय तारीख़';
+
+  @override
+  String get shopNoDate => 'कोई तारीख़ नहीं';
+
+  @override
+  String get shopClearDate => 'तारीख़ हटाएँ';
+
+  @override
+  String get shopFieldBudget => 'जुड़ा बजट (वैकल्पिक)';
+
+  @override
+  String get shopFieldBudgetHelp =>
+      'अनुमानित कुल के पास उसमें बचा दिखाता है। बजट में कुछ नहीं लिखा जाता।';
+
+  @override
+  String get shopNoBudget => 'कोई बजट नहीं';
+
+  @override
+  String get shopFieldCategory => 'ख़रीद की श्रेणी (वैकल्पिक)';
+
+  @override
+  String get shopNoCategory => 'कोई श्रेणी नहीं';
+
+  @override
+  String get shopFieldUsuals =>
+      'नई सूचियाँ शुरू करने के लिए इसे रोज़मर्रा की सूची रखें';
+
+  @override
+  String get shopCreate => 'सूची बनाएँ';
+
+  @override
+  String get shopSaveSettings => 'सेटिंग सहेजें';
+
+  @override
+  String get shopMoreActions => 'सूची के काम';
+
+  @override
+  String get shopSettings => 'सेटिंग';
+
+  @override
+  String get shopShare => 'साझा करें';
+
+  @override
+  String get shopDuplicate => 'प्रति बनाएँ';
+
+  @override
+  String get shopDuplicated => 'सूची की प्रति बनी';
+
+  @override
+  String get shopReopen => 'फिर से खोलें';
+
+  @override
+  String get shopArchive => 'संग्रहित करें';
+
+  @override
+  String get shopRestore => 'वापस लाएँ';
+
+  @override
+  String get shopDelete => 'सूची हटाएँ';
+
+  @override
+  String get shopDeleteTitle => 'यह सूची सबके लिए हटाएँ?';
+
+  @override
+  String get shopDeleteBody =>
+      'जिनके साथ यह साझा है, उनसे भी हट जाएगी। आपकी दर्ज की गई ख़रीद बनी रहेगी।';
+
+  @override
+  String get shopDeleted => 'सूची हटाई गई';
+
+  @override
+  String get shopStart => 'ख़रीदारी शुरू करें';
+
+  @override
+  String get shopRecordPurchase => 'ख़रीद दर्ज करें';
+
+  @override
+  String shopCarry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बिना टिक की चीज़ें नई सूची में ले जाएँ',
+      one: '1 बिना टिक की चीज़ नई सूची में ले जाएँ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopCarried => 'बिना टिक की चीज़ें नई सूची में गईं';
+
+  @override
+  String get shopPeopleTitle => 'इस सूची के लोग';
+
+  @override
+  String shopPersonYou(String name) {
+    return '$name (आप)';
+  }
+
+  @override
+  String get shopRoleOwner => 'मालिक';
+
+  @override
+  String get shopRoleFriend => 'दोस्त';
+
+  @override
+  String get shopRoleGroup => 'समूह के ज़रिए';
+
+  @override
+  String shopRemovePerson(String name) {
+    return '$name को हटाएँ';
+  }
+
+  @override
+  String shopRemovedPerson(String name) {
+    return '$name अब यह सूची नहीं खोल सकते';
+  }
+
+  @override
+  String get shopOwnerManages => 'सूची में कौन है, यह केवल मालिक तय करता है।';
+
+  @override
+  String shopSharedWithGroup(String name) {
+    return '$name के साथ साझा';
+  }
+
+  @override
+  String get shopAGroup => 'एक समूह';
+
+  @override
+  String get shopLeave => 'यह सूची छोड़ें';
+
+  @override
+  String get shopLeaveTitle => 'यह सूची छोड़ें?';
+
+  @override
+  String get shopLeaveBody =>
+      'आपको यह फिर नहीं दिखेगी। आपके टिक पर आपका नाम बना रहेगा।';
+
+  @override
+  String get shopLeft => 'आपने सूची छोड़ दी';
+
+  @override
+  String get shopShareTitle => 'यह सूची साझा करें';
+
+  @override
+  String get shopShareFriends => 'किसी दोस्त के साथ';
+
+  @override
+  String get shopNoFriends => 'सूची साझा करने के लिए पहले दोस्त जोड़ें।';
+
+  @override
+  String get shopShareGroup => 'किसी समूह के साथ';
+
+  @override
+  String get shopShareGroupHelp =>
+      'समूह का हर सदस्य, जब तक वह समूह में है, इसे खोल सकता है।';
+
+  @override
+  String shopSharedWith(String name) {
+    return '$name के साथ साझा की';
+  }
+
+  @override
+  String get shopUnshareGroup => 'समूह के साथ साझा करना बंद करें';
+
+  @override
+  String get shopUnshared => 'अब समूह के साथ साझा नहीं';
+
+  @override
+  String get shopFinishTitle => 'ख़रीद दर्ज करें';
+
+  @override
+  String get shopFinishBody =>
+      'जो चुकाया उसे सामान्य ख़र्च फ़ॉर्म से दर्ज करें, फिर सूची पूरी करें। दोबारा कोशिश करने पर भी यह एक ही बार जुड़ता है।';
+
+  @override
+  String get shopRecordMyExpense => 'मेरा ख़र्च दर्ज करें';
+
+  @override
+  String get shopRecordGroupExpense => 'समूह का ख़र्च दर्ज करें';
+
+  @override
+  String shopGroupHelp(String name) {
+    return 'यह सूची $name के साथ साझा है: आप वहाँ बिल बाँट सकते हैं।';
+  }
+
+  @override
+  String get shopDoneWithout => 'ख़रीद दर्ज किए बिना पूरी करें';
+
+  @override
+  String get shopRecorded =>
+      'ख़र्च दर्ज हो गया। इसे जोड़ने के लिए सूची पूरी करें।';
+
+  @override
+  String get shopRecordedGroup =>
+      'समूह का ख़र्च दर्ज हो गया। इसे जोड़ने के लिए सूची पूरी करें।';
+
+  @override
+  String get shopPricesTitle => 'चुकाई गई क़ीमतें (वैकल्पिक)';
+
+  @override
+  String get shopPricesHelp =>
+      'आपकी लिखी हर क़ीमत उस उत्पाद के लिए आपकी प्राइस बुक में जुड़ती है।';
+
+  @override
+  String get shopNoPricesToAdd =>
+      'यहाँ की कोई चीज़ आपकी अपनी प्राइस बुक के उत्पादों से नहीं जुड़ी है।';
+
+  @override
+  String shopPriceFor(String name, String quantity) {
+    return '$name की $quantity के लिए चुकाई क़ीमत';
+  }
+
+  @override
+  String get shopMarkDone => 'पूरी करें';
+
+  @override
+  String get shopTryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get shopFinishFailed =>
+      'ख़रीद दर्ज है, पर सूची अभी पूरी नहीं हुई। फिर कोशिश करें: कुछ भी दो बार दर्ज नहीं होगा।';
+
+  @override
+  String get shopAlreadyDone => 'यह सूची पहले से पूरी है।';
+
+  @override
+  String get shopDoneTitle => 'सूची पूरी हुई';
+
+  @override
+  String shopFinishedBy(String name, String date) {
+    return '$date को $name ने पूरी की';
+  }
+
+  @override
+  String shopFinishedByYou(String date) {
+    return '$date को आपने पूरी की';
+  }
+
+  @override
+  String get shopNoPurchase => 'ख़रीद दर्ज किए बिना पूरी की गई।';
+
+  @override
+  String get shopViewExpense => 'ख़र्च देखें';
+
+  @override
+  String get shopViewGroupExpense => 'समूह का ख़र्च देखें';
+
+  @override
+  String get shopErrListNotOpen =>
+      'यह सूची पूरी या संग्रहित है। इसे बदलने के लिए फिर से खोलें या प्रति बनाएँ।';
+
+  @override
+  String get shopErrOwnerOnly => 'यह केवल सूची का मालिक कर सकता है।';
+
+  @override
+  String get shopErrMustBeFriend =>
+      'आप सूची केवल अपने दोस्तों के साथ साझा कर सकते हैं।';
+
+  @override
+  String get shopErrOwnerCannotLeave =>
+      'यह सूची आपकी है: इसके बजाय इसे हटाएँ या संग्रहित करें।';
+
+  @override
+  String get shopErrPurchaseRecorded =>
+      'इस सूची के लिए ख़रीद दर्ज है। फिर से ख़रीदारी के लिए इसकी प्रति बनाएँ।';
+
+  @override
+  String get shopErrAlreadyDone => 'यह सूची पहले से पूरी है।';
+
+  @override
+  String get shopErrPurchaseLinked =>
+      'वह ख़र्च पहले ही किसी दूसरी सूची को पूरा कर चुका है।';
+
+  @override
+  String get shopErrTransactionMismatch =>
+      'वह ख़र्च यह सूची पूरी नहीं कर सकता (सूची की मुद्रा में ख़र्च होना चाहिए)।';
+
+  @override
+  String get shopErrNotGroupShared =>
+      'केवल समूह के साथ साझा सूची ही समूह ख़र्च से पूरी होती है।';
+
+  @override
+  String get shopErrCarriedOver =>
+      'इसकी बिना टिक की चीज़ें पहले ही नई सूची में जा चुकी हैं।';
+
+  @override
+  String get shopErrListNotDone => 'पहले सूची पूरी करें।';
+
+  @override
+  String get shopErrNotUsuals =>
+      'वह सूची रोज़मर्रा की सूची के रूप में चिह्नित नहीं है।';
+
+  @override
+  String get shopErrCurrencyLocked =>
+      'मुद्रा केवल तभी बदल सकती है जब सूची ख़ाली हो।';
+
+  @override
+  String get shopErrNotYourProduct =>
+      'क़ीमत केवल आपकी अपनी प्राइस बुक के उत्पादों से जुड़ी चीज़ों के लिए जुड़ती है।';
+
+  @override
+  String get shopErrPriceBookUnavailable => 'प्राइस बुक अभी उपलब्ध नहीं है।';
+
+  @override
+  String shopErrItemLimit(String limit) {
+    return 'एक सूची में $limit तक चीज़ें हो सकती हैं। जिनकी ज़रूरत नहीं, उन्हें हटाएँ।';
+  }
+
+  @override
+  String shopErrListLimit(String limit) {
+    return 'आप $limit की उचित-उपयोग सीमा तक पहुँच गए। जिनकी ज़रूरत नहीं, उन्हें पूरा या संग्रहित करें।';
+  }
+
+  @override
+  String get shopErrChangedElsewhere =>
+      'इस बीच किसी ने इसे बदल दिया। इसे फिर से लोड किया गया: कृपया अपना बदलाव दोबारा करें।';
+
+  @override
+  String get notifCategoryShopping => 'आपके साथ साझा ख़रीदारी सूचियाँ';
+
+  @override
+  String get notifCategoryShoppingChanges => 'साझा ख़रीदारी सूचियों में बदलाव';
+
+  @override
+  String get pbSourceShoppingList => 'ख़रीदारी सूची से';
+
+  @override
+  String get limitsShoppingListsLabel => 'खुली ख़रीदारी सूचियाँ';
+
+  @override
+  String get limitsShoppingItemsLabel => 'एक ख़रीदारी सूची की चीज़ें';
+
+  @override
+  String get limitsPlannedItemsLabel =>
+      'खुली योजनाबद्ध मदें (नकदी प्रवाह पूर्वानुमान)';
+
+  @override
+  String filterNoticeText(String label) {
+    return 'फ़िल्टर: $label';
+  }
+
+  @override
+  String get filterNoticeShowAll => 'सब दिखाएँ';
+
+  @override
+  String billsFilterDueWithin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अगले $count दिनों में देय या बकाया चालू बिल',
+      one: 'अगले दिन में देय या बकाया चालू बिल',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetsFilterNearLimit =>
+      'चालू बजट जिनकी इस अवधि की सीमा का 80 % या ज़्यादा इस्तेमाल हो चुका है';
+
+  @override
+  String get budgetsNearLimitEmpty =>
+      'कोई बजट अपनी सीमा से ऊपर या उसके क़रीब नहीं है';
+
+  @override
+  String get goalsFilterBehind =>
+      'लक्ष्य तिथि वाले चालू लक्ष्य जो समय पर नहीं हैं';
+
+  @override
+  String get goalsBehindEmpty => 'कोई लक्ष्य अपनी रफ़्तार से पीछे नहीं है';
+
+  @override
+  String subscriptionsFilterRenewing(String from, String to) {
+    return '$from से $to तक नवीनीकृत होने वाली ट्रायल और चालू सदस्यताएँ';
+  }
+
+  @override
+  String get wrTitle => 'साप्ताहिक समीक्षा';
+
+  @override
+  String get wrLoading => 'इस हफ़्ते की समीक्षा लोड हो रही है…';
+
+  @override
+  String get wrIntro =>
+      'हफ़्ते में कुछ मिनट, अपने रिकॉर्ड अपडेट करने के लिए। हर गिनती आपके अपने रिकॉर्ड से आती है और वहीं खुलती है जहाँ वह है।';
+
+  @override
+  String get wrHistoryTitle => 'पिछली समीक्षाएँ';
+
+  @override
+  String get wrTasksTitle => 'किन चीज़ों पर ध्यान चाहिए';
+
+  @override
+  String get wrTasksEmptyTitle => 'इस हफ़्ते किसी चीज़ पर ध्यान की ज़रूरत नहीं';
+
+  @override
+  String get wrTasksEmptyBody =>
+      'जब आपके रिकॉर्ड में कुछ ठीक करना हो, जैसे बिना श्रेणी का लेन-देन, तो काम यहाँ दिखते हैं।';
+
+  @override
+  String wrTasksSummary(int open, int done, int skipped) {
+    return '$open बाक़ी · $done पूरे · $skipped इस हफ़्ते नहीं';
+  }
+
+  @override
+  String wrWeekOf(String range) {
+    return '$range का हफ़्ता';
+  }
+
+  @override
+  String wrStreakWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'लगातार $count हफ़्ते',
+      one: 'लगातार 1 हफ़्ता',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrStreakNone =>
+      'जो हफ़्ते आप लगातार पूरे करते हैं, वे यहाँ गिने जाते हैं।';
+
+  @override
+  String get wrStreakIncludesThisWeek => 'इस हफ़्ते समेत।';
+
+  @override
+  String get wrStreakUntilLastWeek => 'पिछले हफ़्ते तक।';
+
+  @override
+  String wrStreakLongest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'सबसे लंबा: $count हफ़्ते।',
+      one: 'सबसे लंबा: 1 हफ़्ता।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrFinishedBadge => 'यह हफ़्ता पूरा हो गया';
+
+  @override
+  String wrOpenTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कामों में कुछ करना बाक़ी है',
+      one: '1 काम में कुछ करना बाक़ी है',
+      zero: 'किसी काम में कुछ करना नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskUncategorized => 'बिना श्रेणी के लेन-देन';
+
+  @override
+  String wrTaskUncategorizedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ख़र्चों और आय की कोई श्रेणी नहीं है।',
+      one: '1 ख़र्च या आय की कोई श्रेणी नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskOldPending => 'एक हफ़्ते या ज़्यादा से लंबित';
+
+  @override
+  String wrTaskOldPendingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लंबित लेन-देन की तारीख़ 7 या ज़्यादा दिन पहले की है।',
+      one: '1 लंबित लेन-देन की तारीख़ 7 या ज़्यादा दिन पहले की है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskReceipts => 'जाँचने के लिए रसीदें';
+
+  @override
+  String wrTaskReceiptsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रसीदें जाँच का इंतज़ार कर रही हैं।',
+      one: '1 रसीद जाँच का इंतज़ार कर रही है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskTransfers => 'संभावित ट्रांसफ़र';
+
+  @override
+  String wrTaskTransfersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'ख़र्च और आय की $count जोड़ियाँ आपके खातों के बीच ट्रांसफ़र जैसी लगती हैं।',
+      one: 'ख़र्च और आय की 1 जोड़ी आपके खातों के बीच ट्रांसफ़र जैसी लगती है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskDuplicates => 'संभावित दोहराव';
+
+  @override
+  String wrTaskDuplicatesBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'लेन-देन की $count जोड़ियाँ एक जैसी लगती हैं।',
+      one: 'लेन-देन की 1 जोड़ी एक जैसी लगती है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskBills => 'जल्द देय या बकाया बिल';
+
+  @override
+  String wrTaskBillsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बिल अगले 7 दिनों में देय हैं या बकाया हैं।',
+      one: '1 बिल अगले 7 दिनों में देय है या बकाया है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskBudgets => 'सीमा के क़रीब बजट';
+
+  @override
+  String wrTaskBudgetsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count बजट ने इस अवधि की सीमा का 80 % या ज़्यादा इस्तेमाल किया है।',
+      one: '1 बजट ने इस अवधि की सीमा का 80 % या ज़्यादा इस्तेमाल किया है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskRenewals => 'इस हफ़्ते नवीनीकरण';
+
+  @override
+  String wrTaskRenewalsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सदस्यताएँ इस हफ़्ते नवीनीकृत होती हैं।',
+      one: '1 सदस्यता इस हफ़्ते नवीनीकृत होती है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskGoals => 'रफ़्तार से पीछे लक्ष्य';
+
+  @override
+  String wrTaskGoalsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लक्ष्य अपनी लक्ष्य तिथियों के लिए समय पर नहीं हैं।',
+      one: '1 लक्ष्य अपनी लक्ष्य तिथि के लिए समय पर नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskIous => 'उधार-लेन: आपका इंतज़ार';
+
+  @override
+  String wrTaskIousBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count उधार, बदलाव या भुगतान आपके जवाब का इंतज़ार कर रहे हैं।',
+      one: '1 उधार, बदलाव या भुगतान आपके जवाब का इंतज़ार कर रहा है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskClaims => 'ड्राफ़्ट दावे';
+
+  @override
+  String wrTaskClaimsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count प्रतिपूर्ति दावे अभी ड्राफ़्ट हैं।',
+      one: '1 प्रतिपूर्ति दावा अभी ड्राफ़्ट है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskPlanned => 'तारीख़ निकल चुकी योजनाएँ';
+
+  @override
+  String wrTaskPlannedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count योजना वाली चीज़ों की तारीख़ निकल चुकी है।',
+      one: '1 योजना वाली चीज़ की तारीख़ निकल चुकी है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskLowDays => 'पूर्वानुमान में कम बैलेंस के दिन';
+
+  @override
+  String wrTaskLowDaysBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'पूर्वानुमान के $count दिनों में बैलेंस बफ़र से कम है।',
+      one: 'पूर्वानुमान के 1 दिन बैलेंस बफ़र से कम है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskDoneBody => 'इस हफ़्ते यहाँ कुछ करना बाक़ी नहीं।';
+
+  @override
+  String get wrTaskOpen => 'खोलें';
+
+  @override
+  String wrTaskOpenFor(String title) {
+    return '$title खोलें';
+  }
+
+  @override
+  String get wrTaskSkip => 'इस हफ़्ते नहीं';
+
+  @override
+  String get wrTaskUnskip => '“इस हफ़्ते नहीं” हटाएँ';
+
+  @override
+  String get wrStatusOpen => 'करना है';
+
+  @override
+  String get wrStatusDone => 'पूरा';
+
+  @override
+  String get wrStatusSkipped => 'इस हफ़्ते नहीं';
+
+  @override
+  String get wrNumbersTitle => 'हफ़्ता आँकड़ों में';
+
+  @override
+  String wrNumbersRange(String week, String previous) {
+    return '$week, पिछले हफ़्ते ($previous) की तुलना में।';
+  }
+
+  @override
+  String get wrNumbersEmpty =>
+      'इस हफ़्ते या पिछले हफ़्ते कोई लेन-देन दर्ज नहीं।';
+
+  @override
+  String get wrNumbersNotePosted =>
+      'सिर्फ़ पोस्ट हुए लेन-देन, विश्लेषण स्क्रीन की तरह।';
+
+  @override
+  String get wrNumbersNoteTransfers =>
+      'ट्रांसफ़र और बैलेंस समायोजन ख़र्च या आय नहीं हैं।';
+
+  @override
+  String get wrNumbersNoteRefunds => 'रिफ़ंड ख़र्च घटाते हैं।';
+
+  @override
+  String get wrNumbersNoteCurrencies =>
+      'हर मुद्रा अलग दिखाई जाती है और कभी दूसरी में जोड़ी नहीं जाती।';
+
+  @override
+  String get wrNumbersSpending => 'इस हफ़्ते ख़र्च';
+
+  @override
+  String get wrNumbersPreviousSpending => 'पिछले हफ़्ते ख़र्च';
+
+  @override
+  String get wrNumbersChange => 'बदलाव';
+
+  @override
+  String get wrNumbersIncome => 'इस हफ़्ते आय';
+
+  @override
+  String get wrNumbersPreviousIncome => 'पिछले हफ़्ते आय';
+
+  @override
+  String get wrNumbersTopCategories => 'सबसे बड़ी श्रेणियाँ';
+
+  @override
+  String get wrNumbersNoSpending => 'इस हफ़्ते कोई ख़र्च दर्ज नहीं।';
+
+  @override
+  String get wrNumbersUncategorized => 'बिना श्रेणी';
+
+  @override
+  String get wrNumbersLargest => 'सबसे बड़ा लेन-देन';
+
+  @override
+  String get wrNumbersATransaction => 'एक लेन-देन';
+
+  @override
+  String get wrNoteLabel => 'निजी नोट (वैकल्पिक)';
+
+  @override
+  String get wrNoteHelp => '1000 अक्षरों तक। इसे सिर्फ़ आप देख सकते हैं।';
+
+  @override
+  String get wrNoteTitle => 'आपका नोट';
+
+  @override
+  String get wrNotePrivate =>
+      'इसे सिर्फ़ आप देख सकते हैं। पूरी हुई समीक्षा में सिर्फ़ यही बदला जा सकता है।';
+
+  @override
+  String get wrNoteSave => 'नोट सहेजें';
+
+  @override
+  String get wrNoteSaved => 'नोट सहेजा गया';
+
+  @override
+  String get wrFinishTitle => 'समीक्षा पूरी करें';
+
+  @override
+  String get wrFinishBody =>
+      'पूरा करने पर गिनतियों और आपके नोट का स्नैपशॉट रखा जाता है। आप हफ़्ते में एक बार पूरा कर सकते हैं।';
+
+  @override
+  String get wrFinishAction => 'समीक्षा पूरी करें';
+
+  @override
+  String get wrFinished => 'समीक्षा पूरी हुई';
+
+  @override
+  String get wrFinishDoneTitle => 'इस हफ़्ते की समीक्षा पूरी हो गई';
+
+  @override
+  String get wrFinishView => 'देखें';
+
+  @override
+  String wrFinishOpenNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count कामों में अभी कुछ करना बाक़ी है; वे स्नैपशॉट में रहते हैं।',
+      one: '1 काम में अभी कुछ करना बाक़ी है; वह स्नैपशॉट में रहता है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrReminderTitle => 'साप्ताहिक याद';
+
+  @override
+  String get wrReminderBody =>
+      '“आपकी साप्ताहिक समीक्षा तैयार है”, हफ़्ते में एक बार। इसमें कोई गिनती या नाम नहीं होते, और पूरे किए हफ़्ते के लिए यह नहीं भेजी जाती।';
+
+  @override
+  String get wrReminderEnable => 'हर हफ़्ते याद दिलाएँ';
+
+  @override
+  String get wrReminderEnableHelp =>
+      'शुरू में बंद। आप इसे सूचना सेटिंग में भी बंद कर सकते हैं।';
+
+  @override
+  String get wrReminderDay => 'दिन';
+
+  @override
+  String get wrReminderTime => 'समय';
+
+  @override
+  String wrReminderTimeHelp(String zone) {
+    return 'आपके समय क्षेत्र ($zone) में; 15 मिनट के अंदर भेजी जाती है।';
+  }
+
+  @override
+  String get wrReminderSave => 'याद सहेजें';
+
+  @override
+  String get wrReminderSaved => 'याद सहेजी गई';
+
+  @override
+  String get wrWeekdayMonday => 'सोमवार';
+
+  @override
+  String get wrWeekdayTuesday => 'मंगलवार';
+
+  @override
+  String get wrWeekdayWednesday => 'बुधवार';
+
+  @override
+  String get wrWeekdayThursday => 'गुरुवार';
+
+  @override
+  String get wrWeekdayFriday => 'शुक्रवार';
+
+  @override
+  String get wrWeekdaySaturday => 'शनिवार';
+
+  @override
+  String get wrWeekdaySunday => 'रविवार';
+
+  @override
+  String get wrErrWeekChanged =>
+      'नया हफ़्ता शुरू हो गया है (या आपके हफ़्ते की शुरुआत बदल गई)। समीक्षा फिर से लोड की गई।';
+
+  @override
+  String get wrErrAlreadyFinished =>
+      'इस हफ़्ते की समीक्षा पहले ही पूरी हो चुकी है।';
+
+  @override
+  String get wrErrNothingToDo => 'इस हफ़्ते इस काम में कुछ करना नहीं है।';
+
+  @override
+  String get wrErrNoteSecret =>
+      'यहाँ कभी कार्ड या खाता नंबर, CVV, PIN, OTP या पासवर्ड न रखें।';
+
+  @override
+  String get wrErrNoteTooLong => 'नोट 1000 अक्षरों तक रखें।';
+
+  @override
+  String get wrHistoryEmptyTitle => 'अभी कोई पूरी समीक्षा नहीं';
+
+  @override
+  String get wrHistoryEmptyBody =>
+      'आप जो समीक्षाएँ पूरी करते हैं, वे यहाँ दिखती हैं।';
+
+  @override
+  String wrHistoryFinishedOn(String date) {
+    return '$date को पूरी हुई';
+  }
+
+  @override
+  String wrHistoryTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count काम',
+      one: '1 काम',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wrHistoryOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बाक़ी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrHistoryHasNote => 'नोट';
+
+  @override
+  String get wrRecordTitle => 'पिछली समीक्षा';
+
+  @override
+  String get wrRecordNotFound => 'समीक्षा नहीं मिली';
+
+  @override
+  String get wrRecordNotFoundBody =>
+      'शायद यह मौजूद नहीं है, या यह आपकी नहीं है।';
+
+  @override
+  String get wrRecordBack => 'पिछली समीक्षाओं पर लौटें';
+
+  @override
+  String get wrRecordSnapshot => 'पूरा करते समय के काम';
+
+  @override
+  String wrRecordCountsFor(String range) {
+    return 'आपने हफ़्ते की शुरुआत बदली है, इसलिए यह $range के हफ़्ते में गिनी जाती है।';
+  }
+
+  @override
+  String get wrRecordNoTasks =>
+      'उस हफ़्ते किसी चीज़ पर ध्यान की ज़रूरत नहीं थी।';
+
+  @override
+  String wrRecordCount(int count) {
+    return 'गिनती: $count';
+  }
+
+  @override
+  String get wrCardNothing => 'इस हफ़्ते किसी चीज़ पर ध्यान की ज़रूरत नहीं।';
+
+  @override
+  String get wrCardOpen => 'समीक्षा खोलें';
+
+  @override
+  String get wrHomeCardTitle => 'आपकी साप्ताहिक समीक्षा';
+
+  @override
+  String get wrShortcut => 'साप्ताहिक समीक्षा';
+
+  @override
+  String get wrWidgetTitle => 'साप्ताहिक समीक्षा';
+
+  @override
+  String get wrWidgetHelp =>
+      'इस हफ़्ते के वे काम जिनमें कुछ करना है, और लगातार पूरे किए हफ़्ते।';
+
+  @override
+  String get wrNotifCategory => 'साप्ताहिक समीक्षा';
 }

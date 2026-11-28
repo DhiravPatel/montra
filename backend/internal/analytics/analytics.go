@@ -8,6 +8,7 @@ package analytics
 import (
 	"context"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -25,12 +26,35 @@ import (
 )
 
 // SQL classification expressions — the single SQL definition of
-// ledger.Classify (verified against it by tests/api/analytics_test.go).
+// ledger.Classify and ledger.ClassifyClaims (verified against them by
+// tests/api/reimbursement_claims_test.go).
+//
+// Reimbursement Claims (ADR-060): a reimbursement that settles claims
+// (claim_settled_minor > 0) is never income or spending for its settled
+// part; the rest of it is other income. The reimbursed part of an expense
+// (claim_reimbursed_minor) leaves spending only in the net view, through
+// sqlClaimReimbursed added to the refunds (scope.refund).
 const (
-	sqlIncome  = `case when t.type = 'income' then t.amount_minor else 0 end`
+	sqlIncome = `case when t.type = 'income' then t.amount_minor
+		when t.type = 'reimbursement' and t.claim_settled_minor > 0 then t.amount_minor - t.claim_settled_minor else 0 end`
 	sqlExpense = `case when t.type = 'expense' then t.amount_minor when t.type = 'group_expense' then coalesce(t.personal_share_minor, t.amount_minor) else 0 end`
-	sqlRefund  = `case when t.type in ('refund','reimbursement') then t.amount_minor else 0 end`
-	sqlCounted = `t.type not in ('transfer','adjustment','opening_balance','settlement')`
+	sqlRefund  = `case when t.type = 'refund' or (t.type = 'reimbursement' and t.claim_settled_minor = 0) then t.amount_minor else 0 end`
+	sqlCounted = `t.type not in ('transfer','adjustment','opening_balance','settlement','lending_transfer','kitty_transfer')
+		and not (t.type = 'reimbursement' and t.claim_settled_minor >= t.amount_minor)`
+	// sqlClaimReimbursed is what employers paid back of an expense through
+	// claims: subtracted from spending in the net view only.
+	sqlClaimReimbursed = `case when t.type = 'expense' then t.claim_reimbursed_minor else 0 end`
+	// sqlType is the type a transaction counts as in type filters: a
+	// reimbursement that settles claims is income for the rest of it
+	// (claim_settlement, matching no view, when nothing is left).
+	sqlType = `(case when t.type = 'reimbursement' and t.claim_settled_minor > 0
+		then (case when t.amount_minor > t.claim_settled_minor then 'income' else 'claim_settlement' end) else t.type end)`
+	// sqlUnexplained is unexplained cash (Cash Drawer): a count's balance
+	// adjustment recorded as unexplained, missing cash positive and extra
+	// cash negative. Adjustments are never income, spending or a category,
+	// so it is its own line everywhere.
+	sqlUnexplained = `case when t.type = 'adjustment' and exists (select 1 from cash_count_transactions x where x.transaction_id = t.id and x.role = 'unexplained')
+		then (case when t.direction = 'outflow' then t.amount_minor else -t.amount_minor end) else 0 end`
 )
 
 // spendingTypes are the transaction types spending figures are made of, so
@@ -40,6 +64,13 @@ const spendingTypes = "expense,group_expense,refund,reimbursement"
 
 // SQLExpressions exposes the classification SQL for verification tests.
 func SQLExpressions() (income, expense, refund string) { return sqlIncome, sqlExpense, sqlRefund }
+
+// Reimbursement views (Filter.Reimbursements, ADR-060): net takes what
+// employers paid back through claims out of spending; gross leaves it in.
+const (
+	ViewNet   = "net"
+	ViewGross = "gross"
+)
 
 // IncomeTypes are the transaction types of the income views
 // (/analytics/income, categories kind=income, income reports).
@@ -60,7 +91,29 @@ const (
 type Service struct {
 	DB  *database.DB
 	Now func() time.Time
+	// Recorded supplies Lend & Borrow positions for net worth (wired by
+	// the app; nil leaves them out).
+	Recorded RecordedPositions
+	// ReimbursementView is the person's default reimbursement view: true
+	// for net (Reimbursement Claims setting, wired by the app; nil = net).
+	ReimbursementView func(ctx context.Context, tx pgx.Tx, uid uuid.UUID) (bool, error)
+	// OwedByEmployers supplies what payers still owe per currency
+	// (Reimbursement Claims: approved and unpaid plus submitted), a
+	// recorded receivable in net worth (wired by the app; nil leaves it out).
+	OwedByEmployers func(ctx context.Context, tx pgx.Tx, uid uuid.UUID) (map[string]int64, error)
 }
+
+// RecordedPosition is what is owed to and by the user in one currency in
+// Lend & Borrow (minor units).
+type RecordedPosition struct {
+	Currency      string
+	OwedToMeMinor int64
+	IOweMinor     int64
+}
+
+// RecordedPositions computes the caller's positions inside their RLS
+// transaction.
+type RecordedPositions func(ctx context.Context, tx pgx.Tx, uid uuid.UUID) ([]RecordedPosition, error)
 
 func (s *Service) now() time.Time {
 	if s.Now != nil {
@@ -84,6 +137,8 @@ type Filter struct {
 	Tags           []string    `query:"tag" doc:"Comma-separated tag names (any)"`
 	// DisplayCurrency adds a converted view with disclosed rates.
 	DisplayCurrency string `query:"display_currency" pattern:"^([A-Z]{3})?$"`
+	// Reimbursements chooses the view of spending (ADR-060).
+	Reimbursements string `query:"reimbursements" enum:"net,gross," doc:"net: what employers paid back through reimbursement claims is taken out of spending (at each expense's own date, category and merchant); gross: it stays in. Default: your setting (net unless you turned it off)"`
 }
 
 // Window is a resolved reporting window.
@@ -101,6 +156,43 @@ type scope struct {
 	where  []string
 	args   []any
 	window Window
+	f      Filter // the filter the scope was built from (rollup eligibility)
+	net    bool   // net-of-reimbursements view (ADR-060)
+}
+
+// refund is the scope's contra-spending expression: refunds and plain
+// reimbursements, plus what employers paid back through claims in the net
+// view.
+func (sc *scope) refund() string {
+	if sc.net {
+		return `(` + sqlRefund + ` + ` + sqlClaimReimbursed + `)`
+	}
+	return sqlRefund
+}
+
+// view names the scope's reimbursement view.
+func (sc *scope) view() string {
+	if sc.net {
+		return ViewNet
+	}
+	return ViewGross
+}
+
+// resolveView turns Filter.Reimbursements into the net flag: the person's
+// setting when the filter leaves it out (net by default).
+func (s *Service) resolveView(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f Filter) (bool, error) {
+	switch f.Reimbursements {
+	case ViewNet:
+		return true, nil
+	case ViewGross:
+		return false, nil
+	case "":
+		if s.ReimbursementView == nil {
+			return true, nil
+		}
+		return s.ReimbursementView(ctx, tx, uid)
+	}
+	return false, apperr.FieldError("query.reimbursements", "Choose net or gross.")
 }
 
 func (sc *scope) arg(v any) string {
@@ -167,7 +259,11 @@ func (s *Service) newScope(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f Filt
 	if err != nil {
 		return nil, err
 	}
-	sc := &scope{uid: uid, u: u, r: r, window: windowOf(r, u.Timezone)}
+	net, err := s.resolveView(ctx, tx, uid, f)
+	if err != nil {
+		return nil, err
+	}
+	sc := &scope{uid: uid, u: u, r: r, window: windowOf(r, u.Timezone), f: f, net: net}
 	sc.where = append(sc.where, "t.user_id = "+sc.arg(uid), "t.deleted_at is null",
 		"t.local_date between "+sc.arg(sc.window.From)+"::date and "+sc.arg(sc.window.To)+"::date")
 	if f.IncludePending {
@@ -186,7 +282,7 @@ func (s *Service) newScope(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f Filt
 		sc.where = append(sc.where, "t.currency = "+sc.arg(f.Currency))
 	}
 	if len(f.Types) > 0 {
-		sc.where = append(sc.where, "t.type = any("+sc.arg(f.Types)+")")
+		sc.where = append(sc.where, sqlType+" = any("+sc.arg(f.Types)+")")
 	}
 	if f.OverviewOnly {
 		sc.where = append(sc.where, "a.include_in_overview")
@@ -227,14 +323,16 @@ func lowerAll(v []string) []string {
 
 // CashFlowTotals are per-currency cash-flow figures.
 type CashFlowTotals struct {
-	Currency         string         `json:"currency"`
-	Income           apitypes.Money `json:"income"`
-	GrossExpense     apitypes.Money `json:"gross_expense"`
-	Refunds          apitypes.Money `json:"refunds" doc:"Refunds and reimbursements (reduce spending)"`
-	NetExpense       apitypes.Money `json:"net_expense"`
-	NetCashFlow      apitypes.Money `json:"net_cash_flow" doc:"Income minus net expense (transfers excluded)"`
-	SavingsRateBP    *int64         `json:"savings_rate_bp,omitempty" doc:"Net cash flow / income in basis points; omitted when income is zero"`
-	TransactionCount int64          `json:"transaction_count"`
+	Currency         string          `json:"currency"`
+	Income           apitypes.Money  `json:"income"`
+	GrossExpense     apitypes.Money  `json:"gross_expense"`
+	Refunds          apitypes.Money  `json:"refunds" doc:"Refunds and reimbursements (reduce spending)"`
+	NetExpense       apitypes.Money  `json:"net_expense"`
+	NetCashFlow      apitypes.Money  `json:"net_cash_flow" doc:"Income minus net expense (transfers excluded)"`
+	SavingsRateBP    *int64          `json:"savings_rate_bp,omitempty" doc:"Net cash flow / income in basis points; omitted when income is zero"`
+	TransactionCount int64           `json:"transaction_count"`
+	ClaimsReimbursed apitypes.Money  `json:"claims_reimbursed" required:"false" doc:"What employers paid back of these expenses through reimbursement claims. Part of refunds (so taken out of net expense) in the net view; left in spending in the gross view"`
+	UnexplainedCash  *apitypes.Money `json:"unexplained_cash,omitempty" doc:"Present when cash counts recorded unexplained differences (missing cash positive, extra cash negative): its own line, never part of spending, net cash flow or a category"`
 }
 
 func totalsFrom(cur string, inc, exp, ref, n int64) CashFlowTotals {
@@ -251,7 +349,8 @@ func totalsFrom(cur string, inc, exp, ref, n int64) CashFlowTotals {
 
 func (s *Service) cashFlow(ctx context.Context, tx pgx.Tx, sc *scope) ([]CashFlowTotals, error) {
 	rows, err := tx.Query(ctx, `select t.currency, coalesce(sum(`+sqlIncome+`),0)::bigint, coalesce(sum(`+sqlExpense+`),0)::bigint,
-		coalesce(sum(`+sqlRefund+`),0)::bigint, count(*) filter (where `+sqlCounted+`)
+		coalesce(sum(`+sc.refund()+`),0)::bigint, count(*) filter (where `+sqlCounted+`), coalesce(sum(`+sqlUnexplained+`),0)::bigint,
+		coalesce(sum(`+sqlClaimReimbursed+`),0)::bigint
 		from transactions t join financial_accounts a on a.id = t.account_id where `+sc.clause()+` group by t.currency order by t.currency`, sc.args...)
 	if err != nil {
 		return nil, err
@@ -260,11 +359,14 @@ func (s *Service) cashFlow(ctx context.Context, tx pgx.Tx, sc *scope) ([]CashFlo
 	out := []CashFlowTotals{}
 	for rows.Next() {
 		var cur string
-		var inc, exp, ref, n int64
-		if err := rows.Scan(&cur, &inc, &exp, &ref, &n); err != nil {
+		var inc, exp, ref, n, unx, clm int64
+		if err := rows.Scan(&cur, &inc, &exp, &ref, &n, &unx, &clm); err != nil {
 			return nil, err
 		}
-		out = append(out, totalsFrom(cur, inc, exp, ref, n))
+		t := totalsFrom(cur, inc, exp, ref, n)
+		t.UnexplainedCash = unexplainedMoney(unx, cur)
+		t.ClaimsReimbursed = apitypes.M(clm, cur)
+		out = append(out, t)
 	}
 	return out, rows.Err()
 }
@@ -276,6 +378,8 @@ type SeriesPoint struct {
 	Income     apitypes.Money `json:"income"`
 	NetExpense apitypes.Money `json:"net_expense"`
 	Net        apitypes.Money `json:"net"`
+	// UnexplainedCash is the bucket's unexplained cash (its own line).
+	UnexplainedCash *apitypes.Money `json:"unexplained_cash,omitempty" doc:"Present when the bucket has unexplained cash from counts (missing cash positive); not part of net_expense or net"`
 }
 
 // seriesGranularity picks the bucket size for a window when none is asked.
@@ -307,21 +411,38 @@ func bucketExpr(granularity, date string, weekStart time.Weekday) string {
 }
 
 // series returns one point per bucket of the window (zero-filled) for each
-// currency with activity, oldest first. Weeks start on the user's week
-// start (preferences week_start; Monday by default).
-func (s *Service) series(ctx context.Context, tx pgx.Tx, sc *scope, granularity string) ([]SeriesPoint, error) {
+// currency with activity, oldest first, and where it came from: the live
+// ledger, or the daily rollups for windows longer than 62 days when they
+// are current (rollups.go). Weeks start on the user's week start
+// (preferences week_start; Monday by default).
+func (s *Service) series(ctx context.Context, tx pgx.Tx, sc *scope, granularity string) ([]SeriesPoint, string, error) {
 	granularity = seriesGranularity(sc, granularity)
+	source, err := s.rollupSource(ctx, tx, sc)
+	if err != nil {
+		return nil, "", err
+	}
+	if source == SourceRollup {
+		out, err := s.rollupSeries(ctx, tx, sc, granularity)
+		return out, source, err
+	}
+	out, err := s.liveSeries(ctx, tx, sc, granularity)
+	return out, SourceLive, err
+}
+
+// liveSeries aggregates the series from the transactions themselves.
+func (s *Service) liveSeries(ctx context.Context, tx pgx.Tx, sc *scope, granularity string) ([]SeriesPoint, error) {
 	args := append(append([]any{}, sc.args...), sc.window.From, sc.window.To)
 	from, to := fmt.Sprintf("$%d", len(args)-1), fmt.Sprintf("$%d", len(args))
 	ws := sc.u.WeekStart
 	rows, err := tx.Query(ctx, `with v as (
 			select `+bucketExpr(granularity, "t.local_date", ws)+` as bucket, t.currency,
-				coalesce(sum(`+sqlIncome+`),0)::bigint as inc, coalesce(sum(`+sqlExpense+`) - sum(`+sqlRefund+`),0)::bigint as exp
+				coalesce(sum(`+sqlIncome+`),0)::bigint as inc, coalesce(sum(`+sqlExpense+`) - sum(`+sc.refund()+`),0)::bigint as exp,
+				coalesce(sum(`+sqlUnexplained+`),0)::bigint as unx
 			from transactions t join financial_accounts a on a.id = t.account_id where `+sc.clause()+` group by 1, 2),
 		b as (select generate_series(`+bucketExpr(granularity, from, ws)+`, `+bucketExpr(granularity, to, ws)+`,
 			interval '1 `+granularity+`')::date as bucket),
 		c as (select distinct currency from v)
-		select to_char(b.bucket, 'YYYY-MM-DD'), c.currency, coalesce(v.inc, 0), coalesce(v.exp, 0)
+		select to_char(b.bucket, 'YYYY-MM-DD'), c.currency, coalesce(v.inc, 0), coalesce(v.exp, 0), coalesce(v.unx, 0)
 		from b cross join c left join v on v.bucket = b.bucket and v.currency = c.currency
 		order by 1, 2`, args...)
 	if err != nil {
@@ -331,11 +452,12 @@ func (s *Service) series(ctx context.Context, tx pgx.Tx, sc *scope, granularity 
 	out := []SeriesPoint{}
 	for rows.Next() {
 		var b, cur string
-		var inc, exp int64
-		if err := rows.Scan(&b, &cur, &inc, &exp); err != nil {
+		var inc, exp, unx int64
+		if err := rows.Scan(&b, &cur, &inc, &exp, &unx); err != nil {
 			return nil, err
 		}
-		out = append(out, SeriesPoint{Bucket: b, Currency: cur, Income: apitypes.M(inc, cur), NetExpense: apitypes.M(exp, cur), Net: apitypes.M(inc-exp, cur)})
+		out = append(out, SeriesPoint{Bucket: b, Currency: cur, Income: apitypes.M(inc, cur), NetExpense: apitypes.M(exp, cur), Net: apitypes.M(inc-exp, cur),
+			UnexplainedCash: unexplainedMoney(unx, cur)})
 	}
 	return out, rows.Err()
 }
@@ -376,11 +498,14 @@ func (s *Service) categories(ctx context.Context, tx pgx.Tx, sc *scope, rollup b
 		key = "coalesce(c.parent_id, t.category_id)"
 	}
 	measure, types := categoryMeasure(kind)
+	if kind != KindIncome && sc.net {
+		measure += ` - ` + sqlClaimReimbursed
+	}
 	args, ph := sc.argsWith(types, limit)
 	rows, err := tx.Query(ctx, `with base as (
 		select `+key+` as cid, t.currency, sum(`+measure+`)::bigint as amt, count(*) as n
 		from transactions t join financial_accounts a on a.id = t.account_id left join categories c on c.id = t.category_id
-		where `+sc.clause()+` and t.type = any(`+ph[0]+`::text[]) group by 1, 2),
+		where `+sc.clause()+` and `+sqlType+` = any(`+ph[0]+`::text[]) group by 1, 2),
 		ranked as (
 		select b.cid, coalesce(c.name, 'Uncategorized') as name, case when b.cid is null then 'uncategorized' else c.system_key end as system_key,
 		       c.color, b.currency, b.amt, b.n, c.parent_id, sum(b.amt) over (partition by b.currency)::bigint as total,
@@ -425,6 +550,30 @@ func (s *Service) categories(ctx context.Context, tx pgx.Tx, sc *scope, rollup b
 	return out, rows.Err()
 }
 
+// unexplainedMoney is unexplained cash, or nil when there is none.
+func unexplainedMoney(minor int64, cur string) *apitypes.Money {
+	if minor == 0 {
+		return nil
+	}
+	m := apitypes.M(minor, cur)
+	return &m
+}
+
+// unexplained is the window's unexplained cash per currency (non-zero).
+func (s *Service) unexplained(ctx context.Context, tx pgx.Tx, sc *scope) ([]apitypes.Money, error) {
+	rows, err := tx.Query(ctx, `select t.currency, sum(`+sqlUnexplained+`)::bigint from transactions t join financial_accounts a on a.id = t.account_id
+		where `+sc.clause()+` and t.type = 'adjustment' group by 1 having sum(`+sqlUnexplained+`) <> 0 order by 1`, sc.args...)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (apitypes.Money, error) {
+		var cur string
+		var v int64
+		err := r.Scan(&cur, &v)
+		return apitypes.M(v, cur), err
+	})
+}
+
 // MerchantSlice is spending at one merchant.
 type MerchantSlice struct {
 	MerchantID *uuid.UUID     `json:"merchant_id,omitempty"`
@@ -440,9 +589,9 @@ type MerchantSlice struct {
 func (s *Service) merchants(ctx context.Context, tx pgx.Tx, sc *scope, limit int) ([]MerchantSlice, error) {
 	args, ph := sc.argsWith(ExpenseTypes(), limit)
 	rows, err := tx.Query(ctx, `with m as (
-		select t.merchant_id, coalesce(mc.name, 'Unknown merchant') as name, t.currency, sum(`+sqlExpense+` - `+sqlRefund+`)::bigint as net, count(*) as n
+		select t.merchant_id, coalesce(mc.name, 'Unknown merchant') as name, t.currency, sum(`+sqlExpense+` - `+sc.refund()+`)::bigint as net, count(*) as n
 		from transactions t join financial_accounts a on a.id = t.account_id left join merchants mc on mc.id = t.merchant_id
-		where `+sc.clause()+` and t.type = any(`+ph[0]+`::text[]) and t.merchant_id is not null
+		where `+sc.clause()+` and `+sqlType+` = any(`+ph[0]+`::text[]) and t.merchant_id is not null
 		group by 1, 2, 3),
 		ranked as (select m.*, row_number() over (partition by m.currency order by m.net desc, m.name, m.merchant_id) as rn from m where m.net > 0)
 		select merchant_id, name, currency, net, n from ranked where rn <= `+ph[1]+` order by currency, rn`, args...)
@@ -470,6 +619,13 @@ type BalanceTotals struct {
 	Liabilities  apitypes.Money `json:"liabilities" doc:"Amount owed on credit cards and loans (positive)"`
 	NetWorth     apitypes.Money `json:"net_worth" doc:"Assets minus liabilities (tracked, not bank-verified)"`
 	AccountCount int64          `json:"account_count"`
+}
+
+// BalancesInTx is the /analytics/accounts balance logic for every account
+// that is not closed, inside the caller's transaction (Investments uses it
+// for net worth).
+func (s *Service) BalancesInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID) ([]BalanceTotals, error) {
+	return s.balances(ctx, tx, uid, false)
 }
 
 func (s *Service) balances(ctx context.Context, tx pgx.Tx, uid uuid.UUID, overviewOnly bool) ([]BalanceTotals, error) {
@@ -521,14 +677,16 @@ func (s *Service) coverage(ctx context.Context, tx pgx.Tx, sc *scope) (*Coverage
 
 // CashFlowReport is the /analytics/cash-flow payload.
 type CashFlowReport struct {
-	Window         Window           `json:"window"`
-	Totals         []CashFlowTotals `json:"totals" doc:"One entry per currency"`
-	Previous       []CashFlowTotals `json:"previous_period" doc:"Same-length preceding period for comparison; its dates are previous_window"`
-	PreviousWindow Window           `json:"previous_window" doc:"The dates previous_period covers: as many days as window, ending the day before it starts"`
-	Series         []SeriesPoint    `json:"series"`
-	SeriesBy       string           `json:"series_granularity" enum:"day,week,month,year" doc:"Bucket size of series (zero-filled buckets; weeks start on your week_start preference)"`
-	Coverage       Coverage         `json:"coverage"`
-	Converted      *ConvertedTotals `json:"converted,omitempty" doc:"Present when display_currency is requested"`
+	Window            Window           `json:"window"`
+	Totals            []CashFlowTotals `json:"totals" doc:"One entry per currency"`
+	Previous          []CashFlowTotals `json:"previous_period" doc:"Same-length preceding period for comparison; its dates are previous_window"`
+	PreviousWindow    Window           `json:"previous_window" doc:"The dates previous_period covers: as many days as window, ending the day before it starts"`
+	Series            []SeriesPoint    `json:"series"`
+	SeriesBy          string           `json:"series_granularity" enum:"day,week,month,year" doc:"Bucket size of series (zero-filled buckets; weeks start on your week_start preference)"`
+	SeriesSource      string           `json:"series_source" enum:"live,rollup" doc:"Where series was computed: live from your transactions, or from the daily rollups (windows over 62 days whose rollups are current; identical figures)"`
+	Coverage          Coverage         `json:"coverage"`
+	Converted         *ConvertedTotals `json:"converted,omitempty" doc:"Present when display_currency is requested"`
+	ReimbursementView string           `json:"reimbursement_view" required:"false" enum:"net,gross" doc:"The view these figures use: net (what employers paid back through claims is out of spending) or gross"`
 }
 
 // CashFlow returns totals, a comparison period and a series.
@@ -544,10 +702,11 @@ func (s *Service) CashFlow(ctx context.Context, f Filter, granularity string) (*
 			return err
 		}
 		out.Window = sc.window
+		out.ReimbursementView = sc.view()
 		if out.Totals, err = s.cashFlow(ctx, tx, sc); err != nil {
 			return err
 		}
-		if out.Series, err = s.series(ctx, tx, sc, granularity); err != nil {
+		if out.Series, out.SeriesSource, err = s.series(ctx, tx, sc, granularity); err != nil {
 			return err
 		}
 		out.SeriesBy = seriesGranularity(sc, granularity)
@@ -580,6 +739,10 @@ type CategoryReport struct {
 	Window     Window          `json:"window"`
 	Kind       string          `json:"kind" enum:"expense,income" doc:"expense: net spending per category (refunds and reimbursements reduce it); income: income transactions per category"`
 	Categories []CategorySlice `json:"categories" doc:"Grouped by currency (alphabetical), largest amount first; at most 100 per currency"`
+	// UnexplainedCash lists, per currency, the unexplained cash of the
+	// window (kind expense only): its own line, never inside a category.
+	UnexplainedCash   []apitypes.Money `json:"unexplained_cash,omitempty" doc:"kind=expense: cash counts' unexplained differences per currency (non-zero only, alphabetical; absent when none); never inside a category"`
+	ReimbursementView string           `json:"reimbursement_view" required:"false" enum:"net,gross" doc:"The view these figures use: net (what employers paid back through claims is out of spending) or gross"`
 }
 
 // CategoryOptions select a category breakdown.
@@ -614,7 +777,13 @@ func (s *Service) CategoryBreakdown(ctx context.Context, f Filter, o CategoryOpt
 			return err
 		}
 		out.Window = sc.window
-		out.Categories, err = s.categories(ctx, tx, sc, o.Rollup, 100, o.Kind)
+		out.ReimbursementView = sc.view()
+		if out.Categories, err = s.categories(ctx, tx, sc, o.Rollup, 100, o.Kind); err != nil {
+			return err
+		}
+		if o.Kind == KindExpense {
+			out.UnexplainedCash, err = s.unexplained(ctx, tx, sc)
+		}
 		return err
 	})
 	return &out, database.MapError(err)
@@ -622,8 +791,9 @@ func (s *Service) CategoryBreakdown(ctx context.Context, f Filter, o CategoryOpt
 
 // MerchantReport is the /analytics/merchants payload.
 type MerchantReport struct {
-	Window    Window          `json:"window"`
-	Merchants []MerchantSlice `json:"merchants" doc:"Grouped by currency (alphabetical), largest net spending first; each currency is ranked and limited separately"`
+	Window            Window          `json:"window"`
+	Merchants         []MerchantSlice `json:"merchants" doc:"Grouped by currency (alphabetical), largest net spending first; each currency is ranked and limited separately"`
+	ReimbursementView string          `json:"reimbursement_view" required:"false" enum:"net,gross" doc:"The view these figures use: net (what employers paid back through claims is out of spending) or gross"`
 }
 
 // Merchants returns the top merchants by net spending in each currency
@@ -643,6 +813,7 @@ func (s *Service) Merchants(ctx context.Context, f Filter, limit int) (*Merchant
 			return err
 		}
 		out.Window = sc.window
+		out.ReimbursementView = sc.view()
 		out.Merchants, err = s.merchants(ctx, tx, sc, limit)
 		return err
 	})
@@ -651,7 +822,20 @@ func (s *Service) Merchants(ctx context.Context, f Filter, limit int) (*Merchant
 
 // AccountsReport is the /analytics/accounts payload.
 type AccountsReport struct {
-	Totals []BalanceTotals `json:"totals"`
+	Totals   []BalanceTotals  `json:"totals"`
+	Recorded []RecordedTotals `json:"recorded" doc:"Lend & Borrow per currency: owed to you (an asset) and what you owe (a liability); Reimbursement Claims: owed by employers (an asset). Recorded by the people involved, not guaranteed; kept apart from account balances"`
+	// RecordedLabel is shown with the recorded figures.
+	RecordedLabel string `json:"recorded_label" doc:"English; localize with recorded_label_code"`
+	RecordedCode  string `json:"recorded_label_code" enum:"recorded_not_guaranteed"`
+}
+
+// RecordedTotals are Lend & Borrow positions in one currency.
+type RecordedTotals struct {
+	Currency             string         `json:"currency"`
+	OwedToMe             apitypes.Money `json:"owed_to_me" doc:"Asset: open IOUs where you are the lender (remaining, with interest)"`
+	IOwe                 apitypes.Money `json:"i_owe" doc:"Liability: open IOUs where you are the borrower"`
+	OwedByEmployers      apitypes.Money `json:"owed_by_employers" required:"false" doc:"Asset: reimbursement claims approved and not yet paid, plus submitted ones (Reimbursement Claims)"`
+	NetWorthWithRecorded apitypes.Money `json:"net_worth_with_recorded" doc:"This currency's tracked net worth plus owed to you and owed by employers, minus what you owe"`
 }
 
 // Accounts returns balance totals per currency.
@@ -660,13 +844,56 @@ func (s *Service) Accounts(ctx context.Context, overviewOnly bool) (*AccountsRep
 	if err != nil {
 		return nil, err
 	}
-	var out AccountsReport
+	out := AccountsReport{Recorded: []RecordedTotals{}, RecordedLabel: "Recorded, not guaranteed.", RecordedCode: "recorded_not_guaranteed"}
 	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
 		var err error
-		out.Totals, err = s.balances(ctx, tx, uid, overviewOnly)
-		return err
+		if out.Totals, err = s.balances(ctx, tx, uid, overviewOnly); err != nil || (s.Recorded == nil && s.OwedByEmployers == nil) {
+			return err
+		}
+		var positions []RecordedPosition
+		if s.Recorded != nil {
+			if positions, err = s.Recorded(ctx, tx, uid); err != nil {
+				return err
+			}
+		}
+		owed := map[string]int64{}
+		if s.OwedByEmployers != nil {
+			if owed, err = s.OwedByEmployers(ctx, tx, uid); err != nil {
+				return err
+			}
+		}
+		worth := map[string]int64{}
+		for _, t := range out.Totals {
+			worth[t.Currency] = t.NetWorth.AmountMinor
+		}
+		for _, p := range mergeRecorded(positions, owed) {
+			out.Recorded = append(out.Recorded, RecordedTotals{Currency: p.Currency, OwedToMe: apitypes.M(p.OwedToMeMinor, p.Currency),
+				IOwe: apitypes.M(p.IOweMinor, p.Currency), OwedByEmployers: apitypes.M(owed[p.Currency], p.Currency),
+				NetWorthWithRecorded: apitypes.M(worth[p.Currency]+p.OwedToMeMinor-p.IOweMinor+owed[p.Currency], p.Currency)})
+		}
+		return nil
 	})
 	return &out, database.MapError(err)
+}
+
+// mergeRecorded lists every currency with Lend & Borrow positions or
+// amounts owed by employers (non-zero), alphabetically.
+func mergeRecorded(positions []RecordedPosition, owed map[string]int64) []RecordedPosition {
+	byCur := map[string]RecordedPosition{}
+	for _, p := range positions {
+		byCur[p.Currency] = p
+	}
+	for cur, v := range owed {
+		if _, ok := byCur[cur]; !ok && v != 0 {
+			byCur[cur] = RecordedPosition{Currency: cur}
+		}
+	}
+	out := make([]RecordedPosition, 0, len(byCur))
+	for _, p := range byCur {
+		out = append(out, p)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Currency < out[j].Currency })
+	return out
 }
 
 // TxRow is one transaction in an export (same filters as analytics).

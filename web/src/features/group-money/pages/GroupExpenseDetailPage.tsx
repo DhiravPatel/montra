@@ -9,9 +9,11 @@ import { ConfirmDialog } from '@/shared/components/ConfirmDialog';
 import { Fact, Facts } from '@/shared/components/Facts';
 import { Icon } from '@/shared/components/Icon';
 import { MoneyText } from '@/shared/components/MoneyText';
+import { StatusBadge } from '@/shared/components/StatusBadge';
+import { TextLink } from '@/shared/components/TextLink';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { useToast } from '@/shared/components/toast/ToastContext';
-import { groupExpenseEditPath, groupExpensesPath } from '@/shared/config/paths';
+import { groupExpenseEditPath, groupExpensesPath, kittyPath } from '@/shared/config/paths';
 import { formatDateTime, formatLocalDate, parseTimestamp } from '@/shared/formatting/dates';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { describeError } from '@/shared/i18n/describeError';
@@ -22,7 +24,7 @@ import { groupMoneyErrorMessage } from '../errors';
 import { CommentsCard, DisputesCard, MyRecordCard } from '../components/ExpenseCards';
 import { ExpenseBreakdown } from '../components/ExpenseBreakdown';
 import { GroupMoneyPage } from '../components/GroupMoneyPage';
-import { ExpenseStatusBadge } from '../components/StatusBadges';
+import { ExpenseStatusBadge, ImportedBadge } from '../components/StatusBadges';
 import { groupMoneyKeys, refreshAfterGroupWrite } from '../keys';
 import { categoryKeyName, fxRateSourceLabel, splitMethodName } from '../labels';
 import { isGroupAdmin, isReadOnlyGroup, usePeople } from '../people';
@@ -177,7 +179,7 @@ function ExpenseDetail({ group, expense }: { group: GroupDetail; expense: GroupE
       >
         <Facts>
           <Fact label={t('groupMoney.expense.amount')}>
-            <MoneyText money={expense.amount} className="font-semibold" />
+            <MoneyText money={expense.amount} className="text-2xl font-bold tracking-tight" />
           </Fact>
           {expense.original_amount ? (
             <Fact label={t('groupMoney.expense.original')}>
@@ -205,6 +207,24 @@ function ExpenseDetail({ group, expense }: { group: GroupDetail; expense: GroupE
               </span>
             </Fact>
           ) : null}
+          {expense.paid_by_kitty ? (
+            <Fact label={t('groupMoney.kitty.paidByLabel')}>
+              <span className="flex flex-wrap items-center gap-2">
+                <StatusBadge tone="info" icon="wallet">
+                  {t('groupMoney.kitty.badge')}
+                </StatusBadge>
+                <TextLink to={kittyPath(group.id, expense.paid_by_kitty.kitty_id)}>
+                  {expense.paid_by_kitty.name}
+                </TextLink>
+              </span>
+              {expense.paid_by_kitty.advance.amount_minor > 0 ? (
+                <span className="mt-1 block text-sm text-fg-muted">
+                  {t('groupMoney.kitty.advance')}{' '}
+                  <MoneyText money={expense.paid_by_kitty.advance} />
+                </span>
+              ) : null}
+            </Fact>
+          ) : null}
           <Fact label={t('groupMoney.expense.yourShare')}>
             <MoneyText money={expense.my_share} />
           </Fact>
@@ -221,7 +241,10 @@ function ExpenseDetail({ group, expense }: { group: GroupDetail; expense: GroupE
             {splitMethodName(expense.split_method, t)}
           </Fact>
           <Fact label={t('groupMoney.expense.status')}>
-            <ExpenseStatusBadge status={expense.status} />
+            <span className="flex flex-wrap items-center gap-2">
+              <ExpenseStatusBadge status={expense.status} />
+              <ImportedBadge mark={expense.import} />
+            </span>
           </Fact>
           <Fact label={t('groupMoney.expense.addedBy')}>{people.name(expense.created_by)}</Fact>
           {expense.notes ? (

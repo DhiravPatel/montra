@@ -26,8 +26,11 @@ import { browserLocales } from '@/shared/i18n/languages';
 import type { Translate } from '@/shared/i18n/types';
 import { emailSchema, newPasswordSchema } from '@/shared/validation/schemas';
 import { authApi, type RegisterRequest } from '../api';
+import { AlternativeSignIn } from '../components/AlternativeSignIn';
 import { AuthCard } from '../components/AuthCard';
 import { CheckEmailPanel } from '../components/CheckEmailPanel';
+import { GoogleButton } from '../components/GoogleButton';
+import { useProviders } from '@/shared/auth/providers';
 import { PasswordRequirements } from '@/shared/forms/PasswordRequirements';
 import { RetryAfterNotice } from '../components/RetryAfterNotice';
 import { useRetryAfter } from '../hooks/useRetryAfter';
@@ -82,6 +85,7 @@ export function SignUpPage() {
   const apiLocale = useMemo(() => toApiLocale(formatLocale), [formatLocale]);
   const timeZone = useMemo(() => browserTimeZone(), []);
   const currencies = useCurrencies();
+  const providers = useProviders();
   const selectable = useMemo(() => selectableCurrencies(currencies.data), [currencies.data]);
   const selectableCodes = useMemo(
     () => new Set(selectable.map((currency) => currency.code)),
@@ -121,7 +125,10 @@ export function SignUpPage() {
       confirmAdult: false,
     },
   });
-  const [password, email] = useWatch({ control: form.control, name: ['password', 'email'] });
+  const [password, email, acceptTerms, confirmAdult, currency] = useWatch({
+    control: form.control,
+    name: ['password', 'email', 'acceptTerms', 'confirmAdult', 'currency'],
+  });
 
   const mutation = useMutation({ ...sensitiveMutation, mutationFn: authApi.register });
 
@@ -293,6 +300,30 @@ export function SignUpPage() {
           {t('auth.signUp.submit')}
         </Button>
         <RetryAfterNotice seconds={retry.remaining} />
+        <AlternativeSignIn show={providers.data?.google === true}>
+          <GoogleButton
+            request={() => {
+              if (!acceptTerms || !confirmAdult) {
+                // The consents are given here, before leaving for Google.
+                void form.trigger(['acceptTerms', 'confirmAdult']);
+                setFormError(t('auth.google.agreeFirst'));
+                return null;
+              }
+              return {
+                intent: 'sign_up',
+                accept_terms: true,
+                confirm_adult: true,
+                terms_version: appConfig.legal.termsVersion,
+                privacy_version: appConfig.legal.privacyVersion,
+                ...(currency ? { currency } : {}),
+                ...(apiLocale ? { locale: apiLocale } : {}),
+                ...(timeZone ? { timezone: timeZone } : {}),
+                ...(email ? { login_hint: email } : {}),
+              };
+            }}
+            onProblem={setFormError}
+          />
+        </AlternativeSignIn>
       </form>
     </AuthCard>
   );

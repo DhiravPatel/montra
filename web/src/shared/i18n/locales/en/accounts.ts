@@ -21,6 +21,13 @@ const messages = {
   'accounts.list.emptyArchived': 'No accounts',
   'accounts.list.showArchived': 'Show archived and closed',
   'accounts.list.trackedNote': 'Tracked balance, not verified by a bank.',
+  'accounts.held.line': {
+    one: 'Held for others: {amount} across {count} kitty',
+    other: 'Held for others: {amount} across {count} kitties',
+  },
+  'accounts.held.title': 'Held for others',
+  'accounts.held.description':
+    'Kitty money you hold without choosing an account. Choose one in the kitty so it shows under that account. It is never your income.',
   'accounts.totals.title': 'Totals',
   'accounts.totals.description':
     'Tracked from your records, not verified by a bank. Each currency is shown separately.',

@@ -153,6 +153,23 @@ linters:
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
+        feature-automation:
+          list-mode: lax
+          files:
+            - "**/internal/automation/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature automation may import only shared packages and finance, notifications (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/automation
+            - montra/backend/internal/domain
+            # Rules run inside the ledger's create and edit transactions and change fields through it (ADR-058).
+            - montra/backend/internal/finance
+            # "Notify me" and proposal notifications.
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
         feature-budgets:
           list-mode: lax
           files:
@@ -165,6 +182,23 @@ linters:
             - montra/backend/internal/budgets
             - montra/backend/internal/domain
             - montra/backend/internal/finance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
+        feature-cashdrawer:
+          list-mode: lax
+          files:
+            - "**/internal/cashdrawer/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature cashdrawer may import only shared packages and finance, notifications (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/cashdrawer
+            - montra/backend/internal/domain
+            # Counts, ATM shortcuts and unexplained adjustments go through the ledger service.
+            - montra/backend/internal/finance
+            # Count reminders.
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
@@ -196,17 +230,36 @@ linters:
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
+        feature-claims:
+          list-mode: lax
+          files:
+            - "**/internal/claims/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature claims may import only shared packages and files, finance, notifications, reports/render (ARCH-004; analytics, search, privacy and Automation Rules read or call it through internal/app; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/claims
+            - montra/backend/internal/domain
+            - montra/backend/internal/files
+            - montra/backend/internal/finance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/reports/render
+            - montra/backend/internal/store
         feature-communities:
           list-mode: lax
           files:
             - "**/internal/communities/**"
           deny:
             - pkg: montra/backend/internal/
-              desc: "feature communities may import only shared packages and notifications (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+              desc: "feature communities may import only shared packages and files, notifications (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
           allow:
             - montra/backend/internal/apitypes
             - montra/backend/internal/communities
             - montra/backend/internal/domain
+            # Post images (STOR-010): deleting a post queues its files' durable deletion (files.MarkDeleting).
+            - montra/backend/internal/files
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
@@ -251,6 +304,21 @@ linters:
             - montra/backend/internal/finance
             - montra/backend/internal/platform
             - montra/backend/internal/store
+        feature-forecast:
+          list-mode: lax
+          files:
+            - "**/internal/forecast/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature forecast may import only shared packages and finance, notifications (ARCH-004; bills, recurring rules, subscriptions, loans, cards and investments feed it through forecast.Source hooks wired in internal/app; privacy reads its tables directly; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/forecast
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
         feature-fx:
           list-mode: lax
           files:
@@ -264,6 +332,25 @@ linters:
             - montra/backend/internal/finance
             - montra/backend/internal/fx
             - montra/backend/internal/platform
+            - montra/backend/internal/store
+        feature-giftregister:
+          list-mode: lax
+          files:
+            - "**/internal/giftregister/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature giftregister may import only shared packages and finance, notifications, reports/render (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            # Payments (Gifts given), deposits (Gifts received) and linked transactions go through the ledger service.
+            - montra/backend/internal/finance
+            - montra/backend/internal/giftregister
+            # Event reminders, season alerts and the co-editor notice.
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            # CSV/PDF export of the register or one event with the report renderer.
+            - montra/backend/internal/reports/render
             - montra/backend/internal/store
         feature-goals:
           list-mode: lax
@@ -297,6 +384,37 @@ linters:
             - montra/backend/internal/platform
             - montra/backend/internal/recurring
             - montra/backend/internal/reports/render
+            - montra/backend/internal/store
+        feature-healthcheck:
+          list-mode: lax
+          files:
+            - "**/internal/healthcheck/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature healthcheck may import only shared packages and finance, notifications (ARCH-004; accounts, analytics, budgets, bills, loans, cards and insurance feed it through healthcheck.Sources hooks wired in internal/app; privacy reads its tables directly; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/healthcheck
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
+        feature-kitty:
+          list-mode: lax
+          files:
+            - "**/internal/kitty/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature kitty may import only shared packages and finance, groups, notifications (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/groups
+            - montra/backend/internal/kitty
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
             - montra/backend/internal/store
         feature-imports:
           list-mode: lax
@@ -346,6 +464,40 @@ linters:
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
+        feature-cards:
+          list-mode: lax
+          files:
+            - "**/internal/cards/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature cards may import only shared packages and finance, notifications (ARCH-004; the calendar and Loans & EMI Planner (card EMIs, the debt-free planner's card source) are wired in internal/app; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            # Credit-card accounts, transactions (a new card fee is an expense) and the user's time zone.
+            - montra/backend/internal/finance
+            - montra/backend/internal/cards
+            # Card reminders.
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
+        feature-loans:
+          list-mode: lax
+          files:
+            - "**/internal/loans/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature loans may import only shared packages and finance, notifications (ARCH-004; the calendar, Credit Card Manager, Tax Saver and Money Map are wired in internal/app; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            # Account and transaction reads (balances are never changed) and the user's time zone.
+            - montra/backend/internal/finance
+            - montra/backend/internal/loans
+            # EMI reminders.
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
         feature-moderation:
           list-mode: lax
           files:
@@ -373,6 +525,85 @@ linters:
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
+        feature-moneymap:
+          list-mode: lax
+          files:
+            - "**/internal/moneymap/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature moneymap may import only shared packages and finance, notifications, reports/render (ARCH-004; Lend & Borrow, sign-in and privacy are wired in internal/app; other features' records are read in place under RLS; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/moneymap
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/reports/render
+            - montra/backend/internal/store
+        feature-ownership:
+          list-mode: lax
+          files:
+            - "**/internal/ownership/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature ownership may import only shared packages and files, finance, notifications, reports/render (ARCH-004; Think Twice and Lend & Borrow are wired in internal/app; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/files
+            - montra/backend/internal/finance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/ownership
+            - montra/backend/internal/platform
+            - montra/backend/internal/reports/render
+            - montra/backend/internal/store
+        feature-insurance:
+          list-mode: lax
+          files:
+            - "**/internal/insurance/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature insurance may import only shared packages and files, finance, notifications (ARCH-004; the calendar, Money Map, the forecast and the health check read it through hooks wired in internal/app; search, privacy and the dashboard read it directly; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/files
+            - montra/backend/internal/finance
+            - montra/backend/internal/insurance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
+        feature-investments:
+          list-mode: lax
+          files:
+            - "**/internal/investments/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature investments may import only shared packages and finance, fx, notifications (ARCH-004; analytics, Lend & Borrow, claims and the calendar are wired in internal/app; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/fx
+            - montra/backend/internal/investments
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
+        feature-pricebook:
+          list-mode: lax
+          files:
+            - "**/internal/pricebook/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature pricebook may import only shared packages and finance (ARCH-004; Things I Own and Insights are wired in internal/app; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/platform
+            - montra/backend/internal/pricebook
+            - montra/backend/internal/store
         feature-privacy:
           list-mode: lax
           files:
@@ -388,6 +619,34 @@ linters:
             - montra/backend/internal/platform
             - montra/backend/internal/privacy
             - montra/backend/internal/store
+        feature-quickadd:
+          list-mode: lax
+          files:
+            - "**/internal/quickadd/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature quickadd may import only shared packages and finance (ARCH-004; transactions and transfers are recorded through the hooks wired in internal/app/quickadd_wiring.go; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/platform
+            - montra/backend/internal/quickadd
+            - montra/backend/internal/store
+        feature-productanalytics:
+          list-mode: lax
+          files:
+            - "**/internal/productanalytics/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature productanalytics may import only shared packages and users (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/platform
+            - montra/backend/internal/productanalytics
+            - montra/backend/internal/store
+            - montra/backend/internal/users
         feature-receipts:
           list-mode: lax
           files:
@@ -467,6 +726,21 @@ linters:
             - montra/backend/internal/platform
             - montra/backend/internal/search
             - montra/backend/internal/store
+        feature-shopping:
+          list-mode: lax
+          files:
+            - "**/internal/shopping/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature shopping may import only shared packages and finance, notifications (ARCH-004; the Price Book, Budgets, the data export and account deletion are wired in internal/app/shopping_wiring.go; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/shopping
+            - montra/backend/internal/store
         feature-social:
           list-mode: lax
           files:
@@ -480,6 +754,21 @@ linters:
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/social
+            - montra/backend/internal/store
+        feature-splitwiseimport:
+          list-mode: lax
+          files:
+            - "**/internal/splitwiseimport/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature splitwiseimport may import only shared packages and files, groups (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/files
+            - montra/backend/internal/groups
+            - montra/backend/internal/platform
+            - montra/backend/internal/splitwiseimport
             - montra/backend/internal/store
         feature-subscriptions:
           list-mode: lax
@@ -510,6 +799,42 @@ linters:
             - montra/backend/internal/platform
             - montra/backend/internal/store
             - montra/backend/internal/support
+        feature-taxsaver:
+          list-mode: lax
+          files:
+            - "**/internal/taxsaver/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature taxsaver may import only shared packages and files, finance, notifications, reports/render (ARCH-004; Loans and Investments feed it through hooks wired in internal/app; search, privacy and the dashboard read it directly; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/files
+            - montra/backend/internal/finance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/reports/render
+            - montra/backend/internal/store
+            - montra/backend/internal/taxsaver
+        feature-thinktwice:
+          list-mode: lax
+          files:
+            - "**/internal/thinktwice/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature thinktwice may import only shared packages and budgets, finance, fx, goals, notifications, recurring (ARCH-004; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/budgets
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/fx
+            - montra/backend/internal/goals
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/recurring
+            - montra/backend/internal/store
+            - montra/backend/internal/thinktwice
         feature-users:
           list-mode: lax
           files:
@@ -524,6 +849,35 @@ linters:
             - montra/backend/internal/platform
             - montra/backend/internal/store
             - montra/backend/internal/users
+        feature-weeklyreview:
+          list-mode: lax
+          files:
+            - "**/internal/weeklyreview/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature weeklyreview may import only shared packages and notifications (ARCH-004; transactions, receipts, insights, bills, budgets, subscriptions, goals, Lend & Borrow, claims, the forecast and analytics feed it through weeklyreview.TaskProvider and Numbers hooks wired in internal/app; privacy reads its tables through the wiring; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
+            - montra/backend/internal/weeklyreview
+        feature-yearreview:
+          list-mode: lax
+          files:
+            - "**/internal/yearreview/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature yearreview may import only shared packages and finance, notifications (ARCH-004; Analytics and every summarized feature feed it through hooks wired in internal/app; privacy reads its tables directly; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/store
+            - montra/backend/internal/yearreview
     gosec:
       excludes:
         - G115 # integer conversions are bounds-checked explicitly where they matter (money uses big.Int)

@@ -73,7 +73,7 @@ func (q *Queries) GetPreferences(ctx context.Context, userID uuid.UUID) (UserPre
 const getProfile = `-- name: GetProfile :one
 
 select user_id, display_name, username, avatar_file_id, bio, interests, coarse_location, profile_visibility,
-       discoverable_by_username, show_achievements, allow_friend_requests, updated_at
+       discoverable_by_username, show_achievements, allow_friend_requests, phone_number, updated_at
 from profiles where user_id = $1
 `
 
@@ -89,6 +89,7 @@ type GetProfileRow struct {
 	DiscoverableByUsername bool
 	ShowAchievements       bool
 	AllowFriendRequests    string
+	PhoneNumber            *string
 	UpdatedAt              time.Time
 }
 
@@ -108,6 +109,7 @@ func (q *Queries) GetProfile(ctx context.Context, userID uuid.UUID) (GetProfileR
 		&i.DiscoverableByUsername,
 		&i.ShowAchievements,
 		&i.AllowFriendRequests,
+		&i.PhoneNumber,
 		&i.UpdatedAt,
 	)
 	return i, err
@@ -444,10 +446,11 @@ update profiles set
   discoverable_by_username = coalesce($10, discoverable_by_username),
   show_achievements = coalesce($11, show_achievements),
   allow_friend_requests = coalesce($12, allow_friend_requests),
-  avatar_file_id = case when $13::boolean then $14::uuid else avatar_file_id end
-where user_id = $15
+  avatar_file_id = case when $13::boolean then $14::uuid else avatar_file_id end,
+  phone_number = case when $15::boolean then $16 else phone_number end
+where user_id = $17
 returning user_id, display_name, username, avatar_file_id, bio, interests, coarse_location, profile_visibility,
-          discoverable_by_username, show_achievements, allow_friend_requests, updated_at
+          discoverable_by_username, show_achievements, allow_friend_requests, phone_number, updated_at
 `
 
 type UpdateProfileParams struct {
@@ -465,6 +468,8 @@ type UpdateProfileParams struct {
 	AllowFriendRequests    *string
 	SetAvatar              bool
 	AvatarFileID           *uuid.UUID
+	SetPhone               bool
+	PhoneNumber            *string
 	UserID                 uuid.UUID
 }
 
@@ -480,6 +485,7 @@ type UpdateProfileRow struct {
 	DiscoverableByUsername bool
 	ShowAchievements       bool
 	AllowFriendRequests    string
+	PhoneNumber            *string
 	UpdatedAt              time.Time
 }
 
@@ -499,6 +505,8 @@ func (q *Queries) UpdateProfile(ctx context.Context, arg UpdateProfileParams) (U
 		arg.AllowFriendRequests,
 		arg.SetAvatar,
 		arg.AvatarFileID,
+		arg.SetPhone,
+		arg.PhoneNumber,
 		arg.UserID,
 	)
 	var i UpdateProfileRow
@@ -514,6 +522,7 @@ func (q *Queries) UpdateProfile(ctx context.Context, arg UpdateProfileParams) (U
 		&i.DiscoverableByUsername,
 		&i.ShowAchievements,
 		&i.AllowFriendRequests,
+		&i.PhoneNumber,
 		&i.UpdatedAt,
 	)
 	return i, err

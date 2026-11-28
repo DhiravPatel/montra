@@ -220,22 +220,28 @@ function SubscriptionDetailView({
             title={t('subscriptions.cost.title')}
             description={t('subscriptions.cost.description')}
           >
-            <dl className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-lg border border-line p-4">
-                <dt className="text-sm text-fg-muted">{t('subscriptions.cost.price')}</dt>
-                <dd className="mt-1 font-semibold text-fg">
+            <dl className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-lg bg-surface-muted p-4">
+                <dt className="text-sm font-medium text-fg-muted">
+                  {t('subscriptions.cost.price')}
+                </dt>
+                <dd className="mt-1 text-lg font-bold tracking-tight text-fg">
                   {pricePerCycle(subscription, formatMoney(subscription.amount), t)}
                 </dd>
               </div>
-              <div className="rounded-lg border border-line p-4">
-                <dt className="text-sm text-fg-muted">{t('subscriptions.cost.monthly')}</dt>
-                <dd className="mt-1 text-xl font-semibold text-fg">
+              <div className="rounded-lg bg-surface-muted p-4">
+                <dt className="text-sm font-medium text-fg-muted">
+                  {t('subscriptions.cost.monthly')}
+                </dt>
+                <dd className="mt-1 text-2xl font-bold tracking-tight text-fg">
                   <MoneyText money={subscription.monthly_cost} />
                 </dd>
               </div>
-              <div className="rounded-lg border border-line p-4">
-                <dt className="text-sm text-fg-muted">{t('subscriptions.cost.yearly')}</dt>
-                <dd className="mt-1 text-xl font-semibold text-fg">
+              <div className="rounded-lg bg-surface-muted p-4">
+                <dt className="text-sm font-medium text-fg-muted">
+                  {t('subscriptions.cost.yearly')}
+                </dt>
+                <dd className="mt-1 text-2xl font-bold tracking-tight text-fg">
                   <MoneyText money={subscription.annual_cost} />
                 </dd>
               </div>

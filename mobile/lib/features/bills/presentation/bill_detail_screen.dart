@@ -13,6 +13,7 @@ import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
@@ -270,7 +271,6 @@ class _BillBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final ThemeData theme = Theme.of(context);
     final String locale = Localizations.localeOf(context).toString();
     final Map<String, AccountDto> accounts = ref.watch(accountIndexProvider);
     final Map<String, CategoryDto> categories = ref.watch(
@@ -295,49 +295,58 @@ class _BillBody extends ConsumerWidget {
       padding: const EdgeInsets.all(Insets.md),
       physics: const AlwaysScrollableScrollPhysics(),
       children: <Widget>[
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(Insets.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                if (bill.providerName case final String p when p.isNotEmpty)
-                  Text(p, style: theme.textTheme.bodyMedium),
-                StatusLabel(
-                  text: stateText,
-                  tone: tone,
-                  icon: icon,
-                  semanticsLabel: l10n.billStateSemantics(stateText),
-                ),
-                const SizedBox(height: Insets.sm),
-                if (nextAmount != null && !bill.amountIsVariable)
-                  MoneyText(nextAmount, style: theme.textTheme.headlineMedium)
-                else
-                  Text(l10n.billVaries, style: theme.textTheme.titleLarge),
-                const SizedBox(height: Insets.sm),
-                if (next != null)
-                  Text(
-                    l10n.billDueOn(
-                      LocalDates.displayLong(
-                        next.effectiveDate,
-                        locale: locale,
+        HeroSurface(
+          // A builder so the theme read below is the hero's.
+          child: Builder(
+            builder: (BuildContext context) {
+              final ThemeData theme = Theme.of(context);
+              final TextStyle? muted = theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  if (bill.providerName case final String p
+                      when p.isNotEmpty) ...<Widget>[
+                    Text(p, style: muted),
+                    const SizedBox(height: Insets.sm),
+                  ],
+                  StatusLabel(
+                    text: stateText,
+                    tone: tone,
+                    icon: icon,
+                    semanticsLabel: l10n.billStateSemantics(stateText),
+                  ),
+                  const SizedBox(height: Insets.sm + Insets.xs),
+                  if (nextAmount != null && !bill.amountIsVariable)
+                    MoneyText(nextAmount, style: theme.textTheme.headlineLarge)
+                  else
+                    Text(l10n.billVaries, style: theme.textTheme.headlineSmall),
+                  const SizedBox(height: Insets.sm),
+                  if (next != null)
+                    Text(
+                      l10n.billDueOn(
+                        LocalDates.displayLong(
+                          next.effectiveDate,
+                          locale: locale,
+                        ),
                       ),
+                      style: theme.textTheme.titleMedium,
                     ),
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                if (last != null)
+                  if (last != null)
+                    Text(
+                      l10n.billLastPaidOn(
+                        LocalDates.display(last.effectiveDate, locale: locale),
+                      ),
+                      style: muted,
+                    ),
                   Text(
-                    l10n.billLastPaidOn(
-                      LocalDates.display(last.effectiveDate, locale: locale),
-                    ),
-                    style: theme.textTheme.bodyMedium,
+                    scheduleSummary(l10n, schedule, locale: locale),
+                    style: muted,
                   ),
-                Text(
-                  scheduleSummary(l10n, schedule, locale: locale),
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ],
-            ),
+                ],
+              );
+            },
           ),
         ),
         if (bill.status != BillDetailStatus.active) ...<Widget>[

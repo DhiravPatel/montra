@@ -15,6 +15,7 @@ import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/features/social/application/social_providers.dart';
 import 'package:montra_mobile/features/social/data/social_api.dart';
 import 'package:montra_mobile/features/social/domain/social_display.dart';
+import 'package:montra_mobile/features/social/presentation/contact_discovery_section.dart';
 import 'package:montra_mobile/features/social/presentation/person_widgets.dart';
 
 /// The tabs of the friends screen, in order.
@@ -371,6 +372,7 @@ class _FindTabState extends ConsumerState<_FindTab> {
           else if (results != null)
             for (final PublicProfile p in results)
               Card(
+                margin: const EdgeInsets.symmetric(vertical: Insets.xs),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
@@ -409,6 +411,8 @@ class _FindTabState extends ConsumerState<_FindTab> {
                   ],
                 ),
               ),
+          const SizedBox(height: Insets.md),
+          const ContactDiscoverySection(),
           const SizedBox(height: Insets.md),
           NoticeBanner(
             message: l10n.friendFindDiscoveryNote,

@@ -19,6 +19,10 @@ export const financeKeys = {
   transactionAudit: (id: string) => ['finance', 'transaction', id, 'audit'] as const,
   transactionAttachments: (id: string) => ['finance', 'transaction', id, 'attachments'] as const,
   transfer: (id: string) => ['finance', 'transfer', id] as const,
+  transferSuggestions: (accountId: string) =>
+    ['finance', 'transfer-suggestions', { accountId }] as const,
+  transferCounterparts: (id: string) =>
+    ['finance', 'transaction', id, 'transfer-counterparts'] as const,
   categories: (includeArchived: boolean) => ['finance', 'categories', { includeArchived }] as const,
   tags: () => ['finance', 'tags'] as const,
   merchants: (search: string) => ['finance', 'merchants', search] as const,

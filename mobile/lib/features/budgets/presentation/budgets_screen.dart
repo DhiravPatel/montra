@@ -7,6 +7,7 @@ import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/help/help_guide.dart';
 import 'package:montra_mobile/core/help/help_guide_button.dart';
+import 'package:montra_mobile/core/widgets/filter_notice.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/budgets/application/budgets_providers.dart';
 import 'package:montra_mobile/features/budgets/presentation/budget_alerts_banner.dart';
@@ -15,8 +16,12 @@ import 'package:montra_mobile/features/budgets/presentation/budget_widgets.dart'
 /// Budgets with their current progress and pace (server figures), active
 /// alerts at the top and an option to include archived budgets.
 class BudgetsScreen extends ConsumerStatefulWidget {
-  /// Creates the screen.
-  const BudgetsScreen({super.key});
+  /// Creates the screen; [nearLimit] (a link's `near_limit=true`) shows
+  /// only budgets over or close to their limit.
+  const BudgetsScreen({this.nearLimit = false, super.key});
+
+  /// Only budgets that used 80 % or more of this period's limit.
+  final bool nearLimit;
 
   @override
   ConsumerState<BudgetsScreen> createState() => _BudgetsScreenState();
@@ -24,13 +29,19 @@ class BudgetsScreen extends ConsumerStatefulWidget {
 
 class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
   bool _showArchived = false;
+  late bool _nearLimit = widget.nearLimit;
 
   Future<void> _refresh() async {
     ref
       ..invalidate(budgetsProvider(_showArchived))
+      ..invalidate(budgetsNearLimitProvider)
       ..invalidate(budgetAlertsProvider('active'));
     try {
-      await ref.read(budgetsProvider(_showArchived).future);
+      await ref.read(
+        _nearLimit
+            ? budgetsNearLimitProvider.future
+            : budgetsProvider(_showArchived).future,
+      );
     } on Object {
       // Shown by the list state.
     }
@@ -40,7 +51,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final AsyncValue<List<BudgetDto>> budgets = ref.watch(
-      budgetsProvider(_showArchived),
+      _nearLimit ? budgetsNearLimitProvider : budgetsProvider(_showArchived),
     );
     return Scaffold(
       appBar: AppBar(
@@ -83,26 +94,37 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
               const BudgetAlertsBanner(
                 padding: EdgeInsets.only(bottom: Insets.sm),
               ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.budgetsShowArchived),
-                value: _showArchived,
-                onChanged: (bool value) =>
-                    setState(() => _showArchived = value),
-              ),
+              if (_nearLimit)
+                FilterNotice(
+                  label: l10n.budgetsFilterNearLimit,
+                  onShowAll: () => setState(() => _nearLimit = false),
+                )
+              else
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.budgetsShowArchived),
+                  value: _showArchived,
+                  onChanged: (bool value) =>
+                      setState(() => _showArchived = value),
+                ),
               if (list.isEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: Insets.lg),
-                  child: MessageStateView(
-                    icon: Icons.savings_outlined,
-                    title: l10n.budgetsEmptyTitle,
-                    body: l10n.budgetsEmptyBody,
-                    action: FilledButton.icon(
-                      onPressed: () => context.push(AppRoutes.newBudget),
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.budgetAddFirst),
-                    ),
-                  ),
+                  child: _nearLimit
+                      ? MessageStateView(
+                          icon: Icons.savings_outlined,
+                          title: l10n.budgetsNearLimitEmpty,
+                        )
+                      : MessageStateView(
+                          icon: Icons.savings_outlined,
+                          title: l10n.budgetsEmptyTitle,
+                          body: l10n.budgetsEmptyBody,
+                          action: FilledButton.icon(
+                            onPressed: () => context.push(AppRoutes.newBudget),
+                            icon: const Icon(Icons.add),
+                            label: Text(l10n.budgetAddFirst),
+                          ),
+                        ),
                 )
               else
                 for (final BudgetDto budget in list)

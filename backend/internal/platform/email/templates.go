@@ -20,6 +20,7 @@ const (
 	TplExportReady      = "export_ready"
 	TplNotification     = "notification"
 	TplMFAChanged       = "mfa_changed"
+	TplSignInChanged    = "sign_in_method_changed"
 	TplDigest           = "digest"
 )
 
@@ -45,6 +46,8 @@ var catalog = map[string]map[string]tplDef{
 			body: "Hi {{.Name}},\n\nYour account was signed in on a new device ({{.Device}}) at {{.When}}. If this wasn't you, sign out all sessions from Settings → Security and change your password."},
 		TplMFAChanged: {subject: "Two-step verification settings changed",
 			body: "Hi {{.Name}},\n\nTwo-step verification was {{.Body}} for your Montra account. If this wasn't you, secure your account immediately."},
+		TplSignInChanged: {subject: "A sign-in method on your Montra account changed",
+			body: "Hi {{.Name}},\n\n{{.Body}} If this wasn't you, review your sign-in methods and signed-in devices in Settings → Security and contact {{.Support}}."},
 		TplDeletionSchedule: {subject: "Your Montra account deletion is scheduled", action: "Cancel deletion",
 			body: "Hi {{.Name}},\n\nYour account is scheduled for deletion on {{.When}}. You can cancel before then from Settings → Privacy:\n{{.Link}}"},
 		TplDeletionDone: {subject: "Your Montra account has been deleted",
@@ -82,7 +85,7 @@ var htmlLayout = htmltpl.Must(htmltpl.New("layout").Parse(`<!doctype html>
 <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:12px;padding:28px">
 <p style="font-size:18px;font-weight:600;margin:0 0 16px">Montra</p>
 {{range .Paragraphs}}<p style="font-size:15px;line-height:1.5;margin:0 0 12px">{{.}}</p>{{end}}
-{{if .Link}}<p style="margin:20px 0"><a href="{{.Link}}" style="background:#1f6f5c;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;display:inline-block">{{.Action}}</a></p>{{end}}
+{{if .Link}}<p style="margin:20px 0"><a href="{{.Link}}" style="background:#08775a;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;display:inline-block">{{.Action}}</a></p>{{end}}
 <p style="font-size:12px;color:#5b6470;margin-top:24px">This is an automated message from Montra. Montra will never ask for your password, PIN, OTP or card details.</p>
 </div></body></html>`))
 

@@ -96,6 +96,37 @@ class AuthApi {
     decode: decodeEnvelopeEmpty,
   );
 
+  /// `GET /auth/providers` — which optional sign-in methods are enabled.
+  Future<ProvidersDto> providers() => _client.send(
+    ApiEndpoints.authProviders,
+    decode: (Map<String, Object?> json) =>
+        decodeEnvelopeProvidersDto(json).data,
+  );
+
+  /// `POST /auth/google/start` — the Google consent URL and the state this
+  /// client must see again on the callback (404 when Google is off).
+  Future<GoogleStart> googleStart(GoogleStartBody body) => _client.send(
+    ApiEndpoints.googleStart,
+    body: body.toJson(),
+    decode: (Map<String, Object?> json) => decodeEnvelopeGoogleStart(json).data,
+  );
+
+  /// `POST /auth/google/callback` — finishes a Google sign-in, sign-up or
+  /// link with the code and state from the callback URL.
+  Future<AuthResult> googleCallback({
+    required String code,
+    required String state,
+    String? deviceName,
+  }) => _client.send(
+    ApiEndpoints.googleCallback,
+    body: GoogleCallbackBody(
+      code: code,
+      state: state,
+      deviceName: deviceName,
+    ).toJson(),
+    decode: (Map<String, Object?> json) => decodeEnvelopeAuthResult(json).data,
+  );
+
   /// `GET /auth/session` — current session and account summary.
   Future<AuthResult> currentSession() => _client.send(
     ApiEndpoints.currentSession,

@@ -183,7 +183,7 @@ export function SchedulesCard() {
             >
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-medium break-words text-fg">{schedule.title}</p>
+                  <p className="font-semibold break-words text-fg">{schedule.title}</p>
                   {schedule.enabled ? null : (
                     <StatusBadge tone="neutral" icon="pause">
                       {t('reports.schedule.paused')}
@@ -204,7 +204,7 @@ export function SchedulesCard() {
                   <p className="text-sm text-fg-muted">{t('reports.schedule.pausedHelp')}</p>
                 ) : null}
               </div>
-              <div className="flex shrink-0 flex-wrap gap-2">
+              <div className="flex max-w-full shrink-0 flex-wrap gap-2">
                 <Button
                   variant="secondary"
                   size="sm"

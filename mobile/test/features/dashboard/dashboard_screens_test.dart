@@ -578,6 +578,11 @@ void main() {
         await scrollTo(tester, find.widgetWithText(SwitchListTile, title));
         expect(find.widgetWithText(SwitchListTile, title), findsOneWidget);
       }
+      // Clear of the app bar before tapping.
+      await tester.ensureVisible(
+        find.widgetWithText(SwitchListTile, 'Group balances'),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(SwitchListTile, 'Group balances'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Save'));

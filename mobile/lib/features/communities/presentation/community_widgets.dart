@@ -52,25 +52,36 @@ class AuthorLine extends StatelessWidget {
       now: now ?? DateTime.now(),
       locale: locale,
     );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        InitialsAvatar(name: author.displayName, size: 28),
-        const SizedBox(width: Insets.sm),
-        Expanded(
-          child: Text(
-            <String>[
-              author.displayName,
-              ?handle,
-              when,
-              if (edited) l10n.communityEdited,
-            ].join(' · '),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+    final String meta = <String>[
+      ?handle,
+      when,
+      if (edited) l10n.communityEdited,
+    ].join(' · ');
+    // Read as one line, exactly as before: "Asha Rao · @asha · 5 minutes
+    // ago · edited".
+    return Semantics(
+      label: '${author.displayName} · $meta',
+      excludeSemantics: true,
+      child: Row(
+        children: <Widget>[
+          InitialsAvatar(name: author.displayName),
+          const SizedBox(width: Insets.sm + Insets.xs),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(author.displayName, style: theme.textTheme.titleSmall),
+                Text(
+                  meta,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -193,6 +204,7 @@ class _ReactionBarState extends ConsumerState<ReactionBar> {
             button: true,
             excludeSemantics: true,
             child: FilterChip(
+              labelStyle: Theme.of(context).textTheme.labelMedium,
               label: Text(
                 '${reactionLabel(l10n, kind)} ${reactionCount(counts, kind)}',
               ),
@@ -351,7 +363,12 @@ class _PollViewState extends ConsumerState<PollView> {
                 ),
               ),
               const SizedBox(height: Insets.xs),
-              Text(l10n.pollPrivacyNote, style: theme.textTheme.bodySmall),
+              Text(
+                l10n.pollPrivacyNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             ],
           ],
         ),
@@ -413,7 +430,13 @@ class _PollOptionRow extends StatelessWidget {
                         minHeight: 6,
                       ),
                     ),
-                    Text(result, style: theme.textTheme.bodySmall),
+                    const SizedBox(height: 2),
+                    Text(
+                      result,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ),

@@ -198,7 +198,7 @@ export function PreferencesForm({ preferences, emailDigest }: PreferencesFormPro
         <section key={section.id} aria-labelledby={`notification-section-${section.id}`}>
           <h3
             id={`notification-section-${section.id}`}
-            className="mb-3 text-base font-semibold text-fg"
+            className="mb-3 text-xs font-bold tracking-[0.08em] text-fg-muted uppercase"
           >
             {t(section.label)}
           </h3>
@@ -209,8 +209,11 @@ export function PreferencesForm({ preferences, emailDigest }: PreferencesFormPro
               const email = draft.get(settingKey(category, 'email'));
               const showTiming = email !== undefined && email.enabled && !email.locked;
               return (
-                <fieldset key={category} className="rounded-lg border border-line p-4">
-                  <legend className="px-1 text-sm font-semibold text-fg">{label}</legend>
+                <fieldset
+                  key={category}
+                  className="rounded-lg bg-surface-muted p-4 [&>legend+*]:clear-both"
+                >
+                  <legend className="float-start mb-1 w-full font-semibold text-fg">{label}</legend>
                   {known ? <p className="text-sm text-fg-muted">{t(known.description)}</p> : null}
                   {ALWAYS_ON_CATEGORIES.has(category) ? (
                     <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-fg">

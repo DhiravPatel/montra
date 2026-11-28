@@ -219,6 +219,17 @@ export const WIDGET_KEYS: Widget['key'][] = [
   'group_balances',
   'recent_transactions',
   'data_coverage',
+  'think_twice',
+  'cash_drawer',
+  'lend_borrow',
+  'gift_events',
+  'ownership',
+  'kitty',
+  'claims',
+  'loans',
+  'net_worth',
+  'cards',
+  'tax_saver',
 ];
 
 export function defaultWidgets(): Widget[] {
@@ -262,6 +273,9 @@ export function makeAccountsReport(): AccountsReport {
         account_count: 2,
       },
     ],
+    recorded: [],
+    recorded_label: 'Recorded, not guaranteed.',
+    recorded_label_code: 'recorded_not_guaranteed',
   };
 }
 
@@ -287,6 +301,7 @@ export function makeSummary(overrides: Partial<DashboardSummary> = {}): Dashboar
         net_cash_flow: money('4739.25'),
         savings_rate_bp: 9479,
         transaction_count: 3,
+        claims_reimbursed: money('0.00'),
       },
     ],
     previous_cash_flow: [
@@ -299,6 +314,7 @@ export function makeSummary(overrides: Partial<DashboardSummary> = {}): Dashboar
         net_cash_flow: money('3300.00'),
         savings_rate_bp: 7333,
         transaction_count: 5,
+        claims_reimbursed: money('0.00'),
       },
     ],
     trend: [
@@ -363,6 +379,8 @@ export function makeSummary(overrides: Partial<DashboardSummary> = {}): Dashboar
     notes: [],
     note_codes: [],
     trend_granularity: 'day',
+    trend_source: 'live',
+    reimbursement_view: 'net',
     ...overrides,
   };
 }

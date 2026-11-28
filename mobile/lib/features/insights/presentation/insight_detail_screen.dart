@@ -8,13 +8,13 @@ import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
-import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
 import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/features/insights/application/insights_providers.dart';
 import 'package:montra_mobile/features/insights/data/insights_api.dart';
 import 'package:montra_mobile/features/insights/domain/insight_messages.dart';
+import 'package:montra_mobile/features/insights/presentation/insight_sections.dart';
 import 'package:montra_mobile/features/insights/presentation/insight_widgets.dart';
 
 /// One insight: the localized message, why it was raised (`rule_code`),
@@ -158,15 +158,11 @@ class _InsightDetailScreenState extends ConsumerState<InsightDetailScreen> {
     final String locale = Localizations.localeOf(context).toString();
     final InsightText text = insightText(l10n, insight, locale: locale);
     final InsightParams params = InsightParams(insight.messageParams);
-    final Object? rawAmounts = insight.evidence['amounts'];
-    final Map<String, Money> amounts = InsightParams(
-      rawAmounts is Map<String, Object?> ? rawAmounts : null,
-    ).amounts;
     final ({String route, String label, bool tab})? link = insightRecordLink(
       l10n,
       params,
+      subtype: insight.subtype,
     );
-    final String? rule = insightRuleText(l10n, insight.ruleCode);
     final FeedbackDto? mine = insight.myFeedback;
     if (!_noteLoaded) {
       _note.text = mine?.note ?? '';
@@ -211,46 +207,9 @@ class _InsightDetailScreenState extends ConsumerState<InsightDetailScreen> {
             ],
           ),
         ),
-        SectionCard(
-          title: l10n.insightWhyTitle,
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Insets.md,
-                vertical: Insets.xs,
-              ),
-              child: Text(rule ?? l10n.insightRuleUnknown),
-            ),
-            if (insight.periodStart case final String from)
-              DetailRow(
-                label: l10n.insightPeriod,
-                value: LocalDates.displayRange(
-                  from,
-                  insight.periodEnd ?? from,
-                  locale: locale,
-                ),
-              ),
-            DetailRow(
-              label: l10n.insightKindLabel,
-              value: insightKindLabel(l10n, insight.kind),
-            ),
-            for (final MapEntry<String, Money> e in amounts.entries)
-              DetailRow(
-                label: insightAmountLabel(l10n, e.key),
-                child: MoneyText(e.value),
-              ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Insets.md,
-                vertical: Insets.xs,
-              ),
-              child: Text(
-                l10n.insightRulesNote,
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-          ],
-        ),
+        if (insight.savings case final SavingsDto savings)
+          InsightSavingsSection(savings),
+        InsightWhySection(insight),
         if (link != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Insets.md),

@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { hasErrorCode } from '@/shared/api/errors';
 import { ButtonLink } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
+import { FilterNotice } from '@/shared/components/FilterNotice';
 import { Icon } from '@/shared/components/Icon';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
@@ -18,7 +20,10 @@ export function BudgetsPage() {
   const t = useT();
   useDocumentTitle(t('budgets.title'));
   const [showArchived, setShowArchived] = useState(false);
-  const budgets = useBudgets(showArchived);
+  // `?near_limit=true` (a Weekly Review task): only budgets over or close to their limit.
+  const [params] = useSearchParams();
+  const nearLimit = params.get('near_limit') === 'true';
+  const budgets = useBudgets(showArchived, nearLimit);
 
   let content;
   if (budgets.isPending) {
@@ -40,7 +45,13 @@ export function BudgetsPage() {
     content = (
       <EmptyState
         icon="pie-chart"
-        title={showArchived ? t('budgets.empty.archivedTitle') : t('budgets.empty.title')}
+        title={
+          nearLimit
+            ? t('budgets.empty.nearLimitTitle')
+            : showArchived
+              ? t('budgets.empty.archivedTitle')
+              : t('budgets.empty.title')
+        }
         description={t('budgets.empty.body')}
         action={
           <ButtonLink to={paths.budgetNew}>
@@ -73,6 +84,9 @@ export function BudgetsPage() {
           </ButtonLink>
         }
       />
+      {nearLimit ? (
+        <FilterNotice label={t('budgets.filter.nearLimit')} clearTo={paths.budgets} />
+      ) : null}
       <div className="space-y-6">
         <Card
           title={t('budgets.list.title')}

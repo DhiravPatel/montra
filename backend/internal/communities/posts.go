@@ -46,12 +46,13 @@ type CommunityPollInput struct {
 
 // CommunityPostInput creates or edits a post.
 type CommunityPostInput struct {
-	Kind    string              `json:"kind,omitempty" enum:"discussion,question,resource,poll" doc:"Default discussion"`
-	Label   string              `json:"label,omitempty" enum:"personal_experience,verified_guidance,question,resource" doc:"verified_guidance is reserved for moderators; default personal_experience"`
-	Title   string              `json:"title" minLength:"3" maxLength:"200"`
-	Body    string              `json:"body,omitempty" maxLength:"10000" doc:"Plain text; rendered escaped"`
-	LinkURL string              `json:"link_url,omitempty" maxLength:"500" doc:"Public https link for resource posts"`
-	Poll    *CommunityPollInput `json:"poll,omitempty"`
+	Kind    string                     `json:"kind,omitempty" enum:"discussion,question,resource,poll" doc:"Default discussion"`
+	Label   string                     `json:"label,omitempty" enum:"personal_experience,verified_guidance,question,resource" doc:"verified_guidance is reserved for moderators; default personal_experience"`
+	Title   string                     `json:"title" minLength:"3" maxLength:"200"`
+	Body    string                     `json:"body,omitempty" maxLength:"10000" doc:"Plain text; rendered escaped"`
+	LinkURL string                     `json:"link_url,omitempty" maxLength:"500" doc:"Public https link for resource posts"`
+	Poll    *CommunityPollInput        `json:"poll,omitempty"`
+	Images  *[]CommunityPostImageInput `json:"images,omitempty" maxItems:"4" doc:"Up to 4 images, in order (community_media uploads). On edit, the list replaces the post's images ([] removes them; images taken off are deleted); leave it out to keep them"`
 }
 
 // CommunityPollOptionDTO is a poll option with its vote count.
@@ -106,6 +107,8 @@ type CommunityPostDTO struct {
 	Reactions     CommunityReactionCounts `json:"reactions"`
 	MyReactions   []string                `json:"my_reactions"`
 	Poll          *CommunityPollDTO       `json:"poll,omitempty"`
+	Images        []CommunityPostImageDTO `json:"images" doc:"Images you may see, in order"`
+	ImageCount    int                     `json:"image_count" doc:"Images on the post; more than images when moderators withheld them (hidden or removed post)"`
 	Mine          bool                    `json:"mine"`
 	EditedAt      *time.Time              `json:"edited_at,omitempty"`
 	CreatedAt     time.Time               `json:"created_at"`
@@ -213,6 +216,25 @@ func (s *Service) scanPosts(ctx context.Context, tx pgx.Tx, me uuid.UUID, rows p
 	out := make([]CommunityPostDTO, 0, len(list))
 	keys := make([]feedKey, 0, len(list))
 	mods := map[uuid.UUID]bool{}
+	isMod := func(community uuid.UUID) (bool, error) {
+		mod, ok := mods[community]
+		if !ok {
+			var err error
+			if mod, err = isModerator(ctx, tx, community); err != nil {
+				return false, err
+			}
+			mods[community] = mod
+		}
+		return mod, nil
+	}
+	ids := make([]uuid.UUID, 0, len(list))
+	for _, x := range list {
+		ids = append(ids, x.p.ID)
+	}
+	images, err := postImages(ctx, tx, ids)
+	if err != nil {
+		return nil, nil, err
+	}
 	for _, x := range list {
 		p := x.p
 		p.Author = author(ctx, tx, p.CommunityID, x.author)
@@ -220,21 +242,23 @@ func (s *Service) scanPosts(ctx context.Context, tx pgx.Tx, me uuid.UUID, rows p
 		if p.Status == "removed" || p.Status == "deleted" {
 			p.Body, p.LinkURL = "", nil
 		}
-		if !p.Mine {
-			mod, ok := mods[p.CommunityID]
-			if !ok {
-				var err error
-				if mod, err = isModerator(ctx, tx, p.CommunityID); err != nil {
-					return nil, nil, err
-				}
-				mods[p.CommunityID] = mod
+		mod := false
+		if p.Status != "published" || !p.Mine {
+			if mod, err = isMod(p.CommunityID); err != nil {
+				return nil, nil, err
 			}
-			if !mod {
-				p.RemovedReason = nil
+		}
+		if !p.Mine && !mod {
+			p.RemovedReason = nil
+		}
+		p.Images = []CommunityPostImageDTO{}
+		if p.Status != "deleted" {
+			p.ImageCount = len(images[p.ID])
+			if imagesVisible(p.Status, p.Mine, mod) {
+				p.Images = append(p.Images, images[p.ID]...)
 			}
 		}
 		id := p.ID
-		var err error
 		if p.Reactions, p.MyReactions, err = reactions(ctx, tx, me, &id, nil); err != nil {
 			return nil, nil, err
 		}
@@ -443,6 +467,11 @@ func (s *Service) CreatePost(ctx context.Context, communityID uuid.UUID, in Comm
 					pid, communityID, i+1, o); err != nil {
 					return err
 				}
+			}
+		}
+		if in.Images != nil && len(*in.Images) > 0 {
+			if err := setImages(ctx, tx, uid, communityID, id, *in.Images); err != nil {
+				return err
 			}
 		}
 		if err := outbox.Emit(ctx, tx, outbox.Event{Type: EventPostCreated, AggregateType: "community_post", AggregateID: id, UserID: &uid}); err != nil {
@@ -693,6 +722,11 @@ func (s *Service) UpdatePost(ctx context.Context, id uuid.UUID, in CommunityPost
 			id, title, body, link, in.Label); err != nil {
 			return err
 		}
+		if in.Images != nil {
+			if err := setImages(ctx, tx, uid, p.CommunityID, id, *in.Images); err != nil {
+				return err
+			}
+		}
 		out, err = s.post(ctx, tx, uid, id)
 		return err
 	})
@@ -712,6 +746,9 @@ func (s *Service) DeletePost(ctx context.Context, id uuid.UUID) error {
 		}
 		if !p.Mine {
 			return apperr.Forbidden()
+		}
+		if err := deletePostImages(ctx, tx, uid, id); err != nil {
+			return err
 		}
 		_, err = tx.Exec(ctx, `update community_posts set status = 'deleted', body = '', link_url = null where id = $1`, id)
 		return err

@@ -18,6 +18,10 @@ const messages = {
   'bills.filter.paused': 'Paused',
   'bills.filter.archived': 'Archived',
   'bills.filter.all': 'All bills',
+  'bills.filter.dueWithin': {
+    one: 'active bills due in the next {count} day or overdue',
+    other: 'active bills due in the next {count} days or overdue',
+  },
   'bills.group.dueNow': 'Due now',
   'bills.group.others': 'Other bills',
   'bills.group.all': 'All bills',

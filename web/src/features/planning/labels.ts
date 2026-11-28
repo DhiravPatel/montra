@@ -186,6 +186,21 @@ export const calendarKindLook: Readonly<
   subscription_renewal: { label: 'calendar.kind.subscription_renewal', icon: 'refresh' },
   trial_end: { label: 'calendar.kind.trial_end', icon: 'clock' },
   goal_target: { label: 'calendar.kind.goal_target', icon: 'target' },
+  think_twice_decision: { label: 'calendar.kind.think_twice_decision', icon: 'shopping-bag' },
+  iou_promise: { label: 'calendar.kind.iou_promise', icon: 'handshake' },
+  item_due_back: { label: 'calendar.kind.item_due_back', icon: 'handshake' },
+  gift_event: { label: 'calendar.kind.gift_event', icon: 'gift' },
+  warranty_end: { label: 'calendar.kind.warranty_end', icon: 'shield' },
+  return_window_end: { label: 'calendar.kind.return_window_end', icon: 'undo' },
+  service_due: { label: 'calendar.kind.service_due', icon: 'wrench' },
+  money_map_review: { label: 'calendar.kind.money_map_review', icon: 'shield' },
+  deposit_maturity: { label: 'calendar.kind.deposit_maturity', icon: 'landmark' },
+  emi_due: { label: 'calendar.kind.emi_due', icon: 'landmark' },
+  card_due: { label: 'calendar.kind.card_due', icon: 'credit-card' },
+  card_statement: { label: 'calendar.kind.card_statement', icon: 'credit-card' },
+  premium_due: { label: 'calendar.kind.premium_due', icon: 'shield' },
+  policy_ends: { label: 'calendar.kind.policy_ends', icon: 'shield' },
+  low_balance: { label: 'calendar.kind.low_balance', icon: 'alert-triangle' },
 };
 
 type CalendarStatus = CalendarItem['status'];
@@ -200,7 +215,20 @@ const calendarStatusLooks: Readonly<Record<CalendarStatus, StatusLook>> = {
   projected: { label: 'calendar.status.projected', icon: 'calendar', tone: 'neutral' },
   expected: { label: 'calendar.status.expected', icon: 'calendar', tone: 'neutral' },
   target: { label: 'calendar.status.target', icon: 'flag', tone: 'info' },
+  decision: { label: 'calendar.status.decision', icon: 'flag', tone: 'info' },
 };
+
+/**
+ * The line a calendar entry shows. A Lend & Borrow promise date names the
+ * other person only when the API sends their name (party_kind "named"); a
+ * deleted member or a member whose name you may not see is described in the
+ * interface language instead.
+ */
+export function calendarItemTitle(item: CalendarItem, t: Translate): string {
+  if (item.party_kind === 'deleted') return t('lendBorrow.person.deleted');
+  if (item.party_kind === 'montra_user') return t('lendBorrow.person.montraUser');
+  return item.title;
+}
 
 /** The look of a calendar status; null for a status newer than this client (shown as sent). */
 export function calendarStatusLook(status: string): StatusLook | null {

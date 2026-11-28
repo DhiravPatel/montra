@@ -191,7 +191,7 @@ function MergePicker({
   } else {
     results = (
       <>
-        <ul className="max-h-72 space-y-1 overflow-y-auto rounded-md border border-line p-2">
+        <ul className="max-h-72 space-y-1 overflow-y-auto rounded-lg border border-line p-2">
           {candidates.map((merchant) => (
             <li key={merchant.id}>
               <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-sm text-fg hover:bg-surface-muted">
@@ -241,7 +241,7 @@ function MergePicker({
         }}
       />
       <fieldset aria-describedby={selectError ? errorId : undefined} className="space-y-2">
-        <legend className="mb-1.5 text-sm font-medium text-fg">
+        <legend className="mb-1.5 text-sm font-semibold text-fg">
           {t('merchants.merge.legend')}
         </legend>
         {results}
@@ -312,7 +312,7 @@ function MergeReview({
           {error}
         </Alert>
       ) : null}
-      <div className="space-y-3 rounded-lg border border-line bg-surface-muted p-4 text-sm">
+      <div className="space-y-3 rounded-lg bg-surface-muted p-4 text-sm">
         <h3 className="font-semibold text-fg">
           {t('merchants.merge.confirmTitle', { count: chosen.length, name: target.name })}
         </h3>

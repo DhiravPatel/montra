@@ -2,6 +2,7 @@ package finance
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"time"
 
@@ -48,6 +49,7 @@ type AccountDTO struct {
 	LastReconciledAt      *time.Time      `json:"last_reconciled_at,omitempty"`
 	LastReconciledBalance *apitypes.Money `json:"last_reconciled_balance,omitempty"`
 	LastImportAt          *time.Time      `json:"last_import_at,omitempty"`
+	LastCountedAt         *time.Time      `json:"last_counted_at,omitempty" doc:"Cash accounts: when the cash was last counted (Cash Drawer); absent until the first count"`
 	GroupID               *uuid.UUID      `json:"group_id,omitempty"`
 	SharedWithGroup       bool            `json:"shared_with_group"`
 	Owned                 bool            `json:"owned" doc:"False for household accounts shared with you (read-only)"`
@@ -60,6 +62,7 @@ const accountSelect = `select a.id, a.name, a.account_type, a.is_liability, a.cu
 	a.masked_number, a.include_in_overview, a.credit_limit_minor, a.statement_day, a.payment_due_day, a.opening_date,
 	coalesce((select sum(l.amount_minor) from account_ledger_entries l where l.account_id = a.id), 0)::bigint,
 	a.balance_source, a.status, a.display_order, a.last_reconciled_at, a.last_reconciled_balance_minor, a.last_import_at,
+	(select max(cc.counted_at) from cash_counts cc where cc.account_id = a.id and cc.envelope_id is null),
 	a.group_id, a.shared_with_group, a.user_id, a.version, a.created_at, a.updated_at
 	from financial_accounts a`
 
@@ -71,7 +74,7 @@ func scanAccount(r pgx.Row, me uuid.UUID) (*AccountDTO, error) {
 	var owner uuid.UUID
 	if err := r.Scan(&a.ID, &a.Name, &a.AccountType, &a.IsLiability, &a.Currency, &a.InstitutionLabel, &a.Icon, &a.Color, &a.Notes,
 		&a.MaskedNumber, &a.IncludeInOverview, &limit, &a.StatementDay, &a.PaymentDueDay, &opening, &balance, &a.BalanceSource,
-		&a.Status, &a.DisplayOrder, &a.LastReconciledAt, &recBal, &a.LastImportAt, &a.GroupID, &a.SharedWithGroup, &owner,
+		&a.Status, &a.DisplayOrder, &a.LastReconciledAt, &recBal, &a.LastImportAt, &a.LastCountedAt, &a.GroupID, &a.SharedWithGroup, &owner,
 		&a.Version, &a.CreatedAt, &a.UpdatedAt); err != nil {
 		return nil, err
 	}
@@ -230,7 +233,7 @@ func (s *Service) CreateAccount(ctx context.Context, key string, in AccountInput
 					dir, amt = ledger.Outflow, -opening
 				}
 				desc := "Opening balance"
-				txID, err := insertSystemTransaction(ctx, tx, uid, id, ledger.TypeOpeningBalance, dir, amt, in.Currency, openDate, u, &desc, nil, "manual")
+				txID, err := insertSystemTransaction(ctx, tx, uid, id, ledger.TypeOpeningBalance, dir, amt, in.Currency, openDate, u, &desc, nil, nil, "manual")
 				if err != nil {
 					return AccountDTO{}, err
 				}
@@ -265,13 +268,13 @@ func todayIn(now time.Time, loc *time.Location) time.Time {
 // insertSystemTransaction writes a posted transaction (opening balance,
 // adjustment) and its ledger entry.
 func insertSystemTransaction(ctx context.Context, tx pgx.Tx, uid, accountID uuid.UUID, typ, dir string, amount int64, cur string,
-	date time.Time, u UserContext, desc, notes *string, source string) (uuid.UUID, error) {
+	date time.Time, u UserContext, desc, code, notes *string, source string) (uuid.UUID, error) {
 	id := uuid.New()
 	occurred := time.Date(date.Year(), date.Month(), date.Day(), 12, 0, 0, 0, u.Loc)
 	if _, err := tx.Exec(ctx, `insert into transactions (id, user_id, account_id, type, direction, status, amount_minor, currency,
-		occurred_at, local_date, timezone, posted_at, description, notes, source)
-		values ($1,$2,$3,$4,$5,'posted',$6,$7,$8,$9,$10,now(),$11,$12,$13)`, id, uid, accountID, typ, dir, amount, cur, occurred, date,
-		u.Timezone, desc, notes, source); err != nil {
+		occurred_at, local_date, timezone, posted_at, description, notes, source, description_code)
+		values ($1,$2,$3,$4,$5,'posted',$6,$7,$8,$9,$10,now(),$11,$12,$13,$14)`, id, uid, accountID, typ, dir, amount, cur, occurred, date,
+		u.Timezone, desc, notes, source, code); err != nil {
 		return uuid.Nil, err
 	}
 	if err := postLedger(ctx, tx, uid, id, accountID, 1, dir, amount, cur, date); err != nil {
@@ -371,7 +374,7 @@ func (s *Service) UpdateAccount(ctx context.Context, id uuid.UUID, p AccountPatc
 		if _, err := tx.Exec(ctx, `update financial_accounts set
 			name = coalesce($3, name), currency = $4,
 			institution_label = case when $5::text is null then institution_label else nullif($5, '') end,
-			icon = coalesce($6, icon), color = coalesce($7, color),
+			icon = case when $6::text is null then icon else nullif($6, '') end, color = coalesce($7, color),
 			notes = case when $8::text is null then notes else nullif($8, '') end,
 			masked_number = case when $9 then $10 else masked_number end,
 			include_in_overview = coalesce($11, include_in_overview),
@@ -382,7 +385,8 @@ func (s *Service) UpdateAccount(ctx context.Context, id uuid.UUID, p AccountPatc
 			group_id = case when $17 then $18 else group_id end,
 			shared_with_group = case when $17 then $18::uuid is not null else shared_with_group end,
 			version = version + 1
-			where id = $1 and user_id = $2`, id, uid, trimPtr(p.Name, 80), newCur, p.InstitutionLabel, p.Icon, p.Color, p.Notes,
+			where id = $1 and user_id = $2`, id, uid, trimPtr(p.Name, 80), newCur, trimKeep(p.InstitutionLabel, 80), trimKeep(p.Icon, 40), p.Color,
+			trimKeep(p.Notes, 1000),
 			setMasked, masked, p.IncludeInOverview, setLimit, limit, p.StatementDay, p.PaymentDueDay, p.DisplayOrder, setShare, groupID); err != nil {
 			return err
 		}
@@ -514,20 +518,7 @@ func (s *Service) AdjustBalance(ctx context.Context, id uuid.UUID, key string, i
 			if delta == 0 {
 				return AccountDTO{}, apperr.Rule("balance_already_matches", "The balance already matches; no adjustment is needed.", nil)
 			}
-			dir, amt := ledger.Inflow, delta
-			if delta < 0 {
-				dir, amt = ledger.Outflow, -delta
-			}
-			desc := "Balance adjustment"
-			reason := strings.TrimSpace(in.Reason)
-			if _, err := insertSystemTransaction(ctx, tx, uid, id, ledger.TypeAdjustment, dir, amt, cur, date, u, &desc, &reason, "correction"); err != nil {
-				return AccountDTO{}, err
-			}
-			if _, err := tx.Exec(ctx, `update financial_accounts set balance_source = 'manual', version = version + 1 where id = $1`, id); err != nil {
-				return AccountDTO{}, err
-			}
-			if err := audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "account", EntityID: &id, Action: "balance_adjusted",
-				Changes: map[string]any{"delta_minor": delta, "reason": reason}}); err != nil {
+			if _, err := postAdjustment(ctx, tx, uid, id, cur, delta, date, u, "Balance adjustment", "", strings.TrimSpace(in.Reason), nil); err != nil {
 				return AccountDTO{}, err
 			}
 			a, err := getAccount(ctx, tx, id, uid)
@@ -542,6 +533,77 @@ func (s *Service) AdjustBalance(ctx context.Context, id uuid.UUID, key string, i
 		return nil, false, database.MapError(err)
 	}
 	return &out, replayed, nil
+}
+
+// postAdjustment writes a balance adjustment of delta (signed) on date:
+// the adjustment transaction and its ledger entry, the account's balance
+// source and version, and the account audit event with the reason. It is
+// the one adjustment path for manual corrections and cash counts. A manual
+// correction stores desc and the person's reason as notes; with a code
+// (a cash count's unexplained difference) the transaction names itself by
+// that code and stores no English description or notes, and the reason is
+// kept in the audit event only.
+func postAdjustment(ctx context.Context, tx pgx.Tx, uid, id uuid.UUID, cur string, delta int64, date time.Time, u UserContext,
+	desc, code, reason string, extra map[string]any) (uuid.UUID, error) {
+	dir, amt := ledger.Inflow, delta
+	if delta < 0 {
+		dir, amt = ledger.Outflow, -delta
+	}
+	d, c, notes := &desc, (*string)(nil), &reason
+	if code != "" {
+		d, c, notes = nil, &code, nil
+	}
+	txID, err := insertSystemTransaction(ctx, tx, uid, id, ledger.TypeAdjustment, dir, amt, cur, date, u, d, c, notes, "correction")
+	if err != nil {
+		return uuid.Nil, err
+	}
+	if _, err := tx.Exec(ctx, `update financial_accounts set balance_source = 'manual', version = version + 1 where id = $1`, id); err != nil {
+		return uuid.Nil, err
+	}
+	changes := map[string]any{"delta_minor": delta, "reason": reason, "transaction_id": txID}
+	for k, v := range extra {
+		changes[k] = v
+	}
+	if err := audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "account", EntityID: &id, Action: "balance_adjusted",
+		Changes: changes}); err != nil {
+		return uuid.Nil, err
+	}
+	return txID, nil
+}
+
+// AdjustmentInTx records a balance adjustment of delta (signed minor units,
+// non-zero) on an active account the caller owns, dated date (YYYY-MM-DD in
+// the caller's calendar), inside an existing transaction: the same
+// adjustment transaction, ledger entry and audit trail as
+// POST /accounts/{id}/adjustments, except that it names itself by code
+// (description_code; no English description or notes is stored, so clients
+// show it in the person's language). reason is recorded in the audit event;
+// extra adds audit fields. Cash Drawer uses it for a count's unexplained
+// difference (code cash_count_unexplained).
+func (s *Service) AdjustmentInTx(ctx context.Context, tx pgx.Tx, uid, accountID uuid.UUID, delta int64, date, code, reason string,
+	extra map[string]any) (uuid.UUID, error) {
+	if code == "" {
+		return uuid.Nil, errors.New("finance: AdjustmentInTx needs a description code")
+	}
+	cur, status, _, err := lockOwnedAccount(ctx, tx, accountID, uid)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	if status != "active" {
+		return uuid.Nil, apperr.Rule("account_inactive", "Restore the account before adjusting its balance.", nil)
+	}
+	if delta == 0 {
+		return uuid.Nil, apperr.Rule("balance_already_matches", "The balance already matches; no adjustment is needed.", nil)
+	}
+	u, err := LoadUser(ctx, tx, uid)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	d, err := ParseDate("body.local_date", date, u.Loc)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	return postAdjustment(ctx, tx, uid, accountID, cur, delta, d, u, "", code, reason, extra)
 }
 
 // BalancePoint is a daily balance.

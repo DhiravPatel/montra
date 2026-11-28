@@ -22,7 +22,7 @@ export function Alert({ tone = 'info', title, children, live, className }: Alert
     <div
       role={role}
       className={cx(
-        'flex gap-3 rounded-lg border p-4 text-sm text-fg',
+        'flex gap-3 rounded-xl border p-4 text-sm text-fg',
         toneSurface[tone],
         className,
       )}

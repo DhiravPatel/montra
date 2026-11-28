@@ -126,6 +126,11 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Usual amount'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Open the transaction'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Open the transaction'), findsOneWidget);
 
       await tester.scrollUntilVisible(

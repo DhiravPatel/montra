@@ -283,6 +283,23 @@ class CommunitiesApi {
     decode: decodeEnvelopeEmpty,
   );
 
+  /// `GET /files/{fileId}`: an uploaded image's state, polled while the
+  /// server's malware scan runs (`processing` → `ready`, or `quarantined`).
+  Future<FileDto> uploadStatus(String fileId) => _client.send(
+    ApiEndpoints.getFile,
+    pathParameters: <String, String>{'fileId': fileId},
+    decode: (Map<String, Object?> json) => decodeEnvelopeFileDto(json).data,
+  );
+
+  /// `DELETE /files/{fileId}`: discards an image uploaded for a post that
+  /// was removed from the draft before posting (409 `media_in_use` once it
+  /// is on a post; such images are deleted with the post instead).
+  Future<void> deleteUpload(String fileId) => _client.send(
+    ApiEndpoints.deleteFile,
+    pathParameters: <String, String>{'fileId': fileId},
+    decode: decodeEnvelopeEmpty,
+  );
+
   /// `POST /posts/{id}/comments`: a comment, or a reply with
   /// `parent_comment_id`.
   Future<CommunityCommentDto> comment(

@@ -75,7 +75,8 @@ export default defineConfig(({ mode }) => {
       environment: 'jsdom',
       environmentOptions: { jsdom: { url: 'http://localhost:5173/' } },
       setupFiles: ['./src/tests/setup.ts'],
-      include: ['src/**/*.test.{ts,tsx}'],
+      // scripts/*.test.mjs: build tooling tests (e.g. the bundle secret scan, AUTHZ-011).
+      include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
       css: false,
       clearMocks: true,
       restoreMocks: true,

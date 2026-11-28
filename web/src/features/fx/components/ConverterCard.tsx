@@ -217,7 +217,7 @@ function ConversionResult({ converted }: { converted: Converted }) {
   const { result, date } = converted;
   return (
     <Alert tone="success" title={t('fx.convert.resultTitle')}>
-      <p className="text-xl font-semibold text-fg">
+      <p className="text-2xl font-bold tracking-tight text-fg">
         <MoneyText money={result.from} /> = <MoneyText money={result.to} />
       </p>
       <DisclosedRateText rate={result.rate} />

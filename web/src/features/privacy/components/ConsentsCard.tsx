@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useId, useState } from 'react';
+import { setAnalyticsOptIn } from '@/shared/analytics/instance';
 import { hasErrorCode } from '@/shared/api/errors';
 import { useCurrentUser } from '@/shared/auth/AuthContext';
 import { Button } from '@/shared/components/Button';
@@ -10,6 +11,7 @@ import { ErrorState, LoadingState, PermissionDenied } from '@/shared/components/
 import { TextLink } from '@/shared/components/TextLink';
 import { useToast } from '@/shared/components/toast/ToastContext';
 import { paths } from '@/shared/config/paths';
+import { preferencesQueryKey } from '@/shared/finance/keys';
 import { formatDateTime, parseTimestamp } from '@/shared/formatting/dates';
 import { describeError } from '@/shared/i18n/describeError';
 import { useI18n } from '@/shared/i18n/I18nContext';
@@ -34,7 +36,7 @@ const relatedLinks: Partial<Record<OptionalConsent['type'], { to: string; label:
     label: 'privacySettings.consent.push_notifications.link',
   },
   contacts_discovery: {
-    to: `${paths.friends}?tab=privacy`,
+    to: `${paths.friends}?tab=find`,
     label: 'privacySettings.consent.contacts_discovery.link',
   },
 };
@@ -94,16 +96,16 @@ function ConsentHistory() {
         <caption className="sr-only">{t('privacySettings.consents.historyTitle')}</caption>
         <thead>
           <tr className="border-b border-line text-start">
-            <th scope="col" className="py-2 pe-4 text-start font-medium text-fg-muted">
+            <th scope="col" className="py-3 pe-4 text-start font-medium text-fg-muted">
               {t('privacySettings.consents.historyConsent')}
             </th>
-            <th scope="col" className="py-2 pe-4 text-start font-medium text-fg-muted">
+            <th scope="col" className="py-3 pe-4 text-start font-medium text-fg-muted">
               {t('privacySettings.consents.historyGiven')}
             </th>
-            <th scope="col" className="py-2 pe-4 text-start font-medium text-fg-muted">
+            <th scope="col" className="py-3 pe-4 text-start font-medium text-fg-muted">
               {t('privacySettings.consents.historyWithdrawn')}
             </th>
-            <th scope="col" className="py-2 pe-4 text-start font-medium text-fg-muted">
+            <th scope="col" className="py-3 pe-4 text-start font-medium text-fg-muted">
               {t('privacySettings.consents.historyVersion')}
             </th>
           </tr>
@@ -111,16 +113,16 @@ function ConsentHistory() {
         <tbody>
           {rows.map((consent) => (
             <tr key={consent.id} className="border-b border-line last:border-b-0">
-              <th scope="row" className="py-2 pe-4 text-start font-normal text-fg">
+              <th scope="row" className="py-3 pe-4 text-start font-normal text-fg">
                 {t(consentTitle(consent.consent_type))}
               </th>
-              <td className="py-2 pe-4 text-fg">{when(consent.granted_at)}</td>
-              <td className="py-2 pe-4 text-fg">
+              <td className="py-3 pe-4 text-fg">{when(consent.granted_at)}</td>
+              <td className="py-3 pe-4 text-fg">
                 {consent.revoked_at
                   ? when(consent.revoked_at)
                   : t('privacySettings.consents.stillOn')}
               </td>
-              <td className="py-2 pe-4 font-mono text-fg-muted">{consent.version}</td>
+              <td className="py-3 pe-4 font-mono text-fg-muted">{consent.version}</td>
             </tr>
           ))}
         </tbody>
@@ -218,6 +220,8 @@ export function ConsentsCard() {
         if (!version) throw new UnknownConsentVersion();
         await privacyApi.grant({ consent_type: consent.type, version });
       } else {
+        // Withdrawing product analytics stops sending now, before the API answers.
+        if (consent.type === 'product_analytics') setAnalyticsOptIn(false);
         await privacyApi.revoke(consent.type);
       }
     },
@@ -226,7 +230,14 @@ export function ConsentsCard() {
       if (isVersionRefused(error))
         void queryClient.invalidateQueries({ queryKey: privacyKeys.legal() });
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: privacyKeys.consents() }),
+    onSettled: (_data, _error, { consent }) =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: privacyKeys.consents() }),
+        // analytics_opt_in mirrors the product_analytics consent (one setting).
+        consent.type === 'product_analytics'
+          ? queryClient.invalidateQueries({ queryKey: preferencesQueryKey })
+          : undefined,
+      ]),
   });
 
   const onChange = (consent: OptionalConsent, give: boolean) => {
@@ -296,7 +307,7 @@ export function ConsentsCard() {
             />
           ))}
         </ul>
-        <div className="space-y-3 border-t border-line pt-5">
+        <div className="space-y-3 rounded-lg bg-surface-muted p-4">
           <h3 className="font-semibold text-fg">{t('privacySettings.consents.requiredTitle')}</h3>
           <ul className="space-y-2 text-sm">
             {REQUIRED_CONSENTS.map((type) => {
@@ -331,7 +342,7 @@ export function ConsentsCard() {
       description={t('privacySettings.consents.description')}
     >
       {content}
-      <div className="mt-6 border-t border-line pt-4">
+      <div className="mt-4">
         <Button
           variant="ghost"
           size="sm"

@@ -2,6 +2,7 @@ import { SubNav } from '@/shared/components/SubNav';
 import {
   groupBalancesPath,
   groupExpensesPath,
+  groupKittiesPath,
   groupPath,
   groupRecurringPath,
   groupReportsPath,
@@ -22,6 +23,7 @@ export function GroupSubNav({ groupId }: { groupId: string }) {
         { to: groupPath(groupId), label: t('groupNav.overview'), icon: 'users', end: true },
         { to: groupExpensesPath(groupId), label: t('groupNav.expenses'), icon: 'receipt' },
         { to: groupBalancesPath(groupId), label: t('groupNav.balances'), icon: 'handshake' },
+        { to: groupKittiesPath(groupId), label: t('groupNav.kitty'), icon: 'wallet' },
         { to: groupRecurringPath(groupId), label: t('groupNav.recurring'), icon: 'repeat' },
         { to: groupReportsPath(groupId), label: t('groupNav.reports'), icon: 'bar-chart' },
         { to: groupSettingsPath(groupId), label: t('groupNav.settings'), icon: 'sliders' },

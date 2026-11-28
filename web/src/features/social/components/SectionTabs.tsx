@@ -1,7 +1,6 @@
 import { type KeyboardEvent, type ReactNode, type RefObject, useRef } from 'react';
 import { Icon, type IconName } from '@/shared/components/Icon';
 import { useI18n } from '@/shared/i18n/I18nContext';
-import { cx } from '@/shared/utils/cx';
 
 export interface SectionTab<T extends string> {
   id: T;
@@ -12,8 +11,9 @@ export interface SectionTab<T extends string> {
 }
 
 const tabClasses =
-  'inline-flex min-h-11 cursor-pointer items-center gap-2 border-b-4 px-1 text-sm whitespace-nowrap ' +
-  'hover:text-fg aria-selected:border-accent aria-selected:font-semibold aria-selected:text-fg';
+  'inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-transparent px-4 text-sm font-medium whitespace-nowrap text-fg-muted ' +
+  'transition-colors hover:bg-surface-muted hover:text-fg motion-reduce:transition-none ' +
+  'aria-selected:border-accent aria-selected:bg-accent-soft aria-selected:font-bold aria-selected:text-fg';
 
 const tabId = (prefix: string, id: string) => `${prefix}-tab-${id}`;
 const panelId = (prefix: string, id: string) => `${prefix}-panel-${id}`;
@@ -21,7 +21,7 @@ const panelId = (prefix: string, id: string) => `${prefix}-panel-${id}`;
 /**
  * Tabs within one page (WAI-ARIA tabs pattern): arrow keys move between
  * tabs and select them, Home and End jump to the ends, and the selected tab
- * is marked by a bar and bold text, not color alone.
+ * is marked by an outlined pill and bold text, not color alone.
  */
 export function SectionTabs<T extends string>({
   label,
@@ -56,8 +56,8 @@ export function SectionTabs<T extends string>({
   };
 
   return (
-    <div className="mb-6 overflow-x-auto border-b border-line">
-      <div role="tablist" aria-label={label} className="flex gap-6">
+    <div className="-mx-1 mb-6 overflow-x-auto px-1 py-1">
+      <div role="tablist" aria-label={label} className="flex gap-1.5">
         {tabs.map((tab, index) => {
           const active = tab.id === selected;
           return (
@@ -73,7 +73,7 @@ export function SectionTabs<T extends string>({
               aria-selected={active}
               aria-controls={panelId(idPrefix, tab.id)}
               tabIndex={active ? 0 : -1}
-              className={cx(tabClasses, active ? 'text-fg' : 'border-transparent text-fg-muted')}
+              className={tabClasses}
               onClick={() => {
                 onSelect(tab.id);
               }}
@@ -84,7 +84,7 @@ export function SectionTabs<T extends string>({
               <Icon name={tab.icon} className="size-4" />
               {tab.label}
               {tab.count && tab.count.value > 0 ? (
-                <span className="inline-flex min-w-6 items-center justify-center rounded-full border border-line-strong px-1.5 text-xs font-semibold text-fg">
+                <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold text-on-accent">
                   <span aria-hidden="true">{tab.count.value}</span>
                   <span className="sr-only">, {tab.count.spoken}</span>
                 </span>

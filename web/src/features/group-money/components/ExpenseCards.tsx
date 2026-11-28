@@ -191,9 +191,9 @@ export function CommentsCard({
           {expense.comments.map((item) => {
             const when = parseTimestamp(item.created_at);
             return (
-              <li key={item.id} className="space-y-1 py-3 first:pt-0">
+              <li key={item.id} className="space-y-1 py-3.5 first:pt-0">
                 <p className="text-sm">
-                  <span className="font-medium text-fg">
+                  <span className="font-semibold text-fg">
                     {people.name(item.author_id, t('groupMoney.people.former'))}
                   </span>
                   {when ? (
@@ -344,7 +344,7 @@ export function DisputesCard({
             const mine = people.isMe(dispute.raised_by);
             const when = parseTimestamp(dispute.created_at);
             return (
-              <li key={dispute.id} className="space-y-2 py-3 first:pt-0 last:pb-0">
+              <li key={dispute.id} className="space-y-2 py-3.5 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <DisputeStatusBadge status={dispute.status} />
                   <span className="text-sm text-fg-muted">

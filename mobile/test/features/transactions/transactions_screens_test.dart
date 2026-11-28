@@ -227,6 +227,40 @@ void main() {
       expect(find.widgetWithText(InputChip, 'Income'), findsOneWidget);
     });
 
+    testWidgets('the filter screen keeps and offers "not claimed yet"', (
+      WidgetTester tester,
+    ) async {
+      stubList(
+        (TransactionFilter f, String? _) => <TransactionDto>[transaction()],
+      );
+      final GoRouter router = await pump(
+        tester,
+        '/transactions?reimbursable=unclaimed',
+      );
+      expect(requested.last.reimbursable, 'unclaimed');
+
+      await tester.tap(find.byTooltip('Filters, 1 active'));
+      await tester.pumpAndSettle();
+      final Finder choice = find.text('Reimbursable, not claimed yet');
+      // The filter list itself (text fields further down are scrollables too).
+      await tester.scrollUntilVisible(
+        choice,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(choice, findsOneWidget);
+      await tester.tap(find.text('Show results'));
+      await tester.pumpAndSettle();
+
+      expect(locationOf(router), '/transactions?reimbursable=unclaimed');
+      expect(requested.last.reimbursable, 'unclaimed');
+    });
+
     testWidgets('selected transactions are deleted together after confirming', (
       WidgetTester tester,
     ) async {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
+import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
 
@@ -214,21 +215,48 @@ String budgetRoleLabel(AppLocalizations l10n, MemberDtoRole role) =>
       MemberDtoRole.unrecognized => l10n.budgetRoleViewer,
     };
 
-/// The headline of a budget alert.
-String budgetAlertTitle(AppLocalizations l10n, AlertDto alert) =>
-    switch (alert.kind) {
-      AlertDtoKind.threshold when alert.threshold == 100 =>
-        l10n.budgetAlertFullyUsed(alert.budgetName),
-      AlertDtoKind.threshold => l10n.budgetAlertThreshold(
-        alert.budgetName,
-        alert.threshold,
-      ),
-      AlertDtoKind.forecastOverspend => l10n.budgetAlertForecast(
-        alert.budgetName,
-      ),
-      AlertDtoKind.unusualSpend => l10n.budgetAlertUnusual(alert.budgetName),
-      AlertDtoKind.unrecognized => l10n.budgetAlertOther(alert.budgetName),
-    };
+/// The headline of a budget alert. A gift season's alert (`source`
+/// `gift_season`, its name in `budget_name`) reads "Gift season “Wedding
+/// season” at 80 % (INR)".
+String budgetAlertTitle(AppLocalizations l10n, AlertDto alert) {
+  if (alert.source == AlertDtoSource.giftSeason) {
+    final String? currency = alert.currency;
+    return currency == null
+        ? l10n.budgetAlertGiftSeasonAny(alert.budgetName, alert.threshold)
+        : l10n.budgetAlertGiftSeason(
+            alert.budgetName,
+            alert.threshold,
+            currency,
+          );
+  }
+  return switch (alert.kind) {
+    AlertDtoKind.threshold when alert.threshold == 100 =>
+      l10n.budgetAlertFullyUsed(alert.budgetName),
+    AlertDtoKind.threshold => l10n.budgetAlertThreshold(
+      alert.budgetName,
+      alert.threshold,
+    ),
+    AlertDtoKind.forecastOverspend => l10n.budgetAlertForecast(
+      alert.budgetName,
+    ),
+    AlertDtoKind.unusualSpend => l10n.budgetAlertUnusual(alert.budgetName),
+    AlertDtoKind.unrecognized => l10n.budgetAlertOther(alert.budgetName),
+  };
+}
+
+/// Where a budget alert opens: its budget, or the gift season it is about
+/// (`/gifts/seasons/{id}`); the list of alerts when it names neither.
+String budgetAlertRoute(AlertDto alert) {
+  final String? season = alert.giftSeasonId;
+  final String? budget = alert.budgetId;
+  if (alert.source == AlertDtoSource.giftSeason && season != null) {
+    return AppRoutes.giftSeason(season);
+  }
+  if (budget != null) {
+    return AppRoutes.budgetDetail(budget);
+  }
+  return season != null ? AppRoutes.giftSeason(season) : AppRoutes.budgetAlerts;
+}
 
 /// Plain-language notes on how [progress] of [budget] was calculated, in
 /// the user's language: the server's `explanation_items` (codes with

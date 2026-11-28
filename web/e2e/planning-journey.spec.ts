@@ -157,8 +157,15 @@ test('plan ahead: budget, bill, calendar, goal, subscription and categories', as
   }).toPass({ timeout: 60_000 });
   await expect(alerts.getByText(/^\d+ of \d+ active alerts?$/)).toBeVisible();
   const message = (await alert.first().textContent()) ?? '';
+  // Wait for the server's answer, not the brief "Alert dismissed" toast (it can
+  // be gone before a slow phone run looks for it), then check the card.
+  const dismissed = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'PATCH' &&
+      /\/api\/v1\/budget-alerts\/[0-9a-f-]{36}$/.test(new URL(response.url()).pathname),
+  );
   await alerts.getByRole('button', { name: `Dismiss: ${message}` }).click();
-  await expect(page.getByText('Alert dismissed')).toBeVisible();
+  expect((await dismissed).ok()).toBe(true);
   await expect(alerts.getByRole('link', { name: message, exact: true })).toHaveCount(0);
 
   // The subscription renews within 30 days, with its price, linking to it.

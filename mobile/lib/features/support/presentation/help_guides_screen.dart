@@ -73,7 +73,9 @@ class ServiceStatusLink extends ConsumerWidget {
     }
     final AppLocalizations l10n = context.l10n;
     return ListTile(
-      leading: const Icon(Icons.monitor_heart_outlined),
+      leading: const CircleAvatar(
+        child: Icon(Icons.monitor_heart_outlined, size: 20),
+      ),
       title: Text(l10n.helpGuidesStatus),
       subtitle: Text(l10n.helpGuidesStatusHelp),
       trailing: const Icon(Icons.open_in_new),
@@ -201,7 +203,9 @@ class _HelpGuidesScreenState extends State<HelpGuidesScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 ListTile(
-                  leading: const Icon(Icons.support_agent_outlined),
+                  leading: const CircleAvatar(
+                    child: Icon(Icons.support_agent_outlined, size: 20),
+                  ),
                   title: Text(l10n.helpGuidesContact),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push(AppRoutes.newSupportRequest),

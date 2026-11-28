@@ -44,11 +44,11 @@ export function GoalsWidget({ title, planning }: PlanningWidgetProps) {
       {(data) => (
         <ul className="divide-y divide-line">
           {data.goals.map((goal) => (
-            <li key={goal.id} className="space-y-2 py-3 first:pt-0">
+            <li key={goal.id} className="space-y-2.5 py-4 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <Link
                   to={goalPath(goal.id)}
-                  className="font-medium break-words text-fg underline-offset-4 hover:underline"
+                  className="font-semibold break-words text-fg underline-offset-4 hover:underline"
                 >
                   {goal.name}
                 </Link>

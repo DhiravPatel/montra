@@ -17,17 +17,26 @@ func describe(op huma.Operation, description string) huma.Operation {
 	return op
 }
 
+// candidatesOutput is the candidates envelope plus where it came from.
+type candidatesOutput struct {
+	Source string `header:"Candidates-Source" enum:"stored,live,mixed" doc:"stored: the job's stored candidates (computed from the current records); live: computed on request; mixed: kinds answered differently"`
+	Body   httpx.Envelope[[]ReconCandidate]
+}
+
 // Routes mounts reconciliation endpoints.
 func (s *Service) Routes(api huma.API) {
 	const tag = "Reconciliation"
 	write := func(op huma.Operation) huma.Operation { return httpx.Rate(op, ratelimit.Write.Name) }
-	httpx.Protected(api, httpx.Op("reconciliation-candidates", http.MethodGet, "/reconciliation/candidates",
+	httpx.Protected(api, describe(httpx.Op("reconciliation-candidates", http.MethodGet, "/reconciliation/candidates",
 		"Suggested matches with confidence and reasons (confirm each)", tag),
+		"Served from the candidates the reconciliation.candidates job stored when they were computed from the account's current "+
+			"statement lines and transactions (same values, same order); computed on request otherwise. The Candidates-Source "+
+			"header says which: stored, live, or mixed (kinds answered differently)."),
 		func(ctx context.Context, in *struct {
 			AccountID uuid.UUID `query:"account_id" required:"true"`
 			Kind      string    `query:"kind" enum:"statement_to_ledger,pending_to_posted,manual_to_imported,"`
 			BatchID   string    `query:"batch_id" format:"uuid"`
-		}) (*httpx.Response[[]ReconCandidate], error) {
+		}) (*candidatesOutput, error) {
 			var batch *uuid.UUID
 			if in.BatchID != "" {
 				id, err := uuid.Parse(in.BatchID)
@@ -36,11 +45,11 @@ func (s *Service) Routes(api huma.API) {
 				}
 				batch = &id
 			}
-			l, err := s.Candidates(ctx, in.AccountID, in.Kind, batch)
+			l, source, err := s.Candidates(ctx, in.AccountID, in.Kind, batch)
 			if err != nil {
 				return nil, err
 			}
-			return httpx.OK(ctx, l), nil
+			return &candidatesOutput{Source: source, Body: httpx.OK(ctx, l).Body}, nil
 		})
 	httpx.Protected(api, httpx.Created(write(describe(httpx.Op("reconciliation-match-create", http.MethodPost, "/reconciliation/matches",
 		"Confirm a match (pending and manual duplicates are voided; undo restores them)", tag),

@@ -13,6 +13,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"montra/backend/internal/apitypes"
+	"montra/backend/internal/domain/forecast"
 	"montra/backend/internal/domain/money"
 	"montra/backend/internal/finance"
 	"montra/backend/internal/notifications"
@@ -236,22 +237,6 @@ type GoalForecast struct {
 // forecastAssumptionCodes are the codes of the forecast assumptions, in order.
 var forecastAssumptionCodes = []string{"exact_amounts_no_growth", "recent_pace_window", "planned_not_counted"}
 
-func ceilDiv(a, b int64) int64 {
-	if b <= 0 {
-		return 0
-	}
-	return (a + b - 1) / b
-}
-
-// monthsBetween counts whole calendar months from a to b (at least 1).
-func monthsBetween(a, b time.Time) int64 {
-	m := int64((b.Year()-a.Year())*12 + int(b.Month()) - int(a.Month()))
-	if b.Day() < a.Day() {
-		m--
-	}
-	return max(m, 1)
-}
-
 // GetForecast computes the forecast for a goal.
 func (s *Service) GetForecast(ctx context.Context, goalID uuid.UUID) (*GoalForecast, error) {
 	uid, err := identity.UserID(ctx)
@@ -268,71 +253,63 @@ func (s *Service) GetForecast(ctx context.Context, goalID uuid.UUID) (*GoalForec
 		if err != nil {
 			return err
 		}
-		today := localToday(s.now(), u.Loc)
-		out = GoalForecast{Saved: g.Progress.Saved, Remaining: g.Progress.Remaining, Target: g.Target, TargetDate: g.TargetDate,
-			Achieved: g.remainingMinor == 0, Assumptions: []string{
-				"Amounts are exact in " + g.cur + "; no interest, returns or inflation are assumed.",
-				"Recent pace is the net of recorded and verified contributions in the last 90 days divided by 3.",
-				"Planned contributions are intentions, not money movements, and are not counted as saved.",
-			}, AssumptionCodes: append([]string{}, forecastAssumptionCodes...),
-			AssumptionParams: map[string]string{"currency": g.cur, "window_days": "90", "months": "3"}}
-		var net int64
-		if err := tx.QueryRow(ctx, `select coalesce(sum(case when kind = 'contribution' then amount_minor else -amount_minor end), 0)::bigint
-			from goal_contributions where goal_id = $1 and voided_at is null and status in ('recorded','verified') and contributed_on > $2::date - 90`,
-			goalID, today).Scan(&net); err != nil {
-			return err
-		}
-		pace, err := money.MulRatio(net, 1, 3)
-		if err != nil {
-			return err
-		}
-		out.RecentMonthlyPace = apitypes.M(pace, g.cur)
-		if out.Achieved {
-			return nil
-		}
-		rem := g.remainingMinor
-		var projected, planned *time.Time
-		if pace > 0 {
-			d := today.AddDate(0, int(ceilDiv(rem, pace)), 0)
-			projected = &d
-			ds := finance.LocalDateString(d)
-			out.ProjectedCompletion = &ds
-		}
-		if g.planned != nil && *g.planned > 0 && g.ContributionSchedule != "none" {
-			periods := int(ceilDiv(rem, *g.planned))
-			var d time.Time
-			switch g.ContributionSchedule {
-			case "weekly":
-				d = today.AddDate(0, 0, 7*periods)
-			case "biweekly":
-				d = today.AddDate(0, 0, 14*periods)
-			default:
-				d = today.AddDate(0, periods, 0)
-			}
-			planned = &d
-			ds := finance.LocalDateString(d)
-			out.PlannedCompletion = &ds
-		}
-		if g.targetDate != nil {
-			days := int(g.targetDate.Sub(today).Hours() / 24)
-			out.DaysLeft = &days
-			months := monthsBetween(today, *g.targetDate)
-			weeks := max(ceilDiv(int64(max(days, 0)), 7), 1)
-			pm, pw := apitypes.M(ceilDiv(rem, months), g.cur), apitypes.M(ceilDiv(rem, weeks), g.cur)
-			out.RequiredPerMonth, out.RequiredPerWeek = &pm, &pw
-			best := projected
-			if planned != nil && (best == nil || planned.Before(*best)) {
-				best = planned
-			}
-			onTrack := best != nil && !best.After(*g.targetDate)
-			out.OnTrack = &onTrack
-		}
-		return nil
+		out, err = s.forecastInTx(ctx, tx, g, localToday(s.now(), u.Loc))
+		return err
 	})
 	if err != nil {
 		return nil, database.MapError(err)
 	}
 	return &out, nil
+}
+
+// forecastInTx computes a loaded goal's forecast as of today (the viewer's
+// local date) inside tx.
+func (s *Service) forecastInTx(ctx context.Context, tx pgx.Tx, g *goalRow, today time.Time) (GoalForecast, error) {
+	goalID := g.ID
+	out := GoalForecast{Saved: g.Progress.Saved, Remaining: g.Progress.Remaining, Target: g.Target, TargetDate: g.TargetDate,
+		Achieved: g.remainingMinor == 0, Assumptions: []string{
+			"Amounts are exact in " + g.cur + "; no interest, returns or inflation are assumed.",
+			"Recent pace is the net of recorded and verified contributions in the last 90 days divided by 3.",
+			"Planned contributions are intentions, not money movements, and are not counted as saved.",
+		}, AssumptionCodes: append([]string{}, forecastAssumptionCodes...),
+		AssumptionParams: map[string]string{"currency": g.cur, "window_days": "90", "months": "3"}}
+	var net int64
+	if err := tx.QueryRow(ctx, `select coalesce(sum(case when kind = 'contribution' then amount_minor else -amount_minor end), 0)::bigint
+		from goal_contributions where goal_id = $1 and voided_at is null and status in ('recorded','verified') and contributed_on > $2::date - 90`,
+		goalID, today).Scan(&net); err != nil {
+		return out, err
+	}
+	pace, err := forecast.Average(net, 3)
+	if err != nil {
+		return out, err
+	}
+	out.RecentMonthlyPace = apitypes.M(pace, g.cur)
+	if out.Achieved {
+		return out, nil
+	}
+	var planned int64
+	if g.planned != nil {
+		planned = *g.planned
+	}
+	fc, err := forecast.Goal(forecast.GoalInput{Today: today, RemainingMinor: g.remainingMinor, MonthlyPaceMinor: pace,
+		PlannedPerPeriod: planned, Schedule: g.ContributionSchedule, TargetDate: g.targetDate})
+	if err != nil {
+		return out, err
+	}
+	if fc.ProjectedCompletion != nil {
+		ds := finance.LocalDateString(*fc.ProjectedCompletion)
+		out.ProjectedCompletion = &ds
+	}
+	if fc.PlannedCompletion != nil {
+		ds := finance.LocalDateString(*fc.PlannedCompletion)
+		out.PlannedCompletion = &ds
+	}
+	out.DaysLeft, out.OnTrack = fc.DaysLeft, fc.OnTrack
+	if fc.RequiredPerMonth != nil {
+		pm, pw := apitypes.M(*fc.RequiredPerMonth, g.cur), apitypes.M(*fc.RequiredPerWeek, g.cur)
+		out.RequiredPerMonth, out.RequiredPerWeek = &pm, &pw
+	}
+	return out, nil
 }
 
 // csvCell neutralizes spreadsheet formula injection.

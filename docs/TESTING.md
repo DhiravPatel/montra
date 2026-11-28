@@ -135,7 +135,12 @@ creates throwaway users named `e2e.<timestamp>.<tag>@example.com` and only
 touches their data. The API must run with `APP_ENV=development`,
 `AUTH_DEV_AUTO_VERIFY_EMAIL=true` (sign-in right after sign-up) and,
 for the web suite, `AUTH_DEV_RATE_PER_MINUTE=600` (journeys sign in many
-users).
+users) and `TEST_HOOKS_ENABLED=true`. The test hooks replace database
+writes in journeys: `POST /test-hooks/think-twice/items/{id}/end-wait` ends
+one of the caller's Think Twice waits now (a wait lasts at least an hour).
+They are mounted only with that flag, the API refuses the flag unless
+`APP_ENV` is development or test, and they are left out of the contract.
+Journeys never write to the database directly.
 
 ### Throwaway stack (`scripts/ci/e2e-stack.sh`)
 

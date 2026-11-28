@@ -193,7 +193,8 @@ func TestFCMTokenExchangeAndSend(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := f.Send(context.Background(), "device-token-123", "Budget alert", "Open Montra", map[string]string{"url": "/budgets"}, true); err != nil {
+	if err := f.Send(context.Background(), FCMMessage{Token: "device-token-123", Title: "Budget alert", Body: "Open Montra", High: true,
+		CollapseKey: "montra.budget", Data: map[string]string{"notification_id": "n-1", "deep_link": "/budgets"}}); err != nil {
 		t.Fatal(err)
 	}
 	seg := strings.Split(assertion, ".")
@@ -201,15 +202,17 @@ func TestFCMTokenExchangeAndSend(t *testing.T) {
 	var claims map[string]any
 	_ = json.Unmarshal(cb, &claims)
 	if claims["iss"] != "push@proj-1.iam.gserviceaccount.com" || claims["aud"] != srv.URL+"/token" || !strings.Contains(sent, `"token":"device-token-123"`) ||
-		!strings.Contains(sent, `"priority":"HIGH"`) {
+		!strings.Contains(sent, `"priority":"HIGH"`) || !strings.Contains(sent, `"collapse_key":"montra.budget"`) ||
+		!strings.Contains(sent, `"apns-collapse-id":"montra.budget"`) || !strings.Contains(sent, `"channel_id":"`+AndroidChannelID+`"`) ||
+		!strings.Contains(sent, `"deep_link":"/budgets"`) {
 		t.Fatalf("claims=%v sent=%s", claims, sent)
 	}
 	status = http.StatusNotFound
-	if err := f.Send(context.Background(), "gone", "t", "b", nil, false); !errors.Is(err, ErrEndpointGone) {
+	if err := f.Send(context.Background(), FCMMessage{Token: "gone", Title: "t", Body: "b"}); !errors.Is(err, ErrEndpointGone) {
 		t.Fatalf("unregistered: %v", err)
 	}
 	status = http.StatusInternalServerError
-	if err := f.Send(context.Background(), "x", "t", "b", nil, false); !errors.Is(err, ErrPushRetry) {
+	if err := f.Send(context.Background(), FCMMessage{Token: "x", Title: "t", Body: "b"}); !errors.Is(err, ErrPushRetry) {
 		t.Fatalf("500: %v", err)
 	}
 }

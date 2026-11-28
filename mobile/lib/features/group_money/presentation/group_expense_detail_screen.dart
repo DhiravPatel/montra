@@ -20,7 +20,9 @@ import 'package:montra_mobile/features/group_money/application/group_money_provi
 import 'package:montra_mobile/features/group_money/data/group_money_api.dart';
 import 'package:montra_mobile/features/group_money/domain/group_money_display.dart';
 import 'package:montra_mobile/features/group_money/presentation/group_money_widgets.dart';
+import 'package:montra_mobile/features/kitty/presentation/kitty_expense_payer.dart';
 import 'package:montra_mobile/features/receipts/presentation/file_actions.dart';
+import 'package:montra_mobile/features/splitwise_import/presentation/splitwise_import_chip.dart';
 
 /// One shared expense: amount (and the original currency with the rate
 /// the server used), who paid, each person's share as the server computed
@@ -296,7 +298,15 @@ class _GroupExpenseDetailScreenState
         const SizedBox(height: Insets.xs),
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: StatusLabel(text: statusText, tone: tone),
+          child: Wrap(
+            spacing: Insets.sm,
+            runSpacing: Insets.xs,
+            children: <Widget>[
+              StatusLabel(text: statusText, tone: tone),
+              if (e.importValue case final ImportMark mark)
+                ImportedRecordLabels(mark: mark),
+            ],
+          ),
         ),
         if (deleted) ...<Widget>[
           const SizedBox(height: Insets.sm),
@@ -383,6 +393,8 @@ class _GroupExpenseDetailScreenState
         SectionCard(
           title: l10n.gxPaidBySection,
           children: <Widget>[
+            if (e.paidByKitty case final KittyPayerDto kitty)
+              KittyPaidByRows(payer: kitty),
             for (final ExpensePayerDto p in e.payers)
               DetailRow(
                 label: people.name(l10n, p.userId),
@@ -473,7 +485,12 @@ class _GroupExpenseDetailScreenState
                   horizontal: Insets.md,
                   vertical: Insets.xs,
                 ),
-                child: Text(l10n.gxNoDisputes),
+                child: Text(
+                  l10n.gxNoDisputes,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ),
             for (final GroupDisputeDto d in e.disputes)
               _DisputeTile(
@@ -504,7 +521,12 @@ class _GroupExpenseDetailScreenState
                   horizontal: Insets.md,
                   vertical: Insets.xs,
                 ),
-                child: Text(l10n.gxNoComments),
+                child: Text(
+                  l10n.gxNoComments,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ),
             for (final GroupCommentDto c in e.comments)
               ListTile(

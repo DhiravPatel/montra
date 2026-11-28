@@ -46,7 +46,7 @@ export function CheckboxGroup({
           'grid gap-x-4 gap-y-1',
           columns === 2 && 'sm:grid-cols-2',
           columns === 3 && 'sm:grid-cols-3',
-          scroll && 'max-h-64 overflow-y-auto rounded-md border border-line p-3',
+          scroll && 'max-h-64 overflow-y-auto rounded-lg bg-surface-muted p-3',
         )}
       >
         {choices.map((choice) => (

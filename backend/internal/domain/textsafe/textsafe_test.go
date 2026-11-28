@@ -114,3 +114,52 @@ func FuzzClean(f *testing.F) {
 		}
 	})
 }
+
+// Synthetic numbers with valid Verhoeff check digits (not real people).
+func TestAadhaar(t *testing.T) {
+	for _, s := range []string{"234567890124", "2345 6789 0124", "2345-6789-0124", "my aadhaar is 4987 6543 2102.", "UID:712345678908",
+		"(9876 5432 1096)"} {
+		if !Aadhaar(s) || !IdentityNumber(s) {
+			t.Errorf("Aadhaar(%q) = false, want true", s)
+		}
+	}
+	for _, s := range []string{
+		"234567890123",         // wrong check digit
+		"1234 5678 9012",       // starts with 1: never issued
+		"0345 6789 0124",       // starts with 0
+		"23456789012",          // 11 digits
+		"2345678901245",        // 13 digits: part of a longer number
+		"12345678901240",       // embedded in a longer run
+		"2345 678 90124",       // not grouped 4-4-4
+		"call +91 98765 43210", // a phone number with a country code
+		"Policy renews 2026-11-17", "Locker 214, branch MG Road", "",
+	} {
+		if Aadhaar(s) {
+			t.Errorf("Aadhaar(%q) = true, want false", s)
+		}
+	}
+	if !Verhoeff("2363") || Verhoeff("2364") || Verhoeff("") || Verhoeff("12a") {
+		t.Error("Verhoeff check digit")
+	}
+}
+
+func TestPAN(t *testing.T) {
+	for _, s := range []string{"ABCPE1234F", "abcpe1234f", "PAN: AAACB1234Z", "my pan is bnzpm2501f ok"} {
+		if !PAN(s) || !IdentityNumber(s) {
+			t.Errorf("PAN(%q) = false, want true", s)
+		}
+	}
+	for _, s := range []string{
+		"ABCDE1234F",  // 4th letter is not a holder type (D)
+		"ABCP1234F",   // too short
+		"ABCPE12345",  // ends with a digit
+		"ABCPE1234FG", // part of a longer word
+		"XABCPE1234F", // part of a longer word
+		"HDFC0001234", // an IFSC code
+		"Model KD55X80K", "Room 12B", "Folio label MF01", "",
+	} {
+		if PAN(s) {
+			t.Errorf("PAN(%q) = true, want false", s)
+		}
+	}
+}

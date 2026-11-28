@@ -17,10 +17,12 @@ import type { MessageKey, Translate } from '@/shared/i18n/types';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useT } from '@/shared/i18n/I18nContext';
 import { cx } from '@/shared/utils/cx';
+import { FavouritesRow } from '@/features/quick-add/components/FavouritesRow';
 import { useDashboardPlanning, useDashboardSummary, useWidgetLayout } from '../api';
 import type { PlanningWidgetProps } from '../components/PlanningWidgetCard';
 import { DashboardFilters } from '../components/DashboardFilters';
 import { WidgetSettingsDialog } from '../components/WidgetSettingsDialog';
+import { YearInReviewCard } from '../components/YearInReviewCard';
 import {
   customRangeComplete,
   type DashboardFilters as Filters,
@@ -33,13 +35,18 @@ import {
   DEFAULT_WIDGET_ORDER,
   isKnownWidget,
   isPlanningWidget,
+  isStandaloneWidget,
   type PlanningWidgetKey,
+  type StandaloneWidgetKey,
   type SummaryWidgetKey,
   widgetLabels,
 } from '../registry';
 import { AlertsWidget } from '../widgets/AlertsWidget';
 import { BalancesWidget } from '../widgets/BalancesWidget';
 import { BudgetsWidget } from '../widgets/BudgetsWidget';
+import { CardsWidget } from '../widgets/CardsWidget';
+import { CashDrawerWidget } from '../widgets/CashDrawerWidget';
+import { ClaimsWidget } from '../widgets/ClaimsWidget';
 import { CashFlowTrendWidget } from '../widgets/CashFlowTrendWidget';
 import { CashFlowWidget } from '../widgets/CashFlowWidget';
 import { CategoryBreakdownWidget } from '../widgets/CategoryBreakdownWidget';
@@ -47,9 +54,21 @@ import { DataCoverageWidget } from '../widgets/DataCoverageWidget';
 import { GoalsWidget } from '../widgets/GoalsWidget';
 import { GroupBalancesWidget } from '../widgets/GroupBalancesWidget';
 import { IncomeVsExpenseWidget } from '../widgets/IncomeVsExpenseWidget';
+import { HealthCheckWidget } from '../widgets/HealthCheckWidget';
+import { WeeklyReviewWidget } from '../widgets/WeeklyReviewWidget';
+import { InsuranceWidget } from '../widgets/InsuranceWidget';
+import { KittyWidget } from '../widgets/KittyWidget';
+import { GiftEventsWidget } from '../widgets/GiftEventsWidget';
+import { LendBorrowWidget } from '../widgets/LendBorrowWidget';
+import { LoansWidget } from '../widgets/LoansWidget';
+import { NetWorthWidget } from '../widgets/NetWorthWidget';
+import { OwnershipWidget } from '../widgets/OwnershipWidget';
 import { RecentTransactionsWidget } from '../widgets/RecentTransactionsWidget';
 import { RecurringWidget } from '../widgets/RecurringWidget';
 import { RenewalsWidget } from '../widgets/RenewalsWidget';
+import { SafeToSpendWidget } from '../widgets/SafeToSpendWidget';
+import { TaxSaverWidget } from '../widgets/TaxSaverWidget';
+import { ThinkTwiceWidget } from '../widgets/ThinkTwiceWidget';
 import { TopMerchantsWidget } from '../widgets/TopMerchantsWidget';
 import type { WidgetProps } from '../widgets/types';
 import { UpcomingWidget } from '../widgets/UpcomingWidget';
@@ -77,6 +96,28 @@ const planningComponents: Readonly<
   recurring: RecurringWidget,
   goals: GoalsWidget,
   group_balances: GroupBalancesWidget,
+};
+
+/** Widgets that load their own data (not tied to the period or the planning request). */
+const standaloneComponents: Readonly<
+  // A widget may draw nothing (tax_saver outside January–March unless pinned).
+  Record<StandaloneWidgetKey, (props: { title: string }) => JSX.Element | null>
+> = {
+  think_twice: ThinkTwiceWidget,
+  cash_drawer: CashDrawerWidget,
+  lend_borrow: LendBorrowWidget,
+  gift_events: GiftEventsWidget,
+  ownership: OwnershipWidget,
+  kitty: KittyWidget,
+  claims: ClaimsWidget,
+  loans: LoansWidget,
+  net_worth: NetWorthWidget,
+  cards: CardsWidget,
+  tax_saver: TaxSaverWidget,
+  insurance: InsuranceWidget,
+  safe_to_spend: SafeToSpendWidget,
+  health_check: HealthCheckWidget,
+  weekly_review: WeeklyReviewWidget,
 };
 
 const fallbackLayout: Widget[] = DEFAULT_WIDGET_ORDER.map((key, position) => ({
@@ -223,6 +264,10 @@ export function DashboardPage() {
         {widgets.map((widget) => {
           if (!isKnownWidget(widget.key)) return null;
           const title = t(widgetLabels[widget.key].title);
+          if (isStandaloneWidget(widget.key)) {
+            const Standalone = standaloneComponents[widget.key];
+            return <Standalone key={widget.key} title={title} />;
+          }
           if (isPlanningWidget(widget.key)) {
             const Planning = planningComponents[widget.key];
             return <Planning key={widget.key} title={title} planning={planning} />;
@@ -269,6 +314,7 @@ export function DashboardPage() {
           </>
         }
       />
+      <FavouritesRow />
       {!user.onboarding_completed ? (
         <Alert tone="info" className="mb-6" title={t('dashboard.setup.title')}>
           <p>{t('dashboard.setup.body')}</p>
@@ -291,6 +337,7 @@ export function DashboardPage() {
           </div>
         </Card>
       ) : null}
+      <YearInReviewCard />
       <DashboardFilters
         value={filters}
         onChange={setFilters}

@@ -85,7 +85,7 @@ function ActionItem({
   return (
     <li className="space-y-2 py-4 first:pt-0 last:pb-0">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="font-medium text-fg">
+        <h3 className="font-semibold text-fg">
           {t('moderation.staff.visit.item', {
             action: t(staffActionLabel(action.action, action.target_type)),
             target: t(targetLabel(action.target_type)),
@@ -115,7 +115,7 @@ function ActionItem({
       </p>
       {action.reason ? (
         <p className="text-sm text-fg">
-          <span className="font-medium">{t('moderation.staff.act.reason')}:</span>{' '}
+          <span className="font-semibold">{t('moderation.staff.act.reason')}:</span>{' '}
           <span className="break-words whitespace-pre-line">{action.reason}</span>
         </p>
       ) : null}

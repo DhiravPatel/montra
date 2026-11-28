@@ -68,7 +68,9 @@ export function MerchantSpendingCard({ spending }: { spending: readonly Merchant
             return (
               <section key={currency} aria-label={label} className="space-y-3">
                 {groups.length > 1 ? (
-                  <h3 className="text-sm font-semibold text-fg">{currency}</h3>
+                  <h3 className="text-xs font-bold tracking-[0.08em] text-fg-muted uppercase">
+                    {currency}
+                  </h3>
                 ) : null}
                 {chartable ? (
                   <ChartFrame

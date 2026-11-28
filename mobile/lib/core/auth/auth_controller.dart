@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:montra_mobile/core/analytics/product_analytics.dart';
 import 'package:montra_mobile/core/api/api_client.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
@@ -7,6 +8,7 @@ import 'package:montra_mobile/core/auth/auth_api.dart';
 import 'package:montra_mobile/core/auth/auth_state.dart';
 import 'package:montra_mobile/core/auth/credential_store.dart';
 import 'package:montra_mobile/core/auth/session_tokens.dart';
+import 'package:montra_mobile/core/auth/sign_out_hooks.dart';
 import 'package:montra_mobile/core/config/app_config.dart';
 import 'package:montra_mobile/core/storage/secure_store.dart';
 
@@ -40,6 +42,9 @@ final Provider<Dio> apiDioProvider = Provider<Dio>((Ref ref) {
   final Dio dio = createApiDio(
     ref.watch(appConfigProvider),
     tokens: ref.watch(sessionTokenManagerProvider),
+    // Read lazily: the analytics module sends through this client.
+    onFeatureUsed: (AnalyticsEventInputFeature feature) =>
+        ref.read(productAnalyticsProvider).featureUsed(feature),
   );
   ref.onDispose(dio.close);
   return dio;
@@ -54,6 +59,17 @@ final Provider<ApiClient> apiClientProvider = Provider<ApiClient>(
 final Provider<AuthApi> authApiProvider = Provider<AuthApi>(
   (Ref ref) => AuthApi(ref.watch(apiClientProvider)),
 );
+
+/// Optional sign-in methods the API offers (`GET /auth/providers`). A
+/// failure counts as "off": the Google button is simply not shown.
+final FutureProvider<ProvidersDto> authProvidersProvider =
+    FutureProvider<ProvidersDto>((Ref ref) async {
+      try {
+        return await ref.watch(authApiProvider).providers();
+      } on Object {
+        return const ProvidersDto(google: false, passkeys: true);
+      }
+    });
 
 /// The session state machine.
 final NotifierProvider<AuthController, AuthState> authControllerProvider =
@@ -151,12 +167,54 @@ class AuthController extends Notifier<AuthState> {
     await _completeSignIn(result);
   }
 
+  /// Finishes a Google flow with the [code] and [state] from the callback
+  /// link. Throws [ApiException] on failure.
+  Future<GoogleOutcome> finishGoogle({
+    required String code,
+    required String state,
+  }) async {
+    final AuthResult result = await _api.googleCallback(
+      code: code,
+      state: state,
+      deviceName: ref.read(appConfigProvider).deviceName,
+    );
+    switch (result.status) {
+      case AuthResultStatus.authenticated:
+        await _completeSignIn(result);
+        return const GoogleSignedIn();
+      case AuthResultStatus.mfaRequired:
+        final String? token = result.mfaToken;
+        if (token == null || token.isEmpty) {
+          throw const ApiException.invalidResponse();
+        }
+        return GoogleNeedsMfa(token);
+      case AuthResultStatus.linkRequired:
+        return GoogleLinkRequired(result.providerEmail ?? '');
+      case AuthResultStatus.registrationRequired:
+        return GoogleRegistrationRequired(result.providerEmail ?? '');
+      case AuthResultStatus.linked:
+        // The account summary gains nothing new, but the identities list and
+        // security events did: refresh quietly.
+        try {
+          await refreshAccount();
+        } on ApiException {
+          // The next visit refreshes it.
+        }
+        return GoogleLinked(result.providerEmail ?? '');
+      case AuthResultStatus.unrecognized:
+        throw const ApiException.invalidResponse();
+    }
+  }
+
   /// Signs out this device. The server call is best effort: this device is
   /// signed out even when offline. Returns false when the server could not
   /// confirm, so the UI can say the server session will simply expire.
   Future<bool> signOut() async {
     bool confirmed = true;
     if (_tokens.hasAccessToken) {
+      // While the session is still valid: e.g. remove this device's push
+      // registration (core/push).
+      await ref.read(signOutHooksProvider).run();
       try {
         await _api.logout();
       } on ApiException catch (error) {
@@ -173,6 +231,7 @@ class AuthController extends Notifier<AuthState> {
   /// Signs out every device, including this one. Throws [ApiException] when
   /// the server cannot be reached; the user then stays signed in here.
   Future<void> signOutEverywhere() async {
+    await ref.read(signOutHooksProvider).run();
     await _api.logoutAll();
     await _tokens.clear();
     if (ref.mounted) {

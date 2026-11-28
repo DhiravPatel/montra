@@ -63,7 +63,7 @@ export function RadioGroup<T extends string>({
             <label
               key={option.value}
               className={cx(
-                'flex min-h-11 cursor-pointer items-start gap-3 rounded-md border px-3 py-2.5 text-sm',
+                'flex min-h-11 cursor-pointer items-start gap-3 rounded-md border px-3.5 py-2.5 text-sm transition-colors motion-reduce:transition-none',
                 'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus',
                 checked
                   ? 'border-accent bg-accent-soft font-semibold text-fg'

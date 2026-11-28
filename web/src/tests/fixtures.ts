@@ -52,6 +52,8 @@ export function makeUser(overrides: Partial<User> = {}): User {
     timezone: 'Asia/Kolkata',
     base_currency: 'INR',
     mfa_enabled: false,
+    has_password: true,
+    passkey_count: 0,
     onboarding_completed: false,
     platform_role: 'user',
     created_at: '2026-10-01T08:30:00Z',

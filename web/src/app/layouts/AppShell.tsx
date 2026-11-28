@@ -15,14 +15,29 @@ import { HeaderSearch } from '@/features/search/components/HeaderSearch';
 import { PreferencesMenu } from './PreferencesMenu';
 import { UserMenu } from './UserMenu';
 
+// The current page: a raised pill, bold text, an accent icon and a bar at the
+// start edge (shape and weight, not color alone).
 const sidebarLink =
-  'flex min-h-11 items-center gap-3 rounded-md border-s-4 border-transparent px-3 text-sm font-medium text-fg-muted ' +
-  'hover:bg-surface-muted hover:text-fg aria-[current=page]:border-accent aria-[current=page]:bg-accent-soft ' +
-  'aria-[current=page]:font-semibold aria-[current=page]:text-fg';
+  'group relative flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium text-fg-muted ' +
+  'transition-colors motion-reduce:transition-none hover:bg-surface-muted hover:text-fg ' +
+  'before:absolute before:inset-y-3 before:start-0 before:w-1 before:rounded-full before:bg-transparent ' +
+  'aria-[current=page]:bg-surface aria-[current=page]:font-bold aria-[current=page]:text-fg ' +
+  'aria-[current=page]:shadow-card aria-[current=page]:before:bg-accent ' +
+  '[&>svg]:shrink-0 aria-[current=page]:[&>svg]:text-accent';
 
+// Labels never wrap mid-word; with large text the bar scrolls sideways
+// inside itself instead of pushing the page wider.
 const bottomLink =
-  'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 border-t-4 border-transparent px-2 text-xs font-medium ' +
-  'text-fg-muted aria-[current=page]:border-accent aria-[current=page]:font-semibold aria-[current=page]:text-fg';
+  'group flex min-h-16 flex-1 flex-col items-center justify-center gap-1 px-2 pt-1.5 pb-1 text-xs font-medium whitespace-nowrap ' +
+  'text-fg-muted aria-[current=page]:font-bold aria-[current=page]:text-fg';
+
+// The icon sits in a pill that fills (and gains an outline, which survives
+// forced-colors mode) on the current tab.
+const bottomIcon =
+  'flex h-8 w-14 items-center justify-center rounded-full border-2 border-transparent ' +
+  'transition-colors motion-reduce:transition-none ' +
+  'group-aria-[current=page]:border-accent group-aria-[current=page]:bg-accent-soft group-aria-[current=page]:text-accent';
+const bottomIconCurrent = 'border-accent bg-accent-soft text-accent';
 
 function SidebarSection({ section }: { section: NavSection }) {
   const t = useT();
@@ -31,11 +46,11 @@ function SidebarSection({ section }: { section: NavSection }) {
     <div className="space-y-1">
       <p
         id={headingId}
-        className="px-3 pt-3 pb-1 text-xs font-semibold tracking-wide text-fg-muted uppercase"
+        className="px-3 pt-4 pb-1.5 text-[0.6875rem] font-bold tracking-[0.08em] text-fg-muted uppercase"
       >
         {t(section.labelKey)}
       </p>
-      <ul aria-labelledby={headingId} className="space-y-1">
+      <ul aria-labelledby={headingId} className="space-y-0.5">
         {section.items.map((item) => (
           <li key={item.id}>
             <NavLink to={item.to} className={sidebarLink}>
@@ -60,13 +75,11 @@ function MoreMenu() {
   return (
     <Menu>
       <MenuTrigger
-        className={cx(
-          bottomLink,
-          'w-full cursor-pointer',
-          current && 'border-accent font-semibold text-fg',
-        )}
+        className={cx(bottomLink, 'w-full cursor-pointer', current && 'font-bold text-fg')}
       >
-        <Icon name="more-horizontal" />
+        <span className={cx(bottomIcon, current && bottomIconCurrent)}>
+          <Icon name="more-horizontal" />
+        </span>
         {t('nav.more')}
       </MenuTrigger>
       <MenuContent label={t('nav.moreMenu')}>
@@ -106,20 +119,22 @@ export function AppShell() {
   return (
     <ReauthProvider>
       <div className="min-h-dvh md:flex">
-        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e border-line bg-surface md:flex">
-          <div className="flex items-center justify-between gap-2 px-4 py-3">
+        {/* 16rem doubles with the text size; capped at 40 % of the screen so a
+            tablet at 200 % text still leaves the page room to reflow. */}
+        <aside className="sticky top-0 hidden h-dvh w-66 max-w-[40vw] shrink-0 flex-col border-e border-line bg-canvas md:flex">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4 pb-3">
             <Logo to={paths.dashboard} />
             <NotificationBell />
           </div>
-          <div className="px-3 pb-2 empty:hidden">
+          <div className="px-4 pb-2 empty:hidden">
             <HeaderSearch />
           </div>
-          <nav aria-label={t('nav.main')} className="flex-1 space-y-2 overflow-y-auto px-3 pb-2">
+          <nav aria-label={t('nav.main')} className="flex-1 space-y-1 overflow-y-auto px-4 pb-4">
             {sections.map((section) => (
               <SidebarSection key={section.id} section={section} />
             ))}
           </nav>
-          <div className="flex items-center gap-1 border-t border-line p-3">
+          <div className="flex items-center gap-1 border-t border-line px-4 py-3">
             <div className="min-w-0 flex-1">
               <UserMenu />
             </div>
@@ -128,9 +143,13 @@ export function AppShell() {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-surface px-3 py-1 md:hidden">
+          <header
+            data-shell="header"
+            className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-x-2 border-b border-line bg-surface/85 px-3 py-1 backdrop-blur-md md:hidden"
+          >
             <Logo to={paths.dashboard} />
-            <div className="flex items-center gap-1">
+            {/* Wraps onto a second line with large text (no sideways scrolling). */}
+            <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1">
               <HeaderSearch compact />
               <NotificationBell compact />
               <PreferencesMenu />
@@ -140,7 +159,7 @@ export function AppShell() {
           <main
             id={MAIN_CONTENT_ID}
             tabIndex={-1}
-            className="flex-1 px-4 pt-6 pb-28 outline-none sm:px-6 md:pb-12 lg:px-10 lg:pt-10"
+            className="flex-1 px-4 pt-6 pb-32 outline-none sm:px-6 md:pb-16 lg:px-10 lg:pt-10"
           >
             <div className={wide ? 'mx-auto max-w-6xl' : 'mx-auto max-w-4xl'}>
               <Outlet />
@@ -150,18 +169,21 @@ export function AppShell() {
 
         <nav
           aria-label={t('nav.main')}
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+          data-shell="tabbar"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
         >
-          <ul className="flex">
+          <ul className="flex overflow-x-auto overscroll-x-contain">
             {mobileTabs.map((item) => (
-              <li key={item.id} className="flex flex-1">
+              <li key={item.id} className="flex flex-1 shrink-0">
                 <NavLink to={item.to} className={bottomLink}>
-                  <Icon name={item.icon} />
+                  <span className={bottomIcon}>
+                    <Icon name={item.icon} />
+                  </span>
                   {t(item.labelKey)}
                 </NavLink>
               </li>
             ))}
-            <li className="flex flex-1">
+            <li className="flex flex-1 shrink-0">
               <MoreMenu />
             </li>
           </ul>

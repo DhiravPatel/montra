@@ -25,10 +25,14 @@ import 'package:montra_mobile/features/accounts/presentation/account_widgets.dar
 /// transaction and never overwrites the ledger.
 class AdjustBalanceScreen extends ConsumerWidget {
   /// Creates the screen for [accountId].
-  const AdjustBalanceScreen({required this.accountId, super.key});
+  const AdjustBalanceScreen({required this.accountId, this.target, super.key});
 
   /// The account.
   final String accountId;
+
+  /// A balance to pre-fill (exact decimal string), e.g. what a loan's
+  /// schedule says; the person still reviews it and gives a reason.
+  final String? target;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,7 +42,7 @@ class AdjustBalanceScreen extends ConsumerWidget {
     );
     return account.when(
       skipLoadingOnReload: true,
-      data: (AccountDto a) => _AdjustForm(account: a),
+      data: (AccountDto a) => _AdjustForm(account: a, target: target),
       loading: () => Scaffold(
         appBar: AppBar(title: Text(l10n.adjustTitle)),
         body: const LoadingStateView(),
@@ -57,9 +61,10 @@ class AdjustBalanceScreen extends ConsumerWidget {
 enum _Mode { target, delta }
 
 class _AdjustForm extends ConsumerStatefulWidget {
-  const _AdjustForm({required this.account});
+  const _AdjustForm({required this.account, this.target});
 
   final AccountDto account;
+  final String? target;
 
   @override
   ConsumerState<_AdjustForm> createState() => _AdjustFormState();
@@ -80,6 +85,12 @@ class _AdjustFormState extends ConsumerState<_AdjustForm> {
     'reason': 'reason',
     'effective_date': 'date',
   };
+
+  @override
+  void initState() {
+    super.initState();
+    _amount.text = widget.target ?? '';
+  }
 
   @override
   void dispose() {

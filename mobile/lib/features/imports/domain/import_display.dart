@@ -93,9 +93,13 @@ String? importErrorText(AppLocalizations l10n, ImportBatchDto batch) {
   }
   return switch (code) {
     'empty' => l10n.importErrorEmpty,
-    'unsupported_format' ||
-    'pdf_needs_ai' ||
-    'pdf_unreadable' => l10n.importErrorUnsupported,
+    'unsupported_format' => l10n.importErrorUnsupported,
+    'pdf_no_text_layer' => l10n.importErrorPdfNoText,
+    'pdf_encrypted' => l10n.importErrorPdfEncrypted,
+    'pdf_table_not_found' => l10n.importErrorPdfNoTable,
+    'pdf_too_many_pages' => l10n.importErrorPdfTooManyPages,
+    'pdf_needs_ai' => l10n.importErrorPdfNeedsAi,
+    'pdf_unreadable' => l10n.importErrorPdfUnreadable,
     'malformed' => l10n.importErrorMalformed,
     'too_large' => l10n.importErrorTooLarge,
     'too_many_rows' => l10n.importErrorTooManyRows,
@@ -150,6 +154,18 @@ List<String> importMappingNotes(AppLocalizations l10n, ImportBatchDto batch) {
     ImportBatchDtoMappingNoteCodesItem.checkSignConvention =>
       l10n.importNoteCheckSign,
     ImportBatchDtoMappingNoteCodesItem.pdfReadByAi => l10n.importNotePdfRead,
+    ImportBatchDtoMappingNoteCodesItem.pdfTextLayer =>
+      l10n.importNotePdfTextLayer,
+    ImportBatchDtoMappingNoteCodesItem.pdfTableDetectedByHeader =>
+      l10n.importNotePdfTableDetected,
+    ImportBatchDtoMappingNoteCodesItem.pdfRowsJoined
+        when int.tryParse(p['joined_lines'] ?? '') != null =>
+      l10n.importNotePdfRowsJoined(int.parse(p['joined_lines']!)),
+    ImportBatchDtoMappingNoteCodesItem.pdfRowsJoined => null,
+    ImportBatchDtoMappingNoteCodesItem.pdfBalanceColumnUsedForSign =>
+      l10n.importNotePdfBalanceSign,
+    ImportBatchDtoMappingNoteCodesItem.pdfCreditSuffixUsedForSign =>
+      l10n.importNotePdfCreditSuffix,
     ImportBatchDtoMappingNoteCodesItem.unrecognized => null,
   };
   if (codes.isEmpty) {
@@ -159,6 +175,23 @@ List<String> importMappingNotes(AppLocalizations l10n, ImportBatchDto batch) {
     for (int i = 0; i < codes.length; i++)
       coded(codes[i]) ?? (i < english.length ? english[i] : ''),
   ].where((String n) => n.isNotEmpty).toList();
+}
+
+/// How a PDF statement was read, for the review screen: from the text in
+/// the PDF itself (no AI) or by the AI reader the user opted into; null for
+/// other formats.
+String? importReadPathText(AppLocalizations l10n, ImportBatchDto batch) {
+  if (batch.sourceFormat != ImportBatchDtoSourceFormat.pdf) {
+    return null;
+  }
+  final List<ImportBatchDtoMappingNoteCodesItem> codes = batch.mappingNoteCodes;
+  if (codes.contains(ImportBatchDtoMappingNoteCodesItem.pdfReadByAi)) {
+    return l10n.importReadPathAi;
+  }
+  if (codes.contains(ImportBatchDtoMappingNoteCodesItem.pdfTextLayer)) {
+    return l10n.importReadPathText;
+  }
+  return null;
 }
 
 /// Row filters of the preview (`GET /imports/{id}/rows?status=`); `''`

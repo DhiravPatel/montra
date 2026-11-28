@@ -61,9 +61,10 @@ void main() {
     stubLabels(labels, categories: <CategoryDto>[category()]);
     when(() => accounts.list(includeArchived: any(named: 'includeArchived')))
         .thenAnswer((_) async => <AccountDto>[account()]);
-    when(() => downloader.download(any())).thenAnswer(
-      (_) async => downloadedFile(name: 'r.png', mimeType: 'image/png'),
-    );
+    when(() => downloader.download(any(), variant: any(named: 'variant')))
+        .thenAnswer(
+          (_) async => downloadedFile(name: 'r.png', mimeType: 'image/png'),
+        );
   });
 
   List<Override> overrides() => <Override>[
@@ -632,7 +633,9 @@ void main() {
           .thenAnswer((_) async => receipt(status: 'reviewed'));
       final GoRouter router = await pump(tester, '/receipts/rc-1');
       expect(find.text('Details needed'), findsOneWidget);
-      verify(() => downloader.download('file-rc-1')).called(1);
+      verify(
+        () => downloader.download('file-rc-1', variant: FileVariant.preview),
+      ).called(1);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Enter details'));
       await tester.pumpAndSettle();

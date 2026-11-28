@@ -65,7 +65,7 @@ export function FriendsPanel({ onFindPeople }: { onFindPeople: () => void }) {
                   </StatusBadge>
                 ) : null}
               </PersonSummary>
-              <div className="flex shrink-0 gap-2">
+              <div className="flex max-w-full shrink-0 flex-wrap gap-2">
                 <Button
                   variant="secondary"
                   size="sm"

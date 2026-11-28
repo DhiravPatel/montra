@@ -98,9 +98,14 @@ export function TagsPage() {
                 className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 flex-1 items-start gap-3">
-                  <ColorDot color={tag.color} className="mt-1.5" />
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted"
+                  >
+                    <ColorDot color={tag.color} className="size-3.5" />
+                  </span>
                   <div className="min-w-0 space-y-1">
-                    <p className="font-medium text-fg">{tag.name}</p>
+                    <p className="font-semibold text-fg">{tag.name}</p>
                     <p className="text-sm text-fg-muted">
                       {tag.usage_count > 0 ? (
                         <TextLink
@@ -117,7 +122,7 @@ export function TagsPage() {
                     ) : null}
                   </div>
                 </div>
-                <div className="flex shrink-0 flex-wrap gap-2">
+                <div className="flex max-w-full shrink-0 flex-wrap gap-2">
                   <Button
                     variant="secondary"
                     size="sm"

@@ -199,7 +199,13 @@ class _MethodTile extends StatelessWidget {
     ];
     return ListTile(
       onTap: onEdit,
-      leading: ExcludeSemantics(child: Icon(paymentKindIcon(kind))),
+      leading: ExcludeSemantics(
+        child: CircleAvatar(
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+          foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+          child: Icon(paymentKindIcon(kind)),
+        ),
+      ),
       title: Text(method.label),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

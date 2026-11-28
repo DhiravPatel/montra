@@ -272,6 +272,18 @@ describe('GroupDetailPage', () => {
     expect(within(quick).getByRole('link', { name: 'Settle up' })).toBeInTheDocument();
   });
 
+  it('links every member to the Splitwise import history, archived groups too', async () => {
+    const reads = groupReadHandlers(makeGroupDetailFull({ status: 'archived', my_role: 'member' }));
+    server.use(...reads.handlers);
+    renderRoute(`/groups/${GROUP_ID}`, { user: signedIn() });
+    await findPageHeading('Home');
+    const quick = screen.getByRole('navigation', { name: 'Quick actions' });
+    expect(within(quick).getByRole('link', { name: 'Import from Splitwise' })).toHaveAttribute(
+      'href',
+      `/groups/${GROUP_ID}/splitwise-import`,
+    );
+  });
+
   it('shows a balance error inside its card, leaving the rest of the page', async () => {
     const reads = groupReadHandlers(makeGroupDetailFull());
     server.use(...reads.handlers);

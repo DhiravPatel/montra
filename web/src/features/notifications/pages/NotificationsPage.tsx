@@ -11,6 +11,7 @@ import { RadioGroup } from '@/shared/components/RadioGroup';
 import { Select } from '@/shared/components/Select';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { useToast } from '@/shared/components/toast/ToastContext';
+import { VirtualList } from '@/shared/components/VirtualList';
 import { paths } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useNow } from '@/shared/hooks/useNow';
@@ -224,10 +225,13 @@ export function NotificationsPage() {
     } else {
       content = (
         <>
-          <ul className="divide-y divide-line">
-            {items.map((notification) => (
+          <VirtualList
+            items={items}
+            getKey={(notification) => notification.id}
+            estimateSize={112}
+            aria-label={t('notifications.center.title')}
+            renderItem={(notification) => (
               <NotificationItem
-                key={notification.id}
                 notification={notification}
                 pending={pendingIds.has(notification.id)}
                 now={now}
@@ -242,8 +246,8 @@ export function NotificationsPage() {
                   change(item, { archived: !item.archived_at });
                 }}
               />
-            ))}
-          </ul>
+            )}
+          />
           <div className="mt-6 flex flex-col items-center gap-3">
             <p role="status" className="text-sm text-fg-muted">
               {t('notifications.center.showing', { count: items.length })}

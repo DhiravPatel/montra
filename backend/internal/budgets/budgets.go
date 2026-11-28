@@ -245,7 +245,11 @@ func (s *Service) spend(ctx context.Context, tx pgx.Tx, b *budgetRow, r period.R
 func personalFilter(b *budgetRow, from, to string, alloc *AllocationDTO) (expense, refund string, where []string, args []any) {
 	refund = "0"
 	if b.RefundsRestore {
-		refund = `case when t.type in ('refund','reimbursement') then t.amount_minor else 0 end`
+		// Refunds and refund-like reimbursements, plus (in the owner's
+		// net-of-reimbursements view) what employers paid back of an expense
+		// through claims; a claim settlement never restores a budget
+		// (finance.SQLSpendingContra, ADR-060).
+		refund = finance.SQLSpendingContra("t")
 	}
 	expense = `case when t.type = 'expense' then t.amount_minor else 0 end`
 	if b.CountGroupShares {
@@ -387,6 +391,17 @@ func (s *Service) progress(ctx context.Context, tx pgx.Tx, b *budgetRow, r perio
 	var carry, spent, count, other int64
 	allocSpent := map[string]int64{}
 	var asOf *time.Time
+	today := period.Today(s.now(), b.loc)
+	base := b.limit
+	if r.End.Before(today) {
+		// A closed period keeps the limit it was computed with: edits apply
+		// from the current period onward and never rewrite its snapshot.
+		err := tx.QueryRow(ctx, `select limit_minor from budget_period_snapshots where budget_id = $1 and period_start = $2`,
+			b.ID, finance.LocalDateString(r.Start)).Scan(&base)
+		if err != nil && !database.IsNoRows(err) {
+			return nil, nil, err
+		}
+	}
 	if canComputeLive(b, uid) {
 		var err error
 		if carry, err = s.rolloverIn(ctx, tx, b, r, 0); err != nil {
@@ -402,7 +417,7 @@ func (s *Service) progress(ctx context.Context, tx pgx.Tx, b *budgetRow, r perio
 			}
 			allocSpent[allocs[i].ID.String()] = sp
 		}
-		if err := cache(ctx, tx, b, r, b.limit, carry, spent, count, other, allocSpent); err != nil {
+		if err := cache(ctx, tx, b, r, base, carry, spent, count, other, allocSpent); err != nil {
 			return nil, nil, err
 		}
 	} else {
@@ -419,15 +434,14 @@ func (s *Service) progress(ctx context.Context, tx pgx.Tx, b *budgetRow, r perio
 			asOf = &at
 		}
 	}
-	limit := b.limit + carry
+	limit := base + carry
 	if limit < 0 {
 		limit = 0
 	}
-	today := period.Today(s.now(), b.loc)
 	p := budgetcalc.Compute(limit, spent, period.Elapsed(r, today), r.Days())
 	cur := b.Currency
 	out := &ProgressDTO{PeriodStart: finance.LocalDateString(r.Start), PeriodEnd: finance.LocalDateString(r.End),
-		BaseLimit: apitypes.M(b.limit, cur), RolloverIn: apitypes.M(carry, cur), Limit: apitypes.M(limit, cur),
+		BaseLimit: apitypes.M(base, cur), RolloverIn: apitypes.M(carry, cur), Limit: apitypes.M(limit, cur),
 		Spent: apitypes.M(spent, cur), Remaining: apitypes.M(p.RemainingMinor, cur), Overspent: apitypes.M(p.OverspentMinor, cur),
 		PercentBP: p.PercentBP, ElapsedDays: p.ElapsedDays, TotalDays: p.TotalDays, ExpectedByNow: apitypes.M(p.ExpectedByNowMinor, cur),
 		Projected: apitypes.M(p.ProjectedMinor, cur), ProjectedOver: apitypes.M(p.ProjectedOverMinor, cur),
@@ -534,50 +548,88 @@ func (s *Service) load(ctx context.Context, tx pgx.Tx, id uuid.UUID, withProgres
 	return &b.BudgetDTO, b, nil
 }
 
+// NearLimitBP is the share of the limit from which a budget is "close to
+// the limit" for the near_limit filter (80 %, in basis points).
+const NearLimitBP = 8000
+
+// BudgetListFilter selects budgets for GET /budgets.
+type BudgetListFilter struct {
+	IncludeArchived bool
+	// NearLimit keeps only active budgets whose current period has used
+	// NearLimitBP or more of the limit (over budget included).
+	NearLimit bool
+}
+
 // List returns budgets the caller owns, collaborates on, or can see via a group.
 func (s *Service) List(ctx context.Context, includeArchived bool) ([]BudgetDTO, error) {
+	return s.ListFiltered(ctx, BudgetListFilter{IncludeArchived: includeArchived})
+}
+
+// ListFiltered returns the caller's budgets matching f.
+func (s *Service) ListFiltered(ctx context.Context, f BudgetListFilter) ([]BudgetDTO, error) {
 	uid, err := identity.UserID(ctx)
 	if err != nil {
 		return nil, err
 	}
-	out := []BudgetDTO{}
+	var out []BudgetDTO
 	err = s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
-		// Candidates come from the three ways a budget can reach the caller (owner,
-		// budget member, member of the budget's group), each served by an index.
-		// RLS still decides visibility row by row; the union is a superset of what
-		// it admits. Filtering on RLS alone scanned every budget in the system and
-		// called budget_access() per row (docs/QUERY_PLAN_REVIEW.md, R-B).
-		rows, err := tx.Query(ctx, `select c.id from (
-			  select b.id, b.status, b.created_at from budgets b where b.owner_user_id = $2
-			  union
-			  select b.id, b.status, b.created_at from budget_members m join budgets b on b.id = m.budget_id where m.user_id = $2
-			  union
-			  select b.id, b.status, b.created_at from group_members gm join budgets b on b.group_id = gm.group_id
-			  where gm.user_id = $2 and gm.status = 'active'
-			) c where ($1 or c.status <> 'archived') order by c.status, c.created_at`, includeArchived, uid)
-		if err != nil {
-			return err
-		}
-		var ids []uuid.UUID
-		for rows.Next() {
-			var id uuid.UUID
-			if err := rows.Scan(&id); err != nil {
-				rows.Close()
-				return err
-			}
-			ids = append(ids, id)
-		}
-		rows.Close()
-		for _, id := range ids {
-			b, _, err := s.load(ctx, tx, id, true)
-			if err != nil {
-				return err
-			}
-			out = append(out, *b)
-		}
-		return nil
+		out, err = s.listInTx(ctx, tx, uid, f)
+		return err
 	})
 	return out, database.MapError(err)
+}
+
+// CountInTx counts the budgets GET /budgets lists for uid with f, inside tx
+// (their RLS transaction; it may refresh cached progress like the list).
+// The Weekly Review's "budgets near the limit" task links to
+// /budgets?near_limit=true.
+func (s *Service) CountInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f BudgetListFilter) (int, error) {
+	l, err := s.listInTx(ctx, tx, uid, f)
+	return len(l), err
+}
+
+func (s *Service) listInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f BudgetListFilter) ([]BudgetDTO, error) {
+	out := []BudgetDTO{}
+	// Candidates come from the three ways a budget can reach the caller (owner,
+	// budget member, member of the budget's group), each served by an index.
+	// RLS still decides visibility row by row; the union is a superset of what
+	// it admits. Filtering on RLS alone scanned every budget in the system and
+	// called budget_access() per row (docs/QUERY_PLAN_REVIEW.md, R-B).
+	rows, err := tx.Query(ctx, `select c.id from (
+		  select b.id, b.status, b.created_at from budgets b where b.owner_user_id = $2
+		  union
+		  select b.id, b.status, b.created_at from budget_members m join budgets b on b.id = m.budget_id where m.user_id = $2
+		  union
+		  select b.id, b.status, b.created_at from group_members gm join budgets b on b.group_id = gm.group_id
+		  where gm.user_id = $2 and gm.status = 'active'
+		) c where ($1 or c.status <> 'archived') order by c.status, c.created_at`, f.IncludeArchived, uid)
+	if err != nil {
+		return nil, err
+	}
+	var ids []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		ids = append(ids, id)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	for _, id := range ids {
+		b, _, err := s.load(ctx, tx, id, true)
+		if err != nil {
+			return nil, err
+		}
+		if f.NearLimit && (b.Status != "active" || b.Progress == nil || b.Progress.PercentBP < NearLimitBP) {
+			continue
+		}
+		out = append(out, *b)
+	}
+	return out, nil
 }
 
 // Get returns one budget with progress.

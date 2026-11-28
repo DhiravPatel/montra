@@ -51,13 +51,23 @@ func (s *Service) RegisterJobs(reg *jobs.Registry, sender email.Sender) {
 		tpl := email.TplPasswordChanged
 		d := email.Data{Name: r.name, Support: s.Cfg.Product.SupportEmail}
 		event, title := "security.password_changed", "Your password was changed"
-		if p.Template == "mfa_changed" {
+		switch p.Template {
+		case "mfa_changed":
 			tpl = email.TplMFAChanged
 			d.Body = p.State
 			event, title = "security.mfa_"+p.State, "Two-step verification was turned off"
 			if p.State == "enabled" {
 				title = "Two-step verification was turned on"
 			}
+		case "sign_in_method_changed":
+			// p.State names the change: passkey_added, passkey_removed,
+			// google_linked, google_unlinked (never nicknames or emails).
+			tpl = email.TplSignInChanged
+			d.Body = signInChangeText[p.State]
+			if d.Body == "" {
+				d.Body = "A sign-in method on your account changed."
+			}
+			event, title = "security.sign_in_method_changed", "A sign-in method changed"
 		}
 		// The alert also appears in the notification center; the dedicated
 		// email below is its only external delivery.
@@ -76,6 +86,14 @@ func (s *Service) RegisterJobs(reg *jobs.Registry, sender email.Sender) {
 		}
 		return deliver(ctx, sender, msg)
 	}, jobs.WithTimeout(time.Minute))
+}
+
+// signInChangeText describes a sign-in method change in the security email.
+var signInChangeText = map[string]string{ //nolint:gosec // user-facing sentences, not credentials
+	"passkey_added":   "A passkey was added to your Montra account.",
+	"passkey_removed": "A passkey was removed from your Montra account.",
+	"google_linked":   "Google sign-in was linked to your Montra account.",
+	"google_unlinked": "Google sign-in was unlinked from your Montra account.",
 }
 
 type recipient struct {

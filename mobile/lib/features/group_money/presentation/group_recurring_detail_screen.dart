@@ -373,7 +373,12 @@ class _GroupRecurringDetailScreenState
             if (r.occurrences.isEmpty)
               Padding(
                 padding: const EdgeInsets.all(Insets.md),
-                child: Text(l10n.gxOccurrencesEmpty),
+                child: Text(
+                  l10n.gxOccurrencesEmpty,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ),
             for (final OccurrenceDto o in <OccurrenceDto>[
               ...occ.open,

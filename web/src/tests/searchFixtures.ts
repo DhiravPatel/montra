@@ -37,6 +37,7 @@ export function emptyResults(
     scope,
     sort,
     transactions: [],
+    claims: [],
     merchants: [],
     accounts: [],
     categories: [],
@@ -48,6 +49,17 @@ export function emptyResults(
     posts: [],
     users: [],
     goals: [],
+    wishlist_items: [],
+    ious: [],
+    gift_families: [],
+    gift_events: [],
+    owned_items: [],
+    tracked_products: [],
+    loans: [],
+    tax_entries: [],
+    policies: [],
+    cards: [],
+    holdings: [],
   };
 }
 

@@ -246,6 +246,246 @@ const messages = {
   'insights.feedback.dialog.note': 'What should we know?',
   'insights.feedback.dialog.noteHelp': 'Up to {count} characters.',
   'insights.feedback.dialog.submit': 'Send feedback',
+  // Savings calculations and seasonality (round 9)
+  'insights.subtype.overlapping_subscriptions': 'Subscriptions that may overlap',
+  'insights.subtype.category_above_median': 'Category spending above your usual month',
+  'insights.subtype.recurring_bill_increase': 'Recurring bills that went up',
+  'insights.subtype.fees_paid': 'Fees paid',
+  'insights.subtype.price_above_usual': 'Paid more than usual (Price Book)',
+  'insights.message.overlapping_subscriptions.title':
+    '{count} {category_name} subscriptions may overlap',
+  'insights.message.overlapping_subscriptions.body':
+    'You have {count} renewing subscriptions in {category_name} costing {monthly_total} a month together. If they do the same job, cancelling even the cheapest ({cheapest_name}) would save about {monthly} a month, {twelve_months} over 12 months. Only you know whether they overlap; Montra does not cancel anything for you.',
+  'insights.message.category_above_median.title':
+    '{category_name} spending rose above your usual month',
+  'insights.message.category_above_median.body':
+    'In {month} you spent {month_total} on {category_name}, {percent}% above your usual {usual_month} (median of the {months_compared} months before). Spending your usual amount would mean about {monthly} less a month, {twelve_months} over 12 months. Based on past months only; one-off costs may explain it.',
+  'insights.message.recurring_bill_increase.title': '{name} went up',
+  'insights.message.recurring_bill_increase.body':
+    '{name} was {amount} on {local_date}, up from {previous_amount} on {previous_date} ({percent}% more). If you can get the earlier amount again, for example by changing plan or provider, that is about {monthly} a month, {twelve_months} over 12 months.',
+  'insights.message.fees_paid.title':
+    'You paid {total} in {category_name} over {months_compared} months',
+  'insights.message.fees_paid.body': {
+    one: '{count} payment in {category_name} came to {total} over the last {months_compared} full months, about {monthly} a month. If some can be avoided (for example late or ATM fees), you could save up to {twelve_months} over 12 months; some fees cannot be avoided.',
+    other:
+      '{count} payments in {category_name} came to {total} over the last {months_compared} full months, about {monthly} a month. If some can be avoided (for example late or ATM fees), you could save up to {twelve_months} over 12 months; some fees cannot be avoided.',
+  },
+  'insights.message.price_above_usual.title': 'You paid more than usual for {product_name}',
+  'insights.message.price_above_usual.body':
+    'You usually pay {usual}/{unit} for {product_name}. On {local_date} at {store} you paid {per_unit}/{unit} ({percent}% more). Usual is the median per-unit price of your last {basis_count} bought prices before it, at any store; the hint shows at {threshold_pct}% or more above it.',
+  'insights.message.price_above_usual.bodyNoStore':
+    'You usually pay {usual}/{unit} for {product_name}. On {local_date} you paid {per_unit}/{unit} ({percent}% more). Usual is the median per-unit price of your last {basis_count} bought prices before it, at any store; the hint shows at {threshold_pct}% or more above it.',
+  'insights.priceUnit.kg': 'kg',
+  'insights.priceUnit.g': 'g',
+  'insights.priceUnit.L': 'L',
+  'insights.priceUnit.ml': 'ml',
+  'insights.priceUnit.piece': 'pc',
+  'insights.priceUnit.pack': 'pack',
+  'insights.priceUnit.km': 'km',
+  'insights.priceUnit.hour': 'hr',
+  'insights.priceUnit.visit': 'visit',
+  'insights.priceUnit.month': 'month',
+  'insights.rule.2_renewing_subscriptions_same_category':
+    'At least 2 renewing subscriptions in the same category and currency',
+  'insights.rule.last_month_30_above_3_month_median':
+    'Last month at least 30% above the median of the 3 months before',
+  'insights.rule.latest_payment_5_above_previous':
+    'Latest payment at least 5% above the previous one',
+  'insights.rule.fees_category_last_3_months':
+    'Fees recorded in a fees category over the last 3 full months',
+  'insights.rule.per_unit_above_median_of_last_5_by_threshold':
+    'Per-unit price at least your threshold above the median of your last 5 bought prices (3 needed)',
+  'insights.fact.transactionCount': 'Transactions counted',
+  'insights.fact.monthTotal': 'Spent in the month',
+  'insights.fact.usualMonth': 'Usual month (median)',
+  'insights.fact.monthlyTotal': 'Together per month',
+  'insights.fact.total': 'Total',
+  'insights.fact.previousAmount': 'Previous amount',
+  'insights.fact.perUnit': 'Per-unit price paid',
+  'insights.fact.usualPerUnit': 'Usual per-unit price (median)',
+  'insights.fact.priceUnit': 'Per',
+  'insights.fact.basisCount': 'Earlier prices compared',
+  'insights.fact.thresholdPct': 'Hint threshold (%)',
+  'insights.fact.increase': 'Increase',
+  'insights.savings.projection.saving': 'Estimated saving',
+  'insights.savings.projection.saving_up_to': 'Saving of up to',
+  'insights.savings.projection.cost': 'What this costs (no saving claimed)',
+  'insights.savings.projectionNote.saving':
+    'What following this suggestion could save, if the assumptions below hold.',
+  'insights.savings.projectionNote.saving_up_to':
+    'An upper limit: only part of this may be avoidable.',
+  'insights.savings.projectionNote.cost':
+    'What these cost as recorded. Montra does not claim you can save this.',
+  'insights.savings.horizon.caption': 'Over 1, 6 and 12 months',
+  'insights.savings.horizon.period': 'Period',
+  'insights.savings.horizon.amount': 'Amount',
+  'insights.savings.calculation': 'How it was worked out',
+  'insights.savings.inputs': 'Numbers used',
+  'insights.savings.steps': 'Steps',
+  'insights.savings.result': 'Result per month',
+  'insights.savings.rounding.half_away_from_zero':
+    'Each step is rounded to the smallest unit of the currency, with halves rounded away from zero.',
+  'insights.savings.rates': 'How the 6- and 12-month amounts are worked out',
+  'insights.savings.rate': '{base} × number of months × {numerator} ÷ {denominator}',
+  'insights.savings.assumptions': 'Assumptions',
+  'insights.savings.tradeOffs': 'Trade-offs',
+  'insights.savings.op.sum': 'Add',
+  'insights.savings.op.subtract': 'Subtract',
+  'insights.savings.op.multiply_ratio': 'Multiply by a ratio',
+  'insights.savings.op.median': 'Median',
+  'insights.savings.op.minimum': 'Smallest',
+  'insights.savings.input.subscription_price': 'Subscription price',
+  'insights.savings.input.subscription_price.named': '{name} price ({billing_frequency})',
+  'insights.savings.input.subscription_price.nameOnly': '{name} price',
+  'insights.savings.input.period_overspend': 'Amount over the limit in a period',
+  'insights.savings.input.period_overspend.named':
+    'Over the limit from {period_start} to {period_end} (spent {spent} of {limit})',
+  'insights.savings.input.month_total': 'Month total',
+  'insights.savings.input.month_total.named': '{category_name} in {month}',
+  'insights.savings.input.usual_month_total': 'Earlier month total',
+  'insights.savings.input.usual_month_total.named': '{month} (earlier month)',
+  'insights.savings.input.payment': 'Latest payment',
+  'insights.savings.input.payment.named': '{name} payment on {local_date}',
+  'insights.savings.input.previous_payment': 'Previous payment',
+  'insights.savings.input.previous_payment.named': 'Previous {name} payment on {local_date}',
+  'insights.savings.step.monthly_equivalent': 'Monthly equivalent',
+  'insights.savings.step.monthly_equivalent.named': 'Monthly equivalent of {name}',
+  'insights.savings.step.total': 'Total',
+  'insights.savings.step.monthly_total': 'Monthly total',
+  'insights.savings.step.saving': 'Saving',
+  'insights.savings.step.total_overspend': 'Total over the limit',
+  'insights.savings.step.per_period_average': 'Average per period',
+  'insights.savings.step.usual_month': 'Usual month (median)',
+  'insights.savings.step.increase': 'Increase',
+  'insights.savings.step.monthly_average': 'Average per month',
+  'insights.assumption.past_records_only': 'Based only on your past records',
+  'insights.assumption.not_guaranteed': 'An estimate, not a guarantee',
+  'insights.assumption.same_currency_only':
+    'Only amounts in {currency} are counted; other currencies are not converted',
+  'insights.assumption.same_currency_only.plain':
+    'Only amounts in one currency are counted; other currencies are not converted',
+  'insights.assumption.monthly_equivalent_from_billing_frequency':
+    'Each price is turned into a monthly amount from how often it is billed',
+  'insights.assumption.prices_as_recorded': 'Prices are as you recorded them',
+  'insights.assumption.no_price_changes': 'Prices stay the same',
+  'insights.assumption.trial_counted_at_post_trial_price':
+    'Trials are counted at the price after the trial',
+  'insights.assumption.future_periods_like_average': {
+    one: 'Future periods are like the average of the last {count} period',
+    other: 'Future periods are like the average of the last {count} periods',
+  },
+  'insights.assumption.future_periods_like_average.plain':
+    'Future periods are like the average of recent ones',
+  'insights.assumption.monthly_equivalent_from_budget_period':
+    'Turned into a monthly amount from the budget period ({budget_period})',
+  'insights.assumption.monthly_equivalent_from_budget_period.plain':
+    'Turned into a monthly amount from the budget period',
+  'insights.assumption.spending_kept_within_limit': 'You keep spending within the limit',
+  'insights.assumption.overlap_by_category_only':
+    'Subscriptions are treated as overlapping only because they share the category {category_name}',
+  'insights.assumption.overlap_by_category_only.plain':
+    'Subscriptions are treated as overlapping only because they share a category',
+  'insights.assumption.cancel_cheapest_only': 'Only the cheapest one, {name}, is cancelled',
+  'insights.assumption.cancel_cheapest_only.plain': 'Only the cheapest one is cancelled',
+  'insights.assumption.usual_is_median_of_months': {
+    one: 'Your usual month is the median of the {count} month before',
+    other: 'Your usual month is the median of the {count} months before',
+  },
+  'insights.assumption.usual_is_median_of_months.plain':
+    'Your usual month is the median of the months before',
+  'insights.assumption.spending_returns_to_usual': 'Spending goes back to your usual month',
+  'insights.assumption.earlier_amount_obtainable': 'The earlier amount can be had again',
+  'insights.assumption.increase_continues': 'The higher amount continues',
+  'insights.assumption.monthly_equivalent_from_frequency':
+    'Turned into a monthly amount from how often it is paid ({frequency})',
+  'insights.assumption.monthly_equivalent_from_frequency.plain':
+    'Turned into a monthly amount from how often it is paid',
+  'insights.assumption.fees_continue_at_average': {
+    one: 'Fees continue at the average of the last {count} month',
+    other: 'Fees continue at the average of the last {count} months',
+  },
+  'insights.assumption.fees_continue_at_average.plain': 'Fees continue at their recent average',
+  'insights.assumption.fees_avoidable_unknown': 'Montra cannot tell which fees can be avoided',
+  'insights.tradeOff.stops_future_renewals_only':
+    'Cancelling stops future renewals only; past payments are not refunded',
+  'insights.tradeOff.lose_access_to_service': 'You lose access to {name}',
+  'insights.tradeOff.lose_access_to_service.plain': 'You lose access to the service',
+  'insights.tradeOff.cancellation_fees_unknown':
+    'There may be cancellation or switching fees Montra does not know about',
+  'insights.tradeOff.spending_less_means_doing_without':
+    'Spending less means doing without some things',
+  'insights.tradeOff.raising_limit_instead_removes_prompt':
+    'Raising the limit instead removes the prompt to cut back',
+  'insights.tradeOff.services_may_differ': 'The services may not do the same job',
+  'insights.tradeOff.shared_plan_unknown':
+    'Montra cannot tell whether a plan is shared with other people',
+  'insights.tradeOff.one_off_costs_may_explain': 'One-off costs in {month} may explain the rise',
+  'insights.tradeOff.one_off_costs_may_explain.plain': 'One-off costs may explain the rise',
+  'insights.tradeOff.switching_provider_effort': 'Changing plan or provider takes time and effort',
+  'insights.tradeOff.lower_plan_fewer_features': 'A cheaper plan may have fewer features',
+  'insights.tradeOff.some_fees_unavoidable': 'Some fees cannot be avoided',
+  'insights.tradeOff.may_need_balance_or_plan_change':
+    'Avoiding fees may need a higher balance or a different account plan',
+  'insights.frequency.daily': 'daily',
+  'insights.frequency.weekly': 'weekly',
+  'insights.frequency.biweekly': 'every 2 weeks',
+  'insights.frequency.monthly': 'monthly',
+  'insights.frequency.bimonthly': 'every 2 months',
+  'insights.frequency.quarterly': 'quarterly',
+  'insights.frequency.semiannual': 'every 6 months',
+  'insights.frequency.yearly': 'yearly',
+  'insights.frequency.custom': 'a custom schedule',
+  'insights.frequency.every.day': { one: 'every {count} day', other: 'every {count} days' },
+  'insights.frequency.every.week': { one: 'every {count} week', other: 'every {count} weeks' },
+  'insights.frequency.every.month': { one: 'every {count} month', other: 'every {count} months' },
+  'insights.frequency.every.year': { one: 'every {count} year', other: 'every {count} years' },
+  'insights.budgetPeriod.weekly': 'weekly',
+  'insights.budgetPeriod.monthly': 'monthly',
+  'insights.budgetPeriod.annual': 'yearly',
+  'insights.seasonality.seasonal_pattern':
+    'Normal for this time of year: you spent {reference} around the same time in an earlier year',
+  'insights.seasonality.seasonal_pattern.plain':
+    'Normal for this time of year, compared with earlier years',
+  'insights.seasonality.above_seasonal_pattern':
+    'Earlier years were also higher at this time ({reference}), but this is more than {tolerance_percent}% above that',
+  'insights.seasonality.above_seasonal_pattern.plain':
+    'Earlier years were also higher at this time, but this is well above that',
+  'insights.seasonality.no_seasonal_pattern': {
+    one: 'Compared with the same time in the previous {count} year: nothing similar',
+    other: 'Compared with the same time in the previous {count} years: nothing similar',
+  },
+  'insights.seasonality.no_seasonal_pattern.plain':
+    'Nothing similar at the same time in earlier years',
+  'insights.seasonality.seasonal_history_insufficient':
+    'Seasonal patterns are checked once you have {required_months} months of history (you have {history_months})',
+  'insights.seasonality.seasonal_history_insufficient.plain':
+    'Seasonal patterns are checked once you have enough history',
+  'insights.seasonality.months': 'Compared with: {months}',
+  'insights.why.toggle': 'Why am I seeing this?',
+  'insights.why.type': 'What Montra looked for',
+  'insights.why.rule': 'Rule checked',
+  'insights.why.seasonality': 'Time of year',
+  'insights.why.records': 'Records this is based on',
+  'insights.why.recordsNote': 'All of these are your own records.',
+  'insights.why.showMore': {
+    one: 'Show {count} more record',
+    other: 'Show {count} more records',
+  },
+  'insights.ref.type.transaction': 'Transaction',
+  'insights.ref.type.subscription': 'Subscription',
+  'insights.ref.type.subscription_event': 'Subscription change',
+  'insights.ref.type.recurring_rule': 'Recurring payment',
+  'insights.ref.type.recurring_occurrence': 'Recurring payment due date',
+  'insights.ref.type.budget': 'Budget',
+  'insights.ref.type.category': 'Category',
+  'insights.ref.type.merchant': 'Merchant',
+  'insights.ref.type.account': 'Account',
+  'insights.ref.type.tracked_product': 'Price Book product',
+  'insights.ref.type.price_point': 'Price Book price',
+  'insights.ref.named': '{type}: {name}',
+  'insights.ref.namedDated': '{type}: {name}, {date}',
+  'insights.ref.unnamed': '{type} {id}',
+  'insights.ref.record': '{type}: record {id}',
 } as const satisfies Record<string, Message>;
 
 export default messages;

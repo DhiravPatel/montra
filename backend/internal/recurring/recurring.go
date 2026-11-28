@@ -60,7 +60,15 @@ type Service struct {
 	// GroupPoster adds one due recurring group expense (owned by the groups
 	// package, wired by the app). Nil disables automatic adding.
 	GroupPoster func(ctx context.Context, occurrenceID uuid.UUID) error
+	// CalendarSources add dated items owned by other features (wired by
+	// the app, e.g. Lend & Borrow promise and due-back dates). Each runs in
+	// the calendar's RLS transaction for the caller.
+	CalendarSources []CalendarSource
 }
+
+// CalendarSource lists one feature's calendar items between from and to
+// (inclusive, local dates at UTC midnight).
+type CalendarSource func(ctx context.Context, tx pgx.Tx, uid uuid.UUID, from, to time.Time) ([]CalendarItem, error)
 
 func (s *Service) now() time.Time {
 	if s.Now != nil {

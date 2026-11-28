@@ -40,14 +40,14 @@ function ReceiptRow({ receipt }: { receipt: Receipt }) {
     t('receipts.list.pages', { count: receipt.files.length }),
   ].filter(Boolean);
   return (
-    <li className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-      <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+    <li className="flex items-start gap-3 py-3.5 first:pt-0 last:pb-0">
+      <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
         <Icon name="receipt" className="size-4" />
       </span>
       <div className="min-w-0 flex-1 space-y-1">
         <Link
           to={receiptPath(receipt.id)}
-          className="font-medium text-fg underline-offset-4 hover:underline"
+          className="font-semibold text-fg underline-offset-4 hover:underline"
         >
           {values?.merchant_name ?? t('receipts.untitled')}
         </Link>
@@ -62,7 +62,7 @@ function ReceiptRow({ receipt }: { receipt: Receipt }) {
         </div>
       </div>
       {values?.total ? (
-        <MoneyText money={values.total} className="shrink-0 pt-0.5 text-end font-medium" />
+        <MoneyText money={values.total} className="shrink-0 pt-0.5 text-end font-semibold" />
       ) : null}
     </li>
   );

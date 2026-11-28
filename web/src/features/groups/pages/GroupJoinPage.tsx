@@ -216,7 +216,7 @@ export function GroupJoinPage() {
       <Card>
         <div className="space-y-6">
           <div className="flex gap-4">
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
               <Icon
                 name={
                   isGroupType(invitation.group_type)
@@ -227,7 +227,7 @@ export function GroupJoinPage() {
               />
             </span>
             <div className="min-w-0 space-y-1">
-              <h2 className="text-lg font-semibold break-words text-fg">
+              <h2 className="text-lg font-bold tracking-tight break-words text-fg">
                 {t('groups.join.invitedTo', { name: invitation.group_name })}
               </h2>
               <p className="text-sm text-fg-muted">{facts.join(' · ')}</p>

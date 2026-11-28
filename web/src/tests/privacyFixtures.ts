@@ -64,6 +64,7 @@ export function makeExportAccess(overrides: Partial<FileAccess> = {}): FileAcces
     expires_at: '2026-11-05T06:05:00Z',
     content_type: 'application/zip',
     filename: 'montra-export-20261105.zip',
+    variant: 'original',
     ...overrides,
   };
 }
@@ -141,6 +142,30 @@ export function makeLimits(overrides: Partial<Limits> = {}): Limits {
     max_open_bills: 200,
     max_open_subscriptions: 500,
     max_open_goals: 200,
+    max_open_wishlist_items: 300,
+    max_open_ious: 500,
+    max_open_item_loans: 500,
+    max_gifts: 5000,
+    max_gift_families: 2000,
+    max_owned_items: 1000,
+    max_active_loans: 50,
+    max_cards: 30,
+    max_holdings: 500,
+    max_open_planned_items: 200,
+    max_policies: 200,
+    max_open_claims: 200,
+    max_reimbursement_payers: 200,
+    max_tracked_products: 500,
+    max_price_points: 20000,
+    max_open_shopping_lists: 50,
+    max_shopping_list_items: 200,
+    max_automation_rules: 100,
+    max_automation_apply_transactions: 50000,
+    max_tax_saver_entries_per_year: 2000,
+    max_quick_add_templates: 100,
+    max_quick_add_pins: 8,
+    splitwise_uploads_per_day: 30,
+    splitwise_import_max_rows: 5000,
     support_requests_per_day: 10,
     rate_limits: [
       { policy: 'default', per_minute: 600, burst: 60 },
@@ -159,7 +184,11 @@ export function makeLimits(overrides: Partial<Limits> = {}): Limits {
   };
 }
 
-/** GET /legal as the live API answers it (every consent type at 2026-11-01). */
+/**
+ * GET /legal as the live API answers it (every consent type at 2026-11-01,
+ * except product_analytics at 2026-11-13, the wording that covers counting,
+ * and contacts_discovery at 2026-11-16, the wording that covers matching).
+ */
 export function makeLegal(overrides: Partial<Legal> = {}): Legal {
   const types = [
     'terms',
@@ -177,7 +206,12 @@ export function makeLegal(overrides: Partial<Legal> = {}): Legal {
     privacy_version: '2026-11-01',
     consents: types.map((type) => ({
       type,
-      version: '2026-11-01',
+      version:
+        type === 'product_analytics'
+          ? '2026-11-13'
+          : type === 'contacts_discovery'
+            ? '2026-11-16'
+            : '2026-11-01',
       required: type === 'terms' || type === 'privacy_policy',
     })),
     ...overrides,

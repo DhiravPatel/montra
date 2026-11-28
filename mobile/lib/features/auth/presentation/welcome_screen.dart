@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
+import 'package:montra_mobile/core/widgets/brand_mark.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/layout.dart';
 
 /// First screen for signed-out users. States only what is true today: the
@@ -18,7 +20,6 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    final ThemeData theme = Theme.of(context);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -27,27 +28,42 @@ class WelcomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                const SizedBox(height: Insets.xl),
-                ExcludeSemantics(
-                  child: Icon(
-                    Icons.account_balance_wallet_outlined,
-                    size: 56,
-                    color: theme.colorScheme.primary,
-                  ),
-                ),
                 const SizedBox(height: Insets.md),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.appTitle,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w600,
-                    ),
+                HeroSurface(
+                  padding: const EdgeInsets.all(Insets.lg),
+                  child: Builder(
+                    builder: (BuildContext context) {
+                      final ThemeData hero = Theme.of(context);
+                      final BrandColors brand = BrandColors.of(context);
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          BrandMark(
+                            size: 56,
+                            background: brand.highlight,
+                            foreground: brand.onHighlight,
+                          ),
+                          const SizedBox(height: Insets.lg),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              l10n.appTitle,
+                              style: hero.textTheme.displaySmall,
+                            ),
+                          ),
+                          const SizedBox(height: Insets.sm),
+                          Text(
+                            l10n.welcomeTagline,
+                            style: hero.textTheme.titleMedium?.copyWith(
+                              color: hero.colorScheme.onSurfaceVariant,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
-                const SizedBox(height: Insets.sm),
-                Text(l10n.welcomeTagline, style: theme.textTheme.titleMedium),
                 const SizedBox(height: Insets.xl),
                 _Principle(
                   icon: Icons.volunteer_activism_outlined,
@@ -112,12 +128,25 @@ class _Principle extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return MergeSemantics(
       child: Padding(
-        padding: const EdgeInsets.only(bottom: Insets.md),
+        padding: const EdgeInsets.only(bottom: Insets.md + Insets.xs),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             ExcludeSemantics(
-              child: Icon(icon, color: theme.colorScheme.secondary),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Icon(
+                    icon,
+                    size: 22,
+                    color: theme.colorScheme.onPrimaryContainer,
+                  ),
+                ),
+              ),
             ),
             const SizedBox(width: Insets.md),
             Expanded(

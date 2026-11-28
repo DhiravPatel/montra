@@ -21,6 +21,8 @@ const messages = {
     'Pick something you’d like to save for, like an emergency fund or a trip. Every amount you set aside counts.',
   'goals.empty.action': 'Create a goal',
   'goals.empty.filtered': 'No goals with this status',
+  'goals.empty.behind': 'No goal is behind its pace',
+  'goals.filter.behind': 'active goals with a target date that the forecast says are not on track',
   'goals.empty.filteredBody': 'Choose another option under “Show” to see your other goals.',
   'goals.totals.title': 'Saved so far',
   'goals.totals.description':

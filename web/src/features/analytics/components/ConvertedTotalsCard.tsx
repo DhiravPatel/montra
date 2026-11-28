@@ -102,7 +102,7 @@ export function ConvertedTotalsCard({
         ) : null}
         {converted.rates.length > 0 ? (
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-fg">{t('analytics.converted.rates')}</h3>
+            <h3 className="mb-3 text-sm font-bold text-fg">{t('analytics.converted.rates')}</h3>
             <ul className="divide-y divide-line">
               {converted.rates.map((rate) => (
                 <li key={`${rate.base}-${rate.quote}`} className="py-3 first:pt-0 last:pb-0">

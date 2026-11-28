@@ -22,7 +22,8 @@ export function IconButton({
       type={type}
       aria-label={label}
       className={cx(
-        'inline-flex shrink-0 items-center justify-center rounded-md border border-transparent text-fg-muted',
+        'inline-flex shrink-0 items-center justify-center rounded-full border border-transparent text-fg-muted',
+        'transition-colors motion-reduce:transition-none',
         'hover:bg-surface-muted hover:text-fg disabled:cursor-not-allowed disabled:opacity-60',
         size === 'md' ? 'size-11' : 'size-9',
         className,

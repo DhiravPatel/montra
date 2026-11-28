@@ -33,6 +33,8 @@ export interface UrlFilters {
   source: Exclude<TransactionSource, ''> | '';
   status: Exclude<TransactionStatusFilter, ''> | '';
   direction: 'inflow' | 'outflow' | '';
+  /** Reimbursement Claims marks: marked, not marked, or marked and not in a claim yet. */
+  reimbursable: 'true' | 'false' | 'unclaimed' | '';
   sort: Exclude<TransactionSort, ''>;
 }
 
@@ -58,6 +60,7 @@ export const emptyUrlFilters: UrlFilters = {
   source: '',
   status: '',
   direction: '',
+  reimbursable: '',
   sort: 'date_desc',
 };
 
@@ -113,6 +116,7 @@ export function readUrlFilters(params: URLSearchParams): UrlFilters {
     source: oneOf(params.get('source'), SOURCES),
     status: oneOf(params.get('status'), STATUSES),
     direction: oneOf(params.get('direction'), ['inflow', 'outflow'] as const),
+    reimbursable: oneOf(params.get('reimbursable'), ['true', 'false', 'unclaimed'] as const),
     sort: oneOf(params.get('sort'), SORTS) || 'date_desc',
   };
 }
@@ -134,6 +138,7 @@ export function writeUrlFilters(filters: UrlFilters): URLSearchParams {
   if (filters.source) params.set('source', filters.source);
   if (filters.status) params.set('status', filters.status);
   if (filters.direction) params.set('direction', filters.direction);
+  if (filters.reimbursable) params.set('reimbursable', filters.reimbursable);
   if (filters.sort !== 'date_desc') params.set('sort', filters.sort);
   return params;
 }
@@ -157,6 +162,7 @@ export function toListQuery(url: UrlFilters, priv: PrivateFilters): TransactionL
   if (url.source) query.source = url.source;
   if (url.status) query.status = url.status;
   if (url.direction) query.direction = url.direction;
+  if (url.reimbursable) query.reimbursable = url.reimbursable;
   const q = priv.q.trim().slice(0, 100);
   if (q) query.q = q;
   if (priv.minAmount || priv.maxAmount) {
@@ -179,6 +185,7 @@ export function countActiveFilters(url: UrlFilters, priv: PrivateFilters): numbe
     Boolean(url.source),
     Boolean(url.status),
     Boolean(url.direction),
+    Boolean(url.reimbursable),
     Boolean(priv.minAmount || priv.maxAmount),
   ].filter(Boolean).length;
 }
@@ -207,6 +214,7 @@ const QUERY_KEYS = new Set([
   'status',
   'reconciliation_state',
   'direction',
+  'reimbursable',
   'has_attachment',
   'uncategorized',
   'recurring',

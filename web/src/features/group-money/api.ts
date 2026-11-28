@@ -11,6 +11,7 @@ import type {
   ExpenseRecordInput,
   GroupBalances,
   GroupComment,
+  GroupConversionInput,
   GroupDetail,
   GroupDispute,
   GroupExpenseDetail,
@@ -20,6 +21,8 @@ import type {
   GroupRecurringUpdate,
   GroupReport,
   GroupSuggestions,
+  KittyCard,
+  KittyDetail,
   RecurringStatusAction,
   ResolveDisputeInput,
   Settlement,
@@ -68,6 +71,20 @@ export const groupMoneyApi = {
   group: (groupId: string, signal?: AbortSignal): Promise<GroupDetail> =>
     apiData(
       api.GET('/groups/{id}', { params: { path: { id: groupId } }, ...signalOption(signal) }),
+    ),
+
+  // Kitties that can pay a group expense (collecting or active; spec §1.6 C).
+  openKitties: (groupId: string, signal?: AbortSignal): Promise<KittyCard[]> =>
+    apiData(
+      api.GET('/groups/{id}/kitties', {
+        params: { path: { id: groupId }, query: { state: 'open' } },
+        ...signalOption(signal),
+      }),
+    ),
+  /** One kitty (its members are the default participants of a kitty-paid expense). */
+  kitty: (kittyId: string, signal?: AbortSignal): Promise<KittyDetail> =>
+    apiData(
+      api.GET('/kitties/{id}', { params: { path: { id: kittyId } }, ...signalOption(signal) }),
     ),
 
   // Expenses.
@@ -210,6 +227,14 @@ export const groupMoneyApi = {
         params: { path: { id: groupId, settlementId } },
         ...signalOption(signal),
       }),
+    ),
+  /**
+   * Move a pair's group balance to Lend & Borrow: a shared IOU that waits for
+   * the other member; nothing changes in the group until they confirm it.
+   */
+  moveToLendBorrow: (body: GroupConversionInput, key: string): Promise<{ id: string }> =>
+    apiData(
+      api.POST('/lend-borrow/group-conversions', { params: { header: idempotent(key) }, body }),
     ),
   createSettlement: (groupId: string, body: SettlementInput, key: string): Promise<Settlement> =>
     apiData(

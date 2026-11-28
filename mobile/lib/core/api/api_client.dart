@@ -4,7 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/endpoints.dart';
+import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/api/interceptors/auth_interceptor.dart';
+import 'package:montra_mobile/core/api/interceptors/feature_usage_interceptor.dart';
 import 'package:montra_mobile/core/api/interceptors/safe_log_interceptor.dart';
 import 'package:montra_mobile/core/auth/session_tokens.dart';
 import 'package:montra_mobile/core/config/app_config.dart';
@@ -21,11 +23,14 @@ import 'package:montra_mobile/core/config/app_config.dart';
 /// needed: it applies to cookie sessions only, and the app uses bearer
 /// tokens. When [tokens] is given an [AuthInterceptor] is installed; the
 /// refresh client is created without one so refreshing can never recurse.
+/// When [onFeatureUsed] is given a [FeatureUsageInterceptor] reports the
+/// features used (product analytics; a no-op unless the user opted in).
 Dio createApiDio(
   AppConfig config, {
   AuthTokenSource? tokens,
   HttpClientAdapter? adapter,
   bool enableLogging = kDebugMode,
+  void Function(AnalyticsEventInputFeature feature)? onFeatureUsed,
 }) {
   final Dio dio = Dio(
     BaseOptions(
@@ -48,6 +53,9 @@ Dio createApiDio(
   }
   if (tokens != null) {
     dio.interceptors.add(AuthInterceptor(tokens: tokens, retryClient: dio));
+  }
+  if (onFeatureUsed != null) {
+    dio.interceptors.add(FeatureUsageInterceptor(onFeatureUsed: onFeatureUsed));
   }
   if (enableLogging) {
     dio.interceptors.add(SafeLogInterceptor());
@@ -135,6 +143,31 @@ class ApiClient {
         statusCode: response.statusCode,
         requestId: requestId,
       );
+    }
+  }
+
+  /// Sends [endpoint] with a JSON [body] when the success answer is
+  /// `204 No Content` (`POST /analytics/events`); nothing is decoded.
+  /// Failures throw an [ApiException]. The body is never logged.
+  Future<void> sendNoContent(
+    ApiEndpoint endpoint, {
+    Map<String, Object?>? body,
+    Map<String, String> pathParameters = const <String, String>{},
+  }) async {
+    try {
+      await _dio.request<Object?>(
+        endpoint.resolve(pathParameters),
+        data: body,
+        options: Options(
+          method: endpoint.method,
+          extra: <String, Object?>{
+            AuthExtras.requiresAuth: endpoint.requiresAuth,
+            AuthExtras.endpoint: endpoint.path,
+          },
+        ),
+      );
+    } on DioException catch (error) {
+      throw ApiException.fromDio(error);
     }
   }
 

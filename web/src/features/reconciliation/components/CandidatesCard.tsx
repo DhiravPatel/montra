@@ -114,7 +114,7 @@ export function CandidatesCard({ accountId, batchId }: CandidatesCardProps) {
           if (group.length === 0) return null;
           return (
             <section key={kind} aria-labelledby={`candidates-${kind}`} className="space-y-3">
-              <h3 id={`candidates-${kind}`} className="text-base font-semibold text-fg">
+              <h3 id={`candidates-${kind}`} className="text-base font-bold tracking-tight text-fg">
                 {t(kindTitle[kind])}
               </h3>
               <p className="text-sm text-fg-muted">{t(kindEffect[kind])}</p>
@@ -147,11 +147,11 @@ export function CandidatesCard({ accountId, batchId }: CandidatesCardProps) {
 function ItemView({ label, item }: { label: string; item: CandidateItem }) {
   const { t, formatLocale } = useI18n();
   return (
-    <div className="min-w-0 flex-1 space-y-1 rounded-md border border-line p-3">
-      <p className="text-xs font-medium tracking-wide text-fg-muted uppercase">{label}</p>
+    <div className="min-w-0 flex-1 space-y-1.5 rounded-md bg-surface p-3.5">
+      <p className="text-xs font-bold tracking-[0.08em] text-fg-muted uppercase">{label}</p>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 space-y-0.5">
-          <p className="break-words text-sm font-medium text-fg">
+          <p className="break-words text-sm font-semibold text-fg">
             {item.description ?? t('reconciliation.candidates.noDescription')}
           </p>
           <p className="text-sm text-fg-muted">
@@ -203,7 +203,7 @@ function CandidateItemView({ accountId, candidate }: { accountId: string; candid
   };
 
   return (
-    <li className="space-y-3 rounded-lg border border-line p-4">
+    <li className="space-y-3 rounded-lg bg-surface-muted p-4">
       <div className="flex flex-col gap-3 md:flex-row">
         <ItemView label={t(labels.left)} item={candidate.left} />
         <div className="flex flex-1 flex-col gap-2">

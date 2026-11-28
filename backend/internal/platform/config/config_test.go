@@ -58,6 +58,22 @@ func TestDevAuthRateIsDevelopmentOnly(t *testing.T) {
 	}
 }
 
+// The end-to-end test hooks exist only in development and test: staging
+// and production refuse to start with them.
+func TestTestHooksAreDevelopmentAndTestOnly(t *testing.T) {
+	for _, env := range []string{"development", "test"} {
+		if err := load(t, map[string]string{"APP_ENV": env, "AUTH_COOKIE_SECURE": "false", "TEST_HOOKS_ENABLED": "true"}); err != nil {
+			t.Fatalf("%s refused the test hooks: %v", env, err)
+		}
+	}
+	for _, env := range []string{"staging", "production"} {
+		err := load(t, map[string]string{"APP_ENV": env, "TEST_HOOKS_ENABLED": "true"})
+		if err == nil || !strings.Contains(err.Error(), "TEST_HOOKS_ENABLED") {
+			t.Fatalf("%s accepted the test hooks: %v", env, err)
+		}
+	}
+}
+
 // Staging and production refuse database URLs that would not verify the
 // server certificate and host name (DB-002); development and test are not
 // checked, so local plaintext URLs keep working.
@@ -110,6 +126,80 @@ func TestDatabaseTLSRequiredOutsideDevelopment(t *testing.T) {
 		if err := load(t, map[string]string{"APP_ENV": env, "AUTH_COOKIE_SECURE": "false",
 			"DATABASE_URL": "postgres://app:secret@localhost:5432/montra_dev?sslmode=disable", "DATABASE_MIGRATION_URL": "postgres://owner@localhost/montra_dev"}); err != nil {
 			t.Fatalf("%s refused a local plaintext URL: %v", env, err)
+		}
+	}
+}
+
+// Tracing and upload scanning are off by default and validated when on.
+func TestTracingAndFileScanConfig(t *testing.T) {
+	if err := load(t, nil); err != nil {
+		t.Fatalf("defaults rejected: %v", err)
+	}
+	for _, tc := range []struct {
+		vals map[string]string
+		want string // "" = accepted
+	}{
+		{map[string]string{"TRACING_ENABLED": "true"}, "OTEL_EXPORTER_OTLP_ENDPOINT"},
+		{map[string]string{"TRACING_ENABLED": "true", "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4318"}, ""},
+		{map[string]string{"TRACING_ENABLED": "true", "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "http://tempo:4318/v1/traces"}, ""},
+		{map[string]string{"TRACING_SAMPLE_RATIO": "1.5"}, "TRACING_SAMPLE_RATIO"},
+		{map[string]string{"FILE_SCAN_CLAMD_ADDR": "localhost:3310"}, ""},
+		{map[string]string{"FILE_SCAN_CLAMD_ADDR": "clamd"}, "FILE_SCAN_CLAMD_ADDR"},
+		// Contact discovery (FRND-003) needs its pepper when it is on.
+		{map[string]string{"SOCIAL_CONTACT_DISCOVERY_ENABLED": "true"}, "SOCIAL_CONTACT_HASH_KEY"},
+		{map[string]string{"SOCIAL_CONTACT_DISCOVERY_ENABLED": "true", "SOCIAL_CONTACT_HASH_KEY": "short"}, "SOCIAL_CONTACT_HASH_KEY"},
+		{map[string]string{"SOCIAL_CONTACT_DISCOVERY_ENABLED": "true", "SOCIAL_CONTACT_HASH_KEY": "KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio="}, ""},
+		{map[string]string{"SOCIAL_CONTACT_HASH_KEY": "KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio="}, ""},
+	} {
+		err := load(t, tc.vals)
+		if tc.want == "" && err != nil {
+			t.Errorf("%v rejected: %v", tc.vals, err)
+		}
+		if tc.want != "" && (err == nil || !strings.Contains(err.Error(), tc.want)) {
+			t.Errorf("%v: err = %v, want mention of %s", tc.vals, err, tc.want)
+		}
+	}
+}
+
+// Passkey relying-party settings derive from WEB_APP_URL and accept the
+// Android app-origin form; Google sign-in is off unless both credentials are
+// set, and its issuer can be replaced only outside staging and production.
+func TestPasskeyAndGoogleConfig(t *testing.T) {
+	cfg, err := LoadFrom(func(k string) (string, bool) {
+		vals := map[string]string{
+			"APP_ENV": "development", "AUTH_COOKIE_SECURE": "false", "DATABASE_URL": "postgres://unused/none?sslmode=verify-full",
+			"DATA_ENCRYPTION_KEYS": "t1:KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio=", "URL_SIGNING_KEY": "KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio=",
+			"STORAGE_PROVIDER": "disabled", "EMAIL_PROVIDER": "smtp", "SMTP_HOST": "smtp.invalid", "WEB_APP_URL": "https://app.montra.example:8443/",
+		}
+		v, ok := vals[k]
+		return v, ok
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Auth.PasskeyRPID != "app.montra.example" || len(cfg.Auth.PasskeyOrigins) != 1 || cfg.Auth.PasskeyOrigins[0] != "https://app.montra.example:8443" {
+		t.Fatalf("derived rp id/origins = %q %q", cfg.Auth.PasskeyRPID, cfg.Auth.PasskeyOrigins)
+	}
+	if cfg.Auth.GoogleEnabled() || cfg.Auth.GoogleIssuer != GoogleDefaultIssuer {
+		t.Fatalf("google should be off by default: %+v", cfg.Auth)
+	}
+	if err := load(t, map[string]string{"APP_ENV": "development", "AUTH_COOKIE_SECURE": "false",
+		"AUTH_PASSKEY_ORIGINS": "https://app.montra.example,android:apk-key-hash:pNiP5iKyQ8JwgGOaKA1zGPUPJIS-0H1xKCQcfIoGLck"}); err != nil {
+		t.Fatalf("android origin refused: %v", err)
+	}
+	if err := load(t, map[string]string{"APP_ENV": "development", "AUTH_COOKIE_SECURE": "false", "AUTH_PASSKEY_ORIGINS": "https://app.montra.example/path"}); err == nil {
+		t.Fatal("origin with a path accepted")
+	}
+	if err := load(t, map[string]string{"APP_ENV": "development", "AUTH_COOKIE_SECURE": "false", "AUTH_GOOGLE_CLIENT_ID": "id-only"}); err == nil {
+		t.Fatal("client id without secret accepted")
+	}
+	if err := load(t, map[string]string{"APP_ENV": "test", "AUTH_COOKIE_SECURE": "false", "AUTH_GOOGLE_ISSUER": "http://127.0.0.1:9/fake"}); err != nil {
+		t.Fatalf("test issuer override refused: %v", err)
+	}
+	for _, env := range []string{"staging", "production"} {
+		err := load(t, map[string]string{"APP_ENV": env, "AUTH_GOOGLE_ISSUER": "https://fake.example"})
+		if err == nil || !strings.Contains(err.Error(), "AUTH_GOOGLE_ISSUER") {
+			t.Fatalf("%s accepted a non-Google issuer: %v", env, err)
 		}
 	}
 }

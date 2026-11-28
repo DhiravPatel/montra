@@ -73,6 +73,12 @@ class TogetherScreen extends ConsumerWidget {
               onTap: () => context.push(AppRoutes.groups),
             ),
             _HubTile(
+              icon: Icons.handshake_outlined,
+              title: l10n.lbTitle,
+              subtitle: l10n.lbTogetherSubtitle,
+              onTap: () => context.push(AppRoutes.lendBorrow),
+            ),
+            _HubTile(
               icon: Icons.forum_outlined,
               title: l10n.togetherCommunities,
               subtitle: l10n.togetherCommunitiesSubtitle,
@@ -95,14 +101,16 @@ class TogetherScreen extends ConsumerWidget {
               child: SectionHeading(l10n.togetherJoinSection),
             ),
             ListTile(
-              leading: const Icon(Icons.link),
+              leading: const CircleAvatar(child: Icon(Icons.link, size: 20)),
               title: Text(l10n.groupJoinTitle),
               subtitle: Text(l10n.togetherJoinGroupSubtitle),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.joinGroup),
             ),
             ListTile(
-              leading: const Icon(Icons.add_link),
+              leading: const CircleAvatar(
+                child: Icon(Icons.add_link, size: 20),
+              ),
               title: Text(l10n.togetherJoinCommunity),
               subtitle: Text(l10n.togetherJoinCommunitySubtitle),
               trailing: const Icon(Icons.chevron_right),

@@ -101,7 +101,7 @@ export function RecentSearches({ onRun, onCleared }: RecentSearchesProps) {
               >
                 <Icon name="history" className="text-fg-muted" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium text-fg">{item.query}</span>
+                  <span className="block truncate font-semibold text-fg">{item.query}</span>
                   {details.length > 0 ? (
                     <span className="block text-sm text-fg-muted">{details.join(' · ')}</span>
                   ) : null}

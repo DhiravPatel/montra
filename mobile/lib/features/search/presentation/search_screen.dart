@@ -18,9 +18,14 @@ import 'package:montra_mobile/core/widgets/error_messages.dart';
 import 'package:montra_mobile/core/widgets/layout.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
+import 'package:montra_mobile/features/claims/domain/claims_display.dart';
+import 'package:montra_mobile/features/credit_cards/domain/credit_cards_display.dart';
+import 'package:montra_mobile/features/insurance/domain/insurance_display.dart';
+import 'package:montra_mobile/features/investments/domain/investments_display.dart';
 import 'package:montra_mobile/features/people/presentation/people_pickers.dart';
 import 'package:montra_mobile/features/search/data/search_api.dart';
 import 'package:montra_mobile/features/search/domain/search_display.dart';
+import 'package:montra_mobile/features/tax_saver/domain/tax_saver_display.dart';
 
 /// The person's recent searches (`GET /search/recent`).
 final FutureProvider<List<RecentDto>> recentSearchesProvider =
@@ -372,7 +377,17 @@ class _RecentSearches extends ConsumerWidget {
           ),
           for (final RecentDto r in items)
             ListTile(
-              leading: const Icon(Icons.history),
+              leading: ExcludeSemantics(
+                child: CircleAvatar(
+                  backgroundColor: Theme.of(context)
+                      .colorScheme
+                      .surfaceContainerHigh,
+                  foregroundColor: Theme.of(context)
+                      .colorScheme
+                      .onSurfaceVariant,
+                  child: const Icon(Icons.history),
+                ),
+              ),
               title: Text(r.query),
               subtitle: Text(
                 '${searchScopeLabel(l10n, r.scope)} · '
@@ -426,7 +441,17 @@ class _ResultsList extends StatelessWidget {
                 t.description ?? t.merchant ?? l10n.searchUntitled;
             children.add(
               ListTile(
-                leading: Icon(s.icon),
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
                 title: Text(title),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -450,7 +475,17 @@ class _ResultsList extends StatelessWidget {
           for (final PostHit p in results.posts) {
             children.add(
               ListTile(
-                leading: Icon(s.icon),
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
                 title: Text(p.title),
                 subtitle: Text(
                   '${p.communityName} · '
@@ -480,12 +515,245 @@ class _ResultsList extends StatelessWidget {
               ),
             );
           }
+        case SearchSection.ious:
+          for (final IouHit h in results.ious) {
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(iouHitName(l10n, h)),
+                subtitle: Text(
+                  namedHitKind(l10n, s, h.status.json) ?? h.status.json,
+                ),
+                onTap: () => context.push(AppRoutes.lendBorrowIou(h.id)),
+              ),
+            );
+          }
+        case SearchSection.ownedItems:
+          for (final OwnedItemHit h in results.ownedItems) {
+            final String subtitle = ownedItemHitSubtitle(l10n, h);
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.name),
+                subtitle: subtitle.isEmpty ? null : Text(subtitle),
+                onTap: () => context.push(AppRoutes.ownedItem(h.id)),
+              ),
+            );
+          }
+        case SearchSection.loans:
+          for (final LoanHit h in results.loans) {
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.lenderLabel),
+                subtitle: Text(loanHitSubtitle(l10n, h)),
+                onTap: () => context.push(AppRoutes.loan(h.id)),
+              ),
+            );
+          }
+        case SearchSection.claims:
+          for (final ClaimHit h in results.claims) {
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.title),
+                subtitle: Text(
+                  '${h.payerName} · ${claimStatusLabel(l10n, h.status.json)}',
+                ),
+                onTap: () => context.push(AppRoutes.claim(h.id)),
+              ),
+            );
+          }
+        case SearchSection.holdings:
+          for (final HoldingHit h in results.holdings) {
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.label),
+                subtitle: Text(
+                  <String>[
+                    holdingTypeLabel(l10n, h.holdingType.json),
+                    if ((h.institutionLabel ?? '').isNotEmpty)
+                      h.institutionLabel!,
+                    if (h.status != HoldingHitStatus.active)
+                      holdingStatusLabel(l10n, h.status.json),
+                  ].join(' · '),
+                ),
+                onTap: () => context.push(AppRoutes.holding(h.id)),
+              ),
+            );
+          }
+        case SearchSection.cards:
+          for (final CardHit h in results.cards) {
+            final String subtitle = cardHitSubtitle(l10n, h);
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.name),
+                subtitle: subtitle.isEmpty ? null : Text(subtitle),
+                onTap: () => context.push(AppRoutes.creditCard(h.id)),
+              ),
+            );
+          }
+        case SearchSection.policies:
+          for (final PolicyHit h in results.policies) {
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.label),
+                subtitle: Text(
+                  <String>[
+                    insuranceKindLabel(l10n, h.kind.json),
+                    if ((h.insurerLabel ?? '').isNotEmpty) h.insurerLabel!,
+                    if (h.status != PolicyHitStatus.active)
+                      policyEndLabel(l10n, h.status.json),
+                  ].join(' · '),
+                ),
+                onTap: () => context.push(AppRoutes.insurancePolicy(h.id)),
+              ),
+            );
+          }
+        case SearchSection.taxEntries:
+          for (final TaxEntryHit h in results.taxEntries) {
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.description),
+                subtitle: Text(taxEntryHitSubtitle(l10n, h)),
+                onTap: () => context.push(AppRoutes.taxSaverEntry(h.id)),
+              ),
+            );
+          }
+        case SearchSection.trackedProducts:
+          for (final TrackedProductHit h in results.trackedProducts) {
+            children.add(
+              ListTile(
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
+                title: Text(h.name),
+                subtitle: Text(
+                  <String>[
+                    if ((h.group ?? '').isNotEmpty) h.group!,
+                    l10n.pbPerUnitOnly(switch (h.unit.json) {
+                      'piece' => l10n.pbUnitPiece,
+                      'pack' => l10n.pbUnitPack,
+                      'hour' => l10n.pbUnitHour,
+                      'visit' => l10n.pbUnitVisit,
+                      'month' => l10n.pbUnitMonth,
+                      final String u => u,
+                    }),
+                    if (h.archived) l10n.pbArchived,
+                  ].join(' · '),
+                ),
+                onTap: () => context.push(AppRoutes.priceBookProduct(h.id)),
+              ),
+            );
+          }
         case _:
           for (final NamedHit h in namedHits(results, s)) {
             final String? kind = namedHitKind(l10n, s, h.kind);
             children.add(
               ListTile(
-                leading: Icon(s.icon),
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: Icon(s.icon),
+                  ),
+                ),
                 title: Text(h.name),
                 subtitle: kind == null ? null : Text(kind),
                 onTap: () {

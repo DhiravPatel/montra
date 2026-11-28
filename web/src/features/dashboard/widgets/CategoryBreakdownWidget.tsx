@@ -100,7 +100,7 @@ export function CategoryBreakdownWidget({ summary, title, drill }: WidgetProps) 
                       label: (
                         <Link
                           to={link(slice)}
-                          className="font-medium underline-offset-4 hover:underline"
+                          className="font-semibold underline-offset-4 hover:underline"
                         >
                           {name(slice)}
                         </Link>

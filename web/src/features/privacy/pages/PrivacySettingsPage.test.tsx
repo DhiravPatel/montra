@@ -3,7 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Consent, Deletion, ExportJob, Legal, Limits } from '@/features/privacy/types';
+import { productAnalytics } from '@/shared/analytics/instance';
+import { makePreferences } from '@/tests/financeFixtures';
 import { API, envelope, errorBody, makeUser } from '@/tests/fixtures';
+import { testBackend } from '@/tests/msw/backend';
 import { server } from '@/tests/msw/server';
 import {
   EXPORT_FILE_ID,
@@ -284,6 +287,58 @@ describe('PrivacySettingsPage: consents', () => {
     expect(
       await within(choices).findByRole('heading', { name: 'Location on transactions' }),
     ).toBeVisible();
+  });
+});
+
+describe('PrivacySettingsPage: product analytics (PA-001)', () => {
+  it('says exactly what is counted, and withdrawing stops sending before the API answers', async () => {
+    testBackend.preferences = makePreferences({ analytics_opt_in: true });
+    const state = servePrivacy({
+      consents: [
+        ...requiredConsents(),
+        makeConsent({ consent_type: 'product_analytics', version: '2026-11-13' }),
+      ],
+    });
+    let release: () => void = () => undefined;
+    const answered = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let enabledWhenAsked: boolean | null = null;
+    server.use(
+      http.delete(`${API}/me/consents/:type`, async () => {
+        enabledWhenAsked = productAnalytics.isEnabled();
+        await answered;
+        state.consents = state.consents.filter((c) => c.consent_type !== 'product_analytics');
+        testBackend.preferences = makePreferences({ analytics_opt_in: false });
+        return HttpResponse.json(envelope({ ok: true }));
+      }),
+    );
+    const { events } = await openPrivacy();
+    await waitFor(() => {
+      expect(productAnalytics.isEnabled()).toBe(true);
+    });
+    expect(
+      screen.getByText(/Montra counts which screens you open .* never which budget/),
+    ).toBeVisible();
+    expect(
+      screen.getByText(/never sends amounts, merchants, names, notes, account or transaction IDs/),
+    ).toBeVisible();
+    expect(screen.getByText(/Turning this off stops sending immediately/)).toBeVisible();
+    productAnalytics.featureUsed('goal_created');
+    expect(productAnalytics.pending()).toBe(1);
+
+    await events.click(screen.getByRole('button', { name: 'Withdraw: Anonymous usage counts' }));
+    await waitFor(() => {
+      expect(enabledWhenAsked).toBe(false);
+    });
+    expect(productAnalytics.pending()).toBe(0);
+    release();
+    expect(await screen.findByText('Anonymous usage counts: consent withdrawn')).toBeVisible();
+    // The preference (the same setting) is read again and stays off.
+    await waitFor(() => {
+      expect(productAnalytics.isEnabled()).toBe(false);
+    });
+    expect(testBackend.analyticsBatches).toEqual([]);
   });
 });
 

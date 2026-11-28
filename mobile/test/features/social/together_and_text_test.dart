@@ -109,6 +109,12 @@ void main() {
         find.text('Split expenses with a household, trip or friends'),
         findsOneWidget,
       );
+      // The hub lists more entries now (Lend & Borrow sits above), so scroll.
+      await tester.scrollUntilVisible(
+        find.text('Join a group with a link'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Join a group with a link'));
       await tester.pumpAndSettle();
       expect(locationOf(r.router), '/groups/join');
@@ -175,6 +181,9 @@ void main() {
               target: 'Ben',
             );
             expect(text, isNotEmpty, reason: '$locale ${kind.json}');
+            // A kitty closes by itself once every settle-up is confirmed, so
+            // its summary card names the kitty, not a person (as on web).
+            if (kind == GroupActivityDtoKind.kittyClosed) continue;
             expect(
               text.contains('Asha') || text.contains('Ben'),
               isTrue,

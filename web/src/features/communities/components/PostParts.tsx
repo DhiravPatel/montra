@@ -1,5 +1,6 @@
 import { useCurrentUser } from '@/shared/auth/AuthContext';
 import { Alert } from '@/shared/components/Alert';
+import { Icon } from '@/shared/components/Icon';
 import { StatusBadge } from '@/shared/components/StatusBadge';
 import { formatDateTime, formatRelativeTime, parseTimestamp } from '@/shared/formatting/dates';
 import { useNow } from '@/shared/hooks/useNow';
@@ -31,21 +32,31 @@ export function AuthorLine({
   const now = useNow();
   const created = parseTimestamp(createdAt);
   const edited = parseTimestamp(editedAt);
+  // Decorative: the author's first letter in a circle (photos are never loaded).
+  const initial = Array.from(author.display_name.trim())[0]?.toLocaleUpperCase(formatLocale) ?? '';
   return (
-    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-fg-muted">
-      <PersonName name={author.display_name} username={author.username} />
-      {mine ? <span>({t('communities.post.you')})</span> : null}
-      {created ? (
-        <time dateTime={createdAt} title={formatDateTime(created, formatLocale, user.timezone)}>
-          {formatRelativeTime(created, formatLocale, now)}
-        </time>
-      ) : null}
-      {edited ? (
-        <span title={formatDateTime(edited, formatLocale, user.timezone)}>
-          {t('communities.post.edited')}
-        </span>
-      ) : null}
-    </p>
+    <div className="flex items-center gap-3">
+      <span
+        aria-hidden="true"
+        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent"
+      >
+        {initial || <Icon name="user" className="size-4" />}
+      </span>
+      <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-fg-muted">
+        <PersonName name={author.display_name} username={author.username} />
+        {mine ? <span>({t('communities.post.you')})</span> : null}
+        {created ? (
+          <time dateTime={createdAt} title={formatDateTime(created, formatLocale, user.timezone)}>
+            {formatRelativeTime(created, formatLocale, now)}
+          </time>
+        ) : null}
+        {edited ? (
+          <span title={formatDateTime(edited, formatLocale, user.timezone)}>
+            {t('communities.post.edited')}
+          </span>
+        ) : null}
+      </p>
+    </div>
   );
 }
 

@@ -369,7 +369,7 @@ func TestDashboardAlertsRenewalsRecurringAndLayout(t *testing.T) {
 		return out
 	}
 	def := layout(a.c)
-	if len(def) != 15 || def[0]["key"] != "balances" || def[2]["key"] != "alerts" {
+	if len(def) < 15 || def[0]["key"] != "balances" || def[2]["key"] != "alerts" { // feature widgets (think_twice, cash_drawer, lend_borrow, ...) follow at the end
 		t.Fatalf("default layout = %v", def)
 	}
 	var patch []any

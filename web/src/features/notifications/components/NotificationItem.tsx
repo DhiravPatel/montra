@@ -21,9 +21,10 @@ interface NotificationItemProps {
 }
 
 /**
- * One notification. Unread ones are marked with a "New" badge (icon and
- * text) and a bolder title, never by color alone. Titles and bodies are
- * server-written summaries, rendered as plain text.
+ * One notification (a VirtualList row; the list supplies the `<li>`).
+ * Unread ones are marked with a "New" badge (icon and text) and a bolder
+ * title, never by color alone. Titles and bodies are server-written
+ * summaries, rendered as plain text.
  */
 export function NotificationItem({
   notification,
@@ -41,11 +42,11 @@ export function NotificationItem({
   const created = parseTimestamp(notification.created_at);
 
   return (
-    <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start">
-      <div className="flex min-w-0 flex-1 gap-3">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex min-w-0 flex-1 gap-4">
         <span
           className={cx(
-            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg',
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-full',
             unread ? 'bg-accent-soft text-accent' : 'bg-surface-muted text-fg-muted',
           )}
         >
@@ -77,7 +78,7 @@ export function NotificationItem({
           {notification.body ? (
             <p className="text-sm break-words text-fg-muted">{notification.body}</p>
           ) : null}
-          <p className="text-xs text-fg-muted">
+          <p className="text-sm text-fg-muted">
             {t(categoryLabelKey(notification.category))}
             {created ? (
               <>
@@ -93,9 +94,9 @@ export function NotificationItem({
           </p>
         </div>
       </div>
-      <div className="flex shrink-0 flex-wrap gap-2 ps-13 sm:ps-0">
+      <div className="flex max-w-full shrink-0 flex-wrap gap-1 ps-10.5 sm:ps-0">
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           loading={pending}
           aria-label={`${unread ? t('notifications.item.markRead') : t('notifications.item.markUnread')}: ${notification.title}`}
@@ -119,6 +120,6 @@ export function NotificationItem({
           {archived ? t('notifications.item.unarchive') : t('notifications.item.archive')}
         </Button>
       </div>
-    </li>
+    </div>
   );
 }

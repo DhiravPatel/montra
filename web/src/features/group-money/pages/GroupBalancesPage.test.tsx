@@ -249,6 +249,28 @@ describe('GroupBalancesPage', () => {
     expect(seen.suggestions).toContain('?mine=true');
   });
 
+  it('marks payments imported from Splitwise in the list', async () => {
+    serveMoneyGroup();
+    serveBalances({
+      settlements: [
+        makeSettlement({
+          import: {
+            source: 'splitwise',
+            batch_id: '5b5b5b5b-0000-4000-8000-000000000001',
+            net: false,
+          },
+        }),
+      ],
+    });
+    renderRoute(PATH, { user: signedIn() });
+    await findPageHeading('Balances');
+    const payments = await screen.findByRole('region', { name: 'Payments' });
+    await within(payments).findByRole('link', { name: 'Meera Rao paid you' });
+    expect(
+      within(payments).getByText('Imported from Splitwise', { exact: true }),
+    ).toBeInTheDocument();
+  });
+
   it('says when everyone is settled up and nothing was recorded', async () => {
     serveMoneyGroup();
     serveBalances({

@@ -76,6 +76,7 @@ const consentTitles: Readonly<Record<string, MessageKey>> = {
   terms: 'privacySettings.consent.terms.title',
   privacy_policy: 'privacySettings.consent.privacy_policy.title',
   integration: 'privacySettings.consent.integration.title',
+  money_map_release: 'privacySettings.consent.money_map_release.title',
 };
 
 /** A consent type's name; a type this app doesn't know yet falls back to a generic label. */

@@ -67,7 +67,7 @@ function Confirmation({ sent, signedIn }: { sent: Sent; signedIn: boolean }) {
       <h2
         ref={heading}
         tabIndex={-1}
-        className="flex items-center gap-2 text-lg font-semibold text-fg outline-none"
+        className="flex items-center gap-2 text-lg font-bold tracking-tight text-fg outline-none"
       >
         <Icon name="check-circle" className="size-5 text-success" />
         {t('support.contact.sent.title')}
@@ -148,101 +148,104 @@ export function ContactPage() {
 
   const { errors } = form.formState;
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:py-16">
-      <h1
-        tabIndex={-1}
-        data-page-heading=""
-        className="text-2xl font-semibold tracking-tight text-fg outline-none sm:text-3xl"
-      >
-        {t('support.contact.title')}
-      </h1>
-      <p className="mt-2 text-fg-muted">{t('support.contact.description')}</p>
-      <div className="mt-6 rounded-xl border border-line bg-surface p-6 shadow-card sm:p-8">
-        {sent ? (
-          <Confirmation sent={sent} signedIn={signedIn} />
-        ) : (
-          <form onSubmit={onSubmit} noValidate className="space-y-5">
-            {signedIn ? (
-              <Alert tone="info" title={t('support.contact.signedIn.title')}>
-                <p>
-                  {t('support.contact.signedIn.body')}{' '}
-                  <TextLink to={paths.help}>{t('support.contact.signedIn.link')}</TextLink>
+    <div className="brand-backdrop">
+      <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
+        <h1
+          tabIndex={-1}
+          data-page-heading=""
+          className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-fg outline-none sm:text-4xl"
+        >
+          {t('support.contact.title')}
+        </h1>
+        <p className="mt-1.5 text-fg-muted">{t('support.contact.description')}</p>
+        <div className="mt-6 rounded-2xl border border-line bg-surface p-5 shadow-card sm:mt-8 sm:p-8">
+          {sent ? (
+            <Confirmation sent={sent} signedIn={signedIn} />
+          ) : (
+            <form onSubmit={onSubmit} noValidate className="space-y-5">
+              {signedIn ? (
+                <Alert tone="info" title={t('support.contact.signedIn.title')}>
+                  <p>
+                    {t('support.contact.signedIn.body')}{' '}
+                    <TextLink to={paths.help}>{t('support.contact.signedIn.link')}</TextLink>
+                  </p>
+                </Alert>
+              ) : null}
+              <SafetyNotice />
+              <FormAlert message={formError} />
+              <Select
+                label={t('support.form.kind')}
+                placeholder={t('support.form.kindPlaceholder')}
+                options={CONTACT_KINDS.map((value) => ({ value, label: t(kindLabel[value]) }))}
+                help={isContactKind(kind) ? t(kindHelp[kind]) : t('support.form.kindHelp')}
+                error={errors.kind?.message}
+                {...form.register('kind')}
+              />
+              {kind === 'security' ? (
+                <p className="text-sm text-fg-muted">
+                  {t('support.contact.securityEmail')}{' '}
+                  <ExternalLink href={`mailto:${appConfig.securityEmail}`}>
+                    {appConfig.securityEmail}
+                  </ExternalLink>
                 </p>
-              </Alert>
-            ) : null}
-            <SafetyNotice />
-            <FormAlert message={formError} />
-            <Select
-              label={t('support.form.kind')}
-              placeholder={t('support.form.kindPlaceholder')}
-              options={CONTACT_KINDS.map((value) => ({ value, label: t(kindLabel[value]) }))}
-              help={isContactKind(kind) ? t(kindHelp[kind]) : t('support.form.kindHelp')}
-              error={errors.kind?.message}
-              {...form.register('kind')}
-            />
-            {kind === 'security' ? (
-              <p className="text-sm text-fg-muted">
-                {t('support.contact.securityEmail')}{' '}
-                <ExternalLink href={`mailto:${appConfig.securityEmail}`}>
-                  {appConfig.securityEmail}
-                </ExternalLink>
-              </p>
-            ) : null}
-            <TextField
-              label={t('support.contact.email')}
-              help={t('support.contact.emailHelp')}
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              spellCheck={false}
-              error={errors.email?.message}
-              {...form.register('email')}
-            />
-            <TextField
-              label={t('support.form.subject')}
-              maxLength={SUBJECT_MAX}
-              autoComplete="off"
-              error={errors.subject?.message}
-              {...form.register('subject')}
-            />
-            <TextArea
-              label={t('support.form.body')}
-              help={t('support.form.bodyHelp')}
-              rows={6}
-              maxLength={BODY_MAX}
-              autoComplete="off"
-              error={errors.body?.message}
-              {...form.register('body')}
-            />
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              {retry.remaining > 0 ? (
-                // Silent countdown: the error above was already announced.
-                <p className="text-sm text-fg-muted" aria-live="off">
-                  {t('support.contact.retryIn', { wait: formatWait(t, retry.remaining) })}
-                </p>
-              ) : (
-                <span />
-              )}
-              <Button
-                type="submit"
-                loading={mutation.isPending}
-                // Stays focusable while waiting; submitting is ignored until the wait ends.
-                // (This prop replaces the button's own, so it covers `loading` too.)
-                aria-disabled={retry.blocked || mutation.isPending || undefined}
-                className="sm:ms-auto"
-              >
-                <Icon name="mail" className="size-4" />
-                {t('support.contact.submit')}
-              </Button>
-            </div>
-          </form>
+              ) : null}
+              <TextField
+                label={t('support.contact.email')}
+                help={t('support.contact.emailHelp')}
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                spellCheck={false}
+                error={errors.email?.message}
+                {...form.register('email')}
+              />
+              <TextField
+                label={t('support.form.subject')}
+                maxLength={SUBJECT_MAX}
+                autoComplete="off"
+                error={errors.subject?.message}
+                {...form.register('subject')}
+              />
+              <TextArea
+                label={t('support.form.body')}
+                help={t('support.form.bodyHelp')}
+                rows={6}
+                maxLength={BODY_MAX}
+                autoComplete="off"
+                error={errors.body?.message}
+                {...form.register('body')}
+              />
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                {retry.remaining > 0 ? (
+                  // Silent countdown: the error above was already announced.
+                  <p className="text-sm text-fg-muted" aria-live="off">
+                    {t('support.contact.retryIn', { wait: formatWait(t, retry.remaining) })}
+                  </p>
+                ) : (
+                  <span />
+                )}
+                <Button
+                  type="submit"
+                  loading={mutation.isPending}
+                  // Stays focusable while waiting; submitting is ignored until the wait ends.
+                  // (This prop replaces the button's own, so it covers `loading` too.)
+                  aria-disabled={retry.blocked || mutation.isPending || undefined}
+                  className="sm:ms-auto"
+                >
+                  <Icon name="mail" className="size-4" />
+                  {t('support.contact.submit')}
+                </Button>
+              </div>
+            </form>
+          )}
+        </div>
+        {signedIn ? null : (
+          <p className="mt-6 text-center text-sm text-fg-muted">
+            {t('support.contact.signInHint')}{' '}
+            <TextLink to={paths.signIn}>{t('nav.signIn')}</TextLink>
+          </p>
         )}
       </div>
-      {signedIn ? null : (
-        <p className="mt-6 text-center text-sm text-fg-muted">
-          {t('support.contact.signInHint')} <TextLink to={paths.signIn}>{t('nav.signIn')}</TextLink>
-        </p>
-      )}
     </div>
   );
 }

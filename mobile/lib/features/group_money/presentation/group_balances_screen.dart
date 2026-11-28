@@ -10,6 +10,7 @@ import 'package:montra_mobile/core/help/help_guide.dart';
 import 'package:montra_mobile/core/help/help_guide_button.dart';
 import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/layout.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
@@ -99,39 +100,16 @@ class _GroupBalancesScreenState extends ConsumerState<GroupBalancesScreen> {
   Widget _body(BuildContext context, GroupBalancesDto b, GroupPeople people) {
     final AppLocalizations l10n = context.l10n;
     final ThemeData theme = Theme.of(context);
-    final String locale = Localizations.localeOf(context).toString();
+    final TextStyle? muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
     final bool simplified = _simplified ?? b.simplifyEnabled;
     final List<GroupTransferDto> debts = simplified
         ? b.simplified
         : b.originalDebts;
     return ScrollableContent(
       children: <Widget>[
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(Insets.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.gxYourBalance,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                ),
-                const SizedBox(height: Insets.xs),
-                NetText(b.myNet, style: theme.textTheme.headlineSmall),
-                const SizedBox(height: Insets.xs),
-                Text(
-                  l10n.gxComputedAt(
-                    formatDateTime(b.computedAt, locale: locale),
-                  ),
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
-          ),
-        ),
+        HeroSurface(child: _MyBalanceHero(balances: b)),
         if (b.disputedExpenses > 0) ...<Widget>[
           const SizedBox(height: Insets.sm),
           NoticeBanner(
@@ -179,13 +157,13 @@ class _GroupBalancesScreenState extends ConsumerState<GroupBalancesScreen> {
                 simplified
                     ? l10n.gxDebtsSimplifiedHelp
                     : l10n.gxDebtsOriginalHelp,
-                style: theme.textTheme.bodySmall,
+                style: muted,
               ),
             ),
             if (debts.isEmpty)
               Padding(
                 padding: const EdgeInsets.all(Insets.md),
-                child: Text(l10n.gxNothingOwed),
+                child: Text(l10n.gxNothingOwed, style: muted),
               ),
             for (final GroupTransferDto t in debts)
               _TransferTile(
@@ -204,8 +182,52 @@ class _GroupBalancesScreenState extends ConsumerState<GroupBalancesScreen> {
           ],
         ),
         const SizedBox(height: Insets.md),
-        Text(l10n.gxNoMoneyMoves, style: theme.textTheme.bodySmall),
+        Text(
+          l10n.gxNoMoneyMoves,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: 96),
+      ],
+    );
+  }
+}
+
+/// The caller's balance on the hero surface, with when it was computed.
+class _MyBalanceHero extends StatelessWidget {
+  const _MyBalanceHero({required this.balances});
+
+  final GroupBalancesDto balances;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    final ThemeData theme = Theme.of(context);
+    final String locale = Localizations.localeOf(context).toString();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.gxYourBalance,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        const SizedBox(height: Insets.xs),
+        NetText(balances.myNet, style: theme.textTheme.headlineMedium),
+        const SizedBox(height: Insets.sm),
+        Text(
+          l10n.gxComputedAt(
+            formatDateTime(balances.computedAt, locale: locale),
+          ),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
       ],
     );
   }
@@ -249,7 +271,9 @@ class _Suggestions extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: Insets.md),
           child: Text(
             l10n.gxSuggestionsHelp,
-            style: Theme.of(context).textTheme.bodySmall,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
         if (data == null && s.hasError && !s.isLoading)
@@ -271,7 +295,12 @@ class _Suggestions extends ConsumerWidget {
         else if (data.suggestions.isEmpty)
           Padding(
             padding: const EdgeInsets.all(Insets.md),
-            child: Text(mine ? l10n.gxNoSuggestionsMine : l10n.gxNothingOwed),
+            child: Text(
+              mine ? l10n.gxNoSuggestionsMine : l10n.gxNothingOwed,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           )
         else
           for (final GroupTransferDto t in data.suggestions)
@@ -307,13 +336,39 @@ class _TransferTile extends ConsumerWidget {
     final String to = people.name(l10n, t.toUserId, fallback: t.toName);
     final String amount = formatMoney(context, ref, t.amount);
     return ListTile(
-      leading: Icon(t.involvesMe ? Icons.person : Icons.swap_horiz),
+      leading: CircleAvatar(
+        backgroundColor: t.involvesMe
+            ? null
+            : Theme.of(context).colorScheme.surfaceContainerHighest,
+        foregroundColor: t.involvesMe
+            ? null
+            : Theme.of(context).colorScheme.onSurfaceVariant,
+        child: Icon(t.involvesMe ? Icons.person : Icons.swap_horiz, size: 20),
+      ),
       title: Text(l10n.gxPays(from, to)),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          MoneyText(t.amount),
+          MoneyText(t.amount, style: Theme.of(context).textTheme.titleMedium),
           if (t.involvesMe) Text(l10n.gxInvolvesYou),
+          // Either person of a pair can move their balance into a shared
+          // IOU in Lend & Borrow (the other person accepts).
+          if (t.involvesMe && people.canWrite)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => context.push(
+                  AppRoutes.lendBorrowMoveGroupBalance(
+                    groupId,
+                    people.isMe(t.fromUserId) ? t.toUserId : t.fromUserId,
+                    amount: t.amount.amount,
+                    currency: t.amount.currency,
+                  ),
+                ),
+                icon: const Icon(Icons.handshake_outlined),
+                label: Text(l10n.lbMoveToLendBorrow),
+              ),
+            ),
         ],
       ),
       trailing: offerRecord && people.canWrite
@@ -380,6 +435,8 @@ class _MemberBalanceTile extends ConsumerWidget {
           ),
         if (m.pendingIn.amountMinor != 0)
           DetailRow(label: l10n.gxBalancePendingIn, value: money(m.pendingIn)),
+        if (m.kittyMoved.amountMinor != 0)
+          DetailRow(label: l10n.ktBalanceMoved, value: money(m.kittyMoved)),
         if (status != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(

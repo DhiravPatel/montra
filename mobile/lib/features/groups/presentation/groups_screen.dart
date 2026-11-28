@@ -130,7 +130,7 @@ class _GroupTile extends StatelessWidget {
     final AppLocalizations l10n = context.l10n;
     final bool archived = group.status == GroupDtoStatus.archived;
     return ListTile(
-      leading: const Icon(Icons.groups_outlined),
+      leading: const CircleAvatar(child: Icon(Icons.groups_outlined, size: 20)),
       title: Text(group.name),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,7 +175,9 @@ class _InvitationTile extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         ListTile(
-          leading: const Icon(Icons.mail_outline),
+          leading: const CircleAvatar(
+            child: Icon(Icons.mail_outline, size: 20),
+          ),
           title: Text(invitation.groupName),
           subtitle: Text(
             inviter == null

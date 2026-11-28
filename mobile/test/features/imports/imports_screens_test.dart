@@ -203,7 +203,7 @@ void main() {
         '/imports/new?account_id=acc-1',
       );
 
-      expect(find.textContaining("PDF statements aren't supported"), findsOne);
+      expect(find.textContaining('text-based PDF statements work'), findsOne);
       expect(find.text('HDFC Savings · INR'), findsOneWidget);
       await tester.tap(find.text('Choose a file'));
       await tester.pumpAndSettle();
@@ -359,6 +359,65 @@ void main() {
         find.textContaining("This file type can't be imported"),
         findsOneWidget,
       );
+      expect(find.text('Try another file'), findsOneWidget);
+    });
+
+    testWidgets('a PDF read from its text layer says so, with its notes', (
+      WidgetTester tester,
+    ) async {
+      when(() => api.get('imp-1')).thenAnswer(
+        (_) async => ImportBatchDto.fromJson(<String, Object?>{
+          ...importBatch(
+            notes: const <String>[
+              'Read from the PDF text layer.',
+              'Table recognized.',
+              '2 wrapped lines were joined.',
+            ],
+            noteCodes: const <String>[
+              'pdf_text_layer',
+              'pdf_table_detected_by_header',
+              'pdf_rows_joined',
+            ],
+            noteParams: const <String, String>{
+              'header_page': '1',
+              'joined_lines': '2',
+            },
+          ).toJson(),
+          'source_format': 'pdf',
+          'parser_version': 'pdf-text-1',
+        }),
+      );
+      stubRows(<ImportRowDto>[importRow()]);
+      await pump(tester, '/imports/imp-1');
+      expect(
+        find.text("Read from the PDF's text, without AI."),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Read from the text in the PDF itself, without AI'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('2 wrapped lines were joined onto the rows above'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a scanned PDF fails with a reason that names the fix', (
+      WidgetTester tester,
+    ) async {
+      when(() => api.get('imp-1')).thenAnswer(
+        (_) async => importBatch(
+          status: 'failed',
+          errorCode: 'pdf_no_text_layer',
+          errorMessage: 'This PDF has no text layer.',
+          withTotals: false,
+        ),
+      );
+      await pump(tester, '/imports/imp-1');
+      expect(find.text("Couldn't import"), findsOneWidget);
+      expect(find.textContaining('scanned image'), findsOneWidget);
+      expect(find.textContaining('net banking'), findsOneWidget);
       expect(find.text('Try another file'), findsOneWidget);
     });
 

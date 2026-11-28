@@ -25,6 +25,9 @@ const List<OptionalConsent> optionalConsents = <OptionalConsent>[
   OptionalConsent(ConsentVersionDtoType.contactsDiscovery),
   OptionalConsent(ConsentVersionDtoType.aiProcessing, grantable: false),
   OptionalConsent(ConsentVersionDtoType.aiReceiptProcessing, grantable: false),
+  // Recorded by saving the Money Map release rules; withdrawing it here
+  // turns automatic release off.
+  OptionalConsent(ConsentVersionDtoType.moneyMapRelease, grantable: false),
 ];
 
 /// Consents accepted at sign-up and needed to use Montra.
@@ -43,6 +46,7 @@ String consentTitle(AppLocalizations l10n, ConsentVersionDtoType type) =>
       ConsentVersionDtoType.marketingEmail => l10n.privacyConsentMarketing,
       ConsentVersionDtoType.productAnalytics => l10n.privacyConsentAnalytics,
       ConsentVersionDtoType.contactsDiscovery => l10n.privacyConsentContacts,
+      ConsentVersionDtoType.moneyMapRelease => l10n.privacyConsentMoneyMap,
       ConsentVersionDtoType.aiProcessing => l10n.privacyConsentAi,
       ConsentVersionDtoType.aiReceiptProcessing =>
         l10n.privacyConsentAiReceipts,
@@ -59,6 +63,7 @@ String consentBody(
   ConsentVersionDtoType.marketingEmail => l10n.privacyConsentMarketingBody,
   ConsentVersionDtoType.productAnalytics => l10n.privacyConsentAnalyticsBody,
   ConsentVersionDtoType.contactsDiscovery => l10n.privacyConsentContactsBody,
+  ConsentVersionDtoType.moneyMapRelease => l10n.privacyConsentMoneyMapBody,
   ConsentVersionDtoType.aiProcessing => l10n.privacyConsentAiBody,
   ConsentVersionDtoType.aiReceiptProcessing =>
     l10n.privacyConsentAiReceiptsBody,

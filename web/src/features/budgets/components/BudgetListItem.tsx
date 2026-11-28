@@ -17,10 +17,10 @@ export function BudgetListItem({ budget }: { budget: Budget }) {
     details.push(formatLocalDateRange(progress.period_start, progress.period_end, formatLocale));
   }
   return (
-    <li className="space-y-4 rounded-lg border border-line p-4">
+    <li className="space-y-4 rounded-lg bg-surface-muted p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <h3 className="text-base font-semibold text-fg">
+          <h3 className="text-base font-bold tracking-tight text-fg">
             <Link to={budgetPath(budget.id)} className="underline-offset-4 hover:underline">
               {budget.name}
             </Link>
@@ -54,7 +54,7 @@ export function BudgetListItem({ budget }: { budget: Budget }) {
       </div>
       {progress ? (
         <div className="space-y-3">
-          <BudgetMeter name={budget.name} progress={progress} />
+          <BudgetMeter name={budget.name} progress={progress} onTile />
           <PaceBadge pace={progress.pace} />
         </div>
       ) : (

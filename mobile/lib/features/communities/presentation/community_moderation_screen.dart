@@ -14,13 +14,14 @@ import 'package:montra_mobile/core/widgets/status_label.dart';
 import 'package:montra_mobile/features/communities/application/communities_providers.dart';
 import 'package:montra_mobile/features/communities/data/communities_api.dart';
 import 'package:montra_mobile/features/communities/domain/community_display.dart';
+import 'package:montra_mobile/features/communities/presentation/community_images.dart';
 import 'package:montra_mobile/features/communities/presentation/community_widgets.dart';
 import 'package:montra_mobile/features/moderation/domain/moderation_display.dart';
 
 /// The moderators' tools for one community: the report queue (with the
-/// reported excerpt, how many reports the target has, and actions), open
-/// appeals to uphold or overturn, and the moderation log with "reverse".
-/// Reported content is shown as plain text.
+/// reported excerpt and images, how many reports the target has, and
+/// actions), open appeals to uphold or overturn, and the moderation log
+/// with "reverse". Reported content is shown as plain text.
 class CommunityModerationScreen extends ConsumerWidget {
   /// Creates the screen for [communityRef].
   const CommunityModerationScreen({required this.communityRef, super.key});
@@ -177,6 +178,7 @@ class _ReportCard extends ConsumerWidget {
     final ModerationActionInputTargetType? content = _contentType;
     final String? author = r.targetUserId;
     return Card(
+      margin: const EdgeInsets.symmetric(vertical: Insets.xs),
       child: Padding(
         padding: const EdgeInsets.all(Insets.md),
         child: Column(
@@ -198,6 +200,11 @@ class _ReportCard extends ConsumerWidget {
                 maxLines: 6,
                 overflow: TextOverflow.ellipsis,
               ),
+            ],
+            if (r.images case final List<ModerationReportImageDto> images
+                when images.isNotEmpty) ...<Widget>[
+              const SizedBox(height: Insets.sm),
+              ReportedImages(images: images),
             ],
             if (r.details case final String details
                 when details.isNotEmpty) ...<Widget>[
@@ -351,6 +358,7 @@ class _AppealsTab extends ConsumerWidget {
         children: <Widget>[
           for (final ModerationAppealDto a in data)
             Card(
+              margin: const EdgeInsets.symmetric(vertical: Insets.xs),
               child: Padding(
                 padding: const EdgeInsets.all(Insets.md),
                 child: Column(

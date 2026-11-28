@@ -218,7 +218,7 @@ function CategoryChanges({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-fg">{t('analytics.compare.categoriesTitle')}</h3>
+        <h3 className="text-sm font-bold text-fg">{t('analytics.compare.categoriesTitle')}</h3>
         {deltas.length > TOP ? (
           <ShowAllToggle
             expanded={showAll}
@@ -285,7 +285,7 @@ function CategoryChanges({
                     : { uncategorized: 'true' }),
                   type: SPENDING_TYPES,
                 })}
-                className="font-medium underline-offset-4 hover:underline"
+                className="font-semibold underline-offset-4 hover:underline"
               >
                 {name(delta)}
               </Link>
@@ -376,7 +376,7 @@ export function CompareView({ filters, onChange, enabled }: ViewProps) {
             type="date"
             value={filters.compareFrom}
             max={filters.compareTo || undefined}
-            className="min-w-40"
+            className="min-w-[min(10rem,100%)]"
             error={customOutOfOrder ? t('validation.dateOrder') : undefined}
             onChange={(event) => {
               onChange({ ...filters, compareFrom: event.target.value });
@@ -387,7 +387,7 @@ export function CompareView({ filters, onChange, enabled }: ViewProps) {
             type="date"
             value={filters.compareTo}
             min={filters.compareFrom || undefined}
-            className="min-w-40"
+            className="min-w-[min(10rem,100%)]"
             onChange={(event) => {
               onChange({ ...filters, compareTo: event.target.value });
             }}

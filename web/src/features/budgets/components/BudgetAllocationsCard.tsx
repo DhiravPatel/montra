@@ -63,7 +63,7 @@ export function BudgetAllocationsCard({ budget }: { budget: Budget }) {
           return (
             <li key={allocation.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-medium text-fg">
+                <p className="font-semibold text-fg">
                   {name}
                   {hasTarget && allocation.label ? (
                     <span className="font-normal text-fg-muted"> · {allocation.label}</span>

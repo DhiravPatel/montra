@@ -381,7 +381,16 @@ class _PayFormState extends ConsumerState<_PayForm> {
             leading: const Icon(Icons.check_circle),
             title: Text(linked.title),
             subtitle: Text(l10n.billChosenPayment),
-            trailing: MoneyText(linked.amount),
+            trailing: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+              ),
+              child: MoneyText(
+                linked.amount,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.end,
+              ),
+            ),
           ),
         ),
       ],

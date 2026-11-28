@@ -1,5 +1,5 @@
 // Package statement parses untrusted bank statement files (CSV, XLSX,
-// OFX/QFX) into plain text tables and normalizes mapped rows (spec §4.10,
+// OFX/QFX and text-based PDF) into plain text tables and normalizes mapped rows (spec §4.10,
 // §20B.11). It is pure: no I/O beyond the byte slice it is given, strict
 // size limits, and spreadsheet formulas are never evaluated (only cached
 // cell values are read).
@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"time"
 	"unicode/utf16"
 	"unicode/utf8"
 )
@@ -29,14 +30,37 @@ type Limits struct {
 	MaxColumns          int
 	MaxCellRunes        int
 	MaxXLSXUncompressed int64
+	// PDF: pages read, total inflated stream bytes (decompression bombs),
+	// glyphs extracted and wall time; zero means the default.
+	MaxPDFPages        int
+	MaxPDFUncompressed int64
+	MaxPDFGlyphs       int
+	PDFTimeout         time.Duration
 }
 
 // DefaultLimits are used by the import worker.
-var DefaultLimits = Limits{MaxRows: 20000, MaxColumns: 64, MaxCellRunes: 1000, MaxXLSXUncompressed: 64 << 20}
+var DefaultLimits = Limits{MaxRows: 20000, MaxColumns: 64, MaxCellRunes: 1000, MaxXLSXUncompressed: 64 << 20,
+	MaxPDFPages: 60, MaxPDFUncompressed: 64 << 20, MaxPDFGlyphs: 1_500_000, PDFTimeout: 20 * time.Second}
+
+func (l Limits) withPDFDefaults() Limits {
+	if l.MaxPDFPages <= 0 {
+		l.MaxPDFPages = DefaultLimits.MaxPDFPages
+	}
+	if l.MaxPDFUncompressed <= 0 {
+		l.MaxPDFUncompressed = DefaultLimits.MaxPDFUncompressed
+	}
+	if l.MaxPDFGlyphs <= 0 {
+		l.MaxPDFGlyphs = DefaultLimits.MaxPDFGlyphs
+	}
+	if l.PDFTimeout <= 0 {
+		l.PDFTimeout = DefaultLimits.PDFTimeout
+	}
+	return l
+}
 
 // Error is a user-facing parse failure.
 type Error struct {
-	Code    string // unsupported_format | too_large | too_many_rows | too_many_columns | malformed | empty
+	Code    string // unsupported_format | too_large | too_many_rows | too_many_columns | malformed | empty | pdf_encrypted | pdf_no_text_layer | pdf_table_not_found | pdf_too_many_pages
 	Message string
 }
 
@@ -48,7 +72,7 @@ func fail(code, format string, a ...any) error {
 
 // Table is a parsed file: text rows plus format metadata.
 type Table struct {
-	Format        string // csv | xlsx | ofx
+	Format        string // csv | xlsx | ofx | pdf
 	ParserVersion string
 	Encoding      string // utf-8 | utf-8-bom | utf-16le | utf-16be | windows-1252 (csv)
 	Delimiter     string // csv only
@@ -56,6 +80,12 @@ type Table struct {
 	Source        []int // 1-based source line (CSV), sheet row (XLSX) or record number (OFX) of each row
 	HeaderRow     int   // index into Rows of the detected header row, -1 when none
 	Statement     *StatementInfo
+	// Notes are what the parser itself wants the user to check (PDF: which
+	// path read the file, joined lines); Suggest puts them first.
+	Notes []Note
+	// SignHint is a sign convention the parser derived for a single amount
+	// column (PDF: Cr suffixes mark money in), honoured by Suggest.
+	SignHint string
 }
 
 // StatementInfo carries statement-level facts when the format provides them.
@@ -66,7 +96,7 @@ type StatementInfo struct {
 	ClosingAsOf    string
 }
 
-// Parse dispatches on format ("csv", "xlsx" or "ofx").
+// Parse dispatches on format ("csv", "xlsx", "ofx" or "pdf").
 func Parse(data []byte, format string, lim Limits) (*Table, error) {
 	if len(bytes.TrimSpace(data)) == 0 {
 		return nil, fail("empty", "The file is empty.")
@@ -80,8 +110,10 @@ func Parse(data []byte, format string, lim Limits) (*Table, error) {
 		t, err = parseXLSX(data, lim)
 	case "ofx":
 		t, err = parseOFX(data, lim)
+	case "pdf":
+		t, err = parsePDF(data, lim)
 	default:
-		return nil, fail("unsupported_format", "This file type cannot be imported. Use CSV, XLSX or OFX/QFX.")
+		return nil, fail("unsupported_format", "This file type cannot be imported. Use CSV, XLSX, OFX/QFX or a text-based PDF statement.")
 	}
 	if err != nil {
 		return nil, err
@@ -89,7 +121,7 @@ func Parse(data []byte, format string, lim Limits) (*Table, error) {
 	if len(t.Rows) == 0 {
 		return nil, fail("empty", "No rows were found in the file.")
 	}
-	if t.Format != "ofx" {
+	if t.Format != "ofx" && t.Format != "pdf" {
 		t.HeaderRow = DetectHeader(t.Rows)
 	}
 	return t, nil

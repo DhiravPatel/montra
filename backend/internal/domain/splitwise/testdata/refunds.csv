@@ -1,0 +1,9 @@
+﻿Date,Description,Category,Cost,Currency,Asha Rao,Bilal Khan,Chen Wei
+
+2026-04-01,Concert tickets,Music,3000.00,INR,2000.00,-1000.00,-1000.00
+2026-04-02,Refund: concert tickets,Music,-3000.00,INR,-2000.00,1000.00,1000.00
+2026-04-03,Partial refund: hotel,Hotel,-600.00,INR,-400.00,200.00,200.00
+2026-04-04,Store refund to Bilal,Shopping,90.00,INR,30.00,-60.00,30.00
+2026-04-05,Cancelled cab,Taxi,-120.00,INR,0.00,-60.00,60.00
+
+2026-11-19,Total balance, , ,INR,-370.00,80.00,290.00

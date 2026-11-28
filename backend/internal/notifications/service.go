@@ -426,6 +426,14 @@ func (s *Service) ListPushEndpoints(ctx context.Context) ([]PushEndpointDTO, err
 // PushConfigDTO tells clients which push channels this server can deliver.
 type PushConfigDTO struct {
 	WebPush WebPushConfig `json:"web_push"`
+	FCM     FCMConfig     `json:"fcm"`
+}
+
+// FCMConfig is the mobile (Firebase Cloud Messaging) set-up: whether this
+// server holds FCM credentials. The app can register a device either way;
+// deliveries are recorded as not configured until the owner adds them.
+type FCMConfig struct {
+	Available bool `json:"available" doc:"false when this server has no FCM credentials: phone notifications are registered but not sent"`
 }
 
 // WebPushConfig is the browser (Web Push) set-up. The VAPID public key is a
@@ -437,10 +445,11 @@ type WebPushConfig struct {
 
 // PushSettings returns the push configuration clients subscribe with.
 func (s *Service) PushSettings() PushConfigDTO {
-	if s.WebPush == nil {
-		return PushConfigDTO{}
+	out := PushConfigDTO{FCM: FCMConfig{Available: s.FCM != nil}}
+	if s.WebPush != nil {
+		out.WebPush = WebPushConfig{Available: true, VAPIDPublicKey: s.WebPush.PublicKey()}
 	}
-	return PushConfigDTO{WebPush: WebPushConfig{Available: true, VAPIDPublicKey: s.WebPush.PublicKey()}}
+	return out
 }
 
 // DeletePushEndpoint removes a push registration.
@@ -605,20 +614,21 @@ type pushResult struct{ endpoints, sent, retry, gone int }
 func (s *Service) push(ctx context.Context, uid uuid.UUID, channel string, nid uuid.UUID, title, body string, link *string, category, priority string) (pushResult, error) {
 	kind := map[string]string{"web_push": "webpush", "push": "fcm"}[channel]
 	type ep struct {
-		id  uuid.UUID
-		ct  []byte
-		kid string
+		id    uuid.UUID
+		ct    []byte
+		kid   string
+		label *string
 	}
 	var eps []ep
 	if err := s.DB.WithSystemTx(ctx, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `select e.id, e.subscription_ciphertext, e.key_id from push_endpoints e where e.user_id = $1 and e.kind = $2
+		rows, err := tx.Query(ctx, `select e.id, e.subscription_ciphertext, e.key_id, e.device_label from push_endpoints e where e.user_id = $1 and e.kind = $2
 			and e.disabled_at is null and `+liveEndpoint+` order by e.created_at desc limit 10`, uid, kind)
 		if err != nil {
 			return err
 		}
 		eps, err = pgx.CollectRows(rows, func(r pgx.CollectableRow) (ep, error) {
 			var e ep
-			err := r.Scan(&e.id, &e.ct, &e.kid)
+			err := r.Scan(&e.id, &e.ct, &e.kid, &e.label)
 			return e, err
 		})
 		return err
@@ -652,7 +662,11 @@ func (s *Service) push(ctx context.Context, uid uuid.UUID, channel string, nid u
 			s.providerCall("webpush", serr, time.Since(start))
 		} else {
 			start := time.Now()
-			serr = s.FCM.Send(ctx, string(secret), title, body, map[string]string{"url": deep, "id": nid.String(), "category": category}, high)
+			// Identifiers only: the app re-reads the notification before it
+			// shows or opens anything. One collapse key per category keeps an
+			// offline phone from piling up the same kind of alert.
+			serr = s.FCM.Send(ctx, FCMMessage{Token: string(secret), Title: title, Body: body, High: high, CollapseKey: "montra." + category,
+				Data: map[string]string{"notification_id": nid.String(), "deep_link": deep, "category": category}})
 			s.providerCall("fcm", serr, time.Since(start))
 		}
 		switch {
@@ -665,8 +679,16 @@ func (s *Service) push(ctx context.Context, uid uuid.UUID, channel string, nid u
 		case errors.Is(serr, ErrEndpointGone):
 			res.gone++
 			_ = s.DB.WithSystemTx(ctx, func(tx pgx.Tx) error {
-				_, err := tx.Exec(ctx, `update push_endpoints set disabled_at = now() where id = $1`, e.id)
-				return err
+				if _, err := tx.Exec(ctx, `update push_endpoints set disabled_at = now() where id = $1`, e.id); err != nil {
+					return err
+				}
+				if kind != "fcm" {
+					return nil
+				}
+				// FCM reported the token unregistered (the app was removed or
+				// reinstalled, or its data cleared): tell the person in the app,
+				// once per device, so they know to turn push on again there.
+				return s.deviceUnregisteredNotice(ctx, tx, uid, e.id, e.label)
 			})
 		case errors.Is(serr, ErrPushRetry):
 			res.retry++
@@ -679,6 +701,20 @@ func (s *Service) push(ctx context.Context, uid uuid.UUID, channel string, nid u
 		}
 	}
 	return res, nil
+}
+
+// deviceUnregisteredNotice records an in-app only notification (no email,
+// no push) that a phone stopped receiving push notifications. The title
+// and body name at most the device model the app registered with.
+func (s *Service) deviceUnregisteredNotice(ctx context.Context, tx pgx.Tx, uid, endpointID uuid.UUID, label *string) error {
+	body := "A phone that received Montra notifications no longer does. Open Montra on that phone and turn phone notifications on again in Settings → Notifications."
+	if label != nil && strings.TrimSpace(*label) != "" {
+		body = fmt.Sprintf("%s no longer receives Montra notifications. Open Montra on that phone and turn phone notifications on again in Settings → Notifications.", clipRunes(strings.TrimSpace(*label), 120))
+	}
+	_, _, err := Create(ctx, tx, Notification{UserID: uid, Category: "system", EventType: "push.device_unregistered",
+		Title: "Phone notifications stopped on a device", Body: body, DeepLink: "/settings/notifications",
+		Priority: "normal", DedupeKey: "push_gone:" + endpointID.String(), InAppOnly: true})
+	return err
 }
 
 // Routes mounts the notification center endpoints.

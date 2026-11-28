@@ -98,7 +98,7 @@ export function CategoriesStep({ onNext, onBack, advancing }: StepProps) {
                     <li key={category.id}>
                       <label
                         htmlFor={id}
-                        className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-line px-3 py-2 text-sm text-fg has-[:checked]:border-accent has-[:checked]:bg-accent-soft"
+                        className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-transparent bg-surface-muted px-3 py-2 text-sm font-medium text-fg transition-colors motion-reduce:transition-none hover:border-line-strong has-[:checked]:border-accent has-[:checked]:bg-accent-soft"
                       >
                         <input
                           id={id}

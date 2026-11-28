@@ -22,6 +22,23 @@ String calendarKindLabel(AppLocalizations l10n, CalendarItemKind kind) =>
       CalendarItemKind.subscriptionRenewal => l10n.calendarKindRenewal,
       CalendarItemKind.trialEnd => l10n.calendarKindTrialEnd,
       CalendarItemKind.goalTarget => l10n.calendarKindGoal,
+      CalendarItemKind.thinkTwiceDecision => l10n.calendarKindThinkTwice,
+      CalendarItemKind.iouPromise => l10n.calendarKindIouPromise,
+      CalendarItemKind.itemDueBack => l10n.calendarKindItemDueBack,
+      CalendarItemKind.giftEvent => l10n.calendarKindGiftEvent,
+      CalendarItemKind.warrantyEnd => l10n.calendarKindWarrantyEnd,
+      CalendarItemKind.returnWindowEnd => l10n.calendarKindReturnWindowEnd,
+      CalendarItemKind.serviceDue => l10n.calendarKindServiceDue,
+      CalendarItemKind.moneyMapReview => l10n.calendarKindMoneyMapReview,
+      CalendarItemKind.emiDue => l10n.calendarKindEmiDue,
+      CalendarItemKind.depositMaturity => l10n.calendarKindDepositMaturity,
+      CalendarItemKind.cardDue => l10n.calendarKindCardDue,
+      CalendarItemKind.cardStatement => l10n.calendarKindCardStatement,
+      CalendarItemKind.premiumDue => l10n.calendarKindPremiumDue,
+      CalendarItemKind.policyEnds => l10n.calendarKindPolicyEnds,
+      // Cash-flow Forecast: the first day an account is projected under
+      // its buffer (title: the account's name).
+      CalendarItemKind.lowBalance => l10n.forecastCalendarLowBalance,
       CalendarItemKind.unrecognized => l10n.calendarKindOther,
     };
 
@@ -33,6 +50,21 @@ IconData calendarKindIcon(CalendarItemKind kind) => switch (kind) {
   CalendarItemKind.subscriptionRenewal => Icons.autorenew,
   CalendarItemKind.trialEnd => Icons.hourglass_bottom,
   CalendarItemKind.goalTarget => Icons.flag_outlined,
+  CalendarItemKind.thinkTwiceDecision => Icons.hourglass_top_outlined,
+  CalendarItemKind.iouPromise => Icons.handshake_outlined,
+  CalendarItemKind.itemDueBack => Icons.assignment_return_outlined,
+  CalendarItemKind.giftEvent => Icons.redeem_outlined,
+  CalendarItemKind.warrantyEnd => Icons.verified_user_outlined,
+  CalendarItemKind.returnWindowEnd => Icons.assignment_return_outlined,
+  CalendarItemKind.serviceDue => Icons.build_outlined,
+  CalendarItemKind.moneyMapReview => Icons.shield_outlined,
+  CalendarItemKind.emiDue => Icons.account_balance_outlined,
+  CalendarItemKind.depositMaturity => Icons.savings_outlined,
+  CalendarItemKind.cardDue => Icons.credit_card_outlined,
+  CalendarItemKind.cardStatement => Icons.receipt_outlined,
+  CalendarItemKind.premiumDue => Icons.shield_outlined,
+  CalendarItemKind.policyEnds => Icons.event_busy_outlined,
+  CalendarItemKind.lowBalance => Icons.trending_down,
   CalendarItemKind.unrecognized => Icons.event_outlined,
 };
 
@@ -57,6 +89,12 @@ IconData calendarKindIcon(CalendarItemKind kind) => switch (kind) {
     l10n.calendarStatusTarget,
     StatusTone.neutral,
     Icons.flag_outlined,
+  ),
+  // A Think Twice item's wait ends: time to decide (no amount).
+  CalendarItemStatus.decision => (
+    l10n.calendarStatusDecision,
+    StatusTone.neutral,
+    Icons.how_to_vote_outlined,
   ),
   CalendarItemStatus.scheduled => occurrenceStatusLabel(
     l10n,
@@ -94,9 +132,50 @@ String? calendarItemLocation(CalendarItem item) => switch (item.entityType) {
     item.entityId,
   ),
   CalendarItemEntityType.goal => AppRoutes.goalDetail(item.entityId),
+  CalendarItemEntityType.wishlistItem => AppRoutes.thinkTwiceItem(
+    item.entityId,
+  ),
+  // Lend & Borrow promise dates and due-back dates.
+  CalendarItemEntityType.iou => AppRoutes.lendBorrowIou(item.entityId),
+  CalendarItemEntityType.itemLoan => AppRoutes.lendBorrowItem(item.entityId),
+  CalendarItemEntityType.giftEvent => AppRoutes.giftEvent(item.entityId),
+  // Things I Own: warranty, return-window and service dates.
+  CalendarItemEntityType.ownedItem => AppRoutes.ownedItem(item.entityId),
+  // Money Map: the six-monthly review date.
+  CalendarItemEntityType.moneyMap => AppRoutes.moneyMap,
+  // Loans: EMI due dates (`emi_due`).
+  CalendarItemEntityType.loan => AppRoutes.loan(item.entityId),
+  // Investments: deposit maturities (`deposit_maturity`).
+  CalendarItemEntityType.holding => AppRoutes.holding(item.entityId),
+  // Credit Card Manager: due dates (`card_due`) and statements to record
+  // (`card_statement`).
+  CalendarItemEntityType.creditCard => AppRoutes.creditCard(item.entityId),
+  // Insurance: premium due dates (`premium_due`) and term ends
+  // (`policy_ends`).
+  CalendarItemEntityType.insurancePolicy => AppRoutes.insurancePolicy(
+    item.entityId,
+  ),
+  // Cash-flow Forecast: a low balance ahead (`low_balance`) opens the
+  // forecast.
+  CalendarItemEntityType.account => AppRoutes.forecast,
   CalendarItemEntityType.groupRecurringExpense ||
   CalendarItemEntityType.unrecognized => null,
 };
+
+/// A calendar item's title. A Lend & Borrow promise date is with a person:
+/// the server sends their name only when `party_kind` is `named`, so the
+/// app shows its own words for a deleted member or a Montra member whose
+/// name is hidden.
+String calendarItemTitle(AppLocalizations l10n, CalendarItem item) =>
+    switch (item.partyKind) {
+      CalendarItemPartyKind.deleted => l10n.lbDeletedMember,
+      CalendarItemPartyKind.montraUser ||
+      CalendarItemPartyKind.unrecognized => l10n.lbMontraMember,
+      CalendarItemPartyKind.named || null =>
+        item.title.isEmpty && item.kind == CalendarItemKind.iouPromise
+            ? l10n.lbMontraMember
+            : item.title,
+    };
 
 /// A month of upcoming bills, recurring items, subscription renewals,
 /// trial ends and goal dates, grouped by day. [initialMonth] is a `YYYY-MM`
@@ -300,9 +379,11 @@ class CalendarItemTile extends StatelessWidget {
     return ListTile(
       onTap: location == null ? null : () => context.push(location),
       leading: CircleAvatar(
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+        foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
         child: ExcludeSemantics(child: Icon(calendarKindIcon(item.kind))),
       ),
-      title: Text(item.title),
+      title: Text(calendarItemTitle(l10n, item)),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: Insets.xs),
         child: Wrap(
@@ -321,7 +402,18 @@ class CalendarItemTile extends StatelessWidget {
           ],
         ),
       ),
-      trailing: amount == null ? null : MoneyText(amount),
+      trailing: amount == null
+          ? null
+          : ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+              ),
+              child: MoneyText(
+                amount,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.end,
+              ),
+            ),
     );
   }
 }

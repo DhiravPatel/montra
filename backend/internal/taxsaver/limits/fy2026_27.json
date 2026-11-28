@@ -1,0 +1,33 @@
+{
+  "fy": "2026-27",
+  "start_year": 2026,
+  "act": "income_tax_act_2025",
+  "act_label": "Income-tax Act, 2025",
+  "status": "pending_review",
+  "review_note": "verify before release: section references under the Income-tax Act, 2025 and every limit are carried over from FY 2025-26 and have not been checked",
+  "source": "Carried over from FY 2025-26 (Income-tax Act, 1961). The Income-tax Act, 2025 applies from 1 April 2026 with different section numbers; Montra does not name them until the owner reviews them. See docs/TAX_SAVER_LIMITS.md.",
+  "categories": [
+    {"category": "investments_and_insurance", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80C", "limit": 150000,
+     "note": "PPF, ELSS, life insurance premiums, tuition fees, home-loan principal and similar, together."},
+    {"category": "home_loan_principal", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80C",
+     "within": "investments_and_insurance", "note": "Counted inside the investments and insurance limit."},
+    {"category": "nps_additional", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80CCD(1B)", "limit": 50000,
+     "note": "Your own NPS contributions, over and above investments and insurance."},
+    {"category": "health_insurance_self_family", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80D",
+     "limit": 25000, "senior_limit": 50000, "senior_basis": "self", "note": "50,000 when you are a senior citizen."},
+    {"category": "health_insurance_parents", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80D",
+     "limit": 25000, "senior_limit": 50000, "senior_basis": "parents", "note": "50,000 when a parent is a senior citizen."},
+    {"category": "preventive_health_checkup", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80D",
+     "limit": 5000, "within": "health_insurance", "note": "Up to 5,000 in total, counted inside the health insurance limits above."},
+    {"category": "education_loan_interest", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80E",
+     "note": "Interest on an education loan; no upper limit."},
+    {"category": "home_loan_interest_self_occupied", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "24(b)",
+     "limit": 200000, "note": "Interest on a loan for a self-occupied house."},
+    {"category": "savings_interest", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80TTA / 80TTB",
+     "limit": 10000, "senior_limit": 50000, "senior_basis": "self", "note": "Savings interest up to 10,000; deposit interest up to 50,000 for senior citizens."},
+    {"category": "donations", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "80G",
+     "note": "Tracked with the 50 % or 100 % eligibility you choose. Montra does not compute a qualifying limit."},
+    {"category": "rent_paid", "section_label": "Income-tax Act, 2025 — section reference pending review", "former_section": "HRA",
+     "note": "Rent paid and receipts only. Montra does not compute an HRA exemption."}
+  ]
+}

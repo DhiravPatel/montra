@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useParams } from 'react-router';
 import { hasErrorCode } from '@/shared/api/errors';
 import { Alert } from '@/shared/components/Alert';
@@ -16,11 +16,12 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useI18n } from '@/shared/i18n/I18nContext';
 import { useGroupBalances, useSettlementSuggestions, useSettlements } from '../api';
 import { GroupMoneyPage } from '../components/GroupMoneyPage';
+import { MoveToLendBorrowDialog } from '../components/MoveToLendBorrowDialog';
 import { type SettlementPrefill, SettlementDialog } from '../components/SettlementDialog';
 import { SettlementRow, TransferList } from '../components/Transfers';
 import { groupMoneyKeys, refreshAfterGroupWrite } from '../keys';
 import { type People, byCurrency, isReadOnlyGroup, usePeople } from '../people';
-import type { GroupBalances, GroupDetail, MemberBalance, Money } from '../types';
+import type { GroupBalances, GroupDetail, GroupTransfer, MemberBalance, Money } from '../types';
 import { HelpGuideLink } from '@/shared/help/HelpGuideLink';
 
 type DebtView = 'simplified' | 'original';
@@ -91,7 +92,12 @@ function Balances({ group }: { group: GroupDetail }) {
             record(null);
           }}
         />
-        <DebtsCard balances={balances.data} people={people} />
+        <DebtsCard
+          balances={balances.data}
+          people={people}
+          groupId={group.id}
+          readOnly={readOnly}
+        />
         <MembersCard balances={balances.data} people={people} />
       </>
     );
@@ -161,25 +167,33 @@ function MyBalanceCard({
   const mine = balances.balances.find((entry) => people.isMe(entry.user_id));
   const net = balances.my_net;
   const direction = sign(net);
+  const headingId = useId();
+  // The page's headline figure: the one hero surface on the balances page.
   return (
-    <Card
-      title={t('groupMoney.balances.yours')}
-      actions={
-        readOnly ? null : (
-          <Button size="sm" onClick={onRecord}>
+    <section aria-labelledby={headingId} className="hero-surface rounded-2xl p-5 sm:p-7">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+        <div className="min-w-0 space-y-3">
+          <h2
+            id={headingId}
+            className="text-xs font-bold tracking-[0.08em] text-fg-muted uppercase"
+          >
+            {t('groupMoney.balances.yours')}
+          </h2>
+          <p className="text-3xl font-extrabold tracking-tight break-words text-fg sm:text-4xl">
+            {direction === 0
+              ? t('groupMoney.balances.settled')
+              : direction > 0
+                ? t('groupMoney.balances.youAreOwed', { amount: format(magnitude(net)) })
+                : t('groupMoney.balances.youOwe', { amount: format(magnitude(net)) })}
+          </p>
+        </div>
+        {readOnly ? null : (
+          <Button onClick={onRecord}>
             <Icon name="handshake" className="size-4" />
             {t('groupMoney.balances.record')}
           </Button>
-        )
-      }
-    >
-      <p className="text-lg font-semibold text-fg">
-        {direction === 0
-          ? t('groupMoney.balances.settled')
-          : direction > 0
-            ? t('groupMoney.balances.youAreOwed', { amount: format(magnitude(net)) })
-            : t('groupMoney.balances.youOwe', { amount: format(magnitude(net)) })}
-      </p>
+        )}
+      </div>
       {mine && sign(mine.pending_out) > 0 ? (
         <p className="mt-2 text-sm text-fg-muted">
           {t('groupMoney.balances.pendingOut', { amount: format(mine.pending_out) })}
@@ -195,13 +209,24 @@ function MyBalanceCard({
           {t('groupMoney.balances.disputed', { count: balances.disputed_expenses })}
         </p>
       ) : null}
-    </Card>
+    </section>
   );
 }
 
-function DebtsCard({ balances, people }: { balances: GroupBalances; people: People }) {
+function DebtsCard({
+  balances,
+  people,
+  groupId,
+  readOnly,
+}: {
+  balances: GroupBalances;
+  people: People;
+  groupId: string;
+  readOnly: boolean;
+}) {
   const { t } = useI18n();
   const [view, setView] = useState<DebtView>(balances.simplify_enabled ? 'simplified' : 'original');
+  const [moving, setMoving] = useState<GroupTransfer | null>(null);
   const transfers = view === 'simplified' ? balances.simplified : balances.original_debts;
   return (
     <Card title={t('groupMoney.balances.debts')} description={t('groupMoney.balances.debtsBody')}>
@@ -239,9 +264,34 @@ function DebtsCard({ balances, people }: { balances: GroupBalances; people: Peop
                 ? t('groupMoney.balances.simplifiedIn', { currency })
                 : t('groupMoney.balances.originalIn', { currency })
             }
+            action={
+              readOnly
+                ? undefined
+                : (transfer) =>
+                    transfer.involves_me ? (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => {
+                          setMoving(transfer);
+                        }}
+                      >
+                        <Icon name="handshake" className="size-4" />
+                        {t('groupMoney.move.action')}
+                      </Button>
+                    ) : null
+            }
           />
         )}
       </div>
+      <MoveToLendBorrowDialog
+        groupId={groupId}
+        transfer={moving}
+        people={people}
+        onClose={() => {
+          setMoving(null);
+        }}
+      />
     </Card>
   );
 }
@@ -266,6 +316,8 @@ function MembersCard({ balances, people }: { balances: GroupBalances; people: Pe
   const groups = byCurrency(balances.balances, (entry) => entry.net.currency);
   // Former members with an open balance stay listed by the server until it is settled.
   const formerListed = balances.balances.some((entry) => entry.member_status !== 'active');
+  // Kitty positions moved into group balances (spec §1.6 F6): shown only when there are any.
+  const kittyMoved = balances.balances.some((entry) => entry.kitty_moved.amount_minor !== 0);
   return (
     <Card
       title={t('groupMoney.balances.members')}
@@ -300,12 +352,13 @@ function MembersCard({ balances, people }: { balances: GroupBalances; people: Pe
                     t('groupMoney.balances.share'),
                     t('groupMoney.balances.sent'),
                     t('groupMoney.balances.received'),
+                    ...(kittyMoved ? [t('groupMoney.kitty.moved')] : []),
                     t('groupMoney.balances.balance'),
                   ].map((column, index) => (
                     <th
                       key={column}
                       scope="col"
-                      className={`py-2 pe-4 font-medium text-fg-muted ${index === 0 ? 'text-start' : 'text-end'}`}
+                      className={`py-2.5 pe-4 text-xs font-bold tracking-[0.08em] text-fg-muted uppercase last:pe-0 ${index === 0 ? 'text-start' : 'text-end'}`}
                     >
                       {column}
                     </th>
@@ -315,29 +368,34 @@ function MembersCard({ balances, people }: { balances: GroupBalances; people: Pe
               <tbody>
                 {rows.map((entry) => (
                   <tr key={entry.user_id} className="border-b border-line last:border-b-0">
-                    <th scope="row" className="py-2 pe-4 text-start font-normal text-fg">
+                    <th scope="row" className="py-3.5 pe-4 text-start font-semibold text-fg">
                       {people.name(entry.user_id, entry.display_name)}
                       {entry.member_status === 'active' ? null : (
-                        <span className="block text-xs text-fg-muted">
+                        <span className="block text-xs font-normal text-fg-muted">
                           {entry.member_status === 'removed'
                             ? t('groupMoney.people.removed')
                             : t('groupMoney.people.leftGroup')}
                         </span>
                       )}
                     </th>
-                    <td className="py-2 pe-4 text-end">
+                    <td className="py-3.5 pe-4 text-end">
                       <MoneyText money={entry.paid} />
                     </td>
-                    <td className="py-2 pe-4 text-end">
+                    <td className="py-3.5 pe-4 text-end">
                       <MoneyText money={entry.share} />
                     </td>
-                    <td className="py-2 pe-4 text-end">
+                    <td className="py-3.5 pe-4 text-end">
                       <MoneyText money={entry.settlements_sent} />
                     </td>
-                    <td className="py-2 pe-4 text-end">
+                    <td className="py-3.5 pe-4 text-end">
                       <MoneyText money={entry.settlements_received} />
                     </td>
-                    <td className="py-2 pe-4 text-end">
+                    {kittyMoved ? (
+                      <td className="py-3.5 pe-4 text-end">
+                        <MoneyText money={entry.kitty_moved} emphasis="signed" />
+                      </td>
+                    ) : null}
+                    <td className="py-3.5 text-end">
                       <NetText entry={entry} />
                     </td>
                   </tr>
@@ -431,7 +489,7 @@ function SuggestionsCard({
       title={t('groupMoney.suggestions.title')}
       description={t('groupMoney.suggestions.body')}
       actions={
-        <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm text-fg">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-fg">
           <input
             type="checkbox"
             checked={mine}
@@ -513,7 +571,7 @@ function SettlementsCard({
       title={t('groupMoney.settlements.title')}
       description={t('groupMoney.settlements.body')}
       actions={
-        <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm text-fg">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-fg">
           <input
             type="checkbox"
             checked={includeVoided}

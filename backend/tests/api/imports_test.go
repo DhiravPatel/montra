@@ -224,14 +224,19 @@ func TestImportMappingRetryRollbackCancelAndUnsupported(t *testing.T) {
 		"Idempotency-Key", key()); r.ErrorCode() != "CONFLICT" {
 		t.Fatalf("confirm after cancel: %s", r.Raw)
 	}
-	// PDF statements are not parsed (no unreviewed extraction).
+	// A damaged PDF (no cross-reference table) fails honestly after parsing;
+	// readable PDFs are covered in imports_pdf_test.go.
 	pdf := []byte("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n" +
 		"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 10 10]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n")
 	pid := uploadFile(t, c, "statement_import", "statement.pdf", "application/pdf", pdf)
 	pb := c.Do(t, http.MethodPost, "/imports", map[string]any{"account_id": acct, "file_id": pid}, "Idempotency-Key", key()).
 		Expect(t, http.StatusCreated).Data()
-	if pb["status"] != "failed" || pb["error_code"] != "unsupported_format" {
+	if pb["status"] != "uploaded" || pb["source_format"] != "pdf" {
 		t.Fatalf("pdf import = %v", pb)
+	}
+	s.RunJobs(t)
+	if pb = batch(t, c, pb["id"].(string)); pb["status"] != "failed" || pb["error_code"] != "malformed" {
+		t.Fatalf("damaged pdf import = %v", pb)
 	}
 }
 

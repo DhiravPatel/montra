@@ -5,6 +5,7 @@ import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/finance/number_locale.dart';
+import 'package:montra_mobile/core/finance/reimbursement_view.dart';
 import 'package:montra_mobile/core/widgets/charts.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
@@ -109,7 +110,7 @@ class _SeriesReport extends ConsumerWidget {
             SectionCard(
               title: l10n.currencyHeading(currency),
               children: <Widget>[
-                if (now == null || now.transactionCount == 0)
+                if (now == null || now.transactionCount == 0) ...<Widget>[
                   AnalyticsEmpty(
                     l10n.dashboardNoActivity(
                       windowText(
@@ -117,9 +118,19 @@ class _SeriesReport extends ConsumerWidget {
                         Localizations.localeOf(context).toString(),
                       ),
                     ),
-                  )
-                else
-                  _SeriesTotals(report: report, now: now, before: before),
+                  ),
+                  // Unexplained cash alone is not a transaction, but the
+                  // cash-flow report still shows it.
+                  if (report == AnalyticsReport.cashFlow)
+                    if (now?.unexplainedCash case final Money unexplained)
+                      UnexplainedCashLine(unexplained),
+                ] else
+                  _SeriesTotals(
+                    report: report,
+                    now: now,
+                    before: before,
+                    reimbursementView: data.reimbursementView?.json,
+                  ),
                 const SizedBox(height: Insets.sm),
               ],
             ),
@@ -156,11 +167,15 @@ class _SeriesTotals extends ConsumerWidget {
     required this.report,
     required this.now,
     required this.before,
+    this.reimbursementView,
   });
 
   final AnalyticsReport report;
   final CashFlowTotals now;
   final CashFlowTotals? before;
+
+  /// `net`, `gross`, or null when the server did not say.
+  final String? reimbursementView;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -186,6 +201,14 @@ class _SeriesTotals extends ConsumerWidget {
             flow: MoneyFlow.inflow,
             previous: before?.refunds,
           ),
+          if (reimbursementViewNote(
+                l10n,
+                view: reimbursementView,
+                reimbursed: now.claimsReimbursed,
+                format: (Money m) => formatMoney(context, ref, m),
+              )
+              case final String note)
+            AnalyticsNote(note),
           AnalyticsNote(l10n.dashboardTransactionCount(now.transactionCount)),
         ],
       ),
@@ -201,7 +224,11 @@ class _SeriesTotals extends ConsumerWidget {
           AnalyticsNote(l10n.dashboardTransactionCount(now.transactionCount)),
         ],
       ),
-      _ => CashFlowRows(totals: now, previous: before),
+      _ => CashFlowRows(
+        totals: now,
+        previous: before,
+        reimbursementView: reimbursementView,
+      ),
     };
   }
 }
@@ -473,6 +500,24 @@ class _CategoriesReportState extends ConsumerState<_CategoriesReport> {
                 window: data.window,
                 income: data.kind == CategoryReportKind.income,
               ),
+              if (data.kind == CategoryReportKind.expense)
+                if (reimbursementViewNote(
+                      l10n,
+                      view: data.reimbursementView?.json,
+                      reimbursed: null,
+                      format: (Money m) => formatMoney(context, ref, m),
+                    )
+                    case final String note)
+                  AnalyticsNote(note),
+              // Outside the category list: unexplained cash is never a
+              // category (spending reports only).
+              if (data.kind == CategoryReportKind.expense)
+                for (final Money u in data.unexplainedCash ?? const <Money>[])
+                  if (u.currency == args.currency) ...<Widget>[
+                    const Divider(height: 1),
+                    UnexplainedCashLine(u),
+                    const SizedBox(height: Insets.sm),
+                  ],
             ],
           ),
         ),
@@ -633,6 +678,14 @@ class _MerchantsReport extends ConsumerWidget {
                 ),
               ),
             ),
+            if (reimbursementViewNote(
+                  l10n,
+                  view: data.reimbursementView?.json,
+                  reimbursed: null,
+                  format: (Money m) => formatMoney(context, ref, m),
+                )
+                case final String note)
+              AnalyticsNote(note),
           ],
         );
       },

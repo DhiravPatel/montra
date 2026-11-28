@@ -195,6 +195,7 @@ const messages = {
   'groups.detail.settleUp': 'हिसाब बराबर करें',
   'groups.detail.recurring': 'आवर्ती बिल',
   'groups.detail.reports': 'रिपोर्ट',
+  'groups.detail.splitwiseImport': 'Splitwise से इम्पोर्ट',
   'groups.archived.title': 'यह समूह संग्रहित है',
   'groups.archived.body':
     'इसका इतिहास देखा जा सकता है, लेकिन मालिक के वापस चालू करने तक कुछ जोड़ा या बदला नहीं जा सकता।',
@@ -302,6 +303,29 @@ const messages = {
   'groups.activity.settlement_voided': '{actor} ने एक भुगतान रद्द किया',
   'groups.activity.settlement_corrected': '{actor} ने एक भुगतान सुधारा',
   'groups.activity.other': '{actor} ने एक बदलाव किया',
+  'groups.activity.splitwise_imported': {
+    one: '{actor} ने Splitwise से {count} रिकॉर्ड इम्पोर्ट किया',
+    other: '{actor} ने Splitwise से {count} रिकॉर्ड इम्पोर्ट किए',
+  },
+  'groups.activity.splitwise_imported_generic': '{actor} ने Splitwise से रिकॉर्ड इम्पोर्ट किए',
+  'groups.activity.splitwise_import_undone': {
+    one: '{actor} ने Splitwise इम्पोर्ट वापस लिया ({count} रिकॉर्ड)',
+    other: '{actor} ने Splitwise इम्पोर्ट वापस लिया ({count} रिकॉर्ड)',
+  },
+  'groups.activity.splitwise_import_undone_generic': '{actor} ने Splitwise इम्पोर्ट वापस लिया',
+  'groups.activity.kitty_started': '{actor} ने एक किटी शुरू की',
+  'groups.activity.kitty_started_named': '{actor} ने किटी “{name}” शुरू की',
+  'groups.activity.kitty_closed': 'एक किटी बंद हुई',
+  'groups.activity.kitty_closed_named': 'किटी “{name}” बंद हुई',
+  'groups.activity.kitty_position_moved': '{actor} ने किटी की स्थिति ग्रुप बैलेंस में डाली',
+  'groups.activity.kitty_position_moved_named':
+    '{actor} ने “{name}” किटी की अपनी स्थिति ग्रुप बैलेंस में डाली',
+  'groups.activity.kitty_closed_rule': '{closed} · {rule}',
+  'groups.activity.kittyRule.return_by_usage': 'उपयोग के अनुसार लौटाया गया',
+  'groups.activity.kittyRule.return_equally': 'बराबर लौटाया गया',
+  'groups.activity.kittyRule.return_by_contribution': 'योगदान के अनुसार लौटाया गया',
+  'groups.activity.kittyRule.roll_over': 'आगे ले जाया गया',
+  'groups.activity.kittyRule.donate': 'ट्रीट पर खर्च किया गया',
   'groups.settings.title': 'समूह की सेटिंग्स',
   'groups.settings.yourRole': 'आपकी भूमिका: {role}',
   'groups.settings.details.title': 'समूह का ब्योरा',
@@ -493,6 +517,10 @@ const messages = {
   'groups.rule.balances_open': 'समूह हटाने से पहले सारे हिसाब बराबर करें।',
   'groups.rule.transfer_ownership_first': 'छोड़ने से पहले मालिकाना हक किसी दूसरे सदस्य को सौंपें।',
   'groups.rule.group_archived': 'यह समूह संग्रहित है। बदलाव करने के लिए इसे वापस चालू करें।',
+  'groups.rule.kitty_position_open':
+    'छोड़ने से पहले अपनी किटी स्थिति का हिसाब करें, या उसे ग्रुप बैलेंस में डालें।',
+  'groups.rule.hand_over_first': 'छोड़ने से पहले अपनी किटी किसी दूसरे सदस्य को सौंपें।',
+  'groups.rule.kitty_active': 'पहले ग्रुप की सक्रिय किटियाँ बंद करें।',
   'groups.rule.currency_locked':
     'खर्च, भुगतान या आवर्ती बिल जुड़ने के बाद समूह की मुद्रा नहीं बदल सकती।',
   'groups.conflict.join_request_pending': 'जुड़ने का एक अनुरोध पहले से एडमिन के इंतज़ार में है।',

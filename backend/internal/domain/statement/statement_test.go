@@ -297,8 +297,8 @@ func TestLimitsAndUnsupported(t *testing.T) {
 	if _, err := Parse([]byte(wide), "csv", DefaultLimits); err == nil || codeOf(err) != "too_many_columns" {
 		t.Fatalf("column limit: %v", err)
 	}
-	if _, err := Parse([]byte("x"), "pdf", DefaultLimits); err == nil || codeOf(err) != "unsupported_format" {
-		t.Fatalf("pdf: %v", err)
+	if _, err := Parse([]byte("x"), "docx", DefaultLimits); err == nil || codeOf(err) != "unsupported_format" {
+		t.Fatalf("docx: %v", err)
 	}
 	if _, err := Parse([]byte("  \n "), "csv", DefaultLimits); err == nil || codeOf(err) != "empty" {
 		t.Fatalf("empty: %v", err)

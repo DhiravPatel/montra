@@ -370,6 +370,31 @@ const messages = {
     'Who owes whom from each expense, netted between each pair of people.',
   'groupMoney.balances.simplifiedIn': 'Fewest payments in {currency}',
   'groupMoney.balances.originalIn': 'Original debts in {currency}',
+  'groupMoney.move.action': 'Move to Lend & Borrow',
+  'groupMoney.move.title': 'Move to Lend & Borrow',
+  'groupMoney.move.body': 'The {amount} between you and {name} continues as a shared loan.',
+  'groupMoney.move.how':
+    'Nothing changes in the group until they confirm. Then the balance counts as settled here, and the loan stays on record in Lend & Borrow. Montra never moves money.',
+  'groupMoney.move.amount': 'Amount to move',
+  'groupMoney.move.amountHelp': 'Leave empty to move the whole balance ({amount}).',
+  'groupMoney.move.promiseDate': 'Promised back by',
+  'groupMoney.move.note': 'Private note',
+  'groupMoney.move.noteHelp': 'Only you can see this.',
+  'groupMoney.move.submit': 'Send for confirmation',
+  'groupMoney.move.done': 'Sent to {name} to confirm',
+  'groupMoney.move.errors.no_balance_to_move': 'There is no balance between you two to move.',
+  'groupMoney.move.errors.amount_exceeds_group_balance':
+    'This is more than the balance between you two: at most {amount}.',
+  'groupMoney.move.errors.amount_exceeds_group_balance_generic':
+    'This is more than the balance between you two.',
+  'groupMoney.move.errors.conversion_pending':
+    'A move of this balance is already waiting for confirmation.',
+  'groupMoney.move.errors.group_balance_changed':
+    'The group balance changed. Ask for a new move to Lend & Borrow.',
+  'groupMoney.move.errors.group_archived': 'This group is archived; restore it to make changes.',
+  'groupMoney.move.errors.record_limit_reached':
+    'You’ve reached the limit of open loans. Close some first.',
+  'groupMoney.move.errors.date_before_given': 'The promise date can’t be before today.',
   'groupMoney.balances.allSettled': 'Everyone is settled up',
   'groupMoney.balances.allSettledBody': 'Nobody owes anyone right now.',
   'groupMoney.balances.formerMembers':
@@ -484,6 +509,11 @@ const messages = {
   'groupMoney.settlement.viewOriginal': 'View the original payment',
   'groupMoney.settlement.viewCorrection': 'View the corrected payment',
   'groupMoney.settlement.voidedTitle': 'This payment was voided',
+  'groupMoney.settlement.converted': 'Moved to Lend & Borrow',
+  'groupMoney.settlement.convertedTitle': 'Moved to Lend & Borrow',
+  'groupMoney.settlement.convertedBody':
+    'This balance continues as a shared loan between the two of you. It counts as paid here and changes only in Lend & Borrow.',
+  'groupMoney.settlement.convertedOpen': 'Open the loan',
   'groupMoney.settlement.voidedBody': 'It no longer counts toward balances.',
   'groupMoney.settlement.voidedReason': 'It no longer counts toward balances. Reason: {reason}',
   'groupMoney.settlement.conflict':
@@ -673,6 +703,36 @@ const messages = {
   'groupMoney.rule.items_exceed_total': 'The items add up to more than the total.',
   'groupMoney.rule.items_need_amount': 'At least one item needs an amount.',
   'groupMoney.rule.payer_only': 'Only someone who paid can record this expense in an account.',
+  'groupMoney.kitty.people': 'People',
+  'groupMoney.kitty.kitties': 'Kitties',
+  'groupMoney.kitty.option': 'Kitty — {name}',
+  'groupMoney.kitty.paidBy': 'Paid by kitty — {name}',
+  'groupMoney.kitty.paidByLabel': 'Paid by',
+  'groupMoney.kitty.paidByHelp':
+    'Paid from the kitty’s cash. Participants start as the kitty’s members; group balances don’t change.',
+  'groupMoney.kitty.payerFixed': 'Who paid can’t change after an expense is added.',
+  'groupMoney.kitty.badge': 'Kitty',
+  // Import from Splitwise: records the import added.
+  'groupMoney.imported.splitwise': 'Imported from Splitwise',
+  'groupMoney.imported.splitwiseNet': 'Imported from Splitwise (net)',
+  'groupMoney.kitty.advance': 'The holder’s advance:',
+  'groupMoney.kitty.moved': 'Kitty moved',
+  'groupMoney.kitty.advanceTitle':
+    'The kitty only has {available}. Did you pay the extra {shortfall} yourself?',
+  'groupMoney.kitty.advanceBody':
+    'If you did, it is recorded as your advance: the kitty owes it to you.',
+  'groupMoney.kitty.advanceYes': 'Yes, I paid it',
+  'groupMoney.kitty.advanceNo': 'No, record a contribution first',
+  'groupMoney.kitty.shortTitle': 'The kitty doesn’t have enough cash',
+  'groupMoney.kitty.shortBody':
+    'The kitty only has {available}; it is {shortfall} short. Ask for a top-up first.',
+  'groupMoney.kitty.requestTopUp': 'Request top-up',
+  'groupMoney.kitty.insufficient': 'The kitty doesn’t have enough cash for this.',
+  'groupMoney.kitty.payerFixedError':
+    'Who paid can’t change between a kitty and people; delete the expense and add it again.',
+  'groupMoney.kitty.notOpen': 'This kitty no longer takes expenses.',
+  'groupMoney.kitty.memberRequired': 'Everyone sharing a kitty expense must be in the kitty.',
+  'groupMoney.kitty.currency': 'A kitty pays only in its own currency.',
   'groupMoney.rule.group_archived':
     'This group is archived. The owner can restore it to make changes.',
   'groupMoney.rule.settlement_dispute':

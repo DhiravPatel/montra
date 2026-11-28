@@ -48,7 +48,10 @@ export function MyRequestsList() {
           return (
             <li key={request.id} className="space-y-1.5 py-4 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <TextLink to={supportRequestPath(request.id)} className="min-w-0 break-words">
+                <TextLink
+                  to={supportRequestPath(request.id)}
+                  className="min-w-0 font-semibold break-words"
+                >
                   {request.subject}
                 </TextLink>
                 <RequestStatusBadge status={request.status} />

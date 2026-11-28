@@ -28,6 +28,14 @@
 	<true/>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
+	<!-- Phone notifications (MOB-005): lets a push wake the app to refresh
+	     the notification centre. Requires the Push Notifications and
+	     Background Modes capabilities in Xcode (see
+	     GoogleService-Info.plist.README.md). -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSAppTransportSecurity</key>
@@ -40,6 +48,8 @@
 	</dict>
 	<!-- Purpose strings for receipt capture (spec 1.1). No permission prompt
 	     appears until a receipt feature asks for access; see README. -->
+	<key>NSContactsUsageDescription</key>
+	<string>Montra reads your contacts only when you choose “Find friends from your contacts” after turning on contact discovery. Email addresses and phone numbers are hashed on this device; only the hashes are sent to find people who also opted in. Your contact list is never uploaded or kept.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Montra uses the camera only when you choose to photograph a receipt or a document to attach. Photos stay private to your account.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

@@ -252,7 +252,7 @@ function DetectionItem({
   // Localized from reason_codes (the English `reasons` are not shown).
   const reasons = detectionReasons(evidence, t, formatLocale);
   return (
-    <li className="rounded-lg border border-line p-4">
+    <li className="rounded-lg bg-surface-muted p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h3 className="font-semibold text-fg">{candidate.merchant_label}</h3>

@@ -30,6 +30,8 @@ const allowedFeatureImports = {
   admin: ['privacy/format'],
   analytics: ['fx/components/DisclosedRate'],
   challenges: ['communities/fieldCodes'],
+  // A card EMI is a loan: Loans' rule codes on POST /cards/{id}/emis are shown as Loans words them.
+  'credit-cards': ['loans/errors'],
   communities: ['auth/fragmentToken', 'auth/hooks/useFragmentToken'],
   dashboard: [
     'budgets/alertActions',
@@ -41,8 +43,25 @@ const allowedFeatureImports = {
     'planning/calendarMonth',
     'planning/components/CommitmentList',
     'planning/labels',
+    // The net_worth widget reads the Investments net-worth timeline (WAVE3 §3).
+    'investments/api',
+    // The safe_to_spend widget reads the Cash-flow Forecast summary and words it the same way (WAVE4 §1).
+    'forecast/api',
+    'forecast/components/SafeToSpendCard',
+    // The insurance widget ("Premiums coming up") reads the Insurance summary (WAVE4 §2).
+    'insurance/api',
+    'insurance/types',
+    // The Quick Add favourites row sits under the page header (WAVE4 §3).
+    'quick-add/components/FavouritesRow',
+    // The weekly_review widget reads this week's open task count and the streak (WAVE4 §6).
+    'weekly-review/api',
+    // The health_check widget reads the Money Health Check summary and names measures the same way (WAVE4 §5).
+    'health-check/api',
+    'health-check/labels',
   ],
   fx: ['analytics/components/Blocks'],
+  // Season budget alerts are budget alerts: the same message, snooze and dismiss.
+  'gift-register': ['budgets/alertActions', 'budgets/components/BudgetAlertButtons'],
   'group-money': [
     'fx/rate',
     'groups/components/GroupSubNav',
@@ -53,7 +72,16 @@ const allowedFeatureImports = {
     'receipts/uploads',
   ],
   groups: ['auth/fragmentToken', 'auth/hooks/useFragmentToken'],
+  // Kitty pages sit inside a group and show the group's tabs.
+  // Rates for moves and treats from a kitty in another currency (ADR-056).
+  kitty: ['fx/api', 'fx/rate', 'groups/components/GroupSubNav'],
   imports: ['reconciliation/reasons'],
+  // Import from Splitwise sits inside a group (its tabs), takes a rate per foreign
+  // currency like group expenses, and uploads with the imports file picker.
+  'splitwise-import': ['fx/rate', 'groups/components/GroupSubNav', 'imports/components/FileField'],
+  // A loan's account check offers the existing balance adjustment (WAVE3 §1.6),
+  // and the add form can create the liability account it belongs to.
+  loans: ['accounts/api', 'accounts/components/AdjustBalanceDialog', 'accounts/useCreateAccount'],
   moderation: ['communities/fieldCodes'],
   onboarding: [
     'accounts/components/AccountBalance',
@@ -65,9 +93,14 @@ const allowedFeatureImports = {
     'goals/labels',
   ],
   'payment-methods': ['accounts/components/AccountsSubNav'],
+  // An item given away can be recorded as a gift: the Gift Register's family picker.
+  'things-i-own': ['gift-register/components/FamilyCombobox', 'gift-register/familyChoice'],
   receipts: ['transactions/api'],
   reconciliation: ['imports/api', 'imports/reasons', 'imports/types'],
   reports: ['analytics/components/Blocks'],
+  // Search's holdings section names the holding type and status like Investments,
+  // and its policies section the policy kind and status like Insurance.
+  search: ['investments/labels', 'insurance/labels'],
   settings: [
     'onboarding/countries',
     'onboarding/regionOptions',
@@ -77,6 +110,25 @@ const allowedFeatureImports = {
     'social/keys',
     'social/people',
     'social/types',
+  ],
+  // Contact discovery grants and withdraws the contacts_discovery consent.
+  social: ['privacy/api', 'privacy/consents', 'privacy/keys'],
+  // The wait preview discloses the exchange rate it compared the price with.
+  'think-twice': ['fx/components/DisclosedRate'],
+  transactions: [
+    // A transaction's automation history (WAVE3 §5.5): which rule changed it, with undo.
+    'automation/components/AutomationHistoryCard',
+    // A new cash expense picks the Cash Drawer envelope that pays it (§7.3 C.4,
+    // ADR-066): the envelope board query, its types and the below-zero warning.
+    'cash-drawer/api',
+    'cash-drawer/errors',
+    'cash-drawer/types',
+    // Quick Add (WAVE4 §3): the favourites row on the add form, "Open in the
+    // full form" from a template, and "Save as template" on a transaction.
+    'quick-add/components/FavouritesRow',
+    'quick-add/components/SaveAsTemplateButton',
+    'quick-add/prefill',
+    'quick-add/text',
   ],
 };
 

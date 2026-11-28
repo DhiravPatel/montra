@@ -13,18 +13,28 @@ interface InfoPageProps {
 export function InfoPage({ title, intro, meta, children }: InfoPageProps) {
   useDocumentTitle(title);
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-16">
-      <PageHeader title={title} description={intro} />
-      {meta ? <p className="-mt-3 mb-8 text-sm text-fg-muted">{meta}</p> : null}
-      <div className="space-y-10">{children}</div>
-    </article>
+    <div className="brand-backdrop">
+      <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-16">
+        <PageHeader title={title} description={intro} />
+        {meta ? (
+          <p className="-mt-2 mb-6 sm:-mt-3 sm:mb-8">
+            <span className="inline-flex rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-fg-muted">
+              {meta}
+            </span>
+          </p>
+        ) : null}
+        <div className="divide-y divide-line rounded-2xl border border-line bg-surface px-5 shadow-card sm:px-8">
+          {children}
+        </div>
+      </article>
+    </div>
   );
 }
 
 export function InfoSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-3">
-      <h2 className="text-xl font-semibold text-fg">{title}</h2>
+    <section className="space-y-3 py-6 sm:py-8">
+      <h2 className="text-xl font-bold tracking-tight text-fg">{title}</h2>
       <div className="space-y-3 leading-relaxed text-fg-muted [&_strong]:text-fg">{children}</div>
     </section>
   );
@@ -32,7 +42,7 @@ export function InfoSection({ title, children }: { title: string; children: Reac
 
 export function InfoList({ items }: { items: readonly ReactNode[] }) {
   return (
-    <ul className="list-disc space-y-2 ps-6 marker:text-fg-muted">
+    <ul className="list-disc space-y-2 ps-5 marker:text-accent">
       {items.map((item, index) => (
         <li key={index}>{item}</li>
       ))}

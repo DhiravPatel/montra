@@ -7,7 +7,8 @@ describe('message catalogs', () => {
     expect(namespaceOf('helpContent.budgets.pace.1')).toBe('helpContent');
     expect(namespaceOf('common.cancel')).toBe('core');
     expect(namespaceOf('session.checking')).toBe('core');
-    expect(namespaceOf('landing.hero.title')).toBe('core');
+    expect(namespaceOf('notFound.title')).toBe('core');
+    expect(namespaceOf('landing.hero.line1')).toBe('landing');
   });
 
   it('falls back to English for a key Hindi does not translate', () => {

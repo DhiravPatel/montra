@@ -148,6 +148,28 @@ class SocialApi {
     decode: (Map<String, Object?> json) => decodeEnvelopeProfileDto(json).data,
   );
 
+  /// `GET /social/contacts/discovery`: whether contact discovery is on for
+  /// this server, whether the user consented (current version in
+  /// `consentVersion`), their phone number and which identifiers can match.
+  Future<ContactDiscoveryDto> contactDiscovery() => _client.send(
+    ApiEndpoints.contactDiscoveryStatus,
+    decode: (Map<String, Object?> json) =>
+        decodeEnvelopeContactDiscoveryDto(json).data,
+  );
+
+  /// `POST /social/contacts/match` with SHA-256 hashes (hex) of normalized
+  /// contacts, at most 500. Contacts themselves never leave the device; the
+  /// server keeps only counts. 403 `CONSENT_REQUIRED` without the consent,
+  /// 503 `FEATURE_NOT_CONFIGURED` where the feature is off, 429 after five
+  /// requests in a day.
+  Future<List<ContactMatchDto>> matchContacts(List<String> hashes) =>
+      _client.send(
+        ApiEndpoints.matchContacts,
+        body: MatchInput(hashes: hashes).toJson(),
+        decode: (Map<String, Object?> json) =>
+            decodeEnvelopeListContactMatchDto(json).data,
+      );
+
   static String? _next(Meta meta) {
     final bool more = meta.hasMore ?? true;
     return more ? meta.nextCursor : null;

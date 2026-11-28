@@ -143,6 +143,19 @@ void main() {
     await waitForGone(tester, field(l10n.descriptionLabel));
     await waitFor(tester, find.text(sharedNote));
 
+    step('notification settings: push is not set up in this build');
+    await backToTabs(tester);
+    await openTab(tester, l10n.navProfile);
+    await scrollTo(tester, find.text(l10n.notificationsTitle));
+    await tapOn(tester, find.text(l10n.notificationsTitle));
+    await waitFor(tester, find.byTooltip(l10n.notifSettingsTitle));
+    await tapOn(tester, find.byTooltip(l10n.notifSettingsTitle));
+    // The emulator build carries the placeholder Firebase files (and no
+    // PUSH_ENABLED define), so the card must be the honest one and never
+    // offer the permission prompt.
+    await waitFor(tester, find.text(l10n.notifPushTitle));
+    expect(find.text(l10n.notifPushTurnOn), findsNothing);
+
     step('read a help guide');
     await backToTabs(tester);
     await openTab(tester, l10n.navProfile);

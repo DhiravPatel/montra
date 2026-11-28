@@ -56,17 +56,17 @@ const messages = {
   'privacySettings.consent.marketing_email.body': 'Occasional emails about new Montra features.',
   'privacySettings.consent.marketing_email.off':
     'Montra doesn’t send product news today; this records your choice in case that changes. Account and security emails are always sent.',
-  'privacySettings.consent.product_analytics.title': 'Product analytics',
+  'privacySettings.consent.product_analytics.title': 'Anonymous usage counts',
   'privacySettings.consent.product_analytics.body':
-    'Allows aggregate statistics about how Montra’s features are used.',
+    'If you turn this on, Montra counts which screens you open (the kind of screen, such as budget details, never which budget), which features you use, whether you finish or skip each onboarding step and which error codes you see. Counts are added to daily totals per app version and device type. Montra never sends amounts, merchants, names, notes, account or transaction IDs, search terms, your location or exact times, and nothing goes to another company.',
   'privacySettings.consent.product_analytics.off':
-    'Montra collects no product analytics today; this records your choice in case that changes.',
-  'privacySettings.consent.contacts_discovery.title': 'Be found by your contacts',
+    'Nothing is sent. Turning this off stops sending immediately. The daily totals contain nothing that links back to you, so there is nothing of yours to delete.',
+  'privacySettings.consent.contacts_discovery.title': 'Find friends from your contacts',
   'privacySettings.consent.contacts_discovery.body':
-    'Lets people who already have your contact details find you on Montra.',
+    'Montra keeps a keyed fingerprint (hash) of your verified email and of the phone number you entered, so people who have them can find you, and you can search your own contacts the same way: your app hashes each address and number on your device and sends only the hashes, which are compared and discarded. Matching works only between people who turned this on. Your contact list is never uploaded or kept; only how many hashes you sent and how many matched is recorded.',
   'privacySettings.consent.contacts_discovery.off':
-    'Montra has no contact matching today; this records your choice in case that changes. Being found by username is a separate setting.',
-  'privacySettings.consent.contacts_discovery.link': 'Who can find you by username',
+    'Withdrawing deletes your fingerprints at once: nobody can find you by contact and you cannot search yours. Being found by username is a separate setting.',
+  'privacySettings.consent.contacts_discovery.link': 'Find friends from your contacts',
   'privacySettings.consent.ai_processing.title': 'AI features',
   'privacySettings.consent.ai_processing.body':
     'Lets Montra’s optional AI features use your data to answer you.',
@@ -79,6 +79,7 @@ const messages = {
   'privacySettings.consent.terms.title': 'Terms of use',
   'privacySettings.consent.privacy_policy.title': 'Privacy notice',
   'privacySettings.consent.integration.title': 'Connected service',
+  'privacySettings.consent.money_map_release.title': 'Money Map release rules',
   'privacySettings.consent.other.title': 'Other consent',
   'privacySettings.export.title': 'Download your data',
   'privacySettings.export.description': 'Get a copy of everything Montra stores about you.',
@@ -226,6 +227,55 @@ const messages = {
   'privacySettings.limits.openSubscriptionsHelp': 'Subscriptions that aren’t cancelled.',
   'privacySettings.limits.openGoals': 'Goals',
   'privacySettings.limits.openGoalsHelp': 'Goals that aren’t archived.',
+  'privacySettings.limits.openWishlistItems': 'Think Twice items',
+  'privacySettings.limits.openWishlistItemsHelp': 'Items waiting or ready to decide.',
+  'privacySettings.limits.openIous': 'Open loans (Lend & Borrow)',
+  'privacySettings.limits.openIousHelp':
+    'Money lent or borrowed that is not settled, forgiven or declined.',
+  'privacySettings.limits.openItemLoans': 'Open things lent or borrowed',
+  'privacySettings.limits.openItemLoansHelp': 'Things not yet returned, given away or closed.',
+  'privacySettings.limits.gifts': 'Gifts in a gift register',
+  'privacySettings.limits.giftsHelp': 'Gifts given and received recorded in one register.',
+  'privacySettings.limits.giftFamilies': 'Family cards in a gift register',
+  'privacySettings.limits.giftFamiliesHelp':
+    'Family and person cards in one register, archived ones included.',
+  'privacySettings.limits.ownedItems': 'Things you own',
+  'privacySettings.limits.ownedItemsHelp': 'Items you track in Things I own, ended ones included.',
+  'privacySettings.limits.activeLoans': 'Active loans',
+  'privacySettings.limits.activeLoansHelp':
+    'Loans in Loans & EMIs that are active (closed and archived ones don’t count).',
+  'privacySettings.limits.cards': 'Managed credit cards',
+  'privacySettings.limits.cardsHelp': 'Cards in Credit cards that aren’t archived.',
+  'privacySettings.limits.holdings': 'Investments',
+  'privacySettings.limits.holdingsHelp': 'Investments that aren’t archived.',
+  'privacySettings.limits.plannedItems': 'Planned items',
+  'privacySettings.limits.plannedItemsHelp': 'Open planned items in the cash-flow forecast.',
+  'privacySettings.limits.policies': 'Insurance policies',
+  'privacySettings.limits.policiesHelp':
+    'Insurance Tracker policies you keep (ended ones count until you delete them).',
+  'privacySettings.limits.trackedProducts': 'Price Book products',
+  'privacySettings.limits.trackedProductsHelp':
+    'Products you track in My Price Book, archived ones included.',
+  'privacySettings.limits.pricePoints': 'Price Book prices',
+  'privacySettings.limits.pricePointsHelp':
+    'Prices in My Price Book, price checks and fuel fill-ups included.',
+  'privacySettings.limits.shoppingLists': 'Open shopping lists',
+  'privacySettings.limits.shoppingListsHelp':
+    'Shopping lists you own that are open or being shopped (done and archived ones do not count).',
+  'privacySettings.limits.shoppingItems': 'Items on one shopping list',
+  'privacySettings.limits.shoppingItemsHelp': 'Things to buy on a single list.',
+  'privacySettings.limits.automationRules': 'Automation rules',
+  'privacySettings.limits.automationRulesHelp': 'Rules you can keep, turned off ones included.',
+  'privacySettings.limits.automationApply': 'Transactions per apply-to-past run',
+  'privacySettings.limits.automationApplyHelp':
+    'The most transactions one run of a rule over past transactions can cover; narrow the dates for more.',
+  'privacySettings.limits.quickAddTemplates': 'Quick Add templates',
+  'privacySettings.limits.quickAddTemplatesHelp': 'Templates you can keep, pinned or not.',
+  'privacySettings.limits.quickAddPins': 'Quick Add favourites',
+  'privacySettings.limits.quickAddPinsHelp': 'Templates you can pin to Home and the add form.',
+  'privacySettings.limits.taxSaverEntries': 'Tax Saver entries per financial year',
+  'privacySettings.limits.taxSaverEntriesHelp':
+    'Entries you keep in one financial year of the Tax Saver; removed ones don’t count.',
   'privacySettings.limits.supportRequests': 'Support requests',
   'privacySettings.limits.perDay': { one: '{count} per day', other: '{count} per day' },
   'privacySettings.limits.supportRequestsHelp': 'Requests you can send to support in 24 hours.',
@@ -295,6 +345,12 @@ const messages = {
     'Ownership of “{name}” will pass to its longest-standing admin or member.',
   'privacySettings.deletion.code.group_deleted':
     '“{name}” has no other members, so it will be deleted.',
+  'privacySettings.limits.openClaims': 'Open reimbursement claims',
+  'privacySettings.limits.openClaimsHelp':
+    "Draft, submitted or approved claims. Paid, closed and cancelled ones don't count.",
+  'privacySettings.limits.claimPayers': 'Reimbursement payers',
+  'privacySettings.limits.claimPayersHelp':
+    'Payer labels such as your employer or clients, archived ones included.',
 } as const satisfies Record<string, Message>;
 
 export default messages;

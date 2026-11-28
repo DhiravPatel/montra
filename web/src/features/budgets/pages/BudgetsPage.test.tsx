@@ -6,10 +6,13 @@ import type { BudgetAlert } from '@/shared/finance/types';
 import {
   ALERT_ID,
   BUDGET_ID,
+  GIFT_SEASON_ID,
   OTHER_ALERT_ID,
+  SEASON_ALERT_ID,
   SHARED_BUDGET_ID,
   makeBudget,
   makeBudgetAlert,
+  makeSeasonAlert,
   makeSharedBudget,
   pageEnvelope,
 } from '@/tests/budgetsFixtures';
@@ -175,6 +178,34 @@ describe('BudgetsPage', () => {
     await waitFor(() => {
       expect(bodies[2]).toEqual({ status: 'active' });
     });
+  });
+
+  it('lists a gift season’s alert linking to the season, with the same snooze', async () => {
+    const bodies: { id: string; body: unknown }[] = [];
+    server.use(
+      http.get(`${API}/budgets`, () => HttpResponse.json(envelope([makeBudget()]))),
+      alertsHandler({ active: [makeSeasonAlert(), makeBudgetAlert()] }),
+      http.patch(`${API}/budget-alerts/:id`, async ({ request, params }) => {
+        bodies.push({ id: String(params.id), body: await request.json() });
+        return HttpResponse.json(envelope({ ok: true }));
+      }),
+    );
+    const user = userEvent.setup();
+    renderRoute('/budgets', { user: signedIn() });
+    const alerts = await screen.findByRole('region', { name: 'Alerts' });
+    const message = 'Gift season “Wedding season” at 80% of its budget (INR)';
+    expect(await within(alerts).findByRole('link', { name: message })).toHaveAttribute(
+      'href',
+      `/gifts/seasons/${GIFT_SEASON_ID}`,
+    );
+    expect(
+      within(alerts).getByRole('link', { name: 'Food reached 75% of its limit' }),
+    ).toHaveAttribute('href', `/budgets/${BUDGET_ID}`);
+    await user.click(within(alerts).getByRole('button', { name: `Snooze: ${message}` }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Until tomorrow' }));
+    expect(await screen.findByText(/Alert snoozed until/)).toBeInTheDocument();
+    expect(bodies[0]?.id).toBe(SEASON_ALERT_ID);
+    expect(bodies[0]?.body).toMatchObject({ status: 'snoozed' });
   });
 
   it('loads more alerts with the cursor from meta.next_cursor', async () => {

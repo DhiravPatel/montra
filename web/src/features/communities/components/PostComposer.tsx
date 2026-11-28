@@ -18,6 +18,7 @@ import { communitiesApi } from '../api';
 import { fieldProblems, splitFieldProblems, useCommunityError } from '../errors';
 import { communitiesKeys, refreshContent } from '../keys';
 import { NEW_POST_KINDS, postKindHelp, postKindLabel } from '../labels';
+import { mediaRefusal, splitImageProblems } from '../media';
 import {
   BODY_MAX,
   LINK_MAX,
@@ -26,13 +27,15 @@ import {
   validateResourceLink,
 } from '../text/postRules';
 import type { Community, NewPostKind, PostInput } from '../types';
+import { PostImagesEditor } from './PostImagesEditor';
+import { draftsToInput, useImageDrafts } from './useImageDrafts';
 
 const QUESTION_MAX = 300;
 const OPTION_MAX = 120;
 const MAX_OPTIONS = 10;
 const POLL_DAYS = ['', '1', '3', '7', '14', '30'] as const;
 
-type Field = 'title' | 'body' | 'link' | 'question' | 'options' | 'closes' | 'label';
+type Field = 'title' | 'body' | 'link' | 'question' | 'options' | 'closes' | 'label' | 'images';
 type Errors = Partial<Record<Field, string>>;
 
 /** API field (without `body.`) -> composer field. */
@@ -45,6 +48,7 @@ const serverFields: Readonly<Partial<Record<string, Field>>> = {
   'poll.question': 'question',
   'poll.options': 'options',
   'poll.closes_at': 'closes',
+  images: 'images',
 };
 
 function chars(text: string): number {
@@ -52,9 +56,10 @@ function chars(text: string): number {
 }
 
 /**
- * Starts a post: a discussion, a question, a resource link or a poll.
- * Plain text only; the safety note reminds people never to share account
- * details, card numbers, PINs or OTPs.
+ * Starts a post: a discussion, a question, a resource link or a poll, with
+ * up to four images (each with alt text). Plain text only; the safety note
+ * reminds people never to share account details, card numbers, PINs or
+ * OTPs.
  */
 export function PostComposer({
   community,
@@ -123,6 +128,7 @@ function ComposerForm({
   const [verified, setVerified] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const images = useImageDrafts();
   const create = useMutation({
     mutationFn: (input: PostInput) => communitiesApi.createPost(community.id, input),
     onSuccess: () => refreshContent(queryClient, community.id),
@@ -159,23 +165,28 @@ function ComposerForm({
         next.options = t('validation.maxLength', { max: OPTION_MAX });
       }
     }
+    if (images.failed) next.images = t('communities.media.fixFailed');
     return next;
   };
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (create.isPending) return;
+    if (create.isPending || images.uploading) return;
     setFormError(null);
+    images.clearProblems();
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     const text = body.trim();
+    const sentImages = images.drafts.filter((draft) => draft.state === 'ready' && draft.fileId);
+    const imageInput = draftsToInput(sentImages);
     const input: PostInput = {
       kind,
       title: title.trim(),
       ...(text ? { body: text } : {}),
       ...(kind === 'resource' ? { link_url: link.trim() } : {}),
       ...(moderator && verified ? { label: 'verified_guidance' as const } : {}),
+      ...(imageInput.length > 0 ? { images: imageInput } : {}),
     };
     if (kind === 'poll') {
       input.poll = {
@@ -189,17 +200,27 @@ function ComposerForm({
     }
     create.mutate(input, {
       onSuccess: () => {
+        // The post holds the uploaded images now: closing the form must not delete them.
+        images.claim();
         toast.show({ tone: 'success', title: t('communities.composer.posted') });
         close();
       },
       onError: (error) => {
         const problems = fieldProblems(error, t);
         if (problems.length > 0) {
-          const { byField, rest } = splitFieldProblems(problems, serverFields);
+          const split = splitImageProblems(problems, t);
+          images.showProblems(
+            split.images,
+            sentImages.map((draft) => draft.key),
+          );
+          const { byField, rest } = splitFieldProblems(split.others, serverFields);
+          if (split.images.list) byField.images = split.images.list;
           setErrors(byField);
           setFormError(rest.length > 0 ? rest.join(' ') : null);
           return;
         }
+        const refusal = mediaRefusal(error, t);
+        if (refusal?.fileId) images.refuseFile(refusal.fileId, refusal.message);
         setFormError(describe(error, { codes: { CONFLICT: 'communities.composer.duplicate' } }));
         if (hasErrorCode(error, 'FORBIDDEN')) {
           void queryClient.invalidateQueries({ queryKey: communitiesKeys.communities() });
@@ -253,8 +274,8 @@ function ComposerForm({
         />
       ) : null}
       {kind === 'poll' ? (
-        <fieldset className="space-y-4 rounded-lg border border-line p-4">
-          <legend className="px-1 text-sm font-medium text-fg">
+        <fieldset className="space-y-4 rounded-lg bg-surface-muted p-4 [&>legend+*]:clear-both">
+          <legend className="float-start mb-3 w-full text-sm font-semibold text-fg">
             {t('communities.composer.poll')}
           </legend>
           <TextField
@@ -305,6 +326,7 @@ function ComposerForm({
           setBody(event.target.value);
         }}
       />
+      <PostImagesEditor images={images} error={errors.images} disabled={create.isPending} />
       {moderator ? (
         <Checkbox
           label={t('communities.composer.verified')}
@@ -321,11 +343,14 @@ function ComposerForm({
         <Button variant="ghost" disabled={create.isPending} onClick={close}>
           {t('common.cancel')}
         </Button>
-        <Button type="submit" loading={create.isPending}>
+        <Button type="submit" loading={create.isPending} disabled={images.uploading}>
           <Icon name="message-square" className="size-4" />
           {t('communities.composer.submit')}
         </Button>
       </div>
+      {images.uploading ? (
+        <p className="text-end text-sm text-fg-muted">{t('communities.media.waitUploads')}</p>
+      ) : null}
     </form>
   );
 }

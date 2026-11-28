@@ -30,7 +30,8 @@ analyticsOverviewProvider = FutureProvider.autoDispose
 List<String> reportCurrencies(CashFlowReport report, String? base) =>
     orderCurrencies(<String>[
       for (final CashFlowTotals t in report.totals)
-        if (t.transactionCount > 0) t.currency,
+        // Unexplained cash alone is not a transaction but still a figure.
+        if (t.transactionCount > 0 || t.unexplainedCash != null) t.currency,
     ], base);
 
 /// A series report for one currency.

@@ -19,6 +19,10 @@ export type SendFriendRequestInput = Schemas['SendInput'];
 export type OwnProfile = Schemas['ProfileDTO'];
 export type OwnProfilePatch = Schemas['ProfilePatch'];
 export type FriendRequestPolicy = OwnProfile['allow_friend_requests'];
+/** Your contact discovery state (`GET /social/contacts/discovery`). */
+export type ContactDiscovery = Schemas['ContactDiscoveryDTO'];
+/** Someone found among your contacts, with how they matched. */
+export type ContactMatch = Schemas['ContactMatchDTO'];
 
 /** One page of a cursor list (blocks, mutes). */
 export interface PeoplePage<T> {

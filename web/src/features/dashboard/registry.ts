@@ -56,9 +56,77 @@ const planningWidgetLabels = {
   },
 } as const satisfies Record<string, WidgetLabel>;
 
+/**
+ * Widgets that load their own data (feature summaries such as Cash Drawer),
+ * independent of the period filter.
+ */
+const standaloneWidgetLabels = {
+  think_twice: {
+    title: 'dashboard.widget.think_twice',
+    description: 'dashboard.widget.think_twiceHelp',
+  },
+  cash_drawer: {
+    title: 'dashboard.widget.cash_drawer',
+    description: 'dashboard.widget.cash_drawerHelp',
+  },
+  lend_borrow: {
+    title: 'dashboard.widget.lend_borrow',
+    description: 'dashboard.widget.lend_borrowHelp',
+  },
+  gift_events: {
+    title: 'dashboard.widget.gift_events',
+    description: 'dashboard.widget.gift_eventsHelp',
+  },
+  ownership: {
+    title: 'dashboard.widget.ownership',
+    description: 'dashboard.widget.ownershipHelp',
+  },
+  kitty: {
+    title: 'dashboard.widget.kitty',
+    description: 'dashboard.widget.kittyHelp',
+  },
+  claims: {
+    title: 'dashboard.widget.claims',
+    description: 'dashboard.widget.claimsHelp',
+  },
+  loans: {
+    title: 'dashboard.widget.loans',
+    description: 'dashboard.widget.loansHelp',
+  },
+  net_worth: {
+    title: 'dashboard.widget.net_worth',
+    description: 'dashboard.widget.net_worthHelp',
+  },
+  cards: {
+    title: 'dashboard.widget.cards',
+    description: 'dashboard.widget.cardsHelp',
+  },
+  tax_saver: {
+    title: 'dashboard.widget.tax_saver',
+    description: 'dashboard.widget.tax_saverHelp',
+  },
+  insurance: {
+    title: 'dashboard.widget.insurance',
+    description: 'dashboard.widget.insuranceHelp',
+  },
+  safe_to_spend: {
+    title: 'dashboard.widget.safe_to_spend',
+    description: 'dashboard.widget.safe_to_spendHelp',
+  },
+  health_check: {
+    title: 'dashboard.widget.health_check',
+    description: 'dashboard.widget.health_checkHelp',
+  },
+  weekly_review: {
+    title: 'dashboard.widget.weekly_review',
+    description: 'dashboard.widget.weekly_reviewHelp',
+  },
+} as const satisfies Record<string, WidgetLabel>;
+
 export type SummaryWidgetKey = keyof typeof summaryWidgetLabels;
+export type StandaloneWidgetKey = keyof typeof standaloneWidgetLabels;
 export type PlanningWidgetKey = keyof typeof planningWidgetLabels;
-export type KnownWidgetKey = SummaryWidgetKey | PlanningWidgetKey;
+export type KnownWidgetKey = SummaryWidgetKey | PlanningWidgetKey | StandaloneWidgetKey;
 
 /**
  * Widgets this client can draw. Keys the API adds later still appear in the
@@ -67,6 +135,7 @@ export type KnownWidgetKey = SummaryWidgetKey | PlanningWidgetKey;
 export const widgetLabels: Readonly<Record<KnownWidgetKey, WidgetLabel>> = {
   ...summaryWidgetLabels,
   ...planningWidgetLabels,
+  ...standaloneWidgetLabels,
 };
 
 /**
@@ -89,6 +158,21 @@ export const DEFAULT_WIDGET_ORDER = [
   'group_balances',
   'recent_transactions',
   'data_coverage',
+  'think_twice',
+  'cash_drawer',
+  'lend_borrow',
+  'gift_events',
+  'ownership',
+  'kitty',
+  'claims',
+  'loans',
+  'net_worth',
+  'cards',
+  'tax_saver',
+  'insurance',
+  'safe_to_spend',
+  'health_check',
+  'weekly_review',
 ] as const satisfies readonly KnownWidgetKey[];
 
 /** The widget keys the contract lists (GET /dashboard/widgets). */
@@ -116,4 +200,8 @@ export function isSummaryWidget(key: string): key is SummaryWidgetKey {
 
 export function isPlanningWidget(key: string): key is PlanningWidgetKey {
   return Object.hasOwn(planningWidgetLabels, key);
+}
+
+export function isStandaloneWidget(key: string): key is StandaloneWidgetKey {
+  return Object.hasOwn(standaloneWidgetLabels, key);
 }

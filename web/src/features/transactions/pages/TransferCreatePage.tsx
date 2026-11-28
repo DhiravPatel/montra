@@ -15,19 +15,29 @@ import { useAccounts, writableAccounts } from '@/shared/finance/reference';
 import type { TransferInput } from '@/shared/finance/types';
 import { todayInTimeZone } from '@/shared/formatting/dates';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
-import { useT } from '@/shared/i18n/I18nContext';
+import { useI18n } from '@/shared/i18n/I18nContext';
+import { decimalToInput } from '@/shared/formatting/decimal';
+import { Alert } from '@/shared/components/Alert';
+import { useTemplatePrefill } from '@/features/quick-add/prefill';
 import { transactionsApi } from '../api';
 import { TransferForm } from '../components/TransferForm';
 
 /** Transfer between your own accounts (`/transfers/new?from_account_id=…`). */
 export function TransferCreatePage() {
-  const t = useT();
+  const { t, formatLocale } = useI18n();
   useDocumentTitle(t('transfers.create.title'));
   const toast = useToast();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const user = useCurrentUser();
   const [params] = useSearchParams();
+  // "Open in the full form" from a Quick Add transfer template (?template=<id>).
+  const templateId = params.get('template');
+  const fromTemplate = useTemplatePrefill(templateId);
+  const prefill =
+    fromTemplate.status === 'ready' && fromTemplate.prefill.type === 'transfer'
+      ? fromTemplate.prefill
+      : null;
   const accounts = useAccounts();
   const currencies = useCurrencies();
   const idempotency = useIdempotencyKey();
@@ -52,15 +62,28 @@ export function TransferCreatePage() {
         }}
       />
     );
-  } else if (accounts.isPending || currencies.isPending) {
+  } else if (accounts.isPending || currencies.isPending || fromTemplate.status === 'loading') {
     content = <LoadingState label={t('transactions.form.loading')} />;
   } else {
     const writable = writableAccounts(accounts.data);
-    const wanted = params.get('from_account_id') ?? '';
+    const wanted = prefill?.accountId || (params.get('from_account_id') ?? '');
     content = (
       <TransferForm
         accounts={writable}
+        key={templateId ?? 'blank'}
         initialFromId={writable.some((account) => account.id === wanted) ? wanted : ''}
+        initial={
+          prefill
+            ? {
+                toAccountId: writable.some((account) => account.id === prefill.toAccountId)
+                  ? prefill.toAccountId
+                  : '',
+                amount: prefill.amount ? decimalToInput(prefill.amount, formatLocale) : '',
+                description: prefill.description,
+                notes: prefill.notes,
+              }
+            : undefined
+        }
         today={today}
         submitting={create.isPending}
         secondaryAction={
@@ -83,6 +106,15 @@ export function TransferCreatePage() {
         title={t('transfers.create.title')}
         description={t('transfers.create.description')}
       />
+      {prefill ? (
+        <Alert
+          tone="info"
+          className="mb-6"
+          title={t('quickAdd.prefill.from', { name: prefill.name })}
+        />
+      ) : fromTemplate.status === 'unavailable' ? (
+        <Alert tone="warning" className="mb-6" title={t('quickAdd.prefill.unavailable')} />
+      ) : null}
       <Card>{content}</Card>
     </>
   );

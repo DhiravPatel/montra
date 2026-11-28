@@ -8,9 +8,9 @@ import 'package:montra_mobile/core/auth/auth_controller.dart';
 
 /// Typed calls for the `Imports` tag of the contract (statement imports).
 ///
-/// Only CSV, XLSX and OFX statements are offered: PDF statements need AI
-/// reading, which Montra does not use, so `allow_ai_extraction` is never
-/// sent.
+/// CSV, XLSX, OFX and text-based PDF statements are offered; the server
+/// reads a PDF's own text without AI. `allow_ai_extraction` (the AI
+/// fallback for PDFs whose text cannot be read) is never sent by the app.
 class ImportsApi {
   /// Creates the API over [client].
   ImportsApi(this._client);

@@ -63,6 +63,7 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8080
 | `TERMS_URL` | no | Hosted Terms of Service. When set, sign-up shows a link. |
 | `WEB_APP_URL` | no | The web portal's https origin, used for shared group and community invitation links (`/groups/join#token=…`). Without it group links use the API origin and community invitations share the code. |
 | `PRIVACY_URL` | no | Hosted Privacy Policy. When set, sign-up shows a link. |
+| `PUSH_ENABLED` | no | `true` initialises Firebase Messaging for phone notifications (MOB-005). Needs the owner's real `google-services.json` / `GoogleService-Info.plist`; with the committed placeholders (project `montra-placeholder`) or without the define, push is off and the app says so. See "Push notifications". |
 
 Nothing secret is ever passed to or stored in the app (spec §1.4).
 
@@ -671,6 +672,28 @@ device builds). To enable: Xcode → Runner target → Signing & Capabilities �
 In production the backend's `WEB_APP_URL` must be that https domain so emails
 contain links the app can claim. Pasting a link always works as a fallback.
 
+### Share target (Think Twice)
+
+Sharing a product link from any app into Montra opens Think Twice → Add
+with the link filled in (`/think-twice/new?link=…`). Montra never opens or
+fetches the page.
+
+* **Android:** `MainActivity` has an `ACTION_SEND` `text/plain` intent
+  filter. `MainActivity.kt` keeps the shared text (capped at 8 KB; not
+  replayed from Recents or after recreation) and hands it to Dart once
+  over the `app.montra.mobile/share` method channel (`takeSharedText`;
+  `sharedTextAvailable` when a share arrives while the app runs).
+  `lib/core/share` keeps only the first `https` link (no `http`, other
+  schemes or links with credentials) and `lib/app/share_handlers.dart`
+  opens Add. When signed out, or while the session is restored, the auth
+  guard keeps the link as `next`, so the person lands on Add after signing
+  in. No dependency is added.
+* **iOS:** not offered yet. Receiving shares needs a separate Share
+  Extension target with an App Group, its own entitlements and
+  provisioning profile, which this project cannot set up or verify
+  without the owner's Apple developer team. On iOS, people paste the link
+  into Add.
+
 ## Accessibility, theming, localization
 
 * Material 3 light/dark themes from the brand teal; System/Light/Dark override
@@ -718,6 +741,54 @@ contain links the app can claim. Pasting a link always works as a fallback.
   dart run tool/currency_snapshot.dart --api http://localhost:8080 --check  # verify
   ```
 
+## Push notifications (MOB-005)
+
+Phone notifications go through Firebase Cloud Messaging (`firebase_core`
+5.1.0, `firebase_messaging` 17.0.1). The code is in `lib/core/push/`:
+
+| File | Role |
+|---|---|
+| `push_messaging.dart` | `PushBuild` (the `PUSH_ENABLED` define and the placeholder project id), `PushMessage` (only `notification_id` and `deep_link` are read from a payload), the `PushMessaging` plugin abstraction and its no-op. |
+| `firebase_push_messaging.dart` | The Firebase implementation (token API; the server sends to registration tokens). Created by `Bootstrap` only with `PUSH_ENABLED=true`; never in tests. |
+| `push_service.dart` | `PushService` (Riverpod): states *unavailable* (not in build / placeholder files / server without FCM credentials), *off*, *denied*, *on*. Requests permission only from `turnOn()`, registers the token with `POST /me/push-endpoints` (`kind: fcm`, label "device model · Montra version"), re-registers on token rotation, removes the registration and token on `turnOff()` and before sign-out (`core/auth/sign_out_hooks.dart`). |
+| `push_endpoints_api.dart` | `/notifications/push-config`, `/me/push-endpoints`. |
+| `system_settings.dart` | Opens the phone's notification settings (Android method channel in `MainActivity.kt`, iOS `app-settings:`). |
+
+`lib/app/push_handlers.dart` handles taps and foreground messages: a tapped
+notification is re-read from the API (`PATCH /notifications/{id}` with
+`read: true`) and opened through `features/notifications/domain/deep_links.dart`,
+so payload text is never trusted and the router applies the usual
+sign-in-then-return rule; a message that arrives while the app is open
+bumps the unread badge and shows a banner with the server's title and a
+"View" action. The settings screen's `PushCard`
+(`features/notifications/presentation/push_card.dart`) explains what is
+sent (titles only: never amounts, merchants or names) **before** the system
+permission prompt, and in the *on* state lists the account's phones and
+browsers from `GET /me/push-endpoints` ("This phone", others removable,
+stopped ones explained).
+
+**Builds without the owner's credentials.** The Google services Gradle
+plugin needs `android/app/google-services.json`; it is git-ignored, so
+`build.gradle.kts` copies the committed
+`google-services.placeholder.json` (project `montra-placeholder`, fake
+keys) into place when the real file is absent. iOS has
+`ios/Runner/GoogleService-Info.placeholder.plist` the same way (added to
+the Runner target by the owner, in Xcode). At runtime `PushService.start()`
+initialises messaging only when `PUSH_ENABLED=true`, then compares the
+configured project id with the placeholder; either way the card says
+"Phone notifications are not set up" and the permission prompt never
+appears. Both README files next to the placeholders list the owner steps
+(also docs/DEPLOYMENT.md §5.2). Android: `POST_NOTIFICATIONS` is declared
+and requested at runtime on Android 13+; `MainActivity.kt` creates the
+`montra_default` channel (the server names it) with the app's icon
+(`res/drawable/ic_notification.xml`) and accent colour.
+
+Tests: `test/core/push/push_service_test.dart`,
+`test/features/notifications/push_card_test.dart` (every state, the
+permission-first flow, the device list, 200 % text in en and hi) and
+`test/app/push_handlers_test.dart` fake the plugin through `PushMessaging`,
+so no test needs Firebase. The emulator journey checks the honest state.
+
 ## Platform configuration summary
 
 * **Android:** `INTERNET` permission in all builds (no camera, storage,
@@ -726,7 +797,12 @@ contain links the app can claim. Pasting a link always works as a fallback.
   profile builds; App Links intent filter; `FLAG_SECURE` method channel in
   `MainActivity.kt`; a `<queries>` entry for `IMAGE_CAPTURE` so the system
   camera app can return receipt photos on Android 11+ (image_picker hands
-  the capture to it, so no `CAMERA` permission is declared). Release signing reads `android/key.properties` when
+  the capture to it, so no `CAMERA` permission is declared);
+  `POST_NOTIFICATIONS` for phone notifications (requested only from
+  Settings → Notifications), the Google services plugin with the
+  placeholder `google-services.json` fallback, the `montra_default`
+  notification channel and the `push_settings` method channel in
+  `MainActivity.kt`. Release signing reads `android/key.properties` when
   present (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); without
   it, `flutter run --release` falls back to the debug key and **such builds
   must not be distributed**. Keystores and `key.properties` are git-ignored.
@@ -735,7 +811,10 @@ contain links the app can claim. Pasting a link always works as a fallback.
   appears only when the user takes a photo; photos are chosen with
   PHPicker); `NSAllowsLocalNetworking` for the development API;
   `ITSAppUsesNonExemptEncryption = false` (standard HTTPS only);
-  `FlutterDeepLinkingEnabled`.
+  `FlutterDeepLinkingEnabled`; `UIBackgroundModes: remote-notification`
+  and `aps-environment` in `Runner.entitlements` for phone notifications
+  (the Xcode capabilities and the real `GoogleService-Info.plist` are
+  owner steps; see "Push notifications").
 
 ## Dependencies
 
@@ -748,7 +827,30 @@ pinned to `18.1.1` in `pubspec.yaml` for the same reason. Run
 `flutter pub upgrade` deliberately and re-check release dates when upgrading.
 
 Rounds 4–5 added **no dependency** (links open with the existing
-`url_launcher`; no push, analytics or tracking SDK).
+`url_launcher`; no analytics or tracking SDK).
+
+Mobile push (MOB-005, 2026-11-16) added the Firebase plugins, pinned
+exactly because they are the newest releases:
+
+| Package | Version | Published | License | Why |
+|---|---|---|---|---|
+| `firebase_core` | `5.1.0` | 2026-10-23 | BSD-3-Clause | Initialises Firebase from the platform files. |
+| `firebase_messaging` | `17.0.1` | 2026-10-23 | BSD-3-Clause | FCM registration token, permission prompt, foreground and tapped messages. |
+
+Transitive: `firebase_core_platform_interface 8.1.1` (2026-08-24),
+`firebase_core_web 4.1.0`, `firebase_messaging_platform_interface 4.11.1`,
+`firebase_messaging_web 4.3.1` and `_flutterfire_internals 1.3.79` (all
+2026-10-23). The Gradle plugin `com.google.gms.google-services 4.5.0`
+(2026-06-16) is declared in `android/settings.gradle.kts`. Firebase is
+initialised only when the build carries the owner's files; no analytics
+product is included.
+
+Contact discovery (FRND-003, 2026-11-16) added two packages:
+
+| Package | Version | License | Why |
+|---|---|---|---|
+| `flutter_contacts` | `2.6.0` (published 2026-10-03) | MIT | Read-only address book access for "Find friends from your contacts", requested only after the contacts_discovery consent and a tap on Find. Emails and numbers are hashed on the device; the list is never uploaded. Declares `READ_CONTACTS` / `NSContactsUsageDescription` only. |
+| `crypto` | `^3.0.7` (dart.dev; already in `pubspec.lock` as a transitive dependency) | BSD-3-Clause | SHA-256 of normalized contacts (`lib/features/social/domain/contact_hashing.dart`). |
 
 Round 3 added three plugins, each from a well-known publisher under a
 permissive license, pinned to releases older than 14 days on 2026-11-05:
@@ -795,11 +897,15 @@ to transition-less pages without the iOS back-swipe).
   communities (a post published and liked), challenges, friends, and the
   privacy-for-friends screen and Profile at 200 % system font. Everything
   else is covered by widget tests and live API checks.
-* **Owner action — mobile push:** the backend supports FCM but has no
-  credentials, and this build includes no push SDK and registers no device.
-  Adding push needs a Firebase project (or APNs), its server credentials in
-  the backend, a reviewed messaging package and a consent flow; until then
-  the in-app notification center is the mobile channel.
+* **Owner action — mobile push:** the app and the worker are wired for
+  FCM and tested against a local stand-in, but this repository ships only
+  placeholder Firebase files, so every build says "Phone notifications
+  are not set up" and registers nothing. The owner adds the Firebase
+  project, `google-services.json`, the APNs key and
+  `GoogleService-Info.plist`, the backend service-account key, and builds
+  with `--dart-define=PUSH_ENABLED=true` (docs/DEPLOYMENT.md §5.2). iOS
+  was not built here (no Xcode): the Push Notifications and Background
+  Modes capabilities are Xcode steps.
 * Set `WEB_APP_URL` (and the backend's `WEB_APP_URL`) to the real web
   domain so shared invitation links open the app through App Links.
 * Confirm the application/bundle ID, the deep-link domain, release signing,

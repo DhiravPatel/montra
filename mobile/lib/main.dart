@@ -8,6 +8,7 @@ import 'package:montra_mobile/app/app.dart';
 import 'package:montra_mobile/app/bootstrap.dart';
 import 'package:montra_mobile/core/auth/auth_controller.dart';
 import 'package:montra_mobile/core/config/app_config.dart';
+import 'package:montra_mobile/core/push/push_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,6 +29,9 @@ Future<void> main() async {
   );
   // Restore a stored session while the splash screen is visible.
   unawaited(container.read(authControllerProvider.notifier).restore());
+  // Phone notifications: a no-op unless the build carries real Firebase
+  // files (lib/core/push). Permission is only ever requested from settings.
+  unawaited(container.read(pushServiceProvider.notifier).start());
 
   runApp(
     UncontrolledProviderScope(container: container, child: const MontraApp()),

@@ -262,6 +262,8 @@ Map<String, Object?> _balance(
   'net': moneyJson(net),
   'pending_out': moneyJson('0.00'),
   'pending_in': moneyJson('200.00'),
+  // Kitty positions moved into group balances (Kitty — Group Pool).
+  'kitty_moved': moneyJson('0.00'),
 };
 
 /// `GET /groups/{id}/balances` (live shape).
@@ -347,6 +349,8 @@ SettlementDto settlement({
   'corrects_settlement_id': ?correctsId,
   'corrected_by_settlement_id': ?correctedById,
   'counted': status == 'confirmed',
+  // Moved into Lend & Borrow as an IOU (not in these fixtures).
+  'converted_to_iou': false,
   'version': version,
   'created_at': '2026-11-12T06:01:36Z',
 });

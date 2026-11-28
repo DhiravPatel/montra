@@ -36,6 +36,12 @@ const messages = {
   'finance.txType.opening_balance': 'Opening balance',
   'finance.txType.group_expense': 'Group expense',
   'finance.txType.settlement': 'Settlement',
+  'finance.txType.lending_transfer': 'Lending transfer',
+  'finance.txType.kitty_transfer': 'Kitty transfer',
+  'finance.descCode.atm_withdrawal': 'ATM withdrawal',
+  'finance.descCode.cash_deposit': 'Cash deposit',
+  'finance.descCode.atm_fee': 'ATM fee',
+  'finance.descCode.cash_count_unexplained': 'Unexplained cash difference',
   'finance.txStatus.draft': 'Draft',
   'finance.txStatus.pending': 'Pending',
   'finance.txStatus.posted': 'Posted',
@@ -129,6 +135,8 @@ const messages = {
   'finance.rule.account_inactive': 'This account is archived or closed. Restore it first.',
   'finance.rule.group_linked': 'This is linked to a group record. Change it from the group.',
   'finance.rule.has_linked_refunds': 'Delete its refunds or reimbursements first.',
+  'finance.rule.claim_linked':
+    'It is part of a reimbursement claim. Remove it from the claim first.',
   'finance.rule.invalid_status_transition':
     'This can’t change from {from} to {to}. Its status may have changed somewhere else, so we’ve loaded the latest version.',
   'finance.rule.invalid_status_transition_generic':
@@ -168,6 +176,11 @@ const messages = {
     one: 'You can keep up to {count} open goal. Archive goals you no longer need, then try again.',
     other:
       'You can keep up to {count} open goals. Archive goals you no longer need, then try again.',
+  },
+  'finance.rule.record_limit_reached.reimbursement_payers': {
+    one: 'You can keep up to {count} payer label, archived ones included. Choose an existing payer instead.',
+    other:
+      'You can keep up to {count} payer labels, archived ones included. Choose an existing payer instead.',
   },
   'finance.rule.record_limit_reached.generic': {
     one: 'You can keep up to {count} of these. End, archive or delete ones you no longer need.',
@@ -235,6 +248,11 @@ const messages = {
     other: 'You’ve reached today’s limit of {count}. Try again tomorrow.',
   },
   'finance.rateLimit.tryAgainAt': 'Too many requests. You can try again at {time}.',
+  'finance.rule.not_reimbursable':
+    'Only your posted expenses can be marked reimbursable or claimed.',
+  'finance.rule.expense_in_claim':
+    'This expense is already in a claim. An expense can be in only one open claim.',
+  'finance.rule.payer_archived': 'This payer is archived. Restore it or choose another one.',
 } as const satisfies Record<string, Message>;
 
 export default messages;

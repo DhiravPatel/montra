@@ -26,7 +26,8 @@ const JobDeliver = "notifications.deliver"
 
 // Categories (must match the notifications.category check constraint).
 var Categories = []string{"budget", "bill", "subscription", "recurring", "goal", "group", "settlement", "trip", "community",
-	"challenge", "security", "import", "receipt", "export", "account", "insight", "system", "social"}
+	"challenge", "security", "import", "receipt", "export", "account", "insight", "system", "social", "think_twice", "lend_borrow", "gift_register", "ownership",
+	"kitty", "money_map", "automation", "loans", "claims", "investments", "cards", "tax_saver", "year_in_review", "forecast", "insurance", "shopping", "shopping_changes", "health_check", "weekly_review"}
 
 // alwaysOn categories cannot be fully disabled (security-critical, spec §4.17).
 var alwaysOn = map[string]bool{"security": true, "account": true}
@@ -51,6 +52,11 @@ type Notification struct {
 	// InAppOnly records the notification without external deliveries (the
 	// caller already sent a dedicated email, e.g. security alerts).
 	InAppOnly bool
+	// AllChannels delivers in-app, by email and on every registered push
+	// channel whatever the category preferences (Money Map check-ins and
+	// access requests, spec §8.6). Quiet hours still apply unless the
+	// priority is critical.
+	AllChannels bool
 }
 
 // Create persists an in-app notification and schedules channel deliveries.
@@ -81,7 +87,7 @@ func Create(ctx context.Context, tx pgx.Tx, n Notification) (uuid.UUID, bool, er
 	if err != nil {
 		return uuid.Nil, false, err
 	}
-	muted := prefs.mutedInApp && !alwaysOn[n.Category]
+	muted := prefs.mutedInApp && !alwaysOn[n.Category] && !n.AllChannels
 	var id uuid.UUID
 	err = tx.QueryRow(ctx, `insert into notifications (user_id, category, event_type, title, body, deep_link, entity_type, entity_id,
 		group_id, priority, dedupe_key, expires_at, archived_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,
@@ -133,6 +139,8 @@ type resolvedPrefs struct {
 	email      *bool
 	webPush    bool
 	push       bool
+	// hasWeb/hasFCM: live endpoints exist (whatever the preferences).
+	hasWeb, hasFCM bool
 }
 
 // loadPrefs resolves channel preferences (group-specific rows override
@@ -172,6 +180,7 @@ func loadPrefs(ctx context.Context, tx pgx.Tx, n Notification) (resolvedPrefs, e
 		n.UserID).Scan(&hasWeb, &hasFCM); err != nil {
 		return rp, err
 	}
+	rp.hasWeb, rp.hasFCM = hasWeb, hasFCM
 	rp.webPush = hasWeb && (explicit["web_push"] || !hasKey(explicit, "web_push"))
 	rp.push = hasFCM && (explicit["push"] || !hasKey(explicit, "push"))
 	return rp, nil
@@ -191,6 +200,16 @@ const liveEndpoint = `(e.session_id is null or exists (select 1 from user_sessio
 // external lists the external channels to deliver on.
 func (rp resolvedPrefs) external(n Notification) []string {
 	var out []string
+	if n.AllChannels {
+		out = append(out, "email")
+		if rp.hasWeb {
+			out = append(out, "web_push")
+		}
+		if rp.hasFCM {
+			out = append(out, "push")
+		}
+		return out
+	}
 	email := emailDefault[n.Category]
 	if rp.email != nil {
 		email = *rp.email

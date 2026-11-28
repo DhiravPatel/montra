@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <!-- Push notification channel (MainActivity.kt); shown in the system settings. -->
+    <string name="push_channel_name">Montra alerts</string>
+    <string name="push_channel_description">Short alerts about your budgets, bills, groups and account. Never amounts, merchants or names.</string>
+</resources>

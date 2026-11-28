@@ -33,6 +33,10 @@ type Metrics struct {
 	StorageBytes    *prometheus.CounterVec
 	ImportRows      *prometheus.CounterVec
 	DeletionBacklog prometheus.Gauge
+	FileScans       *prometheus.CounterVec
+	// SearchIndexPending is how many transactions still lack a stored
+	// search document after the last search.index run (index health).
+	SearchIndexPending prometheus.Gauge
 
 	breakerState       *prometheus.GaugeVec
 	breakerTransitions *prometheus.CounterVec
@@ -94,6 +98,12 @@ func New(service string) *Metrics {
 		DeletionBacklog: prometheus.NewGauge(prometheus.GaugeOpts{
 			Name: "montra_account_deletion_backlog", Help: "Pending account deletions.", ConstLabels: constLabels,
 		}),
+		FileScans: prometheus.NewCounterVec(prometheus.CounterOpts{
+			Name: "montra_file_scans_total", Help: "Upload malware scans by result (clean, infected, unavailable, rejected, skipped).", ConstLabels: constLabels,
+		}, []string{"result"}),
+		SearchIndexPending: prometheus.NewGauge(prometheus.GaugeOpts{
+			Name: "montra_search_index_pending", Help: "Transactions without a stored search document after the last search.index run.", ConstLabels: constLabels,
+		}),
 		breakerState: prometheus.NewGaugeVec(prometheus.GaugeOpts{
 			Name: "montra_circuit_breaker_state", Help: "Circuit breaker state per provider (0 closed, 1 half-open, 2 open).", ConstLabels: constLabels,
 		}, []string{"breaker"}),
@@ -107,7 +117,7 @@ func New(service string) *Metrics {
 	reg.MustRegister(m.breakerState, m.breakerTransitions, m.breakerRejections)
 	reg.MustRegister(m.httpRequests, m.httpDuration, m.JobsProcessed, m.JobDuration, m.JobQueueDepth,
 		m.JobRetries, m.AuthEvents, m.RLSDenials, m.ProviderCalls, m.ProviderLatency, m.AICostMicroUSD,
-		m.NotificationOut, m.StorageBytes, m.ImportRows, m.DeletionBacklog)
+		m.NotificationOut, m.StorageBytes, m.ImportRows, m.DeletionBacklog, m.FileScans, m.SearchIndexPending)
 	return m
 }
 

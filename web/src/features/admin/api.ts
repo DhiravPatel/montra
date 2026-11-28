@@ -8,7 +8,14 @@ import {
 import { api } from '@/shared/api/client';
 import { apiData, apiEnvelope } from '@/shared/api/request';
 import { adminKeys } from './keys';
-import type { Job, JobDetail, JobFilters, Usage } from './types';
+import type {
+  Job,
+  JobDetail,
+  JobFilters,
+  ProductAnalyticsFilters,
+  ProductAnalyticsReport,
+  Usage,
+} from './types';
 
 /** Platform admins only (the API answers 403 to everyone else). */
 export const adminApi = {
@@ -41,6 +48,23 @@ export const adminApi = {
   job: (id: string, signal?: AbortSignal): Promise<JobDetail> =>
     apiData(
       api.GET('/admin/jobs/{id}', { params: { path: { id } }, ...(signal ? { signal } : {}) }),
+    ),
+  /** Daily product analytics counts; buckets under the threshold never leave the API. */
+  productAnalytics: (
+    filters: ProductAnalyticsFilters,
+    signal?: AbortSignal,
+  ): Promise<ProductAnalyticsReport> =>
+    apiData(
+      api.GET('/admin/product-analytics', {
+        params: {
+          query: {
+            days: filters.days,
+            ...(filters.event ? { event: filters.event } : {}),
+            ...(filters.split ? { split: true } : {}),
+          },
+        },
+        ...(signal ? { signal } : {}),
+      }),
     ),
   /** Re-queues a failed or dead job (audited). The key makes a repeated click return the first result. */
   retry: (id: string, idempotencyKey: string): Promise<Job> =>
@@ -86,5 +110,14 @@ export function useRetryJob(id: string) {
   return useMutation({
     mutationFn: (idempotencyKey: string) => adminApi.retry(id, idempotencyKey),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'jobs'] }),
+  });
+}
+
+/** Product analytics for a window; keeps the previous figures while the next ones load. */
+export function useProductAnalytics(filters: ProductAnalyticsFilters) {
+  return useQuery({
+    queryKey: adminKeys.productAnalytics(filters),
+    queryFn: ({ signal }) => adminApi.productAnalytics(filters, signal),
+    placeholderData: keepPreviousData,
   });
 }

@@ -320,32 +320,79 @@ func (s *Service) Create(ctx context.Context, key string, in GoalInput) (*GoalDT
 // List returns goals the caller owns or shares (archived excluded by
 // default; at most 200).
 func (s *Service) List(ctx context.Context, status string) ([]GoalDTO, error) {
+	return s.ListFiltered(ctx, GoalListFilter{Status: status})
+}
+
+// GoalListFilter selects goals for GET /goals: Status as there and, with
+// Behind, only active goals with a target date whose forecast (GET
+// /goals/{id}/forecast) says they are not on track.
+type GoalListFilter struct {
+	Status string
+	Behind bool
+}
+
+// ListFiltered lists the goals the caller can see matching f.
+func (s *Service) ListFiltered(ctx context.Context, f GoalListFilter) ([]GoalDTO, error) {
 	uid, err := identity.UserID(ctx)
 	if err != nil {
 		return nil, err
 	}
-	out := []GoalDTO{}
+	var out []GoalDTO
 	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `select g.id from goals g where ($1 = 'all' or ($1 = '' and g.status <> 'archived') or g.status = $1)
-			order by case g.status when 'active' then 0 when 'paused' then 1 when 'achieved' then 2 else 3 end, g.priority, g.target_date nulls last, g.name
-			limit 200`, status)
-		if err != nil {
-			return err
-		}
-		ids, err := pgx.CollectRows(rows, pgx.RowTo[uuid.UUID])
-		if err != nil {
-			return err
-		}
-		for _, id := range ids {
-			g, err := s.load(ctx, tx, id)
-			if err != nil {
-				return err
-			}
-			out = append(out, g.GoalDTO)
-		}
-		return nil
+		out, err = s.listInTx(ctx, tx, uid, f)
+		return err
 	})
 	return out, database.MapError(err)
+}
+
+// CountInTx counts the goals GET /goals lists for uid with f, inside tx
+// (their RLS transaction). The Weekly Review's "goals behind pace" task
+// links to /goals?pace=behind.
+func (s *Service) CountInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f GoalListFilter) (int, error) {
+	l, err := s.listInTx(ctx, tx, uid, f)
+	return len(l), err
+}
+
+func (s *Service) listInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f GoalListFilter) ([]GoalDTO, error) {
+	out := []GoalDTO{}
+	rows, err := tx.Query(ctx, `select g.id from goals g where ($1 = 'all' or ($1 = '' and g.status <> 'archived') or g.status = $1)
+		order by case g.status when 'active' then 0 when 'paused' then 1 when 'achieved' then 2 else 3 end, g.priority, g.target_date nulls last, g.name
+		limit 200`, f.Status)
+	if err != nil {
+		return nil, err
+	}
+	ids, err := pgx.CollectRows(rows, pgx.RowTo[uuid.UUID])
+	if err != nil {
+		return nil, err
+	}
+	var today time.Time
+	if f.Behind {
+		u, err := finance.LoadUser(ctx, tx, uid) // "today" in the viewer's time zone, as the forecast
+		if err != nil {
+			return nil, err
+		}
+		today = localToday(s.now(), u.Loc)
+	}
+	for _, id := range ids {
+		g, err := s.load(ctx, tx, id)
+		if err != nil {
+			return nil, err
+		}
+		if f.Behind {
+			if g.Status != "active" || g.targetDate == nil {
+				continue
+			}
+			fc, err := s.forecastInTx(ctx, tx, g, today)
+			if err != nil {
+				return nil, err
+			}
+			if fc.OnTrack == nil || *fc.OnTrack {
+				continue
+			}
+		}
+		out = append(out, g.GoalDTO)
+	}
+	return out, nil
 }
 
 // Get returns a goal.

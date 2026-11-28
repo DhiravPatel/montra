@@ -293,6 +293,7 @@ class _InvitationsTabState extends ConsumerState<_InvitationsTab> {
           children: <Widget>[
             for (final CommunityInvitationDto inv in data)
               Card(
+                margin: const EdgeInsets.symmetric(vertical: Insets.xs),
                 child: Padding(
                   padding: const EdgeInsets.all(Insets.md),
                   child: Column(
@@ -371,7 +372,7 @@ class CommunityTile extends StatelessWidget {
       _ => null,
     };
     return ListTile(
-      leading: const Icon(Icons.forum_outlined),
+      leading: const CircleAvatar(child: Icon(Icons.forum_outlined, size: 20)),
       title: Text(c.name),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

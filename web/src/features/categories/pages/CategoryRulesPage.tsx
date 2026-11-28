@@ -256,7 +256,7 @@ export function CategoryRulesPage() {
             className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start"
           >
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="font-medium text-fg">{rule.name}</p>
+              <p className="font-semibold text-fg">{rule.name}</p>
               <RuleDescription rule={rule} categories={byId} accounts={accountsById} />
               <div className="flex flex-wrap gap-2 pt-1">
                 <StatusBadge icon="list">

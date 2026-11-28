@@ -51,7 +51,7 @@ function RateRow({
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1 space-y-1.5">
-        <p className="font-medium text-fg">{equation}</p>
+        <p className="font-semibold text-fg">{equation}</p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
           <StatusBadge tone={source.tone} icon={source.icon}>
             {rate.mine ? t('fx.source.mine') : t(source.label)}
@@ -152,7 +152,7 @@ export function RatesCard() {
       <div className="space-y-6">
         {mine.length > 0 ? (
           <section aria-labelledby={mineHeading}>
-            <h3 id={mineHeading} className="mb-3 text-sm font-semibold text-fg">
+            <h3 id={mineHeading} className="mb-3 text-sm font-bold text-fg">
               {t('fx.list.mine')}
             </h3>
             <ul className="divide-y divide-line">
@@ -171,7 +171,7 @@ export function RatesCard() {
         ) : null}
         {others.length > 0 ? (
           <section aria-labelledby={providerHeading}>
-            <h3 id={providerHeading} className="mb-3 text-sm font-semibold text-fg">
+            <h3 id={providerHeading} className="mb-3 text-sm font-bold text-fg">
               {t('fx.list.provider')}
             </h3>
             <ul className="divide-y divide-line">
@@ -199,7 +199,7 @@ export function RatesCard() {
           placeholder={t('fx.list.anyCurrency')}
           options={options}
           value={filter.base ?? ''}
-          className="min-w-48"
+          className="min-w-[min(12rem,100%)]"
           onChange={(event) => {
             setFilter((current) => withCurrency(current, 'base', event.target.value));
           }}
@@ -210,7 +210,7 @@ export function RatesCard() {
           placeholder={t('fx.list.anyCurrency')}
           options={options}
           value={filter.quote ?? ''}
-          className="min-w-48"
+          className="min-w-[min(12rem,100%)]"
           onChange={(event) => {
             setFilter((current) => withCurrency(current, 'quote', event.target.value));
           }}

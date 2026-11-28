@@ -29,7 +29,7 @@ class PersonChoice {
 /// read the name next to it).
 class InitialsAvatar extends StatelessWidget {
   /// Creates the avatar.
-  const InitialsAvatar({required this.name, this.size = 36, super.key});
+  const InitialsAvatar({required this.name, this.size = 40, super.key});
 
   /// Name to take the initial from.
   final String name;

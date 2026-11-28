@@ -9,6 +9,7 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/tls"
+	"crypto/x509"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -26,6 +27,7 @@ import (
 
 	"montra/backend/internal/platform/breaker"
 	"montra/backend/internal/platform/config"
+	"montra/backend/internal/platform/tracing"
 )
 
 // ErrNotConfigured is returned when email delivery is disabled.
@@ -150,6 +152,7 @@ type smtpSender struct {
 	cfg     config.EmailConfig
 	from    *mail.Address
 	breaker *breaker.Breaker
+	rootCAs *x509.CertPool // nil: the system roots (tests trust a local server)
 }
 
 func (s *smtpSender) Provider() string { return "smtp" }
@@ -168,15 +171,22 @@ func smtpFailure(err error) bool {
 // Send delivers one message through the SMTP circuit breaker: while the
 // server keeps failing, sends fail fast with a retryable error and the
 // job queue backs off.
+// A message that cannot be rendered (an invalid recipient address) is
+// refused before the breaker: it never reached the server, so it must not
+// count against it (nor close it as a half-open probe).
 func (s *smtpSender) Send(ctx context.Context, m Message) error {
-	return s.breaker.Do(ctx, func(ctx context.Context) error { return s.send(ctx, m) })
-}
-
-func (s *smtpSender) send(ctx context.Context, m Message) error {
 	raw, err := Render(s.from, m, time.Now())
 	if err != nil {
 		return err
 	}
+	// Client span by relay host only (never recipients or content).
+	ctx, end := tracing.StartClient(ctx, "smtp send", net.JoinHostPort(s.cfg.SMTPHost, strconv.Itoa(s.cfg.SMTPPort)))
+	err = s.breaker.Do(ctx, func(ctx context.Context) error { return s.send(ctx, m, raw) })
+	end(err)
+	return err
+}
+
+func (s *smtpSender) send(ctx context.Context, m Message, raw []byte) error {
 	to, _ := mail.ParseAddress(m.To)
 	addr := net.JoinHostPort(s.cfg.SMTPHost, strconv.Itoa(s.cfg.SMTPPort))
 	deadline := time.Now().Add(30 * time.Second)
@@ -184,8 +194,11 @@ func (s *smtpSender) send(ctx context.Context, m Message) error {
 		deadline = d
 	}
 	dialer := &net.Dialer{Timeout: 10 * time.Second}
-	tlsCfg := &tls.Config{ServerName: s.cfg.SMTPHost, MinVersion: tls.VersionTLS12}
-	var conn net.Conn
+	tlsCfg := &tls.Config{ServerName: s.cfg.SMTPHost, MinVersion: tls.VersionTLS12, RootCAs: s.rootCAs}
+	var (
+		conn net.Conn
+		err  error
+	)
 	if s.cfg.SMTPPort == 465 {
 		td := &tls.Dialer{NetDialer: dialer, Config: tlsCfg}
 		conn, err = td.DialContext(ctx, "tcp", addr)

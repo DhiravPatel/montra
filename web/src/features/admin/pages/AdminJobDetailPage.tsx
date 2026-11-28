@@ -117,7 +117,7 @@ function Attempts({ attempts }: { attempts: readonly JobAttempt[] }) {
               t('adminJobs.attempts.duration'),
               t('adminJobs.attempts.worker'),
             ].map((column) => (
-              <th key={column} scope="col" className="py-2 pe-4 text-start font-medium">
+              <th key={column} scope="col" className="py-3 pe-4 text-start font-medium">
                 {column}
               </th>
             ))}
@@ -128,24 +128,24 @@ function Attempts({ attempts }: { attempts: readonly JobAttempt[] }) {
             const started = parseTimestamp(attempt.started_at);
             return (
               <tr key={attempt.attempt} className="border-b border-line align-top last:border-b-0">
-                <th scope="row" className="py-2 pe-4 text-start font-normal tabular-nums">
+                <th scope="row" className="py-3 pe-4 text-start font-normal tabular-nums">
                   {numbers.format(attempt.attempt)}
                 </th>
-                <td className="py-2 pe-4">
+                <td className="py-3 pe-4">
                   {t(attemptOutcomeLabel[attempt.outcome ?? 'running'])}
                 </td>
-                <td className="max-w-xs py-2 pe-4">
+                <td className="max-w-xs py-3 pe-4">
                   <JobError code={attempt.error_code} />
                 </td>
-                <td className="py-2 pe-4 whitespace-nowrap">
+                <td className="py-3 pe-4 whitespace-nowrap">
                   {started ? formatDateTime(started, formatLocale) : t('adminJobs.none')}
                 </td>
-                <td className="py-2 pe-4 tabular-nums">
+                <td className="py-3 pe-4 tabular-nums">
                   {attempt.duration_ms === undefined
                     ? t('adminJobs.none')
                     : t('adminJobs.attempts.durationMs', { ms: attempt.duration_ms })}
                 </td>
-                <td className="py-2">
+                <td className="py-3">
                   <code className="break-all">{attempt.worker_id}</code>
                 </td>
               </tr>

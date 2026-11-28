@@ -17,4 +17,6 @@ export const socialKeys = {
   blocks: () => ['social', 'blocks'] as const,
   /** People you muted (GET /mutes), newest first, in pages. */
   mutes: () => ['social', 'mutes'] as const,
+  /** Your contact discovery state (GET /social/contacts/discovery). */
+  contactDiscovery: () => ['social', 'contact-discovery'] as const,
 };

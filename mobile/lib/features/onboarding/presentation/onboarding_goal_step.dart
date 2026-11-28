@@ -132,8 +132,12 @@ class _OnboardingGoalStepState extends ConsumerState<OnboardingGoalStep> {
       children: <Widget>[
         SectionHeading(l10n.onboardingGoalsTitle, large: true),
         const SizedBox(height: Insets.sm),
-        Text(l10n.onboardingGoalsBody),
-        const SizedBox(height: Insets.md),
+        Text(
+          l10n.onboardingGoalsBody,
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: Insets.lg),
         if (goal != null) ...<Widget>[
           _CreatedGoal(goal: goal),
           const SizedBox(height: Insets.lg),
@@ -287,7 +291,12 @@ class _CreatedGoal extends ConsumerWidget {
                     ),
                   ),
                 const SizedBox(height: Insets.xs),
-                Text(l10n.onboardingGoalLater, style: text.bodySmall),
+                Text(
+                  l10n.onboardingGoalLater,
+                  style: text.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),

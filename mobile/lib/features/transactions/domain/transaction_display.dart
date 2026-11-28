@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
+import 'package:montra_mobile/core/finance/description_code.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 
 /// Localized transaction type.
@@ -15,6 +16,11 @@ String transactionTypeLabel(AppLocalizations l10n, TransactionDtoType type) =>
       TransactionDtoType.openingBalance => l10n.txTypeOpeningBalance,
       TransactionDtoType.groupExpense => l10n.txTypeGroupExpense,
       TransactionDtoType.settlement => l10n.txTypeSettlement,
+      // Lend & Borrow: money lent or repaid; never income or spending.
+      TransactionDtoType.lendingTransfer => l10n.txTypeLendingTransfer,
+      // Kitty — Group Pool: money parked in a kitty; never income or
+      // spending.
+      TransactionDtoType.kittyTransfer => l10n.txTypeKittyTransfer,
       TransactionDtoType.unrecognized => l10n.txTypeOther,
     };
 
@@ -29,6 +35,8 @@ IconData transactionTypeIcon(TransactionDtoType type) => switch (type) {
   TransactionDtoType.openingBalance => Icons.flag_outlined,
   TransactionDtoType.groupExpense => Icons.groups_outlined,
   TransactionDtoType.settlement => Icons.handshake_outlined,
+  TransactionDtoType.lendingTransfer => Icons.sync_alt,
+  TransactionDtoType.kittyTransfer => Icons.savings_outlined,
   TransactionDtoType.unrecognized => Icons.receipt_outlined,
 };
 
@@ -77,8 +85,9 @@ MoneyFlow flowOf(TransactionDto t) =>
     ? MoneyFlow.inflow
     : MoneyFlow.outflow;
 
-/// The main line of a transaction: merchant, description, category, or the
-/// type.
+/// The main line of a transaction: merchant, the description the person
+/// typed, the name of a transaction Montra recorded for them
+/// (`description_code`, in their language), category, or the type.
 String transactionTitle(
   AppLocalizations l10n,
   TransactionDto t, {
@@ -91,6 +100,10 @@ String transactionTitle(
   final String? description = t.description?.trim();
   if (description != null && description.isNotEmpty) {
     return description;
+  }
+  final String? coded = descriptionCodeLabel(l10n, t.descriptionCode?.json);
+  if (coded != null) {
+    return coded;
   }
   if (categoryName != null && categoryName.isNotEmpty) {
     return categoryName;
@@ -131,5 +144,15 @@ bool canRefund(TransactionDto t) =>
 /// Only the user's own expenses and income can be duplicated.
 bool canDuplicate(TransactionDto t) =>
     t.owned &&
+    (t.typeValue == TransactionDtoType.expense ||
+        t.typeValue == TransactionDtoType.income);
+
+/// The user's own posted expense or income outside any transfer can be
+/// converted into a transfer with a matching transaction in another account
+/// (the server checks the remaining rules and explains a refusal).
+bool canConvertToTransfer(TransactionDto t) =>
+    t.owned &&
+    t.transferId == null &&
+    t.status == TransactionDtoStatus.posted &&
     (t.typeValue == TransactionDtoType.expense ||
         t.typeValue == TransactionDtoType.income);

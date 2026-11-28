@@ -453,8 +453,9 @@ function RuleForm({
         {...form.register('categoryId')}
       />
 
-      <fieldset className="space-y-5 rounded-lg border border-line p-4">
-        <legend className="px-1 text-sm font-semibold text-fg">
+      <fieldset className="space-y-5 rounded-lg bg-surface-muted p-4">
+        {/* A floated legend sits inside the filled tile instead of on its edge. */}
+        <legend className="float-start mb-4 w-full text-sm font-semibold text-fg [&+*]:clear-both">
           {t('categoryRules.form.conditions')}
         </legend>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -529,9 +530,9 @@ function RuleForm({
 
       <section
         aria-label={t('categoryRules.preview.title')}
-        className="space-y-3 rounded-lg border border-line bg-surface-muted p-4"
+        className="space-y-3 rounded-lg bg-surface-muted p-4"
       >
-        <h3 className="text-sm font-semibold text-fg">{t('categoryRules.preview.title')}</h3>
+        <h3 className="text-sm font-bold text-fg">{t('categoryRules.preview.title')}</h3>
         <Checkbox
           label={t('categoryRules.apply.onlyUncategorized')}
           checked={onlyUncategorized}
@@ -565,7 +566,7 @@ function RuleForm({
             preview.match_count === 0 ? (
               <p className="text-fg">{t('categoryRules.preview.none')}</p>
             ) : (
-              <p className="font-medium text-fg">
+              <p className="font-semibold text-fg">
                 {t('categoryRules.preview.count', { count: preview.match_count })}
               </p>
             )

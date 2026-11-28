@@ -50,6 +50,10 @@ func Suggest(t *Table) Suggestion {
 		return Suggestion{Mapping: OFXMapping(), Complete: true}
 	}
 	s := Suggestion{Mapping: ColumnMapping{HeaderRow: t.HeaderRow, DateColumn: -1, SignConvention: SignNegativeIsOutflow, DecimalSeparator: "."}}
+	s.Notes = append(s.Notes, t.Notes...) // the parser's own notes come first
+	if t.SignHint == SignNegativeIsOutflow || t.SignHint == SignPositiveIsOutflow {
+		s.Mapping.SignConvention = t.SignHint
+	}
 	if t.HeaderRow < 0 || t.HeaderRow >= len(t.Rows) {
 		s.Notes = append(s.Notes, Note{Code: NoteNoHeaderRow, Text: "No header row was found; map the columns manually."})
 		return s

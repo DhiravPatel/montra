@@ -243,12 +243,20 @@ test('12. reject malformed statements and unsafe file names, then undo an import
   });
   const fileStep = `/imports/new?account_id=${account.id}&step=file`;
 
-  // A PDF is refused before anything is uploaded.
+  // A file type statements never accept is refused before anything is uploaded.
+  // (Text-based PDFs are accepted since IMP-001; backend/tests/api/imports_pdf_test.go covers them.)
   await page.goto(fileStep);
   await expect(page.getByRole('heading', { name: 'Upload the statement' })).toBeVisible();
-  await chooseStatement(page, rawFile('statement.pdf', 'application/pdf', '%PDF-1.4\n%%EOF\n'));
+  await chooseStatement(
+    page,
+    rawFile(
+      'statement.docx',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'PK',
+    ),
+  );
   await expect(
-    page.getByText('PDF statements can’t be imported. Choose a CSV, XLSX or OFX file.'),
+    page.getByText('This file type can’t be imported. Choose a CSV, XLSX, OFX, QFX or PDF file.'),
   ).toBeVisible();
 
   // Binary content dressed up as CSV is refused by the server's content check.

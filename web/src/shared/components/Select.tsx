@@ -56,7 +56,7 @@ export function Select({
 }: SelectProps) {
   const { inputId, helpId, errorId, describedBy } = useFieldIds(id, Boolean(help), Boolean(error));
   return (
-    <div className={cx('space-y-1.5', className)}>
+    <div className={cx('max-w-full space-y-1.5', className)}>
       <div className={hideLabel ? 'sr-only' : undefined}>
         <FieldLabel htmlFor={inputId} optional={optional}>
           {label}

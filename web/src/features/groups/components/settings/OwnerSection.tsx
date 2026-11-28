@@ -38,7 +38,7 @@ export function OwnerSection({ group, reload }: { group: GroupDetail; reload: ()
 function SubSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="space-y-3 border-t border-line pt-6 first:border-t-0 first:pt-0">
-      <h3 className="text-base font-semibold text-fg">{title}</h3>
+      <h3 className="text-base font-bold tracking-tight text-fg">{title}</h3>
       {children}
     </div>
   );
@@ -78,7 +78,7 @@ function TransferOwnership({ group, reload }: { group: GroupDetail; reload: () =
       <p className="text-sm text-fg-muted">{t('groups.owner.transfer.help')}</p>
       <div className="flex flex-wrap items-end gap-3">
         <Select
-          className="min-w-56 flex-1"
+          className="min-w-[min(14rem,100%)] flex-1"
           label={t('groups.owner.transfer.to')}
           placeholder={t('groups.owner.transfer.placeholder')}
           options={candidates.map((member) => ({

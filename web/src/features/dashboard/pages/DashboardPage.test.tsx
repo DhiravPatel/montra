@@ -216,14 +216,14 @@ describe('DashboardPage', () => {
     let dialog = await screen.findByRole('dialog', { name: 'Customize your dashboard' });
     await user.click(within(dialog).getByLabelText('Show Balances'));
     await user.click(within(dialog).getByRole('button', { name: 'Move Cash flow up' }));
-    expect(await screen.findByText('Cash flow moved to position 1 of 15')).toBeInTheDocument();
+    expect(await screen.findByText('Cash flow moved to position 1 of 26')).toBeInTheDocument();
     // The planning cards are part of the same layout: hide some and move another.
     await user.click(within(dialog).getByLabelText('Show Group balances'));
     await user.click(within(dialog).getByLabelText('Show Renewals and trials'));
     await user.click(within(dialog).getByRole('button', { name: 'Move Goals up' }));
-    expect(await screen.findByText('Goals moved to position 11 of 15')).toBeInTheDocument();
+    expect(await screen.findByText('Goals moved to position 11 of 26')).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: 'Move Budget alerts down' }));
-    expect(await screen.findByText('Budget alerts moved to position 4 of 15')).toBeInTheDocument();
+    expect(await screen.findByText('Budget alerts moved to position 4 of 26')).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: 'Save' }));
     expect(await screen.findByText('Dashboard layout saved')).toBeInTheDocument();
     expect(bodies[0]).toEqual({
@@ -243,6 +243,17 @@ describe('DashboardPage', () => {
         { key: 'group_balances', position: 12, visible: false, settings: {} },
         { key: 'recent_transactions', position: 13, visible: true, settings: {} },
         { key: 'data_coverage', position: 14, visible: true, settings: {} },
+        { key: 'think_twice', position: 15, visible: true, settings: {} },
+        { key: 'cash_drawer', position: 16, visible: true, settings: {} },
+        { key: 'lend_borrow', position: 17, visible: true, settings: {} },
+        { key: 'gift_events', position: 18, visible: true, settings: {} },
+        { key: 'ownership', position: 19, visible: true, settings: {} },
+        { key: 'kitty', position: 20, visible: true, settings: {} },
+        { key: 'claims', position: 21, visible: true, settings: {} },
+        { key: 'loans', position: 22, visible: true, settings: {} },
+        { key: 'net_worth', position: 23, visible: true, settings: {} },
+        { key: 'cards', position: 24, visible: true, settings: {} },
+        { key: 'tax_saver', position: 25, visible: true, settings: {} },
       ],
     });
 

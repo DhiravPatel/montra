@@ -8,6 +8,7 @@ const messages = {
   'organize.subnav.rules': 'Rules',
   'organize.subnav.tags': 'Tags',
   'organize.subnav.merchants': 'Merchants',
+  'organize.subnav.automation': 'Automation',
   'organize.archived': 'Archived',
   'organize.showArchived': 'Show archived',
   'organize.actionsFor': 'Actions for {name}',

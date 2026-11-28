@@ -55,11 +55,27 @@ const messages = {
   'notifications.category.subscription': 'सब्सक्रिप्शन',
   'notifications.category.recurring': 'आवर्ती भुगतान',
   'notifications.category.goal': 'लक्ष्य',
+  'notifications.category.think_twice': 'दो बार सोचें',
   'notifications.category.import': 'स्टेटमेंट आयात',
   'notifications.category.receipt': 'रसीदें',
   'notifications.category.insight': 'सुझाव',
+  'notifications.category.automation': 'ऑटोमेशन नियम',
   'notifications.category.group': 'समूह',
   'notifications.category.settlement': 'हिसाब बराबर करना',
+  'notifications.category.lend_borrow': 'उधार लेन-देन',
+  'notifications.category.kitty': 'किटी',
+  'notifications.category.gift_register': 'उपहार रजिस्टर',
+  'notifications.category.ownership': 'मेरी चीज़ें',
+  'notifications.category.money_map': 'मनी मैप',
+  'notifications.category.loans': 'लोन और EMI',
+  'notifications.category.cards': 'क्रेडिट कार्ड',
+  'notifications.category.investments': 'निवेश',
+  'notifications.category.forecast': 'नक़दी प्रवाह पूर्वानुमान',
+  'notifications.category.tax_saver': 'टैक्स सेवर',
+  'notifications.category.insurance': 'बीमा',
+  'notifications.category.health_check': 'सेहत जाँच',
+  'notifications.category.weekly_review': 'साप्ताहिक समीक्षा',
+  'notifications.category.year_in_review': 'साल की झलक',
   'notifications.category.trip': 'यात्राएँ',
   'notifications.category.social': 'दोस्त',
   'notifications.category.community': 'समुदाय',
@@ -74,11 +90,42 @@ const messages = {
   'notifications.categoryHelp.subscription': 'खत्म होते ट्रायल और आने वाले रिन्यूअल।',
   'notifications.categoryHelp.recurring': 'तय भुगतान जो देय हैं या दर्ज नहीं हो सके।',
   'notifications.categoryHelp.goal': 'लक्ष्य की प्रगति, साझा लक्ष्य और योगदान की याद।',
+  'notifications.categoryHelp.think_twice':
+    'फ़ैसले के लिए तैयार चीज़ें, दोस्तों की राय और “क्या फ़ायदेमंद रहा?” जाँच।',
   'notifications.categoryHelp.import': 'जब कोई स्टेटमेंट आयात पूरा हो जाए या उसे देखना ज़रूरी हो।',
   'notifications.categoryHelp.receipt': 'जब कोई रसीद जाँचने के लिए तैयार हो।',
   'notifications.categoryHelp.insight': 'आपके खर्च में Montra को दिखे पैटर्न।',
+  'notifications.categoryHelp.automation':
+    'किसी नियम ने कोई लेन-देन चिह्नित किया, उसे ग्रुप में जोड़ने का सुझाव दिया, या पुराने लेन-देन पर लागू होना पूरा किया।',
   'notifications.categoryHelp.group': 'आपके समूहों की गतिविधि, जैसे नए खर्च और सदस्य।',
   'notifications.categoryHelp.settlement': 'आपके समूहों में हिसाब बराबर करना।',
+  'notifications.categoryHelp.gift_register':
+    'आपके उपहार रजिस्टर में आने वाला अवसर, सीज़न बजट की सूचनाएँ, और जब कोई आपके साथ रजिस्टर साझा करे।',
+  'notifications.categoryHelp.kitty':
+    'ग्रुप किटी: जोड़े जाने या रखने को कहे जाने, पुष्टि के लिए योगदान, कम बैलेंस, टॉप-अप और बंद होने पर।',
+  'notifications.categoryHelp.lend_borrow':
+    'किसी दोस्त के साथ साझा उधार और चीज़ें: पुष्टि, भुगतान, रिमाइंडर और वादे की तारीखें।',
+  'notifications.categoryHelp.ownership':
+    'आपकी ट्रैक की गई चीज़ों की वापसी की अवधि, वारंटी और कवर खत्म होना, और बाकी सर्विस।',
+  'notifications.categoryHelp.money_map':
+    'चेक-इन, आपके मनी मैप तक पहुँच के अनुरोध, और वे लोग जिन्होंने आपको भरोसेमंद संपर्क बनाया। चेक-इन और पहुँच के अनुरोध आप तक हमेशा पहुँचते हैं।',
+  'notifications.categoryHelp.loans':
+    '3 दिन में देय EMI, समय निकली EMI, और जब किसी लोन का शेड्यूल बदले।',
+  'notifications.categoryHelp.cards':
+    '3 दिन में देय कार्ड भुगतान, दर्ज करने के लिए तैयार स्टेटमेंट, और समय निकला कार्ड भुगतान।',
+  'notifications.categoryHelp.investments':
+    '30 और 7 दिन में परिपक्व होने वाली जमा, और अगर आप चालू करें तो मूल्य अपडेट करने की मासिक याद।',
+  'notifications.categoryHelp.forecast':
+    'आने वाले दिनों में कम हो सकने वाला बैलेंस, और योजना वाली चीज़ जिसकी तारीख़ निकल गई। दोनों तब तक बंद हैं जब तक आप पूर्वानुमान सेटिंग में इन्हें चालू न करें। कभी कोई राशि या नाम नहीं।',
+  'notifications.categoryHelp.tax_saver': 'दिसंबर और जनवरी में निवेश के प्रमाण जुटाने की याद।',
+  'notifications.categoryHelp.insurance':
+    '30, 7 और 1 दिन में देय प्रीमियम, ग्रेस अवधि में पॉलिसी, और 30 दिन में समाप्त होने वाली पॉलिसी। बीमाकर्ता या रक़म कभी नहीं।',
+  'notifications.categoryHelp.health_check':
+    'जब आपकी मासिक सेहत जाँच तैयार हो (जब तक आप सेहत जाँच सेटिंग में चालू न करें, बंद)। कभी कोई आँकड़ा नहीं।',
+  'notifications.categoryHelp.weekly_review':
+    '“आपकी साप्ताहिक समीक्षा तैयार है”, हफ़्ते में एक बार आपके चुने दिन और समय पर (जब तक आप साप्ताहिक समीक्षा में चालू न करें, बंद)। कभी कोई गिनती या नाम नहीं।',
+  'notifications.categoryHelp.year_in_review':
+    'जब आपकी साल की झलक या मासिक झलक तैयार हो। कभी रकम नहीं दिखाती।',
   'notifications.categoryHelp.trip':
     'शुरू होती यात्राएँ, और वे यात्राएँ जो बकाया हिसाब के साथ खत्म हुईं।',
   'notifications.categoryHelp.social': 'दोस्ती के अनुरोध।',
@@ -243,6 +290,8 @@ const messages = {
   'notifications.unsubscribe.alwaysOn.body':
     'सुरक्षा और खाते के ईमेल, जैसे साइन-इन अलर्ट, आपके खाते की सुरक्षा करते हैं, इसलिए Montra इन्हें हमेशा भेजता है।',
   'notifications.unsubscribe.failed': 'हम आपकी सदस्यता नहीं हटा सके',
+  'notifications.category.claims': 'प्रतिपूर्ति दावे',
+  'notifications.categoryHelp.claims': 'जब कोई दावा 30 दिन से पैसे का इंतज़ार करे तो अनुस्मारक।',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

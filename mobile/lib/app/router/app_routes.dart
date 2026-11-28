@@ -22,6 +22,16 @@ abstract final class AppRoutes {
   static const String changePassword = '/profile/security/password';
   static const String twoStep = '/profile/security/two-step';
 
+  /// Passkeys registered on the web: rename and remove (AUTH-014).
+  static const String passkeys = '/profile/security/passkeys';
+
+  /// Connected accounts (Google) (AUTH-014).
+  static const String linkedAccounts = '/profile/security/linked-accounts';
+
+  /// Where Google sends the browser back (`?code=…&state=…`); opened as an
+  /// App Link or from the pasted link. Same path as the web portal.
+  static const String googleCallback = '/auth/google/callback';
+
   /// Profile details and photo (`PATCH /me`).
   static const String editProfile = '/profile/edit';
 
@@ -42,6 +52,10 @@ abstract final class AppRoutes {
   static const String newTransaction = '/transactions/new';
   static const String newTransfer = '/transactions/transfer';
 
+  /// Possible transfers: expense + income pairs to convert (or dismiss).
+  static const String transferSuggestions =
+      '/transactions/transfer-suggestions';
+
   /// Accounts and payment methods (opened from Profile and Home).
   static const String accounts = '/accounts';
   static const String newAccount = '/accounts/new';
@@ -50,7 +64,13 @@ abstract final class AppRoutes {
 
   static String accountDetail(String id) => '/accounts/${_seg(id)}';
   static String editAccount(String id) => '/accounts/${_seg(id)}/edit';
-  static String adjustAccount(String id) => '/accounts/${_seg(id)}/adjust';
+
+  /// The balance-adjustment flow of account [id]; [target] pre-fills the
+  /// balance it should have (e.g. a loan's schedule).
+  static String adjustAccount(String id, {String? target}) => Uri(
+    path: '/accounts/${_seg(id)}/adjust',
+    queryParameters: _query(<String, String>{'target': ?target}),
+  ).toString();
   static String editPaymentMethod(String id) =>
       '/payment-methods/${_seg(id)}/edit';
   static String transactionDetail(String id) => '/transactions/${_seg(id)}';
@@ -60,6 +80,10 @@ abstract final class AppRoutes {
       '${reimbursement ? '?type=reimbursement' : ''}';
   static String transferDetail(String id) =>
       '/transactions/transfers/${_seg(id)}';
+
+  /// Converts expense or income [id] into a transfer (counterpart picker).
+  static String convertToTransfer(String id) =>
+      '/transactions/${_seg(id)}/convert-transfer';
 
   /// New expense or income, optionally preset to [accountId].
   static String newTransactionOf(String type, {String? accountId}) => Uri(
@@ -113,6 +137,394 @@ abstract final class AppRoutes {
   static String goalDetail(String id) => '/goals/${_seg(id)}';
   static String editGoal(String id) => '/goals/${_seg(id)}/edit';
 
+  // Think Twice: the cooling-off wishlist. Item and buddy paths match the
+  // notification deep links (`/think-twice/items/{id}`,
+  // `/think-twice/items/{id}/decide`, `/think-twice/buddy/{requestId}`).
+  static const String thinkTwice = '/think-twice';
+  static const String thinkTwiceNew = '/think-twice/new';
+  static const String thinkTwiceStats = '/think-twice/stats';
+  static const String thinkTwiceSettings = '/think-twice/settings';
+  static const String thinkTwiceBuddyInbox = '/think-twice/buddy';
+
+  /// The list opened on one tab (`waiting`, `decide`, `bought`, `skipped`).
+  static String thinkTwiceTab(String tab) => Uri(
+    path: thinkTwice,
+    queryParameters: <String, String>{'tab': tab},
+  ).toString();
+
+  /// Add, with [link] (an https link shared from another app) filled in.
+  static String thinkTwiceNewWithLink(String link) => Uri(
+    path: thinkTwiceNew,
+    queryParameters: <String, String>{'link': link},
+  ).toString();
+  static String thinkTwiceItem(String id) => '/think-twice/items/${_seg(id)}';
+  static String editThinkTwiceItem(String id) =>
+      '/think-twice/items/${_seg(id)}/edit';
+  static String thinkTwiceDecide(String id) =>
+      '/think-twice/items/${_seg(id)}/decide';
+  static String thinkTwiceBuddyRequest(String id) =>
+      '/think-twice/buddy/${_seg(id)}';
+
+  // Lend & Borrow: one-to-one IOUs for money and things. IOU and item
+  // paths match the notification deep links (`/lend-borrow/ious/{id}`,
+  // `/lend-borrow/items/{id}`).
+  static const String lendBorrow = '/lend-borrow';
+  static const String lendBorrowNewMoney = '/lend-borrow/ious/new';
+  static const String lendBorrowNewThing = '/lend-borrow/items/new';
+
+  /// The home screen opened on one tab (`money`, `things`, `settled`).
+  static String lendBorrowTab(String tab) => Uri(
+    path: lendBorrow,
+    queryParameters: <String, String>{'tab': tab},
+  ).toString();
+
+  /// New money record, optionally as `lent` or `borrowed` and with a
+  /// friend ([userId]) or a typed [name] filled in.
+  static String lendBorrowNewMoneyFor({
+    String? direction,
+    String? userId,
+    String? name,
+  }) => Uri(
+    path: lendBorrowNewMoney,
+    queryParameters: _query(<String, String>{
+      'direction': ?direction,
+      'user_id': ?userId,
+      'name': ?name,
+    }),
+  ).toString();
+
+  /// New thing record, optionally `lent` or `borrowed`.
+  static String lendBorrowNewThingFor({String? direction}) => Uri(
+    path: lendBorrowNewThing,
+    queryParameters: _query(<String, String>{'direction': ?direction}),
+  ).toString();
+  static String lendBorrowIou(String id) => '/lend-borrow/ious/${_seg(id)}';
+  static String editLendBorrowIou(String id) =>
+      '/lend-borrow/ious/${_seg(id)}/edit';
+  static String lendBorrowItem(String id) => '/lend-borrow/items/${_seg(id)}';
+  static String editLendBorrowItem(String id) =>
+      '/lend-borrow/items/${_seg(id)}/edit';
+
+  /// Everything with one person: a Montra user ([userId]) or a typed name.
+  static String lendBorrowPerson({String? userId, String? name}) => Uri(
+    path: '/lend-borrow/person',
+    queryParameters: _query(<String, String>{
+      'user_id': ?userId,
+      'name': ?name,
+    }),
+  ).toString();
+
+  /// "Move to Lend & Borrow" for the balance between the user and
+  /// [otherUserId] in group [groupId] ([amount] is a suggestion).
+  static String lendBorrowMoveGroupBalance(
+    String groupId,
+    String otherUserId, {
+    String? amount,
+    String? currency,
+  }) => Uri(
+    path: '/lend-borrow/group-conversions/new',
+    queryParameters: <String, String>{
+      'group_id': groupId,
+      'other_user_id': otherUserId,
+      'amount': ?amount,
+      'currency': ?currency,
+    },
+  ).toString();
+
+  // Gift Register (§3.37): the private Shagun & Gift Register. Event and
+  // season paths match the notification deep links (`/gifts/events/{id}`,
+  // `/gifts/seasons/{id}`, `/gifts?register={id}`).
+  static const String gifts = '/gifts';
+  static const String giftFamilies = '/gifts/families';
+  static const String giftEvents = '/gifts/events';
+  static const String giftSeasons = '/gifts/seasons';
+  static const String giftSettings = '/gifts/settings';
+
+  /// Invitations to co-edit a friend's gift register (the invitation
+  /// notification's deep link).
+  static const String giftInvitations = '/gifts/invitations';
+
+  /// Gifts home showing register [id] (one the user co-edits).
+  static String giftsRegister(String id) => Uri(
+    path: gifts,
+    queryParameters: <String, String>{'register': id},
+  ).toString();
+
+  /// The family list searching for [query].
+  static String giftFamiliesSearch(String query) => Uri(
+    path: giftFamilies,
+    queryParameters: _query(<String, String>{'q': query}),
+  ).toString();
+  static String giftFamily(String id) => '/gifts/families/${_seg(id)}';
+  // Money Map & Trusted Contact (§3.40).
+  static const String moneyMap = '/money-map';
+  static const String moneyMapLetter = '/money-map/letter';
+  static const String moneyMapReleaseSettings = '/money-map/release-settings';
+  static const String moneyMapAccessLog = '/money-map/access-log';
+  static const String moneyMapTrusted = '/money-map/trusted';
+  static String moneyMapSection(String section) =>
+      '/money-map/sections/${_seg(section)}';
+  static String moneyMapEntryNew(String section) =>
+      '/money-map/sections/${_seg(section)}/entries/new';
+  static String moneyMapEntry(String section, String id) =>
+      '/money-map/sections/${_seg(section)}/entries/${_seg(id)}';
+  static String moneyMapPreview(String contactId) =>
+      '/money-map/contacts/${_seg(contactId)}/preview';
+  static String moneyMapSnapshot(String id) =>
+      '/money-map/snapshots/${_seg(id)}';
+  // Insurance Tracker (Wave 4 §2). `/insurance/policies/{id}` is the
+  // reminders' deep link and the calendar's premium_due / policy_ends target.
+  static const String insurance = '/insurance';
+  static const String insuranceNew = '/insurance/new';
+  static String insurancePolicy(String id) => '/insurance/policies/${_seg(id)}';
+  static String insurancePolicyEdit(String id) =>
+      '/insurance/policies/${_seg(id)}/edit';
+  // Cash-flow Forecast & Safe to Spend (Wave 4 §1). `/forecast` is the
+  // low-balance alert's deep link and the calendar's low_balance target;
+  // `/forecast/planned` is the planned-item-overdue alert's.
+  static const String forecast = '/forecast';
+  static const String forecastPlanned = '/forecast/planned';
+  static const String forecastSettings = '/forecast/settings';
+  static const String forecastPlannedNew = '/forecast/planned/new';
+  static String forecastPlannedEdit(String id) =>
+      '/forecast/planned/${_seg(id)}/edit';
+  // Money Health Check (Wave 4 §5). `/health` is the monthly notice's deep
+  // link and the Home card's target.
+  static const String healthCheck = '/health';
+  static const String healthCheckSettings = '/health/settings';
+  static String healthMeasure(String key) => '/health/measures/${_seg(key)}';
+  // Weekly Review (Wave 4 §6). `/review` is the reminder's deep link and the
+  // Home card's target.
+  static const String weeklyReview = '/review';
+  static const String weeklyReviewHistory = '/review/history';
+  static String weeklyReviewRecord(String id) => '/review/${_seg(id)}';
+  // Investments & Net Worth (Wave 3 §3).
+  static const String investments = '/investments';
+  static const String investmentsNew = '/investments/new';
+  static const String netWorth = '/net-worth';
+  static String holding(String id) => '/investments/holdings/${_seg(id)}';
+
+  // Quick Add (Wave 4 §3): manage templates, add one from scratch, edit
+  // (or fix) one.
+  static const String quickAdd = '/quick-add';
+  static const String quickAddNew = '/quick-add/new';
+  static String quickAddEdit(String id) => '/quick-add/${_seg(id)}/edit';
+  // Reimbursement Claims (Wave 3 §4).
+  static const String claims = '/claims';
+  static const String claimsNew = '/claims/new';
+  static String claim(String id) => '/claims/${_seg(id)}';
+  static String claimEdit(String id) => '/claims/${_seg(id)}/edit';
+  static String claimAddItems(String id) => '/claims/${_seg(id)}/add';
+  // Tax Saver Tracker (Wave 3 §6). Years are start years (2026 = FY
+  // 2026-27); `/tax-saver` is the reminder's deep link.
+  static const String taxSaver = '/tax-saver';
+  static String taxSaverYear(int year) => Uri(
+    path: taxSaver,
+    queryParameters: <String, String>{'year': '$year'},
+  ).toString();
+  static String taxSaverCategory(int year, String category) =>
+      '/tax-saver/years/$year/categories/${_seg(category)}';
+
+  /// A new Tax Saver entry of [year]; [transactionId] starts it from one of
+  /// your transactions ([transactionLabel] is how the form shows it), as
+  /// Insurance's "Add to Tax Saver" does for a paid premium.
+  static String taxSaverEntryNew(
+    int year, {
+    String? category,
+    String? transactionId,
+    String? transactionLabel,
+  }) {
+    final Map<String, String> q = <String, String>{
+      'category': ?category,
+      'transaction_id': ?transactionId,
+      'transaction_label': ?transactionLabel,
+    };
+    return Uri(
+      path: '/tax-saver/years/$year/entries/new',
+      queryParameters: q.isEmpty ? null : q,
+    ).toString();
+  }
+
+  static String taxSaverEntry(String id) => '/tax-saver/entries/${_seg(id)}';
+  static String taxSaverEntryEdit(String id) =>
+      '/tax-saver/entries/${_seg(id)}/edit';
+  static String taxSaverRentReceipts(int year) =>
+      '/tax-saver/years/$year/rent-receipts';
+  static String taxSaverDocuments(int year) =>
+      '/tax-saver/years/$year/documents';
+  // Year in Review (Wave 3 §8). Periods are keys: `2025`, `FY2025` or
+  // `2025-10`; `/year-in-review/{period}` is the notifications' deep link.
+  static const String yearInReview = '/year-in-review';
+  static String yearInReviewRecap(String period) =>
+      '/year-in-review/${_seg(period)}';
+  // Loans & EMI Planner (Wave 3 §1).
+  static const String loans = '/loans';
+  static const String loansNew = '/loans/new';
+  static const String loansPlanner = '/loans/planner';
+  static String loan(String id) => '/loans/${_seg(id)}';
+  static String loanEdit(String id) => '/loans/${_seg(id)}/edit';
+  static String loanSchedule(String id) => '/loans/${_seg(id)}/schedule';
+  static String loanWhatIf(String id) => '/loans/${_seg(id)}/what-if';
+  static String loanMatch(String id) => '/loans/${_seg(id)}/match';
+  static String loanTimeline(String id) => '/loans/${_seg(id)}/timeline';
+  static String loanYears(String id) => '/loans/${_seg(id)}/years';
+  static String loanLenderSchedule(String id) =>
+      '/loans/${_seg(id)}/lender-schedule';
+
+  /// Records a `prepayment`, `rate_change`, `moratorium` or `foreclosure`.
+  static String loanRecordEvent(String id, String kind) => Uri(
+    path: '/loans/${_seg(id)}/events/new',
+    queryParameters: <String, String>{'kind': kind},
+  ).toString();
+
+  /// Loans opened on one `status` filter (`closed`, `archived`, `all`).
+  static String loansFilter(String status) => Uri(
+    path: loans,
+    queryParameters: <String, String>{'status': status},
+  ).toString();
+  // Credit Card Manager (Wave 3 §2).
+  static const String creditCards = '/cards';
+  static String creditCard(String id) => '/cards/${_seg(id)}';
+  static String creditCardSettings(String id) => '/cards/${_seg(id)}/settings';
+  static String creditCardPayment(String id) => '/cards/${_seg(id)}/payment';
+  static String creditCardFee(String id) => '/cards/${_seg(id)}/fees/new';
+  static String creditCardEmi(String id) => '/cards/${_seg(id)}/emis/new';
+
+  /// A cycle's statement next to Montra's total (`YYYY-MM-DD`).
+  static String creditCardCycle(String id, String statementDate) =>
+      '/cards/${_seg(id)}/cycles/${_seg(statementDate)}';
+
+  /// Records the statement of [statementDate] (`YYYY-MM-DD`) or, with
+  /// [statementId], edits that recorded statement.
+  static String creditCardStatement(
+    String id, {
+    String? statementDate,
+    String? statementId,
+  }) => Uri(
+    path: '/cards/${_seg(id)}/statements/new',
+    queryParameters: _query(<String, String>{
+      'date': ?statementDate,
+      'statement_id': ?statementId,
+    }),
+  ).toString();
+  static String creditCardStatementHistory(String id, String statementId) =>
+      '/cards/${_seg(id)}/statements/${_seg(statementId)}/history';
+  // Things I Own (§3.38).
+  static const thingsIOwn = '/things-i-own';
+  static String ownedItem(String id) => '/things-i-own/items/${_seg(id)}';
+  static const String thingsIOwnNew = '/things-i-own/new';
+  static const String thingsIOwnInventory = '/things-i-own/inventory';
+  static const String thingsIOwnSettings = '/things-i-own/settings';
+
+  /// Things I Own opened on one filter (`returnable`, `warranty_ending`,
+  /// `service_due`, `ended`, `all`).
+  static String thingsIOwnFilter(String filter) => Uri(
+    path: thingsIOwn,
+    queryParameters: <String, String>{'filter': filter},
+  ).toString();
+
+  /// A new item, pre-filled from a transaction, a receipt or a bought
+  /// Think Twice item (`GET /owned-items/prefill`).
+  static String ownedItemNew({
+    String? transactionId,
+    String? receiptId,
+    String? wishlistItemId,
+  }) => Uri(
+    path: thingsIOwnNew,
+    queryParameters: _query(<String, String>{
+      'transaction_id': ?transactionId,
+      'receipt_id': ?receiptId,
+      'wishlist_item_id': ?wishlistItemId,
+    }),
+  ).toString();
+  static String editOwnedItem(String id) =>
+      '/things-i-own/items/${_seg(id)}/edit';
+
+  /// The claim flow of item [id], optionally for claim [claimId].
+  static String ownedItemClaimPack(String id, {String? claimId}) => Uri(
+    path: '/things-i-own/items/${_seg(id)}/claim-pack',
+    queryParameters: _query(<String, String>{'claim_id': ?claimId}),
+  ).toString();
+  // My Price Book (§6).
+  // Shopping Lists (WAVE4 §4).
+  static const String shopping = '/shopping';
+  static String shoppingList(String id) => '/shopping/${_seg(id)}';
+  static String shoppingFinish(String id) => '/shopping/${_seg(id)}/finish';
+
+  static const String priceBook = '/price-book';
+  static const String priceBookNew = '/price-book/new';
+  static const String priceBookInflation = '/price-book/inflation';
+  static const String priceBookSettings = '/price-book/settings';
+  static String priceBookProduct(String id) =>
+      '/price-book/products/${_seg(id)}';
+  static String priceBookEdit(String id) =>
+      '/price-book/products/${_seg(id)}/edit';
+
+  /// Fuel product [id]'s page with its fill-up form open (IDs only: a
+  /// receipt's fuel line for a vehicle).
+  static String priceBookFill(String id) => '${priceBookProduct(id)}?fill=1';
+  static String priceBookVehicle(String vehicleItemId) =>
+      '/price-book/vehicles/${_seg(vehicleItemId)}';
+
+  /// Tracked products found on receipt [receiptId] (confirm or edit).
+  static String priceBookReceipt(String receiptId) =>
+      '/price-book/receipts/${_seg(receiptId)}';
+
+  /// "Add to Price Book" from expense [transactionId].
+  static String priceBookFromTransaction(String transactionId) => Uri(
+    path: '/price-book/add',
+    queryParameters: <String, String>{'transaction_id': transactionId},
+  ).toString();
+
+  /// "Track this product" from line [lineItemId] of receipt [receiptId]
+  /// (IDs only: the form reads the line's name and capture rule from the
+  /// receipt's suggestions).
+  static String priceBookNewFromReceipt({
+    required String receiptId,
+    required String lineItemId,
+  }) => Uri(
+    path: priceBookNew,
+    queryParameters: <String, String>{
+      'receipt_id': receiptId,
+      'line_item_id': lineItemId,
+    },
+  ).toString();
+
+  static String giftEvent(String id) => '/gifts/events/${_seg(id)}';
+  static String giftEventEdit(String id) => '/gifts/events/${_seg(id)}/edit';
+  static String giftEnvelopes(String id) =>
+      '/gifts/events/${_seg(id)}/envelopes';
+  static String giftEnvelopesFinish(String id) =>
+      '/gifts/events/${_seg(id)}/envelopes/finish';
+  static String giftSeason(String id) => '/gifts/seasons/${_seg(id)}';
+
+  /// Edit one gift.
+  static String giftEdit(String id) => '/gifts/entries/${_seg(id)}/edit';
+
+  /// A new event, optionally `ours` / `theirs` and hosted by [familyId].
+  static String giftEventNew({String? side, String? familyId}) => Uri(
+    path: '/gifts/events/new',
+    queryParameters: _query(<String, String>{
+      'side': ?side,
+      'family': ?familyId,
+    }),
+  ).toString();
+
+  /// A new gift, optionally `given` / `received`, at [eventId], from or to
+  /// [familyId].
+  static String giftNew({
+    String? direction,
+    String? eventId,
+    String? familyId,
+  }) => Uri(
+    path: '/gifts/new',
+    queryParameters: _query(<String, String>{
+      'direction': ?direction,
+      'event': ?eventId,
+      'family': ?familyId,
+    }),
+  ).toString();
+
   // Round 3: receipts (reviewed by hand; nothing is read automatically).
   static const String receipts = '/receipts';
 
@@ -146,6 +558,31 @@ abstract final class AppRoutes {
     path: '/imports/${_seg(id)}/rows',
     queryParameters: _query(<String, String>{'status': ?status}),
   ).toString();
+
+  // Cash Drawer: a cash account's drawer and its count screen (from the
+  // account, Home and count reminders `/accounts/{id}/cash`).
+  static String cashDrawer(String accountId) =>
+      '/accounts/${_seg(accountId)}/cash';
+
+  /// Counting the whole drawer, or one envelope with [envelopeId].
+  static String cashCount(String accountId, {String? envelopeId}) => Uri(
+    path: '/accounts/${_seg(accountId)}/cash/count',
+    queryParameters: _query(<String, String>{'envelope': ?envelopeId}),
+  ).toString();
+
+  /// One count of a cash account (from the drawer's history).
+  static String cashCountDetail(String accountId, String countId) =>
+      '/accounts/${_seg(accountId)}/cash/counts/${_seg(countId)}';
+
+  // Automation Rules: the rules list (with recent runs and the proposals
+  // inbox), the rule editor, apply-to-past and its run screen. Deep links:
+  // `/automation/suggestions`, `/automation/runs/{id}`.
+  static const String automationRules = '/automation';
+  static const String newAutomationRule = '/automation/new';
+  static const String automationSuggestions = '/automation/suggestions';
+  static String automationRule(String id) => '/automation/${_seg(id)}';
+  static String automationApply(String id) => '/automation/${_seg(id)}/apply';
+  static String automationRun(String id) => '/automation/runs/${_seg(id)}';
 
   // Round 3: reconciliation (from the account detail screen).
   static String reconcileAccount(String accountId) =>
@@ -241,6 +678,21 @@ abstract final class AppRoutes {
   static String groupRecurringDetail(String id, String ruleId) =>
       '/groups/${_seg(id)}/recurring/${_seg(ruleId)}';
   static String groupReports(String id) => '/groups/${_seg(id)}/reports';
+
+  // Kitty — Group Pool (a group's pools of money held by one member).
+  static String groupKitties(String id) => '/groups/${_seg(id)}/kitties';
+  static String newGroupKitty(String id) => '/groups/${_seg(id)}/kitties/new';
+  static String groupKitty(String id, String kittyId) =>
+      '/groups/${_seg(id)}/kitties/${_seg(kittyId)}';
+
+  // Import from Splitwise (a group's import history, a new import and one
+  // import draft or result).
+  static String groupSplitwiseImport(String id) =>
+      '/groups/${_seg(id)}/splitwise-import';
+  static String newGroupSplitwiseImport(String id) =>
+      '/groups/${_seg(id)}/splitwise-import/new';
+  static String groupSplitwiseImportBatch(String id, String batchId) =>
+      '/groups/${_seg(id)}/splitwise-import/${_seg(batchId)}';
 
   // Round 5: communities, posts and challenges.
   static const String communities = '/communities';
@@ -342,7 +794,11 @@ abstract final class AppRoutes {
   };
 
   /// Emailed-link routes, reachable in every auth state.
-  static const Set<String> linkRoutes = <String>{verifyEmail, resetPassword};
+  static const Set<String> linkRoutes = <String>{
+    verifyEmail,
+    resetPassword,
+    googleCallback,
+  };
 
   /// Public screens, reachable signed in or out (the signed-out contact
   /// form; signed-in users have Help & support).

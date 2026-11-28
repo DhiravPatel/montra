@@ -603,6 +603,17 @@ describe('AnalyticsPage — accounts and plans', () => {
               account_count: 1,
             },
           ],
+          recorded: [
+            {
+              currency: 'INR',
+              owed_to_me: money('10147.95'),
+              i_owe: money('2000.00'),
+              owed_by_employers: money('0.00'),
+              net_worth_with_recorded: money('63698.45'),
+            },
+          ],
+          recorded_label: 'Recorded, not guaranteed.',
+          recorded_label_code: 'recorded_not_guaranteed',
         },
         requests,
       ),
@@ -615,6 +626,13 @@ describe('AnalyticsPage — accounts and plans', () => {
     expect(
       within(screen.getByRole('region', { name: 'In USD' })).getByText('$557.90'),
     ).toBeInTheDocument();
+    // Lend & Borrow: an asset and a liability per currency, labelled as recorded.
+    const recorded = screen.getByRole('region', { name: 'Lend & Borrow' });
+    expect(within(recorded).getByText(/^Recorded, not guaranteed:/)).toBeInTheDocument();
+    expect(within(recorded).getByText('Owed to me (asset)')).toBeInTheDocument();
+    expect(within(recorded).getByText('₹10,147.95')).toBeInTheDocument();
+    expect(within(recorded).getByText('I owe (liability)')).toBeInTheDocument();
+    expect(within(recorded).getByText('+₹63,698.45')).toBeInTheDocument();
     // No period filter here: balances are point-in-time.
     expect(screen.queryByLabelText('Period')).not.toBeInTheDocument();
 

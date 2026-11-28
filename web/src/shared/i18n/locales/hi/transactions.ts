@@ -142,11 +142,28 @@ const messages = {
   'transactions.form.noAccountsTitle': 'पहले खाता जोड़ें',
   'transactions.form.noAccountsBody':
     'लेन-देन किसी खाते से जुड़े होते हैं, जैसे नकद बटुआ या बैंक खाता। खाते में जाकर एक जोड़ें।',
+  'transactions.form.envelope': 'लिफ़ाफ़ा',
+  'transactions.form.envelopeHelp':
+    'इस नकदी का वह लिफ़ाफ़ा जिससे यह दिया गया। जब तक आप कोई न चुनें, यह श्रेणी के लिफ़ाफ़े के साथ बदलता है।',
+  'transactions.form.envelopeUnassignedName': 'बिना बँटा',
+  'transactions.form.envelopeUnassigned': 'बिना बँटा ({balance} है)',
+  'transactions.form.envelopeOption': '{name} ({balance} है)',
+  'transactions.form.envelopeLoadFailedTitle': 'हम इस नकदी के लिफ़ाफ़े लोड नहीं कर सके',
+  'transactions.form.envelopeLoadFailed':
+    'अभी सहेजने पर यह श्रेणी से जुड़े लिफ़ाफ़े से, नहीं तो "बिना बँटा" से दिया जाएगा।',
+  'transactions.form.envelopeWarningTitle': '{name} शून्य से नीचे चला जाएगा',
+  'transactions.form.envelopeWarningBody': 'इसमें {available} है; {shortfall} कम है।',
+  'transactions.form.envelopeCoverFrom': 'बाकी यहाँ से लें',
+  'transactions.form.envelopeCover': 'वहाँ से लें और सहेजें',
+  'transactions.form.envelopeAllowNegative': 'शून्य से नीचे जाने दें और सहेजें',
   'transactions.create.title': 'लेन-देन जोड़ें',
   'transactions.create.description':
     'खर्च या आय दर्ज करें। अपने खातों के बीच पैसा ले जाने के लिए ट्रांसफ़र इस्तेमाल करें।',
   'transactions.create.submit': 'लेन-देन सहेजें',
   'transactions.create.done': 'लेन-देन सहेज लिया गया',
+  'transactions.create.paidFrom': '{name} से दिया गया, जिसमें अब {balance} है।',
+  'transactions.create.paidFromCovered':
+    'पहले {covered} {name} में लाया गया; अब इसमें {balance} है।',
   'transactions.edit.title': 'लेन-देन बदलें',
   'transactions.edit.description': 'बदलाव लेन-देन के इतिहास में रखे जाते हैं।',
   'transactions.edit.submit': 'बदलाव सहेजें',
@@ -185,6 +202,27 @@ const messages = {
   'transactions.detail.groupBody':
     'इसकी राशि समूह खर्च या हिसाब से चलती है। इसे समूह से बदलें; केवल आपका हिस्सा आपके खर्च में गिना जाता है।',
   'transactions.detail.groupOpen': 'समूह खोलें',
+  'transactions.detail.lendingTitle': 'उधार ट्रांसफ़र — कभी आय या खर्च नहीं',
+  'transactions.detail.lendingBody':
+    'उधार लेन-देन से दर्ज, उधार दिया या लिया गया पैसा, या उसका भुगतान। यह इस खाते का बैलेंस और बकाया बदलता है, पर कभी आय या खर्च में नहीं गिना जाता।',
+  'transactions.detail.lendingOpen': 'उधार लेन-देन खोलें',
+  'transactions.track.title': 'वारंटी ट्रैक करें?',
+  'transactions.track.body':
+    'इसकी वापसी की अवधि, वारंटी और सर्विस मेरी चीज़ें में रखें, खत्म होने से पहले याद दिलाने के साथ।',
+  'transactions.track.why': 'मुझे यह क्यों दिख रहा है',
+  'transactions.track.reason':
+    'यह खर्च {amount} या उससे ज़्यादा है और इसकी श्रेणी, {category}, उनमें से है जिनकी खरीदारी आप ट्रैक करते हैं।',
+  'transactions.track.reasonNoCategory': 'यह खर्च {amount} या उससे ज़्यादा है।',
+  'transactions.track.settingsHint': 'राशि और श्रेणियाँ आप मेरी चीज़ें की सेटिंग में तय करते हैं।',
+  'transactions.track.action': 'यह चीज़ ट्रैक करें',
+  'transactions.priceBook.action': 'प्राइस बुक में जोड़ें',
+  'transactions.track.dismiss': 'इसके लिए दोबारा न पूछें',
+  'transactions.track.dismissed': 'इस खर्च के लिए हम दोबारा नहीं पूछेंगे',
+  'transactions.track.settings': 'कब पूछना है, बदलें',
+  'transactions.detail.kittyTitle': 'किटी ट्रांसफ़र — कभी आय या खर्च नहीं',
+  'transactions.detail.kittyBody':
+    'ग्रुप किटी में डाला गया, रखने वाले के रूप में मिला, या किटी बंद होने पर हिसाब किया गया पैसा। यह इस खाते का बैलेंस बदलता है, पर केवल किटी खर्चों में आपका हिस्सा ही खर्च गिना जाता है।',
+  'transactions.detail.kittyOpen': 'अपने ग्रुप खोलें',
   'transactions.detail.groupOpenExpense': 'समूह खर्च खोलें',
   'transactions.detail.groupOpenSettlement': 'हिसाब खोलें',
   'transactions.detail.groupHidden':
@@ -327,6 +365,132 @@ const messages = {
   'transactions.transfer.unknownAccount': 'आपका खाता',
   'transactions.transfer.excluded':
     'आपके अपने खातों के बीच ट्रांसफ़र आय या खर्च में नहीं गिने जाते।',
+  'transactions.audit.action.converted_to_transfer': 'ट्रांसफ़र में बदला गया',
+  'transactions.audit.action.conversion_undone': 'ट्रांसफ़र में बदलना पूर्ववत किया गया',
+  'transactions.audit.action.linked_to_loan': 'उधार से जोड़ा गया (अब उधार का लेन-देन)',
+  'transactions.audit.action.automation_applied': 'एक ऑटोमेशन नियम ने बदला',
+  'transactions.audit.action.automation_undone': 'ऑटोमेशन नियम का बदलाव पूर्ववत किया गया',
+  'transactions.transfer.converted':
+    'इन खातों में आपके दर्ज या इंपोर्ट किए गए एक खर्च और एक आय से बनाया गया।',
+  'transactions.transfer.statusUnconverted': 'बदलाव पूर्ववत',
+  'transactions.transfer.unconvertedBody':
+    'यह बदलाव पूर्ववत कर दिया गया: दोनों लेन-देन फिर से एक खर्च और एक आय हैं।',
+  'transactions.transfer.undo': 'बदलाव पूर्ववत करें',
+  'transactions.transfer.undoTitle': 'यह बदलाव पूर्ववत करें?',
+  'transactions.transfer.undoBody':
+    'दोनों लेन-देन फिर से अपनी पुरानी श्रेणियों के साथ एक खर्च और एक आय बन जाएँगे। बैलेंस नहीं बदलते।',
+  'transactions.transfer.undoDone': 'बदलाव पूर्ववत कर दिया गया',
+  'transactions.convert.action': 'ट्रांसफ़र में बदलें',
+  'transactions.convert.title': 'ट्रांसफ़र में बदलें',
+  'transactions.convert.description':
+    'अपने किसी दूसरे खाते में इस ट्रांसफ़र का दूसरा हिस्सा चुनें। उसकी राशि और मुद्रा वही होनी चाहिए और तारीख़ में अधिकतम 7 दिन का अंतर हो।',
+  'transactions.convert.loading': 'मिलते-जुलते लेन-देन खोजे जा रहे हैं…',
+  'transactions.convert.error': 'हम मिलते-जुलते लेन-देन लोड नहीं कर सके',
+  'transactions.convert.noneTitle': 'कोई मिलता-जुलता लेन-देन नहीं',
+  'transactions.convert.noneBody':
+    'आपके किसी दूसरे खाते में इस लेन-देन का दूसरा हिस्सा नहीं है: वही राशि और मुद्रा, अधिकतम 7 दिन के अंतर पर।',
+  'transactions.convert.pickLegend': 'ट्रांसफ़र का दूसरा हिस्सा',
+  'transactions.convert.review': 'जाँचें',
+  'transactions.convert.back': 'वापस',
+  'transactions.convert.confirmTitle': 'ट्रांसफ़र में बदलें?',
+  'transactions.convert.confirmBody':
+    '{from} का खर्च और {to} की आय मिलकर {amount} का एक ट्रांसफ़र बन जाएँगे।',
+  'transactions.convert.confirmSafety':
+    'यह सिर्फ़ हिसाब-किताब है: कोई पैसा नहीं जाता और कोई भुगतान नहीं होता। दोनों बैलेंस वही रहते हैं, और ये दोनों खर्च और आय में नहीं गिने जाएँगे। आप इसे पूर्ववत कर सकते हैं।',
+  'transactions.convert.confirm': 'बदलें',
+  'transactions.convert.done': 'ट्रांसफ़र में बदल दिया गया',
+  'transactions.convert.moneyOut': 'पैसा बाहर',
+  'transactions.convert.moneyIn': 'पैसा अंदर',
+  'transactions.convert.sameDay': 'उसी दिन',
+  'transactions.convert.daysApart': { one: '{count} दिन का अंतर', other: '{count} दिन का अंतर' },
+  'transactions.convert.confidence': '{percent} मिलान',
+  'transactions.convert.reasons': 'मेल खाने के कारण',
+  'transactions.convert.option': '{account} · {date} · {description}',
+  'transactions.convert.reason.same_amount_and_currency': 'आपके दो खातों में वही राशि और मुद्रा',
+  'transactions.convert.reason.same_date': 'वही तारीख़',
+  'transactions.convert.reason.one_day_apart': 'एक दिन का अंतर',
+  'transactions.convert.reason.within_3_days': '3 दिन के भीतर',
+  'transactions.convert.reason.within_a_week': 'एक हफ़्ते के भीतर',
+  'transactions.convert.reason.transfer_wording': 'विवरण ट्रांसफ़र जैसा लगता है',
+  'transactions.convert.reason.counterpart_account_named': 'विवरण में दूसरे खाते का नाम है',
+  'transactions.convert.reason.both_imported': 'दोनों स्टेटमेंट से इंपोर्ट किए गए थे',
+  'transactions.convert.reason.only_candidate': 'किसी भी तरफ़ कोई और लेन-देन मेल नहीं खाता',
+  'transactions.convert.ineligibleTitle': 'यह लेन-देन ट्रांसफ़र नहीं बन सकता',
+  'transactions.convert.ineligible.generic': 'ये लेन-देन ट्रांसफ़र नहीं बन सकते।',
+  'transactions.convert.ineligible.voided': 'इनमें से एक लेन-देन हटाया जा चुका है।',
+  'transactions.convert.ineligible.not_posted': 'इनमें से एक लेन-देन अभी लंबित या ड्राफ़्ट है।',
+  'transactions.convert.ineligible.already_transfer':
+    'इनमें से एक लेन-देन पहले से किसी ट्रांसफ़र का हिस्सा है।',
+  'transactions.convert.ineligible.type_not_convertible':
+    'सिर्फ़ एक खर्च और एक आय ही ट्रांसफ़र बन सकते हैं।',
+  'transactions.convert.ineligible.wrong_direction':
+    'बाहर जाने वाला पैसा खर्च होना चाहिए और अंदर आने वाला आय।',
+  'transactions.convert.ineligible.group_linked':
+    'इनमें से एक लेन-देन किसी ग्रुप खर्च या सेटलमेंट से जुड़ा है।',
+  'transactions.convert.ineligible.has_linked_refunds':
+    'इनमें से एक लेन-देन से रिफ़ंड या प्रतिपूर्ति जुड़ी है।',
+  'transactions.convert.ineligible.subscription_linked':
+    'इनमें से एक लेन-देन सब्सक्रिप्शन भुगतान के रूप में दर्ज है।',
+  'transactions.convert.ineligible.goal_linked':
+    'इनमें से एक लेन-देन लक्ष्य योगदान के रूप में दर्ज है।',
+  'transactions.convert.ineligible.recurring_linked':
+    'इनमें से एक लेन-देन किसी आवर्ती नियम से बना था।',
+  'transactions.convert.ineligible.account_inactive': 'इनमें से एक खाता संग्रहीत या बंद है।',
+  'transactions.convert.ineligible.dates_too_far_apart':
+    'तारीख़ों में 7 दिन से ज़्यादा का अंतर है।',
+  'transactions.convert.errors.currency': 'दोनों लेन-देन एक ही मुद्रा में होने चाहिए।',
+  'transactions.convert.errors.amount': 'दोनों लेन-देन की राशि बिल्कुल एक जैसी होनी चाहिए।',
+  'transactions.convert.errors.sameAccount': 'दो अलग-अलग खातों में एक खर्च और एक आय चुनें।',
+  'transactions.convert.errors.voided': 'बदलाव पूर्ववत करने से पहले हटाया गया ट्रांसफ़र बहाल करें।',
+  'transactions.convert.errors.notConverted':
+    'सिर्फ़ एक खर्च और एक आय से बना ट्रांसफ़र ही पूर्ववत हो सकता है। इसके बजाय यह ट्रांसफ़र हटाएँ।',
+  'transactions.convert.errors.unconverted':
+    'यह बदलाव पहले ही पूर्ववत हो चुका है; लेन-देन फिर से एक खर्च और एक आय हैं।',
+  'transactions.convert.errors.changed':
+    'इस बीच इनमें से एक लेन-देन बदल गया। हमने उन्हें फिर से लोड किया है; कृपया जाँचकर दोबारा कोशिश करें।',
+  'transactions.convert.errors.notFound': 'इनमें से एक लेन-देन अब मौजूद नहीं है।',
+  'transactions.suggestions.link': 'संभावित ट्रांसफ़र देखें',
+  'transactions.suggestions.title': 'संभावित ट्रांसफ़र',
+  'transactions.suggestions.documentTitle': 'संभावित ट्रांसफ़र',
+  'transactions.suggestions.description':
+    'आपके एक खाते का खर्च और दूसरे खाते की उतनी ही आय अक्सर एक ही ट्रांसफ़र होते हैं, जैसे दोनों स्टेटमेंट इंपोर्ट करने के बाद। इन्हें बदलने पर ये खर्च और आय में नहीं गिने जाते।',
+  'transactions.suggestions.loading': 'संभावित ट्रांसफ़र खोजे जा रहे हैं…',
+  'transactions.suggestions.error': 'हम संभावित ट्रांसफ़र लोड नहीं कर सके',
+  'transactions.suggestions.emptyTitle': 'कोई संभावित ट्रांसफ़र नहीं',
+  'transactions.suggestions.emptyBody':
+    'अभी आपके खातों के बीच कुछ भी ट्रांसफ़र जैसा नहीं दिखता। आप किसी लेन-देन को उसके विवरण पेज से भी बदल सकते हैं।',
+  'transactions.suggestions.listLabel': 'सुझाए गए ट्रांसफ़र',
+  'transactions.suggestions.pairLabel': '{from} से {to} में {amount}',
+  'transactions.suggestions.convert': 'बदलें',
+  'transactions.suggestions.convertAria': '{from} से {to} में {amount} को ट्रांसफ़र में बदलें',
+  'transactions.suggestions.dismiss': 'ट्रांसफ़र नहीं है',
+  'transactions.suggestions.dismissAria': 'ट्रांसफ़र नहीं है: {from} से {to} में {amount}',
+  'transactions.suggestions.dismissTitle': 'ट्रांसफ़र नहीं है?',
+  'transactions.suggestions.dismissBody':
+    'यह जोड़ी फिर से सुझाई नहीं जाएगी। आप इसे किसी भी लेन-देन के विवरण से अब भी बदल सकते हैं।',
+  'transactions.suggestions.dismissConfirm': 'सुझाव छिपाएँ',
+  'transactions.suggestions.dismissed': 'सुझाव छिपा दिया गया',
+  'transactions.suggestions.loadMore': 'और दिखाएँ',
+  'transactions.suggestions.noDescription': 'कोई विवरण नहीं',
+  'transactions.filters.reimbursable': 'प्रतिपूर्ति योग्य',
+  'transactions.filters.reimbursable.any': 'कोई भी',
+  'transactions.filters.reimbursable.true': 'प्रतिपूर्ति योग्य चिह्नित',
+  'transactions.filters.reimbursable.unclaimed': 'प्रतिपूर्ति योग्य, अभी दावा नहीं',
+  'transactions.filters.reimbursable.false': 'प्रतिपूर्ति योग्य नहीं',
+  'transactions.audit.action.linked_to_claim': 'प्रतिपूर्ति दावे से जोड़ा गया (अब प्रतिपूर्ति)',
+  'transactions.audit.action.unlinked_from_claim': 'प्रतिपूर्ति दावे से हटाया गया (अब आय)',
+  'transactions.reimbursable.chip': 'प्रतिपूर्ति योग्य · {payer}',
+  'transactions.reimbursable.status.unclaimed': 'अभी दावा नहीं',
+  'transactions.reimbursable.status.in_claim': 'दावे में',
+  'transactions.reimbursable.status.reimbursed': 'प्रतिपूर्ति हुई',
+  'transactions.reimbursable.status.written_off': 'छोड़ दिया गया',
+  'transactions.bulk.action.markReimbursable': 'प्रतिपूर्ति योग्य चिह्नित करें',
+  'transactions.bulk.action.unmarkReimbursable': 'प्रतिपूर्ति चिह्न हटाएँ',
+  'transactions.bulk.payer': 'भुगतानकर्ता',
+  'transactions.bulk.payerHelp': 'कोई भुगतानकर्ता चुनें, या नया नाम लिखें, जैसे Acme Corp।',
+  'transactions.bulk.newPayer': 'नए भुगतानकर्ता का नाम',
+  'transactions.bulk.marked': '{count} प्रतिपूर्ति योग्य चिह्नित।',
+  'transactions.bulk.unmarked': '{count} प्रतिपूर्ति चिह्न हटाए गए।',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

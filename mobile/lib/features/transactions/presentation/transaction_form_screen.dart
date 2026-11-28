@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
@@ -19,14 +22,17 @@ import 'package:montra_mobile/core/widgets/submit_button.dart';
 import 'package:montra_mobile/features/accounts/application/accounts_providers.dart';
 import 'package:montra_mobile/features/accounts/presentation/account_picker.dart';
 import 'package:montra_mobile/features/auth/presentation/currency_picker.dart';
+import 'package:montra_mobile/features/cash_drawer/presentation/transaction_envelope_field.dart';
 import 'package:montra_mobile/features/labels/application/labels_providers.dart';
 import 'package:montra_mobile/features/labels/domain/label_display.dart';
 import 'package:montra_mobile/features/labels/presentation/label_pickers.dart';
 import 'package:montra_mobile/features/payment_methods/application/payment_methods_providers.dart';
 import 'package:montra_mobile/features/payment_methods/presentation/payment_method_picker.dart';
+import 'package:montra_mobile/features/quick_add/presentation/quick_add_row.dart';
 import 'package:montra_mobile/features/transactions/application/transactions_providers.dart';
 import 'package:montra_mobile/features/transactions/data/transactions_api.dart';
 import 'package:montra_mobile/features/transactions/domain/transaction_display.dart';
+import 'package:montra_mobile/features/transactions/domain/transaction_prefill.dart';
 
 /// Why a transaction looks like [hint]'s, from its stable reason codes
 /// ("same account and amount, 2 days apart").
@@ -82,11 +88,14 @@ void showDuplicateNotice(
 /// only allow description, notes, merchant and tags to change.
 class TransactionFormScreen extends ConsumerWidget {
   /// Creates the form. [transactionId] switches to edit mode; otherwise
-  /// [type] (`expense` or `income`) and [accountId] preset a new one.
+  /// [type] (`expense` or `income`) and [accountId] preset a new one, and
+  /// [prefill] gives it starting values (Quick Add's "Open in the full
+  /// form").
   const TransactionFormScreen({
     this.transactionId,
     this.type,
     this.accountId,
+    this.prefill,
     super.key,
   });
 
@@ -99,6 +108,9 @@ class TransactionFormScreen extends ConsumerWidget {
   /// Initial account for a new transaction.
   final String? accountId;
 
+  /// Starting values for a new transaction.
+  final TransactionPrefill? prefill;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String? id = transactionId;
@@ -109,6 +121,7 @@ class TransactionFormScreen extends ConsumerWidget {
             ? TransactionInputType.income
             : TransactionInputType.expense,
         initialAccountId: accountId,
+        prefill: prefill,
       );
     }
     final AsyncValue<TransactionDto> tx = ref.watch(
@@ -137,11 +150,13 @@ class _TransactionForm extends ConsumerStatefulWidget {
     this.original,
     this.initialType = TransactionInputType.expense,
     this.initialAccountId,
+    this.prefill,
   });
 
   final TransactionDto? original;
   final TransactionInputType initialType;
   final String? initialAccountId;
+  final TransactionPrefill? prefill;
 
   @override
   ConsumerState<_TransactionForm> createState() => _TransactionFormState();
@@ -174,6 +189,13 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
   ServerFormErrors _errors = ServerFormErrors.none;
   bool _conflictReloaded = false;
 
+  // The envelope of a new cash expense: it follows the category's envelope
+  // until the person picks one (null: Unassigned).
+  bool _envelopePicked = false;
+  String? _envelopeId;
+  ({String available, String shortfall})? _envelopeWarning;
+  String? _coverId;
+
   static const Map<String, String> _fields = <String, String>{
     'amount': 'amount',
     'currency': 'amount',
@@ -193,6 +215,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     'fx_fee': 'fxFee',
     'status': 'status',
     'type': 'type',
+    'cash_envelope': 'envelope',
   };
 
   TransactionDto? get _original => widget.original;
@@ -216,6 +239,46 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     super.initState();
     _load(_original);
     _accountId ??= widget.initialAccountId;
+    _applyPrefill(widget.prefill);
+    _amount.addListener(_clearEnvelopeWarning);
+  }
+
+  /// Starting values of a new transaction (Quick Add's full form).
+  void _applyPrefill(TransactionPrefill? p) {
+    if (p == null || _editing) {
+      return;
+    }
+    _accountId = p.accountId ?? _accountId;
+    _amount.text = p.amount ?? '';
+    _description.text = p.description ?? '';
+    _notes.text = p.notes ?? '';
+    _categoryId = p.category?.id;
+    _categoryLabel = p.category?.name;
+    _categorySystemKey = p.category?.systemKey;
+    final String? merchantName = p.merchantName?.trim();
+    _merchant = p.merchant != null
+        ? MerchantChoice(id: p.merchant!.id, name: p.merchant!.name)
+        : merchantName != null && merchantName.isNotEmpty
+        ? MerchantChoice(name: merchantName)
+        : null;
+    _paymentMethodId = p.paymentMethodId;
+    _tags.addAll(p.tags);
+  }
+
+  /// The cash account a new expense is paid from by envelope, or null.
+  String? _cashAccountId(Map<String, AccountDto> accounts) {
+    if (_editing || _type != TransactionInputType.expense) {
+      return null;
+    }
+    final AccountDto? a = _account ?? accounts[_accountId];
+    return isCashExpenseAccount(a) ? a!.id : null;
+  }
+
+  /// A changed amount, category, account or envelope asks again.
+  void _clearEnvelopeWarning() {
+    if (_envelopeWarning != null && mounted) {
+      setState(() => _envelopeWarning = null);
+    }
   }
 
   @override
@@ -288,8 +351,14 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     );
     if (a != null && mounted) {
       setState(() {
+        if (a.id != _accountId) {
+          _envelopePicked = false;
+          _envelopeId = null;
+          _coverId = null;
+        }
         _account = a;
         _accountId = a.id;
+        _envelopeWarning = null;
       });
     }
   }
@@ -306,6 +375,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
         _categoryId = picked.value?.id;
         _categoryLabel = picked.value?.name;
         _categorySystemKey = picked.value?.systemKey;
+        _envelopeWarning = null;
       });
     }
   }
@@ -359,7 +429,8 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     }
   }
 
-  Future<void> _submit() async {
+  /// Saves; [choice] answers the below-zero warning of a cash envelope.
+  Future<void> _submit({NegativeEnvelopeChoice? choice}) async {
     final FinanceRevision finance = ref.read(financeRevisionProvider.notifier);
     final AppLocalizations l10n = context.l10n;
     setState(() {
@@ -386,7 +457,11 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
     try {
       final TransactionDto? original = _original;
       if (original == null) {
-        final TransactionInput input = _buildInput(accountId, currency);
+        final TransactionInput input = _buildInput(
+          accountId,
+          currency,
+          choice: choice,
+        );
         final CreateResult result = await api.create(
           input,
           key: _submission.keyFor(input.toJson()),
@@ -398,9 +473,10 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
         }
         if (result.possibleDuplicates.isEmpty) {
           showSnack(
-            _type == TransactionInputType.income
-                ? l10n.incomeSaved
-                : l10n.expenseSaved,
+            cashEnvelopeSavedMessage(context, ref, result) ??
+                (_type == TransactionInputType.income
+                    ? l10n.incomeSaved
+                    : l10n.expenseSaved),
           );
         } else {
           showDuplicateNotice(context, router, result);
@@ -430,6 +506,31 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
         setState(() => _conflictReloaded = true);
         return;
       }
+      // The cash envelope would go below zero: nothing was saved; ask.
+      final ({String available, String shortfall})? warning = negativeWarning(
+        error,
+      );
+      final String? cashId = _cashAccountId(accounts);
+      if (warning != null && cashId != null) {
+        unawaited(HapticFeedback.heavyImpact());
+        final CashEnvelopeBoardDto? board = loadedEnvelopeBoard(ref, cashId);
+        setState(() {
+          _envelopeWarning = warning;
+          if (board != null) {
+            _coverId = defaultCoverId(
+              board,
+              effectiveEnvelopeId(
+                board,
+                categoryId: _categoryId,
+                picked: _envelopePicked,
+                envelopeId: _envelopeId,
+              ),
+              _coverId,
+            );
+          }
+        });
+        return;
+      }
       setState(
         () => _errors = ServerFormErrors.from(l10n, error, fieldMap: _fields),
       );
@@ -452,7 +553,12 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
           currency: _originalCurrency,
         ).value;
 
-  TransactionInput _buildInput(String accountId, String? currency) {
+  TransactionInput _buildInput(
+    String accountId,
+    String? currency, {
+    NegativeEnvelopeChoice? choice,
+  }) {
+    final String? cashId = _cashAccountId(ref.read(accountIndexProvider));
     final String? originalAmount = _originalValue();
     final String? fee = _foreign && _fxFee.text.trim().isNotEmpty
         ? readAmount(
@@ -485,6 +591,16 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
       originalAmount: originalAmount,
       originalCurrency: originalAmount == null ? null : _originalCurrency,
       fxFee: originalAmount == null ? null : fee,
+      cashEnvelope: cashId == null
+          ? null
+          : transactionCashEnvelope(
+              ref,
+              accountId: cashId,
+              categoryId: _categoryId,
+              picked: _envelopePicked,
+              envelopeId: _envelopeId,
+              choice: choice,
+            ),
     );
   }
 
@@ -599,6 +715,9 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
                   systemKey: _categorySystemKey,
                 ));
     final String? general = _errors.general;
+    final String? cashId = _cashAccountId(accounts);
+    final ({String available, String shortfall})? envelopeWarning =
+        _envelopeWarning;
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Form(
@@ -628,6 +747,8 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
               ),
               const SizedBox(height: Insets.md),
             ],
+            if (o == null && widget.prefill == null)
+              QuickAddFavouritesRow(onUsed: () => context.pop()),
             if (o == null) ...<Widget>[
               SegmentedButton<TransactionInputType>(
                 segments: <ButtonSegment<TransactionInputType>>[
@@ -646,6 +767,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
                 onSelectionChanged: (Set<TransactionInputType> s) =>
                     setState(() {
                       _type = s.first;
+                      _envelopeWarning = null;
                       final CategoryDto? c = _category;
                       if (c != null && !categoryMatches(c, _kind)) {
                         _category = null;
@@ -704,9 +826,23 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
               onClear: () => setState(() {
                 _category = null;
                 _categoryId = null;
+                _envelopeWarning = null;
               }),
             ),
             const SizedBox(height: Insets.md),
+            if (cashId != null)
+              TransactionEnvelopeField(
+                accountId: cashId,
+                categoryId: _categoryId,
+                picked: _envelopePicked,
+                envelopeId: _envelopeId,
+                errorText: _errors['envelope'],
+                onPicked: (String? id) => setState(() {
+                  _envelopePicked = true;
+                  _envelopeId = id;
+                  _envelopeWarning = null;
+                }),
+              ),
             SelectorField(
               label: l10n.merchantFieldLabel,
               icon: Icons.storefront_outlined,
@@ -864,7 +1000,21 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
                 ],
               ),
             const SizedBox(height: Insets.lg),
-            SubmitButton(label: l10n.actionSave, onPressed: _submit),
+            if (cashId != null && envelopeWarning != null)
+              TransactionEnvelopeWarning(
+                accountId: cashId,
+                currency: currency ?? '',
+                categoryId: _categoryId,
+                picked: _envelopePicked,
+                envelopeId: _envelopeId,
+                warning: envelopeWarning,
+                coverId: _coverId,
+                onCoverChanged: (String? id) => setState(() => _coverId = id),
+                onSend: (NegativeEnvelopeChoice choice) =>
+                    _submit(choice: choice),
+              )
+            else
+              SubmitButton(label: l10n.actionSave, onPressed: _submit),
             const SizedBox(height: Insets.lg),
           ],
         ),

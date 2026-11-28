@@ -330,9 +330,11 @@ final class _Generator {
   };
 
   /// Top-level names the generated library must not shadow: `dart:core`
-  /// types it uses or that readers expect, and the generic [Envelope].
+  /// types it uses or that readers expect, the generic [Envelope], and
+  /// Flutter widgets every screen imports next to the models (`Card`).
   static const Set<String> _reservedTypeNames = <String>{
     'BigInt',
+    'Card',
     'Comparable',
     'DateTime',
     'Duration',

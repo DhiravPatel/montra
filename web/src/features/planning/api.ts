@@ -100,10 +100,20 @@ export const planningApi = {
       }),
     ),
 
-  listBills: (status: BillStatusFilter, signal?: AbortSignal): Promise<Bill[]> =>
+  /** dueWithinDays: only active bills due on or before today + that many days (overdue included). */
+  listBills: (
+    status: BillStatusFilter,
+    signal?: AbortSignal,
+    dueWithinDays?: number,
+  ): Promise<Bill[]> =>
     apiData(
       api.GET('/bills', {
-        params: { query: status ? { status } : {} },
+        params: {
+          query: {
+            ...(status ? { status } : {}),
+            ...(dueWithinDays === undefined ? {} : { due_within_days: String(dueWithinDays) }),
+          },
+        },
         ...signalOption(signal),
       }),
     ),
@@ -184,10 +194,13 @@ export function useRecurringRule(id: string) {
   });
 }
 
-export function useBills(status: BillStatusFilter) {
+export function useBills(status: BillStatusFilter, dueWithinDays?: number) {
   return useQuery({
-    queryKey: financeKeys.bills(status),
-    queryFn: ({ signal }) => planningApi.listBills(status, signal),
+    queryKey:
+      dueWithinDays === undefined
+        ? financeKeys.bills(status)
+        : [...financeKeys.bills(status), { dueWithinDays }],
+    queryFn: ({ signal }) => planningApi.listBills(status, signal, dueWithinDays),
   });
 }
 

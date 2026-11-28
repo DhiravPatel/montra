@@ -35,6 +35,9 @@ type Service struct {
 	Now       func() time.Time
 	// WebAppURL is the web app origin used to build invitation share links.
 	WebAppURL string
+	// Kitty connects kitty-paid expenses and kitty guards (ADR-055); nil
+	// when the kitty feature is not wired (expenses then cannot name a kitty).
+	Kitty KittyHooks
 }
 
 func (s *Service) now() time.Time {
@@ -97,8 +100,9 @@ type GroupDetail struct {
 
 // groupCols reads a group as the caller sees it. my_net is the caller's
 // net position, computed like settlement.Compute in balances: paid minus
-// shares of expenses that are not deleted, plus confirmed settlements sent,
-// minus confirmed settlements received.
+// shares of expenses that are not deleted (kitty-paid ones excluded),
+// plus confirmed settlements sent, minus confirmed settlements received,
+// plus kitty positions moved into group balances.
 const groupCols = `g.id, g.name, g.group_type, g.description, g.base_currency, g.timezone, g.default_split_method, g.simplify_debts,
 	g.allow_member_invites, g.require_join_approval, g.rules, g.start_date, g.end_date, g.destination, g.status, g.version, g.created_at,
 	coalesce(montra.group_role(g.id), 'none'), (select count(*) from group_members m where m.group_id = g.id and m.status = 'active')::int,
@@ -107,7 +111,10 @@ const groupCols = `g.id, g.name, g.group_type, g.description, g.base_currency, g
 			where p.group_id = g.id and p.user_id = montra.current_user_id() and e.status <> 'deleted'
 		union all
 		select -sh.share_minor from group_expense_shares sh join group_expenses e on e.id = sh.expense_id
-			where sh.group_id = g.id and sh.user_id = montra.current_user_id() and e.status <> 'deleted'
+			where sh.group_id = g.id and sh.user_id = montra.current_user_id() and e.status <> 'deleted' and e.payer_kitty_id is null
+		union all
+		select case when km.user_id = montra.current_user_id() then km.amount_minor else -km.amount_minor end from kitty_position_moves km
+			where km.group_id = g.id and montra.current_user_id() in (km.user_id, km.holder_user_id)
 		union all
 		select case when st.payer_user_id = montra.current_user_id() then st.amount_minor else -st.amount_minor end from settlements st
 			where st.group_id = g.id and st.status = 'confirmed' and montra.current_user_id() in (st.payer_user_id, st.payee_user_id)) x)`
@@ -546,6 +553,11 @@ func (s *Service) SetStatus(ctx context.Context, id uuid.UUID, action string) (*
 		}
 		if role != "owner" {
 			return apperr.Forbidden()
+		}
+		if action != "restore" && s.Kitty != nil {
+			if err := s.Kitty.ArchiveGuard(ctx, tx, id); err != nil {
+				return err
+			}
 		}
 		switch action {
 		case "archive":

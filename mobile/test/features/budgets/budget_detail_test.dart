@@ -67,11 +67,20 @@ void main() {
     Finder finder, {
     double delta = 250,
   }) async {
-    await tester.scrollUntilVisible(
-      finder,
-      delta,
-      scrollable: find.byType(Scrollable).first,
-    );
+    try {
+      await tester.scrollUntilVisible(
+        finder,
+        delta,
+        scrollable: find.byType(Scrollable).first,
+      );
+    } on StateError {
+      // Not below: the lazy list has already scrolled past it.
+      await tester.scrollUntilVisible(
+        finder,
+        -delta,
+        scrollable: find.byType(Scrollable).first,
+      );
+    }
     await tester.pumpAndSettle();
   }
 

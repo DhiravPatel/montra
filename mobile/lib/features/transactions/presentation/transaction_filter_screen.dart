@@ -31,6 +31,8 @@ const List<TransactionDtoType> filterTypes = <TransactionDtoType>[
   TransactionDtoType.openingBalance,
   TransactionDtoType.groupExpense,
   TransactionDtoType.settlement,
+  TransactionDtoType.lendingTransfer,
+  TransactionDtoType.kittyTransfer,
 ];
 
 /// Opens the filter editor; returns the new filter or null when cancelled.
@@ -561,6 +563,17 @@ class _TransactionFilterScreenState
               ),
             ),
             const SizedBox(height: Insets.md),
+            _TriState(
+              label: l10n.claimsFilterReimbursable,
+              value: _f.reimbursable,
+              extra: <String, String>{'unclaimed': l10n.claimsFilterUnclaimed},
+              onChanged: (String? v) => setState(
+                () => _f = v == null
+                    ? _f.copyWith(clearReimbursable: true)
+                    : _f.copyWith(reimbursable: v),
+              ),
+            ),
+            const SizedBox(height: Insets.md),
             DropdownButtonFormField<String>(
               initialValue: _f.sort,
               isExpanded: true,
@@ -588,11 +601,16 @@ class _TriState extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onChanged,
+    this.extra = const <String, String>{},
   });
 
   final String label;
   final String? value;
   final ValueChanged<String?> onChanged;
+
+  /// More choices after yes and no (value → label), for example the
+  /// reimbursable filter's "not claimed yet".
+  final Map<String, String> extra;
 
   @override
   Widget build(BuildContext context) {
@@ -605,6 +623,8 @@ class _TriState extends StatelessWidget {
         DropdownMenuItem<String>(value: '', child: Text(l10n.filterAny)),
         DropdownMenuItem<String>(value: 'true', child: Text(l10n.filterYes)),
         DropdownMenuItem<String>(value: 'false', child: Text(l10n.filterNo)),
+        for (final MapEntry<String, String> e in extra.entries)
+          DropdownMenuItem<String>(value: e.key, child: Text(e.value)),
       ],
       onChanged: (String? v) => onChanged(v == null || v.isEmpty ? null : v),
     );

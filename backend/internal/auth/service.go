@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
@@ -47,6 +48,9 @@ const (
 // registration transaction.
 type UserInitializer func(ctx context.Context, tx pgx.Tx, userID uuid.UUID, locale string) error
 
+// SignInHook reacts to a completed sign-in inside its transaction.
+type SignInHook func(ctx context.Context, tx pgx.Tx, userID uuid.UUID) error
+
 // Service is the auth application service.
 type Service struct {
 	DB          *database.DB
@@ -55,9 +59,19 @@ type Service struct {
 	Signer      *crypto.Signer
 	Metrics     *observability.Metrics
 	Initializer []UserInitializer
+	// SignInHooks run inside every completed sign-in's transaction (any
+	// method, after two-step verification): features that react to the
+	// person being back, such as Money Map cancelling a pending release.
+	SignInHooks []SignInHook
 	Argon       crypto.Argon2Params
 	Captcha     CaptchaVerifier
 	Now         func() time.Time
+	// WebAuthn is the passkey relying party (AUTH-014), built from
+	// Cfg.Auth.PasskeyRPID / PasskeyOrigins.
+	WebAuthn *webauthn.WebAuthn
+	// Google is the OIDC client for Google sign-in; nil when the feature is
+	// not configured (GET /auth/providers then reports google: false).
+	Google *oidcClient
 
 	pepper []byte
 	ipSalt string
@@ -70,6 +84,16 @@ func NewService(dbx *database.DB, cfg *config.Config, kr *crypto.Keyring, metric
 	s.pepper = crypto.HashWithPepper(cfg.Security.URLSigningKey, "montra/login-throttle")
 	s.ipSalt = s.Signer.Sign("montra/ip-salt")
 	s.Captcha = NewTurnstile(cfg.Auth.TurnstileSecretKey)
+	wa, err := newWebAuthn(cfg.Auth)
+	if err != nil {
+		// Config validation already checked the origins; a failure here is a
+		// programming error and must not start a server without passkeys.
+		panic(fmt.Sprintf("passkey relying party: %v", err))
+	}
+	s.WebAuthn = wa
+	if cfg.Auth.GoogleEnabled() {
+		s.Google = newOIDCClient(cfg.Auth.GoogleIssuer, cfg.Auth.GoogleClientID, cfg.Auth.GoogleClientSecret, nil)
+	}
 	if cfg.Auth.DevAutoVerifyEmail {
 		slog.Warn("development only: email verification is bypassed (AUTH_DEV_AUTO_VERIFY_EMAIL=true); accounts are verified at sign-up and sign-in")
 	}
@@ -101,6 +125,8 @@ type UserDTO struct {
 	Timezone            string     `json:"timezone"`
 	BaseCurrency        string     `json:"base_currency"`
 	MFAEnabled          bool       `json:"mfa_enabled"`
+	HasPassword         bool       `json:"has_password" doc:"False for accounts created with Google that never set a password (use Forgot password to set one)"`
+	PasskeyCount        int        `json:"passkey_count" doc:"Registered passkeys"`
 	OnboardingCompleted bool       `json:"onboarding_completed"`
 	PlatformRole        string     `json:"platform_role" enum:"user,support,admin"`
 	CreatedAt           time.Time  `json:"created_at"`
@@ -119,7 +145,7 @@ type SessionDTO struct {
 
 // AuthResult is returned by login, MFA verification and refresh.
 type AuthResult struct {
-	Status           string      `json:"status" enum:"authenticated,mfa_required" doc:"mfa_required means call /auth/mfa/verify with mfa_token"`
+	Status           string      `json:"status" enum:"authenticated,mfa_required,link_required,registration_required,linked" doc:"mfa_required: call /auth/mfa/verify with mfa_token. Google sign-in only: link_required means an account with this email exists and must be signed in with its password once and linked from Security; registration_required means no account exists (sign up with Google from the sign-up page); linked means the identity was linked to the current account"`
 	User             *UserDTO    `json:"user,omitempty"`
 	Session          *SessionDTO `json:"session,omitempty"`
 	AccessToken      string      `json:"access_token,omitempty" doc:"Mobile clients only; web receives HttpOnly cookies"`
@@ -128,16 +154,18 @@ type AuthResult struct {
 	RefreshExpiresAt *time.Time  `json:"refresh_expires_at,omitempty"`
 	CSRFToken        string      `json:"csrf_token,omitempty" doc:"Web clients: send as X-CSRF-Token on unsafe requests"`
 	MFAToken         string      `json:"mfa_token,omitempty"`
+	ProviderEmail    string      `json:"provider_email,omitempty" doc:"Google sign-in: the verified email Google reported (for link_required and registration_required, to prefill forms)"`
 }
 
 // issued is a freshly created/rotated session with raw tokens.
 type issued struct {
-	SessionID  uuid.UUID
-	Access     string
-	Refresh    string
-	AccessExp  time.Time
-	RefreshExp time.Time
-	ClientKind string
+	SessionID   uuid.UUID
+	Access      string
+	Refresh     string
+	AccessExp   time.Time
+	RefreshExp  time.Time
+	ClientKind  string
+	MFAVerified bool
 }
 
 // ---------------------------------------------------------------------------
@@ -380,12 +408,18 @@ func (s *Service) Login(ctx context.Context, in LoginInput) (*AuthResult, *issue
 			"Verify your email address to sign in. We've sent you a new verification link.")
 	}
 	s.recordAttempt(ctx, emailHash, ipHash, true)
+	return s.primaryAuthenticated(ctx, u.UserID, u.MFAEnabled, in.DeviceName)
+}
 
-	if u.MFAEnabled {
+// primaryAuthenticated finishes a sign-in whose first factor (password or
+// Google) succeeded: a second step when two-step verification is on,
+// otherwise a session.
+func (s *Service) primaryAuthenticated(ctx context.Context, userID uuid.UUID, mfaEnabled bool, deviceName string) (*AuthResult, *issued, error) {
+	if mfaEnabled {
 		token := crypto.MustRandomToken(32)
-		payload, _ := json.Marshal(map[string]string{"device_name": truncate(in.DeviceName, 120)})
-		err := s.DB.WithUserTx(ctx, u.UserID, func(tx pgx.Tx) error {
-			return db.New(tx).InsertAuthToken(ctx, db.InsertAuthTokenParams{UserID: u.UserID, Purpose: "mfa_challenge",
+		payload, _ := json.Marshal(map[string]string{"device_name": truncate(deviceName, 120)})
+		err := s.DB.WithUserTx(ctx, userID, func(tx pgx.Tx) error {
+			return db.New(tx).InsertAuthToken(ctx, db.InsertAuthTokenParams{UserID: userID, Purpose: "mfa_challenge",
 				TokenHash: crypto.HashToken(token), Payload: payload, ExpiresAt: s.Now().Add(5 * time.Minute)})
 		})
 		if err != nil {
@@ -394,7 +428,7 @@ func (s *Service) Login(ctx context.Context, in LoginInput) (*AuthResult, *issue
 		s.metric("mfa_challenge_issued")
 		return &AuthResult{Status: "mfa_required", MFAToken: token}, nil, nil
 	}
-	return s.completeLogin(ctx, u.UserID, in.DeviceName, false)
+	return s.completeLogin(ctx, userID, deviceName, false)
 }
 
 func (s *Service) completeLogin(ctx context.Context, userID uuid.UUID, deviceName string, mfaVerified bool) (*AuthResult, *issued, error) {
@@ -410,11 +444,16 @@ func (s *Service) completeLogin(ctx context.Context, userID uuid.UUID, deviceNam
 		if err := q.TouchLogin(ctx, userID); err != nil {
 			return err
 		}
+		for _, hook := range s.SignInHooks {
+			if err := hook(ctx, tx, userID); err != nil {
+				return err
+			}
+		}
 		if err := audit.Security(ctx, tx, s.ipSalt, audit.SecurityEvent{UserID: &userID, Type: "login_succeeded", SessionID: &iss.SessionID,
 			Details: map[string]any{"mfa": mfaVerified}}); err != nil {
 			return err
 		}
-		res, err = s.buildResult(ctx, q, userID, iss)
+		res, err = s.buildResult(ctx, tx, userID, iss)
 		return err
 	})
 	if err != nil {
@@ -435,7 +474,7 @@ func (s *Service) createSession(ctx context.Context, tx pgx.Tx, userID uuid.UUID
 		Refresh:    crypto.MustRandomToken(32),
 		AccessExp:  now.Add(s.Cfg.Auth.AccessTokenTTL),
 		RefreshExp: now.Add(s.Cfg.Auth.RefreshTokenTTL),
-		ClientKind: ci.Kind,
+		ClientKind: ci.Kind, MFAVerified: mfaVerified,
 	}
 	absolute := now.Add(s.Cfg.Auth.RefreshAbsoluteTTL)
 	if iss.RefreshExp.After(absolute) {
@@ -466,13 +505,13 @@ func (s *Service) createSession(ctx context.Context, tx pgx.Tx, userID uuid.UUID
 	return iss, nil
 }
 
-func (s *Service) buildResult(ctx context.Context, q *db.Queries, userID uuid.UUID, iss *issued) (*AuthResult, error) {
-	u, err := s.accountSummary(ctx, q, userID)
+func (s *Service) buildResult(ctx context.Context, tx database.Querier, userID uuid.UUID, iss *issued) (*AuthResult, error) {
+	u, err := s.accountSummary(ctx, tx, userID)
 	if err != nil {
 		return nil, err
 	}
 	res := &AuthResult{Status: "authenticated", User: u, Session: &SessionDTO{ID: iss.SessionID, ClientKind: iss.ClientKind,
-		CreatedAt: s.Now(), LastSeenAt: s.Now(), Current: true}}
+		CreatedAt: s.Now(), LastSeenAt: s.Now(), MFAVerified: iss.MFAVerified, Current: true}}
 	aexp, rexp := iss.AccessExp, iss.RefreshExp
 	res.AccessExpiresAt = &aexp
 	res.RefreshExpiresAt = &rexp
@@ -485,15 +524,35 @@ func (s *Service) buildResult(ctx context.Context, q *db.Queries, userID uuid.UU
 	return res, nil
 }
 
-func (s *Service) accountSummary(ctx context.Context, q *db.Queries, userID uuid.UUID) (*UserDTO, error) {
-	r, err := q.GetAccountSummary(ctx, userID)
+func (s *Service) accountSummary(ctx context.Context, tx database.Querier, userID uuid.UUID) (*UserDTO, error) {
+	r, err := db.New(tx).GetAccountSummary(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+	methods, err := s.signInMethods(ctx, tx, userID)
 	if err != nil {
 		return nil, err
 	}
 	return &UserDTO{ID: r.ID, Email: r.Email, EmailVerified: r.EmailVerifiedAt != nil, DisplayName: r.DisplayName,
 		Username: r.Username, AvatarFileID: r.AvatarFileID, Locale: r.Locale, Timezone: r.Timezone,
-		BaseCurrency: r.BaseCurrency, MFAEnabled: r.MfaEnabled, OnboardingCompleted: r.OnboardingCompletedAt != nil,
-		PlatformRole: r.PlatformRole, CreatedAt: r.CreatedAt}, nil
+		BaseCurrency: r.BaseCurrency, MFAEnabled: r.MfaEnabled, HasPassword: methods.password, PasskeyCount: methods.passkeys,
+		OnboardingCompleted: r.OnboardingCompletedAt != nil, PlatformRole: r.PlatformRole, CreatedAt: r.CreatedAt}, nil
+}
+
+// signInMethodsRow says how an account can sign in (or re-authenticate).
+type signInMethodsRow struct {
+	password bool
+	passkeys int
+	google   bool
+}
+
+func (s *Service) signInMethods(ctx context.Context, q database.Querier, userID uuid.UUID) (signInMethodsRow, error) {
+	var m signInMethodsRow
+	err := q.QueryRow(ctx, `select exists (select 1 from user_credentials where user_id = $1),
+		(select count(*) from webauthn_credentials where user_id = $1)::int,
+		exists (select 1 from user_identities where user_id = $1 and provider = 'google')`, userID).
+		Scan(&m.password, &m.passkeys, &m.google)
+	return m, err
 }
 
 // AccountSummary returns the current user's summary.
@@ -505,7 +564,7 @@ func (s *Service) AccountSummary(ctx context.Context) (*UserDTO, error) {
 	var u *UserDTO
 	err = s.DB.WithUserReadTx(ctx, p.UserID, func(tx pgx.Tx) error {
 		var err error
-		u, err = s.accountSummary(ctx, db.New(tx), p.UserID)
+		u, err = s.accountSummary(ctx, tx, p.UserID)
 		return err
 	})
 	return u, database.MapError(err)
@@ -751,7 +810,7 @@ func (s *Service) Refresh(ctx context.Context, refreshToken string) (*AuthResult
 		if err := q.InsertRefreshHistory(ctx, db.InsertRefreshHistoryParams{TokenHash: hash, SessionID: r.SessionID, UserID: r.UserID}); err != nil {
 			return err
 		}
-		res, err = s.buildResult(ctx, q, r.UserID, iss)
+		res, err = s.buildResult(ctx, tx, r.UserID, iss)
 		return err
 	})
 	if err != nil {
@@ -976,7 +1035,10 @@ func (s *Service) ResetPassword(ctx context.Context, token, newPassword string) 
 		if n == 0 {
 			return apperr.New(apperr.CodeGone, http.StatusGone, "This reset link is invalid or has expired. Request a new one.")
 		}
-		if err := q.UpdatePassword(ctx, db.UpdatePasswordParams{PasswordHash: hash, UserID: t.UserID}); err != nil {
+		// Upsert: an account created with Google has no password row yet and
+		// sets its first password through this flow.
+		if _, err := tx.Exec(ctx, `insert into user_credentials (user_id, password_hash) values ($1, $2)
+			on conflict (user_id) do update set password_hash = excluded.password_hash, password_changed_at = now()`, t.UserID, hash); err != nil {
 			return err
 		}
 		if err := q.InvalidateTokens(ctx, db.InvalidateTokensParams{UserID: t.UserID, Purpose: "password_reset"}); err != nil {
@@ -1007,16 +1069,37 @@ func (s *Service) ResetPassword(ctx context.Context, token, newPassword string) 
 // Re-authentication and password change
 // ---------------------------------------------------------------------------
 
-// Reauthenticate confirms the password (and TOTP when enabled) for
-// sensitive operations.
-func (s *Service) Reauthenticate(ctx context.Context, password, code, recoveryCode string) error {
+// ReauthInput is a re-authentication request: a password (plus a code when
+// two-step verification is on), or a passkey assertion for a challenge from
+// POST /auth/passkey/options issued to this session.
+type ReauthInput struct {
+	Password     string
+	Code         string
+	RecoveryCode string
+	Passkey      *PasskeyAssertionInput
+}
+
+var errNoPassword = apperr.New(apperr.CodeReauthRequired, http.StatusUnauthorized,
+	"This account has no password. Confirm with a passkey instead, or set a password with “Forgot password”.")
+
+// Reauthenticate confirms the password (and TOTP when enabled), or a
+// passkey, for sensitive operations.
+func (s *Service) Reauthenticate(ctx context.Context, in ReauthInput) error {
 	p, err := identity.Require(ctx)
 	if err != nil {
 		return err
 	}
+	if in.Passkey != nil {
+		return s.reauthenticateWithPasskey(ctx, p, *in.Passkey)
+	}
+	password, code, recoveryCode := in.Password, in.Code, in.RecoveryCode
 	return database.MapError(s.DB.WithUserTx(ctx, p.UserID, func(tx pgx.Tx) error {
 		q := db.New(tx)
 		hash, err := q.GetCredential(ctx, p.UserID)
+		if database.IsNoRows(err) {
+			crypto.BurnPasswordCheck(password)
+			return errNoPassword
+		}
 		if err != nil {
 			return err
 		}

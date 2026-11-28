@@ -377,7 +377,7 @@ class _TwoStepScreenState extends ConsumerState<TwoStepScreen> {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: QrImageView(
             data: setup.otpauthUri,

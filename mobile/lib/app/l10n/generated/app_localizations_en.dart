@@ -936,6 +936,906 @@ class AppLocalizationsEn extends AppLocalizations {
       'This was changed somewhere else, so we loaded the latest version. Review it and make your change again.';
 
   @override
+  String get widgetTaxSaver => 'Tax Saver';
+
+  @override
+  String get widgetTaxSaverHelp =>
+      'Deductions tracked against this financial year\'s limits, from January to March or all year when pinned.';
+
+  @override
+  String get notifCategoryTaxSaver => 'Tax Saver';
+
+  @override
+  String get searchSectionTaxEntries => 'Tax Saver entries';
+
+  @override
+  String get homePlanTaxSaver => 'Tax Saver';
+
+  @override
+  String get taxTitle => 'Tax Saver';
+
+  @override
+  String get taxLoading => 'Loading Tax Saver…';
+
+  @override
+  String taxFy(String fy) {
+    return 'FY $fy';
+  }
+
+  @override
+  String taxFyCurrent(String fy) {
+    return 'FY $fy (current)';
+  }
+
+  @override
+  String get taxYearPicker => 'Financial year';
+
+  @override
+  String taxActIs(String act) {
+    return 'Limits table: $act';
+  }
+
+  @override
+  String get taxPendingReview => 'Pending review';
+
+  @override
+  String get taxPendingReviewBody =>
+      'Montra has not finished reviewing this year\'s limits table, so the limits may change.';
+
+  @override
+  String taxDisclaimer(String fy) {
+    return 'Limits for FY $fy as recorded by Montra. These deductions apply only under the old tax regime. Check with a tax professional.';
+  }
+
+  @override
+  String get taxNotAdvice =>
+      'A tracker, not tax advice: Montra does not compute tax or recommend a regime.';
+
+  @override
+  String get taxNoYearsTitle => 'No financial years yet';
+
+  @override
+  String get taxNoYearsBody =>
+      'Montra has no limits table for any financial year yet.';
+
+  @override
+  String get taxSnapshotBadge => 'Locked: snapshot';
+
+  @override
+  String get taxLockedBody =>
+      'Pulled amounts are a snapshot. Entries cannot be added, changed or removed; proofs can still be attached.';
+
+  @override
+  String taxLockedOn(String date) {
+    return 'Locked on $date';
+  }
+
+  @override
+  String get taxLiveNote =>
+      'Pulled amounts are live: they follow Loans and Investments until you lock the year.';
+
+  @override
+  String get taxInvestmentsNotConnected =>
+      'PPF, ELSS and NPS contributions are not pulled from Investments yet. Add them by hand as entries.';
+
+  @override
+  String get taxWarnNonInr =>
+      'Some sources are not in Indian rupees, so they are not counted.';
+
+  @override
+  String taxSourcesToConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sources to confirm before they count',
+      one: '1 source to confirm before it counts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxAddEntry => 'Add entry';
+
+  @override
+  String taxEntriesOfMax(int count, int max) {
+    return '$count of $max entries this year';
+  }
+
+  @override
+  String get taxCategoriesTitle => 'Categories';
+
+  @override
+  String get taxNothingTrackedTitle => 'Nothing tracked yet';
+
+  @override
+  String get taxNothingTrackedBody =>
+      'Add your deductions as entries, or confirm the sources pulled from Loans and Investments.';
+
+  @override
+  String get taxCatInvestments => 'Investments and insurance';
+
+  @override
+  String get taxCatHomeLoanPrincipal => 'Home-loan principal';
+
+  @override
+  String get taxCatNpsAdditional => 'Additional NPS contribution';
+
+  @override
+  String get taxCatHealthSelfFamily => 'Health insurance: self and family';
+
+  @override
+  String get taxCatHealthParents => 'Health insurance: parents';
+
+  @override
+  String get taxCatHealthInsurance => 'the health insurance limits';
+
+  @override
+  String get taxCatPreventiveCheckup => 'Preventive health check-up';
+
+  @override
+  String get taxCatEducationLoanInterest => 'Education-loan interest';
+
+  @override
+  String get taxCatHomeLoanInterest => 'Home-loan interest (self-occupied)';
+
+  @override
+  String get taxCatSavingsInterest => 'Savings interest';
+
+  @override
+  String get taxCatDonations => 'Donations';
+
+  @override
+  String get taxCatRentPaid => 'Rent paid';
+
+  @override
+  String get taxCatUnknown => 'Other category';
+
+  @override
+  String taxFormerly(String section) {
+    return 'formerly $section';
+  }
+
+  @override
+  String taxCountedOfLimit(String counted, String limit) {
+    return '$counted of $limit';
+  }
+
+  @override
+  String taxTrackedTotal(String total) {
+    return '$total tracked';
+  }
+
+  @override
+  String get taxTracked => 'Tracked, no limit';
+
+  @override
+  String taxRemainingIs(String amount) {
+    return 'Room left: $amount';
+  }
+
+  @override
+  String taxExcessIs(String amount) {
+    return '$amount above the limit, not counted';
+  }
+
+  @override
+  String taxWithin(String category) {
+    return 'Counted inside $category';
+  }
+
+  @override
+  String taxBarSemantics(
+    String category,
+    String counted,
+    String limit,
+    String remaining,
+  ) {
+    return '$category: $counted counted of a $limit limit, $remaining room left';
+  }
+
+  @override
+  String get taxSeniorLimitApplies => 'Senior-citizen limit';
+
+  @override
+  String taxDonation100Is(String amount) {
+    return 'Marked 100 % eligible: $amount';
+  }
+
+  @override
+  String taxDonation50Is(String amount) {
+    return 'Marked 50 % eligible: $amount';
+  }
+
+  @override
+  String get taxDonationNote =>
+      'Montra shows what you marked; it does not compute a qualifying amount.';
+
+  @override
+  String taxCheckupSelfIs(String amount) {
+    return 'Counted in the self and family limit: $amount';
+  }
+
+  @override
+  String taxCheckupParentsIs(String amount) {
+    return 'Counted in the parents\' limit: $amount';
+  }
+
+  @override
+  String taxEntryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+      zero: 'No entries',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxExplainShow => 'Show how it is calculated';
+
+  @override
+  String get taxExplainHide => 'Hide the calculation';
+
+  @override
+  String get taxExplainFormula => 'Formula';
+
+  @override
+  String get taxExplainInputs => 'Inputs';
+
+  @override
+  String get taxExplainResult => 'Result';
+
+  @override
+  String get taxExplainRounding => 'Rounding';
+
+  @override
+  String taxExplainInputLine(String name, String value) {
+    return '$name: $value';
+  }
+
+  @override
+  String get taxRoundingNone => 'None: exact to the paisa';
+
+  @override
+  String get taxEntered => 'Your entries';
+
+  @override
+  String get taxPulled => 'Pulled from Loans and Investments';
+
+  @override
+  String get taxIncluded => 'Counted from other categories';
+
+  @override
+  String get taxLimit => 'Limit';
+
+  @override
+  String get taxSourcesTitle => 'Pulled from Loans and Investments';
+
+  @override
+  String get taxSourcesHint =>
+      'Confirm each source the first time before it counts. Ignored sources are never counted.';
+
+  @override
+  String get taxSourcesSnapshot =>
+      'This year is locked: these amounts are the snapshot. Unlock the year to change decisions.';
+
+  @override
+  String get taxSourcePending => 'To confirm';
+
+  @override
+  String get taxSourceConfirmed => 'Confirmed';
+
+  @override
+  String get taxSourceIgnored => 'Ignored';
+
+  @override
+  String get taxSourceConfirm => 'Confirm';
+
+  @override
+  String get taxSourceIgnore => 'Ignore';
+
+  @override
+  String taxSourceConfirmNamed(String name) {
+    return 'Confirm $name';
+  }
+
+  @override
+  String taxSourceIgnoreNamed(String name) {
+    return 'Ignore $name';
+  }
+
+  @override
+  String get taxSourceConfirmedDone => 'Source confirmed.';
+
+  @override
+  String get taxSourceIgnoredDone => 'Source ignored.';
+
+  @override
+  String get taxSourceCountsIn => 'Counts in';
+
+  @override
+  String get taxSourceHomeLoan => 'Home loan';
+
+  @override
+  String get taxSourceEducationLoan => 'Education loan';
+
+  @override
+  String get taxSourcePpf => 'PPF';
+
+  @override
+  String get taxSourceElss => 'ELSS';
+
+  @override
+  String get taxSourceNps => 'NPS';
+
+  @override
+  String get taxSourceOther => 'Other source';
+
+  @override
+  String get taxSourceMutualFund => 'Mutual fund';
+
+  @override
+  String get taxSourceHintElss =>
+      'Mutual fund: confirm only if this is an ELSS (tax-saving) fund; otherwise ignore it.';
+
+  @override
+  String taxSourceLine(String part, String category) {
+    return '$part in $category';
+  }
+
+  @override
+  String taxSourceNotInr(String currency) {
+    return 'In $currency: the Tax Saver counts Indian rupees only, so this is not counted.';
+  }
+
+  @override
+  String get taxPartInterest => 'Interest paid';
+
+  @override
+  String get taxPartPrincipal => 'Principal paid';
+
+  @override
+  String get taxPartContribution => 'Contribution';
+
+  @override
+  String get taxPartOther => 'Amount';
+
+  @override
+  String get taxSeniorsTitle => 'Senior citizens this year';
+
+  @override
+  String get taxSelfSenior => 'I am a senior citizen';
+
+  @override
+  String get taxSelfSeniorHint =>
+      'Uses the senior-citizen limits recorded for your own health insurance and savings interest.';
+
+  @override
+  String get taxParentsSenior => 'A parent is a senior citizen';
+
+  @override
+  String get taxParentsSeniorHint =>
+      'Uses the senior-citizen limit recorded for your parents\' health insurance.';
+
+  @override
+  String get taxSaved => 'Saved.';
+
+  @override
+  String get taxLock => 'Lock year';
+
+  @override
+  String get taxUnlock => 'Unlock year';
+
+  @override
+  String taxLockTitle(String fy) {
+    return 'Lock FY $fy?';
+  }
+
+  @override
+  String get taxLockBody =>
+      'Pulled amounts are saved as a snapshot, and entries can no longer be added, changed or removed. You can still attach proofs, and you can unlock the year later.';
+
+  @override
+  String taxUnlockTitle(String fy) {
+    return 'Unlock FY $fy?';
+  }
+
+  @override
+  String get taxUnlockBody =>
+      'The snapshot is dropped and pulled amounts become live again, following Loans and Investments.';
+
+  @override
+  String get taxLockedDone => 'Year locked.';
+
+  @override
+  String get taxUnlockedDone => 'Year unlocked.';
+
+  @override
+  String get taxSettingsTitle => 'Settings';
+
+  @override
+  String get taxRemindersSetting => 'Remind me to gather proofs';
+
+  @override
+  String get taxRemindersHint => 'A reminder in December and January.';
+
+  @override
+  String get taxPinnedSetting => 'Keep on the dashboard all year';
+
+  @override
+  String get taxPinnedHint =>
+      'Otherwise the widget shows from January to March.';
+
+  @override
+  String get taxEntriesTitle => 'Entries';
+
+  @override
+  String get taxNoEntriesTitle => 'No entries in this category';
+
+  @override
+  String get taxNoEntriesBody => 'Add an entry by hand or from a transaction.';
+
+  @override
+  String get taxNoEntriesLockedBody =>
+      'This year is locked, so entries cannot be added.';
+
+  @override
+  String get taxFromTransaction => 'From a transaction';
+
+  @override
+  String get taxByHand => 'Added by hand';
+
+  @override
+  String taxProofCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count proofs',
+      one: '1 proof',
+      zero: 'No proof',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxRemovedBadge => 'Removed';
+
+  @override
+  String get taxEntryNewTitle => 'Add entry';
+
+  @override
+  String get taxEntryEditTitle => 'Edit entry';
+
+  @override
+  String get taxEntryTitle => 'Entry';
+
+  @override
+  String get taxFieldCategory => 'Category';
+
+  @override
+  String get taxFieldDescription => 'Description';
+
+  @override
+  String get taxFieldDescriptionFromTx =>
+      'Leave empty to use the transaction\'s description.';
+
+  @override
+  String get taxFieldAmount => 'Amount';
+
+  @override
+  String get taxFieldAmountFromTx =>
+      'Leave empty to use the transaction\'s amount.';
+
+  @override
+  String get taxFieldDate => 'Date';
+
+  @override
+  String taxDateBetween(String from, String to) {
+    return 'Between $from and $to';
+  }
+
+  @override
+  String get taxFieldCheckupFor => 'Who was the check-up for?';
+
+  @override
+  String get taxCheckupSelf => 'Yourself and family';
+
+  @override
+  String get taxCheckupParents => 'Parents';
+
+  @override
+  String get taxFieldEligibility => 'Donation eligibility';
+
+  @override
+  String get taxEligibility100 => '100 %';
+
+  @override
+  String get taxEligibility50 => '50 %';
+
+  @override
+  String get taxRentTrackedOnly =>
+      'Rent is tracked as amounts and receipts only. Montra does not compute any exemption.';
+
+  @override
+  String get taxFieldReference => 'Reference (last 4 only)';
+
+  @override
+  String get taxFieldReferenceHint =>
+      'Only the last 4 letters or digits of a policy or receipt number. Never a PAN or Aadhaar.';
+
+  @override
+  String get taxFieldNotes => 'Notes';
+
+  @override
+  String get taxFieldNotesHint =>
+      'Never write a PAN, Aadhaar, card, account or policy number here.';
+
+  @override
+  String get taxFromTransactionHint =>
+      'Use a payment you recorded in Montra; its date is kept.';
+
+  @override
+  String get taxFromTransactionKept => 'From a transaction: its date is kept.';
+
+  @override
+  String get taxPickTransaction => 'Choose a transaction';
+
+  @override
+  String get taxProofsTitle => 'Proofs';
+
+  @override
+  String get taxAddProof => 'Add proof';
+
+  @override
+  String get taxProofUnnamed => 'Proof';
+
+  @override
+  String taxProofRemoveNamed(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get taxSaveEntry => 'Save entry';
+
+  @override
+  String get taxEntrySaved => 'Entry saved.';
+
+  @override
+  String get taxCategoryRequired => 'Choose a category.';
+
+  @override
+  String get taxTransactionRequired =>
+      'Choose a transaction, or turn off “From a transaction”.';
+
+  @override
+  String get taxDateRequired => 'Choose the date.';
+
+  @override
+  String get taxDescriptionRequired => 'Say what this is.';
+
+  @override
+  String get taxCheckupForRequired => 'Say who the check-up was for.';
+
+  @override
+  String get taxEligibilityRequired => 'Choose 50 % or 100 % eligibility.';
+
+  @override
+  String get taxEntrySourceLabel => 'Added';
+
+  @override
+  String taxReferenceEnding(String last4) {
+    return 'Ending $last4';
+  }
+
+  @override
+  String get taxEdit => 'Edit';
+
+  @override
+  String get taxRemove => 'Remove entry';
+
+  @override
+  String get taxRemoveTitle => 'Remove this entry?';
+
+  @override
+  String get taxRemoveBody => 'It leaves the totals and is kept as history.';
+
+  @override
+  String get taxRemovedDone => 'Entry removed.';
+
+  @override
+  String taxRemovedOn(String date) {
+    return 'Removed on $date; kept as history.';
+  }
+
+  @override
+  String get taxNoProofs => 'No proofs attached yet.';
+
+  @override
+  String get taxProofProcessing => 'Processing';
+
+  @override
+  String get taxDetach => 'Detach';
+
+  @override
+  String taxDetachNamed(String name) {
+    return 'Detach $name';
+  }
+
+  @override
+  String get taxDetachTitle => 'Detach this proof?';
+
+  @override
+  String get taxDetachBody => 'The file stays in your files.';
+
+  @override
+  String get taxProofAttached => 'Proof attached.';
+
+  @override
+  String get taxProofDetached => 'Proof detached.';
+
+  @override
+  String get taxRentTitle => 'Rent receipts';
+
+  @override
+  String get taxRentIntro =>
+      'A PDF of rent receipts for the months you choose. Rent is tracked as amounts and receipts only: Montra does not compute any exemption.';
+
+  @override
+  String get taxRentPanNote =>
+      'Each receipt prints a blank “Landlord PAN” line for you to fill in by hand. Montra never asks for or stores a PAN.';
+
+  @override
+  String get taxFieldTenant => 'Tenant name';
+
+  @override
+  String get taxFieldLandlord => 'Landlord name';
+
+  @override
+  String get taxFieldProperty => 'Property';
+
+  @override
+  String get taxFieldPropertyHint =>
+      'The address as it should appear on the receipts.';
+
+  @override
+  String get taxFieldMonthlyRent => 'Monthly rent';
+
+  @override
+  String get taxFieldFromMonth => 'First month';
+
+  @override
+  String get taxFieldToMonth => 'Last month';
+
+  @override
+  String get taxFieldFrequency => 'One receipt per';
+
+  @override
+  String get taxFrequencyMonthly => 'Month';
+
+  @override
+  String get taxFrequencyQuarterly => 'Quarter';
+
+  @override
+  String get taxRentGenerate => 'Generate receipts';
+
+  @override
+  String get taxRentCreated => 'Rent receipts are ready.';
+
+  @override
+  String get taxMonthOrder => 'The last month cannot be before the first.';
+
+  @override
+  String get taxDocsTitle => 'Proof pack and documents';
+
+  @override
+  String get taxPackTitle => 'Proof pack';
+
+  @override
+  String get taxPackIntro =>
+      'A PDF and a CSV of this year\'s categories and entries, for your employer\'s investment declaration.';
+
+  @override
+  String get taxPackIncludeProofs => 'Include proof files';
+
+  @override
+  String get taxPackIncludeProofsHint =>
+      'Adds your attached proofs to the PDF.';
+
+  @override
+  String get taxPackCreate => 'Export proof pack';
+
+  @override
+  String get taxPackCreated => 'Proof pack is ready.';
+
+  @override
+  String get taxDocsListTitle => 'Documents';
+
+  @override
+  String get taxDocsEmptyTitle => 'No documents yet';
+
+  @override
+  String get taxDocsEmptyBody =>
+      'Rent receipts and proof packs you create appear here.';
+
+  @override
+  String get taxDocRent => 'Rent receipts';
+
+  @override
+  String get taxDocPack => 'Proof pack';
+
+  @override
+  String get taxDocOther => 'Document';
+
+  @override
+  String taxDocReceipts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receipts',
+      one: '1 receipt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxDocExpired => 'Expired: create it again';
+
+  @override
+  String taxDocAvailableUntil(String date) {
+    return 'Available until $date';
+  }
+
+  @override
+  String get taxSharePdf => 'Share PDF';
+
+  @override
+  String get taxShareCsv => 'Share CSV';
+
+  @override
+  String taxSharePdfOf(String document) {
+    return 'Share the PDF of $document';
+  }
+
+  @override
+  String taxShareCsvOf(String document) {
+    return 'Share the CSV of $document';
+  }
+
+  @override
+  String get taxWidgetEmpty =>
+      'Nothing tracked yet. Add your deductions and their proofs.';
+
+  @override
+  String get taxWidgetOpen => 'Open Tax Saver';
+
+  @override
+  String get taxErrYearLocked =>
+      'This financial year is locked. Unlock it to change its entries.';
+
+  @override
+  String get taxErrYearNotLocked => 'This financial year is not locked.';
+
+  @override
+  String get taxErrUnlockNotConfirmed =>
+      'Confirm that the snapshot is dropped and pulled amounts become live again.';
+
+  @override
+  String get taxErrYearNotSupported =>
+      'Montra has no limits table for this financial year yet.';
+
+  @override
+  String get taxErrDateOutsideYear => 'Choose a date in this financial year.';
+
+  @override
+  String taxErrDateOutsideYearRange(String from, String to) {
+    return 'Choose a date from $from to $to.';
+  }
+
+  @override
+  String get taxErrEntryRemoved =>
+      'This entry was removed. It is kept as history and cannot change.';
+
+  @override
+  String get taxErrTransactionStatus =>
+      'Only a posted transaction can back an entry.';
+
+  @override
+  String get taxErrTransactionDirection =>
+      'Choose money you paid, or money you received for savings interest.';
+
+  @override
+  String get taxErrTransactionUsed =>
+      'This transaction already backs another Tax Saver entry.';
+
+  @override
+  String get taxErrCurrencyNotInr => 'The Tax Saver tracks Indian rupees only.';
+
+  @override
+  String get taxErrAmountExceedsTransaction =>
+      'The amount cannot be more than the transaction\'s.';
+
+  @override
+  String taxErrAmountExceedsTransactionMax(String max) {
+    return 'The amount cannot be more than the transaction\'s ($max).';
+  }
+
+  @override
+  String get taxErrProofNotReady =>
+      'This file is not ready yet. Wait for the upload to finish, then attach it.';
+
+  @override
+  String get taxErrProofAttached =>
+      'This file is already attached to the entry.';
+
+  @override
+  String taxErrEntryLimit(String limit) {
+    return 'You can keep up to $limit entries per financial year. Remove ones you no longer need.';
+  }
+
+  @override
+  String taxErrProofLimit(String limit) {
+    return 'An entry can have up to $limit proofs.';
+  }
+
+  @override
+  String get taxErrYearEmpty =>
+      'Add an entry or confirm a source before exporting a proof pack.';
+
+  @override
+  String get taxErrPackNoProofs =>
+      'No entry has a proof yet. Attach proofs, or export without them.';
+
+  @override
+  String get taxErrPackTooLarge =>
+      'The proofs are too large for one proof pack. Export it without proofs.';
+
+  @override
+  String get taxErrAmountTooLarge => 'These amounts are too large to add up.';
+
+  @override
+  String get taxErrMaskedOnly =>
+      'Keep only the last 4 letters or digits of the reference, never the full number.';
+
+  @override
+  String get taxErrContainsSecret =>
+      'Remove the PAN, Aadhaar, card, account or policy number. Montra never stores them.';
+
+  @override
+  String get taxActIncomeTax1961 => 'Income-tax Act, 1961';
+
+  @override
+  String get taxActIncomeTax2025 => 'Income-tax Act, 2025';
+
+  @override
+  String get taxErrDocExpired => 'This document has expired. Create it again.';
+
+  @override
+  String get taxUnsupportedTitle => 'No limits table for this year';
+
+  @override
+  String get taxUnsupportedBody =>
+      'Montra has no limits table for this financial year yet, so it cannot be tracked. Choose another year in Tax Saver.';
+
+  @override
+  String get taxNotFoundTitle => 'Not found';
+
+  @override
+  String get taxNotFoundBody =>
+      'It may have been removed, or the link is wrong.';
+
+  @override
+  String get taxBackToOverview => 'Back to Tax Saver';
+
+  @override
+  String get taxSourcesEmpty =>
+      'Nothing to pull from Loans and Investments for this year yet.';
+
+  @override
+  String get taxSourceNoLines => 'Nothing paid in this financial year.';
+
+  @override
   String get moneyMinusWord => 'minus';
 
   @override
@@ -2789,6 +3689,229 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transferRestored => 'Transfer restored.';
 
   @override
+  String get transferSuggestionsTitle => 'Possible transfers';
+
+  @override
+  String get transferSuggestionsOpen =>
+      'Possible transfers between your accounts';
+
+  @override
+  String get transferSuggestionsIntro =>
+      'Each pair is an expense in one of your accounts and the same amount coming into another. If it was money moved between your own accounts, convert it: it stops counting as spending and income. Nothing moves and balances stay the same.';
+
+  @override
+  String get transferSuggestionsEmpty => 'No possible transfers';
+
+  @override
+  String get transferSuggestionsEmptyBody =>
+      'When an expense in one account matches income in another, it shows up here.';
+
+  @override
+  String get transferSuggestionsLoadMore => 'Show more';
+
+  @override
+  String get transferSuggestionOut => 'Money out';
+
+  @override
+  String get transferSuggestionIn => 'Money in';
+
+  @override
+  String transferSuggestionConfidence(int percent) {
+    return 'Match $percent%';
+  }
+
+  @override
+  String get transferSuggestionWhy => 'Why these match';
+
+  @override
+  String get transferReasonSameAmount =>
+      'Same amount and currency on two of your accounts';
+
+  @override
+  String get transferReasonSameDate => 'Same date';
+
+  @override
+  String get transferReasonOneDayApart => 'One day apart';
+
+  @override
+  String get transferReasonWithin3Days => 'Within 3 days';
+
+  @override
+  String get transferReasonWithinAWeek => 'Within a week';
+
+  @override
+  String get transferReasonWording => 'The description reads like a transfer';
+
+  @override
+  String get transferReasonAccountNamed =>
+      'The description names the other account';
+
+  @override
+  String get transferReasonBothImported => 'Both came from bank statements';
+
+  @override
+  String get transferReasonOnlyCandidate => 'Nothing else matches either side';
+
+  @override
+  String get transferConvertAction => 'Convert to transfer';
+
+  @override
+  String get transferDismissAction => 'Not a transfer';
+
+  @override
+  String get transferConvertConfirmTitle => 'Convert to a transfer?';
+
+  @override
+  String transferConvertConfirmBody(String amount, String from, String to) {
+    return '$amount from $from to $to becomes one transfer between your accounts. This only changes how it is recorded: no money moves, no payment is made and both balances stay the same. It stops counting as spending and income. You can undo it later.';
+  }
+
+  @override
+  String get transferConvertConfirm => 'Convert';
+
+  @override
+  String get transferConverted => 'Converted to a transfer.';
+
+  @override
+  String get transferDismissConfirmTitle => 'Not a transfer?';
+
+  @override
+  String get transferDismissConfirmBody =>
+      'This pair won\'t be suggested again. You can still convert it by hand from the transaction.';
+
+  @override
+  String get transferDismissed => 'Suggestion dismissed.';
+
+  @override
+  String get transferCounterpartsIntro =>
+      'Choose the matching transaction in another account: the same amount and currency, at most 7 days apart. This is bookkeeping only; no money moves.';
+
+  @override
+  String get transferCounterpartsEmpty => 'No matching transaction';
+
+  @override
+  String get transferCounterpartsEmptyBody =>
+      'No expense or income in another account has the same amount and currency within 7 days.';
+
+  @override
+  String get transferCounterpartsIneligibleTitle =>
+      'This can\'t become a transfer';
+
+  @override
+  String get transferUndoConversion => 'Undo conversion';
+
+  @override
+  String get transferUndoConfirmTitle => 'Undo the conversion?';
+
+  @override
+  String get transferUndoConfirmBody =>
+      'Both transactions go back to the expense and the income they were, with their categories. Balances don\'t change.';
+
+  @override
+  String get transferConversionUndone => 'Conversion undone.';
+
+  @override
+  String get transferConvertedNote =>
+      'Converted from an expense and an income. Undoing it brings both back exactly as they were.';
+
+  @override
+  String get transferUnconvertedNotice =>
+      'This conversion was undone: the two transactions are an expense and an income again.';
+
+  @override
+  String get transferStatusUnconverted => 'Undone';
+
+  @override
+  String get transferIneligibleGeneric =>
+      'These transactions can\'t become a transfer.';
+
+  @override
+  String get transferIneligibleVoided =>
+      'A deleted transaction can\'t become part of a transfer. Restore it first.';
+
+  @override
+  String get transferIneligibleNotPosted =>
+      'Pending or draft transactions can\'t become part of a transfer.';
+
+  @override
+  String get transferIneligibleAlreadyTransfer =>
+      'This transaction is already part of a transfer.';
+
+  @override
+  String get transferIneligibleType =>
+      'Only an expense and an income can become a transfer.';
+
+  @override
+  String get transferIneligibleDirection =>
+      'The money must leave as an expense and arrive as an income.';
+
+  @override
+  String get transferIneligibleGroupLinked =>
+      'This transaction is linked to a group expense or settlement.';
+
+  @override
+  String get transferIneligibleHasRefunds =>
+      'This transaction has refunds or reimbursements linked to it.';
+
+  @override
+  String get transferIneligibleSubscription =>
+      'This transaction is recorded as a subscription payment.';
+
+  @override
+  String get transferIneligibleGoal =>
+      'This transaction is recorded as a goal contribution.';
+
+  @override
+  String get transferIneligibleRecurring =>
+      'This transaction was created by a recurring payment.';
+
+  @override
+  String get transferIneligibleAccountInactive =>
+      'One of the accounts is archived or closed.';
+
+  @override
+  String get transferIneligibleDatesApart =>
+      'The two dates are more than 7 days apart.';
+
+  @override
+  String get transferPairCurrencyMismatch =>
+      'Both transactions must be in the same currency.';
+
+  @override
+  String get transferPairAmountMismatch =>
+      'Both transactions must have exactly the same amount.';
+
+  @override
+  String get transferPairSameAccount =>
+      'Choose transactions in two different accounts.';
+
+  @override
+  String get transferConversionVoided =>
+      'Restore the deleted transfer before undoing the conversion.';
+
+  @override
+  String get transferNotConverted =>
+      'Only a converted transfer can be undone. Delete this transfer instead.';
+
+  @override
+  String get transferUnconvertedError => 'This conversion was already undone.';
+
+  @override
+  String get auditConvertedToTransfer => 'Converted to a transfer';
+
+  @override
+  String get auditConversionUndone => 'Conversion undone';
+
+  @override
+  String get auditLinkedToLoan => 'Linked to a loan (now a lending transfer)';
+
+  @override
+  String get auditAutomationApplied => 'Changed by an automation rule';
+
+  @override
+  String get auditAutomationUndone => 'Automation rule change undone';
+
+  @override
   String get widgetBalances => 'Balances';
 
   @override
@@ -3138,6 +4261,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingPrivacyControl =>
       'You can export or delete your data at any time from your profile.';
+
+  @override
+  String get onboardingAnalyticsLabel => 'Share anonymous usage counts';
+
+  @override
+  String get onboardingAnalyticsHelp =>
+      'Optional and off unless you turn it on. If you turn this on, Montra counts which screens you open (the kind of screen, such as budget details, never which budget), which features you use, whether you finish or skip each onboarding step and which error codes you see. Counts are added to daily totals per app version and device type. Montra never sends amounts, merchants, names, notes, account or transaction IDs, search terms, your location or exact times, and nothing goes to another company. You can turn it off at any time in Privacy.';
 
   @override
   String get onboardingRegionTitle => 'Currency and time zone';
@@ -8803,7 +9933,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importFormatsNote =>
-      'CSV, XLSX and OFX files work. PDF statements aren\'t supported: reading them needs AI, which Montra doesn\'t use. Most banks let you download CSV or XLSX.';
+      'CSV, XLSX, OFX and text-based PDF statements work. Montra reads the text in the PDF itself, without AI; scanned or photographed PDFs and password-protected PDFs can\'t be read.';
 
   @override
   String get importStepAccount => '1. Account';
@@ -11174,7 +12304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyConsentPushBody =>
-      'Records whether Montra may send alerts to your devices. Push alerts are not set up in this version of the app; you see everything in the notification center.';
+      'Records whether Montra may send alerts to your devices. Turn phone notifications on or off in Settings → Notifications; when a build has no push set up, you see everything in the notification center.';
 
   @override
   String get privacyConsentMarketing => 'Product news by email';
@@ -11184,18 +12314,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Occasional emails about new features. Montra doesn\'t send these today; this records your choice. Account and security emails are always sent.';
 
   @override
-  String get privacyConsentAnalytics => 'Product analytics';
+  String get privacyConsentAnalytics => 'Anonymous usage counts';
 
   @override
   String get privacyConsentAnalyticsBody =>
-      'Allows aggregate statistics about how features are used. Montra collects none today and this app has no analytics tools; this records your choice.';
+      'If you turn this on, Montra counts which screens you open (the kind of screen, such as budget details, never which budget), which features you use, whether you finish or skip each onboarding step and which error codes you see. Counts are added to daily totals per app version and device type. Montra never sends amounts, merchants, names, notes, account or transaction IDs, search terms, your location or exact times, and nothing goes to another company.';
 
   @override
-  String get privacyConsentContacts => 'Be found by your contacts';
+  String get privacyConsentContacts => 'Find friends from your contacts';
 
   @override
   String get privacyConsentContactsBody =>
-      'Lets people who already have your contact details find you. Montra has no contact matching today; being found by username is a separate setting under Friends.';
+      'Montra keeps a keyed fingerprint (hash) of your verified email and of the phone number you entered, so people who have them can find you, and you can search your own contacts the same way: the app hashes each address and number on your phone and sends only the hashes, which are compared and discarded. Matching works only between people who turned this on. Your contact list is never uploaded or kept. Withdrawing deletes your fingerprints at once, in both directions.';
 
   @override
   String get privacyConsentAi => 'AI features';
@@ -11709,6 +12839,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifWebPushChannelNote => 'For the Montra website in a browser';
+
+  @override
+  String get notifPushCardTitle => 'Phone notifications';
+
+  @override
+  String get notifPushServerNotConfigured =>
+      'Montra\'s server isn\'t set up to send phone notifications yet. Everything you turn on below appears in the notification center in the app, and by email where you choose email.';
+
+  @override
+  String get notifPushOffBody =>
+      'Get short alerts on this phone for the categories you turn on below, for example a bill due soon or a new group expense. Alerts never include amounts, merchants or people\'s names.';
+
+  @override
+  String get notifPushTurnOn => 'Turn on push';
+
+  @override
+  String get notifPushExplainTitle => 'Before your phone asks';
+
+  @override
+  String get notifPushExplainBody =>
+      'Your phone will ask whether Montra may show notifications. Alerts show only a short title, never amounts, merchants or people\'s names, and tapping one opens the app, where you sign in if needed. You can turn them off any time here or in your phone\'s settings.';
+
+  @override
+  String get notifPushExplainContinue => 'Continue';
+
+  @override
+  String get notifPushTurnedOn => 'Phone notifications are on.';
+
+  @override
+  String get notifPushTurnedOff => 'Phone notifications are off on this phone.';
+
+  @override
+  String get notifPushDeniedTitle => 'Notifications are blocked';
+
+  @override
+  String get notifPushDeniedBody =>
+      'Your phone is blocking notifications from Montra. Allow them in the phone\'s settings, then check again here.';
+
+  @override
+  String get notifPushDeniedSnack =>
+      'Your phone didn\'t allow notifications. You can change that in its settings.';
+
+  @override
+  String get notifPushOpenSettings => 'Open phone settings';
+
+  @override
+  String get notifPushSettingsUnavailable =>
+      'Couldn\'t open the phone settings. Open them yourself and allow notifications for Montra.';
+
+  @override
+  String get notifPushRecheck => 'Check again';
+
+  @override
+  String get notifPushOnTitle => 'On for this phone';
+
+  @override
+  String get notifPushOnBody =>
+      'This phone receives Montra notifications for the categories turned on below.';
+
+  @override
+  String get notifPushDevicesTitle =>
+      'Phones and browsers receiving notifications';
+
+  @override
+  String get notifPushDevicesEmpty =>
+      'No other phone or browser receives notifications.';
+
+  @override
+  String get notifPushThisDevice => 'This phone';
+
+  @override
+  String notifPushDeviceAdded(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String get notifPushDeviceStopped =>
+      'Stopped receiving: turn notifications on again from that device';
+
+  @override
+  String get notifPushDeviceKindFcm => 'Phone';
+
+  @override
+  String get notifPushDeviceKindWebPush => 'Browser';
+
+  @override
+  String get notifPushRemoveDevice => 'Remove';
+
+  @override
+  String get notifPushRemoveDeviceTitle => 'Stop notifications on that device?';
+
+  @override
+  String notifPushRemoveDeviceBody(String name) {
+    return '$name will no longer receive Montra notifications. You can turn them on again from that device.';
+  }
+
+  @override
+  String get notifPushDeviceRemoved => 'Removed.';
+
+  @override
+  String get notifPushTokenUnavailable =>
+      'This phone couldn\'t get a push address right now. Check your connection and try again.';
+
+  @override
+  String get notifPushChannelOffNote =>
+      'Turn on phone notifications above first';
+
+  @override
+  String get notifPushNewNotification => 'You have a new notification';
+
+  @override
+  String get notifPushView => 'View';
 
   @override
   String get notifAlwaysOn => 'Always on';
@@ -12598,6 +13840,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insightAmountLimit => 'Limit';
 
   @override
+  String get insightAmountMonthTotal => 'Spent in the month';
+
+  @override
+  String get insightAmountUsualMonth => 'Usual month (median)';
+
+  @override
+  String get insightAmountMonthlyTotal => 'Together per month';
+
+  @override
+  String get insightAmountTotal => 'Total';
+
+  @override
+  String get insightAmountPrevious => 'Previous amount';
+
+  @override
+  String get insightAmountIncrease => 'Increase';
+
+  @override
   String insightMsgUnusualAmountTitle(String category) {
     return 'Unusually large $category expense';
   }
@@ -12801,6 +14061,541 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String insightMsgOverlappingTitle(int count, String category) {
+    return '$count $category subscriptions may overlap';
+  }
+
+  @override
+  String insightMsgOverlappingBody(
+    int count,
+    String category,
+    String monthlyTotal,
+    String cheapest,
+    String monthly,
+    String twelveMonths,
+  ) {
+    return 'You have $count renewing subscriptions in $category costing $monthlyTotal a month together. If they do the same job, cancelling even the cheapest ($cheapest) would save about $monthly a month, $twelveMonths over 12 months. Only you know whether they overlap; Montra does not cancel anything for you.';
+  }
+
+  @override
+  String insightMsgAboveMedianTitle(String category) {
+    return '$category spending rose above your usual month';
+  }
+
+  @override
+  String insightMsgAboveMedianBody(
+    String month,
+    String monthTotal,
+    String category,
+    String percent,
+    String usualMonth,
+    int months,
+    String monthly,
+    String twelveMonths,
+  ) {
+    return 'In $month you spent $monthTotal on $category, $percent% above your usual $usualMonth (median of the $months months before). Spending your usual amount would mean about $monthly less a month, $twelveMonths over 12 months. Based on past months only; one-off costs may explain it.';
+  }
+
+  @override
+  String insightMsgBillIncreaseTitle(String name) {
+    return '$name went up';
+  }
+
+  @override
+  String insightMsgBillIncreaseBody(
+    String name,
+    String amount,
+    String date,
+    String previousAmount,
+    String previousDate,
+    String percent,
+    String monthly,
+    String twelveMonths,
+  ) {
+    return '$name was $amount on $date, up from $previousAmount on $previousDate ($percent% more). If you can get the earlier amount again, for example by changing plan or provider, that is about $monthly a month, $twelveMonths over 12 months.';
+  }
+
+  @override
+  String insightMsgFeesPaidTitle(String total, String category, int months) {
+    return 'You paid $total in $category over $months months';
+  }
+
+  @override
+  String insightMsgFeesPaidBody(
+    int count,
+    String category,
+    String total,
+    int months,
+    String monthly,
+    String twelveMonths,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0 in $category came to $total over the last $months full months, about $monthly a month. If some can be avoided (for example late or ATM fees), you could save up to $twelveMonths over 12 months; some fees cannot be avoided.';
+  }
+
+  @override
+  String get insightSubtypeOverlapping => 'Subscriptions that may overlap';
+
+  @override
+  String get insightSubtypeAboveMedian => 'Category above your usual month';
+
+  @override
+  String get insightSubtypeBillIncrease => 'Recurring bill went up';
+
+  @override
+  String get insightSubtypeFeesPaid => 'Fees paid';
+
+  @override
+  String get insightRuleOverlapping =>
+      'At least 2 renewing subscriptions in the same category and currency.';
+
+  @override
+  String get insightRuleAboveMedian =>
+      'Last month at least 30% above the median of the 3 months before.';
+
+  @override
+  String get insightRuleBillIncrease =>
+      'Latest payment at least 5% above the previous one.';
+
+  @override
+  String get insightRuleFeesPaid =>
+      'Fees recorded in a fees category over the last 3 full months.';
+
+  @override
+  String get insightWhyRuleName => 'Rule';
+
+  @override
+  String get insightEvidenceTitle => 'Records this is based on';
+
+  @override
+  String get insightRefTransaction => 'Transaction';
+
+  @override
+  String get insightRefSubscription => 'Subscription';
+
+  @override
+  String get insightRefSubscriptionEvent => 'Subscription change';
+
+  @override
+  String get insightRefRecurringRule => 'Recurring payment';
+
+  @override
+  String get insightRefRecurringOccurrence => 'Recurring payment date';
+
+  @override
+  String get insightRefBudget => 'Budget';
+
+  @override
+  String get insightRefCategory => 'Category';
+
+  @override
+  String get insightRefMerchant => 'Merchant';
+
+  @override
+  String get insightRefAccount => 'Account';
+
+  @override
+  String get insightRefOther => 'Record';
+
+  @override
+  String insightRefNumbered(String type, int number) {
+    return '$type $number';
+  }
+
+  @override
+  String get insightRefOpen => 'Open';
+
+  @override
+  String get insightRefNoLink => 'Can\'t be opened here';
+
+  @override
+  String get insightSeasonTitle => 'Time of year';
+
+  @override
+  String insightSeasonPattern(String reference) {
+    return 'Normal for this time of year: you spent $reference around the same time in an earlier year.';
+  }
+
+  @override
+  String insightSeasonAbove(String reference, String tolerance) {
+    return 'Earlier years were also higher at this time ($reference), but this is more than $tolerance% above that.';
+  }
+
+  @override
+  String insightSeasonNone(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years',
+      one: 'year',
+    );
+    return 'Compared with the same time in the previous $_temp0: nothing similar.';
+  }
+
+  @override
+  String insightSeasonInsufficient(int required, int history) {
+    return 'Seasonal patterns are checked once you have $required months of history (you have $history).';
+  }
+
+  @override
+  String get insightSeasonUnknown => 'A time-of-year check was made.';
+
+  @override
+  String get insightSeasonCompared => 'This time';
+
+  @override
+  String get insightSeasonReference => 'Same time earlier';
+
+  @override
+  String get insightSeasonReferenceMonths => 'Months compared';
+
+  @override
+  String get insightSavingsTitle => 'Savings estimate';
+
+  @override
+  String get insightProjectionSaving => 'Estimated saving';
+
+  @override
+  String get insightProjectionSavingUpTo => 'Saving of up to';
+
+  @override
+  String get insightProjectionCost => 'What this costs (no saving claimed)';
+
+  @override
+  String get insightProjectionOther => 'Estimate';
+
+  @override
+  String insightHorizon(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightCalcTitle => 'How it\'s calculated';
+
+  @override
+  String get insightCalcInputs => 'Amounts used';
+
+  @override
+  String get insightCalcSteps => 'Steps';
+
+  @override
+  String get insightCalcRates => 'Ratios used';
+
+  @override
+  String get insightCalcResult => 'Result';
+
+  @override
+  String get insightCalcRounding =>
+      'Each step is rounded to the currency\'s smallest unit, with halves rounded away from zero.';
+
+  @override
+  String get insightAssumptionsTitle => 'Assumptions';
+
+  @override
+  String get insightTradeOffsTitle => 'Trade-offs';
+
+  @override
+  String get insightInputSubscriptionPrice => 'Subscription price';
+
+  @override
+  String get insightInputPeriodOverspend => 'Over the limit in a period';
+
+  @override
+  String get insightInputMonthTotal => 'Spent in the month';
+
+  @override
+  String get insightInputUsualMonthTotal => 'Spent in an earlier month';
+
+  @override
+  String get insightInputPayment => 'Latest payment';
+
+  @override
+  String get insightInputPreviousPayment => 'Previous payment';
+
+  @override
+  String insightInputSpentOfLimit(String spent, String limit) {
+    return 'spent $spent of $limit';
+  }
+
+  @override
+  String get insightStepMonthlyEquivalent => 'Monthly equivalent';
+
+  @override
+  String get insightStepTotal => 'Total';
+
+  @override
+  String get insightStepMonthlyTotal => 'Monthly total';
+
+  @override
+  String get insightStepSaving => 'Saving';
+
+  @override
+  String get insightStepTotalOverspend => 'Total over the limit';
+
+  @override
+  String get insightStepPerPeriodAverage => 'Average per period';
+
+  @override
+  String get insightStepUsualMonth => 'Usual month';
+
+  @override
+  String get insightStepIncrease => 'Increase';
+
+  @override
+  String get insightStepMonthlyAverage => 'Monthly average';
+
+  @override
+  String get insightOpSum => 'Add';
+
+  @override
+  String get insightOpSubtract => 'Subtract';
+
+  @override
+  String get insightOpMultiplyRatio => 'Multiply by a ratio';
+
+  @override
+  String get insightOpMedian => 'Middle value (median)';
+
+  @override
+  String get insightOpMinimum => 'Lowest value';
+
+  @override
+  String get insightOpOther => 'Calculate';
+
+  @override
+  String insightOpMedianOf(String values) {
+    return 'median of $values';
+  }
+
+  @override
+  String insightOpMinimumOf(String values) {
+    return 'lowest of $values';
+  }
+
+  @override
+  String get insightFreqDaily => 'daily';
+
+  @override
+  String get insightFreqWeekly => 'weekly';
+
+  @override
+  String get insightFreqBiweekly => 'every 2 weeks';
+
+  @override
+  String get insightFreqMonthly => 'monthly';
+
+  @override
+  String get insightFreqBimonthly => 'every 2 months';
+
+  @override
+  String get insightFreqQuarterly => 'quarterly';
+
+  @override
+  String get insightFreqSemiannual => 'every 6 months';
+
+  @override
+  String get insightFreqYearly => 'yearly';
+
+  @override
+  String get insightFreqCustom => 'custom';
+
+  @override
+  String insightEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'every $count days',
+      one: 'every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'every $count weeks',
+      one: 'every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'every $count months',
+      one: 'every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'every $count years',
+      one: 'every year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightAssumePastRecordsOnly => 'Based on your past records only.';
+
+  @override
+  String get insightAssumeNotGuaranteed =>
+      'This is an estimate, not a promise.';
+
+  @override
+  String insightAssumeSameCurrencyOnly(String currency) {
+    return 'Only amounts in $currency are included; other currencies are not converted.';
+  }
+
+  @override
+  String get insightAssumeMonthlyFromBilling =>
+      'Each price is turned into a monthly amount from how often it bills (for example, a yearly price ÷ 12).';
+
+  @override
+  String get insightAssumePricesAsRecorded =>
+      'Prices are the ones recorded in Montra.';
+
+  @override
+  String get insightAssumeNoPriceChanges =>
+      'Prices are assumed to stay the same.';
+
+  @override
+  String get insightAssumeTrialAtPostTrialPrice =>
+      'Free trials are counted at the price they renew at.';
+
+  @override
+  String insightAssumeFuturePeriodsLikeAverage(int periods) {
+    return 'Future periods are assumed to be like the average of the last $periods periods.';
+  }
+
+  @override
+  String insightAssumeMonthlyFromBudgetPeriod(String period) {
+    return 'The monthly amount is worked out from the budget period ($period).';
+  }
+
+  @override
+  String get insightAssumeSpendingKeptWithinLimit =>
+      'Assumes you keep spending within the limit.';
+
+  @override
+  String insightAssumeOverlapByCategoryOnly(String category) {
+    return 'The subscriptions are treated as overlapping only because they share the $category category.';
+  }
+
+  @override
+  String insightAssumeCancelCheapestOnly(String name) {
+    return 'Only cancelling the cheapest one ($name) is counted.';
+  }
+
+  @override
+  String insightAssumeUsualIsMedian(int months) {
+    return 'Your usual month is the median of the $months months before.';
+  }
+
+  @override
+  String get insightAssumeSpendingReturnsToUsual =>
+      'Assumes your spending goes back to your usual month.';
+
+  @override
+  String get insightAssumeEarlierAmountObtainable =>
+      'Assumes you can get the earlier amount again.';
+
+  @override
+  String get insightAssumeIncreaseContinues =>
+      'Assumes the higher amount continues.';
+
+  @override
+  String insightAssumeMonthlyFromFrequency(String frequency) {
+    return 'The monthly amount is worked out from how often it repeats ($frequency).';
+  }
+
+  @override
+  String insightAssumeFeesContinueAtAverage(int months) {
+    return 'Assumes fees continue at the average of the last $months months.';
+  }
+
+  @override
+  String get insightAssumeFeesAvoidableUnknown =>
+      'Montra can\'t tell which fees could be avoided.';
+
+  @override
+  String get insightTradeOffStopsFutureRenewalsOnly =>
+      'Cancelling stops future renewals only; money already paid isn\'t refunded.';
+
+  @override
+  String insightTradeOffLoseAccessNamed(String name) {
+    return 'You would lose access to $name.';
+  }
+
+  @override
+  String get insightTradeOffLoseAccess =>
+      'You would lose access to the service.';
+
+  @override
+  String get insightTradeOffCancellationFeesUnknown =>
+      'There may be cancellation fees Montra doesn\'t know about.';
+
+  @override
+  String get insightTradeOffSpendingLessDoingWithout =>
+      'Spending less may mean going without some things.';
+
+  @override
+  String get insightTradeOffRaisingLimitRemovesPrompt =>
+      'Raising the limit instead stops this prompt but doesn\'t save money.';
+
+  @override
+  String get insightTradeOffServicesMayDiffer =>
+      'The services may not do the same job.';
+
+  @override
+  String get insightTradeOffSharedPlanUnknown =>
+      'A plan may be shared with others; Montra can\'t tell.';
+
+  @override
+  String insightTradeOffOneOffCostsMonth(String month) {
+    return 'One-off costs in $month may explain the rise.';
+  }
+
+  @override
+  String get insightTradeOffOneOffCosts =>
+      'One-off costs may explain the rise.';
+
+  @override
+  String get insightTradeOffSwitchingProviderEffort =>
+      'Changing plan or provider takes time and effort.';
+
+  @override
+  String get insightTradeOffLowerPlanFewerFeatures =>
+      'A cheaper plan may have fewer features.';
+
+  @override
+  String get insightTradeOffSomeFeesUnavoidable =>
+      'Some fees can\'t be avoided.';
+
+  @override
+  String get insightTradeOffMayNeedBalanceOrPlanChange =>
+      'Avoiding fees may need a higher balance or a different plan.';
+
+  @override
   String get importErrorTooLarge =>
       'The file is too large to import. Split the statement into smaller periods.';
 
@@ -12844,6 +14639,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get importNotePdfRead =>
       'This statement was read automatically. Check every row before importing.';
+
+  @override
+  String get importReadPathAi => 'Read from the PDF by AI, as you allowed.';
+
+  @override
+  String get importReadPathText => 'Read from the PDF\'s text, without AI.';
+
+  @override
+  String get importNotePdfCreditSuffix =>
+      'Amounts marked Cr were treated as money in and all other amounts as money out.';
+
+  @override
+  String get importNotePdfBalanceSign =>
+      'Amounts carry no Dr/Cr marks, so money out was worked out from the running balance. Check rows the balance couldn\'t confirm.';
+
+  @override
+  String importNotePdfRowsJoined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wrapped lines were joined onto the rows above',
+      one: '1 wrapped line was joined onto the row above',
+    );
+    return '$_temp0; check long descriptions.';
+  }
+
+  @override
+  String get importNotePdfTableDetected =>
+      'The transaction table was recognised by its column headings.';
+
+  @override
+  String get importNotePdfTextLayer =>
+      'Read from the text in the PDF itself, without AI. Check every date and amount before importing.';
+
+  @override
+  String get importErrorPdfUnreadable =>
+      'This PDF couldn\'t be read reliably. Download CSV, XLSX or OFX from your bank instead.';
+
+  @override
+  String get importErrorPdfNeedsAi =>
+      'The PDF\'s text couldn\'t be read, and AI reading is off, so nothing left Montra. Download a text-based statement or CSV/XLSX from your bank.';
+
+  @override
+  String get importErrorPdfTooManyPages =>
+      'The PDF has too many pages. Download a shorter period (up to 60 pages are read).';
+
+  @override
+  String get importErrorPdfNoTable =>
+      'No transaction table was found in the PDF\'s text: its column headings weren\'t recognised. Download CSV or XLSX from your bank instead.';
+
+  @override
+  String get importErrorPdfEncrypted =>
+      'This PDF is password-protected. Montra doesn\'t take PDF passwords: save an unprotected copy, or download the statement without a password from net banking.';
+
+  @override
+  String get importErrorPdfNoText =>
+      'This PDF has no text (it\'s a scanned image), so its rows can\'t be read. Download a text-based statement from your bank\'s net banking, or CSV or XLSX.';
 
   @override
   String importReasonBadDateFormat(String format) {
@@ -13964,6 +15816,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String groupActivitySettlementVoided(String actor) {
     return '$actor cancelled a payment record.';
+  }
+
+  @override
+  String groupActivityKittyStarted(String actor, String name) {
+    return '$actor started the kitty “$name”.';
+  }
+
+  @override
+  String groupActivityKittyClosed(String name) {
+    return 'The kitty “$name” is closed.';
+  }
+
+  @override
+  String groupActivityKittyMoved(String actor, String name) {
+    return '$actor moved a position in the kitty “$name” into group balances.';
   }
 
   @override
@@ -15418,6 +17285,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get postPollAddOption => 'Add an option';
+
+  @override
+  String get postImagesHeading => 'Images';
+
+  @override
+  String postImagesHelp(int max, String size) {
+    return 'Add up to $max photos (JPG, PNG or WEBP, up to $size each). Photos are made smaller and their location is removed before they\'re sent.';
+  }
+
+  @override
+  String get postImagesAdd => 'Add images';
+
+  @override
+  String postImagesLimitReached(int max) {
+    return 'You\'ve added $max images, the most a post can have.';
+  }
+
+  @override
+  String postImagesSkipped(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos weren\'t added: a post can have up to $max images.',
+      one: '1 photo wasn\'t added: a post can have up to $max images.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String postImagesTooMany(int max) {
+    return 'Add up to $max images.';
+  }
+
+  @override
+  String get postImagesUploading =>
+      'Posting is available once the images finish uploading.';
+
+  @override
+  String get postImagesFixFailed =>
+      'Some images didn\'t upload. Try them again or remove them before posting.';
+
+  @override
+  String postImageNumber(int index, int count) {
+    return 'Image $index of $count';
+  }
+
+  @override
+  String postImageAltLabel(int number) {
+    return 'Description of image $number (alt text)';
+  }
+
+  @override
+  String get postImageAltHint =>
+      'What does the image show? For example: my grocery list for the week';
+
+  @override
+  String get postImageAltHelp => 'Screen readers read this out. Plain text.';
+
+  @override
+  String get postImageAltMissing =>
+      'No description yet. Adding one helps people who use screen readers.';
+
+  @override
+  String postImageMoveUp(int number) {
+    return 'Move image $number up';
+  }
+
+  @override
+  String postImageMoveDown(int number) {
+    return 'Move image $number down';
+  }
+
+  @override
+  String postImageRemove(int number) {
+    return 'Remove image $number';
+  }
+
+  @override
+  String postImageRetry(int number) {
+    return 'Upload image $number again';
+  }
+
+  @override
+  String get postImageUploaded => 'Uploaded';
+
+  @override
+  String get postImageOnPost => 'On the post';
+
+  @override
+  String get postImageOpen => 'open full screen';
+
+  @override
+  String get postImageReload => 'Load the image again';
+
+  @override
+  String postImageReloadNumber(int number) {
+    return 'Load image $number again';
+  }
+
+  @override
+  String get postImagePrevious => 'Previous image';
+
+  @override
+  String get postImageNext => 'Next image';
+
+  @override
+  String get postImageNoAlt => 'The author didn\'t describe this image.';
+
+  @override
+  String get postImagesHiddenNote =>
+      'Hidden by a moderator: only the author and moderators see these images';
+
+  @override
+  String get postImagesRemovedNote =>
+      'Removed by a moderator: only moderators see these images';
+
+  @override
+  String postImagesWithheld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count images are hidden by moderators.',
+      one: '1 image is hidden by moderators.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moderationReportImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count images on the reported post',
+      one: 'Image on the reported post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileLocationMetadata =>
+      'This photo still records where it was taken, so it can\'t be shared here. Choose another photo, or remove the location in your photos app and try again.';
+
+  @override
+  String get communityErrorDuplicateImage => 'Each image can be added once.';
+
+  @override
+  String get communityErrorMediaFileInvalid =>
+      'This image can\'t be used on a post. Remove it and add the photo again.';
+
+  @override
+  String get communityErrorMediaNotReady =>
+      'An image hasn\'t finished uploading. Wait a moment, or remove it and add it again.';
+
+  @override
+  String get communityErrorMediaInUse =>
+      'This image is already on another post. Add the photo again to use it here.';
+
+  @override
+  String get fileScanPending =>
+      'We\'re still checking this file for malware. Try again in a moment.';
+
+  @override
+  String get fileInfected =>
+      'This file was blocked because it contains malware. Remove it and upload a different one.';
+
+  @override
+  String get fileScanFailed =>
+      'We couldn\'t check this file for malware. Remove it and upload it again.';
+
+  @override
+  String get postImageChecking => 'Checking for malware…';
+
+  @override
+  String postImagesWithheldRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count images were removed by moderators.',
+      one: '1 image was removed by moderators.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get postPollAllowMultiple => 'People can choose more than one';
@@ -19064,7 +21113,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpGuideImportsFailedB5 =>
-      'PDF statements: PDFs can’t be read today. Download CSV, XLSX, OFX or QFX instead.';
+      'PDF statements: text-based PDFs from net banking are read as they are, without AI. Scanned or password-protected PDFs can’t be read; download CSV, XLSX, OFX or QFX instead.';
 
   @override
   String get helpGuideImportsRowsTitle => 'If some rows fail';
@@ -19325,7 +21374,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpGuideTroubleshootingNotificationsB3 =>
-      'Browser notifications need your browser’s permission, and the server must support them; if the option isn’t offered, they aren’t available yet. The phone app doesn’t receive push notifications yet: open the notification centre instead.';
+      'Browser and phone notifications need the device’s permission, and the server must support them; if the option isn’t offered, they aren’t available yet. In the phone app, turn them on under Settings → Notifications; when it says they aren’t set up in this build, open the notification centre instead.';
 
   @override
   String get helpGuideTroubleshootingNotificationsB4 =>
@@ -19379,4 +21428,22945 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$amount · $share · $_temp0';
   }
+
+  @override
+  String get contactsTitle => 'Find friends from your contacts';
+
+  @override
+  String get contactsIntro =>
+      'See which people in your address book are on Montra and have agreed to be found. Your contacts never leave this phone.';
+
+  @override
+  String get contactsHow => 'How it works';
+
+  @override
+  String get contactsHowHashed =>
+      'Each email address and phone number is turned into a fingerprint (a SHA-256 hash) on this phone. Only the fingerprints are sent, never names, addresses or numbers.';
+
+  @override
+  String get contactsHowStored =>
+      'Montra keeps only a keyed fingerprint of your own verified email and the phone number you entered, so people who have them can find you. The fingerprints you send are compared and discarded; the contact list is not uploaded or kept, and only how many you sent and how many matched is recorded.';
+
+  @override
+  String get contactsHowTwoSided =>
+      'Matching works both ways and only between people who turned this on: you find only people who agreed, and only they can find you.';
+
+  @override
+  String get contactsHowWithdraw =>
+      'Turn it off any time here or in Privacy & data. Your fingerprints are deleted at once and you stop matching in both directions.';
+
+  @override
+  String get contactsConsentLabel => 'Turn on contact discovery';
+
+  @override
+  String get contactsConsentOnBody =>
+      'Your verified email and your phone number are hashed so people who have them can find you, and you can search your contacts the same way. Nothing from your address book is uploaded or kept.';
+
+  @override
+  String get contactsConsentOffBody =>
+      'Off. You cannot be found by contacts, and you cannot search yours.';
+
+  @override
+  String get contactsTurnedOn =>
+      'Contact discovery is on. People who have your email or phone number and turned this on can now find you.';
+
+  @override
+  String get contactsTurnedOff =>
+      'Contact discovery is off. Your fingerprints were deleted.';
+
+  @override
+  String get contactsUnavailable =>
+      'Contact discovery is not available on this Montra server. Being found by username still works.';
+
+  @override
+  String get contactsPhoneTitle => 'Your phone number';
+
+  @override
+  String get contactsPhoneOptional =>
+      'Optional. Add it so people who have your number can find you. Montra does not verify it and shows it to nobody; only its fingerprint is used.';
+
+  @override
+  String get contactsPhoneLabel => 'Phone number';
+
+  @override
+  String get contactsPhoneHelp =>
+      'With the country code, such as +91 98765 43210. Without one, your account country is assumed.';
+
+  @override
+  String get contactsPhoneSave => 'Save number';
+
+  @override
+  String get contactsPhoneRemove => 'Remove number';
+
+  @override
+  String get contactsPhoneSaved => 'Phone number saved';
+
+  @override
+  String get contactsPhoneRemoved => 'Phone number removed';
+
+  @override
+  String get contactsPhoneInvalid =>
+      'Enter a phone number with its country code (+91 98765 43210), or a 10-digit Indian mobile number.';
+
+  @override
+  String contactsFindableBy(String kinds) {
+    return 'People can find you by: $kinds.';
+  }
+
+  @override
+  String get contactsFindableByNone =>
+      'Nobody can find you by contact right now.';
+
+  @override
+  String get contactsKindEmail => 'email';
+
+  @override
+  String get contactsKindPhone => 'phone number';
+
+  @override
+  String get contactsPermissionNote =>
+      'Tapping Find asks for read-only access to your contacts. Emails and numbers are read into memory, hashed here and compared; the list itself is never uploaded or kept.';
+
+  @override
+  String get contactsFind => 'Find friends from contacts';
+
+  @override
+  String get contactsNeedConsent =>
+      'Turn on contact discovery above to search your contacts.';
+
+  @override
+  String contactsRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You can run this $count more times today.',
+      one: 'You can run this 1 more time today.',
+      zero: 'No searches left today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsPermissionDenied => 'Contacts access was not allowed';
+
+  @override
+  String get contactsPermissionDeniedBody =>
+      'Montra cannot read your address book without it, so nothing was sent. You can still find people by their exact username, or allow access in the system settings and try again.';
+
+  @override
+  String get contactsOpenSettings => 'Open settings';
+
+  @override
+  String get contactsEmpty =>
+      'Your address book has no email addresses or phone numbers that could be read; nothing was sent.';
+
+  @override
+  String contactsCompared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Compared $count fingerprints.',
+      one: 'Compared 1 fingerprint.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries could not be read and were left out.',
+      one: '1 entry could not be read and was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsCapped(int max) {
+    return 'Only the first $max contacts were compared.';
+  }
+
+  @override
+  String get contactsMatchedByEmail => 'Matched by email';
+
+  @override
+  String get contactsMatchedByPhone => 'Matched by phone number';
+
+  @override
+  String get contactsNone =>
+      'None of your contacts is on Montra with contact discovery on.';
+
+  @override
+  String get contactsNoneBody =>
+      'People appear here only if they also turned on contact discovery. You can still find them by username, or share yours.';
+
+  @override
+  String get contactsError => 'Could not search your contacts';
+
+  @override
+  String get contactsRateLimited =>
+      'You have used today’s 5 searches. Try again tomorrow.';
+
+  @override
+  String get contactsConsentRequired =>
+      'Contact discovery is off for your account. Turn it on first.';
+
+  @override
+  String get contactsNotTold =>
+      'Nobody is told that they matched unless you send them a request.';
+
+  @override
+  String get passkeysTitle => 'Passkeys';
+
+  @override
+  String get passkeysSubtitle =>
+      'Sign in on the web with your face, fingerprint or device PIN';
+
+  @override
+  String get passkeysIntro =>
+      'Passkeys can\'t be phished and count as two-step verification. Add them from the Montra web portal on a device you trust; here you can rename or remove them.';
+
+  @override
+  String get passkeysEmpty => 'You haven\'t added any passkeys yet.';
+
+  @override
+  String get passkeySynced => 'Syncs across your devices';
+
+  @override
+  String get passkeyDeviceBound => 'This device only';
+
+  @override
+  String passkeyAdded(String when) {
+    return 'Added $when';
+  }
+
+  @override
+  String passkeyLastUsed(String when) {
+    return 'Last used $when';
+  }
+
+  @override
+  String get passkeyNeverUsed => 'Not used yet';
+
+  @override
+  String get passkeyRename => 'Rename';
+
+  @override
+  String get passkeyRemove => 'Remove';
+
+  @override
+  String get passkeyRenameTitle => 'Rename passkey';
+
+  @override
+  String get passkeyNameLabel => 'Name';
+
+  @override
+  String get passkeyNameHelp =>
+      'Something you\'ll recognise, like “Work laptop” or “Phone”.';
+
+  @override
+  String get passkeyNameRequired => 'Give the passkey a name.';
+
+  @override
+  String get passkeyRenamed => 'Passkey renamed.';
+
+  @override
+  String get passkeyRemoveConfirmTitle => 'Remove this passkey?';
+
+  @override
+  String passkeyRemoveConfirmBody(String name) {
+    return '“$name” will no longer sign you in. Remove it from your device\'s password manager as well.';
+  }
+
+  @override
+  String get passkeyRemoveConfirm => 'Remove passkey';
+
+  @override
+  String get passkeyRemoved => 'Passkey removed.';
+
+  @override
+  String get passkeyAlreadyRemoved => 'That passkey was already removed.';
+
+  @override
+  String get passkeyRemoveLast =>
+      'This passkey is the only way to sign in to this account. Set a password first.';
+
+  @override
+  String get linkedAccountsTitle => 'Connected accounts';
+
+  @override
+  String get linkedAccountsSubtitle =>
+      'Sign in to Montra with your Google account';
+
+  @override
+  String get linkedGoogle => 'Google';
+
+  @override
+  String get linkedConnected => 'Connected';
+
+  @override
+  String get linkedNotConnected => 'Not connected';
+
+  @override
+  String linkedConnectedAs(String email) {
+    return 'Connected as $email';
+  }
+
+  @override
+  String get linkedConnect => 'Connect Google';
+
+  @override
+  String get linkedDisconnect => 'Disconnect';
+
+  @override
+  String get linkedDisconnectConfirmTitle => 'Disconnect Google?';
+
+  @override
+  String get linkedDisconnectConfirmBody =>
+      'You\'ll no longer be able to sign in with Google. Your password and passkeys keep working.';
+
+  @override
+  String get linkedDisconnected => 'Google disconnected.';
+
+  @override
+  String get linkedLastMethod =>
+      'Google is the only way to sign in to this account. Set a password or add a passkey first.';
+
+  @override
+  String get linkedNoPassword =>
+      'Your account has no password yet. To set one, use “Forgot password” on the sign-in screen.';
+
+  @override
+  String get googleUnavailable => 'Google sign-in isn\'t available right now.';
+
+  @override
+  String get googleContinue => 'Continue with Google';
+
+  @override
+  String get googleAgreeFirst =>
+      'Agree to the terms and confirm your age to continue with Google.';
+
+  @override
+  String get googleBrowserFailed =>
+      'We couldn\'t open your browser. Try again.';
+
+  @override
+  String get googleWaitingTitle => 'Finish in your browser';
+
+  @override
+  String get googleWaitingBody =>
+      'Choose your Google account in the browser. If Montra doesn\'t open again by itself, paste the link from the page that asks you to finish in the app.';
+
+  @override
+  String get googlePasteLinkLabel => 'Link from the browser';
+
+  @override
+  String get googleLinkInvalid => 'That isn\'t a Montra Google sign-in link.';
+
+  @override
+  String get googleLinkStale =>
+      'That link belongs to another attempt. Start again.';
+
+  @override
+  String get googleCallbackTitle => 'Finishing sign-in';
+
+  @override
+  String get googleCallbackPending => 'Checking with Google…';
+
+  @override
+  String get googleLinkRequiredTitle => 'You already have a Montra account';
+
+  @override
+  String googleLinkRequiredBody(String email) {
+    return 'An account for $email already exists. Sign in with your password once, then connect Google from Profile → Security.';
+  }
+
+  @override
+  String get googleRegistrationRequiredTitle =>
+      'No account for this Google email yet';
+
+  @override
+  String get googleRegistrationRequiredBody =>
+      'Create your Montra account with Google from the sign-up screen.';
+
+  @override
+  String get googleLinkedNotice => 'Google is connected to your account.';
+
+  @override
+  String get googleExpired =>
+      'This Google sign-in attempt has expired or was already used. Start again.';
+
+  @override
+  String get googleRejected =>
+      'Google did not confirm this sign-in. Start again.';
+
+  @override
+  String get googleUnverified =>
+      'Verify the email address on your Google account, or sign in another way.';
+
+  @override
+  String get googleNoFlow =>
+      'This link doesn\'t belong to a sign-in started on this device. Start again from the sign-in screen.';
+
+  @override
+  String get googleFinishedElsewhere =>
+      'This sign-in was started in a browser. Finish it there.';
+
+  @override
+  String get goToSignUpButton => 'Go to sign up';
+
+  @override
+  String get cashCounterTotal => 'Total counted';
+
+  @override
+  String get cashCounterEmpty =>
+      'No denominations yet. Add the notes and coins you hold.';
+
+  @override
+  String get cashCounterNote => 'Note';
+
+  @override
+  String get cashCounterCoin => 'Coin';
+
+  @override
+  String cashCounterNoteName(String value) {
+    return '$value note';
+  }
+
+  @override
+  String cashCounterCoinName(String value) {
+    return '$value coin';
+  }
+
+  @override
+  String cashCounterLess(String name) {
+    return 'One fewer $name';
+  }
+
+  @override
+  String cashCounterMore(String name) {
+    return 'One more $name';
+  }
+
+  @override
+  String cashCounterQuantity(String name) {
+    return 'How many ${name}s';
+  }
+
+  @override
+  String get cashCounterSubtotal => 'Subtotal';
+
+  @override
+  String get cashCounterAddKind => 'Note or coin';
+
+  @override
+  String get cashCounterAddValue => 'Add a denomination';
+
+  @override
+  String get cashCounterAdd => 'Add';
+
+  @override
+  String get cashCounterAdded => 'Denomination added.';
+
+  @override
+  String get cashCounterAddInvalid =>
+      'Enter the value printed on the note or coin.';
+
+  @override
+  String get cashCounterAddDuplicate =>
+      'This denomination is already on the counter.';
+
+  @override
+  String cashDrawerTitle(String name) {
+    return 'Cash Drawer: $name';
+  }
+
+  @override
+  String get cashDrawerDescription =>
+      'Count your cash by notes and coins, fix any gap honestly, and split it into envelopes.';
+
+  @override
+  String cashDrawerBack(String name) {
+    return 'Back to $name';
+  }
+
+  @override
+  String cashDrawerBackToDrawer(String name) {
+    return 'Back to the drawer of $name';
+  }
+
+  @override
+  String get cashDrawerLoading => 'Loading the drawer…';
+
+  @override
+  String get cashDrawerError => 'We couldn’t load this drawer';
+
+  @override
+  String get cashDrawerNotFound => 'Account not found';
+
+  @override
+  String get cashDrawerNotFoundBody =>
+      'It may have been removed, or the link is wrong.';
+
+  @override
+  String get cashDrawerToAccounts => 'All accounts';
+
+  @override
+  String get cashDrawerNotCash => 'Cash Drawer is for cash accounts';
+
+  @override
+  String get cashDrawerNotCashBody =>
+      'Counting notes and coins works on accounts of type cash only.';
+
+  @override
+  String get cashDrawerToAccount => 'Back to the account';
+
+  @override
+  String get cashDrawerInactive => 'This account is archived or closed';
+
+  @override
+  String get cashDrawerInactiveBody =>
+      'Restore it to count cash or change envelopes.';
+
+  @override
+  String get cashDrawerCountCash => 'Count cash';
+
+  @override
+  String get cashDrawerAccountAction => 'Cash Drawer';
+
+  @override
+  String cashDrawerAccountLastCounted(String date) {
+    return 'Last counted $date';
+  }
+
+  @override
+  String get cashDrawerAccountNeverCounted => 'Not counted yet';
+
+  @override
+  String get cashDrawerSummaryTitle => 'Drawer';
+
+  @override
+  String get cashDrawerSummaryBalance => 'Tracked balance';
+
+  @override
+  String get cashDrawerSummaryLastCounted => 'Last counted';
+
+  @override
+  String get cashDrawerSummaryNever => 'Never';
+
+  @override
+  String get cashDrawerSummaryLastDifference => 'Last count’s difference';
+
+  @override
+  String get cashDrawerStatusMatched => 'Matched';
+
+  @override
+  String get cashDrawerStatusOpen => 'Difference open';
+
+  @override
+  String get cashDrawerStatusResolved => 'Resolved';
+
+  @override
+  String get cashDrawerStatusLeft => 'Left as it is';
+
+  @override
+  String cashDrawerCountTitle(String name) {
+    return 'Count $name';
+  }
+
+  @override
+  String cashDrawerCountTitleEnvelope(String name) {
+    return 'Count the $name envelope';
+  }
+
+  @override
+  String get cashDrawerCountDescription =>
+      'Tap + and − for each note and coin, or type how many. The total updates as you go.';
+
+  @override
+  String get cashDrawerCountWhat => 'What are you counting?';
+
+  @override
+  String get cashDrawerCountWholeDrawer => 'The whole drawer';
+
+  @override
+  String cashDrawerCountCounterLabel(String name) {
+    return 'Count $name';
+  }
+
+  @override
+  String get cashDrawerCountDone => 'Done';
+
+  @override
+  String get cashDrawerCountClear => 'Start again';
+
+  @override
+  String get cashDrawerCountDenominationsError =>
+      'We couldn’t load the notes and coins';
+
+  @override
+  String cashDrawerCountNoDefaults(String currency) {
+    return 'No standard notes and coins for $currency';
+  }
+
+  @override
+  String get cashDrawerCountNoDefaultsBody =>
+      'Add each note or coin you hold below; we remember them for next time.';
+
+  @override
+  String get cashDrawerCountHiddenTitle => 'Show or hide notes and coins';
+
+  @override
+  String get cashDrawerCountHiddenHelp =>
+      'Hidden ones stay saved; show them again any time.';
+
+  @override
+  String get cashDrawerCountCustom => 'added by you';
+
+  @override
+  String cashDrawerResultTitle(String name) {
+    return 'Count of $name';
+  }
+
+  @override
+  String get cashDrawerResultMatchedTitle => 'Counted, matches.';
+
+  @override
+  String get cashDrawerResultMatchedBody =>
+      'Your cash matches what Montra tracks. We saved the count.';
+
+  @override
+  String get cashDrawerResultDifferenceAnnounce =>
+      'Counted. There is a difference to resolve.';
+
+  @override
+  String cashDrawerResultLess(String amount) {
+    return '$amount less than Montra expects.';
+  }
+
+  @override
+  String get cashDrawerResultLessBody =>
+      'Add what you forgot to record, record the rest as unexplained, or leave it.';
+
+  @override
+  String cashDrawerResultMore(String amount) {
+    return '$amount more than Montra expects.';
+  }
+
+  @override
+  String get cashDrawerResultMoreBody =>
+      'Add forgotten income (a refund, money received or a forgotten ATM withdrawal), record the rest as unexplained, or leave it.';
+
+  @override
+  String get cashDrawerResultResolvedTitle => 'Resolved';
+
+  @override
+  String get cashDrawerResultResolvedBody =>
+      'The tracked balance now equals what you counted.';
+
+  @override
+  String get cashDrawerResultLeftTitle => 'Left as it is';
+
+  @override
+  String get cashDrawerResultLeftBody =>
+      'The count is saved with the open difference. Nothing else changed.';
+
+  @override
+  String get cashDrawerResultCounted => 'Counted';
+
+  @override
+  String get cashDrawerResultExpected => 'Montra expected';
+
+  @override
+  String cashDrawerResultExpectedEnvelope(String name) {
+    return 'The $name envelope held';
+  }
+
+  @override
+  String get cashDrawerResultDifference => 'Difference';
+
+  @override
+  String get cashDrawerResultToDrawer => 'Back to the drawer';
+
+  @override
+  String get cashDrawerResultCountAgain => 'Count again';
+
+  @override
+  String get cashDrawerResolveTitle => 'Resolve the difference';
+
+  @override
+  String get cashDrawerResolveDescription =>
+      'Items are dated the day of the count unless you pick another day before it.';
+
+  @override
+  String get cashDrawerResolveRemaining => 'Still unexplained';
+
+  @override
+  String get cashDrawerResolveExplained =>
+      'Your items explain the whole difference.';
+
+  @override
+  String get cashDrawerResolveForgottenExpenses => 'Forgotten expenses';
+
+  @override
+  String get cashDrawerResolveForgottenIncome => 'Forgotten income';
+
+  @override
+  String get cashDrawerResolveNoExpenses =>
+      'Add each expense you forgot: chai, a tip, an auto ride.';
+
+  @override
+  String get cashDrawerResolveNoIncome =>
+      'Add money you received but did not record.';
+
+  @override
+  String get cashDrawerResolveAddExpense => 'Add a forgotten expense';
+
+  @override
+  String get cashDrawerResolveAddIncome => 'Add forgotten income';
+
+  @override
+  String cashDrawerResolveItemLegend(int n) {
+    return 'Item $n';
+  }
+
+  @override
+  String get cashDrawerResolveAmount => 'Amount';
+
+  @override
+  String get cashDrawerResolveAmountInvalid =>
+      'Enter an amount greater than zero.';
+
+  @override
+  String get cashDrawerResolveCategory => 'Category';
+
+  @override
+  String get cashDrawerResolveNoCategory => 'No category';
+
+  @override
+  String get cashDrawerResolveNote => 'Note';
+
+  @override
+  String get cashDrawerResolveDate => 'Date';
+
+  @override
+  String cashDrawerResolveRemoveItem(int n) {
+    return 'Remove item $n';
+  }
+
+  @override
+  String get cashDrawerResolveSave => 'Save';
+
+  @override
+  String cashDrawerResolveUnexplained(String amount) {
+    return 'Save and record $amount as unexplained';
+  }
+
+  @override
+  String get cashDrawerResolveLeave => 'Leave it';
+
+  @override
+  String get cashDrawerResolveUnexplainedHelp =>
+      'Unexplained cash is recorded as a balance adjustment. It shows in analytics as its own line, never inside a category.';
+
+  @override
+  String get cashDrawerEnvelopesTitle => 'Envelopes';
+
+  @override
+  String get cashDrawerEnvelopesDescription =>
+      'Split this cash into envelopes. Together with Unassigned they always add up to the balance.';
+
+  @override
+  String get cashDrawerEnvelopesEmpty =>
+      'No envelopes yet. Add one for rent, groceries or school fees.';
+
+  @override
+  String get cashDrawerEnvelopesError => 'We couldn’t load the envelopes';
+
+  @override
+  String get cashDrawerEnvelopesUnassigned => 'Unassigned';
+
+  @override
+  String get cashDrawerEnvelopesSumNote => 'Envelopes and Unassigned add up to';
+
+  @override
+  String get cashDrawerEnvelopesTargetOf => 'Monthly target';
+
+  @override
+  String cashDrawerEnvelopesLinkedTo(String name) {
+    return 'Pays $name expenses';
+  }
+
+  @override
+  String get cashDrawerEnvelopesNegative =>
+      'Below zero: move money in from another envelope.';
+
+  @override
+  String get cashDrawerEnvelopesAdd => 'Add envelope';
+
+  @override
+  String get cashDrawerEnvelopesFill => 'Fill envelopes';
+
+  @override
+  String get cashDrawerEnvelopesMove => 'Move money';
+
+  @override
+  String cashDrawerEnvelopesCount(String name) {
+    return 'Count $name';
+  }
+
+  @override
+  String cashDrawerEnvelopesEdit(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String cashDrawerEnvelopesArchive(String name) {
+    return 'Archive $name';
+  }
+
+  @override
+  String cashDrawerEnvelopesArchiveTitle(String name) {
+    return 'Archive $name?';
+  }
+
+  @override
+  String get cashDrawerEnvelopesArchiveBody =>
+      'What it holds returns to Unassigned. Its history stays.';
+
+  @override
+  String get cashDrawerEnvelopesArchiveConfirm => 'Archive';
+
+  @override
+  String get cashDrawerEnvelopesArchived => 'Envelope archived.';
+
+  @override
+  String get cashDrawerEnvelopesAddTitle => 'Add an envelope';
+
+  @override
+  String get cashDrawerEnvelopesEditTitle => 'Edit envelope';
+
+  @override
+  String get cashDrawerEnvelopesFormHelp =>
+      'Envelopes organise your cash. They never change your balance or categories.';
+
+  @override
+  String get cashDrawerEnvelopesName => 'Name';
+
+  @override
+  String get cashDrawerEnvelopesNameRequired => 'Enter a name.';
+
+  @override
+  String get cashDrawerEnvelopesColor => 'Colour';
+
+  @override
+  String cashDrawerEnvelopesColorN(int n) {
+    return 'Colour $n';
+  }
+
+  @override
+  String get cashDrawerEnvelopesTarget => 'Monthly target';
+
+  @override
+  String get cashDrawerEnvelopesTargetInvalid =>
+      'Enter an amount greater than zero, or leave it empty.';
+
+  @override
+  String get cashDrawerEnvelopesCategory => 'Category';
+
+  @override
+  String get cashDrawerEnvelopesCategoryHelp =>
+      'Cash expenses in this category are paid from this envelope by default.';
+
+  @override
+  String get cashDrawerEnvelopesNoCategory => 'None';
+
+  @override
+  String get cashDrawerEnvelopesReset => 'Reset every month';
+
+  @override
+  String get cashDrawerEnvelopesLeftover => 'At the reset, the leftover';
+
+  @override
+  String get cashDrawerEnvelopesLeftoverKeep =>
+      'Stays, and the target is added on top';
+
+  @override
+  String get cashDrawerEnvelopesLeftoverReturn =>
+      'Returns to Unassigned, then the envelope is filled to its target';
+
+  @override
+  String get cashDrawerEnvelopesSave => 'Save envelope';
+
+  @override
+  String get cashDrawerEnvelopesSaved => 'Envelope saved.';
+
+  @override
+  String get cashDrawerSplitTitle => 'Fill envelopes';
+
+  @override
+  String get cashDrawerSplitDescription =>
+      'Set how much each envelope holds. What is left stays in Unassigned. These are moves, not transactions.';
+
+  @override
+  String get cashDrawerSplitBalance => 'Balance to split:';
+
+  @override
+  String get cashDrawerSplitUnassigned => 'Unassigned after this';
+
+  @override
+  String get cashDrawerSplitOverBudget =>
+      'The envelopes hold more than the balance. Lower one of them.';
+
+  @override
+  String get cashDrawerSplitAmountInvalid => 'Enter zero or a positive amount.';
+
+  @override
+  String get cashDrawerSplitSave => 'Save split';
+
+  @override
+  String get cashDrawerSplitSaved => 'Envelopes filled.';
+
+  @override
+  String get cashDrawerMoveTitle => 'Move money between envelopes';
+
+  @override
+  String get cashDrawerMoveDescription =>
+      'Not a transaction: the balance does not change.';
+
+  @override
+  String get cashDrawerMoveFrom => 'From';
+
+  @override
+  String get cashDrawerMoveTo => 'To';
+
+  @override
+  String get cashDrawerMoveAmount => 'Amount';
+
+  @override
+  String get cashDrawerMoveAmountInvalid =>
+      'Enter an amount greater than zero.';
+
+  @override
+  String get cashDrawerMoveSame => 'Choose two different envelopes.';
+
+  @override
+  String get cashDrawerMoveSave => 'Move';
+
+  @override
+  String get cashDrawerMoveSaved => 'Money moved.';
+
+  @override
+  String get cashDrawerExpenseOpen => 'Add cash expense';
+
+  @override
+  String get cashDrawerExpenseTitle => 'Add a cash expense';
+
+  @override
+  String get cashDrawerExpenseDescription =>
+      'Choose the envelope it is paid from.';
+
+  @override
+  String get cashDrawerExpenseAmount => 'Amount';
+
+  @override
+  String get cashDrawerExpenseAmountInvalid =>
+      'Enter an amount greater than zero.';
+
+  @override
+  String get cashDrawerExpenseCategory => 'Category';
+
+  @override
+  String get cashDrawerExpenseEnvelope => 'Paid from';
+
+  @override
+  String cashDrawerExpenseDefaultLinked(String name) {
+    return 'Default: $name';
+  }
+
+  @override
+  String get cashDrawerExpenseDefaultUnassigned => 'Default: Unassigned';
+
+  @override
+  String get cashDrawerExpenseNote => 'Note';
+
+  @override
+  String get cashDrawerExpenseDate => 'Date';
+
+  @override
+  String get cashDrawerExpenseSave => 'Save expense';
+
+  @override
+  String cashDrawerExpenseSaved(String name, String balance) {
+    return 'Saved. $name now holds $balance.';
+  }
+
+  @override
+  String get cashDrawerExpenseWarningTitle =>
+      'This envelope would go below zero';
+
+  @override
+  String cashDrawerExpenseWarningBody(String available, String shortfall) {
+    return 'It holds $available; $shortfall is missing.';
+  }
+
+  @override
+  String get cashDrawerExpenseCoverFrom => 'Take the missing amount from';
+
+  @override
+  String get cashDrawerExpenseCover => 'Take it and save';
+
+  @override
+  String get cashDrawerExpenseAllowNegative => 'Save anyway (below zero)';
+
+  @override
+  String get cashDrawerTransactionsTitle => 'Recent cash transactions';
+
+  @override
+  String get cashDrawerTransactionsDescription =>
+      'Change the envelope a transaction is paid from.';
+
+  @override
+  String get cashDrawerTransactionsEmpty => 'No cash transactions yet.';
+
+  @override
+  String get cashDrawerTransactionsError => 'We couldn’t load the transactions';
+
+  @override
+  String cashDrawerTransactionsEnvelopeFor(String name) {
+    return 'Envelope for $name';
+  }
+
+  @override
+  String get cashDrawerTransactionsMoved => 'Envelope changed.';
+
+  @override
+  String get cashDrawerTransactionsTypeExpense => 'Expense';
+
+  @override
+  String get cashDrawerTransactionsTypeIncome => 'Income';
+
+  @override
+  String get cashDrawerTransactionsTypeOther => 'Transaction';
+
+  @override
+  String get cashDrawerHistoryTitle => 'Count history';
+
+  @override
+  String get cashDrawerHistoryEmpty => 'No counts yet.';
+
+  @override
+  String get cashDrawerHistoryError => 'We couldn’t load the count history';
+
+  @override
+  String get cashDrawerHistoryCounted => 'Counted';
+
+  @override
+  String get cashDrawerHistoryDifference => 'difference';
+
+  @override
+  String get cashDrawerHistoryChangedSince =>
+      'Balance changed since this count (back-dated entries).';
+
+  @override
+  String get cashDrawerHistoryMore => 'Show older counts';
+
+  @override
+  String get cashDrawerLeakTitle => 'Cash leak';
+
+  @override
+  String get cashDrawerLeakDescription =>
+      'Unexplained cash per month, from your counts.';
+
+  @override
+  String get cashDrawerLeakError => 'We couldn’t load the cash leak';
+
+  @override
+  String get cashDrawerLeakEmpty => 'No figures yet.';
+
+  @override
+  String get cashDrawerLeakNone =>
+      'No unexplained cash in the last six months.';
+
+  @override
+  String cashDrawerLeakSummary(String amount, String share) {
+    return '$amount unexplained in the last six months: $share of cash spending.';
+  }
+
+  @override
+  String get cashDrawerLeakMonth => 'Month';
+
+  @override
+  String get cashDrawerLeakUnexplained => 'Unexplained';
+
+  @override
+  String get cashDrawerLeakSpending => 'Cash spending';
+
+  @override
+  String get cashDrawerLeakShare => 'Share unexplained';
+
+  @override
+  String get cashDrawerAtmWithdrawAction => 'Withdrew from ATM';
+
+  @override
+  String get cashDrawerAtmDepositAction => 'Deposited cash';
+
+  @override
+  String get cashDrawerAtmWithdrawTitle => 'Withdrew from an ATM';
+
+  @override
+  String get cashDrawerAtmWithdrawBody =>
+      'Recorded as a transfer from your bank into this cash. Only the ATM fee counts as spending.';
+
+  @override
+  String get cashDrawerAtmDepositTitle => 'Deposited cash';
+
+  @override
+  String get cashDrawerAtmDepositBody =>
+      'Recorded as a transfer from this cash into your bank. Not spending.';
+
+  @override
+  String get cashDrawerAtmFrom => 'From account';
+
+  @override
+  String get cashDrawerAtmTo => 'Into account';
+
+  @override
+  String get cashDrawerAtmChooseBank => 'Choose an account';
+
+  @override
+  String get cashDrawerAtmBankRequired => 'Choose an account.';
+
+  @override
+  String cashDrawerAtmNoBanks(String currency) {
+    return 'You have no other active $currency account.';
+  }
+
+  @override
+  String get cashDrawerAtmAmount => 'Amount';
+
+  @override
+  String get cashDrawerAtmAmountInvalid => 'Enter an amount greater than zero.';
+
+  @override
+  String get cashDrawerAtmFee => 'ATM fee';
+
+  @override
+  String get cashDrawerAtmFeeHelp =>
+      'Charged to the bank account and counted as spending.';
+
+  @override
+  String get cashDrawerAtmDate => 'Date';
+
+  @override
+  String get cashDrawerAtmNote => 'Note';
+
+  @override
+  String get cashDrawerAtmSaveWithdraw => 'Save withdrawal';
+
+  @override
+  String get cashDrawerAtmSaveDeposit => 'Save deposit';
+
+  @override
+  String get cashDrawerAtmWithdrawn => 'Withdrawal saved.';
+
+  @override
+  String get cashDrawerAtmDeposited => 'Deposit saved.';
+
+  @override
+  String get cashDrawerReminderTitle => 'Count reminder';
+
+  @override
+  String get cashDrawerReminderDescription =>
+      'We’ll remind you to count. The reminder never shows amounts.';
+
+  @override
+  String get cashDrawerReminderFrequency => 'Remind me';
+
+  @override
+  String get cashDrawerReminderOff => 'Never';
+
+  @override
+  String get cashDrawerReminderWeekly => 'Every week';
+
+  @override
+  String get cashDrawerReminderBiweekly => 'Every two weeks';
+
+  @override
+  String get cashDrawerReminderMonthly => 'Every month';
+
+  @override
+  String cashDrawerReminderNext(String date) {
+    return 'Next reminder $date';
+  }
+
+  @override
+  String get cashDrawerReminderSaved => 'Reminder saved.';
+
+  @override
+  String get cashDrawerErrorsNotCashAccount =>
+      'Cash Drawer works on cash accounts only.';
+
+  @override
+  String get cashDrawerErrorsCountNotOpen =>
+      'This count has no open difference any more. We’ve refreshed it.';
+
+  @override
+  String get cashDrawerErrorsEnvelopeArchived => 'This envelope is archived.';
+
+  @override
+  String get cashDrawerErrorsEnvelopeLimit =>
+      'A drawer can hold at most 30 envelopes.';
+
+  @override
+  String get cashDrawerErrorsAtmCurrencyMismatch =>
+      'The bank account and the cash must use the same currency.';
+
+  @override
+  String get cashDrawerErrorsAccountInactive =>
+      'This account is archived or closed.';
+
+  @override
+  String get cashDrawerErrorsTransactionNotActive =>
+      'Only posted or pending transactions are paid from an envelope.';
+
+  @override
+  String cashDrawerErrorsEnvelopeSumMismatch(String total, String balance) {
+    return 'The envelopes and Unassigned add up to $total, not the balance of $balance.';
+  }
+
+  @override
+  String cashDrawerErrorsEnvelopeInsufficient(String available) {
+    return 'That envelope holds only $available.';
+  }
+
+  @override
+  String cashDrawerErrorsEnvelopeWouldGoNegative(
+    String available,
+    String shortfall,
+  ) {
+    return 'The envelope holds $available; $shortfall is missing.';
+  }
+
+  @override
+  String get cashDrawerErrorsEnvelopeBalanceChanged =>
+      'The balance changed while you were splitting. We’ve reloaded it: try again.';
+
+  @override
+  String get cashDrawerErrorsEnvelopeNameTaken =>
+      'You already have an envelope with this name.';
+
+  @override
+  String get cashDrawerErrorsEnvelopeCategoryTaken =>
+      'Another envelope already pays this category.';
+
+  @override
+  String get cashDrawerErrorsChanged =>
+      'This changed elsewhere. We’ve reloaded it: try again.';
+
+  @override
+  String get cashDrawerErrorsNotFound =>
+      'It was not found. It may have been removed.';
+
+  @override
+  String get widgetCashDrawer => 'Cash Drawer';
+
+  @override
+  String get widgetCashDrawerHelp =>
+      'Your cash accounts: when you last counted them and their envelopes.';
+
+  @override
+  String get dashboardCashDrawerScope => 'Cash accounts, as of now';
+
+  @override
+  String get dashboardCashDrawerLoading => 'Loading your cash drawers…';
+
+  @override
+  String get dashboardCashDrawerError => 'We couldn’t load your cash drawers';
+
+  @override
+  String get dashboardCashDrawerEmpty => 'No cash account yet';
+
+  @override
+  String get dashboardCashDrawerEmptyBody =>
+      'Add a cash account to count your cash and split it into envelopes.';
+
+  @override
+  String get dashboardCashDrawerAdd => 'Add an account';
+
+  @override
+  String dashboardCashDrawerLastCounted(String date) {
+    return 'Last counted $date';
+  }
+
+  @override
+  String get dashboardCashDrawerNeverCounted => 'Not counted yet';
+
+  @override
+  String dashboardCashDrawerCount(String name) {
+    return 'Count $name';
+  }
+
+  @override
+  String dashboardCashDrawerEnvelopes(String name) {
+    return 'Envelopes of $name';
+  }
+
+  @override
+  String get dashboardCashDrawerUnassigned => 'Unassigned';
+
+  @override
+  String dashboardCashDrawerAllEnvelopes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See all $count envelopes',
+      one: 'See the envelope',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cashCounterTotalAnnounce(String amount) {
+    return '$amount counted';
+  }
+
+  @override
+  String cashCounterRow(String name, String quantity, String subtotal) {
+    return '$name: $quantity, subtotal $subtotal';
+  }
+
+  @override
+  String cashDrawerEnvelopesActions(String name) {
+    return 'More for $name';
+  }
+
+  @override
+  String cashDrawerEnvelopesSumLabel(String amount) {
+    return 'Envelopes and Unassigned add up to $amount';
+  }
+
+  @override
+  String cashDrawerEnvelopesBalanceOf(String name, String amount) {
+    return '$name holds $amount';
+  }
+
+  @override
+  String cashDrawerSplitUnassignedValue(String amount) {
+    return 'Unassigned after this: $amount';
+  }
+
+  @override
+  String cashDrawerSplitBalanceValue(String amount) {
+    return 'Balance to split: $amount';
+  }
+
+  @override
+  String cashDrawerResolveRemainingValue(String amount) {
+    return 'Still unexplained: $amount';
+  }
+
+  @override
+  String get cashDrawerResolveCategoryNone => 'No category';
+
+  @override
+  String get cashDrawerLeakLegend => 'Bars: unexplained cash per month';
+
+  @override
+  String cashDrawerLeakRow(
+    String month,
+    String unexplained,
+    String spending,
+    String share,
+  ) {
+    return '$month: $unexplained unexplained of $spending cash spending ($share)';
+  }
+
+  @override
+  String get cashDrawerLeakNoShare => '—';
+
+  @override
+  String cashDrawerHistoryChangedBy(String amount) {
+    return 'Changed by $amount';
+  }
+
+  @override
+  String get cashDrawerAtmBankLabel => 'Account';
+
+  @override
+  String get cashDrawerCountAddedSaveFailed =>
+      'We couldn’t save this denomination for next time. It stays on the counter for this count.';
+
+  @override
+  String cashDrawerTransactionsEnvelopeValue(String name) {
+    return 'Paid from $name';
+  }
+
+  @override
+  String get cashDrawerExpenseCoverUnassigned => 'Unassigned';
+
+  @override
+  String get analyticsUnexplainedCashLabel => 'Unexplained cash';
+
+  @override
+  String get analyticsUnexplainedCashMissing =>
+      'Cash missing at a count that nothing explains. It isn’t spending and isn’t in any category.';
+
+  @override
+  String get analyticsUnexplainedCashExtra =>
+      'Extra cash found at a count that nothing explains. It isn’t income or spending and isn’t in any category.';
+
+  @override
+  String get cashDrawerCountDetailTitle => 'Cash count';
+
+  @override
+  String get cashDrawerCountDetailLoading => 'Loading the count…';
+
+  @override
+  String get cashDrawerCountDetailNotFound => 'Count not found';
+
+  @override
+  String get cashDrawerCountDetailNotFoundBody =>
+      'This count doesn’t exist, or it isn’t a count of this cash account.';
+
+  @override
+  String get cashDrawerCountDetailWhen => 'Counted on';
+
+  @override
+  String get cashDrawerEnvelopeLabel => 'Envelope';
+
+  @override
+  String get cashDrawerCountDetailStatus => 'Status';
+
+  @override
+  String get cashDrawerCountDetailResolution => 'What was done';
+
+  @override
+  String get cashDrawerCountDetailNote => 'Note';
+
+  @override
+  String get cashDrawerCountDetailOpenDifference => 'Difference left open';
+
+  @override
+  String get cashDrawerCountDetailLines => 'Notes and coins';
+
+  @override
+  String get cashDrawerCountDetailNoLines =>
+      'Nothing was counted: the drawer was empty.';
+
+  @override
+  String cashDrawerCountDetailLine(String name, int quantity) {
+    return '$name × $quantity';
+  }
+
+  @override
+  String get cashDrawerCountDetailTransactions => 'Recorded for this count';
+
+  @override
+  String get cashDrawerCountDetailNoTransactions =>
+      'Nothing was recorded for this count.';
+
+  @override
+  String get cashDrawerResolutionForgotten => 'Forgotten items recorded';
+
+  @override
+  String get cashDrawerResolutionUnexplained =>
+      'The difference was recorded as unexplained';
+
+  @override
+  String get cashDrawerResolutionBoth =>
+      'Forgotten items, and the rest as unexplained';
+
+  @override
+  String get cashDrawerResolutionLeft => 'The difference was left open';
+
+  @override
+  String get cashDrawerCountTxForgottenExpense => 'Forgotten expense';
+
+  @override
+  String get cashDrawerCountTxForgottenIncome => 'Forgotten income';
+
+  @override
+  String get cashDrawerCountTxAtm =>
+      'ATM withdrawal (transfer from a bank account)';
+
+  @override
+  String get cashDrawerCountTxUnexplained => 'Unexplained cash';
+
+  @override
+  String get cashDrawerCountTxVoided => 'Voided';
+
+  @override
+  String get cashDrawerHistoryOpenHint => 'open this count';
+
+  @override
+  String get cashDrawerResolveItemType => 'What was it?';
+
+  @override
+  String get cashDrawerResolveTypeIncome => 'Income';
+
+  @override
+  String get cashDrawerResolveTypeAtm => 'ATM withdrawal';
+
+  @override
+  String get cashDrawerResolveAtmHelp =>
+      'Cash you took out of a bank account. It’s recorded as a transfer from that account, not as income. The fee is charged to the bank account.';
+
+  @override
+  String get cashDrawerResolveFeeInvalid => 'Enter a fee of zero or more.';
+
+  @override
+  String get cashDrawerResolveReloaded =>
+      'This count changed elsewhere. We’ve loaded the latest version and kept your items: check them and save again.';
+
+  @override
+  String get cashDrawerTxEnvelopeHelp =>
+      'The cash comes out of this envelope. It follows the category’s envelope until you pick one.';
+
+  @override
+  String cashDrawerEnvelopeHolds(String amount) {
+    return 'Holds $amount';
+  }
+
+  @override
+  String get cashDrawerTxEnvelopeLoading => 'Loading the envelopes…';
+
+  @override
+  String get cashDrawerTxEnvelopeError =>
+      'We couldn’t load this cash account’s envelopes';
+
+  @override
+  String get cashDrawerTxEnvelopeErrorBody =>
+      'The expense will be paid from the envelope linked to its category, else from Unassigned.';
+
+  @override
+  String cashDrawerTransactionsWarningIntro(String name) {
+    return 'Moving this expense into $name would take it below zero.';
+  }
+
+  @override
+  String get cashDrawerEnvelopesReloaded =>
+      'This envelope changed elsewhere. We’ve loaded its latest details: check them and save again.';
+
+  @override
+  String get cashDrawerEnvelopesGone =>
+      'This envelope was archived or removed elsewhere, so it can’t be edited.';
+
+  @override
+  String get cashDrawerEnvelopesArchiveReloaded =>
+      'This envelope changed elsewhere. We’ve reloaded the drawer: check it and archive again.';
+
+  @override
+  String get cashDrawerAtmFillPrompt =>
+      'Withdrawal saved. Put the new cash into envelopes?';
+
+  @override
+  String get cashDrawerCountHiddenSaveFailed =>
+      'We couldn’t save which notes and coins to show. Try again.';
+
+  @override
+  String get widgetThinkTwice => 'Think Twice';
+
+  @override
+  String get widgetThinkTwiceHelp =>
+      'Items ready to decide and money kept this month.';
+
+  @override
+  String get homePlanThinkTwice => 'Think Twice';
+
+  @override
+  String get calendarKindThinkTwice => 'Think Twice decision';
+
+  @override
+  String get calendarStatusDecision => 'Decision due';
+
+  @override
+  String get searchSectionWishlist => 'Think Twice';
+
+  @override
+  String get notifCategoryThinkTwice => 'Think Twice';
+
+  @override
+  String get limitsOpenWishlistLabel =>
+      'Think Twice items waiting or ready to decide';
+
+  @override
+  String get limitsOpenIousLabel => 'Open loans (Lend & Borrow)';
+
+  @override
+  String get limitsOpenItemLoansLabel => 'Open things lent or borrowed';
+
+  @override
+  String get limitsGiftsLabel => 'Gifts in a gift register';
+
+  @override
+  String get limitsGiftFamiliesLabel => 'Family cards in a gift register';
+
+  @override
+  String get ttTitle => 'Think Twice';
+
+  @override
+  String get ttIntro =>
+      'Park something you want to buy, wait, then decide with your budget and bills in view.';
+
+  @override
+  String get ttTabWaiting => 'Waiting';
+
+  @override
+  String get ttTabDecide => 'Decide';
+
+  @override
+  String get ttTabBought => 'Bought';
+
+  @override
+  String get ttTabSkipped => 'Skipped';
+
+  @override
+  String get ttAdd => 'Add item';
+
+  @override
+  String get ttAddFirst => 'Add your first item';
+
+  @override
+  String get ttAddTitle => 'Add to Think Twice';
+
+  @override
+  String get ttEditTitle => 'Edit item';
+
+  @override
+  String get ttItemTitle => 'Think Twice item';
+
+  @override
+  String get ttStatsTitle => 'Think Twice stats';
+
+  @override
+  String get ttSettingsTitle => 'Cooling-off rules';
+
+  @override
+  String get ttDecisionTitle => 'Decide';
+
+  @override
+  String get ttDecisionLoading => 'Loading your budget and bills…';
+
+  @override
+  String get ttLoadingItems => 'Loading your Think Twice list…';
+
+  @override
+  String get ttEmptyWaitingTitle => 'Nothing waiting';
+
+  @override
+  String get ttEmptyWaitingBody =>
+      'Add something you want to buy. Montra asks you to wait before you decide.';
+
+  @override
+  String get ttEmptyDecideTitle => 'Nothing to decide yet';
+
+  @override
+  String get ttEmptyDecideBody => 'Items appear here when their wait ends.';
+
+  @override
+  String get ttEmptyBoughtTitle => 'Nothing bought from your list';
+
+  @override
+  String get ttEmptyBoughtBody =>
+      'Items you decide to buy appear here, with a check on whether they were worth it.';
+
+  @override
+  String get ttEmptySkippedTitle => 'Nothing skipped yet';
+
+  @override
+  String get ttEmptySkippedBody =>
+      'Items you decide not to buy appear here and count as Kept.';
+
+  @override
+  String get ttStatusWaiting => 'Waiting';
+
+  @override
+  String get ttStatusReady => 'Ready to decide';
+
+  @override
+  String get ttStatusBought => 'Bought';
+
+  @override
+  String get ttStatusSkipped => 'Skipped';
+
+  @override
+  String get ttStatusReviewed => 'Reviewed';
+
+  @override
+  String get ttStatusRemoved => 'Removed';
+
+  @override
+  String get ttStatusUnknown => 'Unknown';
+
+  @override
+  String get ttImpulse => 'Bought before the wait ended';
+
+  @override
+  String get ttReadyNow => 'Ready to decide';
+
+  @override
+  String ttDecideIn(String time) {
+    return 'Decide in $time';
+  }
+
+  @override
+  String ttDurationDaysHours(int days, int hours) {
+    return '$days d $hours h';
+  }
+
+  @override
+  String ttDurationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String ttDurationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String ttWaitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWaitHoursAdj(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-hour',
+      one: '1-hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWaitDaysAdj(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day',
+      one: '1-day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWaitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttPriceNow => 'Price now';
+
+  @override
+  String ttPriceDown(String amount) {
+    return '↓ $amount since you added it';
+  }
+
+  @override
+  String ttPriceUp(String amount) {
+    return '↑ $amount since you added it';
+  }
+
+  @override
+  String ttPriceDownSemantics(String amount) {
+    return 'Price down by $amount since you added it';
+  }
+
+  @override
+  String ttPriceUpSemantics(String amount) {
+    return 'Price up by $amount since you added it';
+  }
+
+  @override
+  String get ttPriceSame => 'Same price as when you added it';
+
+  @override
+  String ttKeptAmount(String amount) {
+    return 'Kept $amount';
+  }
+
+  @override
+  String ttBoughtOn(String date) {
+    return 'Bought $date';
+  }
+
+  @override
+  String ttReviewed(String answer) {
+    return 'You said: $answer';
+  }
+
+  @override
+  String ttDecideOn(String date) {
+    return 'You\'ll decide on $date';
+  }
+
+  @override
+  String get ttNameLabel => 'What do you want to buy?';
+
+  @override
+  String get ttNameLabelShort => 'Item';
+
+  @override
+  String get ttPriceLabel => 'Price';
+
+  @override
+  String get ttPriceEditHelp => 'A new price is added to the price history.';
+
+  @override
+  String get ttCurrencyFixed => 'The currency can\'t be changed after adding.';
+
+  @override
+  String get ttCategoryLabel => 'Category';
+
+  @override
+  String get ttCategoryEditHelp =>
+      'Changing the category doesn\'t change the wait.';
+
+  @override
+  String get ttLinkLabel => 'Link';
+
+  @override
+  String get ttLinkHelp =>
+      'https only. Montra never opens or fetches this page.';
+
+  @override
+  String get ttLinkInvalid => 'Enter an https link (https://…).';
+
+  @override
+  String get ttLinkOpen => 'Open in browser';
+
+  @override
+  String get ttLinkOpenFailed => 'We couldn\'t open your browser.';
+
+  @override
+  String get ttLinkCopy => 'Copy link';
+
+  @override
+  String get ttLinkCopied => 'Link copied.';
+
+  @override
+  String get ttSharedLinkNotice =>
+      'Link from the app you shared from. Montra doesn\'t open it.';
+
+  @override
+  String get ttShareNoLink => 'There was no https link in what you shared.';
+
+  @override
+  String get ttMerchantLabel => 'Shop or brand';
+
+  @override
+  String get ttMerchantHelp => 'Helps find the purchase later.';
+
+  @override
+  String get ttReasonLabel => 'Why I want it';
+
+  @override
+  String get ttPhotoLabel => 'Photo';
+
+  @override
+  String get ttPhotoAdd => 'Add photo';
+
+  @override
+  String get ttPhotoRemove => 'Remove photo';
+
+  @override
+  String get ttPhotoRetry => 'Load photo again';
+
+  @override
+  String get ttPhotoLoading => 'Loading photo';
+
+  @override
+  String get ttPhotoUploading => 'Adding photo…';
+
+  @override
+  String get ttPhotoHelp =>
+      'Location and other details are removed from the photo before it\'s sent.';
+
+  @override
+  String get ttWaitSection => 'Cooling-off wait';
+
+  @override
+  String get ttWaitEnterPrice => 'Enter the price to see your wait.';
+
+  @override
+  String get ttWaitPreviewLoading => 'Working out your wait…';
+
+  @override
+  String get ttWaitPreviewFailed =>
+      'We couldn\'t work out the wait. You can still choose one.';
+
+  @override
+  String ttWaitRule(String wait) {
+    return 'Your rules give a wait of $wait.';
+  }
+
+  @override
+  String ttWaitTier(String amount, String wait) {
+    return 'Prices from $amount wait $wait.';
+  }
+
+  @override
+  String ttWaitCategoryRaised(String wait) {
+    return 'Raised to this category\'s minimum of $wait.';
+  }
+
+  @override
+  String ttWaitNoRate(String currency) {
+    return 'There\'s no exchange rate into $currency for this currency yet, so choose how long to wait.';
+  }
+
+  @override
+  String ttWaitRate(
+    String compared,
+    String base,
+    String rate,
+    String quote,
+    String source,
+    String date,
+  ) {
+    return 'Compared as $compared at 1 $base = $rate $quote ($source, $date).';
+  }
+
+  @override
+  String get ttRateSourceManual => 'your own rate';
+
+  @override
+  String get ttRateSourceEcb => 'European Central Bank';
+
+  @override
+  String get ttRateSourceProvider => 'rate provider';
+
+  @override
+  String get ttRateSourceOther => 'other source';
+
+  @override
+  String ttWaitUseRule(String wait) {
+    return 'Use my rule ($wait)';
+  }
+
+  @override
+  String get ttWaitCustom => 'Choose a wait';
+
+  @override
+  String get ttWaitCustomHelp =>
+      'Waiting less than your rule needs a confirmation.';
+
+  @override
+  String get ttWaitQuickChoices => 'Quick choices';
+
+  @override
+  String get ttWaitAmountLabel => 'How long';
+
+  @override
+  String get ttWaitUnitHours => 'Hours';
+
+  @override
+  String get ttWaitUnitDays => 'Days';
+
+  @override
+  String get ttWaitInvalid => 'Choose a wait between 1 hour and 1 year.';
+
+  @override
+  String get ttWaitApply => 'Set wait';
+
+  @override
+  String get ttShorterWaitTitle => 'Wait less than your rule?';
+
+  @override
+  String ttShorterWaitBody(String chosen, String rule) {
+    return 'You chose $chosen, but your rule says $rule. A shorter wait makes it easier to buy on impulse.';
+  }
+
+  @override
+  String get ttShorterWaitConfirm => 'Wait less';
+
+  @override
+  String get ttSave => 'Save';
+
+  @override
+  String get ttAdded =>
+      'Added. Montra will ask you to decide when the wait ends.';
+
+  @override
+  String get ttSaved => 'Saved.';
+
+  @override
+  String get ttNothingChanged => 'Nothing changed.';
+
+  @override
+  String get ttEditClosedTitle => 'This item can\'t be edited now';
+
+  @override
+  String get ttEditClosedBody =>
+      'Only items that are waiting or ready to decide can be edited.';
+
+  @override
+  String get ttNotFoundTitle => 'Item not found';
+
+  @override
+  String get ttNotFoundBody =>
+      'It may have been removed, or it isn\'t on your list.';
+
+  @override
+  String get ttDetailsTitle => 'Details';
+
+  @override
+  String get ttDetailAddedPrice => 'Price when added';
+
+  @override
+  String get ttDetailAdded => 'Added';
+
+  @override
+  String get ttDetailWait => 'Wait';
+
+  @override
+  String get ttDetailWaitEnds => 'Decision due';
+
+  @override
+  String get ttDetailDecided => 'Decided';
+
+  @override
+  String get ttDetailDecisionPrice => 'Price at decision';
+
+  @override
+  String get ttWaitSourceRule => 'from your rules';
+
+  @override
+  String get ttWaitSourceLonger => 'longer than your rule';
+
+  @override
+  String get ttWaitSourceShorter => 'shorter than your rule';
+
+  @override
+  String get ttWaitSourceNoRate => 'chosen by you (no exchange rate)';
+
+  @override
+  String get ttPriceHistory => 'Price history';
+
+  @override
+  String get ttPriceAdded => 'Added';
+
+  @override
+  String get ttPriceUpdatedLabel => 'Updated';
+
+  @override
+  String get ttUpdatePrice => 'Update price';
+
+  @override
+  String get ttUpdatePriceTitle => 'Update the price';
+
+  @override
+  String get ttUpdatePriceHelp =>
+      'The new price is kept in the price history with today\'s date.';
+
+  @override
+  String get ttPriceUpdatedDone => 'Price updated.';
+
+  @override
+  String get ttDecideNow => 'Decide now';
+
+  @override
+  String get ttBuyNowAnyway => 'Buy now anyway';
+
+  @override
+  String get ttImpulseConfirmTitle => 'Buy before the wait ends?';
+
+  @override
+  String ttImpulseConfirmBody(String wait) {
+    return 'You set a $wait wait. Buy now?';
+  }
+
+  @override
+  String get ttImpulseConfirm => 'Buy now';
+
+  @override
+  String get ttBoughtDone =>
+      'Marked as bought. Link the purchase when it shows up in your transactions.';
+
+  @override
+  String get ttChangeWait => 'Change wait';
+
+  @override
+  String get ttChangeWaitTitle => 'Change the wait';
+
+  @override
+  String get ttChangeWaitHelp => 'The new wait counts from now.';
+
+  @override
+  String get ttWaitLonger => 'Wait longer';
+
+  @override
+  String ttWaitChanged(String date) {
+    return 'You\'ll decide on $date.';
+  }
+
+  @override
+  String get ttWaitChangedPlain => 'Wait changed.';
+
+  @override
+  String get ttRemove => 'Remove';
+
+  @override
+  String get ttRemoveTitle => 'Remove this item?';
+
+  @override
+  String get ttRemoveBody => 'It won\'t count anywhere. Its history is kept.';
+
+  @override
+  String get ttRemoved => 'Item removed.';
+
+  @override
+  String get ttRemovedNotice =>
+      'This item was removed. It doesn\'t count anywhere.';
+
+  @override
+  String get ttBuddySection => 'Ask a friend';
+
+  @override
+  String get ttBuddyHelp =>
+      'One friend can answer 👍 or 👎. They see only the name, price and link, and why you want it if you share that. Only you see their answer.';
+
+  @override
+  String get ttBuddyAsk => 'Ask a friend';
+
+  @override
+  String ttBuddyAskTitle(String name) {
+    return 'Ask $name?';
+  }
+
+  @override
+  String get ttBuddyShareReason => 'Let them see why I want it';
+
+  @override
+  String get ttBuddyAskConfirm => 'Ask';
+
+  @override
+  String get ttBuddyAskedDone => 'Your friend has been asked.';
+
+  @override
+  String ttBuddyAsked(String name) {
+    return 'You asked $name';
+  }
+
+  @override
+  String get ttBuddyPending => 'Waiting for their answer';
+
+  @override
+  String ttBuddySaid(String name, String answer) {
+    return '$name said: $answer';
+  }
+
+  @override
+  String get ttBuddySharedReason => 'They can see why you want it.';
+
+  @override
+  String get ttBuddyNotSharedReason => 'They can\'t see why you want it.';
+
+  @override
+  String get ttBuddyWithdraw => 'Withdraw question';
+
+  @override
+  String get ttBuddyWithdrawTitle => 'Withdraw your question?';
+
+  @override
+  String ttBuddyWithdrawBody(String name) {
+    return '$name won\'t see this item any more.';
+  }
+
+  @override
+  String get ttBuddyWithdrawn => 'Question withdrawn.';
+
+  @override
+  String get ttBuddySomeone => 'Your friend';
+
+  @override
+  String get ttBuddyInboxTitle => 'Opinions asked of you';
+
+  @override
+  String get ttBuddyInboxEmptyTitle => 'No questions right now';
+
+  @override
+  String get ttBuddyInboxEmptyBody =>
+      'When a friend asks your opinion on a purchase, it shows here.';
+
+  @override
+  String get ttBuddyRequestTitle => 'A friend\'s question';
+
+  @override
+  String ttBuddyAskedBy(String name) {
+    return '$name wants your opinion';
+  }
+
+  @override
+  String get ttBuddyNotAnswered => 'Not answered';
+
+  @override
+  String get ttBuddyTheirReason => 'Why they want it';
+
+  @override
+  String get ttBuddyPrivacy =>
+      'You see only what they shared. Your answer is visible only to them.';
+
+  @override
+  String get ttBuddyAnswerPrompt => 'Should they buy it?';
+
+  @override
+  String get ttBuddyYesLabel => '👍 Buy it';
+
+  @override
+  String get ttBuddyNoLabel => '👎 Skip it';
+
+  @override
+  String get ttBuddyYesSemantics => 'Thumbs up: buy it';
+
+  @override
+  String get ttBuddyNoSemantics => 'Thumbs down: skip it';
+
+  @override
+  String get ttBuddyCommentLabel => 'Short comment';
+
+  @override
+  String get ttBuddyChooseAnswer => 'Choose 👍 or 👎.';
+
+  @override
+  String get ttBuddySend => 'Send answer';
+
+  @override
+  String get ttBuddyChangeAnswer => 'Change answer';
+
+  @override
+  String get ttBuddyAnswered => 'Answer sent. Only they will see it.';
+
+  @override
+  String get ttBuddyNotFoundTitle => 'Question not found';
+
+  @override
+  String get ttBuddyNotFoundBody =>
+      'It was withdrawn, or it isn\'t addressed to you.';
+
+  @override
+  String get ttPurchaseSection => 'Your purchase';
+
+  @override
+  String get ttPurchaseLinked => 'Linked to a transaction';
+
+  @override
+  String get ttPurchaseViewTx => 'View transaction';
+
+  @override
+  String get ttPurchaseUnlink => 'Unlink';
+
+  @override
+  String get ttPurchaseUnlinkTitle => 'Unlink the purchase?';
+
+  @override
+  String get ttPurchaseUnlinkBody =>
+      'The transaction stays in your records. It\'s just no longer linked to this item.';
+
+  @override
+  String get ttPurchaseUnlinked => 'Purchase unlinked.';
+
+  @override
+  String get ttPurchaseMatchesTitle => 'These look like this purchase';
+
+  @override
+  String get ttPurchaseMatchesEmpty =>
+      'No matching expense yet. Montra looks for expenses within 10 % of the price, in the same category or shop, up to 14 days after you bought.';
+
+  @override
+  String get ttPurchaseMatchWhy => 'Why it matches';
+
+  @override
+  String get ttMatchAmount => 'Within 10 % of the price';
+
+  @override
+  String get ttMatchCategory => 'Same category';
+
+  @override
+  String get ttMatchMerchant => 'Same shop';
+
+  @override
+  String get ttMatchWithin14 => 'Within 14 days';
+
+  @override
+  String get ttMatchOther => 'Other reason';
+
+  @override
+  String get ttPurchaseLinkThis => 'Link this purchase';
+
+  @override
+  String get ttPurchaseLinkManual => 'Choose a transaction';
+
+  @override
+  String get ttPurchaseLinkedDone => 'Purchase linked.';
+
+  @override
+  String get ttPurchaseRecord => 'Record the purchase';
+
+  @override
+  String get ttPurchaseRecordTitle => 'Record the purchase';
+
+  @override
+  String ttPurchaseRecordHelp(String amount) {
+    return 'Adds an expense of $amount named after this item, in its category, and links it.';
+  }
+
+  @override
+  String get ttPurchaseAccount => 'Account';
+
+  @override
+  String ttPurchaseAccountHelp(String currency) {
+    return 'An account in $currency.';
+  }
+
+  @override
+  String get ttPurchaseAccountRequired => 'Choose an account.';
+
+  @override
+  String get ttPurchaseDate => 'Date';
+
+  @override
+  String get ttPurchaseRecorded => 'Purchase recorded and linked.';
+
+  @override
+  String get ttReviewSection => 'Worth it?';
+
+  @override
+  String get ttReviewPrompt => 'How\'s that purchase working out?';
+
+  @override
+  String ttReviewDue(String date) {
+    return 'We\'ll ask on $date.';
+  }
+
+  @override
+  String get ttReviewWorthIt => 'Worth it';
+
+  @override
+  String get ttReviewMeh => 'Meh';
+
+  @override
+  String get ttReviewRegret => 'Regret';
+
+  @override
+  String get ttReviewNoteLabel => 'Note';
+
+  @override
+  String get ttReviewSave => 'Save answer';
+
+  @override
+  String get ttReviewSaved => 'Thanks. Your answer is saved.';
+
+  @override
+  String get ttReviewYourAnswer => 'Your answer';
+
+  @override
+  String get ttKeptTitle => 'Kept';
+
+  @override
+  String get ttKeptNote =>
+      'Money you decided not to spend on items you listed. It isn\'t counted as income or savings anywhere else.';
+
+  @override
+  String get ttKeptEmpty => 'Nothing kept yet. Skip an item to count it here.';
+
+  @override
+  String ttKeptCurrency(String currency, String items) {
+    return '$currency · $items';
+  }
+
+  @override
+  String ttKeptItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttKeptThisMonth => 'This month';
+
+  @override
+  String get ttKeptThisYear => 'This year';
+
+  @override
+  String get ttKeptAllTime => 'All time';
+
+  @override
+  String get ttReopen => 'Reopen';
+
+  @override
+  String get ttReopenTitle => 'Reopen this item?';
+
+  @override
+  String get ttReopenBody =>
+      'It goes back to Decide and its amount leaves Kept. A planned goal contribution made from it is cancelled.';
+
+  @override
+  String get ttReopened => 'Item reopened.';
+
+  @override
+  String get ttPlanIntoGoal => 'Plan it into a goal';
+
+  @override
+  String ttPlanInto(String goal) {
+    return 'Plan into $goal';
+  }
+
+  @override
+  String get ttPlanRemoveGoal => 'Don\'t plan into a goal';
+
+  @override
+  String get ttPlanHelp =>
+      'Adds a planned contribution to the goal. Montra never moves money: record it when you actually save it.';
+
+  @override
+  String get ttPlannedDone => 'Planned into your goal.';
+
+  @override
+  String get ttPlanViewGoal => 'View goal';
+
+  @override
+  String get ttGoalPickerTitle => 'Choose a goal';
+
+  @override
+  String ttGoalPickerEmpty(String currency) {
+    return 'No active goal in $currency. Amounts are never converted between currencies.';
+  }
+
+  @override
+  String get ttPriceSection => 'Price';
+
+  @override
+  String get ttDecisionPriceAdded => 'When you added it';
+
+  @override
+  String get ttDecisionBuddy => 'Your friend\'s answer';
+
+  @override
+  String get ttDecisionNotReady =>
+      'The wait hasn\'t ended yet. You can still buy now anyway or wait longer.';
+
+  @override
+  String ttDecisionAlready(String status) {
+    return 'This item is $status.';
+  }
+
+  @override
+  String get ttViewItem => 'View item';
+
+  @override
+  String get ttBudgetCheck => 'Budget check';
+
+  @override
+  String get ttBudgetNoCategory =>
+      'This item has no category, so no budget applies. Add one to see a budget check.';
+
+  @override
+  String get ttBudgetNone => 'No active budget covers this category.';
+
+  @override
+  String get ttBudgetOtherCurrency =>
+      'The budget is in another currency, so this price isn\'t added to it.';
+
+  @override
+  String get ttBudgetName => 'Budget';
+
+  @override
+  String get ttBudgetPeriod => 'Period';
+
+  @override
+  String get ttBudgetRemaining => 'Left this period';
+
+  @override
+  String get ttBudgetOverspent => 'Over by';
+
+  @override
+  String get ttBudgetOverspentAfter => 'Over by after buying';
+
+  @override
+  String get ttBudgetAfter => 'Left after buying';
+
+  @override
+  String get ttBudgetPaceNow => 'Pace now';
+
+  @override
+  String get ttBudgetPaceAfter => 'Pace after buying';
+
+  @override
+  String get ttBudgetView => 'View budget';
+
+  @override
+  String get ttBeforeIncome => 'Before your next income';
+
+  @override
+  String get ttBeforeIncomeNoIncome =>
+      'No recurring income is scheduled in the next 3 months, so this can\'t be shown.';
+
+  @override
+  String ttBeforeIncomeNone(String name, String date) {
+    return 'Nothing is due before your next $name on $date.';
+  }
+
+  @override
+  String ttBeforeIncomeSummary(String total, String name, String date) {
+    return '$total of bills are due before your next $name on $date.';
+  }
+
+  @override
+  String ttBeforeIncomeWithoutAmount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more have no fixed amount.',
+      one: '1 more has no fixed amount.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttIncomeFallback => 'income';
+
+  @override
+  String get ttAmountVaries => 'Amount varies';
+
+  @override
+  String get ttHistory => 'Your history';
+
+  @override
+  String ttHistoryText(int regret, int reviews, String category) {
+    return 'You marked $regret of $reviews $category purchases “Regret”.';
+  }
+
+  @override
+  String get ttNoteBudgetSame =>
+      'Budget figures are the same as on the Budgets screen.';
+
+  @override
+  String get ttNoteBillsSame => 'Bills are the same as on the Calendar.';
+
+  @override
+  String get ttNoteCurrencies =>
+      'Amounts in different currencies are never added together.';
+
+  @override
+  String get ttBuy => 'Buy';
+
+  @override
+  String get ttBuyConfirmTitle => 'Buy it?';
+
+  @override
+  String ttBuyConfirmBody(String price) {
+    return 'You decide to buy it for about $price. Then link the purchase when it shows up in your transactions.';
+  }
+
+  @override
+  String get ttSkip => 'Skip';
+
+  @override
+  String get ttSkipTitle => 'Skip it?';
+
+  @override
+  String ttSkipBody(String price) {
+    return '$price counts as Kept: money you decided not to spend on items you listed. It isn\'t counted as income or savings.';
+  }
+
+  @override
+  String get ttSkipConfirm => 'Skip';
+
+  @override
+  String get ttSkippedDone => 'Skipped. It counts as Kept.';
+
+  @override
+  String get ttSkippedPlanned => 'Skipped and planned into your goal.';
+
+  @override
+  String get ttDecisionsTitle => 'Decisions';
+
+  @override
+  String get ttStatWaiting => 'Waiting';
+
+  @override
+  String get ttStatReady => 'Ready to decide';
+
+  @override
+  String get ttStatBought => 'Bought';
+
+  @override
+  String get ttStatSkipped => 'Skipped';
+
+  @override
+  String get ttStatImpulse => 'Bought before the wait ended';
+
+  @override
+  String get ttStatAverageWait => 'Average wait';
+
+  @override
+  String get ttStatPriceDropped => 'Price dropped while waiting';
+
+  @override
+  String ttStatPriceDroppedValue(String percent, int count, int total) {
+    return '$percent ($count of $total)';
+  }
+
+  @override
+  String get ttStatNone => 'Not yet';
+
+  @override
+  String get ttRegretTitle => 'Regret by category';
+
+  @override
+  String get ttRegretEmpty =>
+      'Answer “Worth it?” after a purchase to see this.';
+
+  @override
+  String get ttRegretNoCategory => 'No category';
+
+  @override
+  String ttRegretRow(String percent, int regret, int reviews) {
+    return '$percent regretted ($regret of $reviews)';
+  }
+
+  @override
+  String ttRegretBreakdown(int worth, int meh, int regret) {
+    return 'Worth it $worth · Meh $meh · Regret $regret';
+  }
+
+  @override
+  String ttRegretCurrentMin(String wait) {
+    return 'Minimum wait now: $wait';
+  }
+
+  @override
+  String get ttSuggestionWhy =>
+      'Shown because you\'ve answered 5 or more times in this category.';
+
+  @override
+  String ttMakeWaitsLonger(String category) {
+    return 'Make waits longer for $category';
+  }
+
+  @override
+  String ttMakeWaitsLongerBody(String category, String wait) {
+    return 'New items in $category will wait at least $wait. You can change this in your rules.';
+  }
+
+  @override
+  String get ttMakeWaitsLongerConfirm => 'Make longer';
+
+  @override
+  String get ttMakeWaitsLongerDone =>
+      'Done. New items in this category wait longer.';
+
+  @override
+  String get ttSettingsExisting => 'Items you already added keep their wait.';
+
+  @override
+  String get ttTiersTitle => 'Wait by price';
+
+  @override
+  String get ttTiersHelp =>
+      'Items in another currency are compared using a disclosed exchange rate. A higher price never waits less.';
+
+  @override
+  String get ttSettingsCurrency => 'Rules currency';
+
+  @override
+  String get ttTierFirst => 'From 0';
+
+  @override
+  String get ttTierFrom => 'From';
+
+  @override
+  String get ttTierWait => 'Wait';
+
+  @override
+  String ttTierWaitValue(String wait) {
+    return 'Wait $wait';
+  }
+
+  @override
+  String get ttTierChangeWait => 'Change';
+
+  @override
+  String ttTierChangeWaitSemantics(int number) {
+    return 'Change the wait of tier $number';
+  }
+
+  @override
+  String get ttTierRemove => 'Remove';
+
+  @override
+  String ttTierRemoveSemantics(int number) {
+    return 'Remove tier $number';
+  }
+
+  @override
+  String get ttTierAdd => 'Add a price tier';
+
+  @override
+  String get ttTierOrderWait =>
+      'A higher price can\'t wait less than a lower one.';
+
+  @override
+  String get ttRegretDaysTitle => 'Ask “Worth it?” after';
+
+  @override
+  String get ttSettingsSave => 'Save rules';
+
+  @override
+  String get ttSettingsSaved => 'Rules saved.';
+
+  @override
+  String get ttCategoryWaitsTitle => 'Minimum wait by category';
+
+  @override
+  String get ttCategoryWaitsHelp =>
+      'Items in these categories wait at least this long, whatever the price.';
+
+  @override
+  String get ttCategoryWaitEmpty => 'No category minimums yet.';
+
+  @override
+  String get ttCategoryWaitMin => 'At least';
+
+  @override
+  String get ttCategoryWaitFromSuggestion => 'Added with “Make waits longer”.';
+
+  @override
+  String get ttCategoryWaitAdd => 'Add a category';
+
+  @override
+  String ttCategoryWaitEditTitle(String category) {
+    return 'Minimum wait for $category';
+  }
+
+  @override
+  String get ttCategoryWaitRemove => 'Remove';
+
+  @override
+  String ttCategoryWaitRemoveTitle(String category) {
+    return 'Remove the minimum for $category?';
+  }
+
+  @override
+  String get ttCategoryWaitRemoveBody =>
+      'New items in this category then wait by price only.';
+
+  @override
+  String get ttWidgetEmpty =>
+      'Nothing on your Think Twice list. Add something you\'re tempted to buy.';
+
+  @override
+  String ttWidgetReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items ready to decide',
+      one: '1 item ready to decide',
+      zero: 'Nothing to decide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWidgetWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items waiting',
+      one: '1 item waiting',
+      zero: 'Nothing waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWidgetNext(String date) {
+    return 'Next decision $date';
+  }
+
+  @override
+  String get ttWidgetKept => 'Kept this month';
+
+  @override
+  String get ttWidgetKeptNone => 'Nothing kept this month yet.';
+
+  @override
+  String get ttWidgetOpen => 'Open Think Twice';
+
+  @override
+  String get ttErrNoRate =>
+      'There\'s no exchange rate for this currency yet, so choose how long to wait.';
+
+  @override
+  String get ttErrShorterWait =>
+      'This is shorter than your cooling-off rule. Confirm to wait less.';
+
+  @override
+  String ttErrLimit(String limit) {
+    return 'You can have up to $limit items waiting or ready to decide. Decide on or remove some first.';
+  }
+
+  @override
+  String get ttErrImpulse =>
+      'The wait hasn\'t ended. Confirm to buy now anyway.';
+
+  @override
+  String ttErrGoalCurrency(String currency) {
+    return 'Choose a goal in $currency: amounts are never converted between currencies.';
+  }
+
+  @override
+  String get ttErrAlreadyPlanned =>
+      'This amount is already planned into a goal.';
+
+  @override
+  String get ttErrBuddyFriend => 'Choose one of your friends.';
+
+  @override
+  String get ttErrBuddyDeleted =>
+      'This person deleted their Montra account, so there is nobody to share your decision with.';
+
+  @override
+  String get ttErrBuddyAsked =>
+      'You already asked someone about this item. Withdraw that question first.';
+
+  @override
+  String get ttErrTxLinked =>
+      'This transaction is already linked to another item.';
+
+  @override
+  String get ttErrNotLinked => 'No purchase is linked to this item.';
+
+  @override
+  String get ttErrAlreadyLinked => 'A purchase is already linked to this item.';
+
+  @override
+  String ttErrStatus(String status) {
+    return 'This item is $status now, so that can\'t be done. Pull down to refresh.';
+  }
+
+  @override
+  String get widgetLendBorrow => 'Lend & Borrow';
+
+  @override
+  String get widgetLendBorrowHelp =>
+      'Owed to you, what you owe and the next promise date';
+
+  @override
+  String get notifCategoryLendBorrow => 'Lend & Borrow';
+
+  @override
+  String get calendarKindIouPromise => 'Loan promise date';
+
+  @override
+  String get calendarKindItemDueBack => 'Lent item due back';
+
+  @override
+  String get searchSectionIous => 'Lend & Borrow';
+
+  @override
+  String get txTypeLendingTransfer => 'Lending transfer';
+
+  @override
+  String get txLendingTransferNote =>
+      'Lending transfer — never income or spending';
+
+  @override
+  String get txLendingTransferNoteHelp =>
+      'Money lent or borrowed, or a repayment, recorded from Lend & Borrow. It changes this account’s balance and what is owed, but it never counts as income or spending.';
+
+  @override
+  String get txKittyTransferNote => 'Kitty transfer — never income or spending';
+
+  @override
+  String get txKittyTransferNoteHelp =>
+      'Money put into a group kitty, received as its holder, or settled when a kitty closed. It changes this account’s balance, but only your share of kitty expenses counts as spending.';
+
+  @override
+  String get lbTitle => 'Lend & Borrow';
+
+  @override
+  String get lbTogetherSubtitle =>
+      'Money and things lent or borrowed, one to one';
+
+  @override
+  String get lbNew => 'New';
+
+  @override
+  String get lbNewTitle => 'What do you want to record?';
+
+  @override
+  String get lbNewLentMoney => 'I lent money';
+
+  @override
+  String get lbNewBorrowedMoney => 'I borrowed money';
+
+  @override
+  String get lbNewLentThing => 'I lent something';
+
+  @override
+  String get lbNewBorrowedThing => 'I borrowed something';
+
+  @override
+  String get lbSeeAll => 'See all of Lend & Borrow';
+
+  @override
+  String get lbLoadingSummary => 'Loading Lend & Borrow totals';
+
+  @override
+  String get lbTabsLabel => 'Show';
+
+  @override
+  String get lbTabMoney => 'Money';
+
+  @override
+  String get lbTabThings => 'Things';
+
+  @override
+  String get lbTabSettled => 'Settled';
+
+  @override
+  String get lbSettledMoney => 'Settled, forgiven and declined money';
+
+  @override
+  String get lbSettledMoneyEmpty => 'No settled money records yet.';
+
+  @override
+  String get lbClosedThings => 'Returned and closed things';
+
+  @override
+  String get lbClosedThingsEmpty => 'No returned or closed things yet.';
+
+  @override
+  String get lbMoneyEmptyTitle => 'No money lent or borrowed';
+
+  @override
+  String get lbMoneyEmptyBody =>
+      'Record money you lent or borrowed. With a friend on Montra you both confirm it; with anyone else it stays a private note.';
+
+  @override
+  String get lbThingsEmptyTitle => 'No things lent or borrowed';
+
+  @override
+  String get lbThingsEmptyBody =>
+      'Keep track of a drill, a book or anything else that is with someone.';
+
+  @override
+  String get lbTotalsEmpty => 'Nothing open right now.';
+
+  @override
+  String get lbOwedToMe => 'Owed to me';
+
+  @override
+  String get lbIOwe => 'I owe';
+
+  @override
+  String get lbNet => 'Net';
+
+  @override
+  String lbOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open records',
+      one: '1 open record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lbOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue',
+      one: '1 overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lbWaitingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things wait for your answer',
+      one: '1 thing waits for your answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lbNextPromise(String name, String date) {
+    return 'Next promise: $name by $date';
+  }
+
+  @override
+  String lbItemsSummary(int lent, int borrowed) {
+    return 'Things: $lent lent out, $borrowed borrowed';
+  }
+
+  @override
+  String lbItemsOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things are past their due-back date',
+      one: '1 thing is past its due-back date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lbRecordedNotGuaranteed =>
+      'Amounts are recorded by the people involved, not guaranteed.';
+
+  @override
+  String get lbNeverMovesMoney =>
+      'Montra never moves money. This is a record that you keep.';
+
+  @override
+  String get lbDashEmpty => 'Nothing lent or borrowed yet.';
+
+  @override
+  String get lbOverdue => 'Overdue';
+
+  @override
+  String get lbStatusDraft => 'Draft (only you)';
+
+  @override
+  String get lbStatusPending => 'Waiting for confirmation';
+
+  @override
+  String get lbStatusOpen => 'Open';
+
+  @override
+  String get lbStatusSettled => 'Settled';
+
+  @override
+  String get lbStatusDeclined => 'Declined';
+
+  @override
+  String get lbStatusForgiven => 'Forgiven';
+
+  @override
+  String get lbStatusUnknown => 'Other';
+
+  @override
+  String get lbRoleLender => 'Owed to you';
+
+  @override
+  String get lbRoleBorrower => 'You owe';
+
+  @override
+  String get lbVisibilityPrivate => 'Private record';
+
+  @override
+  String get lbVisibilityShared => 'Shared with them';
+
+  @override
+  String get lbReadOnly => 'Read-only';
+
+  @override
+  String get lbWaitingConfirm => 'Please confirm';
+
+  @override
+  String get lbWaitingReviewChange => 'A change waits for you';
+
+  @override
+  String get lbWaitingConfirmRepayment => 'A repayment waits for you';
+
+  @override
+  String get lbWaitingOther => 'Waiting for you';
+
+  @override
+  String get lbOriginGroup => 'Moved from a group balance';
+
+  @override
+  String get lbOriginItem => 'Compensation for a lent item';
+
+  @override
+  String get lbOriginLabel => 'Came from';
+
+  @override
+  String get lbDeletedMember => 'Deleted member';
+
+  @override
+  String get lbMontraMember => 'Montra member';
+
+  @override
+  String get lbYou => 'You';
+
+  @override
+  String get lbMember => 'the other member';
+
+  @override
+  String get lbRemaining => 'Remaining';
+
+  @override
+  String get lbRemainingAfter => 'Remaining after';
+
+  @override
+  String lbRemainingAfterValue(String amount) {
+    return 'Remaining after: $amount';
+  }
+
+  @override
+  String lbPromisedBy(String date) {
+    return 'Promised by $date';
+  }
+
+  @override
+  String lbSettledOn(String date) {
+    return 'Settled on $date';
+  }
+
+  @override
+  String lbForgivenOn(String date) {
+    return 'Forgiven on $date';
+  }
+
+  @override
+  String lbLentTo(String name) {
+    return 'Lent to $name';
+  }
+
+  @override
+  String lbBorrowedFrom(String name) {
+    return 'Borrowed from $name';
+  }
+
+  @override
+  String lbDueBack(String date) {
+    return 'Due back $date';
+  }
+
+  @override
+  String get lbItemStatusLentOut => 'Lent out';
+
+  @override
+  String get lbItemStatusWithYou => 'With you';
+
+  @override
+  String get lbItemStatusReturned => 'Returned';
+
+  @override
+  String get lbItemStatusClosed => 'Closed: lost or damaged';
+
+  @override
+  String get lbItemStatusGivenAway => 'Given away';
+
+  @override
+  String get lbAckPendingLender => 'Waiting for them to confirm they have it';
+
+  @override
+  String get lbAckPendingBorrower => 'Please confirm you have it';
+
+  @override
+  String get lbAckConfirmed => 'Confirmed by the borrower';
+
+  @override
+  String get lbAckDeclinedLender => 'They said they don\'t have it';
+
+  @override
+  String get lbAckDeclinedBorrower => 'You said you don\'t have it';
+
+  @override
+  String get lbConditionGood => 'Good';
+
+  @override
+  String get lbConditionFair => 'Fair';
+
+  @override
+  String get lbConditionWorn => 'Worn';
+
+  @override
+  String get lbOutcomeLost => 'Lost';
+
+  @override
+  String get lbOutcomeDamaged => 'Damaged';
+
+  @override
+  String get lbOutcomeLabel => 'What happened';
+
+  @override
+  String get lbTimelineTitle => 'History';
+
+  @override
+  String get lbTimelineEmpty => 'Nothing has happened yet.';
+
+  @override
+  String lbTimelineBy(String actor, String when) {
+    return '$actor · $when';
+  }
+
+  @override
+  String get lbEvCreated => 'Recorded';
+
+  @override
+  String get lbEvSent => 'Sent for confirmation';
+
+  @override
+  String get lbEvConfirmed => 'Confirmed';
+
+  @override
+  String get lbEvDeclined => 'Declined';
+
+  @override
+  String get lbEvMadePrivate => 'Kept private';
+
+  @override
+  String get lbEvTermsEdited => 'Details changed';
+
+  @override
+  String get lbEvDetailsEdited => 'Details changed';
+
+  @override
+  String get lbEvAccountLinked => 'Recorded in an account';
+
+  @override
+  String get lbEvChangeProposed => 'Change proposed';
+
+  @override
+  String get lbEvChangeAccepted => 'Change accepted';
+
+  @override
+  String get lbEvChangeRejected => 'Change rejected';
+
+  @override
+  String get lbEvChangeWithdrawn => 'Change withdrawn';
+
+  @override
+  String get lbEvRepaymentReported => 'Repayment reported';
+
+  @override
+  String get lbEvRepaymentConfirmed => 'Repayment confirmed';
+
+  @override
+  String get lbEvRepaymentRejected => 'Repayment rejected';
+
+  @override
+  String get lbEvSettled => 'Settled';
+
+  @override
+  String get lbEvForgiven => 'Forgiven (recorded as a gift given)';
+
+  @override
+  String get lbEvReminderSent => 'Reminder sent';
+
+  @override
+  String get lbEvRemindersMuted => 'Reminders muted';
+
+  @override
+  String get lbEvRemindersUnmuted => 'Reminders turned back on';
+
+  @override
+  String get lbEvConvertedFromGroup => 'Moved from a group balance';
+
+  @override
+  String get lbEvAcknowledged => 'Borrower confirmed having it';
+
+  @override
+  String get lbEvAcknowledgementDeclined => 'Borrower said they don\'t have it';
+
+  @override
+  String get lbEvReturned => 'Returned';
+
+  @override
+  String get lbEvClosedWithNote => 'Closed: lost or damaged';
+
+  @override
+  String get lbEvCompensationRequested => 'Compensation requested';
+
+  @override
+  String get lbEvGivenAway => 'Given away';
+
+  @override
+  String get lbEvUpdated => 'Updated';
+
+  @override
+  String get lbWarnLinkedVoided =>
+      'The linked account transaction no longer exists. This record stays as it is.';
+
+  @override
+  String get lbWarnReadOnly =>
+      'This record is read-only now. Its history stays visible to both of you.';
+
+  @override
+  String get lbWarnCounterpartDeleted =>
+      'The other person deleted their account. This record is private to you now.';
+
+  @override
+  String get lbEditTitle => 'Edit record';
+
+  @override
+  String get lbEditNotAllowedTitle => 'This record can\'t be edited';
+
+  @override
+  String get lbEditNotAllowedBody =>
+      'A confirmed shared record changes only when the other person accepts. Propose a change from the record instead.';
+
+  @override
+  String get lbDirectionLabel => 'Direction';
+
+  @override
+  String get lbDirectionLent => 'I lent';
+
+  @override
+  String get lbDirectionBorrowed => 'I borrowed';
+
+  @override
+  String get lbItemDirectionLent => 'I lent it';
+
+  @override
+  String get lbItemDirectionBorrowed => 'I borrowed it';
+
+  @override
+  String get lbWhoLabel => 'With whom';
+
+  @override
+  String get lbWhoFriend => 'A friend on Montra';
+
+  @override
+  String get lbWhoSomeoneElse => 'Someone else';
+
+  @override
+  String get lbFriendLabel => 'Friend';
+
+  @override
+  String get lbFriendPlaceholder => 'Choose a friend';
+
+  @override
+  String get lbPersonRequired => 'Choose a friend.';
+
+  @override
+  String get lbKeepPrivateLabel => 'Keep it private';
+
+  @override
+  String get lbKeepPrivateHelp =>
+      'Only you see it; your friend is not asked to confirm.';
+
+  @override
+  String get lbItemSharedHelp =>
+      'Your friend sees it and confirms they have it.';
+
+  @override
+  String get lbSendNowLabel => 'Send for confirmation now';
+
+  @override
+  String get lbSendNowHelp =>
+      'Your friend sees it and confirms, declines or suggests a change.';
+
+  @override
+  String get lbDraftHelp =>
+      'Saved as a draft that only you see; send it later.';
+
+  @override
+  String get lbNameLabel => 'Their name';
+
+  @override
+  String get lbNameHelp => 'A private record: only you see it.';
+
+  @override
+  String get lbCurrencyFixed => 'A record keeps its currency.';
+
+  @override
+  String get lbGivenOnLabel => 'Date given';
+
+  @override
+  String get lbPromiseDateLabel => 'Promise date';
+
+  @override
+  String get lbPromiseDateHelp =>
+      'When it is promised back. You get reminders 3 days before and on the day.';
+
+  @override
+  String get lbRateLabel => 'Simple interest a year';
+
+  @override
+  String get lbRateHelp =>
+      'Optional, for example 12. Simple interest on what remains, counted per day (actual/365), never compounded. Both of you must agree to it.';
+
+  @override
+  String get lbRateInvalid =>
+      'Enter a rate between 0.01 and 100 with up to two decimals.';
+
+  @override
+  String lbRateYearly(String rate) {
+    return '$rate % a year (simple)';
+  }
+
+  @override
+  String get lbNoInterest => 'No interest';
+
+  @override
+  String get lbSharedTermsLabel => 'Shared terms';
+
+  @override
+  String get lbSharedTermsHelp => 'Both of you see these.';
+
+  @override
+  String get lbPrivateNoteLabel => 'Private note';
+
+  @override
+  String get lbPrivateNoteHelp =>
+      'Only you see this note; it is never shown to the other person.';
+
+  @override
+  String get lbAccountLabel => 'Record in an account';
+
+  @override
+  String get lbAccountNone => 'Don\'t record in an account';
+
+  @override
+  String get lbAccountHelpLent =>
+      'The money leaves this account as a lending transfer: the balance goes down, but it never counts as spending.';
+
+  @override
+  String get lbAccountHelpBorrowed =>
+      'The money arrives in this account as a lending transfer: the balance goes up, but it never counts as income.';
+
+  @override
+  String get lbSaveRecord => 'Save record';
+
+  @override
+  String get lbNothingChanged => 'Nothing changed.';
+
+  @override
+  String get lbIouCreated => 'Record saved.';
+
+  @override
+  String get lbItemCreated => 'Record saved.';
+
+  @override
+  String get lbSaved => 'Changes saved.';
+
+  @override
+  String get lbIouTitle => 'Loan';
+
+  @override
+  String get lbPersonLabel => 'Person';
+
+  @override
+  String get lbPrincipalLabel => 'Amount given';
+
+  @override
+  String get lbTransactionLabel => 'Your account record';
+
+  @override
+  String get lbTransactionView => 'View transaction';
+
+  @override
+  String lbPendingConversion(String group) {
+    return 'This moves your balance in $group here once it is confirmed.';
+  }
+
+  @override
+  String lbDeclineReasonShown(String reason) {
+    return 'Reason given: $reason';
+  }
+
+  @override
+  String get lbConfirm => 'Confirm';
+
+  @override
+  String get lbConfirmHelp =>
+      'Check the amount, the dates and the shared terms. You can confirm, decline or suggest a change.';
+
+  @override
+  String get lbConfirmTitle => 'Confirm this loan';
+
+  @override
+  String get lbConfirmOnly => 'Confirm';
+
+  @override
+  String get lbConfirmWithAccount => 'Confirm and record it in an account';
+
+  @override
+  String get lbConfirmedDone => 'Loan confirmed.';
+
+  @override
+  String get lbDecline => 'Decline';
+
+  @override
+  String get lbDeclineTitle => 'Decline this loan?';
+
+  @override
+  String get lbDeclineBody =>
+      'The other person sees that you declined, with your reason if you give one.';
+
+  @override
+  String get lbDeclineReasonLabel => 'Reason';
+
+  @override
+  String get lbDeclinedDone => 'Declined.';
+
+  @override
+  String get lbSend => 'Send for confirmation';
+
+  @override
+  String get lbSentDone => 'Sent for confirmation.';
+
+  @override
+  String get lbKeepPrivate => 'Keep private';
+
+  @override
+  String get lbKeptPrivateDone => 'Kept private. Only you see it.';
+
+  @override
+  String get lbRecordRepayment => 'Record repayment';
+
+  @override
+  String get lbProposeChange => 'Propose a change';
+
+  @override
+  String get lbSuggestChange => 'Suggest a change';
+
+  @override
+  String get lbSendReminder => 'Send a reminder';
+
+  @override
+  String get lbForgive => 'Forgive';
+
+  @override
+  String get lbLinkAccount => 'Record in an account';
+
+  @override
+  String get lbLinkAccountTitle => 'Record in which account?';
+
+  @override
+  String get lbLinkedDone => 'Recorded in your account.';
+
+  @override
+  String get lbTheyMuted => 'They muted reminders for this loan.';
+
+  @override
+  String lbNextReminderAt(String when) {
+    return 'You can send another reminder after $when.';
+  }
+
+  @override
+  String get lbMuteLabel => 'Mute reminders for this loan';
+
+  @override
+  String get lbMuteHelp => 'The lender is told reminders are muted, not why.';
+
+  @override
+  String get lbMutedDone => 'Reminders muted.';
+
+  @override
+  String get lbUnmutedDone => 'Reminders turned back on.';
+
+  @override
+  String get lbRemindTitle => 'Send a reminder?';
+
+  @override
+  String get lbRemindBody =>
+      'They get a neutral reminder about a loan you share, with no amount. You can send one a week for each loan.';
+
+  @override
+  String get lbRemindSend => 'Send';
+
+  @override
+  String get lbRemindedDone => 'Reminder sent.';
+
+  @override
+  String get lbProposalsTitle => 'Proposed changes';
+
+  @override
+  String get lbProposalByYou => 'You proposed';
+
+  @override
+  String lbProposalByThem(String name) {
+    return '$name proposed';
+  }
+
+  @override
+  String get lbProposalPending => 'Waiting for an answer';
+
+  @override
+  String get lbProposalAccepted => 'Accepted';
+
+  @override
+  String get lbProposalRejected => 'Rejected';
+
+  @override
+  String get lbProposalWithdrawn => 'Withdrawn';
+
+  @override
+  String lbProposalMessage(String message) {
+    return 'Message: $message';
+  }
+
+  @override
+  String lbChangeAmount(String amount) {
+    return 'Amount: $amount';
+  }
+
+  @override
+  String lbChangeGivenOn(String date) {
+    return 'Date given: $date';
+  }
+
+  @override
+  String lbChangePromiseDate(String date) {
+    return 'Promise date: $date';
+  }
+
+  @override
+  String get lbChangeNoPromiseDate => 'No promise date';
+
+  @override
+  String lbChangeRate(String rate) {
+    return 'Interest: $rate % a year';
+  }
+
+  @override
+  String get lbChangeNoInterest => 'No interest';
+
+  @override
+  String lbChangeTerms(String terms) {
+    return 'Shared terms: $terms';
+  }
+
+  @override
+  String get lbChangeNoTerms => 'No shared terms';
+
+  @override
+  String get lbAccept => 'Accept';
+
+  @override
+  String get lbReject => 'Reject';
+
+  @override
+  String get lbWithdraw => 'Withdraw';
+
+  @override
+  String get lbProposalAcceptedDone => 'Change accepted.';
+
+  @override
+  String get lbProposalRejectedDone => 'Change rejected.';
+
+  @override
+  String get lbProposalWithdrawnDone => 'Proposal withdrawn.';
+
+  @override
+  String get lbRepaymentsTitle => 'Repayments';
+
+  @override
+  String get lbRepaymentsEmpty => 'No repayments yet.';
+
+  @override
+  String get lbRepaymentLabel => 'Repayment';
+
+  @override
+  String get lbRepaymentReported => 'Waiting for the lender';
+
+  @override
+  String get lbRepaymentConfirmed => 'Confirmed';
+
+  @override
+  String get lbRepaymentRejected => 'Rejected';
+
+  @override
+  String get lbRecordedByYou => 'recorded by you';
+
+  @override
+  String lbPaidInOtherCurrency(
+    String amount,
+    String rate,
+    String from,
+    String to,
+  ) {
+    return 'Paid $amount; rate $rate $to per $from (as entered)';
+  }
+
+  @override
+  String lbToInterest(String amount) {
+    return 'To interest: $amount';
+  }
+
+  @override
+  String lbToPrincipal(String amount) {
+    return 'To the amount given: $amount';
+  }
+
+  @override
+  String lbRejectReasonShown(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get lbRepaymentRejectTitle => 'Reject this repayment?';
+
+  @override
+  String get lbRepaymentRejectBody =>
+      'It won\'t count toward the loan. The other person sees your reason if you give one.';
+
+  @override
+  String get lbRepaymentConfirmedDone => 'Repayment confirmed.';
+
+  @override
+  String get lbRepaymentRejectedDone => 'Repayment rejected.';
+
+  @override
+  String get lbForgivenTitle => 'Forgiven';
+
+  @override
+  String lbForgivenWhole(String amount) {
+    return 'Forgave everything that remained: $amount';
+  }
+
+  @override
+  String lbForgivenPart(String amount) {
+    return 'Forgave part: $amount';
+  }
+
+  @override
+  String get lbRecordedAsGift => 'Recorded as a gift given';
+
+  @override
+  String get lbNoteTitle => 'Private note';
+
+  @override
+  String get lbNoteAdd => 'Add';
+
+  @override
+  String get lbNoteEdit => 'Edit';
+
+  @override
+  String get lbNoteEmpty => 'No note.';
+
+  @override
+  String get lbNoteSaved => 'Note saved.';
+
+  @override
+  String get lbActionNotAllowedTitle => 'This can\'t be done now';
+
+  @override
+  String get lbActionNotAllowedBody =>
+      'The record changed or this action isn\'t available to you. Go back to see what you can do now.';
+
+  @override
+  String get lbCalcTitle => 'How it\'s calculated';
+
+  @override
+  String lbCalcAsOf(String date) {
+    return 'Figures as of $date';
+  }
+
+  @override
+  String get lbDayCountLabel => 'Day count';
+
+  @override
+  String get lbDayCountActual => 'Actual days / 365';
+
+  @override
+  String get lbSimpleOnly =>
+      'Simple interest only: it never compounds and there are no fees.';
+
+  @override
+  String get lbCompounding => 'Interest compounds.';
+
+  @override
+  String get lbCalcPeriods => 'Interest by period';
+
+  @override
+  String lbCalcSegment(
+    String principal,
+    String rate,
+    int days,
+    String interest,
+  ) {
+    return '$principal × $rate % × $days/365 = $interest';
+  }
+
+  @override
+  String get lbInterestExact => 'Interest (exact)';
+
+  @override
+  String get lbInterestRounded => 'Interest (rounded)';
+
+  @override
+  String get lbRoundingDifference => 'Rounding difference';
+
+  @override
+  String get lbRoundingHelp =>
+      'Exact minus rounded. Interest is rounded half away from zero to the smallest unit of the currency.';
+
+  @override
+  String get lbRepaidLabel => 'Repaid (confirmed)';
+
+  @override
+  String get lbInterestPaid => 'Paid to interest';
+
+  @override
+  String get lbPrincipalPaid => 'Paid to the amount given';
+
+  @override
+  String get lbForgivenLabel => 'Forgiven';
+
+  @override
+  String get lbPrincipalRemaining => 'Amount given still open';
+
+  @override
+  String get lbInterestOutstanding => 'Interest still open';
+
+  @override
+  String get lbRemainingFormula =>
+      'Remaining = amount given − confirmed repayments − forgiven.';
+
+  @override
+  String get lbRemainingFormulaInterest =>
+      'Remaining = amount given + interest − confirmed repayments − forgiven. Repayments go to interest first, then to the amount given.';
+
+  @override
+  String get lbRepayHelpLender =>
+      'You are the lender: the repayment counts at once and they are told.';
+
+  @override
+  String get lbRepayHelpBorrower =>
+      'You are the borrower: the lender confirms the repayment before it counts.';
+
+  @override
+  String lbRepayAmountLabel(String currency) {
+    return 'Amount in $currency';
+  }
+
+  @override
+  String get lbRepayAmountHelp => 'At most what remains, including interest.';
+
+  @override
+  String get lbPaidOnLabel => 'Paid on';
+
+  @override
+  String get lbMethodLabel => 'How it was paid';
+
+  @override
+  String get lbMethodHelp =>
+      'For example cash or UPI. Montra never moves money.';
+
+  @override
+  String get lbOtherCurrencyLabel => 'Paid in another currency';
+
+  @override
+  String get lbOtherCurrencyHelp =>
+      'The amount actually paid is kept and the rate between the two amounts is shown.';
+
+  @override
+  String get lbOriginalCurrencyLabel => 'Currency paid';
+
+  @override
+  String get lbOriginalAmountLabel => 'Amount actually paid';
+
+  @override
+  String get lbRepayAccountHelpLender =>
+      'The money arrives in this account as a lending transfer, never as income.';
+
+  @override
+  String get lbRepayAccountHelpBorrower =>
+      'The money leaves this account as a lending transfer, never as spending.';
+
+  @override
+  String get lbInterestFirst =>
+      'Repayments go to interest first, then to the amount given.';
+
+  @override
+  String get lbRepaymentRecordedDone => 'Repayment recorded.';
+
+  @override
+  String get lbRepaymentReportedDone =>
+      'Repayment sent to the lender for confirmation.';
+
+  @override
+  String lbProposeHelp(String name) {
+    return '$name accepts or rejects the change. Until then the record stays as it is.';
+  }
+
+  @override
+  String get lbProposalMessageLabel => 'Message';
+
+  @override
+  String get lbProposalMessageHelp =>
+      'Shown to the other person with the change.';
+
+  @override
+  String get lbProposalSentDone => 'Change sent. They accept or reject it.';
+
+  @override
+  String get lbForgiveHelp =>
+      'The forgiven part is recorded as a gift given and shown in the history. They are told the loan was updated.';
+
+  @override
+  String get lbForgiveAll => 'Everything that remains';
+
+  @override
+  String get lbForgivePart => 'Part of it';
+
+  @override
+  String get lbForgiveAmountLabel => 'Amount to forgive';
+
+  @override
+  String get lbForgiveConfirmTitle => 'Forgive this amount?';
+
+  @override
+  String lbForgiveConfirmBody(String amount, String name) {
+    return 'You forgive $amount of what $name owes you. This is recorded as a gift given and can\'t be undone.';
+  }
+
+  @override
+  String get lbForgivenDone => 'Forgiven and recorded as a gift given.';
+
+  @override
+  String get lbItemTitle => 'Item loan';
+
+  @override
+  String get lbItemEditTitle => 'Edit item record';
+
+  @override
+  String get lbItemNameLabel => 'What is it?';
+
+  @override
+  String get lbItemNameHelp => 'For example a drill or a book.';
+
+  @override
+  String get lbConditionLabel => 'Condition when lent';
+
+  @override
+  String get lbConditionNoteLabel => 'About the condition';
+
+  @override
+  String get lbConditionLentLabel => 'Condition when lent';
+
+  @override
+  String get lbConditionReturnedLabel => 'Condition when returned';
+
+  @override
+  String lbConditionWhenLent(String condition) {
+    return 'Condition when lent: $condition';
+  }
+
+  @override
+  String get lbLentOnLabel => 'Lent on';
+
+  @override
+  String get lbBorrowedOnLabel => 'Borrowed on';
+
+  @override
+  String get lbLentToLabel => 'Lent to';
+
+  @override
+  String get lbBorrowedFromLabel => 'Borrowed from';
+
+  @override
+  String get lbDueBackLabel => 'Due back';
+
+  @override
+  String get lbReturnedOnLabel => 'Returned on';
+
+  @override
+  String get lbPhotoSection => 'Photo';
+
+  @override
+  String get lbPhotoHelp =>
+      'Optional. Location and other details are removed before it is uploaded.';
+
+  @override
+  String get lbPhotoAdd => 'Add a photo';
+
+  @override
+  String get lbPhotoReplace => 'Replace photo';
+
+  @override
+  String get lbPhotoRemove => 'Remove photo';
+
+  @override
+  String get lbPhotoLabel => 'Photo of the item';
+
+  @override
+  String get lbPhotoLoading => 'Loading the photo';
+
+  @override
+  String get lbPhotoRetry => 'Load the photo again';
+
+  @override
+  String get lbPhotoUploading => 'Uploading the photo';
+
+  @override
+  String get lbAckConfirm => 'I have it';
+
+  @override
+  String get lbAckDecline => 'I don\'t have it';
+
+  @override
+  String get lbAckDeclineTitle => 'You don\'t have it?';
+
+  @override
+  String get lbAckDeclineBody => 'The lender is told that you don\'t have it.';
+
+  @override
+  String get lbAckConfirmedDone => 'Confirmed.';
+
+  @override
+  String get lbAckDeclinedDone => 'The lender is told you don\'t have it.';
+
+  @override
+  String get lbMarkReturned => 'Mark returned';
+
+  @override
+  String get lbReturnedDone => 'Marked returned.';
+
+  @override
+  String get lbCloseItem => 'Lost or damaged';
+
+  @override
+  String get lbCloseNoteLabel => 'Note';
+
+  @override
+  String get lbCloseNoteHelp => 'Both of you see this note.';
+
+  @override
+  String get lbCompensationAsk => 'Ask for compensation';
+
+  @override
+  String get lbCompensationHelp =>
+      'Creates a money record for this amount that the borrower confirms.';
+
+  @override
+  String get lbCompensationAmountLabel => 'Compensation amount';
+
+  @override
+  String get lbCompensationLabel => 'Compensation';
+
+  @override
+  String get lbCompensationView => 'View the money record';
+
+  @override
+  String get lbClosedDone => 'Recorded as lost or damaged.';
+
+  @override
+  String get lbGiveAway => 'Give it away';
+
+  @override
+  String get lbGiveAwayTitle => 'Give it away?';
+
+  @override
+  String get lbGiveAwayBody =>
+      'The item stays with them for good and the record is closed.';
+
+  @override
+  String get lbGivenAwayDone => 'Given away.';
+
+  @override
+  String lbErrLinkIneligible(String reason) {
+    return 'This transaction can\'t be linked to the loan: $reason';
+  }
+
+  @override
+  String get lbErrLinkAmountMismatch =>
+      'Choose a transaction of exactly the loan\'s amount and currency.';
+
+  @override
+  String lbErrLinkAmountMismatchAmount(String amount) {
+    return 'Choose a transaction of exactly $amount.';
+  }
+
+  @override
+  String get lbErrTransactionAlreadyLinked =>
+      'This transaction is already recorded as money lent, borrowed or repaid.';
+
+  @override
+  String get lbErrNoDeclinedTransfer =>
+      'There is no transfer left to sort out for this loan.';
+
+  @override
+  String get lbErrNotDeclined =>
+      'Only a declined loan\'s transfer is sorted out here.';
+
+  @override
+  String get lbErrItemNotShared =>
+      'Only shared item records take proposals. Edit a private record directly.';
+
+  @override
+  String get lbLinkReasonNeedExpense =>
+      'choose an expense (money that left your account).';
+
+  @override
+  String get lbLinkReasonNeedIncome =>
+      'choose an income (money that arrived in your account).';
+
+  @override
+  String get lbLinkReasonVoided => 'it is deleted.';
+
+  @override
+  String get lbLinkReasonNotPosted => 'it is still pending or a draft.';
+
+  @override
+  String get lbLinkReasonTransfer => 'it is part of a transfer.';
+
+  @override
+  String get lbLinkReasonGroup =>
+      'it is linked to a group expense or settlement.';
+
+  @override
+  String get lbLinkReasonRefunds =>
+      'it has refunds or reimbursements linked to it.';
+
+  @override
+  String get lbLinkReasonSubscription =>
+      'it is recorded as a subscription payment.';
+
+  @override
+  String get lbLinkReasonGoal => 'it is recorded as a goal contribution.';
+
+  @override
+  String get lbLinkReasonRecurring => 'it was made by a recurring rule.';
+
+  @override
+  String get lbLinkReasonAccountInactive =>
+      'its account is archived or closed.';
+
+  @override
+  String get lbLinkReasonOther => 'it is not eligible.';
+
+  @override
+  String get lbLinkReasonLinkedElsewhere =>
+      'another feature already uses it (a loan EMI, reimbursement, kitty, investment, gift, owned item or cash envelope). Unlink it there first.';
+
+  @override
+  String get lbWaitingResolveTransfer => 'Decide what happens to your transfer';
+
+  @override
+  String get lbAckPendingOwnerBorrower =>
+      'Waiting for them to confirm they lent it';
+
+  @override
+  String get lbAckPendingConfirmLent => 'Please confirm you lent it';
+
+  @override
+  String get lbAckConfirmedByLender => 'Confirmed by the lender';
+
+  @override
+  String get lbAckConfirmedByYou => 'You confirmed it';
+
+  @override
+  String get lbAckDeclinedOwnerBorrower => 'They said they didn\'t lend it';
+
+  @override
+  String get lbAckDeclinedNotLent => 'You said you didn\'t lend it';
+
+  @override
+  String get lbAckConfirmLent => 'I lent it';
+
+  @override
+  String get lbAckDeclineLent => 'I didn\'t lend this';
+
+  @override
+  String get lbAckDeclineLentTitle => 'You didn\'t lend it?';
+
+  @override
+  String get lbAckDeclineLentBody =>
+      'The borrower is told that you didn\'t lend it.';
+
+  @override
+  String get lbAckDeclinedLentDone =>
+      'The borrower is told you didn\'t lend it.';
+
+  @override
+  String get lbEvConversionCancelled =>
+      'Group balance move withdrawn (the other person deleted their account)';
+
+  @override
+  String get lbEvDeclinedTransferVoided => 'Transfer voided after the decline';
+
+  @override
+  String get lbEvDeclinedTransferKept => 'Transfer kept after the decline';
+
+  @override
+  String get lbWarnDeclinedTransferOpen =>
+      'They declined this loan, but the lending transfer you recorded is still in your account. The loan counts nothing in \"Owed to me\" or \"I owe\". Void the transfer if the money never moved, or keep it if it did (it never counts as income or spending).';
+
+  @override
+  String get lbDeclinedTransferTitle => 'Your transfer for a declined loan';
+
+  @override
+  String get lbDeclinedTransferVoid => 'Void the transfer';
+
+  @override
+  String get lbDeclinedTransferKeep => 'Keep it';
+
+  @override
+  String get lbDeclinedTransferVoidTitle => 'Void the transfer?';
+
+  @override
+  String get lbDeclinedTransferVoidBody =>
+      'Do this if the money never moved. The transfer is voided and your account balance goes back.';
+
+  @override
+  String get lbDeclinedTransferKeepTitle => 'Keep the transfer?';
+
+  @override
+  String get lbDeclinedTransferKeepBody =>
+      'Do this if the money did move. It stays in your account as a lending transfer, never income or spending, and this warning stops.';
+
+  @override
+  String get lbDeclinedTransferVoidedDone => 'Transfer voided.';
+
+  @override
+  String get lbDeclinedTransferKeptDone => 'Transfer kept.';
+
+  @override
+  String lbChangeItemName(String name) {
+    return 'Name: $name';
+  }
+
+  @override
+  String get lbChangeNewPhoto => 'A new photo';
+
+  @override
+  String get lbChangeNoPhoto => 'No photo';
+
+  @override
+  String lbChangeConditionNote(String note) {
+    return 'Condition note: $note';
+  }
+
+  @override
+  String get lbChangeNoConditionNote => 'No condition note';
+
+  @override
+  String lbChangeDueBack(String date) {
+    return 'Due back: $date';
+  }
+
+  @override
+  String get lbChangeNoDueBack => 'No due-back date';
+
+  @override
+  String get lbLinkNewTransfer => 'A new lending transfer in an account';
+
+  @override
+  String get lbLinkNewTransferHelp =>
+      'Montra records the money in that account. It changes the balance, never income or spending.';
+
+  @override
+  String get lbLinkExisting => 'A transaction I already have';
+
+  @override
+  String get lbLinkExistingHelp =>
+      'For example a bank transfer you imported. It becomes a lending transfer, so it is never counted twice and never as income or spending.';
+
+  @override
+  String get lbLinkExistingTitle => 'Choose your transaction';
+
+  @override
+  String get lbLinkExistingExplain =>
+      'Your transactions of exactly this amount, within 30 days, closest first. The one you choose becomes a lending transfer: your balance stays the same and it leaves income and spending.';
+
+  @override
+  String get lbLinkCandidatesEmptyTitle => 'No matching transaction';
+
+  @override
+  String get lbLinkCandidatesEmptyBody =>
+      'None of your expenses or incomes within 30 days has exactly this amount. Go back and record a new transfer in an account instead.';
+
+  @override
+  String get lbLinkCandidateExpense => 'Expense';
+
+  @override
+  String get lbLinkCandidateIncome => 'Income';
+
+  @override
+  String get lbConfirmWithExisting => 'Confirm and link a transaction I have';
+
+  @override
+  String get lbLinkedExistingDone => 'Linked. It is a lending transfer now.';
+
+  @override
+  String get lbForgiveRecordGift => 'Also add it to my Gift Register';
+
+  @override
+  String get lbForgiveRecordGiftHelp =>
+      'Recorded as a gift given to them on your private Gift Register. Turn it off to keep it only in this loan\'s history.';
+
+  @override
+  String get lbSharedNoteLabel => 'Note (both of you see it)';
+
+  @override
+  String get lbItemSharedHelpBorrowed =>
+      'Your friend sees it and confirms they lent it.';
+
+  @override
+  String lbItemProposeHelp(String name) {
+    return '$name accepts or rejects the change. Until then the record stays as it is. Your private note is not part of it.';
+  }
+
+  @override
+  String get lbPersonNotFoundTitle => 'Nothing recorded with this person';
+
+  @override
+  String get lbPersonNotFoundBody =>
+      'You have no money or things recorded with them that you can see.';
+
+  @override
+  String get lbPersonNotFoundAction => 'Back to Lend & Borrow';
+
+  @override
+  String get lbPersonTitle => 'Person';
+
+  @override
+  String get lbNetWithPerson => 'Net with this person';
+
+  @override
+  String get lbPersonNoMoney => 'No money records with this person.';
+
+  @override
+  String get lbPersonNoThings => 'No things with this person.';
+
+  @override
+  String get lbNewWithPerson => 'New record';
+
+  @override
+  String get lbMoveToLendBorrow => 'Move to Lend & Borrow';
+
+  @override
+  String get lbMoveTitle => 'Move to Lend & Borrow';
+
+  @override
+  String lbMoveWith(String name, String group) {
+    return 'With $name in $group';
+  }
+
+  @override
+  String get lbMoveHelp =>
+      'The other person accepts. Then a matching group settlement marked \"Moved to Lend & Borrow\" is recorded and a shared loan opens for the same amount, so either of you can leave the group while the debt stays on record.';
+
+  @override
+  String get lbMoveAmountHelp =>
+      'Leave empty for the balance the group suggests between you two.';
+
+  @override
+  String get lbMoveSubmit => 'Ask them to accept';
+
+  @override
+  String get lbMoveSentDone => 'Sent. The balance moves when they accept.';
+
+  @override
+  String get lbMovedBadge => 'Moved to Lend & Borrow';
+
+  @override
+  String get lbOpenIou => 'Open in Lend & Borrow';
+
+  @override
+  String lbRecordedHeading(String currency) {
+    return 'Lend & Borrow in $currency';
+  }
+
+  @override
+  String get lbNetWorthWithRecorded => 'Net worth with recorded loans';
+
+  @override
+  String get lbErrRepaymentExceedsRemaining =>
+      'This is more than what remains (including interest) on that date.';
+
+  @override
+  String lbErrRepaymentExceedsRemainingAmount(String remaining) {
+    return 'This is more than what remains (including interest) on that date: $remaining.';
+  }
+
+  @override
+  String get lbErrDateBeforeGiven => 'The date is before the money was given.';
+
+  @override
+  String get lbErrTermsNeedAcceptance =>
+      'The other person must accept changes to a confirmed loan. Propose the change instead.';
+
+  @override
+  String get lbErrChangeBelowRepaid =>
+      'Repayments and forgiven amounts already recorded would be more than this amount.';
+
+  @override
+  String get lbErrReadOnly =>
+      'This record is read-only now; its history stays visible.';
+
+  @override
+  String get lbErrRemindersMuted => 'They muted reminders for this loan.';
+
+  @override
+  String get lbErrReminderTooSoon =>
+      'You can send one reminder a week for each loan.';
+
+  @override
+  String get lbErrNotShared =>
+      'Only shared loans take proposals. Edit a private record directly.';
+
+  @override
+  String get lbErrEditPendingDirectly =>
+      'Edit the loan directly until it is confirmed.';
+
+  @override
+  String get lbErrNoBalanceToMove =>
+      'There is no balance between you two to move.';
+
+  @override
+  String get lbErrAmountExceedsGroupBalance =>
+      'The amount is more than the balance between you two in this group.';
+
+  @override
+  String lbErrAmountExceedsGroupBalanceMax(String max) {
+    return 'The amount is more than the balance between you two in this group (at most $max).';
+  }
+
+  @override
+  String get lbErrSettlementConverted =>
+      'This balance was moved to Lend & Borrow; change it there.';
+
+  @override
+  String get lbErrNotOpen => 'This loan is no longer open.';
+
+  @override
+  String get lbErrNotPending => 'This loan is not waiting for confirmation.';
+
+  @override
+  String get lbErrNotDraft => 'Only a draft can be sent or kept private.';
+
+  @override
+  String get lbErrNotConfirmed =>
+      'Confirm the loan before recording it in your account.';
+
+  @override
+  String get lbErrProposalPending =>
+      'A proposed change is already waiting for an answer.';
+
+  @override
+  String get lbErrProposalAnswered => 'This proposal was already answered.';
+
+  @override
+  String get lbErrAccountAlreadyLinked =>
+      'This is already recorded in one of your accounts.';
+
+  @override
+  String get lbErrConversionPending =>
+      'A move of this balance is already waiting for confirmation.';
+
+  @override
+  String get lbErrGroupBalanceChanged =>
+      'The group balance changed. Ask for a new move to Lend & Borrow.';
+
+  @override
+  String get lbErrItemClosed => 'This item loan is already closed.';
+
+  @override
+  String get lbErrItemAnswered => 'This was already answered.';
+
+  @override
+  String get lbErrNothingRemaining => 'Nothing remains to forgive.';
+
+  @override
+  String get lbErrRepaymentAnswered => 'This repayment was already answered.';
+
+  @override
+  String get lbErrRepaymentNotConfirmed =>
+      'Confirm the repayment before recording it in your account.';
+
+  @override
+  String get lbErrRepaymentRejected => 'This repayment was rejected.';
+
+  @override
+  String lbErrLimitIous(String limit) {
+    return 'You can keep up to $limit open money records. Settle or forgive ones that are done.';
+  }
+
+  @override
+  String lbErrLimitItems(String limit) {
+    return 'You can keep up to $limit open item loans. Close the ones that are done.';
+  }
+
+  @override
+  String get calendarKindGiftEvent => 'Gift event';
+
+  @override
+  String get calendarKindWarrantyEnd => 'Warranty ends';
+
+  @override
+  String get calendarKindReturnWindowEnd => 'Return window ends';
+
+  @override
+  String get calendarKindServiceDue => 'Service due';
+
+  @override
+  String get calendarKindMoneyMapReview => 'Money Map review';
+
+  @override
+  String get homePlanGifts => 'Gifts';
+
+  @override
+  String get notifCategoryGiftRegister => 'Gift register';
+
+  @override
+  String get searchSectionGiftFamilies => 'Gift families';
+
+  @override
+  String get searchSectionGiftEvents => 'Gift events';
+
+  @override
+  String get widgetGiftEvents => 'Gift events';
+
+  @override
+  String get widgetGiftEventsHelp =>
+      'Upcoming events in your gift register, with planned amounts';
+
+  @override
+  String get giftTitle => 'Gift register';
+
+  @override
+  String get giftAdd => 'Add';
+
+  @override
+  String get giftAddTitle => 'Add to the gift register';
+
+  @override
+  String get giftAddGave => 'I gave';
+
+  @override
+  String get giftAddReceived => 'I received';
+
+  @override
+  String get giftAddEvent => 'Add event';
+
+  @override
+  String get giftAddAtEvent => 'Add a gift at this event';
+
+  @override
+  String get giftAddedByYou => 'Added by you';
+
+  @override
+  String get giftAddedByFormer => 'Added by a former editor';
+
+  @override
+  String giftAddedByName(String name) {
+    return 'Added by $name';
+  }
+
+  @override
+  String get giftAddedByLabel => 'Added by';
+
+  @override
+  String get giftSomeoneElse => 'A Montra member';
+
+  @override
+  String get giftAllEvents => 'All gift events';
+
+  @override
+  String get giftAlreadyDeposited => 'This cash is already deposited.';
+
+  @override
+  String get giftAmount => 'Amount';
+
+  @override
+  String get giftArchive => 'Archive';
+
+  @override
+  String get giftUnarchive => 'Restore';
+
+  @override
+  String get giftArchived => 'Archived';
+
+  @override
+  String get giftStatus => 'Status';
+
+  @override
+  String get giftAtThisEvent => 'Gifts at this event';
+
+  @override
+  String giftCheckEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return 'Check the $_temp0';
+  }
+
+  @override
+  String get giftCity => 'City';
+
+  @override
+  String get giftCoEditorTitle => 'Co-editor';
+
+  @override
+  String get giftCoEditorHelp =>
+      'Invite one friend on Montra to see and edit your whole register; they get access only once they accept. Entries show who added them. Removing them ends their access at once; their entries stay.';
+
+  @override
+  String get giftCoEditorAdd => 'Add co-editor';
+
+  @override
+  String get giftCoEditorAddTitle => 'Share your gift register?';
+
+  @override
+  String giftCoEditorAddBody(String name) {
+    return '$name will see and edit your whole gift register.';
+  }
+
+  @override
+  String get giftCoEditorRemove => 'Remove';
+
+  @override
+  String get giftCoEditorRemoveTitle => 'Remove the co-editor?';
+
+  @override
+  String get giftCoEditorRemoveBody =>
+      'Their access ends at once. Their past entries stay, shown as added by a former editor.';
+
+  @override
+  String giftCoEditorSince(String date) {
+    return 'Co-editor since $date';
+  }
+
+  @override
+  String giftYouCoEdit(String name) {
+    return 'You co-edit $name\'s gift register.';
+  }
+
+  @override
+  String get giftLeave => 'Stop co-editing';
+
+  @override
+  String get giftLeaveTitle => 'Stop co-editing this register?';
+
+  @override
+  String get giftLeaveBody =>
+      'You will no longer see it. Your entries stay with its owner.';
+
+  @override
+  String giftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gifts',
+      one: '1 gift',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftCountEnvelopes => 'Count envelopes';
+
+  @override
+  String giftCountSummary(String entries, String counted, String difference) {
+    return 'Entries $entries · Counted $counted · Difference $difference';
+  }
+
+  @override
+  String get giftCountedBy => 'Counted by';
+
+  @override
+  String get giftCountedTotal => 'Cash counted';
+
+  @override
+  String get giftCounterLabel => 'Count the envelope cash';
+
+  @override
+  String giftCreateCard(String name) {
+    return 'Create a card for \"$name\"';
+  }
+
+  @override
+  String giftNewCard(String name) {
+    return '$name (new card)';
+  }
+
+  @override
+  String get giftCurrency => 'Currency';
+
+  @override
+  String get giftDashEmpty => 'No gift events in the next 30 days.';
+
+  @override
+  String giftDashPlanned(String amounts) {
+    return 'Planned: $amounts';
+  }
+
+  @override
+  String get giftDate => 'Date';
+
+  @override
+  String get giftDateEvent => 'The event date';
+
+  @override
+  String get giftDateToday => 'Today';
+
+  @override
+  String get giftDefaultCurrency => 'Default currency';
+
+  @override
+  String get giftDeposit => 'Deposit';
+
+  @override
+  String get giftDepositHelp =>
+      'Optional: records it as income (Gifts received) in this account.';
+
+  @override
+  String get giftDepositIncomplete =>
+      'Choose an account and an amount for each part.';
+
+  @override
+  String get giftDepositIntro =>
+      'Records the counted cash as income in the category \"Gifts received\", into one account or split across accounts. The parts must add up to the cash counted.';
+
+  @override
+  String get giftDepositSplit => 'Split across another account';
+
+  @override
+  String get giftDepositStart => 'Deposit the cash';
+
+  @override
+  String get giftDepositTitle => 'Deposit (optional)';
+
+  @override
+  String get giftDeposited => 'Deposited.';
+
+  @override
+  String get giftDepositedInto => 'Deposited into';
+
+  @override
+  String get giftDifference => 'Difference';
+
+  @override
+  String giftDifferenceLine(String entries, String counted, String difference) {
+    return 'Entries $entries · Counted $counted · $difference difference';
+  }
+
+  @override
+  String get giftMatched => 'No difference';
+
+  @override
+  String get giftDirectionGiven => 'Given';
+
+  @override
+  String get giftDirectionReceived => 'Received';
+
+  @override
+  String get giftEntriesCash => 'Cash entered';
+
+  @override
+  String giftEntriesCashValue(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count envelopes',
+      one: '1 envelope',
+    );
+    return '$amount in $_temp0';
+  }
+
+  @override
+  String get giftEntriesItems => 'Items entered';
+
+  @override
+  String get giftEntriesEmpty => 'No envelopes entered yet.';
+
+  @override
+  String get giftEntriesTitle => 'Entries';
+
+  @override
+  String get giftEntryDeleteTitle => 'Remove this entry';
+
+  @override
+  String get giftEntryDeleteBody =>
+      'Remove this entry entered by mistake? A linked transaction stays in your transactions.';
+
+  @override
+  String giftEnvelopeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count envelopes',
+      one: '1 envelope',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftEnvelopeHint =>
+      'Type the family, press next, type the amount and press Enter. The envelope number counts up by itself.';
+
+  @override
+  String get giftEnvelopeItem => 'An item, not cash';
+
+  @override
+  String get giftEnvelopeNumber => 'Envelope no.';
+
+  @override
+  String giftEnvelopeNumberShort(int number) {
+    return 'Envelope $number';
+  }
+
+  @override
+  String get giftEnvelopeSave => 'Save';
+
+  @override
+  String get giftEnvelopesIntro =>
+      'Enter every envelope fast, then check the total against the cash you count.';
+
+  @override
+  String get giftEnvelopesTitle => 'Envelopes';
+
+  @override
+  String giftRunningTotal(String total, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count envelopes',
+      one: '1 envelope',
+    );
+    return 'Total $total, $_temp0';
+  }
+
+  @override
+  String get giftErrCoEditorExists =>
+      'Your register already has a co-editor. Remove them first.';
+
+  @override
+  String get giftErrCoEditorFriend => 'Choose one of your friends.';
+
+  @override
+  String get giftErrCountFirst => 'Count the cash first, then deposit it.';
+
+  @override
+  String get giftErrCurrencyMismatch =>
+      'That transaction is in another currency than the gift.';
+
+  @override
+  String giftErrDepositMismatch(String counted, String splits) {
+    return 'The deposit must add up to the cash counted ($counted); the parts add up to $splits.';
+  }
+
+  @override
+  String get giftErrDeposited =>
+      'The cash in this currency is already counted and deposited.';
+
+  @override
+  String giftErrEnvelopeTaken(String number) {
+    return 'Envelope $number is already entered at this event.';
+  }
+
+  @override
+  String get giftErrEventHasGifts =>
+      'This event has gifts recorded. Remove them first.';
+
+  @override
+  String get giftErrFamilyHasGifts =>
+      'This family has gifts recorded. Archive the card instead.';
+
+  @override
+  String get giftErrIsOurs =>
+      'Gifts at your own event are entered as received (count envelopes).';
+
+  @override
+  String giftErrLimit(String limit) {
+    return 'You can keep up to $limit of these.';
+  }
+
+  @override
+  String get giftErrNotOurs => 'Envelope counting is for your own events.';
+
+  @override
+  String get giftErrNothingToDeposit => 'No cash was counted.';
+
+  @override
+  String get giftErrOwnerLeave =>
+      'This is your own register. Remove your co-editor instead.';
+
+  @override
+  String get giftErrPdfTooLarge => 'Too many rows for a PDF. Choose CSV.';
+
+  @override
+  String get giftErrTransactionLinked =>
+      'This transaction is already linked to another gift.';
+
+  @override
+  String get giftErrTransactionType =>
+      'Link an expense to a gift given, or an income to a gift received.';
+
+  @override
+  String giftEstimatedAmount(String amount) {
+    return '$amount (estimated)';
+  }
+
+  @override
+  String get giftEstimatedHelp => 'Labelled \"estimated\" everywhere.';
+
+  @override
+  String get giftEstimatedValue => 'Estimated value';
+
+  @override
+  String giftItemsEstimated(String amount) {
+    return '$amount in items (estimated)';
+  }
+
+  @override
+  String get giftEvent => 'Event';
+
+  @override
+  String get giftEventDate => 'Date';
+
+  @override
+  String get giftEventDeleteTitle => 'Delete this event?';
+
+  @override
+  String get giftEventDeleteBody =>
+      'Only an event without gifts can be deleted.';
+
+  @override
+  String get giftEventEdit => 'Edit event';
+
+  @override
+  String get giftEventName => 'Event name';
+
+  @override
+  String get giftEventNameHint => 'Neha\'s wedding';
+
+  @override
+  String get giftEventNone => 'No event';
+
+  @override
+  String get giftEventRequired => 'Enter a name and a date.';
+
+  @override
+  String get giftEventTitle => 'Event';
+
+  @override
+  String get giftEventType => 'Type';
+
+  @override
+  String get giftEventsTitle => 'Gift events';
+
+  @override
+  String get giftExport => 'Export';
+
+  @override
+  String get giftExportCsv => 'CSV (spreadsheet)';
+
+  @override
+  String get giftExportPdf => 'PDF';
+
+  @override
+  String get giftExportEvent => 'Export this event\'s gifts';
+
+  @override
+  String get giftExportRegister => 'Export the register';
+
+  @override
+  String get giftExporting => 'Preparing the file…';
+
+  @override
+  String get giftFamiliesEmpty => 'No family cards yet';
+
+  @override
+  String get giftFamiliesEmptyBody =>
+      'Add the families and people you exchange gifts with. They stay private.';
+
+  @override
+  String get giftFamiliesNoMatch => 'No family matches';
+
+  @override
+  String get giftFamiliesPrivate =>
+      'Private to you (and your co-editor). Never matched to Montra users and never contacted.';
+
+  @override
+  String get giftFamiliesTitle => 'Families';
+
+  @override
+  String get giftFamily => 'Family or person';
+
+  @override
+  String get giftFamilyAdd => 'Add family';
+
+  @override
+  String get giftFamilyEdit => 'Edit family';
+
+  @override
+  String get giftFamilyDeleteTitle => 'Delete this card?';
+
+  @override
+  String get giftFamilyDeleteBody =>
+      'The card has no gifts, so it can be deleted.';
+
+  @override
+  String get giftFamilyKeepHint =>
+      'A card with gifts can be archived, not deleted.';
+
+  @override
+  String get giftFamilyName => 'Name';
+
+  @override
+  String get giftFamilyRequired => 'Choose a family or type a name.';
+
+  @override
+  String get giftFamilyTitle => 'Family';
+
+  @override
+  String get giftFinish => 'Finish';
+
+  @override
+  String get giftFinishTitle => 'Finish counting';
+
+  @override
+  String get giftGiftsLabel => 'Gifts';
+
+  @override
+  String giftGivenRecorded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gifts given are recorded.',
+      one: 'A gift given is recorded.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftHistoryLine(String what, String date) {
+    return '$what on $date';
+  }
+
+  @override
+  String giftHistoryLineAt(String what, String event, String date) {
+    return '$what at $event ($date)';
+  }
+
+  @override
+  String get giftHostFamily => 'Host family';
+
+  @override
+  String get giftHostFamilyNone => 'No host family';
+
+  @override
+  String get giftItemName => 'What is the item?';
+
+  @override
+  String get giftItemRequired => 'Say what the item is.';
+
+  @override
+  String get giftKindCash => 'Cash';
+
+  @override
+  String get giftKindItem => 'Item';
+
+  @override
+  String giftLastGift(String date) {
+    return 'Last gift: $date';
+  }
+
+  @override
+  String giftLimitOf(int count, int max) {
+    return '$count of $max';
+  }
+
+  @override
+  String get giftLimitsTitle => 'Fair use';
+
+  @override
+  String get giftLoading => 'Loading the gift register';
+
+  @override
+  String get giftLoadMore => 'Load more';
+
+  @override
+  String get giftManage => 'Manage';
+
+  @override
+  String get giftManageSeasons => 'Manage gifting seasons';
+
+  @override
+  String get giftMarkGiven => 'Mark given';
+
+  @override
+  String get giftMarkedGiven => 'Recorded as given.';
+
+  @override
+  String get giftMembers => 'Members';
+
+  @override
+  String get giftMembersHelp => 'One name per line';
+
+  @override
+  String get giftMoreActions => 'More actions';
+
+  @override
+  String get giftMyRegister => 'My register';
+
+  @override
+  String giftTheirRegister(String name) {
+    return '$name\'s register (co-editor)';
+  }
+
+  @override
+  String get giftRegisterLabel => 'Register';
+
+  @override
+  String get giftNameRequired => 'Enter a name.';
+
+  @override
+  String get giftNoHostedEvents => 'No events hosted by them yet.';
+
+  @override
+  String get giftNoPlanned => 'No amount planned yet.';
+
+  @override
+  String get giftNoneAtEvent => 'No gifts recorded at this event yet.';
+
+  @override
+  String get giftNotFoundTitle => 'Not available';
+
+  @override
+  String get giftNotFoundBody =>
+      'This isn\'t in a gift register you can open. It may have been removed, or your co-editor access ended.';
+
+  @override
+  String get giftNote => 'Note';
+
+  @override
+  String get giftNoteHint => 'Gave with Ma, from both of us';
+
+  @override
+  String get giftNotes => 'Notes';
+
+  @override
+  String get giftNothingYet => 'Nothing recorded yet.';
+
+  @override
+  String get giftPaidFrom => 'Paid from';
+
+  @override
+  String get giftPaidFromHelp =>
+      'Optional: records it as an expense (Gifts given) in this account.';
+
+  @override
+  String get giftPaidFromNone => 'Not recorded in an account';
+
+  @override
+  String get giftPastEmpty => 'No past events.';
+
+  @override
+  String giftPercentValue(int percent) {
+    return '$percent percent';
+  }
+
+  @override
+  String get giftPhoto => 'Gift photo';
+
+  @override
+  String get giftPhotoAdd => 'Add photo';
+
+  @override
+  String get giftPhotoReplace => 'Replace photo';
+
+  @override
+  String get giftPhotoUploading => 'Uploading…';
+
+  @override
+  String get giftPickEvent => 'Choose an event';
+
+  @override
+  String get giftPickFamily => 'Choose a family';
+
+  @override
+  String get giftPlanned => 'Planned';
+
+  @override
+  String get giftPlannedAmount => 'Planned amount';
+
+  @override
+  String get giftPlannedSaved => 'Planned amount saved.';
+
+  @override
+  String get giftPrefilledPlanned =>
+      'Filled in with the planned amount; change it if needed.';
+
+  @override
+  String get giftPrivacyNote =>
+      'Your gift register is private: only you and your co-editor can see it.';
+
+  @override
+  String get giftQuietHint => 'Suggestions are off by default for condolence.';
+
+  @override
+  String get giftQuietNote => 'A quiet record for a condolence visit.';
+
+  @override
+  String get giftRecentEmpty => 'No gifts recorded yet.';
+
+  @override
+  String get giftRecentTitle => 'Recent entries';
+
+  @override
+  String giftReciprocityTitle(String family) {
+    return 'History with $family';
+  }
+
+  @override
+  String get giftRecordNotice => 'This is a record, not money owed.';
+
+  @override
+  String get giftRelation => 'Relation';
+
+  @override
+  String get giftRelationCloseFamily => 'Close family';
+
+  @override
+  String get giftRelationRelative => 'Relative';
+
+  @override
+  String get giftRelationFriend => 'Friend';
+
+  @override
+  String get giftRelationColleague => 'Colleague';
+
+  @override
+  String get giftRelationNeighbour => 'Neighbour';
+
+  @override
+  String get giftRelationOther => 'Other';
+
+  @override
+  String get giftRelationNone => 'Not set';
+
+  @override
+  String get giftRelationTableTitle => 'Amounts by relation';
+
+  @override
+  String get giftRelationTableHelp =>
+      'Used by \"fixed by relation\", and when there is no history with a family.';
+
+  @override
+  String get giftRuleTitle => 'Suggestion rule';
+
+  @override
+  String get giftRuleMatchLast => 'Match what they last gave';
+
+  @override
+  String giftRuleLastPlusPercent(int percent) {
+    return 'What they last gave + $percent %';
+  }
+
+  @override
+  String get giftRuleRelationTable => 'Fixed by relation';
+
+  @override
+  String get giftRuleAverage => 'Average of what they gave';
+
+  @override
+  String get giftSaveCount => 'Save the count';
+
+  @override
+  String get giftSaved => 'Gift saved.';
+
+  @override
+  String get giftSavedCount => 'Saved count';
+
+  @override
+  String get giftSearchFamilies => 'Search families';
+
+  @override
+  String get giftSeasonAdd => 'Add season';
+
+  @override
+  String get giftSeasonAddCurrency => 'Budget in another currency';
+
+  @override
+  String get giftSeasonAlert100 => 'Budget fully used';
+
+  @override
+  String get giftSeasonAlert80 => '80 % of the budget used';
+
+  @override
+  String get giftSeasonAlertsTitle => 'Alerts';
+
+  @override
+  String get giftSeasonBudget => 'Budget';
+
+  @override
+  String get giftSeasonBudgets => 'Budget per currency';
+
+  @override
+  String get giftSeasonDeleteTitle => 'Delete this season?';
+
+  @override
+  String get giftSeasonDeleteBody => 'Its budget goes; gifts and events stay.';
+
+  @override
+  String get giftSeasonEdit => 'Edit season';
+
+  @override
+  String get giftSeasonEnd => 'Ends on';
+
+  @override
+  String get giftSeasonExplain =>
+      'Planned amounts and gifts given dated in the season count against its budget. You get an alert at 80 % and 100 %.';
+
+  @override
+  String get giftSeasonName => 'Season name';
+
+  @override
+  String get giftSeasonNameHint => 'Wedding season Nov–Feb';
+
+  @override
+  String get giftSeasonNoAlerts => 'No alerts yet.';
+
+  @override
+  String get giftSeasonNothingYet => 'Nothing planned or given yet.';
+
+  @override
+  String giftSeasonPercent(int percent) {
+    return '$percent % of the budget used';
+  }
+
+  @override
+  String get giftSeasonRequired => 'Enter a name, a start and an end.';
+
+  @override
+  String giftSeasonSplit(String given, String planned) {
+    return 'Given $given · Planned $planned';
+  }
+
+  @override
+  String get giftSeasonStart => 'Starts on';
+
+  @override
+  String get giftSeasonTitle => 'Season';
+
+  @override
+  String giftSeasonUsed(String used, String budget) {
+    return '$used of $budget';
+  }
+
+  @override
+  String giftSeasonUsedNoBudget(String used) {
+    return '$used (no budget in this currency)';
+  }
+
+  @override
+  String get giftSeasonsEmpty => 'No gifting seasons yet';
+
+  @override
+  String get giftSeasonsEmptyBody =>
+      'Set a date range and a budget, for example for the wedding season.';
+
+  @override
+  String get giftSeasonsNoneCurrent => 'No season is running now.';
+
+  @override
+  String get giftSeasonsTitle => 'Gifting seasons';
+
+  @override
+  String get giftSeeAll => 'Open the gift register';
+
+  @override
+  String get giftSettingsSaved => 'Settings saved.';
+
+  @override
+  String get giftSettingsTitle => 'Gift register settings';
+
+  @override
+  String get giftShagunRounding => 'Shagun rounding';
+
+  @override
+  String get giftShagunRoundingHelp =>
+      'Round to the nearest hundred, then add 1 so it ends in 1 (₹500 → ₹501).';
+
+  @override
+  String get giftShowArchived => 'Show archived cards';
+
+  @override
+  String get giftSideOurs => 'Our event';
+
+  @override
+  String get giftSideTheirs => 'Their event';
+
+  @override
+  String giftStepAverage(int count, String sum, String amount) {
+    return 'Average of the $count cash gifts they gave ($sum in all) = $amount';
+  }
+
+  @override
+  String giftStepLastReceived(String amount, String date) {
+    return 'They last gave $amount on $date.';
+  }
+
+  @override
+  String giftStepLastReceivedAt(String amount, String event, String date) {
+    return 'They last gave $amount at $event ($date).';
+  }
+
+  @override
+  String get giftStepNoHistory =>
+      'No cash gift from them in this currency yet, so your amount for their relation is used.';
+
+  @override
+  String giftStepPercent(int percent, String amount) {
+    return '+ $percent % = $amount';
+  }
+
+  @override
+  String giftStepRelation(String relation, String amount) {
+    return 'Your amount for $relation: $amount';
+  }
+
+  @override
+  String giftStepResult(String amount) {
+    return 'Suggested: $amount';
+  }
+
+  @override
+  String giftStepRounding(String from, String step, String amount) {
+    return 'Shagun rounding: $from to the nearest $step, plus 1 = $amount';
+  }
+
+  @override
+  String get giftSuggestedTitle => 'Suggested amount';
+
+  @override
+  String get giftSuggestionNoFamily =>
+      'Choose a host family to see a suggestion.';
+
+  @override
+  String get giftSuggestionNoHistory =>
+      'No suggestion: nothing received from them in this currency and no amount for their relation.';
+
+  @override
+  String get giftSuggestionNoRelation =>
+      'No suggestion: set their relation on the family card.';
+
+  @override
+  String get giftSuggestionNoRelationAmount =>
+      'No suggestion: set an amount for their relation in the settings.';
+
+  @override
+  String get giftSuggestionOff => 'Suggestions are off for this event.';
+
+  @override
+  String get giftSuggestionsSwitch => 'Suggest an amount';
+
+  @override
+  String get giftTabPast => 'Past';
+
+  @override
+  String get giftTabUpcoming => 'Upcoming';
+
+  @override
+  String get giftTheirEvents => 'Their events';
+
+  @override
+  String giftTheyGaveTotal(String currency) {
+    return 'They gave you ($currency)';
+  }
+
+  @override
+  String giftYouGaveTotal(String currency) {
+    return 'You gave them ($currency)';
+  }
+
+  @override
+  String get giftTheyGaveYou => 'They gave you';
+
+  @override
+  String get giftYouGaveThem => 'You gave them';
+
+  @override
+  String get giftTypeBirthday => 'Birthday';
+
+  @override
+  String get giftTypeCondolence => 'Condolence';
+
+  @override
+  String get giftTypeEngagement => 'Engagement';
+
+  @override
+  String get giftTypeFestival => 'Festival';
+
+  @override
+  String get giftTypeHousewarming => 'Housewarming';
+
+  @override
+  String get giftTypeNamingCeremony => 'Naming ceremony';
+
+  @override
+  String get giftTypeOther => 'Other';
+
+  @override
+  String get giftTypeWedding => 'Wedding';
+
+  @override
+  String get giftTypeTotal => 'Type the total';
+
+  @override
+  String get giftUseCounter => 'Count notes and coins';
+
+  @override
+  String get giftUpcomingEmpty => 'No upcoming events.';
+
+  @override
+  String get giftUpcomingTitle => 'Upcoming events';
+
+  @override
+  String get giftUseSuggestion => 'Plan this amount';
+
+  @override
+  String get giftWhyThisNumber => 'Why this number';
+
+  @override
+  String giftPlannedShort(String amount) {
+    return 'Planned $amount';
+  }
+
+  @override
+  String budgetAlertGiftSeason(String name, int percent, String currency) {
+    return 'Gift season “$name” at $percent % ($currency)';
+  }
+
+  @override
+  String budgetAlertGiftSeasonAny(String name, int percent) {
+    return 'Gift season “$name” at $percent %';
+  }
+
+  @override
+  String get giftAccountRequired => 'Choose the account to record it in.';
+
+  @override
+  String get giftCoEditorInvite => 'Invite a co-editor';
+
+  @override
+  String giftCoEditorInviteBody(String name) {
+    return 'Once $name accepts, they will see and edit your whole gift register. Until then they see nothing of it, and you can cancel the invitation.';
+  }
+
+  @override
+  String get giftCoEditorInviteSend => 'Send invitation';
+
+  @override
+  String giftCoEditorInviteTitle(String name) {
+    return 'Invite $name to co-edit?';
+  }
+
+  @override
+  String get giftCoEditorRemoved =>
+      'Co-editor removed. Their access has ended.';
+
+  @override
+  String get giftCountChanged =>
+      'The count was changed elsewhere, so we loaded the latest count. Check it and save again.';
+
+  @override
+  String get giftCountsNowhere => 'It counts in no total.';
+
+  @override
+  String get giftEditTitle => 'Edit gift';
+
+  @override
+  String get giftEditVoided => 'This gift is voided. Restore it to edit it.';
+
+  @override
+  String get giftEntryRestore => 'Restore this entry';
+
+  @override
+  String get giftEntryVoid => 'Void this entry';
+
+  @override
+  String get giftErrEnvelopeNumberTaken =>
+      'This envelope number is already entered at this event.';
+
+  @override
+  String get giftErrGiftNotVoided => 'This gift is not voided.';
+
+  @override
+  String get giftErrGiftVoided => 'This gift is voided. Restore it first.';
+
+  @override
+  String get giftErrInvitationAnswered =>
+      'This invitation was already answered or withdrawn.';
+
+  @override
+  String get giftErrInvitationPending =>
+      'You have already invited someone. Cancel that invitation first.';
+
+  @override
+  String get giftEventCreateAndChoose => 'Create and choose';
+
+  @override
+  String get giftEventNew => 'New event';
+
+  @override
+  String get giftInvitationAccept => 'Accept';
+
+  @override
+  String giftInvitationAcceptFor(String name) {
+    return 'Accept the invitation from $name';
+  }
+
+  @override
+  String giftInvitationAccepted(String name) {
+    return 'You now co-edit $name\'s gift register.';
+  }
+
+  @override
+  String get giftInvitationDecline => 'Decline';
+
+  @override
+  String get giftInvitationDeclineBody =>
+      'Nothing of their register is shared with you. They are told the invitation was declined.';
+
+  @override
+  String giftInvitationDeclineFor(String name) {
+    return 'Decline the invitation from $name';
+  }
+
+  @override
+  String get giftInvitationDeclineTitle => 'Decline this invitation?';
+
+  @override
+  String get giftInvitationDeclined => 'Invitation declined.';
+
+  @override
+  String giftInvitationFrom(String name) {
+    return '$name invited you to co-edit their gift register';
+  }
+
+  @override
+  String get giftInvitationGone => 'This invitation is no longer available.';
+
+  @override
+  String get giftInvitationHelp =>
+      'If you accept, you\'ll see and edit their whole register, and they\'ll see what you add. You can stop co-editing at any time.';
+
+  @override
+  String get giftInvitationNotFriends =>
+      'You can accept only while you are friends.';
+
+  @override
+  String get giftInvitationsEmpty => 'No invitations';
+
+  @override
+  String get giftInvitationsEmptyBody =>
+      'When a friend invites you to co-edit their gift register, it shows here.';
+
+  @override
+  String get giftInvitationsLoading => 'Loading invitations';
+
+  @override
+  String giftInvitationsPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitations to co-edit a gift register',
+      one: '1 invitation to co-edit a gift register',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftInvitationsPendingBody => 'Accept or decline';
+
+  @override
+  String get giftInvitationsTitle => 'Co-editor invitations';
+
+  @override
+  String get giftInviteCancel => 'Cancel invitation';
+
+  @override
+  String giftInviteCancelBody(String name) {
+    return '$name will no longer be able to accept it.';
+  }
+
+  @override
+  String get giftInviteCancelTitle => 'Cancel the invitation?';
+
+  @override
+  String get giftInviteCancelled => 'Invitation cancelled.';
+
+  @override
+  String get giftInviteGone =>
+      'The invitation was already answered, so we loaded the latest.';
+
+  @override
+  String giftInvitePendingTo(String name) {
+    return 'Invitation pending to $name';
+  }
+
+  @override
+  String giftInviteSent(String name) {
+    return 'Invitation sent to $name. They get access once they accept.';
+  }
+
+  @override
+  String giftInvitedOn(String date) {
+    return 'Invited on $date';
+  }
+
+  @override
+  String get giftLeft => 'You stopped co-editing. Your access has ended.';
+
+  @override
+  String giftLinkHelpExpense(String currency) {
+    return 'Your own expenses in $currency that no other gift links.';
+  }
+
+  @override
+  String giftLinkHelpIncome(String currency) {
+    return 'Your own income in $currency that no other gift links.';
+  }
+
+  @override
+  String get giftLinkRequired => 'Choose the transaction to link.';
+
+  @override
+  String get giftOpenOwnedItem => 'Open the item in Things I Own';
+
+  @override
+  String get giftPaymentLinkExpense => 'Link an expense I already recorded';
+
+  @override
+  String get giftPaymentLinkIncome => 'Link an income I already recorded';
+
+  @override
+  String get giftPaymentNone => 'No transaction';
+
+  @override
+  String get giftPaymentRecordExpense => 'Record a new expense';
+
+  @override
+  String get giftPaymentRecordIncome => 'Record a new income';
+
+  @override
+  String get giftPhotoAttached => 'Photo attached';
+
+  @override
+  String get giftPhotoRemove => 'Remove photo';
+
+  @override
+  String get giftPickAccount => 'Choose an account';
+
+  @override
+  String get giftPickEventEmpty => 'No events yet.';
+
+  @override
+  String get giftPickTransaction => 'Choose a transaction';
+
+  @override
+  String get giftPickTransactionEmpty => 'No transaction to link';
+
+  @override
+  String get giftPickTransactionExpense => 'Link an expense';
+
+  @override
+  String get giftPickTransactionIncome => 'Link an income';
+
+  @override
+  String get giftPickTransactionLoading => 'Loading your transactions';
+
+  @override
+  String get giftPickTransactionSearch =>
+      'Search description, notes or merchant';
+
+  @override
+  String get giftRecountHelp => 'Saving again replaces the saved count.';
+
+  @override
+  String get giftRestore => 'Restore';
+
+  @override
+  String get giftRestoredDone => 'Gift restored. It counts again.';
+
+  @override
+  String giftRuleEventOnly(String rule) {
+    return '$rule (this event only)';
+  }
+
+  @override
+  String giftRuleEventOwn(String rule) {
+    return 'Worked out with this event\'s own rule: $rule.';
+  }
+
+  @override
+  String get giftRuleOverrideEvent => 'A different rule for this event';
+
+  @override
+  String get giftRuleOverrideRegister => 'Use my register\'s rule';
+
+  @override
+  String giftRuleOverrideRegisterNow(String rule) {
+    return 'Now: $rule';
+  }
+
+  @override
+  String giftRuleWithRounding(String rule) {
+    return '$rule, shagun rounding';
+  }
+
+  @override
+  String giftSeasonAlertIn(String alert, String currency) {
+    return '$alert ($currency)';
+  }
+
+  @override
+  String giftSeasonAlertReached(String date) {
+    return 'Reached $date';
+  }
+
+  @override
+  String get giftTransaction => 'Transaction';
+
+  @override
+  String get giftTransactionExpense => 'Expense';
+
+  @override
+  String get giftTransactionIncome => 'Income';
+
+  @override
+  String get giftTransactionLinked => 'A linked transaction';
+
+  @override
+  String get giftUpdated => 'Gift updated.';
+
+  @override
+  String get giftVoid => 'Void';
+
+  @override
+  String get giftVoidBody =>
+      'It stays in the history, marked voided, but no longer counts in totals, the history with the family, suggestions, seasons or envelope totals. A linked transaction stays in your transactions. You can restore it.';
+
+  @override
+  String get giftVoidConfirm => 'Void gift';
+
+  @override
+  String get giftVoidReason => 'Reason';
+
+  @override
+  String get giftVoidReasonHint => 'Entered twice';
+
+  @override
+  String get giftVoidTitle => 'Void this gift?';
+
+  @override
+  String get giftVoided => 'Voided';
+
+  @override
+  String get giftVoidedByFormer => 'Voided by a former editor';
+
+  @override
+  String giftVoidedByName(String name) {
+    return 'Voided by $name';
+  }
+
+  @override
+  String get giftVoidedByYou => 'Voided by you';
+
+  @override
+  String get giftVoidedDone => 'Gift voided. It no longer counts.';
+
+  @override
+  String giftVoidedOn(String date) {
+    return 'Voided on $date';
+  }
+
+  @override
+  String giftVoidedReason(String reason) {
+    return 'Voided: $reason';
+  }
+
+  @override
+  String get widgetKitty => 'Kitties';
+
+  @override
+  String get widgetKittyHelp =>
+      'Your open kitties, cash on hand and your position';
+
+  @override
+  String get notifCategoryKitty => 'Kitty';
+
+  @override
+  String get ktTitle => 'Kitty';
+
+  @override
+  String get ktSectionTitle => 'Kitties';
+
+  @override
+  String get ktSeeAll => 'See all kitties';
+
+  @override
+  String get ktLoading => 'Loading kitties';
+
+  @override
+  String get ktNew => 'New kitty';
+
+  @override
+  String get ktCreate => 'Create kitty';
+
+  @override
+  String get ktCreated => 'Kitty created.';
+
+  @override
+  String get ktSaved => 'Kitty saved.';
+
+  @override
+  String get ktSettingsTitle => 'Kitty settings';
+
+  @override
+  String get ktGroupEmpty =>
+      'No kitty yet. Collect money up front into a pool that one member holds.';
+
+  @override
+  String get ktTabOpen => 'Open';
+
+  @override
+  String get ktTabClosed => 'Closed';
+
+  @override
+  String get ktEmptyOpenTitle => 'No open kitty';
+
+  @override
+  String get ktEmptyOpenBody =>
+      'Start one to collect money up front and pay shared costs from it.';
+
+  @override
+  String get ktEmptyClosed => 'No closed kitty yet.';
+
+  @override
+  String get ktSomeone => 'Someone';
+
+  @override
+  String get ktDeletedMember => 'Deleted member';
+
+  @override
+  String get ktSystemActor => 'Montra';
+
+  @override
+  String get ktStateDraft => 'Draft';
+
+  @override
+  String get ktStateCollecting => 'Collecting';
+
+  @override
+  String get ktStateActive => 'Active';
+
+  @override
+  String get ktStateClosing => 'Closing';
+
+  @override
+  String get ktStateClosed => 'Closed';
+
+  @override
+  String get ktStateCancelled => 'Cancelled';
+
+  @override
+  String get ktStateOther => 'Other';
+
+  @override
+  String get ktRuleByUsage => 'Return by usage';
+
+  @override
+  String get ktRuleEqually => 'Return equally';
+
+  @override
+  String get ktRuleByContribution => 'Return by contribution';
+
+  @override
+  String get ktRuleRollOver => 'Roll over';
+
+  @override
+  String get ktRuleDonate => 'Donate or treat';
+
+  @override
+  String get ktRuleByUsageHelp =>
+      'Each person gets back exactly what they put in minus their share of expenses.';
+
+  @override
+  String get ktRuleEquallyHelp =>
+      'Leftover cash is split equally, whatever each person used.';
+
+  @override
+  String get ktRuleByContributionHelp =>
+      'Leftover cash is split in proportion to what each person put in.';
+
+  @override
+  String get ktRuleRollOverHelp =>
+      'Leftover stays for the next period, or moves into another kitty of this group.';
+
+  @override
+  String get ktRuleDonateHelp =>
+      'Leftover pays for one group expense, such as a farewell dinner. Everyone must approve.';
+
+  @override
+  String get ktPledgeEqual => 'Equal';
+
+  @override
+  String get ktPledgeCustom => 'Custom amounts';
+
+  @override
+  String get ktPledgeShares => 'By shares';
+
+  @override
+  String get ktMethodCash => 'Cash';
+
+  @override
+  String get ktMethodUpi => 'UPI';
+
+  @override
+  String get ktMethodBank => 'Bank transfer';
+
+  @override
+  String get ktMethodOther => 'Other';
+
+  @override
+  String get ktMethodLabel => 'How it was paid';
+
+  @override
+  String get ktMethodHelp => 'A label only. Montra never moves money.';
+
+  @override
+  String get ktTreatmentLabel => 'Unexplained differences';
+
+  @override
+  String get ktTreatmentHolder => 'Holder absorbs';
+
+  @override
+  String get ktTreatmentSplit => 'Split equally';
+
+  @override
+  String get ktTreatmentHolderHelp =>
+      'Extra cash is owed to the holder; missing cash is owed by the holder.';
+
+  @override
+  String get ktTreatmentSplitHelp =>
+      'The difference is shared equally by the members.';
+
+  @override
+  String get ktBasisLabel => 'How top-ups are split';
+
+  @override
+  String get ktBasisPledge => 'By the pledge method';
+
+  @override
+  String get ktBasisSpend => 'By each person\'s spend so far';
+
+  @override
+  String get ktContribReported => 'Waiting for the holder';
+
+  @override
+  String get ktContribConfirmed => 'Confirmed';
+
+  @override
+  String get ktContribDisputed => 'Not received';
+
+  @override
+  String get ktContribVoided => 'Voided';
+
+  @override
+  String get ktSettleProposed => 'To pay';
+
+  @override
+  String get ktSettleReported => 'Reported paid';
+
+  @override
+  String get ktSettleConfirmed => 'Confirmed';
+
+  @override
+  String get ktSettleDisputed => 'Disputed';
+
+  @override
+  String get ktSettleWaived => 'Waived';
+
+  @override
+  String get ktSettleMoved => 'Moved to group balances';
+
+  @override
+  String get ktSettleCancelled => 'Cancelled';
+
+  @override
+  String get ktCountMatches => 'Counted, matches';
+
+  @override
+  String get ktCountMissedExpense => 'A missed expense';
+
+  @override
+  String get ktCountMissedContribution => 'A missed contribution';
+
+  @override
+  String get ktCountUnexplained => 'Unexplained';
+
+  @override
+  String get ktCountMissedExpenseHelp =>
+      'Add the expense now; nothing changes until you do.';
+
+  @override
+  String get ktCountMissedContributionHelp =>
+      'Record the contribution now; nothing changes until you do.';
+
+  @override
+  String get ktCountUnexplainedHelp =>
+      'Recorded as a difference that every member can see.';
+
+  @override
+  String ktEvCreated(String actor) {
+    return '$actor created the kitty';
+  }
+
+  @override
+  String ktEvHolderAsked(String actor, String subject) {
+    return '$actor asked $subject to hold the money';
+  }
+
+  @override
+  String ktEvHolderAccepted(String actor) {
+    return '$actor accepted holding the money';
+  }
+
+  @override
+  String ktEvHolderDeclined(String actor) {
+    return '$actor declined holding the money';
+  }
+
+  @override
+  String get ktEvCollecting => 'Collecting started';
+
+  @override
+  String get ktEvSpending => 'Spending started';
+
+  @override
+  String ktEvMemberAdded(String actor, String subject) {
+    return '$actor added $subject';
+  }
+
+  @override
+  String ktEvSettings(String actor) {
+    return '$actor changed the settings';
+  }
+
+  @override
+  String ktEvContribReported(String subject) {
+    return '$subject reported a contribution';
+  }
+
+  @override
+  String ktEvContribRecorded(String actor, String subject) {
+    return '$actor recorded a contribution from $subject';
+  }
+
+  @override
+  String ktEvContribConfirmed(String actor, String subject) {
+    return '$actor confirmed a contribution from $subject';
+  }
+
+  @override
+  String ktEvContribDisputed(String actor, String subject) {
+    return '$actor marked a contribution from $subject not received';
+  }
+
+  @override
+  String ktEvContribVoided(String actor, String subject) {
+    return '$actor voided a contribution from $subject';
+  }
+
+  @override
+  String ktEvExpenseAdded(String actor) {
+    return '$actor paid an expense from the kitty';
+  }
+
+  @override
+  String ktEvExpenseEdited(String actor) {
+    return '$actor edited a kitty expense';
+  }
+
+  @override
+  String ktEvExpenseDeleted(String actor) {
+    return '$actor deleted a kitty expense';
+  }
+
+  @override
+  String ktEvTopUp(String actor) {
+    return '$actor requested a top-up';
+  }
+
+  @override
+  String get ktEvLowBalance => 'The kitty ran low';
+
+  @override
+  String ktEvCounted(String actor) {
+    return '$actor counted the cash';
+  }
+
+  @override
+  String get ktEvDiscrepancy => 'A difference was recorded';
+
+  @override
+  String ktEvHandoverAsked(String actor, String subject) {
+    return '$actor asked $subject to take over the kitty';
+  }
+
+  @override
+  String ktEvHandoverAccepted(String subject) {
+    return '$subject took over the kitty';
+  }
+
+  @override
+  String ktEvHandoverDeclined(String actor) {
+    return '$actor declined the handover';
+  }
+
+  @override
+  String ktEvHandoverCancelled(String actor) {
+    return '$actor cancelled the handover';
+  }
+
+  @override
+  String ktEvCloseStarted(String actor) {
+    return '$actor started closing the kitty';
+  }
+
+  @override
+  String get ktEvClosed => 'The kitty was closed';
+
+  @override
+  String ktEvCancelled(String actor) {
+    return '$actor cancelled the kitty';
+  }
+
+  @override
+  String ktEvSettleReported(String actor) {
+    return '$actor reported a settle-up payment';
+  }
+
+  @override
+  String ktEvSettleConfirmed(String actor) {
+    return '$actor confirmed a settle-up payment';
+  }
+
+  @override
+  String ktEvSettleDisputed(String actor) {
+    return '$actor disputed a settle-up payment';
+  }
+
+  @override
+  String ktEvSettleWaived(String actor) {
+    return '$actor waived a settle-up payment';
+  }
+
+  @override
+  String ktEvMoved(String actor) {
+    return '$actor moved a position into group balances';
+  }
+
+  @override
+  String ktEvTreatApproved(String actor) {
+    return '$actor approved the treat';
+  }
+
+  @override
+  String get ktEvTreatRecorded => 'The treat was recorded';
+
+  @override
+  String get ktEvRolledOver => 'The leftover was rolled over';
+
+  @override
+  String get ktEvPeriodClosed => 'This period was closed';
+
+  @override
+  String get ktEvPeriodStarted => 'A new period started';
+
+  @override
+  String get ktEvCarriedIn => 'The leftover was carried in';
+
+  @override
+  String get ktEvTreatCancelled =>
+      'The treat was withdrawn because the holder deleted their account';
+
+  @override
+  String ktEvOther(String actor) {
+    return '$actor made a change';
+  }
+
+  @override
+  String get ktErrInsufficient =>
+      'The kitty doesn\'t have enough cash for this.';
+
+  @override
+  String ktErrInsufficientAmount(String available) {
+    return 'The kitty only has $available.';
+  }
+
+  @override
+  String get ktErrPayerFixed =>
+      'Who paid can\'t change between a kitty and people. Delete the expense and add it again.';
+
+  @override
+  String get ktErrMemberRequired =>
+      'Everyone sharing a kitty expense must be in the kitty.';
+
+  @override
+  String ktErrCurrency(String currency) {
+    return 'This kitty is in $currency. Enter the amount paid in $currency with the rate to the group currency.';
+  }
+
+  @override
+  String get ktErrNotOpen => 'This kitty no longer takes expenses.';
+
+  @override
+  String get ktErrState => 'This kitty can\'t do that in its current state.';
+
+  @override
+  String get ktErrContributionState => 'This contribution can\'t do that now.';
+
+  @override
+  String get ktErrHandoverPending =>
+      'A handover is already waiting for an answer.';
+
+  @override
+  String get ktErrHandoverState => 'This handover was already answered.';
+
+  @override
+  String get ktErrSettlementState => 'This settlement can\'t do that now.';
+
+  @override
+  String get ktErrInUse =>
+      'A kitty with confirmed money or expenses can\'t be cancelled. Close it instead.';
+
+  @override
+  String get ktErrContributionsPending =>
+      'Confirm or dispute the contributions waiting for you before closing.';
+
+  @override
+  String get ktErrRolloverTarget =>
+      'Roll over into another open kitty of this group with the same holder and currency.';
+
+  @override
+  String get ktErrMoveCurrency =>
+      'Only a kitty in the group currency can move positions into group balances. Settle this one directly.';
+
+  @override
+  String get ktErrPositionZero => 'You have nothing to move.';
+
+  @override
+  String get ktErrHolderPosition =>
+      'The holder keeps the kitty\'s cash; only members can move their position.';
+
+  @override
+  String get ktErrCountDiffers =>
+      'The count differs from cash on hand. Say why.';
+
+  @override
+  String get ktErrNoMembers => 'This kitty has no active members.';
+
+  @override
+  String get ktErrPositionOpen =>
+      'Settle your kitty position, or move it into group balances, before leaving.';
+
+  @override
+  String get ktErrHandOverFirst =>
+      'Hand the kitty over to another member before leaving.';
+
+  @override
+  String get ktErrActive => 'Close the group\'s active kitties first.';
+
+  @override
+  String get ktDeclineTreat => 'Decline';
+
+  @override
+  String get ktDeclineTreatTitle => 'Decline the treat?';
+
+  @override
+  String get ktDeclineTreatBody =>
+      'The close plan goes back to the holder and admins to choose another rule. Everyone is told the treat was declined.';
+
+  @override
+  String get ktTreatDeclinedDone =>
+      'Treat declined. The holder or an admin chooses another rule.';
+
+  @override
+  String get ktChangeCloseRule => 'Choose another rule';
+
+  @override
+  String get ktCloseRuleChangedDone =>
+      'The close plan was made again with this rule.';
+
+  @override
+  String get ktCloseWithRuleTitle => 'Close with this rule instead?';
+
+  @override
+  String get ktAwaitingRuleTitle => 'This kitty needs a close rule';
+
+  @override
+  String get ktAwaitingRuleManager =>
+      'The treat was declined or the holder changed. Choose how the kitty closes; nothing new can be spent meanwhile.';
+
+  @override
+  String get ktAwaitingRuleMember =>
+      'The holder or a group admin chooses how the kitty closes. Nothing new can be spent meanwhile.';
+
+  @override
+  String ktTreatRate(String rate, String to, String from, String amount) {
+    return 'Recorded in the group at $rate $to per 1 $from: $amount';
+  }
+
+  @override
+  String get ktFxRateLooking => 'Looking up Montra\'s rate…';
+
+  @override
+  String ktFxRateLabel(String to, String from) {
+    return 'Rate ($to per 1 $from)';
+  }
+
+  @override
+  String ktFxRateHelp(String from, String to) {
+    return 'The amount is converted from $from to $to at this rate, and the rate is kept with it.';
+  }
+
+  @override
+  String ktFxRateMontra(String rate, String to, String from) {
+    return 'Montra\'s rate: $rate $to per 1 $from. Change it if you used another.';
+  }
+
+  @override
+  String ktFxRateNone(String from, String to) {
+    return 'Montra has no $from to $to rate. Enter the rate you use.';
+  }
+
+  @override
+  String ktMoveRateBody(String currency) {
+    return 'This kitty is in another currency. Group balances are in $currency, so confirm the rate to convert at.';
+  }
+
+  @override
+  String get ktMoveClosingBody =>
+      'Your settle-ups in this kitty become a balance between you and the holder in \"who owes whom\", so the kitty can close.';
+
+  @override
+  String get ktResolvedConfirmed =>
+      'Confirmed by Montra: the person receiving it deleted their account after the payment was reported.';
+
+  @override
+  String get ktResolvedWaived =>
+      'Waived by Montra: the person who would confirm it deleted their account.';
+
+  @override
+  String get ktAddMissedExpense => 'Add the missed expense';
+
+  @override
+  String get ktAddMissedExpenseHelp =>
+      'Opens a new expense paid from this kitty. Count again once it\'s added.';
+
+  @override
+  String ktEvCloseRuleChanged(String actor) {
+    return '$actor chose another close rule';
+  }
+
+  @override
+  String ktEvTreatDeclined(String actor) {
+    return '$actor declined the treat';
+  }
+
+  @override
+  String get ktEvSettlementResolved =>
+      'A settle-up was resolved because someone deleted their account';
+
+  @override
+  String get ktErrRolloverHolder =>
+      'Roll over only into a kitty with the same holder: the leftover stays with them. Hand one over first, or return the leftover.';
+
+  @override
+  String get ktErrRolloverCurrency =>
+      'Roll over only into a kitty in the same currency. Return the leftover instead.';
+
+  @override
+  String get ktErrFxRateRequired =>
+      'This kitty is in another currency. Enter the rate to convert it.';
+
+  @override
+  String get ktErrTreatPending =>
+      'Everyone answers the treat first. You can move what you owe or are owed after that.';
+
+  @override
+  String get ktErrTreatAnswered => 'You already answered this treat.';
+
+  @override
+  String get ktErrCounterpartyDeleted =>
+      'The holder deleted their account, so this can\'t become a group balance. Confirm what you received or waive it.';
+
+  @override
+  String get ktErrHolderDeleted =>
+      'The holder deleted their account. Ask another member to take over before choosing a treat.';
+
+  @override
+  String get ktNotFoundTitle => 'This kitty isn\'t available';
+
+  @override
+  String get ktNotFoundBody =>
+      'It may have been removed, or you\'re no longer in its group.';
+
+  @override
+  String get ktDeniedTitle => 'You can\'t do this here';
+
+  @override
+  String get ktBackToKitty => 'Back to the kitty';
+
+  @override
+  String get ktBackToKitties => 'Back to the group\'s kitties';
+
+  @override
+  String ktErrLimit(String limit) {
+    return 'This group has the most open kitties allowed ($limit). Close one first.';
+  }
+
+  @override
+  String get ktLowBalance => 'Running low';
+
+  @override
+  String ktToConfirmCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to confirm',
+      one: '1 to confirm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ktHeldByYou => 'Held by you';
+
+  @override
+  String ktHeldBy(String name) {
+    return 'Held by $name';
+  }
+
+  @override
+  String get ktCashOnHand => 'Cash on hand';
+
+  @override
+  String ktCashOnHandIs(String amount) {
+    return 'Cash on hand: $amount';
+  }
+
+  @override
+  String ktConfirmedOfPledged(String confirmed, String pledged) {
+    return '$confirmed confirmed of $pledged pledged';
+  }
+
+  @override
+  String ktPaidCount(int paid, int total) {
+    return '$paid of $total have paid';
+  }
+
+  @override
+  String ktPaidFromKittyNamed(String name) {
+    return 'Paid from kitty: $name';
+  }
+
+  @override
+  String ktKittyOwesYou(String amount) {
+    return 'The kitty owes you $amount';
+  }
+
+  @override
+  String ktYouOweKitty(String amount) {
+    return 'You owe the kitty $amount';
+  }
+
+  @override
+  String ktKittyOwesThem(String amount) {
+    return 'The kitty owes them $amount';
+  }
+
+  @override
+  String ktTheyOweKitty(String amount) {
+    return 'They owe the kitty $amount';
+  }
+
+  @override
+  String get ktEven => 'Even with the kitty';
+
+  @override
+  String get ktFormIntro =>
+      'Everyone puts money in first, one member holds it, and shared costs are paid from it.';
+
+  @override
+  String get ktNameLabel => 'Name';
+
+  @override
+  String get ktNameHelp => 'For example \"Goa trip food\"';
+
+  @override
+  String get ktCurrencyHelp =>
+      'A kitty holds one currency. Make a second kitty for another.';
+
+  @override
+  String get ktHolderLabel => 'Holder';
+
+  @override
+  String get ktHolderHelpMe => 'You will hold the money.';
+
+  @override
+  String get ktHolderHelpOther => 'They must accept before collecting starts.';
+
+  @override
+  String get ktPledgeSection => 'Pledges';
+
+  @override
+  String get ktChangePledges => 'Change members and pledges';
+
+  @override
+  String get ktPledgesLocked =>
+      'Members and pledges can change only while the kitty is a draft. Ask for a top-up instead.';
+
+  @override
+  String get ktEqualEach => 'The same amount from each person';
+
+  @override
+  String get ktEqualTotal => 'A total split equally';
+
+  @override
+  String get ktPledgeEach => 'Each person puts in';
+
+  @override
+  String get ktPledgeTotal => 'Total to collect';
+
+  @override
+  String get ktSharesHelp =>
+      'Split by each member\'s shares below (default 1).';
+
+  @override
+  String get ktMembersIncluded => 'Members in this kitty';
+
+  @override
+  String ktPledgeFor(String name) {
+    return 'Pledge for $name';
+  }
+
+  @override
+  String ktSharesFor(String name) {
+    return 'Shares for $name';
+  }
+
+  @override
+  String get ktSharesInvalid => 'Enter a whole number from 0 to 1000.';
+
+  @override
+  String get ktNeedMembers => 'Choose at least one member.';
+
+  @override
+  String get ktAlertSection => 'Low-balance alert';
+
+  @override
+  String get ktAlertLabel => 'Alert when cash on hand drops below';
+
+  @override
+  String get ktAlertHelp =>
+      'The holder and admins are told when the kitty runs low.';
+
+  @override
+  String get ktCloseRuleLabel => 'Close rule';
+
+  @override
+  String get ktRepeatSection => 'Repeat';
+
+  @override
+  String get ktRepeatMonthly => 'Repeat every month';
+
+  @override
+  String get ktRepeatHelp =>
+      'Each month closes on its own and a new period starts.';
+
+  @override
+  String get ktLeftoverCarry => 'Carry leftover into the next month';
+
+  @override
+  String get ktLeftoverReturn => 'Return leftover each month';
+
+  @override
+  String get ktStartNow => 'Start collecting now';
+
+  @override
+  String get ktStartNowHelp => 'Members are told they have been added.';
+
+  @override
+  String ktStartNowHelpOther(String name) {
+    return 'Collecting starts as soon as $name accepts holding the money.';
+  }
+
+  @override
+  String get ktNeverMovesMoney =>
+      'Montra never holds or moves money. Amounts are recorded by the people involved.';
+
+  @override
+  String get ktCannotEdit => 'You can\'t change this kitty\'s settings now.';
+
+  @override
+  String get ktMoreActions => 'More kitty actions';
+
+  @override
+  String get ktTabOverview => 'Overview';
+
+  @override
+  String get ktTabContributions => 'Contributions';
+
+  @override
+  String get ktTabExpenses => 'Expenses';
+
+  @override
+  String get ktTabMembers => 'Members';
+
+  @override
+  String get ktTabHistory => 'History';
+
+  @override
+  String get ktAskedToHoldTitle =>
+      'You\'ve been asked to hold this kitty\'s money';
+
+  @override
+  String get ktAskedToHoldBody =>
+      'Nobody holds money without agreeing. Accept only if you will keep it.';
+
+  @override
+  String get ktAcceptHolding => 'Accept holding';
+
+  @override
+  String get ktDeclineHolding => 'Decline';
+
+  @override
+  String get ktDeclineHoldingTitle => 'Decline holding the money?';
+
+  @override
+  String get ktDeclineHoldingBody =>
+      'The kitty stays a draft until another holder is chosen.';
+
+  @override
+  String get ktAcceptedHoldingDone => 'You now hold this kitty.';
+
+  @override
+  String get ktDeclinedHoldingDone => 'You declined holding this kitty.';
+
+  @override
+  String ktHolderDeclinedBanner(String name) {
+    return '$name declined holding the money. Choose another holder in settings.';
+  }
+
+  @override
+  String ktWaitingForHolder(String name) {
+    return 'Waiting for $name to accept holding the money.';
+  }
+
+  @override
+  String get ktHandoverToYouTitle =>
+      'You\'ve been asked to take over this kitty';
+
+  @override
+  String ktHandoverToYouBody(String name) {
+    return '$name wants to hand you the kitty. Confirm the amount you actually receive.';
+  }
+
+  @override
+  String ktHandoverWaiting(String name) {
+    return 'Waiting for $name to accept the handover.';
+  }
+
+  @override
+  String ktHandoverInProgress(String from, String to) {
+    return '$from is handing the kitty to $to.';
+  }
+
+  @override
+  String get ktCancelHandover => 'Cancel handover';
+
+  @override
+  String ktEvHolderReplacementAsked(String actor, String subject) {
+    return '$actor asked $subject to take over from the holder who deleted their account';
+  }
+
+  @override
+  String ktEvHolderReplaced(String actor, String subject) {
+    return '$actor took over the kitty from $subject';
+  }
+
+  @override
+  String get ktReplaceHolderTitle => 'The holder deleted their account';
+
+  @override
+  String get ktReplaceHolderBody =>
+      'As a group admin, you can ask another member to take over. They must accept. The cash on hand is then recorded as a difference attributed to the deleted member, who absorbs it.';
+
+  @override
+  String get ktReplaceHolder => 'Choose a new holder';
+
+  @override
+  String get ktReplaceHolderSent => 'Asked them to take over';
+
+  @override
+  String get ktReplacementToYouTitle => 'You\'re asked to take over this kitty';
+
+  @override
+  String ktReplacementToYouBody(String amount) {
+    return 'The holder deleted their account, so nothing can be handed over. If you accept, the cash on hand ($amount) is recorded as a difference attributed to them.';
+  }
+
+  @override
+  String ktReplacementWaiting(String to) {
+    return 'Waiting for $to to take over from the deleted holder.';
+  }
+
+  @override
+  String get ktAcceptReplacementTitle => 'Take over this kitty?';
+
+  @override
+  String get ktAccept => 'Accept';
+
+  @override
+  String get ktDecline => 'Decline';
+
+  @override
+  String get ktLowBalanceBody =>
+      'This kitty is running low. Ask for a top-up if more spending is coming.';
+
+  @override
+  String get ktClosingTitle => 'This kitty is closing';
+
+  @override
+  String get ktClosingBody => 'No new expenses. Check your settle-up.';
+
+  @override
+  String get ktOpenSettleUp => 'Open settle-up';
+
+  @override
+  String get ktViewerBanner =>
+      'You\'re not in this kitty. You can see its totals but not join its spending.';
+
+  @override
+  String get ktStartCollecting => 'Start collecting';
+
+  @override
+  String get ktStartedDone => 'Collecting started.';
+
+  @override
+  String get ktIvePaid => 'I\'ve paid';
+
+  @override
+  String get ktRecordContribution => 'Record a contribution';
+
+  @override
+  String get ktAddExpense => 'Add expense from kitty';
+
+  @override
+  String get ktStartSpending => 'Start spending';
+
+  @override
+  String get ktSpendingDone => 'Spending started.';
+
+  @override
+  String get ktCountCash => 'Count cash';
+
+  @override
+  String get ktRequestTopUp => 'Request top-up';
+
+  @override
+  String get ktHandOver => 'Hand over';
+
+  @override
+  String get ktHandOverTitle => 'Hand the kitty to';
+
+  @override
+  String get ktHandOverSent => 'Handover sent. They must accept.';
+
+  @override
+  String get ktAcceptHandoverTitle => 'Take over the kitty';
+
+  @override
+  String ktAcceptHandoverBody(String amount) {
+    return 'Cash on hand should be $amount. Enter what you actually received; any difference is recorded.';
+  }
+
+  @override
+  String get ktAmountReceived => 'Amount received';
+
+  @override
+  String get ktHandoverAcceptedDone => 'You now hold this kitty.';
+
+  @override
+  String get ktHandoverDeclinedDone => 'Handover declined.';
+
+  @override
+  String get ktHandoverCancelledDone => 'Handover cancelled.';
+
+  @override
+  String get ktMovePosition => 'Move my position to group balances';
+
+  @override
+  String get ktMovePositionTitle => 'Move your position?';
+
+  @override
+  String get ktMovePositionBody =>
+      'Your whole kitty position becomes a balance between you and the holder in \"who owes whom\".';
+
+  @override
+  String get ktMovedDone => 'Moved to group balances.';
+
+  @override
+  String get ktCloseKitty => 'Close kitty';
+
+  @override
+  String get ktViewClosePlan => 'Close plan and settle-up';
+
+  @override
+  String get ktCancelKitty => 'Cancel kitty';
+
+  @override
+  String get ktCancelTitle => 'Cancel this kitty?';
+
+  @override
+  String get ktCancelBody =>
+      'Only possible while nothing was confirmed and nothing spent. It stays in the history.';
+
+  @override
+  String get ktCancelledDone => 'Kitty cancelled.';
+
+  @override
+  String ktPeriodLine(int number, String range) {
+    return 'Period $number: $range';
+  }
+
+  @override
+  String get ktCollectionTitle => 'Collection';
+
+  @override
+  String get ktHolderAccountTitle => 'Where you keep the money';
+
+  @override
+  String get ktHolderAccountNone =>
+      'Not chosen. Choose the account so its balance shows what is held for others.';
+
+  @override
+  String get ktHolderAccountChosen =>
+      'Shown as \"Held for others\" under that account.';
+
+  @override
+  String get ktHolderAccountSaved => 'Account saved.';
+
+  @override
+  String get ktAddMember => 'Add a member';
+
+  @override
+  String get ktEveryoneIn => 'Everyone in the group is already in this kitty.';
+
+  @override
+  String get ktLateJoinerBody =>
+      'A late joiner starts with this pledge (0 if left empty).';
+
+  @override
+  String get ktMemberAdded => 'Member added.';
+
+  @override
+  String get ktNextPeriod => 'Open the next period';
+
+  @override
+  String get ktCashOnHandHelp => 'What the holder should have now.';
+
+  @override
+  String get ktHowWorkedOut => 'How this is worked out';
+
+  @override
+  String get ktBreakContributions => 'Confirmed contributions';
+
+  @override
+  String get ktBreakExpenses => 'Kitty expenses (subtracted)';
+
+  @override
+  String get ktBreakAdvances => 'Advances by the holder (added back)';
+
+  @override
+  String get ktBreakRefunds => 'Refunds paid out';
+
+  @override
+  String get ktBreakTopUps => 'Settle-up top-ups received';
+
+  @override
+  String get ktBreakDiscrepancies => 'Recorded differences';
+
+  @override
+  String get ktBreakCarry => 'Carried over';
+
+  @override
+  String get ktBreakTotal => 'Cash on hand';
+
+  @override
+  String get ktMyPositionTitle => 'Your position';
+
+  @override
+  String ktPledgeSummary(String pledge, String confirmed) {
+    return 'Your pledge: $pledge · Confirmed: $confirmed';
+  }
+
+  @override
+  String ktPendingLine(String amount) {
+    return '$amount waiting for the holder to confirm';
+  }
+
+  @override
+  String get ktPositionHelp =>
+      'Position: what was put in minus the share of kitty expenses. A contribution is money parked, not spent.';
+
+  @override
+  String get ktAdvances => 'Advances';
+
+  @override
+  String get ktEveryoneConfirmed => 'Everyone\'s confirmed total';
+
+  @override
+  String get ktToConfirmTitle => 'To confirm';
+
+  @override
+  String get ktConfirmReceived => 'Confirm received';
+
+  @override
+  String get ktNotReceived => 'Not received';
+
+  @override
+  String get ktMyContributions => 'Your contributions';
+
+  @override
+  String get ktMyContributionsEmpty =>
+      'You haven\'t reported a contribution yet.';
+
+  @override
+  String get ktAllContributions => 'Everyone\'s contributions';
+
+  @override
+  String get ktWithdraw => 'Withdraw';
+
+  @override
+  String get ktVoid => 'Void';
+
+  @override
+  String get ktTopUpsTitle => 'Top-up requests';
+
+  @override
+  String ktTopUpLine(String amount) {
+    return 'Top-up of $amount';
+  }
+
+  @override
+  String ktPaidInOriginal(String amount, String rate) {
+    return 'Paid $amount at a rate of $rate';
+  }
+
+  @override
+  String ktDisputeNoteShown(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String ktVoidReasonShown(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get ktConfirmOnly => 'Confirm';
+
+  @override
+  String get ktConfirmWithAccount => 'Confirm and record it in an account';
+
+  @override
+  String get ktAccountTransferHelp =>
+      'Recorded as a kitty transfer, never as income or spending.';
+
+  @override
+  String get ktConfirmedDone => 'Contribution confirmed.';
+
+  @override
+  String get ktDisputeBody => 'Both of you will see that it was not received.';
+
+  @override
+  String get ktNoteLabel => 'Note';
+
+  @override
+  String get ktDisputedDone => 'Marked not received.';
+
+  @override
+  String get ktVoidTitle => 'Void this contribution?';
+
+  @override
+  String get ktVoidBody => 'Say why. The void stays visible in the history.';
+
+  @override
+  String get ktWithdrawTitle => 'Withdraw this contribution?';
+
+  @override
+  String get ktWithdrawBody =>
+      'It hasn\'t been confirmed yet, so cash on hand doesn\'t change.';
+
+  @override
+  String get ktVoidReason => 'Reason';
+
+  @override
+  String get ktVoidedDone => 'Contribution voided.';
+
+  @override
+  String get ktExpensesEmpty => 'No kitty expenses yet';
+
+  @override
+  String get ktExpensesEmptyBody =>
+      'Expenses paid from this kitty appear here.';
+
+  @override
+  String ktYourShare(String amount) {
+    return 'Your share: $amount';
+  }
+
+  @override
+  String ktAdvanceLine(String amount) {
+    return 'Holder\'s advance: $amount';
+  }
+
+  @override
+  String get ktExpenseDisputed => 'Disputed';
+
+  @override
+  String get ktExpenseDeleted => 'Deleted';
+
+  @override
+  String get ktNotYetPaid => 'Not yet paid';
+
+  @override
+  String get ktNotYetPaidHelp =>
+      'Only you (the holder) and group admins see this list. Others see only how many have paid.';
+
+  @override
+  String get ktHolderBadge => 'Holder';
+
+  @override
+  String get ktFormerMember => 'No longer in the group';
+
+  @override
+  String get ktPaidBadge => 'Paid';
+
+  @override
+  String get ktNotPaidBadge => 'Not paid yet';
+
+  @override
+  String get ktPledge => 'Pledge';
+
+  @override
+  String get ktContributed => 'Contributed';
+
+  @override
+  String get ktPendingLabel => 'Waiting to confirm';
+
+  @override
+  String get ktShareOfExpenses => 'Share of kitty expenses';
+
+  @override
+  String get ktHoldersTitle => 'Holders';
+
+  @override
+  String ktHolderSince(String from) {
+    return 'Since $from';
+  }
+
+  @override
+  String ktHolderFromTo(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get ktHandoversTitle => 'Handovers';
+
+  @override
+  String ktHandoverLine(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get ktHandoverPending => 'Waiting';
+
+  @override
+  String get ktHandoverAccepted => 'Accepted';
+
+  @override
+  String get ktHandoverDeclined => 'Declined';
+
+  @override
+  String get ktHandoverCancelled => 'Cancelled';
+
+  @override
+  String ktExpectedAmount(String amount) {
+    return 'Expected $amount';
+  }
+
+  @override
+  String ktReceivedAmount(String amount) {
+    return 'Received $amount';
+  }
+
+  @override
+  String get ktCountsTitle => 'Cash counts';
+
+  @override
+  String ktCountedLine(String counted, String expected) {
+    return 'Counted $counted, expected $expected';
+  }
+
+  @override
+  String get ktDiscrepanciesTitle => 'Recorded differences';
+
+  @override
+  String get ktDiscrepanciesHelp =>
+      'Every member can see these, with who recorded them and when.';
+
+  @override
+  String ktCashOver(String amount) {
+    return 'Cash over by $amount';
+  }
+
+  @override
+  String ktCashShort(String amount) {
+    return 'Cash short by $amount';
+  }
+
+  @override
+  String ktAttributedTo(String name) {
+    return 'Attributed to $name';
+  }
+
+  @override
+  String ktRecordedBy(String name) {
+    return 'Recorded by $name';
+  }
+
+  @override
+  String get ktHistoryTitle => 'History';
+
+  @override
+  String get ktHistoryEmpty => 'Nothing has happened yet.';
+
+  @override
+  String get ktCannotContribute =>
+      'You can\'t record a contribution for this kitty now.';
+
+  @override
+  String get ktCannotCount =>
+      'Only the holder can count this kitty\'s cash while it is open.';
+
+  @override
+  String get ktCannotTopUp =>
+      'Only the holder or a group admin can request a top-up.';
+
+  @override
+  String get ktFromWhom => 'From whom';
+
+  @override
+  String get ktChooseMember => 'Choose who paid.';
+
+  @override
+  String get ktChooseCurrency => 'Choose the currency paid in.';
+
+  @override
+  String get ktRecordHelp =>
+      'Money you received. It is confirmed at once and the member is told.';
+
+  @override
+  String get ktReportHelp =>
+      'It counts once the holder confirms it. Part payments are fine.';
+
+  @override
+  String get ktForeignLabel => 'Paid in another currency';
+
+  @override
+  String ktForeignHelp(String currency) {
+    return 'The kitty keeps $currency; the rate you used is shown with the contribution.';
+  }
+
+  @override
+  String get ktPaidCurrency => 'Currency paid in';
+
+  @override
+  String get ktAmountPaid => 'Amount paid';
+
+  @override
+  String ktRateLabel(String from, String to) {
+    return '$to per 1 $from';
+  }
+
+  @override
+  String get ktRateHelp =>
+      'The exact rate you used. It is disclosed with the contribution.';
+
+  @override
+  String get ktRateInvalid => 'Enter a rate like 83.25.';
+
+  @override
+  String get ktPaidOn => 'Paid on';
+
+  @override
+  String get ktRecordInAccount => 'Record in one of my accounts';
+
+  @override
+  String get ktReport => 'Report payment';
+
+  @override
+  String get ktRecordedDone => 'Contribution recorded.';
+
+  @override
+  String get ktReportedDone => 'Reported. The holder will confirm it.';
+
+  @override
+  String get ktExpectedCash => 'Cash on hand should be';
+
+  @override
+  String get ktCountByNotes => 'Count notes and coins';
+
+  @override
+  String get ktCountByNotesHelp =>
+      'Turn off to enter the total, for money kept in a bank account.';
+
+  @override
+  String ktCountCounterLabel(String name) {
+    return 'Count $name';
+  }
+
+  @override
+  String get ktCountedTotal => 'Total counted';
+
+  @override
+  String get ktCountMissing => 'Enter what you counted.';
+
+  @override
+  String get ktCountMatchesLive => 'Matches cash on hand.';
+
+  @override
+  String ktCountOver(String amount) {
+    return '$amount more than cash on hand';
+  }
+
+  @override
+  String ktCountShort(String amount) {
+    return '$amount less than cash on hand';
+  }
+
+  @override
+  String get ktCountWhy => 'Why is it different?';
+
+  @override
+  String get ktSaveCount => 'Save count';
+
+  @override
+  String get ktCountSaved => 'Count saved.';
+
+  @override
+  String get ktTopUpTotal => 'Total to collect';
+
+  @override
+  String get ktPreviewShares => 'Preview each person\'s share';
+
+  @override
+  String get ktEachShare => 'Each person\'s share';
+
+  @override
+  String get ktPreviewRule =>
+      'Worked out exactly; leftover paise go to the first members listed.';
+
+  @override
+  String get ktSendTopUp => 'Send top-up request';
+
+  @override
+  String get ktPreviewFirst => 'Preview the shares before sending.';
+
+  @override
+  String get ktTopUpSent => 'Top-up requested.';
+
+  @override
+  String get ktClosePlanTitle => 'Close plan';
+
+  @override
+  String get ktPlanFrozen => 'This plan was fixed when closing started.';
+
+  @override
+  String get ktPlanPreview =>
+      'What closing would give now. Pick another rule to compare.';
+
+  @override
+  String get ktPlanSummary => 'Summary';
+
+  @override
+  String get ktLeftover => 'Leftover to share';
+
+  @override
+  String get ktTreatAmount => 'Spent on the treat';
+
+  @override
+  String get ktPlanSumsToZero => 'Checked: the plan adds up to exactly zero.';
+
+  @override
+  String ktPlanSumOff(String amount) {
+    return 'The plan is off by $amount. Refresh and try again.';
+  }
+
+  @override
+  String ktPlanComputed(String when) {
+    return 'Worked out $when';
+  }
+
+  @override
+  String get ktWhoPaysWhom => 'Who returns what to whom';
+
+  @override
+  String get ktNoTransfers => 'Nobody needs to pay anyone.';
+
+  @override
+  String ktTransferLine(String from, String to, String amount) {
+    return '$from → $to: $amount';
+  }
+
+  @override
+  String get ktRefund => 'Refund from the holder';
+
+  @override
+  String get ktTopUpKind => 'Top-up to the holder';
+
+  @override
+  String get ktPerPerson => 'Per person';
+
+  @override
+  String get ktPerPersonHelp =>
+      'Expand a person to see how their number is worked out.';
+
+  @override
+  String get ktLineHolder => 'Holds the cash and pays or receives the rest';
+
+  @override
+  String ktLineGetsBack(String amount) {
+    return 'Gets back $amount';
+  }
+
+  @override
+  String ktLinePays(String amount) {
+    return 'Pays $amount';
+  }
+
+  @override
+  String get ktLineNothing => 'Nothing to settle';
+
+  @override
+  String get ktHiddenValue => 'Only the holder and admins see this';
+
+  @override
+  String get ktArContributed => 'Put in';
+
+  @override
+  String get ktArShares => 'Share of expenses (−)';
+
+  @override
+  String get ktArAdjustments => 'Adjustments (±)';
+
+  @override
+  String get ktArPosition => '= Position';
+
+  @override
+  String get ktArAdvances => 'Advances (+)';
+
+  @override
+  String get ktArNet => '= Net';
+
+  @override
+  String get ktArRule => 'Close rule change (±)';
+
+  @override
+  String get ktArTreat => 'Share of the treat (−)';
+
+  @override
+  String get ktArRemainder => 'Rounding remainder (±)';
+
+  @override
+  String get ktArEntitlement => '= Ends up with';
+
+  @override
+  String get ktArSettle => 'To settle';
+
+  @override
+  String get ktChooseRolloverTarget =>
+      'Choose the kitty to roll the leftover into.';
+
+  @override
+  String get ktTreatNeeded => 'Say what the leftover is spent on.';
+
+  @override
+  String get ktCloseTitle => 'Close this kitty?';
+
+  @override
+  String ktCloseBody(String rule) {
+    return 'New expenses stop and the plan by \"$rule\" is fixed. Refunds and top-ups become settle-ups to confirm.';
+  }
+
+  @override
+  String get ktCloseStarted => 'Closing started.';
+
+  @override
+  String get ktStartClosing => 'Start closing';
+
+  @override
+  String get ktNoRolloverTarget =>
+      'No other open kitty in this group has the same holder and currency.';
+
+  @override
+  String get ktRolloverInto => 'Roll the leftover into';
+
+  @override
+  String get ktTreatLabel => 'What is the leftover spent on?';
+
+  @override
+  String get ktTreatHelp =>
+      'For example a farewell dinner. Every member must approve.';
+
+  @override
+  String get ktTreatTitle => 'Treat';
+
+  @override
+  String ktTreatApprovals(int approved, int total) {
+    return '$approved of $total have approved';
+  }
+
+  @override
+  String get ktApproveTreat => 'Approve the treat';
+
+  @override
+  String get ktTreatYouApproved => 'You approved.';
+
+  @override
+  String get ktTreatApprovedDone => 'Treat approved.';
+
+  @override
+  String get ktSettlementsTitle => 'Settle-up';
+
+  @override
+  String get ktSettleReport => 'I\'ve paid';
+
+  @override
+  String get ktSettleConfirm => 'Confirm received';
+
+  @override
+  String get ktSettleDispute => 'Not received';
+
+  @override
+  String get ktSettleWaive => 'Waive';
+
+  @override
+  String get ktSettleMove => 'Move to group balances';
+
+  @override
+  String get ktWaiveBody => 'You won\'t be paid this amount.';
+
+  @override
+  String get ktMoveSettlementBody =>
+      'This amount becomes a balance in \"who owes whom\" instead of being paid now.';
+
+  @override
+  String get ktHowPaid => 'How did you pay?';
+
+  @override
+  String get ktSettleDone => 'Settle-up updated.';
+
+  @override
+  String get ktDashEmpty => 'You\'re not in any open kitty.';
+
+  @override
+  String get ktDashOpenGroups => 'Open groups';
+
+  @override
+  String ktHeldForOthers(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Held for others: $amount across $count kitties',
+      one: 'Held for others: $amount in 1 kitty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ktHeldNoAccount(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Held for others (no account chosen): $amount across $count kitties',
+      one: 'Held for others (no account chosen): $amount in 1 kitty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ktHeldHelp =>
+      'Kitty money is not your own: it is never your income or spending.';
+
+  @override
+  String ktHeldEntry(String held, String cash) {
+    return 'Held for others $held · cash on hand $cash';
+  }
+
+  @override
+  String get ktPaidFromKitty => 'Paid from kitty';
+
+  @override
+  String get ktPaidFromKittyHelp => 'The kitty pays instead of a person.';
+
+  @override
+  String ktPaidFromKittyCash(String name, String amount) {
+    return '$name · cash on hand $amount';
+  }
+
+  @override
+  String get ktWhichKitty => 'Which kitty';
+
+  @override
+  String get ktPaidFromKittyNote =>
+      'Participants default to the kitty\'s members. Group balances don\'t change; members\' kitty positions do.';
+
+  @override
+  String get ktPayerFixedNote => 'Who paid can\'t change on edit.';
+
+  @override
+  String get ktShortTitle => 'Not enough in the kitty';
+
+  @override
+  String ktShortAskAdvance(String available, String extra) {
+    return 'The kitty only has $available. Did you pay the extra $extra yourself?';
+  }
+
+  @override
+  String ktShortRefused(String available, String extra) {
+    return 'The kitty only has $available, $extra short. Ask for a top-up first.';
+  }
+
+  @override
+  String get ktShortYes => 'Yes, I paid it';
+
+  @override
+  String get ktShortNo => 'No, record a contribution';
+
+  @override
+  String get ktAdvanceByHolder => 'Advance by the holder';
+
+  @override
+  String get ktBalanceMoved => 'Moved from kitties';
+
+  @override
+  String get txTypeKittyTransfer => 'Kitty transfer';
+
+  @override
+  String get txDescCodeAtmWithdrawal => 'ATM withdrawal';
+
+  @override
+  String get txDescCodeCashDeposit => 'Cash deposit';
+
+  @override
+  String get txDescCodeAtmFee => 'ATM fee';
+
+  @override
+  String get txDescCodeCashCountUnexplained => 'Unexplained cash difference';
+
+  @override
+  String get homePlanThingsIOwn => 'Things I Own';
+
+  @override
+  String get notifCategoryOwnership => 'Things I Own';
+
+  @override
+  String get searchSectionOwnedItems => 'Things I Own';
+
+  @override
+  String get widgetOwnership => 'Things I Own';
+
+  @override
+  String get widgetOwnershipHelp =>
+      'Return windows, warranties and cover ending soon, and services due';
+
+  @override
+  String get lbFromThingsIOwn => 'From Things I Own';
+
+  @override
+  String get lbFromThingsIOwnPlaceholder => 'Choose an item you own';
+
+  @override
+  String get lbFromThingsIOwnHelp =>
+      'The item shows as lent in Things I Own until it comes back.';
+
+  @override
+  String get ttThingsIOwnSection => 'Things I Own';
+
+  @override
+  String get ttThingsIOwnHelp =>
+      'Track its warranty, return window, servicing and cost per use.';
+
+  @override
+  String get ttThingsIOwnTracked =>
+      'You track this purchase in Things I Own. The regret check shows there too.';
+
+  @override
+  String get ttViewInThingsIOwn => 'View in Things I Own';
+
+  @override
+  String get tioTitle => 'Things I Own';
+
+  @override
+  String get tioItemTitle => 'Item';
+
+  @override
+  String get tioNewTitle => 'Track an item';
+
+  @override
+  String get tioEditTitle => 'Edit item';
+
+  @override
+  String get tioAdd => 'Add item';
+
+  @override
+  String get tioAddFirst => 'Track your first item';
+
+  @override
+  String get tioTrackThisItem => 'Track this item';
+
+  @override
+  String get tioInventoryTitle => 'Home inventory';
+
+  @override
+  String get tioSettingsTitle => 'Things I Own settings';
+
+  @override
+  String get tioSearchLabel => 'Search name, model or serial number';
+
+  @override
+  String get tioFilterLabel => 'Show';
+
+  @override
+  String get tioRoomFilterLabel => 'Room';
+
+  @override
+  String get tioAllRooms => 'All rooms';
+
+  @override
+  String get tioFilterActive => 'In use';
+
+  @override
+  String get tioFilterReturnable => 'Returnable now';
+
+  @override
+  String get tioFilterWarrantyEnding => 'Warranty ending in 60 days';
+
+  @override
+  String get tioFilterServiceDue => 'Service due';
+
+  @override
+  String get tioFilterEnded => 'Ended';
+
+  @override
+  String get tioFilterAll => 'All';
+
+  @override
+  String get tioLoadingItems => 'Loading your items';
+
+  @override
+  String get tioLoadingItem => 'Loading the item';
+
+  @override
+  String get tioLoadingInventory => 'Loading the inventory';
+
+  @override
+  String get tioPrefillLoading => 'Filling in from the purchase';
+
+  @override
+  String get tioEmptyTitle => 'Nothing tracked yet';
+
+  @override
+  String get tioEmptyBody =>
+      'Add the things you buy to keep their return window, warranty, servicing and cost of ownership in one place.';
+
+  @override
+  String get tioEmptyReturnableTitle => 'Nothing to return';
+
+  @override
+  String get tioEmptyReturnableBody =>
+      'No item is inside its return window today.';
+
+  @override
+  String get tioEmptyWarrantyTitle => 'No warranty ending soon';
+
+  @override
+  String get tioEmptyWarrantyBody =>
+      'No warranty or cover ends in the next 60 days.';
+
+  @override
+  String get tioEmptyServiceTitle => 'No service due';
+
+  @override
+  String get tioEmptyServiceBody => 'Nothing needs a service now or soon.';
+
+  @override
+  String get tioEmptyEndedTitle => 'Nothing has ended';
+
+  @override
+  String get tioEmptyEndedBody =>
+      'Items you sell, give away, discard or lose show here with their history.';
+
+  @override
+  String get tioEmptySearchTitle => 'No matching items';
+
+  @override
+  String get tioEmptySearchBody => 'Try another word, room or filter.';
+
+  @override
+  String get tioNotFoundTitle => 'Item not found';
+
+  @override
+  String get tioNotFoundBody => 'It may have been removed, or it isn\'t yours.';
+
+  @override
+  String get tioStatusOwned => 'Owned';
+
+  @override
+  String get tioStatusLent => 'Lent';
+
+  @override
+  String get tioStatusInRepair => 'In repair';
+
+  @override
+  String get tioStatusSold => 'Sold';
+
+  @override
+  String get tioStatusGivenAway => 'Given away';
+
+  @override
+  String get tioStatusDiscarded => 'Discarded';
+
+  @override
+  String get tioStatusLost => 'Lost';
+
+  @override
+  String get tioStatusStolen => 'Stolen';
+
+  @override
+  String get tioStatusUnknown => 'Unknown';
+
+  @override
+  String get tioStatusLabel => 'Status';
+
+  @override
+  String get tioBadgeReturnable => 'Returnable';
+
+  @override
+  String get tioBadgeInWarranty => 'In warranty';
+
+  @override
+  String get tioBadgeExtendedWarranty => 'Extended warranty';
+
+  @override
+  String get tioBadgeInsured => 'Insured';
+
+  @override
+  String get tioBadgeOutOfWarranty => 'Out of warranty';
+
+  @override
+  String get tioServiceDueBadge => 'Service due';
+
+  @override
+  String get tioWarningVoidedShort => 'Expense deleted';
+
+  @override
+  String get tioWarningVoided =>
+      'The expense this item came from was deleted. The item stays, with its history.';
+
+  @override
+  String get tioEstimated => 'estimated';
+
+  @override
+  String get tioEstimatedSemantics => 'Estimated figure';
+
+  @override
+  String get tioPhotoLabel => 'Photo of the item';
+
+  @override
+  String tioBoughtOn(String date) {
+    return 'Bought $date';
+  }
+
+  @override
+  String get tioValueLabel => 'Value';
+
+  @override
+  String get tioNameLabel => 'Name';
+
+  @override
+  String get tioPriceLabel => 'Price';
+
+  @override
+  String get tioPriceHelp => 'What you paid (0 for a gift).';
+
+  @override
+  String get tioPriceShareHelp =>
+      'This item\'s share of the expense. Items from one expense can\'t add up to more than it.';
+
+  @override
+  String get tioCurrencyFixed => 'Uses the currency of the purchase.';
+
+  @override
+  String get tioPurchasedOn => 'Purchase date';
+
+  @override
+  String get tioSellerLabel => 'Seller';
+
+  @override
+  String get tioCategoryLabel => 'Category';
+
+  @override
+  String get tioRoomLabel => 'Room or place';
+
+  @override
+  String get tioRoomHelp => 'Where it is kept, for the home inventory.';
+
+  @override
+  String get tioModelLabel => 'Model';
+
+  @override
+  String get tioSerialLabel => 'Serial number';
+
+  @override
+  String get tioSerialHelp =>
+      'Serial and model numbers are fine. Never enter card, account or policy numbers.';
+
+  @override
+  String tioSerialValue(String serial) {
+    return 'Serial $serial';
+  }
+
+  @override
+  String get tioNotesLabel => 'Notes';
+
+  @override
+  String get tioNoSecretsHelp =>
+      'Never enter card, account or policy numbers, PINs or passwords.';
+
+  @override
+  String get tioCoverSection => 'Return window and warranty';
+
+  @override
+  String get tioReturnWindowLabel => 'Return window';
+
+  @override
+  String get tioReturnNone => 'None';
+
+  @override
+  String tioReturnDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tioWarrantyMonths => 'Warranty in months';
+
+  @override
+  String get tioWarrantyStartsLabel => 'Warranty starts on';
+
+  @override
+  String get tioWarrantyFromPurchase => 'Purchase date';
+
+  @override
+  String get tioWarrantyFromInstallation => 'Installation date';
+
+  @override
+  String get tioInstalledOn => 'Installation date';
+
+  @override
+  String get tioExtendedSection => 'Extended warranty or insurance';
+
+  @override
+  String get tioUsageSection => 'Cost per use';
+
+  @override
+  String get tioUsageMethodLabel => 'Count uses by';
+
+  @override
+  String get tioUsageNone => 'Don\'t count';
+
+  @override
+  String get tioUsageCheckIns => '\"Used it\" taps';
+
+  @override
+  String get tioUsageEstimated => 'How often (estimated)';
+
+  @override
+  String get tioUsageReadings => 'Readings (km or hours)';
+
+  @override
+  String get tioUsageEstimateCount => 'About how many times';
+
+  @override
+  String get tioUsageEstimateHelp =>
+      'Uses since purchase are worked out from this and always shown as estimated.';
+
+  @override
+  String get tioUsageEstimatePeriod => 'Per';
+
+  @override
+  String get tioUsageUnitLabel => 'Readings in';
+
+  @override
+  String get tioPerDay => 'Day';
+
+  @override
+  String get tioPerWeek => 'Week';
+
+  @override
+  String get tioPerMonth => 'Month';
+
+  @override
+  String get tioUnitKm => 'km';
+
+  @override
+  String get tioUnitHours => 'hours';
+
+  @override
+  String get tioValueSection => 'Value for the inventory';
+
+  @override
+  String get tioCurrentValue => 'Current value';
+
+  @override
+  String get tioCurrentValueHelp =>
+      'What it\'s worth now, if you know. Otherwise the purchase price is used.';
+
+  @override
+  String get tioDepreciationYears => 'Depreciate over years';
+
+  @override
+  String get tioDepreciationHelp =>
+      'Straight-line depreciation to zero over this many years. The value is then always shown as estimated.';
+
+  @override
+  String get tioDocsSection => 'Photos and documents';
+
+  @override
+  String get tioDocsHelp =>
+      'Photos have location and other details removed before upload.';
+
+  @override
+  String get tioDocsEmpty => 'No photos or documents yet.';
+
+  @override
+  String get tioDocAdd => 'Add photo or document';
+
+  @override
+  String get tioDocAdded => 'Added.';
+
+  @override
+  String get tioDocInvoice => 'Invoice';
+
+  @override
+  String get tioDocWarrantyCard => 'Warranty card';
+
+  @override
+  String get tioDocPhoto => 'Photo';
+
+  @override
+  String get tioDocJobCard => 'Job card';
+
+  @override
+  String get tioDocOther => 'Other document';
+
+  @override
+  String get tioSaveItem => 'Save item';
+
+  @override
+  String get tioCreated => 'Item tracked.';
+
+  @override
+  String get tioSaved => 'Saved.';
+
+  @override
+  String get tioNothingChanged => 'Nothing changed.';
+
+  @override
+  String get tioWholeNumber => 'Enter a whole number.';
+
+  @override
+  String get tioChoose => 'Choose';
+
+  @override
+  String get tioRemove => 'Remove';
+
+  @override
+  String get tioRemoved => 'Removed.';
+
+  @override
+  String tioRemoveTitle(String what) {
+    return 'Remove $what?';
+  }
+
+  @override
+  String get tioRemoveBody =>
+      'The item\'s history keeps a record of the change.';
+
+  @override
+  String get tioOpen => 'Open';
+
+  @override
+  String get tioViewTracked => 'View the tracked item';
+
+  @override
+  String get tioFromTransaction => 'From your expense';
+
+  @override
+  String get tioFromReceipt => 'From your receipt';
+
+  @override
+  String get tioFromWishlist => 'From Think Twice';
+
+  @override
+  String get tioPrefillHelp =>
+      'The name, price, date and seller are filled in. Check them and add the warranty.';
+
+  @override
+  String tioInvoicePages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The receipt\'s $count pages become the invoice.',
+      one: 'The receipt\'s page becomes the invoice.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioSharesUsed(String used, String amount) {
+    return 'Other items already use $used of this $amount expense.';
+  }
+
+  @override
+  String tioAlreadyTrackedLine(String name) {
+    return 'Already tracked from it: $name';
+  }
+
+  @override
+  String get tioCoverageAdd => 'Add extended warranty or insurance';
+
+  @override
+  String get tioCoverageEdit => 'Edit cover';
+
+  @override
+  String get tioCoverageKindLabel => 'Kind';
+
+  @override
+  String get tioCoverageExtended => 'Extended warranty';
+
+  @override
+  String get tioCoverageInsurance => 'Insurance';
+
+  @override
+  String get tioCoverageProvider => 'Provider';
+
+  @override
+  String get tioCoverageStarts => 'Starts on';
+
+  @override
+  String get tioCoverageEnds => 'Ends on';
+
+  @override
+  String tioCoverageEndsOn(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String get tioCoverageEnded => 'Ended';
+
+  @override
+  String get tioCoveragePolicyRef => 'Last 4 characters of the policy number';
+
+  @override
+  String get tioCoveragePolicyHelp =>
+      'Only the last 4 letters or digits are kept, never the full number.';
+
+  @override
+  String tioCoveragePolicyEnding(String ref) {
+    return 'Policy ending $ref';
+  }
+
+  @override
+  String get tioCoverageCost => 'Cost';
+
+  @override
+  String get tioCoverageLinkTx => 'Link its expense';
+
+  @override
+  String get tioCoverageLinkTxHelp => 'Adds the cost to the cost of ownership';
+
+  @override
+  String get tioLinkedTransaction => 'Expense';
+
+  @override
+  String get tioLinkedReceipt => 'Receipt';
+
+  @override
+  String get tioWarrantyLabel => 'Warranty';
+
+  @override
+  String tioWarrantyValue(int months, String start, String end) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '1 month',
+    );
+    return '$_temp0 from $start, until $end';
+  }
+
+  @override
+  String get tioWarrantyCarriedOver =>
+      'Carried over from the item this replaced.';
+
+  @override
+  String get tioNoWarranty => 'No warranty recorded.';
+
+  @override
+  String tioReturnUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String tioReturnClosesOn(String date) {
+    return 'Return window closes $date';
+  }
+
+  @override
+  String get tioSchedulesTitle => 'Service schedules';
+
+  @override
+  String get tioSchedulesEmpty => 'No service schedule yet.';
+
+  @override
+  String get tioScheduleAdd => 'Add service schedule';
+
+  @override
+  String get tioScheduleEdit => 'Edit service schedule';
+
+  @override
+  String get tioScheduleLabel => 'Name';
+
+  @override
+  String get tioScheduleLabelHelp =>
+      'For example \"AC service\" or \"Car service\".';
+
+  @override
+  String get tioScheduleEveryMonths => 'Every how many months';
+
+  @override
+  String tioScheduleEveryUsage(String unit) {
+    return 'Every how many $unit';
+  }
+
+  @override
+  String get tioScheduleWhicheverFirst => 'With both, whichever comes first.';
+
+  @override
+  String get tioScheduleNoUnit =>
+      'To schedule by km or hours, set the item to count uses by readings.';
+
+  @override
+  String get tioScheduleNeedsEvery => 'Enter months, usage, or both.';
+
+  @override
+  String get tioScheduleLastService => 'Last service';
+
+  @override
+  String get tioSchedulePurchaseDate => 'The purchase date';
+
+  @override
+  String tioScheduleLastReading(String unit) {
+    return 'Reading at the last service ($unit)';
+  }
+
+  @override
+  String tioEveryMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Every $months months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioEveryUsage(String every, String unit) {
+    return 'Every $every $unit';
+  }
+
+  @override
+  String tioNextDueOn(String date) {
+    return 'Next $date';
+  }
+
+  @override
+  String tioNextDueAt(String reading, String unit) {
+    return 'Next at $reading $unit';
+  }
+
+  @override
+  String get tioServicesTitle => 'Services and repairs';
+
+  @override
+  String get tioServicesEmpty => 'No services or repairs yet.';
+
+  @override
+  String get tioServiceAdd => 'Add service or repair';
+
+  @override
+  String get tioServiceAdded => 'Service saved.';
+
+  @override
+  String get tioServiceKindLabel => 'Kind';
+
+  @override
+  String get tioServiceScheduled => 'Scheduled service';
+
+  @override
+  String get tioServiceRepair => 'Repair';
+
+  @override
+  String get tioServicePart => 'Part replacement';
+
+  @override
+  String get tioServiceCleaning => 'Cleaning';
+
+  @override
+  String get tioServiceDate => 'Date';
+
+  @override
+  String get tioServiceProvider => 'Service centre or person';
+
+  @override
+  String get tioServiceSchedule => 'For schedule';
+
+  @override
+  String get tioServiceNoSchedule => 'None';
+
+  @override
+  String get tioServiceCostLabel => 'Cost';
+
+  @override
+  String get tioServiceCostNone => 'No cost';
+
+  @override
+  String get tioServiceCostTyped => 'Type it';
+
+  @override
+  String get tioServiceCostLinked => 'Link an expense';
+
+  @override
+  String get tioServiceCostNew => 'Record a new expense';
+
+  @override
+  String get tioServiceCost => 'Cost';
+
+  @override
+  String get tioServiceLinkTx => 'Expense';
+
+  @override
+  String get tioServiceAccount => 'Account';
+
+  @override
+  String get tioServiceUnderWarranty => 'Done under warranty';
+
+  @override
+  String get tioUnderWarranty => 'Under warranty';
+
+  @override
+  String get tioVoided => 'Voided';
+
+  @override
+  String get tioServiceVoid => 'Void';
+
+  @override
+  String get tioServiceVoidTitle => 'Void this service?';
+
+  @override
+  String get tioServiceVoidBody =>
+      'It stops counting in the cost of ownership. Its record is kept.';
+
+  @override
+  String get tioServiceVoided => 'Service voided.';
+
+  @override
+  String get tioUsageTitle => 'Usage';
+
+  @override
+  String get tioUsedIt => 'Used it';
+
+  @override
+  String get tioUsedItDone => 'Use recorded.';
+
+  @override
+  String get tioReadingAdd => 'Add reading';
+
+  @override
+  String get tioReadingDone => 'Reading saved.';
+
+  @override
+  String tioReadingLabel(String unit) {
+    return 'Reading ($unit)';
+  }
+
+  @override
+  String tioReadingLatest(String reading) {
+    return 'Last reading: $reading';
+  }
+
+  @override
+  String get tioReadingDate => 'Date';
+
+  @override
+  String get tioReadingWord => 'reading';
+
+  @override
+  String get tioCheckInWord => 'use';
+
+  @override
+  String get tioCheckInsCount => '\"Used it\" taps';
+
+  @override
+  String get tioLatestReading => 'Latest reading';
+
+  @override
+  String get tioFromPriceBook => 'From My Price Book';
+
+  @override
+  String get tioCostTitle => 'Total cost of ownership';
+
+  @override
+  String get tioCostPerCurrencyNote =>
+      'Each currency is shown on its own and never added together.';
+
+  @override
+  String get tioCostPurchase => 'Purchase';
+
+  @override
+  String get tioCostExtendedWarranty => 'Extended warranty';
+
+  @override
+  String get tioCostInsurance => 'Insurance';
+
+  @override
+  String get tioCostService => 'Service or repair';
+
+  @override
+  String get tioCostAccessory => 'Accessory';
+
+  @override
+  String get tioCostSale => 'Sold for';
+
+  @override
+  String tioCostTotal(String currency) {
+    return 'Total in $currency';
+  }
+
+  @override
+  String get tioCostPerUseTitle => 'Cost per use';
+
+  @override
+  String get tioCostPerUseNone => 'No uses yet';
+
+  @override
+  String tioCostPerUseNow(String amount, String unit) {
+    return '$amount $unit';
+  }
+
+  @override
+  String tioCostPerUseDownFrom(String amount, String unit, String first) {
+    return '$amount $unit, down from $first in month one';
+  }
+
+  @override
+  String get tioPerUse => 'per use';
+
+  @override
+  String get tioPerKm => 'per km';
+
+  @override
+  String get tioPerHour => 'per hour';
+
+  @override
+  String tioUsesCheckIns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uses recorded',
+      one: '1 use recorded',
+      zero: 'No uses recorded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioUsesEstimated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count uses since purchase (estimated)',
+      one: 'About 1 use since purchase (estimated)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioUsesDistance(String uses, String unit) {
+    return '$uses $unit since the first reading';
+  }
+
+  @override
+  String tioCurveSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Cost per use at the end of each of $count months: it falls as uses grow.',
+      one: 'Cost per use over 1 month.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioCurveRowUses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uses',
+      one: '1 use',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioCostPerUseExcluded(String currencies) {
+    return 'Costs in $currencies are not counted here (never converted).';
+  }
+
+  @override
+  String get tioValueTitle => 'Value';
+
+  @override
+  String get tioValuePurchase => 'Purchase price';
+
+  @override
+  String get tioValueCurrent => 'Current value you entered';
+
+  @override
+  String get tioValueDepreciated => 'Straight-line depreciation';
+
+  @override
+  String tioValueAsOf(String date) {
+    return 'as of $date';
+  }
+
+  @override
+  String get tioLentNotice =>
+      'Lent through Lend & Borrow. It changes back when it is returned there.';
+
+  @override
+  String tioLentNoticeDue(String date) {
+    return 'Lent through Lend & Borrow, due back $date.';
+  }
+
+  @override
+  String get tioOpenLoan => 'Open the loan';
+
+  @override
+  String get tioReplacedBy => 'Replaced by';
+
+  @override
+  String get tioReplaces => 'Replaces';
+
+  @override
+  String get tioAccessoryOf => 'Accessory of';
+
+  @override
+  String get tioAccessory => 'Accessory';
+
+  @override
+  String get tioCheckItNowTitle => 'Check it now';
+
+  @override
+  String tioCheckItNowBody(String date) {
+    return 'The warranty ends $date. Any issues? Book a free check-up before cover ends.';
+  }
+
+  @override
+  String get tioCheckAnyIssues => 'Look for any issues';
+
+  @override
+  String get tioCheckBookCheckup => 'Book a free check-up';
+
+  @override
+  String get tioCheckGatherDocuments =>
+      'Keep the invoice and warranty card handy';
+
+  @override
+  String get tioDetailsTitle => 'Details';
+
+  @override
+  String get tioRepair => 'Send for repair';
+
+  @override
+  String get tioRepairDone => 'Marked in repair.';
+
+  @override
+  String get tioBack => 'Back from repair';
+
+  @override
+  String get tioBackDone => 'Back from repair.';
+
+  @override
+  String get tioRegretTitle => 'Regret check';
+
+  @override
+  String get tioRegretPrompt => 'Was it worth it?';
+
+  @override
+  String tioRegretDue(String date) {
+    return 'Asked from $date';
+  }
+
+  @override
+  String get tioRegretWorthIt => 'Worth it';
+
+  @override
+  String get tioRegretMeh => 'Meh';
+
+  @override
+  String get tioRegretRegret => 'Regret it';
+
+  @override
+  String get tioRegretSave => 'Save answer';
+
+  @override
+  String get tioRegretSaved => 'Answer saved.';
+
+  @override
+  String get tioRegretYourAnswer => 'Your answer';
+
+  @override
+  String get tioOpenThinkTwice => 'Open in Think Twice';
+
+  @override
+  String get tioClaimsTitle => 'Claims';
+
+  @override
+  String get tioClaimsEmpty => 'No claims logged.';
+
+  @override
+  String get tioClaimLog => 'Log a claim';
+
+  @override
+  String get tioClaimLogged => 'Claim logged.';
+
+  @override
+  String get tioClaimUpdate => 'Update claim';
+
+  @override
+  String get tioClaimKindLabel => 'Kind';
+
+  @override
+  String get tioClaimKindWarranty => 'Warranty claim';
+
+  @override
+  String get tioClaimKindInsurance => 'Insurance claim';
+
+  @override
+  String get tioClaimStatusLabel => 'Status';
+
+  @override
+  String get tioClaimOpen => 'Open';
+
+  @override
+  String get tioClaimApproved => 'Approved';
+
+  @override
+  String get tioClaimRejected => 'Rejected';
+
+  @override
+  String get tioClaimRepaired => 'Repaired';
+
+  @override
+  String get tioClaimReplaced => 'Replaced';
+
+  @override
+  String get tioClaimOpenedOn => 'Opened on';
+
+  @override
+  String get tioClaimClosedOn => 'Closed on';
+
+  @override
+  String get tioClaimReference => 'Reference';
+
+  @override
+  String get tioClaimIssue => 'Describe the issue';
+
+  @override
+  String get tioClaimOutcome => 'Outcome';
+
+  @override
+  String tioClaimOpenedOnValue(String date) {
+    return 'Opened $date';
+  }
+
+  @override
+  String tioClaimClosedOnValue(String date) {
+    return 'Closed $date';
+  }
+
+  @override
+  String tioClaimReferenceValue(String ref) {
+    return 'Ref $ref';
+  }
+
+  @override
+  String tioClaimOutcomeValue(String outcome) {
+    return 'Outcome: $outcome';
+  }
+
+  @override
+  String get tioOpenReplacement => 'Open the replacement';
+
+  @override
+  String get tioReplacementTitle => 'Record replacement';
+
+  @override
+  String get tioReplacementHelp =>
+      'The replacement becomes a new item and keeps the warranty.';
+
+  @override
+  String get tioReplacementReceived => 'Received on';
+
+  @override
+  String get tioReplacementSave => 'Create the new item';
+
+  @override
+  String get tioReplacementDone => 'Replacement recorded.';
+
+  @override
+  String get tioClaimPackTitle => 'Claim pack';
+
+  @override
+  String get tioClaimPackCreate => 'Create claim pack';
+
+  @override
+  String get tioClaimPacksTitle => 'Claim packs';
+
+  @override
+  String get tioClaimPackAlways =>
+      'Always included: item name, model, purchase date, seller and warranty dates.';
+
+  @override
+  String get tioClaimPackChoose => 'Also include';
+
+  @override
+  String get tioClaimPackForClaim => 'For claim';
+
+  @override
+  String get tioClaimPackNoClaim => 'No claim';
+
+  @override
+  String get tioClaimPackNothing => 'Tick at least one thing to include.';
+
+  @override
+  String get tioClaimPackIssueNeeded => 'Describe the issue, or untick it.';
+
+  @override
+  String get tioClaimPackReady => 'Claim pack ready';
+
+  @override
+  String tioClaimPackPrivate(String when) {
+    return 'It is private: there is no public link. Download and share it before $when.';
+  }
+
+  @override
+  String get tioClaimPackShare => 'Download and share';
+
+  @override
+  String tioClaimPackMade(String when) {
+    return 'Made $when';
+  }
+
+  @override
+  String tioClaimPackExpires(String when) {
+    return 'Available until $when';
+  }
+
+  @override
+  String get tioClaimPackExpired => 'Expired';
+
+  @override
+  String get tioPartInvoice => 'Invoice';
+
+  @override
+  String get tioPartWarrantyCard => 'Warranty card';
+
+  @override
+  String get tioPartPhotos => 'Photos';
+
+  @override
+  String get tioPartSerial => 'Serial number';
+
+  @override
+  String get tioPartServiceHistory => 'Service history';
+
+  @override
+  String get tioPartIssue => 'Description of the issue';
+
+  @override
+  String get tioEndTitle => 'End of life';
+
+  @override
+  String get tioEndHelp => 'Reminders stop and the item\'s history is kept.';
+
+  @override
+  String get tioEndSave => 'Record';
+
+  @override
+  String get tioEndDone => 'Recorded.';
+
+  @override
+  String get tioEndKindLabel => 'What happened';
+
+  @override
+  String get tioEndSold => 'Sold';
+
+  @override
+  String get tioEndGivenAway => 'Given away';
+
+  @override
+  String get tioEndDiscarded => 'Discarded';
+
+  @override
+  String get tioEndLost => 'Lost';
+
+  @override
+  String get tioEndStolen => 'Stolen';
+
+  @override
+  String get tioEndDate => 'Date';
+
+  @override
+  String get tioEndSalePrice => 'Sale price';
+
+  @override
+  String get tioEndBuyer => 'Buyer';
+
+  @override
+  String get tioEndIncomeLabel => 'Record the money';
+
+  @override
+  String get tioEndIncomeNone => 'Don\'t record';
+
+  @override
+  String get tioEndIncomeNew => 'As a new income';
+
+  @override
+  String get tioEndIncomeLinked => 'Link an income';
+
+  @override
+  String get tioEndIncome => 'Income';
+
+  @override
+  String get tioEndInsuranceClaim => 'Insurance claim';
+
+  @override
+  String get tioEndNoClaim => 'None';
+
+  @override
+  String get tioEndedTitle => 'Life ended';
+
+  @override
+  String get tioEndedNote => 'Reminders have stopped. The history is kept.';
+
+  @override
+  String get tioEndRecordGift =>
+      'Also record as a gift given in the Gift Register';
+
+  @override
+  String get tioEndRecordGiftHelp =>
+      'Saved in your own Gift Register with this item and its estimated value.';
+
+  @override
+  String get tioEndGiftFamily => 'Given to';
+
+  @override
+  String get tioEndGiftValue => 'Estimated value';
+
+  @override
+  String get tioEndGiftValueHelp =>
+      'Estimated: the purchase price unless you change it.';
+
+  @override
+  String get tioEndGiftNote => 'Note on the gift';
+
+  @override
+  String get tioEndedGift => 'Gift Register';
+
+  @override
+  String get tioEndedGiftRecorded => 'Recorded as a gift given';
+
+  @override
+  String get tioErrGiftFamily => 'Choose a family or type a name for the gift.';
+
+  @override
+  String get tioErrGiftValue =>
+      'Enter the item\'s estimated value (more than zero).';
+
+  @override
+  String get tioErrGiftUnavailable =>
+      'Only an item given away can be recorded as a gift.';
+
+  @override
+  String get tioTimelineTitle => 'Timeline';
+
+  @override
+  String get tioTimelinePurchased => 'Bought';
+
+  @override
+  String tioTimelineService(String kind) {
+    return '$kind';
+  }
+
+  @override
+  String tioTimelineClaim(String status) {
+    return 'Claim: $status';
+  }
+
+  @override
+  String tioTimelineReading(String reading) {
+    return 'Reading $reading';
+  }
+
+  @override
+  String get tioTimelineCheckIn => 'Used it';
+
+  @override
+  String get tioTimelineCoverage => 'Cover added';
+
+  @override
+  String get tioEventLent => 'Lent';
+
+  @override
+  String get tioEventReturned => 'Returned from a loan';
+
+  @override
+  String get tioEventInRepair => 'Sent for repair';
+
+  @override
+  String get tioEventBack => 'Back from repair';
+
+  @override
+  String get tioEventClaimOpened => 'Claim opened';
+
+  @override
+  String get tioEventClaimUpdated => 'Claim updated';
+
+  @override
+  String get tioEventReplaced => 'Replaced under a claim';
+
+  @override
+  String get tioEventReplacementCreated => 'Created as a replacement';
+
+  @override
+  String tioEventEnded(String status) {
+    return 'Life ended: $status';
+  }
+
+  @override
+  String tioEventStatus(String status) {
+    return 'Now $status';
+  }
+
+  @override
+  String get tioInventoryGroupBy => 'Group by';
+
+  @override
+  String get tioInventoryByRoom => 'Room';
+
+  @override
+  String get tioInventoryByCategory => 'Category';
+
+  @override
+  String get tioInventoryValuation => 'Value at';
+
+  @override
+  String get tioInventoryValueNow => 'Value now';
+
+  @override
+  String get tioInventoryPurchasePrice => 'Purchase price';
+
+  @override
+  String get tioInventoryValueHelp =>
+      'Value now uses the value you entered, or straight-line depreciation if you turned it on (always estimated), otherwise the purchase price.';
+
+  @override
+  String get tioInventoryEmptyTitle => 'Nothing in the inventory';
+
+  @override
+  String get tioInventoryEmptyBody =>
+      'Items you own, have lent or are in repair are listed here.';
+
+  @override
+  String tioInventoryTotals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Total for $count items',
+      one: 'Total for 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioInventoryTotalIn(String currency) {
+    return 'In $currency';
+  }
+
+  @override
+  String tioInventoryGroupTotal(String currency) {
+    return 'Total in $currency';
+  }
+
+  @override
+  String get tioInventoryUnassigned => 'Not set';
+
+  @override
+  String get tioInventoryExport => 'Export for insurance';
+
+  @override
+  String get tioInventoryPhotos => 'Include photos (PDF)';
+
+  @override
+  String get tioInventoryExportPdf => 'Export PDF';
+
+  @override
+  String get tioInventoryExportCsv => 'Export CSV';
+
+  @override
+  String get tioInventoryExportHelp =>
+      'The file is private and shared through your phone\'s share sheet. There is no public link.';
+
+  @override
+  String get tioPromptTitle => 'Track warranty?';
+
+  @override
+  String get tioPromptBody =>
+      'Keep its return window, warranty and servicing in Things I Own.';
+
+  @override
+  String tioPromptWhy(String threshold) {
+    return 'Why am I seeing this: the expense is $threshold or more.';
+  }
+
+  @override
+  String tioPromptWhyCategory(String category, String threshold) {
+    return 'Why am I seeing this: a $category expense of $threshold or more.';
+  }
+
+  @override
+  String get tioPromptReasonDisabled => 'The prompt is turned off.';
+
+  @override
+  String tioPromptReasonBelow(String threshold) {
+    return 'Below $threshold.';
+  }
+
+  @override
+  String get tioPromptReasonCurrency => 'In another currency.';
+
+  @override
+  String get tioPromptReasonCategory => 'Not in a tracked category.';
+
+  @override
+  String get tioPromptReasonDismissed => 'You asked not to be asked again.';
+
+  @override
+  String get tioPromptReasonTracked => 'Already tracked.';
+
+  @override
+  String get tioPromptReasonNotExpense => 'Not an expense.';
+
+  @override
+  String get tioPromptDontAsk => 'Don\'t ask again';
+
+  @override
+  String get tioPromptDismissed => 'We won\'t ask again for this expense.';
+
+  @override
+  String get tioPromptSettingsHelp =>
+      'A large expense in a category like Electronics can show a gentle \"Track warranty?\" prompt.';
+
+  @override
+  String get tioPromptEnabled => 'Show the \"Track warranty?\" prompt';
+
+  @override
+  String get tioPromptThreshold => 'From this amount';
+
+  @override
+  String get tioPromptThresholdHelp =>
+      'Expenses in this currency at or above it.';
+
+  @override
+  String get tioPromptCategories => 'Categories';
+
+  @override
+  String get tioPromptDefaultCategories => 'Default names';
+
+  @override
+  String get tioPromptChosenCategories => 'Ones I choose';
+
+  @override
+  String tioPromptDefaultList(String names) {
+    return 'Categories named: $names';
+  }
+
+  @override
+  String get tioPromptNoCategories => 'You have no spending categories yet.';
+
+  @override
+  String get tioWidgetEmpty =>
+      'Track what you buy to see return windows, warranties and services here.';
+
+  @override
+  String tioWidgetActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioWidgetReturnable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count returnable',
+      one: '1 returnable',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioWidgetLent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lent',
+      one: '1 lent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tioWidgetInRepair(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in repair',
+      one: '1 in repair',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tioWidgetNothingSoon => 'Nothing ending or due soon.';
+
+  @override
+  String get tioWidgetCoverageEnding => 'Ending soon';
+
+  @override
+  String get tioWidgetServiceDue => 'Service due';
+
+  @override
+  String get tioWidgetOpen => 'Open Things I Own';
+
+  @override
+  String get tioSoonReturnWindow => 'Return window';
+
+  @override
+  String get tioSoonWarranty => 'Warranty';
+
+  @override
+  String get tioSoonExtendedWarranty => 'Extended warranty';
+
+  @override
+  String get tioSoonInsurance => 'Insurance';
+
+  @override
+  String get tioSoonService => 'Service';
+
+  @override
+  String get tioPickerTitle => 'Choose an item';
+
+  @override
+  String get tioPickerHelp =>
+      'Items you own now. Lent ones, ones in repair and ended ones can\'t be lent.';
+
+  @override
+  String get tioPickerEmptyTitle => 'Nothing to lend';
+
+  @override
+  String get tioPickerEmptyBody =>
+      'Items you track in Things I Own and have with you show here.';
+
+  @override
+  String get tioErrMaskedOnly =>
+      'Keep only the last 4 letters or digits of the policy number.';
+
+  @override
+  String get tioErrPriceShareExceeded =>
+      'The items from this expense would add up to more than its amount.';
+
+  @override
+  String tioErrPriceShareExceededLeft(String remaining) {
+    return 'The items from this expense would add up to more than its amount. At most $remaining is left.';
+  }
+
+  @override
+  String get tioErrItemOnLoan =>
+      'This item is lent through Lend & Borrow. Record it returned there first.';
+
+  @override
+  String get tioErrItemEnded =>
+      'This item\'s life has ended, so it can\'t be changed. Its history is kept.';
+
+  @override
+  String tioErrClaimPartEmpty(String part) {
+    return 'There is nothing to include for $part. Untick it or add it to the item first.';
+  }
+
+  @override
+  String get tioErrUsageUnitRequired =>
+      'Set how this item\'s usage is measured (km or hours) first.';
+
+  @override
+  String tioErrNotAvailable(String status) {
+    return 'This item can\'t be lent now (it is $status).';
+  }
+
+  @override
+  String get tioErrAlreadyTracked =>
+      'This purchase is already tracked in Things I Own.';
+
+  @override
+  String get tioErrClaimClosed => 'This claim is closed and can\'t change.';
+
+  @override
+  String tioErrTooManyClaims(String limit) {
+    return 'An item can keep up to $limit claims.';
+  }
+
+  @override
+  String tioErrTooManyDocuments(String limit) {
+    return 'An item can keep up to $limit photos and documents.';
+  }
+
+  @override
+  String tioErrTooManySchedules(String limit) {
+    return 'An item can have up to $limit service schedules.';
+  }
+
+  @override
+  String get tioErrClaimPackTooLarge =>
+      'The ticked documents are too large for one claim pack (40 MB). Untick some photos.';
+
+  @override
+  String get tioErrInventoryTooLarge =>
+      'The inventory is too large for a PDF. Export CSV instead.';
+
+  @override
+  String get tioErrDocumentAttached =>
+      'This file is already attached to the item.';
+
+  @override
+  String tioErrLimitItems(String limit) {
+    return 'You can track up to $limit items. End or remove some first.';
+  }
+
+  @override
+  String get limitsOwnedItemsLabel => 'Things I Own items';
+
+  @override
+  String get mmTitle => 'Money Map';
+
+  @override
+  String get mmProfileSubtitle =>
+      'A map for the people you trust, released only under your rules';
+
+  @override
+  String get mmDisclaimer =>
+      'This is not a will or a legal nomination. Update nominations with your bank and insurer too.';
+
+  @override
+  String get mmSecretHint =>
+      'Never enter passwords, PINs, OTPs, CVVs or full account, card, policy, Aadhaar or PAN numbers. Keep the last 4 characters only. Write a phone number in a note with + and the country code (e.g. +91 98765 43210).';
+
+  @override
+  String get mmExplainerTitle => 'If something happens to you';
+
+  @override
+  String get mmExplainerWhat =>
+      'Money Map is a structured map of your financial life: which banks, policies and investments you have, who owes you, which bills keep running and where documents are kept. Up to 3 trusted friends can receive it.';
+
+  @override
+  String get mmExplainerNeverTitle => 'What is never stored';
+
+  @override
+  String get mmExplainerNever =>
+      'No passwords, PINs, OTPs, CVVs, net-banking IDs, full account, card or policy numbers, Aadhaar or PAN. Only labels and the last 4 characters. Everything you enter is encrypted.';
+
+  @override
+  String get mmExplainerReleaseTitle => 'How release works';
+
+  @override
+  String get mmExplainerRelease =>
+      'Your contacts see only your name until release. If you don\'t sign in or answer check-ins for the period you choose, a contact can request access. You can deny during a waiting period. Any sign-in cancels it.';
+
+  @override
+  String get mmStart => 'Start my Money Map';
+
+  @override
+  String get mmReleaseStateTitle => 'Release';
+
+  @override
+  String get mmStateActive => 'You\'re active';
+
+  @override
+  String get mmStateCheckIn => 'Check-in pending';
+
+  @override
+  String get mmStateMayRequest => 'Contacts can request';
+
+  @override
+  String get mmStateWaiting => 'Waiting period';
+
+  @override
+  String get mmStateReleased => 'Released';
+
+  @override
+  String get mmStateOther => 'Unknown';
+
+  @override
+  String mmCompleteness(int filled, int relevant, int percent) {
+    return '$filled of $relevant sections filled · $percent%';
+  }
+
+  @override
+  String mmLastReviewed(String date) {
+    return 'Last reviewed $date';
+  }
+
+  @override
+  String mmNextReview(String date) {
+    return 'Next review $date';
+  }
+
+  @override
+  String get mmMarkReviewed => 'Mark reviewed';
+
+  @override
+  String get mmReviewed => 'Marked as reviewed.';
+
+  @override
+  String get mmSectionsTitle => 'Sections';
+
+  @override
+  String get mmSectionNotRelevant => 'Not relevant to you';
+
+  @override
+  String mmSectionCounts(int entries, int automatic) {
+    return '$entries entries · $automatic live from Montra';
+  }
+
+  @override
+  String get mmLetterWritten => 'Written';
+
+  @override
+  String get mmLetterNotWritten => 'Not written yet';
+
+  @override
+  String get mmSecAccounts => 'Accounts';
+
+  @override
+  String get mmSecInsurance => 'Insurance';
+
+  @override
+  String get mmSecInvestments => 'Investments';
+
+  @override
+  String get mmSecLiabilities => 'Loans and liabilities';
+
+  @override
+  String get mmSecOwedToMe => 'Money owed to me';
+
+  @override
+  String get mmSecRecurring => 'Recurring commitments';
+
+  @override
+  String get mmSecValuables => 'Valuables and documents';
+
+  @override
+  String get mmSecPeople => 'People to contact';
+
+  @override
+  String get mmSecLetter => 'A letter';
+
+  @override
+  String get mmSecAccountsHint =>
+      'Bank accounts from Montra, plus accounts you don\'t track here.';
+
+  @override
+  String get mmSecInsuranceHint =>
+      'Life, health, vehicle and home policies: insurer, last 4, nominee, renewal and where the policy is kept.';
+
+  @override
+  String get mmSecInvestmentsHint =>
+      'FD, PPF, EPF, mutual funds, stocks, gold, property and NPS, with institution and nominee. Your holdings in Investments are included automatically, as labels only.';
+
+  @override
+  String get mmSecLiabilitiesHint =>
+      'Home and car loans, credit cards from Montra and informal debts from Lend & Borrow.';
+
+  @override
+  String get mmSecOwedToMeHint =>
+      'Open IOUs from Lend & Borrow, kept up to date automatically.';
+
+  @override
+  String get mmSecRecurringHint =>
+      'Bills, subscriptions and recurring payments, each marked continue, cancel or decide later.';
+
+  @override
+  String get mmSecValuablesHint =>
+      'Locker, property papers and important items from Things I Own.';
+
+  @override
+  String get mmSecPeopleHint =>
+      'CA, insurance agent, lawyer, employer HR: name, role and how to reach them.';
+
+  @override
+  String get mmSecLetterHint => 'A letter to your trusted contacts.';
+
+  @override
+  String get mmRelevant => 'Relevant to me';
+
+  @override
+  String get mmRelevantHint =>
+      'Sections that are not relevant don\'t count and are never shared.';
+
+  @override
+  String get mmPullFromMontra => 'Pull from Montra';
+
+  @override
+  String get mmPullHint =>
+      'Chosen records stay live: a rename shows at once. A copy is taken only at release.';
+
+  @override
+  String mmIncludeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Include $count records',
+      one: 'Include 1 record',
+      zero: 'Include',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mmIncluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records included.',
+      one: '1 record included.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mmAlreadyIncluded => 'Included';
+
+  @override
+  String get mmSourcesEmpty => 'Nothing in Montra to pull for this section.';
+
+  @override
+  String get mmEntriesTitle => 'Entries';
+
+  @override
+  String get mmEntriesEmpty => 'Nothing here yet';
+
+  @override
+  String get mmEntriesEmptyBody => 'Add an entry or pull records from Montra.';
+
+  @override
+  String get mmAutomaticTitle => 'Included automatically';
+
+  @override
+  String get mmAutomaticHint =>
+      'Open IOUs, loans and holdings already in Montra update by themselves.';
+
+  @override
+  String get mmAddEntry => 'Add entry';
+
+  @override
+  String mmAddEntryTo(String section) {
+    return 'Add to $section';
+  }
+
+  @override
+  String get mmEditEntry => 'Edit entry';
+
+  @override
+  String get mmEntryGone => 'This entry is no longer in your map.';
+
+  @override
+  String get mmEntrySaved => 'Saved.';
+
+  @override
+  String get mmEntryDeleted => 'Entry removed.';
+
+  @override
+  String get mmDeleteEntry => 'Remove entry';
+
+  @override
+  String get mmDeleteEntryTitle => 'Remove this entry?';
+
+  @override
+  String get mmDeleteEntryBody => 'What you typed is deleted for good.';
+
+  @override
+  String get mmFromMontra => 'From Montra';
+
+  @override
+  String get mmLiveHint =>
+      'This record stays live until release. Add a note or a decision for your contacts.';
+
+  @override
+  String get mmPeopleReachHint => 'Enter a phone number or an email address.';
+
+  @override
+  String get mmLast4Help => 'Last 4 letters or digits only';
+
+  @override
+  String get mmFieldType => 'Kind';
+
+  @override
+  String get mmFieldLabel => 'Label';
+
+  @override
+  String get mmFieldName => 'Name';
+
+  @override
+  String get mmFieldInstitution => 'Bank, insurer or platform';
+
+  @override
+  String get mmFieldBranch => 'Branch';
+
+  @override
+  String get mmFieldLast4 => 'Last 4';
+
+  @override
+  String get mmFieldNominee => 'Nominee';
+
+  @override
+  String get mmFieldSumAssured => 'Sum assured (as a label)';
+
+  @override
+  String get mmFieldRenewalOn => 'Renewal date';
+
+  @override
+  String get mmFieldLocation => 'Where it is kept';
+
+  @override
+  String get mmFieldRole => 'Role';
+
+  @override
+  String get mmFieldPhone => 'Phone';
+
+  @override
+  String get mmFieldEmail => 'Email';
+
+  @override
+  String get mmFieldFrequency => 'How often';
+
+  @override
+  String get mmFieldDecision => 'What should happen';
+
+  @override
+  String get mmFieldNote => 'Note for your contacts';
+
+  @override
+  String get mmDecisionContinue => 'Continue';
+
+  @override
+  String get mmDecisionCancel => 'Cancel';
+
+  @override
+  String get mmDecisionLater => 'Decide later';
+
+  @override
+  String get mmTypeSavings => 'Savings';
+
+  @override
+  String get mmTypeCurrent => 'Current';
+
+  @override
+  String get mmTypeSalary => 'Salary';
+
+  @override
+  String get mmTypeNri => 'NRI';
+
+  @override
+  String get mmTypePostOffice => 'Post office';
+
+  @override
+  String get mmTypeWallet => 'Wallet';
+
+  @override
+  String get mmTypeLife => 'Life';
+
+  @override
+  String get mmTypeHealth => 'Health';
+
+  @override
+  String get mmTypeVehicle => 'Vehicle';
+
+  @override
+  String get mmTypeHome => 'Home';
+
+  @override
+  String get mmTypeFd => 'Fixed deposit';
+
+  @override
+  String get mmTypePpf => 'PPF';
+
+  @override
+  String get mmTypeEpf => 'EPF';
+
+  @override
+  String get mmTypeMutualFunds => 'Mutual funds';
+
+  @override
+  String get mmTypeStocks => 'Stocks';
+
+  @override
+  String get mmTypeGold => 'Gold';
+
+  @override
+  String get mmTypeRealEstate => 'Real estate';
+
+  @override
+  String get mmTypeNps => 'NPS';
+
+  @override
+  String get mmTypeBonds => 'Bonds';
+
+  @override
+  String get mmTypeHomeLoan => 'Home loan';
+
+  @override
+  String get mmTypeCarLoan => 'Car loan';
+
+  @override
+  String get mmTypePersonalLoan => 'Personal loan';
+
+  @override
+  String get mmTypeEducationLoan => 'Education loan';
+
+  @override
+  String get mmTypeGoldLoan => 'Gold loan';
+
+  @override
+  String get mmTypeCreditCard => 'Credit card';
+
+  @override
+  String get mmTypeInformal => 'Informal';
+
+  @override
+  String get mmTypeDeposit => 'Deposit';
+
+  @override
+  String get mmTypeBill => 'Bill';
+
+  @override
+  String get mmTypeSubscription => 'Subscription';
+
+  @override
+  String get mmTypePremium => 'Insurance premium';
+
+  @override
+  String get mmTypeRent => 'Rent';
+
+  @override
+  String get mmTypeSip => 'SIP';
+
+  @override
+  String get mmTypeLocker => 'Locker';
+
+  @override
+  String get mmTypePropertyPapers => 'Property papers';
+
+  @override
+  String get mmTypeJewellery => 'Jewellery';
+
+  @override
+  String get mmTypeVehiclePapers => 'Vehicle papers';
+
+  @override
+  String get mmTypeDocuments => 'Documents';
+
+  @override
+  String get mmTypeOther => 'Other';
+
+  @override
+  String get mmRoleCa => 'Chartered accountant';
+
+  @override
+  String get mmRoleInsuranceAgent => 'Insurance agent';
+
+  @override
+  String get mmRoleLawyer => 'Lawyer';
+
+  @override
+  String get mmRoleEmployerHr => 'Employer HR';
+
+  @override
+  String get mmRoleFinancialAdvisor => 'Financial advisor';
+
+  @override
+  String get mmRoleFamily => 'Family';
+
+  @override
+  String get mmUntitled => 'Untitled';
+
+  @override
+  String mmEnding(String digits) {
+    return 'ending $digits';
+  }
+
+  @override
+  String mmNextEmi(String date) {
+    return 'next EMI $date';
+  }
+
+  @override
+  String mmNextDate(String date) {
+    return 'next $date';
+  }
+
+  @override
+  String mmNomineeIs(String name) {
+    return 'Nominee: $name';
+  }
+
+  @override
+  String mmSumAssuredIs(String label) {
+    return 'Sum assured: $label';
+  }
+
+  @override
+  String mmRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String mmKeptAt(String place) {
+    return 'Kept at: $place';
+  }
+
+  @override
+  String get mmOwedToYou => 'owed to you';
+
+  @override
+  String get mmYouOwe => 'you owe';
+
+  @override
+  String get mmNotAvailable => 'No longer in Montra';
+
+  @override
+  String get mmLiveAccount => 'Account';
+
+  @override
+  String get mmLiveBill => 'Bill';
+
+  @override
+  String get mmLiveSubscription => 'Subscription';
+
+  @override
+  String get mmLiveRecurring => 'Recurring';
+
+  @override
+  String get mmLiveOwnedItem => 'Owned item';
+
+  @override
+  String get mmLiveIou => 'IOU';
+
+  @override
+  String get mmLiveLoan => 'Loan';
+
+  @override
+  String get mmLiveHolding => 'Holding';
+
+  @override
+  String mmHoldingValueAsOf(String amount, String date) {
+    return '$amount as of $date';
+  }
+
+  @override
+  String mmHoldingAtCost(String amount) {
+    return '$amount at cost (no value entered yet)';
+  }
+
+  @override
+  String get mmHoldingStale => 'value older than 90 days';
+
+  @override
+  String mmHoldingMatures(String date) {
+    return 'matures $date';
+  }
+
+  @override
+  String get mmLetterLabel => 'Your letter';
+
+  @override
+  String get mmLetterSaved => 'Letter saved.';
+
+  @override
+  String get mmContactsTitle => 'Trusted contacts';
+
+  @override
+  String get mmContactsHint =>
+      'Up to 3 Montra friends. Before release they see your name only.';
+
+  @override
+  String get mmContactsEmpty => 'No trusted contacts yet.';
+
+  @override
+  String get mmAddContact => 'Add trusted contact';
+
+  @override
+  String get mmContactLimitNote =>
+      'You have 3 trusted contacts, the most a map can have.';
+
+  @override
+  String get mmContactInvited => 'Invited';
+
+  @override
+  String get mmContactAccepted => 'Accepted';
+
+  @override
+  String get mmContactDeclined => 'Declined';
+
+  @override
+  String get mmContactRemoved => 'Removed';
+
+  @override
+  String mmContactSees(String sections) {
+    return 'Can see: $sections';
+  }
+
+  @override
+  String mmSharedOn(String date) {
+    return 'Shared now on $date';
+  }
+
+  @override
+  String mmReleasedOn(String date) {
+    return 'Released on $date';
+  }
+
+  @override
+  String mmChooseSectionsFor(String name) {
+    return 'What can $name see?';
+  }
+
+  @override
+  String mmContactAdded(String name) {
+    return '$name was asked to be your trusted contact.';
+  }
+
+  @override
+  String mmPreviewAs(String name) {
+    return 'Preview as $name';
+  }
+
+  @override
+  String get mmShareNow => 'Share now';
+
+  @override
+  String get mmShareAgain => 'Share an updated copy';
+
+  @override
+  String get mmStopSharing => 'Stop sharing';
+
+  @override
+  String get mmChangeSections => 'Change what they see';
+
+  @override
+  String get mmRemoveContact => 'Remove contact';
+
+  @override
+  String mmShareTitle(String name) {
+    return 'Share your Money Map with $name now?';
+  }
+
+  @override
+  String get mmShareBody =>
+      'They get a read-only copy of their sections. You can stop sharing at any time, but copies they download can\'t be recalled.';
+
+  @override
+  String mmShared(String name) {
+    return 'Shared with $name.';
+  }
+
+  @override
+  String get mmUnshared => 'Sharing stopped. Access ended at once.';
+
+  @override
+  String get mmSectionsSaved => 'Sections saved.';
+
+  @override
+  String mmRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get mmRemoveBody =>
+      'Any copy they have is revoked at once and they\'re told they are no longer your trusted contact.';
+
+  @override
+  String get mmContactRemovedDone => 'Contact removed.';
+
+  @override
+  String get mmRulesTitle => 'Release rules';
+
+  @override
+  String mmRulesSummary(int inactivity, int waiting) {
+    return 'After $inactivity days without you · $waiting-day waiting period';
+  }
+
+  @override
+  String get mmRulesOff => 'Automatic release is off';
+
+  @override
+  String mmRulesIntro(int checkIns, int graceDays) {
+    return 'If you don\'t sign in or answer a check-in for the period you choose, Montra sends $checkIns check-ins over $graceDays days by email, push and in-app. Only then can a contact request access.';
+  }
+
+  @override
+  String get mmRulesEnabled => 'Release under these rules';
+
+  @override
+  String get mmRulesEnabledHint =>
+      'Off: nothing is released automatically. You can still share now.';
+
+  @override
+  String get mmRulesInactivity => 'Inactivity period';
+
+  @override
+  String get mmRulesWaiting => 'Waiting period';
+
+  @override
+  String get mmRulesWaitingHint =>
+      'After a contact asks, you can deny for this long.';
+
+  @override
+  String mmDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mmRulesTwo => 'Two contacts must both ask';
+
+  @override
+  String get mmRulesTwoHint => 'Off: any one contact can ask.';
+
+  @override
+  String get mmRulesNotify => 'Tell my contacts when they can request';
+
+  @override
+  String get mmRulesNotifyHint => 'Off by default to avoid alarming people.';
+
+  @override
+  String get mmDownloadsWarning =>
+      'After release, copies your contacts download can\'t be recalled, even if you revoke access.';
+
+  @override
+  String get mmConsentLabel => 'I understand how release works and agree to it';
+
+  @override
+  String mmConsentVersion(String version) {
+    return 'Consent version $version';
+  }
+
+  @override
+  String get mmConsentRequired =>
+      'Agree to how release works to save the rules.';
+
+  @override
+  String get mmRulesSaved => 'Release rules saved.';
+
+  @override
+  String get mmAccessLogTitle => 'Access log';
+
+  @override
+  String get mmAccessLogSubtitle =>
+      'Every view and download by your contacts, requests and decisions.';
+
+  @override
+  String get mmAccessLogEmpty => 'Nothing has happened yet.';
+
+  @override
+  String get mmLogYou => 'You';
+
+  @override
+  String get mmLogMontra => 'Montra';
+
+  @override
+  String mmLogNominated(String who) {
+    return '$who named a trusted contact';
+  }
+
+  @override
+  String mmLogAccepted(String who) {
+    return '$who accepted';
+  }
+
+  @override
+  String mmLogDeclined(String who) {
+    return '$who declined';
+  }
+
+  @override
+  String mmLogRemoved(String who) {
+    return '$who removed a contact';
+  }
+
+  @override
+  String mmLogSections(String who) {
+    return '$who changed what a contact sees';
+  }
+
+  @override
+  String mmLogRequested(String who) {
+    return '$who requested access';
+  }
+
+  @override
+  String mmLogDenied(String who) {
+    return '$who denied a request';
+  }
+
+  @override
+  String get mmLogCancelled => 'A request was cancelled';
+
+  @override
+  String get mmLogReleased => 'Your Money Map was released';
+
+  @override
+  String mmLogViewed(String who) {
+    return '$who viewed your Money Map';
+  }
+
+  @override
+  String mmLogDownloaded(String who) {
+    return '$who downloaded a PDF copy';
+  }
+
+  @override
+  String mmLogShared(String who) {
+    return '$who shared a copy now';
+  }
+
+  @override
+  String mmLogShareRevoked(String who) {
+    return '$who stopped sharing';
+  }
+
+  @override
+  String mmLogRevoked(String who) {
+    return '$who revoked the release';
+  }
+
+  @override
+  String mmLogCheckInSent(String attempt) {
+    return 'Check-in $attempt sent';
+  }
+
+  @override
+  String mmLogCheckedIn(String who) {
+    return '$who confirmed being here';
+  }
+
+  @override
+  String mmLogRulesSaved(String who) {
+    return '$who saved the release rules';
+  }
+
+  @override
+  String get mmImHere => 'I\'m here';
+
+  @override
+  String get mmCheckedIn => 'Thanks. Any pending release was cancelled.';
+
+  @override
+  String get mmCheckInTitle => 'Are you okay?';
+
+  @override
+  String get mmCheckInBody =>
+      'Tap I\'m here to confirm it\'s you. Any sign-in counts too.';
+
+  @override
+  String get mmMayRequestTitle => 'Your contacts can now request access';
+
+  @override
+  String get mmMayRequestBody =>
+      'You didn\'t answer the check-ins. Tap I\'m here to cancel.';
+
+  @override
+  String get mmWaitingTitle => 'Someone requested access to your Money Map';
+
+  @override
+  String mmWaitingBody(String date) {
+    return 'It will be released on $date unless you deny it or sign in.';
+  }
+
+  @override
+  String mmRequestFrom(String name) {
+    return 'Request from $name';
+  }
+
+  @override
+  String get mmDeny => 'Deny';
+
+  @override
+  String get mmDenyTitle => 'Deny this request?';
+
+  @override
+  String mmDenyBody(String name) {
+    return '$name is told access was not released and can\'t ask again for 30 days.';
+  }
+
+  @override
+  String get mmDenied => 'Request denied.';
+
+  @override
+  String mmReleasedBanner(String date) {
+    return 'Your Money Map was released on $date';
+  }
+
+  @override
+  String get mmReleasedBody =>
+      'See who viewed it in the access log. Revoking removes access at once.';
+
+  @override
+  String get mmRevoke => 'Revoke';
+
+  @override
+  String get mmRevokeTitle => 'Revoke access now?';
+
+  @override
+  String get mmRevokeBody =>
+      'Your contacts lose access at once and are told it was withdrawn. Copies already downloaded can\'t be recalled.';
+
+  @override
+  String get mmRevoked => 'Access revoked.';
+
+  @override
+  String get mmPreviewTitle => 'Preview';
+
+  @override
+  String mmPreviewAsOf(String date) {
+    return 'Preview as of $date: exactly what they would see';
+  }
+
+  @override
+  String mmSnapshotAsOf(String date) {
+    return 'Snapshot as of $date';
+  }
+
+  @override
+  String mmDocumentOwner(String name) {
+    return '$name\'s Money Map';
+  }
+
+  @override
+  String get mmDocumentEmpty => 'No sections are shared in this copy.';
+
+  @override
+  String get mmSectionNothing => 'Nothing in this section.';
+
+  @override
+  String get mmSnapshotTitle => 'Money Map copy';
+
+  @override
+  String get mmDownloadPdf => 'Download PDF';
+
+  @override
+  String get mmDownloading => 'Preparing the PDF…';
+
+  @override
+  String get mmTrustedTitle => 'People who trust you';
+
+  @override
+  String get mmTrustedSubtitle => 'People who named you as a trusted contact';
+
+  @override
+  String get mmTrustedIntro =>
+      'You see only each person\'s name until their Money Map is released or shared with you.';
+
+  @override
+  String get mmTrustedEmpty => 'Nobody has named you yet';
+
+  @override
+  String get mmTrustedEmptyBody =>
+      'When a friend names you as a trusted contact, they appear here.';
+
+  @override
+  String get mmTrustedNothing => 'Nothing visible';
+
+  @override
+  String get mmTrustedCanRequest => 'Can request';
+
+  @override
+  String get mmTrustedWaiting => 'Waiting';
+
+  @override
+  String get mmTrustedReleased => 'Released';
+
+  @override
+  String mmTrustedInvitedBody(String name) {
+    return '$name has named you as a trusted contact. You\'ll see nothing now; their map is shared with you only under rules they set.';
+  }
+
+  @override
+  String get mmTrustedNothingBody =>
+      'Nothing is visible. You\'ll be able to request access only if they stop answering check-ins.';
+
+  @override
+  String get mmTrustedCanRequestBody =>
+      'They haven\'t answered check-ins. You can request access once.';
+
+  @override
+  String get mmTrustedWaitingBody =>
+      'Access was requested. They can deny it during the waiting period.';
+
+  @override
+  String mmTrustedReleasedBody(String date) {
+    return 'A read-only copy is available (as of $date).';
+  }
+
+  @override
+  String mmTrustedBlocked(String date) {
+    return 'Your request was denied. You can ask again after $date.';
+  }
+
+  @override
+  String get mmAccept => 'Accept';
+
+  @override
+  String get mmDecline => 'Decline';
+
+  @override
+  String get mmTrustedAccepted => 'You\'re now a trusted contact.';
+
+  @override
+  String get mmTrustedDeclined => 'Declined.';
+
+  @override
+  String get mmRequestAccess => 'Request access';
+
+  @override
+  String mmRequestTitle(String name) {
+    return 'Request access to $name\'s Money Map?';
+  }
+
+  @override
+  String get mmRequestBody =>
+      'They\'re told on every channel and can deny it during the waiting period. You can ask once.';
+
+  @override
+  String get mmRequestNote => 'Note (optional)';
+
+  @override
+  String get mmRequested => 'Request sent.';
+
+  @override
+  String get mmOpenCopy => 'Open copy';
+
+  @override
+  String get mmErrNotStarted => 'Start your Money Map first.';
+
+  @override
+  String get mmErrFieldNotAllowed => 'This section doesn\'t use this field.';
+
+  @override
+  String get mmErrInvalidPhone =>
+      'Enter 10 digits, or + and the country code (e.g. +91 22 2345 6789).';
+
+  @override
+  String get mmErrInvalidEmail => 'Enter an email address.';
+
+  @override
+  String get mmErrInvalidDate => 'Choose a date.';
+
+  @override
+  String get mmErrSourceNotAvailable =>
+      'This record is archived, closed, cancelled or ended, so it can\'t be added.';
+
+  @override
+  String get mmErrAlreadyInMap => 'This record is already in this section.';
+
+  @override
+  String get mmErrContactLimit => 'You can name up to 3 trusted contacts.';
+
+  @override
+  String get mmErrAlreadyContact =>
+      'This person is already one of your trusted contacts.';
+
+  @override
+  String get mmErrContactNotAccepted => 'They haven\'t accepted yet.';
+
+  @override
+  String get mmErrNothingShared => 'Nothing is shared with this contact.';
+
+  @override
+  String get mmErrTwoContactsNeeded =>
+      'Name at least two trusted contacts before requiring two of them to ask.';
+
+  @override
+  String get mmErrConsentOutdated =>
+      'Review and accept how release works before saving the rules.';
+
+  @override
+  String get mmErrRequestClosed => 'This request was already answered.';
+
+  @override
+  String get mmErrNotReleased => 'Your Money Map isn\'t released.';
+
+  @override
+  String get mmErrAlreadyAnswered => 'You already answered.';
+
+  @override
+  String get mmErrAlreadyRequested =>
+      'You already asked. Each contact can ask once.';
+
+  @override
+  String get mmErrRequestBlocked =>
+      'Your earlier request was denied. You can ask again later.';
+
+  @override
+  String get mmErrNotRequestable => 'You can\'t request access now.';
+
+  @override
+  String get mmErrContainsSecret =>
+      'Never enter passwords, PINs, OTPs, CVVs, net-banking IDs, full account, card or policy numbers, Aadhaar or PAN. Keep the last 4 characters only.';
+
+  @override
+  String get mmErrMaskedOnly => 'Keep only the last 4 letters or digits.';
+
+  @override
+  String get mmVersionConflict =>
+      'This changed somewhere else. We’ve reloaded it: try again.';
+
+  @override
+  String get mmMaskedTitle => 'Some text is masked';
+
+  @override
+  String get mmMaskedNotice =>
+      'Some text looked like a full account or card number, a password or an ID, so it is masked (••••) here and in every copy. To change it, rename the record in Montra or edit the entry.';
+
+  @override
+  String get mmSectionMasked => 'Some text in this section is masked.';
+
+  @override
+  String get mmRemoveSwitchesMode =>
+      '“Two contacts must both ask” is on. With fewer than two contacts left, any one contact will be able to ask, and we’ll tell you.';
+
+  @override
+  String get mmPhoneHelp =>
+      '10 digits, or + and the country code (e.g. +91 22 2345 6789).';
+
+  @override
+  String get mmSecretFieldHint => 'Never enter passwords or full numbers.';
+
+  @override
+  String get mmNotFoundTitle => 'Not found';
+
+  @override
+  String get mmNotFoundBody =>
+      'It may have been removed, or you don\'t have access to it.';
+
+  @override
+  String get mmBackToMap => 'Back to Money Map';
+
+  @override
+  String get mmSnapshotNotFound => 'This copy is not available';
+
+  @override
+  String get mmSnapshotNotFoundBody =>
+      'Access may have been withdrawn, or it was never shared with you.';
+
+  @override
+  String get mmSnapshotLogged =>
+      'The person can see when you open or download this copy. The PDF carries your name and the date.';
+
+  @override
+  String get mmTrustedExplainer =>
+      'If you accept, you see nothing now. If they stop answering check-ins, you can ask for their Money Map, and they can deny it.';
+
+  @override
+  String mmTrustedWaitingMine(String name) {
+    return 'You asked. Waiting for $name\'s waiting period to end.';
+  }
+
+  @override
+  String mmContactInvitedOn(String date) {
+    return 'Named on $date';
+  }
+
+  @override
+  String mmContactAcceptedOn(String date) {
+    return 'Accepted on $date';
+  }
+
+  @override
+  String mmOpenCopyNamed(String name) {
+    return 'Open $name\'s Money Map';
+  }
+
+  @override
+  String get mmLast4Kept => 'Only the last 4 characters were kept.';
+
+  @override
+  String mmLivePromised(String date) {
+    return 'promised by $date';
+  }
+
+  @override
+  String mmDenyNamed(String name) {
+    return 'Deny $name\'s request';
+  }
+
+  @override
+  String get notifCategoryMoneyMap => 'Money Map';
+
+  @override
+  String get privacyConsentMoneyMap => 'Money Map release';
+
+  @override
+  String get privacyConsentMoneyMapBody =>
+      'Recorded when you saved your Money Map release rules. Withdrawing it turns automatic release off.';
+
+  @override
+  String get pbTitle => 'My Price Book';
+
+  @override
+  String get pbProductTitle => 'Tracked product';
+
+  @override
+  String get pbInflationTitle => 'My inflation';
+
+  @override
+  String get pbSettingsTitle => 'Price Book settings';
+
+  @override
+  String get pbAddProduct => 'Add product';
+
+  @override
+  String get pbAddFirst => 'Track your first product';
+
+  @override
+  String get pbSearchLabel => 'Search name or group';
+
+  @override
+  String get pbFilterLabel => 'Show';
+
+  @override
+  String get pbFilterActive => 'Active';
+
+  @override
+  String get pbFilterArchived => 'Archived';
+
+  @override
+  String get pbFilterAll => 'All';
+
+  @override
+  String get pbLoadingProducts => 'Loading your Price Book';
+
+  @override
+  String get pbLoadingProduct => 'Loading the product';
+
+  @override
+  String get pbLoadingInflation => 'Working out My inflation';
+
+  @override
+  String get pbLoadingFuel => 'Loading fuel records';
+
+  @override
+  String get pbLoadingSuggestions =>
+      'Looking for tracked products on this receipt';
+
+  @override
+  String get pbNoGroup => 'No group';
+
+  @override
+  String pbNoPricesYet(String unit) {
+    return 'No prices yet (per $unit)';
+  }
+
+  @override
+  String get pbKindSeen => 'seen, not bought';
+
+  @override
+  String get pbKindSeenShort => 'Price check';
+
+  @override
+  String get pbKindBought => 'Bought';
+
+  @override
+  String get pbKindLabel => 'Bought or price check';
+
+  @override
+  String get pbArchived => 'Archived';
+
+  @override
+  String get pbEmptyTitle => 'No tracked products yet';
+
+  @override
+  String get pbEmptyBody =>
+      'Track what you pay for things you buy again and again (milk, rice, petrol, a haircut) and see your own inflation. Prices come only from your own records.';
+
+  @override
+  String get pbEmptySearchTitle => 'Nothing matches';
+
+  @override
+  String get pbEmptySearchBody => 'Try another name or group.';
+
+  @override
+  String get pbEmptyArchivedTitle => 'No archived products';
+
+  @override
+  String get pbEmptyArchivedBody =>
+      'Archived products keep their prices and can be restored.';
+
+  @override
+  String get pbNotFoundTitle => 'Not found';
+
+  @override
+  String get pbNotFoundBody => 'This record doesn\'t exist or isn\'t yours.';
+
+  @override
+  String pbPerUnit(String amount, String unit) {
+    return '$amount/$unit';
+  }
+
+  @override
+  String pbPerUnitOnly(String unit) {
+    return 'per $unit';
+  }
+
+  @override
+  String pbRoundedFrom(String exact) {
+    return 'Rounded from $exact';
+  }
+
+  @override
+  String pbRoundedSemantics(String shown, String exact) {
+    return '$shown, rounded from $exact';
+  }
+
+  @override
+  String pbChange12m(String percent) {
+    return '$percent in 12 months';
+  }
+
+  @override
+  String pbChange12mSemantics(String change) {
+    return '$change over 12 months';
+  }
+
+  @override
+  String pbChangeUpSemantics(String percent) {
+    return 'Up $percent percent';
+  }
+
+  @override
+  String pbChangeDownSemantics(String percent) {
+    return 'Down $percent percent';
+  }
+
+  @override
+  String get pbChangeFlatSemantics => 'No change';
+
+  @override
+  String get pbFlagShrinkflation => 'Pack got smaller';
+
+  @override
+  String get pbFlagAboveUsual => 'Above your usual price';
+
+  @override
+  String pbHintAbove(String usual, String current, String percent) {
+    return 'You usually pay $usual. This is $current ($percent).';
+  }
+
+  @override
+  String pbHintWithin(String usual, String current, String percent) {
+    return 'Within your usual price: you usually pay $usual. This is $current ($percent).';
+  }
+
+  @override
+  String pbHintRule(int count, int threshold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bought prices',
+      one: 'bought price',
+    );
+    return 'Usual is the median per-unit price of your last $_temp0 before this one, at any store. The hint shows at $threshold % or more above it.';
+  }
+
+  @override
+  String get pbHintBasisTitle => 'Prices it used';
+
+  @override
+  String get pbHintNotYet =>
+      'No usual-price hint yet: it needs at least 3 earlier bought prices in this currency.';
+
+  @override
+  String pbShrinkflationLine(String from, String to, String percent) {
+    return 'Pack got smaller: $from → $to at the same price. That\'s $percent per unit.';
+  }
+
+  @override
+  String pbPackChangeLine(String from, String to, String percent) {
+    return 'Pack size changed: $from → $to. Per unit: $percent.';
+  }
+
+  @override
+  String pbPackChangeDetail(
+    String store,
+    String fromPrice,
+    String fromOn,
+    String toPrice,
+    String toOn,
+    String packChange,
+  ) {
+    return 'At $store: $fromPrice a pack on $fromOn, $toPrice a pack on $toOn ($packChange per pack).';
+  }
+
+  @override
+  String get pbChartTitle => 'Per-unit price by store';
+
+  @override
+  String pbChartSummary(int stores, int points) {
+    return 'One line per store. Stores: $stores. Prices: $points. Price checks are drawn hollow.';
+  }
+
+  @override
+  String get pbNoStore => 'No store';
+
+  @override
+  String get pbCheapestTitle => 'Cheapest in the last 90 days';
+
+  @override
+  String pbCheapestDetail(String on, int considered, int stores) {
+    return 'On $on. Bought prices compared: $considered. Stores compared: $stores.';
+  }
+
+  @override
+  String get pbPackChangesTitle => 'Pack-size changes';
+
+  @override
+  String get pbPointsTitle => 'Prices';
+
+  @override
+  String get pbPointsEmpty =>
+      'No prices yet. Add one when you buy it or check it.';
+
+  @override
+  String pbPointsOlder(int shown, int total) {
+    return 'Show older prices ($shown of $total shown)';
+  }
+
+  @override
+  String get pbChangesTitle => '12-month change';
+
+  @override
+  String pbChangeEarlier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bought prices',
+      one: '1 bought price',
+    );
+    return 'Old average: $_temp0 in the 12 months before';
+  }
+
+  @override
+  String pbChangeRecent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bought prices',
+      one: '1 bought price',
+    );
+    return 'New average: $_temp0 in the last 12 months';
+  }
+
+  @override
+  String pbChangeFormula(String percent) {
+    return 'Change = new average ÷ old average − 1 = $percent %';
+  }
+
+  @override
+  String pbLatestPerUnit(String unit) {
+    return 'Latest price per $unit';
+  }
+
+  @override
+  String get pbUnitLabel => 'Unit';
+
+  @override
+  String get pbDefaultPackLabel => 'Default pack size';
+
+  @override
+  String get pbDefaultPackHelp => 'For example 500 with ml. Up to 3 decimals.';
+
+  @override
+  String get pbPackUnitLabel => 'Pack unit';
+
+  @override
+  String get pbGroupLabel => 'Group';
+
+  @override
+  String get pbGroupHint => 'For example Milk';
+
+  @override
+  String get pbGroupHelp =>
+      'Products in one group are compared side by side, such as brands of milk.';
+
+  @override
+  String get pbNameLabel => 'Name';
+
+  @override
+  String get pbNameHint => 'For example Amul Taaza milk';
+
+  @override
+  String get pbNotesLabel => 'Notes';
+
+  @override
+  String get pbVehicleLabel => 'Vehicle';
+
+  @override
+  String get pbVehicleMissing => 'No vehicle linked';
+
+  @override
+  String get pbPointCount => 'Prices recorded';
+
+  @override
+  String get pbPriceCheck => 'Price check';
+
+  @override
+  String get pbAddPrice => 'Add price';
+
+  @override
+  String get pbAddFill => 'Add fill-up';
+
+  @override
+  String get pbVehicleFuelOpen => 'Vehicle fuel';
+
+  @override
+  String get pbArchive => 'Archive';
+
+  @override
+  String get pbRestore => 'Restore';
+
+  @override
+  String get pbArchiveConfirmTitle => 'Archive this product?';
+
+  @override
+  String get pbArchiveConfirmBody =>
+      'It leaves the list and receipt suggestions. Its prices are kept and it can be restored.';
+
+  @override
+  String get pbArchivedDone => 'Product archived';
+
+  @override
+  String get pbRestoredDone => 'Product restored';
+
+  @override
+  String get pbArchivedNotice =>
+      'This product is archived. Restore it to add prices.';
+
+  @override
+  String pbRuleLine(String match, String pattern) {
+    return '$match “$pattern”';
+  }
+
+  @override
+  String get pbRuleAnyStore => 'At any store';
+
+  @override
+  String get pbRuleStores => 'Only at these stores';
+
+  @override
+  String get pbRulesSection => 'Auto-capture from receipts';
+
+  @override
+  String get pbRulesHelp =>
+      'Reviewed receipt lines that match a rule are suggested for this product. Matching ignores upper and lower case.';
+
+  @override
+  String get pbRuleAdd => 'Add rule';
+
+  @override
+  String pbRuleTitle(int n) {
+    return 'Rule $n';
+  }
+
+  @override
+  String pbRuleRemove(int n) {
+    return 'Remove rule $n';
+  }
+
+  @override
+  String get pbRuleMatchLabel => 'Line text';
+
+  @override
+  String get pbRulePatternLabel => 'Text';
+
+  @override
+  String get pbRulePatternHelp => 'For example TAAZA 500ML';
+
+  @override
+  String get pbRuleStoreAdd => 'Add store';
+
+  @override
+  String pbRuleStoreRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get pbMatchContains => 'contains';
+
+  @override
+  String get pbMatchStartsWith => 'starts with';
+
+  @override
+  String get pbMatchEquals => 'equals';
+
+  @override
+  String get pbPointOptions => 'Price';
+
+  @override
+  String get pbPointTapHint => 'change or delete';
+
+  @override
+  String get pbEditPoint => 'Edit price';
+
+  @override
+  String get pbDeletePoint => 'Delete price';
+
+  @override
+  String get pbDeletePointTitle => 'Delete this price?';
+
+  @override
+  String get pbDeletePointBody =>
+      'Use this for a price entered by mistake. It leaves the history and My inflation.';
+
+  @override
+  String get pbDeleteFillBody =>
+      'Use this for a fill-up entered by mistake. Its odometer reading leaves the vehicle too.';
+
+  @override
+  String get pbPointDeleted => 'Price deleted';
+
+  @override
+  String pbPaidLine(String paid, String quantity, String pack) {
+    return '$paid for $quantity × $pack';
+  }
+
+  @override
+  String pbFormula(
+    String paid,
+    String quantity,
+    String pack,
+    String factor,
+    String total,
+    String exact,
+    String rounded,
+  ) {
+    return '$paid ÷ ($quantity × $pack × $factor) = $paid ÷ $total = $exact → $rounded';
+  }
+
+  @override
+  String pbDiscountLine(String mrp, String discount) {
+    return 'MRP $mrp a pack · discount $discount';
+  }
+
+  @override
+  String pbOdometerValue(int km) {
+    return 'Odometer $km km';
+  }
+
+  @override
+  String get pbPartialFill => 'Partial fill';
+
+  @override
+  String get pbFullTank => 'Filled to full';
+
+  @override
+  String get pbFullTankHelp =>
+      'Mileage is measured only between two full-tank fills; partial fills are carried into the next one.';
+
+  @override
+  String pbPerLitreValue(String price) {
+    return '$price/L';
+  }
+
+  @override
+  String get pbSourceManual => 'By hand';
+
+  @override
+  String get pbSourceTransaction => 'From an expense';
+
+  @override
+  String get pbSourceReceipt => 'From a receipt';
+
+  @override
+  String get pbSourceFuel => 'Fill-up';
+
+  @override
+  String get pbNewTitle => 'Track a product';
+
+  @override
+  String get pbEditTitle => 'Edit product';
+
+  @override
+  String get pbCreated => 'Product added';
+
+  @override
+  String get pbSaved => 'Saved';
+
+  @override
+  String get pbSave => 'Save';
+
+  @override
+  String get pbCreate => 'Add product';
+
+  @override
+  String get pbFromReceiptLine =>
+      'Filled in from a receipt line. Check the name, unit and pack size.';
+
+  @override
+  String get pbUnitLockedHelp =>
+      'The unit can\'t change: this product has prices.';
+
+  @override
+  String get pbFuelUnitHelp => 'Fuel is tracked in litres.';
+
+  @override
+  String get pbQuantityInvalid =>
+      'Enter a number above 0 with up to 3 decimals.';
+
+  @override
+  String get pbFuelSection => 'Fuel mode';
+
+  @override
+  String get pbFuelMode => 'This is fuel for a vehicle';
+
+  @override
+  String get pbFuelModeHelp =>
+      'Fill-ups record litres, the odometer and a full tank, for mileage and cost per km.';
+
+  @override
+  String get pbFuelNeedsLitres =>
+      'Only a product measured in litres can be fuel.';
+
+  @override
+  String get pbVehiclePlaceholder => 'Choose a vehicle';
+
+  @override
+  String get pbVehicleHelp => 'A vehicle in Things I Own with readings in km.';
+
+  @override
+  String get pbVehicleRequired => 'Choose the vehicle this fuel is for.';
+
+  @override
+  String pbVehicleFills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fill-ups',
+      one: '1 fill-up',
+      zero: 'No fill-ups yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pbVehicleNotEligible =>
+      'Not available: ended, or not measured in km';
+
+  @override
+  String get pbVehicleNone =>
+      'No vehicles yet. Add one in Things I Own with usage readings in km.';
+
+  @override
+  String get pbPointAdded => 'Price added';
+
+  @override
+  String get pbPointSaved => 'Price saved';
+
+  @override
+  String get pbEditPointTitle => 'Edit price';
+
+  @override
+  String get pbPriceCheckTitle => 'Price check';
+
+  @override
+  String get pbAddPriceTitle => 'Add a price';
+
+  @override
+  String get pbPointConflict =>
+      'This price changed elsewhere. The latest version is loaded; check it and try again.';
+
+  @override
+  String get pbFromTransactionLocked =>
+      'This price comes from an expense: its amount and date follow the transaction.';
+
+  @override
+  String get pbSeenHelp =>
+      'A price you saw without buying. It shows hollow in the history and never counts in My inflation.';
+
+  @override
+  String get pbPaidSeenLabel => 'Price seen';
+
+  @override
+  String get pbPaidLabel => 'Total paid';
+
+  @override
+  String get pbPaidHelp => 'What you actually paid, after any discount.';
+
+  @override
+  String get pbCurrencyLabel => 'Currency';
+
+  @override
+  String get pbCurrencyHelp => 'A product\'s history is kept per currency.';
+
+  @override
+  String get pbQuantityLabel => 'Packs';
+
+  @override
+  String get pbQuantityHelp => 'How many packs you bought.';
+
+  @override
+  String get pbLitresLabel => 'Litres';
+
+  @override
+  String get pbPackSizeLabel => 'Pack size';
+
+  @override
+  String get pbStoreLabel => 'Store';
+
+  @override
+  String get pbStoreNone => 'No store';
+
+  @override
+  String get pbDateLabel => 'Date';
+
+  @override
+  String get pbOdometerLabel => 'Odometer (km)';
+
+  @override
+  String get pbWholeKm => 'Enter a whole number of km.';
+
+  @override
+  String get pbMrpLabel => 'MRP (label price per pack)';
+
+  @override
+  String get pbMrpHelp => 'Optional: shows the discount you got.';
+
+  @override
+  String get pbNoteLabel => 'Note';
+
+  @override
+  String get pbSavePrice => 'Save price';
+
+  @override
+  String get pbDone => 'Done';
+
+  @override
+  String pbFillTotalFormula(
+    String litres,
+    String price,
+    String exact,
+    String paid,
+  ) {
+    return 'Total = $litres L × $price = $exact → $paid';
+  }
+
+  @override
+  String get pbFillAdded => 'Fill-up added';
+
+  @override
+  String get pbAddFillTitle => 'Add a fill-up';
+
+  @override
+  String get pbFillPriceMode => 'Price per litre or total';
+
+  @override
+  String get pbFillPerLitre => 'Price per litre';
+
+  @override
+  String get pbFillTotal => 'Total paid';
+
+  @override
+  String get pbFillPerLitreHelp =>
+      'The total is litres × price, rounded to the currency; the rounding is shown.';
+
+  @override
+  String get pbOdometerHelp =>
+      'Readings must increase with the date. The reading also goes to the vehicle in Things I Own.';
+
+  @override
+  String get pbSaveFill => 'Save fill-up';
+
+  @override
+  String get pbInflationIntro =>
+      'Your own inflation: how the prices you actually paid changed, weighted by what you spent. Price checks never count.';
+
+  @override
+  String pbInflationPeriods(String recent, String earlier) {
+    return 'Last 12 months: $recent. Compared with: $earlier.';
+  }
+
+  @override
+  String get pbInflationEmptyTitle => 'No My inflation figure yet';
+
+  @override
+  String get pbInflationEmptyBody =>
+      'A product counts once it has a bought price in both the last 12 months and the 12 months before.';
+
+  @override
+  String get pbNotInBasketTitle => 'Not in the basket';
+
+  @override
+  String get pbNotInBasketHelp =>
+      'A product needs a bought price in both periods.';
+
+  @override
+  String get pbNotInBasketNoRecent => 'No purchase in the last 12 months';
+
+  @override
+  String get pbNotInBasketNoEarlier => 'No purchase in the 12 months before';
+
+  @override
+  String get pbNotInBasketNone =>
+      'No purchases yet (price checks don\'t count)';
+
+  @override
+  String get pbSnapshotSaved => 'Saved to history';
+
+  @override
+  String get pbBenchmarkRemoveTitle => 'Remove the official figure?';
+
+  @override
+  String get pbBenchmarkRemoveBody =>
+      'Only the figure you typed in is removed.';
+
+  @override
+  String get pbBenchmarkRemove => 'Remove';
+
+  @override
+  String pbInflationCurrency(String currency) {
+    return 'My inflation in $currency';
+  }
+
+  @override
+  String get pbInflationNoRate => 'No figure yet';
+
+  @override
+  String pbInflationRateSemantics(String currency, String rate) {
+    return 'My inflation in $currency: $rate';
+  }
+
+  @override
+  String pbCoverageNoSpending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+    );
+    return 'Based on $_temp0 you track.';
+  }
+
+  @override
+  String pbCoverageLine(int count, String coverage) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+    );
+    return 'Based on $_temp0 you track, $coverage% of your spending last year.';
+  }
+
+  @override
+  String get pbLowCoverage =>
+      'This covers a small part of your spending (under 10 %), so it may not reflect your costs overall.';
+
+  @override
+  String get pbBasketEarlierTotal => 'Basket, 12 months before';
+
+  @override
+  String get pbBasketRecentTotal => 'Basket, last 12 months';
+
+  @override
+  String get pbSpendingTotal => 'All your spending, last 12 months';
+
+  @override
+  String get pbInflationMethod =>
+      'Weight = the product\'s earlier spend ÷ the basket\'s earlier spend. Change = new average ÷ old average − 1. Contribution = weight × change. My inflation = the sum of contributions.';
+
+  @override
+  String get pbInflationTable => 'The table';
+
+  @override
+  String pbInflationSum(String rate) {
+    return 'Sum of contributions = $rate';
+  }
+
+  @override
+  String get pbBenchmarkNone => 'No official figure entered.';
+
+  @override
+  String pbBenchmarkLine(String label, String rate) {
+    return '$label: $rate (typed in by you)';
+  }
+
+  @override
+  String pbBenchmarkNotedLine(String on) {
+    return 'Noted on $on';
+  }
+
+  @override
+  String get pbBenchmarkNeverFetched =>
+      'Montra never fetches an official figure; any figure here is the one you typed in.';
+
+  @override
+  String get pbBenchmarkAdd => 'Add official figure';
+
+  @override
+  String get pbBenchmarkEdit => 'Change official figure';
+
+  @override
+  String get pbSnapshotSave => 'Save to history';
+
+  @override
+  String get pbRowEarlierSpend => 'Earlier spend';
+
+  @override
+  String pbRowSpendPoints(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prices',
+      one: '1 price',
+    );
+    return '$amount ($_temp0)';
+  }
+
+  @override
+  String get pbRowWeight => 'Weight';
+
+  @override
+  String get pbRowOldAverage => 'Old average';
+
+  @override
+  String get pbRowNewAverage => 'New average';
+
+  @override
+  String get pbRowRecentSpend => 'Recent spend';
+
+  @override
+  String get pbRowChange => 'Change';
+
+  @override
+  String get pbRowContribution => 'Contribution';
+
+  @override
+  String get pbHistoryTitle => 'History';
+
+  @override
+  String get pbHistoryEmpty =>
+      'Nothing saved yet. Save My inflation to compare over time.';
+
+  @override
+  String pbHistoryLine(String on, String currency) {
+    return '$on · $currency';
+  }
+
+  @override
+  String pbHistoryRate(String rate, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+    );
+    return '$rate · $_temp0';
+  }
+
+  @override
+  String get pbBenchmarkSaved => 'Official figure saved';
+
+  @override
+  String pbBenchmarkTitle(String currency) {
+    return 'Official figure for $currency';
+  }
+
+  @override
+  String get pbBenchmarkLabel => 'Name';
+
+  @override
+  String get pbBenchmarkLabelHint => 'For example Official CPI';
+
+  @override
+  String get pbBenchmarkRate => 'Rate';
+
+  @override
+  String get pbBenchmarkRateInvalid =>
+      'Enter a percentage such as 5.4 (up to 2 decimals).';
+
+  @override
+  String get pbBenchmarkNotedOn => 'Published or noted on';
+
+  @override
+  String get pbVehicleFuelTitle => 'Vehicle fuel';
+
+  @override
+  String get pbChooseFuel => 'Which fuel?';
+
+  @override
+  String get pbVehicleNotEligibleLong =>
+      'This vehicle can\'t take new fill-ups: its life has ended in Things I Own, or it isn\'t measured in km.';
+
+  @override
+  String get pbMileageMethod =>
+      'Mileage is measured only between two full-tank fills (partial fills are carried into the next one). Cost per km = fuel cost ÷ distance.';
+
+  @override
+  String get pbFuelSummary => 'Summary';
+
+  @override
+  String get pbKmPerLitre => 'Mileage';
+
+  @override
+  String get pbMileageNotYet => 'Not measured yet: needs two full-tank fills.';
+
+  @override
+  String pbKmPerLitreValue(String value) {
+    return '$value km/L';
+  }
+
+  @override
+  String pbKmPerLitreFormula(int km, String litres, String value) {
+    return '$km km ÷ $litres L = $value km/L';
+  }
+
+  @override
+  String get pbDistance => 'Distance measured';
+
+  @override
+  String pbKmValue(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get pbLitresMeasured => 'Litres measured';
+
+  @override
+  String pbCostPerKmIn(String currency) {
+    return 'Cost per km ($currency)';
+  }
+
+  @override
+  String pbCostPerKmFormula(String cost, int km, String exact) {
+    return '$cost ÷ $km km = $exact';
+  }
+
+  @override
+  String pbPendingFills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fill-ups wait',
+      one: '1 fill-up waits',
+    );
+    return '$_temp0 for the next full tank before mileage can include it.';
+  }
+
+  @override
+  String get pbMileageTrend => 'Mileage trend';
+
+  @override
+  String pbMileageChartSummary(int count) {
+    return 'km/L over $count full-to-full measurements, oldest first.';
+  }
+
+  @override
+  String get pbMonthlyFuel => 'Monthly fuel spend';
+
+  @override
+  String pbMonthLine(String spent, String litres, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fill-ups',
+      one: '1 fill-up',
+    );
+    return '$spent · $litres L · $_temp0';
+  }
+
+  @override
+  String get pbFillsTitle => 'Fill-ups';
+
+  @override
+  String get pbFillsEmpty => 'No fill-ups yet.';
+
+  @override
+  String pbLitresValue(String litres) {
+    return '$litres L';
+  }
+
+  @override
+  String get pbFillPending => 'waiting for a full tank';
+
+  @override
+  String pbSegmentOdometer(int from, int to, int km) {
+    return '$from → $to km = $km km';
+  }
+
+  @override
+  String pbSegmentLitres(String litres, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fill-ups',
+      one: '1 fill-up',
+    );
+    return '$litres L over $_temp0';
+  }
+
+  @override
+  String get pbSegmentMixed =>
+      'Cost per km not shown: these fill-ups are in different currencies.';
+
+  @override
+  String pbSegmentCost(String cost) {
+    return 'Fuel cost $cost';
+  }
+
+  @override
+  String get pbHintSettingsIntro =>
+      'When you add a price, Montra compares it with the median per-unit price of your last 5 bought prices (at least 3 needed) and tells you when it\'s above your usual.';
+
+  @override
+  String get pbThresholdLabel => 'Show the hint at';
+
+  @override
+  String get pbThresholdDown => 'Lower';
+
+  @override
+  String get pbThresholdUp => 'Higher';
+
+  @override
+  String pbThresholdValue(int pct) {
+    return '$pct % above usual';
+  }
+
+  @override
+  String pbThresholdHelp(int pct) {
+    return 'The hint shows when a new price is at least $pct % above your usual price. Choose 5 to 50 %.';
+  }
+
+  @override
+  String get pbHintInsights => 'Also show in Insights';
+
+  @override
+  String get pbHintInsightsHelp =>
+      'Adds “You paid more than usual” to Insights, with the same explanation.';
+
+  @override
+  String pbReceiptFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracked products found on this receipt.',
+      one: '1 tracked product found on this receipt.',
+    );
+    return '$_temp0 Add prices?';
+  }
+
+  @override
+  String pbReceiptAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines are',
+      one: '1 line is',
+    );
+    return '$_temp0 already in your Price Book.';
+  }
+
+  @override
+  String pbReceiptTrackable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$_temp0 could be tracked.';
+  }
+
+  @override
+  String get pbReceiptReview => 'Review prices';
+
+  @override
+  String get pbReceiptOpen => 'Open';
+
+  @override
+  String get pbReceiptNothingChosen => 'Tick at least one line to add.';
+
+  @override
+  String pbReceiptPricesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prices added',
+      one: '1 price added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pbReceiptTitle => 'Prices on this receipt';
+
+  @override
+  String get pbReceiptHelp =>
+      'From your reviewed values only. Confirm or edit each pack size and quantity; the price is the line amount.';
+
+  @override
+  String get pbReceiptNoLines => 'This receipt has no line items.';
+
+  @override
+  String pbReceiptLineUntitled(int position) {
+    return 'Line $position';
+  }
+
+  @override
+  String get pbReceiptNoPrice => 'No price';
+
+  @override
+  String pbReceiptLineQty(String qty) {
+    return 'Qty $qty';
+  }
+
+  @override
+  String get pbReceiptAddPrices => 'Add prices';
+
+  @override
+  String get pbTrackThisProduct => 'Track this product';
+
+  @override
+  String get pbReceiptAlreadyAdded => 'Already in its price history';
+
+  @override
+  String get pbReceiptNoPriceHelp =>
+      'This line has no price, so it can\'t be added.';
+
+  @override
+  String get pbReceiptArchived => 'Archived: restore it to add prices';
+
+  @override
+  String pbReceiptMatched(String match, String pattern) {
+    return 'Matched: $match “$pattern”';
+  }
+
+  @override
+  String get pbReceiptProduct => 'Product';
+
+  @override
+  String get pbReceiptPreview => 'Per unit with these values:';
+
+  @override
+  String get pbReceiptPreviewAfterSave =>
+      'The per-unit price is worked out when you add it.';
+
+  @override
+  String get pbOpenProduct => 'Open product';
+
+  @override
+  String get pbAddToPriceBook => 'Add to Price Book';
+
+  @override
+  String get pbChooseProduct => 'Choose a product';
+
+  @override
+  String get pbChooseProductFirst => 'Choose the product first.';
+
+  @override
+  String get pbProductLabel => 'Product';
+
+  @override
+  String get pbFromTransactionHelp =>
+      'The price is this expense\'s amount (your share of a group expense), with its date, currency and store. Enter how much you bought.';
+
+  @override
+  String get pbFromTransactionFill =>
+      'Recorded as a fill-up of the linked vehicle: the total is the expense amount.';
+
+  @override
+  String get pbErrNameTaken => 'You already track a product with this name.';
+
+  @override
+  String get pbErrPriceAlreadyAdded =>
+      'This purchase is already in this product\'s price history.';
+
+  @override
+  String get pbErrProductArchived =>
+      'This product is archived. Restore it before adding prices.';
+
+  @override
+  String get pbErrProductNotArchived => 'This product isn\'t archived.';
+
+  @override
+  String get pbErrLinkedToTransaction =>
+      'This price comes from an expense: change the expense instead.';
+
+  @override
+  String get pbErrFuelUnit => 'Fuel is tracked in litres (L).';
+
+  @override
+  String get pbErrUnitDimension =>
+      'Choose a unit of the same kind as the product\'s unit (g or kg, ml or L).';
+
+  @override
+  String get pbErrUnitLocked =>
+      'The unit can\'t change once the product has prices.';
+
+  @override
+  String pbErrUnitLockedTo(String unit) {
+    return 'The unit stays $unit: this product already has prices.';
+  }
+
+  @override
+  String get pbErrFuelHasFills =>
+      'This product has fill-ups, so it stays in fuel mode.';
+
+  @override
+  String get pbErrBasketEmpty =>
+      'There is no My inflation figure in this currency yet.';
+
+  @override
+  String get pbErrSnapshotExists =>
+      'You already saved My inflation in this currency today.';
+
+  @override
+  String get pbErrVehicleEnded =>
+      'This vehicle\'s life has ended in Things I Own.';
+
+  @override
+  String get pbErrVehicleNeedsKm =>
+      'Set this vehicle\'s usage to readings in km in Things I Own first.';
+
+  @override
+  String get pbErrNotFuel => 'Turn on fuel mode for this product first.';
+
+  @override
+  String get pbErrFuelVehicleRequired =>
+      'Link this fuel to a vehicle in Things I Own to add fill-ups.';
+
+  @override
+  String get pbErrOdometerOrder =>
+      'Odometer readings must increase with the date. Check this reading against your other fill-ups.';
+
+  @override
+  String pbErrLimitProducts(String limit) {
+    return 'You can track up to $limit products.';
+  }
+
+  @override
+  String pbErrLimitPoints(String limit) {
+    return 'You can keep up to $limit prices. Delete ones entered by mistake.';
+  }
+
+  @override
+  String get pbUnitPiece => 'piece';
+
+  @override
+  String get pbUnitPack => 'pack';
+
+  @override
+  String get pbUnitHour => 'hour';
+
+  @override
+  String get pbUnitVisit => 'visit';
+
+  @override
+  String get pbUnitMonth => 'month';
+
+  @override
+  String get homePlanPriceBook => 'Price Book';
+
+  @override
+  String get searchSectionTrackedProducts => 'Tracked products';
+
+  @override
+  String get limitsTrackedProductsLabel => 'Price Book products';
+
+  @override
+  String get limitsPricePointsLabel => 'Price Book prices';
+
+  @override
+  String get insightSubtypePriceAboveUsual => 'Paid more than usual';
+
+  @override
+  String get insightRulePriceAboveUsual =>
+      'Per-unit price at least your chosen percentage above the median of your last 5 bought prices (3 needed).';
+
+  @override
+  String insightMsgPriceAboveUsualTitle(String product) {
+    return 'You paid more than usual for $product';
+  }
+
+  @override
+  String insightMsgPriceAboveUsualBody(
+    String usual,
+    String unit,
+    String product,
+    String on,
+    String perUnit,
+    String percent,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases',
+      one: 'purchase',
+    );
+    return 'You usually pay $usual/$unit for $product. On $on you paid $perUnit/$unit (+$percent %). Usual is the median per-unit price of your last $_temp0 before it, at any store.';
+  }
+
+  @override
+  String get insightOpenTrackedProduct => 'Open in Price Book';
+
+  @override
+  String get insightAmountPerUnit => 'Per-unit price';
+
+  @override
+  String get insightRefTrackedProduct => 'Tracked product';
+
+  @override
+  String get insightRefPricePoint => 'Price in your Price Book';
+
+  @override
+  String groupActivitySplitwiseImported(String actor, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return '$actor imported $_temp0 from Splitwise.';
+  }
+
+  @override
+  String groupActivitySplitwiseUndone(String actor, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records removed',
+      one: '1 record removed',
+    );
+    return '$actor undid a Splitwise import ($_temp0).';
+  }
+
+  @override
+  String get swiTitle => 'Import from Splitwise';
+
+  @override
+  String get swiEntryAdmin =>
+      'Bring a Splitwise group\'s history into this group, with balances matching exactly.';
+
+  @override
+  String get swiEntryMember => 'See what was imported from Splitwise.';
+
+  @override
+  String get swiHistoryIntro =>
+      'Imports of Splitwise group exports into this group. An import can be undone until a member changes one of its records.';
+
+  @override
+  String get swiNewImport => 'New import';
+
+  @override
+  String get swiHistoryEmpty => 'Nothing imported yet';
+
+  @override
+  String get swiHistoryEmptyAdmin =>
+      'Export the group from Splitwise as a spreadsheet (CSV) and import it here.';
+
+  @override
+  String get swiAdminsOnly =>
+      'Only group admins can import from Splitwise or undo an import. You can see what was imported.';
+
+  @override
+  String get swiArchivedNote =>
+      'This group is archived. Restore it to import from Splitwise.';
+
+  @override
+  String get swiStatusDraft => 'Draft';
+
+  @override
+  String get swiStatusImported => 'Imported';
+
+  @override
+  String get swiStatusUndone => 'Undone';
+
+  @override
+  String get swiStatusDiscarded => 'Discarded';
+
+  @override
+  String get swiStatusUnknown => 'Unknown';
+
+  @override
+  String get swiUntitledFile => 'Splitwise export';
+
+  @override
+  String swiCounts(int expenses, int payments, int skipped) {
+    return 'Expenses: $expenses · Payments: $payments · Skipped: $skipped';
+  }
+
+  @override
+  String swiImportedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records imported',
+      one: '1 record imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swiStartedOn(String date, String name) {
+    return 'Started $date by $name';
+  }
+
+  @override
+  String swiImportedOn(String date) {
+    return 'Imported $date';
+  }
+
+  @override
+  String swiUndoneOn(String date) {
+    return 'Undone $date';
+  }
+
+  @override
+  String get swiContinueDraft => 'Continue';
+
+  @override
+  String get swiOpenImport => 'Open';
+
+  @override
+  String get swiUndo => 'Undo import';
+
+  @override
+  String get swiUndoTitle => 'Undo this import?';
+
+  @override
+  String swiUndoBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: 'record',
+    );
+    return 'This removes the $_temp0 it added, so the group is exactly as before. Their history is kept.';
+  }
+
+  @override
+  String get swiUndoneSnack => 'Import undone.';
+
+  @override
+  String swiUndoBlocked(String reason) {
+    return 'Can\'t be undone: $reason';
+  }
+
+  @override
+  String get swiUndoBlockedExpenseChanged =>
+      'a member changed an imported expense.';
+
+  @override
+  String get swiUndoBlockedSettlementChanged =>
+      'a member changed an imported payment.';
+
+  @override
+  String get swiUndoBlockedCommented =>
+      'a member commented on an imported record.';
+
+  @override
+  String get swiUndoBlockedDisputed =>
+      'a member questioned an imported record.';
+
+  @override
+  String get swiUndoBlockedPersonalRecord =>
+      'a member linked an imported record to their own records.';
+
+  @override
+  String get swiUndoBlockedOther => 'a member changed an imported record.';
+
+  @override
+  String get swiNewTitle => 'New Splitwise import';
+
+  @override
+  String get swiNewIntro =>
+      'In Splitwise, open the group and choose Export as spreadsheet, then save the CSV file. Montra reads it, you match each name to a member, check the preview and confirm.';
+
+  @override
+  String get swiNewPrivacy =>
+      'The file stays private to you. Nothing is imported until you confirm.';
+
+  @override
+  String get swiFileLabel => 'Splitwise export (CSV)';
+
+  @override
+  String get swiChooseFile => 'Choose the CSV file';
+
+  @override
+  String get swiFileRequired => 'Choose the Splitwise export first.';
+
+  @override
+  String get swiReadFile => 'Upload and read';
+
+  @override
+  String get swiReadAgain => 'Try again';
+
+  @override
+  String get swiStepMap => 'Match names';
+
+  @override
+  String get swiStepRates => 'Rates';
+
+  @override
+  String get swiStepPreview => 'Preview';
+
+  @override
+  String swiStepOf(int step, int total, String name) {
+    return 'Step $step of $total: $name';
+  }
+
+  @override
+  String get swiMapIntro =>
+      'Match each name in the file to a member of this group. Exact name matches are suggested.';
+
+  @override
+  String swiMapLabel(String name) {
+    return 'Member for “$name”';
+  }
+
+  @override
+  String get swiNotMapped => 'Not matched';
+
+  @override
+  String get swiSuggested => 'Suggested: same name';
+
+  @override
+  String get swiUnmappedTitle => 'Invite these people first';
+
+  @override
+  String swiUnmappedBody(String names) {
+    return 'Not matched yet: $names. If they aren\'t in the group, invite them first, then match them here.';
+  }
+
+  @override
+  String get swiInviteMembers => 'Invite members';
+
+  @override
+  String swiRatesIntro(String currency) {
+    return 'Some rows are in another currency. Enter one rate per currency: how much one unit is worth in $currency. Rows keep their original amount, and the rate you enter is shown on every converted record.';
+  }
+
+  @override
+  String swiRateLabel(String from, String to) {
+    return '1 $from in $to';
+  }
+
+  @override
+  String get swiRateHelp => 'Entered by you, not looked up by Montra.';
+
+  @override
+  String get swiRateRequired => 'Enter a rate.';
+
+  @override
+  String get swiRateInvalid => 'Enter a positive number, like 83.25.';
+
+  @override
+  String get swiPreviewIntro =>
+      'Check these numbers before you confirm. Nothing is imported until then.';
+
+  @override
+  String get swiSummaryTitle => 'What will be imported';
+
+  @override
+  String get swiPreviewExpenses => 'Expenses';
+
+  @override
+  String get swiPreviewNetExpenses => 'Imported (net) entries';
+
+  @override
+  String get swiPreviewPayments => 'Payments';
+
+  @override
+  String get swiPreviewAlready => 'Already imported (skipped)';
+
+  @override
+  String get swiPreviewSkipped => 'Skipped rows';
+
+  @override
+  String get swiPreviewDates => 'Dates';
+
+  @override
+  String get swiPreviewCurrencies => 'Currencies';
+
+  @override
+  String get swiNetExplain =>
+      'Rows with several payers become one balance-preserving entry labelled “imported (net)”: each payer pays their net, and the full cost is kept in the notes.';
+
+  @override
+  String swiChecksTitle(String currency) {
+    return 'Balances in $currency';
+  }
+
+  @override
+  String get swiColImported => 'Imported';
+
+  @override
+  String get swiColFileTotal => 'File total';
+
+  @override
+  String get swiColDifference => 'Difference';
+
+  @override
+  String get swiEqual => 'Equal';
+
+  @override
+  String get swiNotEqual => 'Differs';
+
+  @override
+  String swiMemberCheckSemantics(
+    String name,
+    String imported,
+    String total,
+    String difference,
+    String status,
+  ) {
+    return '$name: imported $imported, file total $total, difference $difference, $status';
+  }
+
+  @override
+  String swiMissingTotal(String currency) {
+    return 'The file has rows in $currency but no Total balance row for it.';
+  }
+
+  @override
+  String get swiBalanced =>
+      'Every member\'s imported balance equals the file\'s Total balance row.';
+
+  @override
+  String get swiNotBalanced =>
+      'Some balances don\'t match the file\'s Total balance row, so this file can\'t be imported. Export the group from Splitwise again and try once more.';
+
+  @override
+  String get swiGroupChangeTitle => 'Change to group balances';
+
+  @override
+  String swiGroupChangeOwed(String amount) {
+    return 'Will be owed $amount more';
+  }
+
+  @override
+  String swiGroupChangeOwes(String amount) {
+    return 'Will owe $amount more';
+  }
+
+  @override
+  String get swiGroupChangeNone => 'No change';
+
+  @override
+  String swiSkippedTitle(int count) {
+    return 'Skipped rows ($count)';
+  }
+
+  @override
+  String swiSkippedLine(int line, String description) {
+    return 'Line $line: $description';
+  }
+
+  @override
+  String swiSkippedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more skipped rows aren\'t listed.',
+      one: '1 more skipped row isn\'t listed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get swiShowAll => 'Show all';
+
+  @override
+  String get swiSkipZeroRow => 'Nothing owed in this row';
+
+  @override
+  String get swiSkipUnknownCurrency => 'Unknown currency';
+
+  @override
+  String get swiSkipInvalidDate => 'The date can\'t be read';
+
+  @override
+  String get swiSkipInvalidAmount => 'An amount can\'t be read';
+
+  @override
+  String get swiSkipUnbalanced => 'The members\' amounts don\'t add up to zero';
+
+  @override
+  String get swiSkipPaymentShape =>
+      'A payment must be between exactly two people';
+
+  @override
+  String get swiSkipMalformed => 'The row can\'t be read';
+
+  @override
+  String get swiSkipConvertedTooSmall => 'Too small once converted';
+
+  @override
+  String get swiSkipOther => 'Can\'t be imported';
+
+  @override
+  String get swiBlockersTitle => 'Before you can confirm';
+
+  @override
+  String get swiBlockNotAdmin => 'Only group admins can confirm an import.';
+
+  @override
+  String get swiBlockArchived => 'The group is archived.';
+
+  @override
+  String get swiBlockAlreadyImported =>
+      'This file was already imported into the group.';
+
+  @override
+  String get swiBlockMembersUnmapped => 'Match every name to a member.';
+
+  @override
+  String get swiBlockRateRequired => 'Enter a rate for each other currency.';
+
+  @override
+  String get swiBlockTotalsMismatch =>
+      'The balances don\'t match the file\'s Total balance row.';
+
+  @override
+  String get swiBlockNothing => 'There\'s nothing new to import.';
+
+  @override
+  String get swiBlockOther => 'This import can\'t be confirmed yet.';
+
+  @override
+  String get swiDuplicate =>
+      'This file was already imported into this group, so nothing new would be imported.';
+
+  @override
+  String get swiOpenDuplicate => 'Open that import';
+
+  @override
+  String get swiConfirm => 'Confirm import';
+
+  @override
+  String get swiConfirmTitle => 'Import into this group?';
+
+  @override
+  String get swiConfirmBody =>
+      'Everything is added at once, or nothing is. Members get one activity entry, not a notification per row. You can undo it until someone changes an imported record.';
+
+  @override
+  String get swiDiscard => 'Discard draft';
+
+  @override
+  String get swiDiscardTitle => 'Discard this draft?';
+
+  @override
+  String get swiDiscardBody =>
+      'Nothing has been imported. You can upload the file again later.';
+
+  @override
+  String get swiDiscardedSnack => 'Draft discarded.';
+
+  @override
+  String get swiImportedTitle => 'Imported from Splitwise';
+
+  @override
+  String swiImportedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records were added to the group.',
+      one: '1 record was added to the group.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get swiUndoneTitle => 'This import was undone';
+
+  @override
+  String get swiUndoneBody =>
+      'Its records were removed from the group. Their history is kept.';
+
+  @override
+  String get swiDiscardedBody =>
+      'This draft was discarded. Nothing was imported.';
+
+  @override
+  String get swiDraftReadOnly =>
+      'This import is still a draft. Only group admins can continue it.';
+
+  @override
+  String swiImportedBy(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String get swiSeeExpenses => 'See group expenses';
+
+  @override
+  String get swiHistory => 'Import history';
+
+  @override
+  String get swiChipImported => 'Imported from Splitwise';
+
+  @override
+  String get swiChipNet => 'Imported (net)';
+
+  @override
+  String get swiErrFileInvalid => 'This file can\'t be imported.';
+
+  @override
+  String get swiErrFileEmpty => 'The file is empty.';
+
+  @override
+  String get swiErrFileMalformed =>
+      'The file isn\'t a readable CSV export. Export the group from Splitwise again.';
+
+  @override
+  String get swiErrNotSplitwise =>
+      'This isn\'t a Splitwise group export. In Splitwise, open the group and choose Export as spreadsheet.';
+
+  @override
+  String get swiErrTooLarge => 'The file is too large for a Splitwise import.';
+
+  @override
+  String swiErrTooManyRows(String max) {
+    return 'The file has more than $max rows. Export a shorter period.';
+  }
+
+  @override
+  String swiErrTooManyColumns(String max) {
+    return 'A Splitwise export can have at most $max members.';
+  }
+
+  @override
+  String swiErrCellTooLong(String line) {
+    return 'A cell on line $line is too long.';
+  }
+
+  @override
+  String swiErrDuplicateMember(String name) {
+    return 'Two member columns are both called “$name”.';
+  }
+
+  @override
+  String get swiErrNoTotalRow =>
+      'The file has no Total balance row. Export the whole group from Splitwise.';
+
+  @override
+  String swiErrMembersUnmapped(String names) {
+    return 'Match every name to a member first: $names. Invite anyone who isn\'t in the group yet.';
+  }
+
+  @override
+  String swiErrRateRequired(String currencies) {
+    return 'Enter a rate for $currencies.';
+  }
+
+  @override
+  String get swiErrTotalsMismatch =>
+      'The rebuilt balances don\'t match the file\'s Total balance row, so nothing was imported.';
+
+  @override
+  String get swiErrNothingToImport =>
+      'Every row of this file was already imported or skipped.';
+
+  @override
+  String get swiErrFileAlreadyImported =>
+      'This file was already imported into this group.';
+
+  @override
+  String get swiErrRowsAlreadyImported =>
+      'Some of these rows were imported meanwhile. Open the import again.';
+
+  @override
+  String get swiErrNotDraft =>
+      'This import was already confirmed or discarded.';
+
+  @override
+  String get swiErrNotImported => 'Only an imported batch can be undone.';
+
+  @override
+  String swiErrNameUnknown(String name) {
+    return '“$name” isn\'t a member column of this file. Upload the file again.';
+  }
+
+  @override
+  String swiErrMemberNotActive(String name) {
+    return 'Match “$name” to a current member of the group. Invite them first if they aren\'t in it.';
+  }
+
+  @override
+  String swiErrMemberTwice(String name, String other) {
+    return '“$name” and “$other” can\'t both be the same member. Choose a different member for one of them.';
+  }
+
+  @override
+  String swiErrRateCurrency(String currency) {
+    return '$currency isn\'t a currency of this file other than the group\'s.';
+  }
+
+  @override
+  String swiErrRateInvalidFor(String currency) {
+    return 'Enter a positive exact rate for $currency.';
+  }
+
+  @override
+  String get swiGroupNotFoundTitle => 'Group not found';
+
+  @override
+  String get swiGroupNotFoundBody =>
+      'It may have been deleted, or you\'re no longer a member.';
+
+  @override
+  String get swiImportNotFoundTitle => 'Import not found';
+
+  @override
+  String get swiImportNotFoundBody =>
+      'It may belong to another group, or the link is wrong.';
+
+  @override
+  String get swiBackToGroups => 'Back to groups';
+
+  @override
+  String get swiPreviewGroupCurrency => 'Group currency';
+
+  @override
+  String ttBuddyShareDecision(String name) {
+    return 'Share my decision with $name';
+  }
+
+  @override
+  String ttBuddyShareDecisionHelp(String name) {
+    return '$name sees only whether you’re still waiting, bought it or skipped it, nothing else.';
+  }
+
+  @override
+  String ttBuddyTheySee(String name, String decision) {
+    return '$name sees: $decision';
+  }
+
+  @override
+  String get ttBuddyShareDecisionOn => 'Your decision is shared.';
+
+  @override
+  String get ttBuddyShareDecisionOff => 'Your decision is no longer shared.';
+
+  @override
+  String get ttBuddyDeletedNoShare =>
+      'This person deleted their Montra account, so your decision isn’t shared with anyone.';
+
+  @override
+  String get ttBuddyAskShareDecision => 'Also share my decision';
+
+  @override
+  String get ttBuddyAskShareDecisionHelp =>
+      'Your friend sees only “still waiting”, “bought” or “skipped”, nothing else. You can change this later.';
+
+  @override
+  String get ttSharedDecisionWaiting => 'Still waiting';
+
+  @override
+  String get ttSharedDecisionBought => 'Bought';
+
+  @override
+  String get ttSharedDecisionSkipped => 'Skipped';
+
+  @override
+  String ttBuddyTheirDecision(String decision) {
+    return 'Their decision: $decision';
+  }
+
+  @override
+  String get ttPartyDeleted => 'Deleted member';
+
+  @override
+  String get ttPartyMontraMember => 'Montra member';
+
+  @override
+  String ttPossiblePurchase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count possible purchases found: check and link one',
+      one: 'Possible purchase found: check and link it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttWidgetPossiblePurchases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count possible purchases found: check and link them',
+      one: '1 possible purchase found: check and link it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ttSettingsPurchaseAlerts =>
+      'Tell me when a purchase may have been made';
+
+  @override
+  String get ttSettingsPurchaseAlertsHelp =>
+      'A notification says “A purchase on your Think Twice list may have been made.” The “Possible purchase found” prompt shows on the item either way.';
+
+  @override
+  String get tioAccessoriesTitle => 'Accessories';
+
+  @override
+  String get tioAccessoriesHelp =>
+      'Their prices count in this item’s cost of ownership. An accessory can’t have accessories of its own.';
+
+  @override
+  String get tioAccessoriesEmpty => 'No accessories linked yet.';
+
+  @override
+  String get tioAccessoryNone => 'Not an accessory';
+
+  @override
+  String get tioAccessoryOfHelp =>
+      'Its price then counts in that item’s cost of ownership. Only items that aren’t accessories themselves can be chosen.';
+
+  @override
+  String tioAccessoryLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'This item has $count accessories of its own, so it can’t be an accessory of another item.',
+      one: 'This item has 1 accessory of its own, so it can’t be an accessory of another item.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tioAccessoryLoading => 'Loading your items…';
+
+  @override
+  String get tioAccessoryLoadError => 'We couldn’t load your items.';
+
+  @override
+  String get tioAccessoryLink => 'Link an accessory';
+
+  @override
+  String tioAccessoryLinkHelp(String name) {
+    return 'Choose one of your items to link to $name. Its price then counts in this item’s cost of ownership. Only items that aren’t accessories and have none of their own can be linked.';
+  }
+
+  @override
+  String get tioAccessoryNoCandidates =>
+      'None of your other items can be linked: an item that is an accessory already, or has accessories of its own, can’t be one.';
+
+  @override
+  String get tioAccessoryLinked => 'Accessory linked.';
+
+  @override
+  String get tioAccessoryUnlink => 'Unlink';
+
+  @override
+  String tioAccessoryUnlinkNamed(String name) {
+    return 'Unlink $name';
+  }
+
+  @override
+  String get tioAccessoryUnlinkTitle => 'Unlink this accessory?';
+
+  @override
+  String tioAccessoryUnlinkBody(String name, String parent) {
+    return '$name stays in Things I Own, but its price no longer counts in the cost of ownership of $parent.';
+  }
+
+  @override
+  String get tioAccessoryUnlinked => 'Accessory unlinked.';
+
+  @override
+  String get tioErrAccessoryParentInvalid => 'Choose one of your items.';
+
+  @override
+  String get tioErrAccessoryOfItself => 'An item can’t be its own accessory.';
+
+  @override
+  String get tioErrAccessoryParentIsAccessory =>
+      'That item is an accessory itself. Choose the main item.';
+
+  @override
+  String get tioErrAccessoryHasAccessories =>
+      'This item has accessories of its own, so it can’t be an accessory.';
+
+  @override
+  String get tioErrAccessoryParentEnded =>
+      'That item\'s life has ended. Choose an item you still have.';
+
+  @override
+  String get tioServiceJobCardAdd => 'Add a job card';
+
+  @override
+  String get tioServiceJobCardHelp =>
+      'A photo or PDF of the job card. You can add more than one.';
+
+  @override
+  String tioServiceJobCardAttached(String name) {
+    return 'Job card: $name';
+  }
+
+  @override
+  String tioServiceJobCardRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get tioServiceJobCardUnnamed => 'Unnamed file';
+
+  @override
+  String get tioFuelAndMileage => 'Fuel and mileage';
+
+  @override
+  String get tioFuelAndMileageHelp =>
+      'Fill-ups in My Price Book give the mileage and cost per km, and add their odometer readings here.';
+
+  @override
+  String get pbErrFuelFillRequired =>
+      'This fuel is linked to a vehicle: record it as a fill-up with the litres and the odometer reading, so the mileage counts it. A price check is still fine.';
+
+  @override
+  String get pbReceiptFillUpRequired =>
+      'Fuel for a vehicle: record this as a fill-up on the product page, with the litres and the odometer reading.';
+
+  @override
+  String pbReceiptFillUpLink(String name) {
+    return 'Record a fill-up for $name';
+  }
+
+  @override
+  String get pbFillsOnlyTitle => 'Bought fuel is a fill-up';
+
+  @override
+  String pbFillsOnlyBody(String vehicle) {
+    return 'This fuel is linked to $vehicle, so a purchase is recorded as a fill-up with the litres and the odometer reading, and mileage counts it. Here you can add a price check (seen, not bought).';
+  }
+
+  @override
+  String get pbRecordFillInstead => 'Record a fill-up instead';
+
+  @override
+  String get pbSeenFuelNote =>
+      'A price check of fuel linked to a vehicle stays a price check: record a purchase as a fill-up.';
+
+  @override
+  String pbReceiptFillUps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fuel lines for a vehicle need a fill-up.',
+      one: '1 fuel line for a vehicle needs a fill-up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pbChartCurrency(String currency) {
+    return 'Prices in $currency';
+  }
+
+  @override
+  String pbChartRange(String from, String to) {
+    return 'From $from to $to.';
+  }
+
+  @override
+  String pbChartLineStyle(String store, int number) {
+    return '$store: line $number';
+  }
+
+  @override
+  String get pbNewPrefillLoading => 'Reading the receipt line…';
+
+  @override
+  String get pbNewPrefillError => 'We couldn’t read the receipt line';
+
+  @override
+  String get pbNewSourceUnusable => 'This receipt can’t fill in a product';
+
+  @override
+  String get pbNewSourceUnusableBody =>
+      'It may not be reviewed yet, or it isn’t yours. You can still track a product by hand.';
+
+  @override
+  String get pbNewByHand => 'Track a product by hand';
+
+  @override
+  String get pbNewLineUnavailable =>
+      'That receipt line can’t start a product (it may already match one). Fill in the product by hand.';
+
+  @override
+  String get autoTitle => 'Automation rules';
+
+  @override
+  String get autoIntro =>
+      'When a transaction looks like this, do that. Rules run in this order after your category rules, and never on their own changes.';
+
+  @override
+  String get autoLoading => 'Loading your rules…';
+
+  @override
+  String get autoLoadingRule => 'Loading the rule…';
+
+  @override
+  String get autoLoadingRun => 'Loading the run…';
+
+  @override
+  String get autoLoadingSuggestions => 'Loading proposals…';
+
+  @override
+  String get autoNotFound => 'Not found';
+
+  @override
+  String get autoNotFoundBody =>
+      'It may have been deleted, or it is not yours.';
+
+  @override
+  String get autoRuleNotFound => 'Rule not found';
+
+  @override
+  String get autoRunNotFound => 'Run not found';
+
+  @override
+  String get autoBackToRules => 'Back to rules';
+
+  @override
+  String get autoNewRule => 'New rule';
+
+  @override
+  String get autoEditRule => 'Edit rule';
+
+  @override
+  String get autoEmptyTitle => 'No rules yet';
+
+  @override
+  String get autoEmptyBody =>
+      'Create a rule to categorize, tag, flag or propose a split for matching transactions automatically.';
+
+  @override
+  String autoRuleCount(int count, int max) {
+    return '$count of $max rules';
+  }
+
+  @override
+  String get autoOrderHint =>
+      'Drag a rule by its handle, or use Move up and Move down in its menu.';
+
+  @override
+  String get autoDragHandle => 'Drag to reorder';
+
+  @override
+  String get autoMoveUp => 'Move up';
+
+  @override
+  String get autoMoveDown => 'Move down';
+
+  @override
+  String autoReordered(String name, int position) {
+    return '$name is now number $position';
+  }
+
+  @override
+  String autoRulePosition(int position, String name) {
+    return '$position. $name';
+  }
+
+  @override
+  String autoRuleSummary(int conditions, int actions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      conditions,
+      locale: localeName,
+      other: '$conditions conditions',
+      one: '1 condition',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      actions,
+      locale: localeName,
+      other: '$actions actions',
+      one: '1 action',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String autoStatsMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matches in the last 30 days',
+      one: '1 match in the last 30 days',
+      zero: 'No matches in the last 30 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoStatsLastMatched(String when) {
+    return 'last matched $when';
+  }
+
+  @override
+  String get autoStatsNeverMatched => 'never matched';
+
+  @override
+  String get autoRuleOff => 'Off';
+
+  @override
+  String autoEnableRule(String name) {
+    return 'Rule $name on';
+  }
+
+  @override
+  String autoRuleEnabled(String name) {
+    return '$name is on';
+  }
+
+  @override
+  String autoRuleDisabled(String name) {
+    return '$name is off';
+  }
+
+  @override
+  String autoRuleActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get autoDuplicate => 'Duplicate';
+
+  @override
+  String autoDuplicated(String name) {
+    return 'Copied as $name (off until you turn it on)';
+  }
+
+  @override
+  String get autoApplyToPast => 'Apply to past transactions';
+
+  @override
+  String autoDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get autoDeleteBody =>
+      'The rule stops running. Changes it already made stay, and their history still names it.';
+
+  @override
+  String autoDeleted(String name) {
+    return '$name deleted';
+  }
+
+  @override
+  String get autoSuggestionsTitle => 'Group proposals';
+
+  @override
+  String get autoSuggestionsEntryHint =>
+      'Transactions a rule proposed adding to a group';
+
+  @override
+  String autoSuggestionsPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count waiting for you',
+      one: '1 waiting for you',
+      zero: 'Nothing waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoRecentRuns => 'Recent apply-to-past runs';
+
+  @override
+  String get autoRunsEmpty =>
+      'No runs yet. Open a rule and choose Apply to past transactions.';
+
+  @override
+  String autoRunChangedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changed',
+      one: '1 changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoFieldDescription => 'Description';
+
+  @override
+  String get autoFieldMerchant => 'Merchant';
+
+  @override
+  String get autoFieldAmount => 'Amount';
+
+  @override
+  String get autoFieldType => 'Type';
+
+  @override
+  String get autoFieldAccount => 'Account';
+
+  @override
+  String get autoFieldCategory => 'Category';
+
+  @override
+  String get autoFieldTag => 'Tag';
+
+  @override
+  String get autoFieldPaymentMethod => 'Payment method';
+
+  @override
+  String get autoFieldDayOfWeek => 'Day of the week';
+
+  @override
+  String get autoFieldDayOfMonth => 'Day of the month';
+
+  @override
+  String get autoFieldCurrency => 'Currency';
+
+  @override
+  String get autoFieldSource => 'Source';
+
+  @override
+  String get autoOpContains => 'contains';
+
+  @override
+  String get autoOpStartsWith => 'starts with';
+
+  @override
+  String get autoOpEquals => 'equals';
+
+  @override
+  String get autoOpIs => 'is';
+
+  @override
+  String get autoOpIsNot => 'is not';
+
+  @override
+  String get autoOpBetween => 'between';
+
+  @override
+  String get autoOpAbove => 'above';
+
+  @override
+  String get autoOpBelow => 'below';
+
+  @override
+  String get autoOpIsUncategorized => 'is uncategorized';
+
+  @override
+  String get autoOpHas => 'has';
+
+  @override
+  String get autoOpLacks => 'does not have';
+
+  @override
+  String get autoActionSetCategory => 'Set category';
+
+  @override
+  String get autoActionSetMerchant => 'Set merchant';
+
+  @override
+  String get autoActionAddTags => 'Add tags';
+
+  @override
+  String get autoActionRemoveTags => 'Remove tags';
+
+  @override
+  String get autoActionAppendNote => 'Add a note';
+
+  @override
+  String get autoActionMarkReimbursable => 'Mark reimbursable';
+
+  @override
+  String get autoActionAssignEnvelope => 'Pay from a cash envelope';
+
+  @override
+  String get autoActionProposeGroup => 'Propose adding to a group';
+
+  @override
+  String get autoActionNotify => 'Notify me';
+
+  @override
+  String get autoActionStop => 'Stop processing later rules';
+
+  @override
+  String get autoSourceManual => 'Added by hand';
+
+  @override
+  String get autoSourceImport => 'Imports';
+
+  @override
+  String get autoSourceReceipt => 'Receipts';
+
+  @override
+  String get autoSourceRecurring => 'Recurring';
+
+  @override
+  String get autoSourceIntegration => 'Integrations';
+
+  @override
+  String get autoTypeExpense => 'Expense';
+
+  @override
+  String get autoTypeIncome => 'Income';
+
+  @override
+  String get autoTypeRefund => 'Refund';
+
+  @override
+  String get autoTypeReimbursement => 'Reimbursement';
+
+  @override
+  String get autoRunQueued => 'Waiting to start';
+
+  @override
+  String get autoRunRunning => 'Running';
+
+  @override
+  String get autoRunCompleted => 'Finished';
+
+  @override
+  String get autoRunFailed => 'Failed';
+
+  @override
+  String get autoRunCancelled => 'Cancelled';
+
+  @override
+  String get autoRunUnknown => 'Unknown';
+
+  @override
+  String get autoUndoNone => 'Not undone';
+
+  @override
+  String get autoUndoQueued => 'Undo waiting to start';
+
+  @override
+  String get autoUndoRunning => 'Undoing';
+
+  @override
+  String get autoUndoCompleted => 'Undone';
+
+  @override
+  String get autoUndoFailed => 'Undo failed';
+
+  @override
+  String get autoSkipManualValue =>
+      'you set it by hand, and the rule does not change values you set';
+
+  @override
+  String get autoSkipCategoryUnavailable => 'the category is archived or gone';
+
+  @override
+  String get autoSkipCategoryTypeMismatch =>
+      'the category does not fit this transaction type';
+
+  @override
+  String get autoSkipMerchantUnavailable => 'the merchant is archived or gone';
+
+  @override
+  String get autoSkipTagUnavailable => 'the tag is archived or gone';
+
+  @override
+  String get autoSkipNotesTooLong => 'the note would be too long';
+
+  @override
+  String get autoSkipActionUnavailable => 'this action is not available here';
+
+  @override
+  String get autoSkipNotAnExpense => 'it is not an expense';
+
+  @override
+  String get autoSkipNotCashAccount => 'it is not in a cash account';
+
+  @override
+  String get autoSkipEnvelopeOtherAccount =>
+      'the envelope belongs to another cash account';
+
+  @override
+  String get autoSkipEnvelopeUnavailable => 'the envelope is archived or gone';
+
+  @override
+  String get autoSkipGroupUnavailable =>
+      'you are no longer an active member of the group';
+
+  @override
+  String get autoSkipAlreadyProposed =>
+      'it was already proposed for this group';
+
+  @override
+  String get autoSkipNotForPast =>
+      'notifications are not sent for past transactions';
+
+  @override
+  String get autoSkipOther => 'it could not be applied';
+
+  @override
+  String autoSkipLine(String action, String reason) {
+    return '$action skipped: $reason';
+  }
+
+  @override
+  String autoEffectProposal(String group) {
+    return 'Proposed for $group. Nothing is shared until you confirm.';
+  }
+
+  @override
+  String get autoEffectNotify => 'You would be notified';
+
+  @override
+  String get autoEffectOther => 'Another effect';
+
+  @override
+  String get autoGroupUnknown => 'a group';
+
+  @override
+  String get autoValueNone => 'none';
+
+  @override
+  String get autoValueUnavailable => 'unavailable';
+
+  @override
+  String get autoEnvelopeNoChoice =>
+      'no choice (category envelope or Unassigned)';
+
+  @override
+  String get autoEnvelopeUnassignedChosen => 'Unassigned (chosen)';
+
+  @override
+  String autoChangeCategory(String from, String to) {
+    return 'category $from → $to';
+  }
+
+  @override
+  String autoChangeMerchant(String from, String to) {
+    return 'merchant $from → $to';
+  }
+
+  @override
+  String autoChangeTagAdded(String name) {
+    return 'added tag $name';
+  }
+
+  @override
+  String autoChangeTagRemoved(String name) {
+    return 'removed tag $name';
+  }
+
+  @override
+  String get autoChangeNote => 'note added';
+
+  @override
+  String get autoChangeReimbursable => 'marked reimbursable';
+
+  @override
+  String autoChangeReimbursablePayer(String payer) {
+    return 'marked reimbursable ($payer)';
+  }
+
+  @override
+  String get autoChangeNotReimbursable => 'no longer reimbursable';
+
+  @override
+  String autoChangeEnvelope(String from, String to) {
+    return 'envelope $from → $to';
+  }
+
+  @override
+  String get autoChangeOther => 'another change';
+
+  @override
+  String get autoUndoSkippedEdited => 'you edited it by hand';
+
+  @override
+  String get autoUndoSkippedChanged => 'it changed since';
+
+  @override
+  String get autoUndoSkippedUnavailable =>
+      'the old value is no longer available';
+
+  @override
+  String get autoUndoSkippedOther => 'it could not be undone';
+
+  @override
+  String get autoTriggerCreated => 'When it was added';
+
+  @override
+  String get autoTriggerEdited => 'When you edited it';
+
+  @override
+  String get autoTriggerApply => 'Applied to past transactions';
+
+  @override
+  String get autoTriggerOther => 'Automation';
+
+  @override
+  String get autoSuggestionPending => 'waiting for you';
+
+  @override
+  String get autoSuggestionConfirmed => 'confirmed';
+
+  @override
+  String get autoSuggestionDismissed => 'dismissed';
+
+  @override
+  String get autoSuggestionWithdrawn => 'withdrawn';
+
+  @override
+  String get autoErrRulesChanged =>
+      'Your rules changed since you opened this list. It has been reloaded; try again.';
+
+  @override
+  String get autoErrRunInProgress =>
+      'A run or undo is in progress. Wait for it to finish, or cancel it.';
+
+  @override
+  String get autoErrRunFinished => 'This run has already finished.';
+
+  @override
+  String get autoErrRunNotFinished =>
+      'Wait for the run to finish, or cancel it, before undoing it.';
+
+  @override
+  String get autoErrRunAlreadyUndone =>
+      'This run is already undone or being undone.';
+
+  @override
+  String get autoErrSuggestionNotPending =>
+      'This proposal was already confirmed, dismissed or withdrawn. The list has been reloaded.';
+
+  @override
+  String get autoErrGroupUnavailable =>
+      'You are no longer an active member of this group, or it is archived.';
+
+  @override
+  String get autoErrTransactionNotActive =>
+      'This transaction was deleted or is no longer an expense, so it cannot be added to a group.';
+
+  @override
+  String get autoErrActionUnavailable => 'This action is not available here.';
+
+  @override
+  String autoErrRangeTooLarge(String limit) {
+    return 'This date range has more than $limit transactions. Choose a shorter range.';
+  }
+
+  @override
+  String autoErrRuleLimit(String limit) {
+    return 'You can have up to $limit rules. Delete one to add another.';
+  }
+
+  @override
+  String autoErrTooMany(String max) {
+    return 'Use up to $max.';
+  }
+
+  @override
+  String get autoErrInvalid => 'Check this value.';
+
+  @override
+  String get autoErrUnsupportedOperator =>
+      'This test does not apply to this field.';
+
+  @override
+  String autoErrOutOfRange(String min, String max) {
+    return 'Choose from $min to $max.';
+  }
+
+  @override
+  String get autoErrRangeOrder => 'The end must not be before the start.';
+
+  @override
+  String get autoErrDuplicateAction => 'Each action can be used once per rule.';
+
+  @override
+  String get autoErrStopNotLast => 'Stop processing must be the last action.';
+
+  @override
+  String get autoErrContainsSecret =>
+      'Do not store card numbers, CVVs, PINs or OTPs in Montra.';
+
+  @override
+  String get autoErrInvalidCharacters => 'Use plain text.';
+
+  @override
+  String get autoErrReferenceNotFound =>
+      'Choose one of yours; this one is gone.';
+
+  @override
+  String get autoErrVersionConflict =>
+      'This changed somewhere else. It has been reloaded; check it and try again.';
+
+  @override
+  String get autoErrRuleChangedPreviewAgain =>
+      'The rule changed since you previewed it. Preview again before applying.';
+
+  @override
+  String autoTransactionMeta(String account, String date) {
+    return '$account · $date';
+  }
+
+  @override
+  String get autoPreviewTitle => 'Live preview';
+
+  @override
+  String get autoPreviewHint =>
+      'What this rule would change in the last 90 days. Nothing is saved or changed by the preview.';
+
+  @override
+  String get autoPreviewLoading => 'Updating the preview';
+
+  @override
+  String get autoPreviewIncomplete =>
+      'Finish the rule to see what it would change.';
+
+  @override
+  String autoPreviewCounts(int scanned, int matched, int changed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scanned,
+      locale: localeName,
+      other: '$scanned transactions checked',
+      one: '1 transaction checked',
+    );
+    return '$_temp0 · $matched match · $changed would change';
+  }
+
+  @override
+  String autoPreviewRange(String range) {
+    return 'From $range';
+  }
+
+  @override
+  String autoPreviewProposals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count group proposals',
+      one: '1 group proposal',
+    );
+    return '$_temp0 (nothing is shared until you confirm)';
+  }
+
+  @override
+  String get autoPreviewNoMatches => 'No transactions in this range match.';
+
+  @override
+  String get autoPreviewNothingChanges => 'Matches, but nothing would change';
+
+  @override
+  String autoPreviewTruncated(int count) {
+    return 'Showing the first $count matches; the counts above cover all of them.';
+  }
+
+  @override
+  String get autoUntitledRule => 'Untitled rule';
+
+  @override
+  String autoSaved(String name) {
+    return '$name saved';
+  }
+
+  @override
+  String get autoSave => 'Save rule';
+
+  @override
+  String get autoSaving => 'Saving…';
+
+  @override
+  String get autoRuleName => 'Rule name';
+
+  @override
+  String get autoRuleOn => 'Rule is on';
+
+  @override
+  String get autoWhenTitle => 'When a transaction matches';
+
+  @override
+  String get autoMatchLabel => 'Match';
+
+  @override
+  String get autoMatchAll => 'All conditions';
+
+  @override
+  String get autoMatchAny => 'Any condition';
+
+  @override
+  String autoConditionNumber(int number) {
+    return 'Condition $number';
+  }
+
+  @override
+  String autoRemoveCondition(int number) {
+    return 'Remove condition $number';
+  }
+
+  @override
+  String get autoConditionField => 'Looks at';
+
+  @override
+  String get autoConditionOperator => 'Test';
+
+  @override
+  String get autoConditionText => 'Text';
+
+  @override
+  String get autoConditionTextHelp => 'Literal text, any capitalization';
+
+  @override
+  String get autoConditionAmount => 'Amount';
+
+  @override
+  String get autoConditionAmountFrom => 'From amount';
+
+  @override
+  String get autoConditionAmountTo => 'To amount';
+
+  @override
+  String get autoConditionDay => 'Day';
+
+  @override
+  String get autoConditionDayFrom => 'From day';
+
+  @override
+  String get autoConditionDayTo => 'To day';
+
+  @override
+  String get autoChoose => 'Choose';
+
+  @override
+  String autoAddCondition(int count, int max) {
+    return 'Add condition ($count of $max)';
+  }
+
+  @override
+  String get autoThenTitle => 'Then do this';
+
+  @override
+  String get autoActionsOrderHint =>
+      'Actions run in this order. Each one can be used once.';
+
+  @override
+  String autoActionNumber(int number, String kind) {
+    return '$number. $kind';
+  }
+
+  @override
+  String autoActionMenu(int number) {
+    return 'Options for action $number';
+  }
+
+  @override
+  String get autoRemove => 'Remove';
+
+  @override
+  String get autoAddAction => 'Add an action';
+
+  @override
+  String autoAddActionCount(int count, int max) {
+    return 'Add action ($count of $max)';
+  }
+
+  @override
+  String get autoNotAvailableHere => 'Not available here';
+
+  @override
+  String get autoEnvelopeLabel => 'Envelope';
+
+  @override
+  String get autoEnvelopeHelp =>
+      'Applies only to transactions in this envelope\'s cash account';
+
+  @override
+  String get autoEnvelopePickerTitle => 'Choose an envelope';
+
+  @override
+  String get autoEnvelopePickerEmpty =>
+      'No cash envelopes yet. Add envelopes in a cash account\'s Cash Drawer.';
+
+  @override
+  String get autoGroupLabel => 'Group';
+
+  @override
+  String get autoProposeHelp =>
+      'Split equally. Nothing is shared until you confirm it in Group proposals.';
+
+  @override
+  String get autoTagsLabel => 'Tags';
+
+  @override
+  String get autoNoteLabel => 'Note';
+
+  @override
+  String get autoNoteHelp => 'Added once, on a new line';
+
+  @override
+  String get autoPayerLabel => 'Who pays you back';
+
+  @override
+  String get autoPayerHelp => 'For example, your employer';
+
+  @override
+  String get autoNotifyHelp =>
+      'You get a notification: \"A rule flagged a transaction for you.\" It never names the amount or merchant.';
+
+  @override
+  String get autoStopHelp =>
+      'Rules after this one are skipped for matching transactions.';
+
+  @override
+  String get autoSourcesTitle => 'Run for transactions from';
+
+  @override
+  String get autoSourcesRequired => 'Choose at least one source.';
+
+  @override
+  String get autoRunOnEdit => 'Also run when I edit a transaction';
+
+  @override
+  String get autoOverwriteManual => 'Change values I set by hand';
+
+  @override
+  String get autoOverwriteManualHelp =>
+      'Off: a category, merchant or envelope you chose yourself is never changed.';
+
+  @override
+  String get autoApplySavedHint =>
+      'Applies the saved version of this rule. Save your changes first.';
+
+  @override
+  String get autoApplyTitle => 'Apply to past transactions';
+
+  @override
+  String get autoApplyIntro =>
+      'Choose a date range and preview exactly what would change. Nothing changes until you confirm, and you can undo the whole run afterwards.';
+
+  @override
+  String get autoApplyFrom => 'From';
+
+  @override
+  String get autoApplyTo => 'To';
+
+  @override
+  String get autoApplyPreview => 'Preview this range';
+
+  @override
+  String get autoApplyPreviewStale =>
+      'The range or rule changed. Preview again to apply.';
+
+  @override
+  String autoApplyStart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Apply to $count transactions',
+      one: 'Apply to 1 transaction',
+      zero: 'Apply (nothing would change)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoApplyStarting => 'Starting…';
+
+  @override
+  String autoApplyConfirmTitle(String name) {
+    return 'Apply $name?';
+  }
+
+  @override
+  String autoApplyConfirmBody(int changed, int matched, String range) {
+    return 'This changes $changed of the $matched matching transactions from $range, exactly as previewed. You can undo the whole run afterwards.';
+  }
+
+  @override
+  String get autoApplyConfirm => 'Apply';
+
+  @override
+  String get autoRunTitle => 'Apply to past';
+
+  @override
+  String autoRunRange(String range) {
+    return 'From $range';
+  }
+
+  @override
+  String get autoRunProgressLabel => 'Progress';
+
+  @override
+  String autoRunProgress(int processed, int total) {
+    return '$processed of $total checked';
+  }
+
+  @override
+  String get autoRunWorkingHint =>
+      'You can leave this screen; we will notify you when it finishes.';
+
+  @override
+  String get autoRunCancel => 'Cancel run';
+
+  @override
+  String get autoRunCancelTitle => 'Cancel this run?';
+
+  @override
+  String get autoRunCancelBody =>
+      'Transactions already changed stay changed; you can undo them afterwards.';
+
+  @override
+  String get autoRunSummary => 'Summary';
+
+  @override
+  String get autoRunChecked => 'Checked';
+
+  @override
+  String get autoRunMatched => 'Matched';
+
+  @override
+  String get autoRunChanged => 'Changed';
+
+  @override
+  String get autoRunStarted => 'Started';
+
+  @override
+  String get autoRunFinished => 'Finished';
+
+  @override
+  String get autoRunFailedBody =>
+      'The run stopped because of a problem. Changes made so far can be undone.';
+
+  @override
+  String autoRunCancelledBody(int processed, int total) {
+    return 'Cancelled after checking $processed of $total.';
+  }
+
+  @override
+  String get autoRunNothingChanged => 'Nothing needed changing.';
+
+  @override
+  String get autoRunUndo => 'Undo this run';
+
+  @override
+  String get autoRunUndoTitle => 'Undo this run?';
+
+  @override
+  String autoRunUndoBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes go back to how they were.',
+      one: '1 change goes back to how it was.',
+    );
+    return '$_temp0 Anything you edited by hand since is left alone.';
+  }
+
+  @override
+  String get autoRunUndoHint =>
+      'Fields you changed by hand after the run are kept.';
+
+  @override
+  String get autoUndoProgressLabel => 'Undo progress';
+
+  @override
+  String autoUndoProgress(int done, int total) {
+    return '$done of $total handled';
+  }
+
+  @override
+  String autoUndoDone(int undone, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      undone,
+      locale: localeName,
+      other: '$undone changes',
+      one: '1 change',
+    );
+    return 'Undone: $_temp0. Kept: $skipped you changed since.';
+  }
+
+  @override
+  String get autoUndoFailedBody =>
+      'The undo stopped because of a problem. You can try again.';
+
+  @override
+  String get autoOpenRule => 'Open the rule';
+
+  @override
+  String get autoSuggestionsIntro =>
+      'A rule proposed adding these transactions to a group. Nothing is shared until you confirm.';
+
+  @override
+  String get autoSuggestionsEmpty => 'No proposals waiting';
+
+  @override
+  String get autoSuggestionsEmptyBody =>
+      'When a rule proposes adding a transaction to a group, it waits here. Nothing is shared until you confirm.';
+
+  @override
+  String autoSuggestionGroup(String group) {
+    return 'Add to $group';
+  }
+
+  @override
+  String autoSuggestionSplit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Split equally between $count members',
+      one: 'Split equally (1 member)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoSuggestionByRule(String name) {
+    return 'Proposed by rule $name';
+  }
+
+  @override
+  String autoConvertedNote(String currency) {
+    return 'In another currency: converted to $currency at Montra\'s rate for its date.';
+  }
+
+  @override
+  String get autoConfirm => 'Confirm';
+
+  @override
+  String get autoDismiss => 'Dismiss';
+
+  @override
+  String autoConfirmTitle(String group) {
+    return 'Share with $group?';
+  }
+
+  @override
+  String autoConfirmBody(
+    String what,
+    String amount,
+    String date,
+    String group,
+    int count,
+  ) {
+    return '$what, $amount on $date will be added to $group and split equally between $count members. They will see it.';
+  }
+
+  @override
+  String get autoConfirmShare => 'Add to group';
+
+  @override
+  String autoConfirmed(String group) {
+    return 'Added to $group';
+  }
+
+  @override
+  String get autoDismissed => 'Proposal dismissed';
+
+  @override
+  String get autoHistoryTitle => 'Automation';
+
+  @override
+  String autoHistoryByRule(String name) {
+    return 'Changed by rule $name';
+  }
+
+  @override
+  String autoHistoryByDeletedRule(String name) {
+    return 'Changed by rule $name (deleted)';
+  }
+
+  @override
+  String autoHistoryWhen(String trigger, String when) {
+    return '$trigger · $when';
+  }
+
+  @override
+  String get autoHistoryChangeUndone => 'undone';
+
+  @override
+  String autoHistoryChangeKept(String reason) {
+    return 'kept: $reason';
+  }
+
+  @override
+  String autoHistoryProposal(String group, String status) {
+    return 'Proposed for $group ($status)';
+  }
+
+  @override
+  String get autoHistoryNotified => 'You were notified';
+
+  @override
+  String get autoHistoryStopped => 'Later rules were skipped';
+
+  @override
+  String get autoHistoryUndo => 'Undo';
+
+  @override
+  String get autoHistoryUndoAll => 'Undo all';
+
+  @override
+  String autoHistoryUndoTitle(String name) {
+    return 'Undo what $name changed?';
+  }
+
+  @override
+  String get autoHistoryUndoAllTitle => 'Undo every automation change?';
+
+  @override
+  String get autoHistoryUndoBody =>
+      'Fields go back to how they were. Anything you changed by hand since is kept, and pending group proposals are withdrawn.';
+
+  @override
+  String autoHistoryUndone(int undone, int skipped) {
+    return 'Undone: $undone. Kept: $skipped.';
+  }
+
+  @override
+  String get notifCategoryAutomation => 'Automation rules';
+
+  @override
+  String get limitsAutomationRulesLabel => 'Automation rules';
+
+  @override
+  String get limitsAutomationApplyLabel => 'Transactions per apply-to-past run';
+
+  @override
+  String get profileAutomationSubtitle =>
+      'When a transaction looks like this, do that';
+
+  @override
+  String get widgetLoans => 'Loans';
+
+  @override
+  String get widgetLoansHelp =>
+      'What your loans say you owe per currency, the next EMI and your debt-free date';
+
+  @override
+  String get calendarKindEmiDue => 'EMI due';
+
+  @override
+  String get searchSectionLoans => 'Loans';
+
+  @override
+  String get notifCategoryLoans => 'Loans and EMIs';
+
+  @override
+  String get homePlanLoans => 'Loans';
+
+  @override
+  String get loansTitle => 'Loans';
+
+  @override
+  String get loansAdd => 'Add loan';
+
+  @override
+  String get loansAddFirst => 'Add your first loan';
+
+  @override
+  String get loansAddTitle => 'Add a loan';
+
+  @override
+  String get loansEditTitle => 'Change loan terms';
+
+  @override
+  String get loansDetailTitle => 'Loan';
+
+  @override
+  String get loansLoading => 'Loading your loans';
+
+  @override
+  String get loansLoadingOne => 'Loading the loan';
+
+  @override
+  String get loansFilterLabel => 'Show loans';
+
+  @override
+  String get loansFilterActive => 'Active';
+
+  @override
+  String get loansFilterClosed => 'Closed';
+
+  @override
+  String get loansFilterArchived => 'Archived';
+
+  @override
+  String get loansFilterAll => 'All';
+
+  @override
+  String get loansEmptyTitle => 'No loans yet';
+
+  @override
+  String get loansEmptyBody =>
+      'Add a home, car, education or any other loan to see its full EMI schedule, the interest in each EMI and when you will be debt-free.';
+
+  @override
+  String get loansEmptyClosedTitle => 'No closed loans';
+
+  @override
+  String get loansEmptyClosedBody =>
+      'Loans you repay or foreclose appear here.';
+
+  @override
+  String get loansEmptyArchivedTitle => 'No archived loans';
+
+  @override
+  String get loansEmptyArchivedBody =>
+      'Archived loans are kept as records and appear here.';
+
+  @override
+  String get loansOutstandingLabel => 'Outstanding by schedule';
+
+  @override
+  String get loansMonthlyEmiLabel => 'Monthly EMIs';
+
+  @override
+  String loansDebtFreeIn(String currency) {
+    return 'Debt-free by schedule ($currency)';
+  }
+
+  @override
+  String get loansNeverAdded =>
+      'Amounts in different currencies are shown separately and never added together.';
+
+  @override
+  String loansOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count EMIs overdue',
+      one: '1 EMI overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansTileOutstanding(String amount) {
+    return 'Outstanding: $amount';
+  }
+
+  @override
+  String loansTileEmi(String amount) {
+    return 'EMI: $amount';
+  }
+
+  @override
+  String loansTileNextDue(int number, String date, String amount) {
+    return 'Next: EMI #$number on $date, $amount';
+  }
+
+  @override
+  String loansTileDebtFree(String date) {
+    return 'Debt-free by $date';
+  }
+
+  @override
+  String get loansMethodLender => 'Lender\'s schedule';
+
+  @override
+  String get loansMethodFormula => 'Montra\'s formula';
+
+  @override
+  String get loansTypeLabel => 'Loan type';
+
+  @override
+  String get loansTypeHome => 'Home loan';
+
+  @override
+  String get loansTypeCar => 'Car loan';
+
+  @override
+  String get loansTypeTwoWheeler => 'Two-wheeler loan';
+
+  @override
+  String get loansTypeEducation => 'Education loan';
+
+  @override
+  String get loansTypePersonal => 'Personal loan';
+
+  @override
+  String get loansTypeGold => 'Gold loan';
+
+  @override
+  String get loansTypeConsumerDurable => 'Consumer durable EMI';
+
+  @override
+  String get loansTypeNoCostEmi => 'No-cost EMI';
+
+  @override
+  String get loansTypeLoanAgainstProperty => 'Loan against property';
+
+  @override
+  String get loansTypeOther => 'Other loan';
+
+  @override
+  String get loansStateActive => 'Active';
+
+  @override
+  String get loansStatePaused => 'Paused (moratorium)';
+
+  @override
+  String get loansStateClosed => 'Closed';
+
+  @override
+  String get loansStateArchived => 'Archived';
+
+  @override
+  String get loansStateUnknown => 'Unknown';
+
+  @override
+  String get loansClosedForeclosed => 'Closed: foreclosed';
+
+  @override
+  String get loansClosedRepaid => 'Closed: repaid';
+
+  @override
+  String get loansClosedTitle => 'This loan is closed';
+
+  @override
+  String get loansNotFoundTitle => 'Loan not found';
+
+  @override
+  String get loansNotFoundBody =>
+      'It may have been removed, or the link is wrong.';
+
+  @override
+  String get loansBackToList => 'Back to loans';
+
+  @override
+  String get loansUseChangeEmi => 'Change the EMI instead';
+
+  @override
+  String get loansStatusUpcoming => 'Upcoming';
+
+  @override
+  String get loansStatusDue => 'Due soon';
+
+  @override
+  String get loansStatusPaid => 'Paid';
+
+  @override
+  String get loansStatusPartiallyPaid => 'Partly paid';
+
+  @override
+  String get loansStatusOverdue => 'Overdue';
+
+  @override
+  String get loansStatusSkipped => 'Skipped (moratorium)';
+
+  @override
+  String get loansRowFinal => 'Last installment';
+
+  @override
+  String get loansRowMoratoriumCapitalized =>
+      'Moratorium: interest added to the loan';
+
+  @override
+  String get loansRowMoratoriumInterestPaid => 'Moratorium: interest only';
+
+  @override
+  String get loansRowForeclosure => 'Foreclosure';
+
+  @override
+  String get loansEventPrepayment => 'Part-prepayment';
+
+  @override
+  String get loansEventRateChange => 'Rate change';
+
+  @override
+  String get loansEventMoratorium => 'Moratorium';
+
+  @override
+  String get loansEventForeclosure => 'Foreclosure';
+
+  @override
+  String get loansEventOther => 'Change';
+
+  @override
+  String get loansModeLabel => 'What changes';
+
+  @override
+  String get loansModeReduceTenure => 'Keep the EMI, shorten the loan';
+
+  @override
+  String get loansModeReduceEmi => 'Keep the end date, lower the EMI';
+
+  @override
+  String get loansModeKeepEmi => 'Keep the EMI, change the tenure';
+
+  @override
+  String get loansModeChangeEmi => 'Change the EMI, keep the tenure';
+
+  @override
+  String get loansModeExtendTenure =>
+      'Keep the EMI afterwards, extend the loan';
+
+  @override
+  String get loansModeKeepEndDate =>
+      'Keep the end date, raise the EMI afterwards';
+
+  @override
+  String get loansEventStatusPlanned => 'Planned';
+
+  @override
+  String get loansEventStatusRecorded => 'Recorded';
+
+  @override
+  String get loansEventStatusVoided => 'Voided';
+
+  @override
+  String get loansEventsTitle => 'Changes to this loan';
+
+  @override
+  String get loansEventsEmpty =>
+      'No prepayments, rate changes, moratoriums or foreclosures recorded.';
+
+  @override
+  String loansEventFrom(int number) {
+    return 'From EMI #$number';
+  }
+
+  @override
+  String loansEventMonthly(String amount) {
+    return '$amount every month';
+  }
+
+  @override
+  String get loansEventConfirm => 'I made this payment';
+
+  @override
+  String get loansEventConfirmed => 'Prepayment confirmed.';
+
+  @override
+  String get loansEventVoid => 'Void';
+
+  @override
+  String get loansEventVoided => 'Change voided. It stays in the history.';
+
+  @override
+  String get loansVoidTitle => 'Void this change?';
+
+  @override
+  String get loansVoidBody =>
+      'The schedule is recalculated without it. The change stays in the loan\'s history. Voiding a foreclosure reopens the loan.';
+
+  @override
+  String get loansVoidReason => 'Reason';
+
+  @override
+  String loansVoidReasonShown(String reason) {
+    return 'Voided: $reason';
+  }
+
+  @override
+  String get loansMoratoriumCapitalize => 'Add the interest to the loan';
+
+  @override
+  String get loansMoratoriumPay => 'Pay the interest each month';
+
+  @override
+  String get loansMoratoriumInterest => 'Interest during the moratorium';
+
+  @override
+  String get loansMoratoriumMonths => 'Months';
+
+  @override
+  String get loansMoratoriumMonthsInvalid => 'Enter 1 to 36 months.';
+
+  @override
+  String get loansWarnUnlinkedPast =>
+      'Some EMIs that are already due are not matched to a payment.';
+
+  @override
+  String get loansWarnAccountDiffers =>
+      'The schedule and the account balance differ. See below.';
+
+  @override
+  String get loansWarnLenderFormulaDiffers =>
+      'The lender\'s table differs from Montra\'s formula. The schedule shows the difference on each row.';
+
+  @override
+  String get loansWarnLenderPrincipalDiffers =>
+      'The lender\'s table repays a different principal than this loan\'s.';
+
+  @override
+  String get loansWarnPlannedPassed =>
+      'A planned prepayment\'s date has passed. Confirm it if you made it, or void it.';
+
+  @override
+  String get loansWarnLinkedVoided =>
+      'A payment linked to an EMI was voided. That EMI is no longer covered by it.';
+
+  @override
+  String get loansWarnOther => 'Something about this loan needs a look.';
+
+  @override
+  String get loansTimelineTitle => 'Timeline';
+
+  @override
+  String get loansTimelineLoading => 'Loading the timeline';
+
+  @override
+  String get loansTimelineEmpty => 'Nothing has happened to this loan yet.';
+
+  @override
+  String get loansTimelineCreated => 'Loan added';
+
+  @override
+  String get loansTimelineTermsUpdated => 'Details changed';
+
+  @override
+  String get loansTimelineTermsUpdatedSchedule =>
+      'Terms changed and the schedule recalculated';
+
+  @override
+  String loansTimelineEventRecorded(String kind) {
+    return '$kind recorded';
+  }
+
+  @override
+  String loansTimelineEventPlanned(String kind) {
+    return '$kind planned';
+  }
+
+  @override
+  String loansTimelineEventConfirmed(String kind) {
+    return '$kind confirmed';
+  }
+
+  @override
+  String loansTimelineEventVoided(String kind) {
+    return '$kind voided';
+  }
+
+  @override
+  String loansTimelineLinksAdded(String numbers) {
+    return 'Payments linked to EMI $numbers';
+  }
+
+  @override
+  String get loansTimelineLinksAddedPlain => 'Payments linked';
+
+  @override
+  String loansTimelineLinkRemoved(String number) {
+    return 'Payment unlinked from EMI #$number';
+  }
+
+  @override
+  String get loansTimelineLinkRemovedPlain => 'Payment unlinked';
+
+  @override
+  String loansTimelinePaidThrough(String number) {
+    return 'EMIs up to #$number marked paid before tracking';
+  }
+
+  @override
+  String get loansTimelineLenderReplaced => 'Lender\'s table saved';
+
+  @override
+  String get loansTimelineMethodLender => 'Switched to the lender\'s schedule';
+
+  @override
+  String get loansTimelineMethodFormula => 'Switched to Montra\'s formula';
+
+  @override
+  String get loansTimelineArchived => 'Archived';
+
+  @override
+  String get loansTimelineUnarchived => 'Restored';
+
+  @override
+  String get loansTimelineClosedForeclosed => 'Closed by foreclosure';
+
+  @override
+  String get loansTimelineClosedRepaid => 'Closed: every EMI paid';
+
+  @override
+  String get loansTimelineReopened => 'Reopened';
+
+  @override
+  String get loansTimelineOther => 'Updated';
+
+  @override
+  String get loansFigEmi => 'EMI';
+
+  @override
+  String get loansFigTenureFromEmi => 'Tenure from your EMI';
+
+  @override
+  String get loansFigTotalInterest => 'Total interest';
+
+  @override
+  String get loansFigTotalPaid => 'Total paid';
+
+  @override
+  String get loansFigOutstanding => 'Outstanding by schedule';
+
+  @override
+  String get loansFigEndDate => 'Last EMI';
+
+  @override
+  String get loansFigRounding => 'Rounding difference (last EMI)';
+
+  @override
+  String get loansFigFinanced => 'Amount financed';
+
+  @override
+  String get loansFigNoCostDiscount => 'Upfront discount';
+
+  @override
+  String get loansFigRealCost => 'Real cost';
+
+  @override
+  String get loansFigAccountDifference => 'Difference';
+
+  @override
+  String get loansFigLenderDifference => 'Lender vs formula interest';
+
+  @override
+  String get loansFigRowInterest => 'Interest of an EMI';
+
+  @override
+  String get loansFigInterestSaved => 'Interest saved';
+
+  @override
+  String get loansFigMonthsSaved => 'EMIs fewer';
+
+  @override
+  String get loansFigEmiChange => 'EMI change';
+
+  @override
+  String get loansFigPlannerBudget => 'Monthly budget';
+
+  @override
+  String get loansFigPlannerTotalInterest => 'Total interest of the plan';
+
+  @override
+  String get loansFigDebtFreeDate => 'Debt-free in';
+
+  @override
+  String get loansFigFyInterest => 'Interest paid in the year';
+
+  @override
+  String get loansFigFyPrincipal => 'Principal paid in the year';
+
+  @override
+  String get loansFigOther => 'Figure';
+
+  @override
+  String get loansInPrincipal => 'Principal';
+
+  @override
+  String get loansInAnnualRate => 'Annual rate (%)';
+
+  @override
+  String get loansInMonthlyRate => 'Monthly rate';
+
+  @override
+  String get loansInTenure => 'Number of EMIs';
+
+  @override
+  String get loansInEmi => 'EMI';
+
+  @override
+  String get loansInPrice => 'Item price';
+
+  @override
+  String get loansInFinanced => 'Amount financed';
+
+  @override
+  String get loansInProcessingFee => 'Processing fee';
+
+  @override
+  String get loansInGst => 'GST';
+
+  @override
+  String get loansInInstallments => 'Installments';
+
+  @override
+  String get loansInInterestRows => 'Interest of every row';
+
+  @override
+  String get loansInInstallmentsSum => 'Sum of installments';
+
+  @override
+  String get loansInPrepaidSum => 'Sum of prepayments';
+
+  @override
+  String get loansInLastInstallment => 'Last installment';
+
+  @override
+  String get loansInEmiInEffect => 'EMI in effect';
+
+  @override
+  String get loansInLastDue => 'Last due date';
+
+  @override
+  String get loansInToday => 'Today';
+
+  @override
+  String get loansInScheduleOutstanding => 'Schedule says owed';
+
+  @override
+  String get loansInAccountOwed => 'Account says owed';
+
+  @override
+  String get loansInLenderInterest => 'Lender\'s total interest';
+
+  @override
+  String get loansInFormulaInterest => 'Montra\'s formula interest';
+
+  @override
+  String get loansInBeforeInterest => 'Interest before';
+
+  @override
+  String get loansInAfterInterest => 'Interest after';
+
+  @override
+  String get loansInBeforeInstallments => 'EMIs before';
+
+  @override
+  String get loansInAfterInstallments => 'EMIs after';
+
+  @override
+  String get loansInBeforeEmi => 'EMI before';
+
+  @override
+  String get loansInAfterEmi => 'EMI after';
+
+  @override
+  String get loansInMinimums => 'Minimum payments';
+
+  @override
+  String get loansInExtra => 'Extra each month';
+
+  @override
+  String get loansInMonths => 'Months';
+
+  @override
+  String get loansInMonthlyInterestRows => 'Interest of every month';
+
+  @override
+  String get loansInFrom => 'From';
+
+  @override
+  String get loansInTo => 'To';
+
+  @override
+  String get loansInOpening => 'Opening balance';
+
+  @override
+  String get loansInOther => 'Input';
+
+  @override
+  String get loansRoundUp => 'Rounded up to the smallest unit of the currency';
+
+  @override
+  String get loansRoundHalfAway =>
+      'Rounded to the nearest smallest unit (halves away from zero)';
+
+  @override
+  String get loansRoundDownRemainderLast =>
+      'Rounded down; the remainder goes to the last installment';
+
+  @override
+  String get loansRoundNone => 'No rounding';
+
+  @override
+  String get loansRoundOther => 'Rounded as the server says';
+
+  @override
+  String get loansEstimateBadge => 'Estimate';
+
+  @override
+  String loansEstimateBecause(String assumption) {
+    return 'This is an estimate: $assumption';
+  }
+
+  @override
+  String get loansEstimateLenderBalance =>
+      'Montra\'s formula is applied to the balance in the lender\'s table, so the lender\'s own figures may differ.';
+
+  @override
+  String get loansEstimatePlanner =>
+      'it rests on the planner\'s assumptions listed with the plan.';
+
+  @override
+  String get loansEstimateOther => 'it rests on an assumption.';
+
+  @override
+  String get loansExplainShow => 'Show how it is calculated';
+
+  @override
+  String get loansExplainHide => 'Hide the calculation';
+
+  @override
+  String get loansExplainFormula => 'Formula';
+
+  @override
+  String get loansExplainInputs => 'Inputs';
+
+  @override
+  String loansExplainInputLine(String label, String symbol, String value) {
+    return '$label ($symbol) = $value';
+  }
+
+  @override
+  String get loansExplainExact => 'Exact value before rounding';
+
+  @override
+  String get loansExplainResult => 'Shown as';
+
+  @override
+  String get loansExplainRounding => 'Rounding';
+
+  @override
+  String get loansStrategyAvalanche => 'Avalanche';
+
+  @override
+  String get loansStrategySnowball => 'Snowball';
+
+  @override
+  String get loansStrategyCustom => 'Your order';
+
+  @override
+  String get loansStrategyMinimum => 'Minimums only';
+
+  @override
+  String get loansStrategyAvalancheHelp =>
+      'Extra money goes to the highest rate first.';
+
+  @override
+  String get loansStrategySnowballHelp =>
+      'Extra money goes to the smallest balance first.';
+
+  @override
+  String get loansStrategyCustomHelp =>
+      'Extra money goes in the order you set.';
+
+  @override
+  String get loansStrategyMinimumHelp =>
+      'Only the minimum payments, for comparison.';
+
+  @override
+  String get loansAssumeRatesFixed => 'Rates stay as they are today.';
+
+  @override
+  String get loansAssumeLoanMinimum => 'A loan\'s minimum is its current EMI.';
+
+  @override
+  String get loansAssumeCardMinimum =>
+      'Card minimums follow the rule you entered.';
+
+  @override
+  String get loansAssumeMoratoriums => 'Moratoriums are ignored.';
+
+  @override
+  String get loansAssumeMonthlyInterest =>
+      'Interest is charged monthly on the opening balance.';
+
+  @override
+  String get loansAssumeOther => 'Another assumption applies.';
+
+  @override
+  String get loansExcludedOtherCurrency =>
+      'Another currency (plan one currency at a time)';
+
+  @override
+  String get loansExcludedCardTerms => 'Card APR and minimum due not entered';
+
+  @override
+  String get loansExcludedByYou => 'Left out by you';
+
+  @override
+  String get loansExcludedNothingOwed => 'Nothing owed';
+
+  @override
+  String get loansExcludedOther => 'Not included';
+
+  @override
+  String get loansCsvColumns => 'columns not recognized';
+
+  @override
+  String get loansCsvNumber =>
+      'installment number not readable or out of order';
+
+  @override
+  String get loansCsvDate => 'date not readable';
+
+  @override
+  String get loansCsvAmount => 'amount not readable';
+
+  @override
+  String get loansCsvSum => 'installment is not interest + principal';
+
+  @override
+  String get loansCsvOther => 'line not readable';
+
+  @override
+  String get loansReasonSameAccount => 'paid into this loan\'s account';
+
+  @override
+  String get loansReasonSamePayee =>
+      'the payee or description names the lender';
+
+  @override
+  String get loansReasonOther => 'matches the EMI';
+
+  @override
+  String get loansErrEmiBelowInterest =>
+      'Keeping this EMI would never repay the loan: it does not cover the month\'s interest. Choose to change the EMI instead.';
+
+  @override
+  String get loansErrTenureLimit =>
+      'At this EMI the loan would run past 600 installments. Choose to change the EMI instead.';
+
+  @override
+  String get loansErrPrepaymentExceedsBalance =>
+      'This pays off everything that is left. Record a foreclosure instead.';
+
+  @override
+  String get loansErrEventAfterEnd => 'The loan is already repaid by then.';
+
+  @override
+  String loansErrEventAfterEndAt(String number) {
+    return 'The loan is already repaid by then (its last EMI is #$number).';
+  }
+
+  @override
+  String get loansErrBeforeFirst =>
+      'This is before the first EMI. Change the loan\'s amount or dates instead.';
+
+  @override
+  String get loansErrMoratoriumPastEnd =>
+      'Keeping the end date leaves no EMI after this moratorium. Choose to extend the loan instead.';
+
+  @override
+  String get loansErrEventsOverlap =>
+      'This overlaps another change on the loan.';
+
+  @override
+  String get loansErrBalanceTooLarge =>
+      'The balance would grow beyond what Montra can record.';
+
+  @override
+  String get loansErrLenderRow =>
+      'A row of the lender\'s table does not add up: installment = interest + principal, numbers in order and dates increasing.';
+
+  @override
+  String loansErrLenderRowAt(String number) {
+    return 'Row #$number of the lender\'s table does not add up: installment = interest + principal, numbers in order and dates increasing.';
+  }
+
+  @override
+  String get loansErrEventNotSupported =>
+      'This change cannot be recorded on this loan: a lender\'s schedule takes recorded prepayments and foreclosures only, and a no-cost EMI only a foreclosure.';
+
+  @override
+  String get loansErrClosed =>
+      'This loan is closed. Void its foreclosure or restore a payment to change it.';
+
+  @override
+  String get loansErrArchived =>
+      'This loan is archived. Restore it to change it; its history is kept.';
+
+  @override
+  String get loansErrAccountNotLiability =>
+      'Choose a loan or credit card account: a loan belongs to a liability account.';
+
+  @override
+  String get loansErrCurrencyMismatch =>
+      'A loan keeps the currency of its account. Choose an account in the same currency.';
+
+  @override
+  String loansErrCurrencyMismatchIs(String currency) {
+    return 'A loan keeps the currency of its account ($currency). Choose an account in the same currency.';
+  }
+
+  @override
+  String get loansErrLinkedInstallmentsRemoved =>
+      'This change removes EMIs that have linked payments. Unlink them first.';
+
+  @override
+  String get loansErrInstallmentNotPayable =>
+      'This EMI does not ask for a payment (a skipped month or not in the schedule).';
+
+  @override
+  String loansErrInstallmentNotPayableAt(String number) {
+    return 'EMI #$number does not ask for a payment (a skipped month or not in the schedule).';
+  }
+
+  @override
+  String get loansErrLinkExceedsTransaction =>
+      'More than what is left of this payment would be applied.';
+
+  @override
+  String get loansErrTransactionNotPosted =>
+      'Choose a posted payment (not voided or deleted).';
+
+  @override
+  String get loansErrTransactionCurrency =>
+      'Choose a payment in the loan\'s currency.';
+
+  @override
+  String get loansErrTransactionAdjustment =>
+      'A balance adjustment is not a payment.';
+
+  @override
+  String get loansErrEventNotPlanned =>
+      'Only a planned one-off prepayment whose date has come can be confirmed.';
+
+  @override
+  String get loansErrEventAlreadyVoided => 'This change was already voided.';
+
+  @override
+  String get loansErrInstallmentCovered => 'This EMI is already paid in full.';
+
+  @override
+  String loansErrInstallmentCoveredAt(String number) {
+    return 'EMI #$number is already paid in full.';
+  }
+
+  @override
+  String get loansErrLinkExists =>
+      'This payment is already linked to this EMI.';
+
+  @override
+  String loansErrLimit(String limit) {
+    return 'You can track up to $limit active loans. Archive one you no longer need.';
+  }
+
+  @override
+  String get loansErrMaskedOnly =>
+      'Keep only the last 4 letters or digits of the loan reference, never the full number.';
+
+  @override
+  String get loansErrContainsSecret =>
+      'Remove card, account or loan numbers from the text. Montra does not store them.';
+
+  @override
+  String get loansLenderLabel => 'Lender';
+
+  @override
+  String get loansLenderHelp =>
+      'The name you know it by, for example \"HDFC home loan\".';
+
+  @override
+  String get loansRefLabel => 'Reference (last 4)';
+
+  @override
+  String get loansRefHelp =>
+      'Only the last 4 letters or digits of the loan number. Never the full number.';
+
+  @override
+  String loansRefShown(String ref) {
+    return 'Ref …$ref';
+  }
+
+  @override
+  String get loansAccountLabel => 'Liability account';
+
+  @override
+  String get loansAccountPlaceholder => 'Choose a loan or card account';
+
+  @override
+  String get loansAccountHelp =>
+      'The loan belongs to this account and takes its currency. Its balance never changes because of the loan.';
+
+  @override
+  String get loansAccountRequired => 'Choose the account this loan belongs to.';
+
+  @override
+  String get loansAccountPickerTitle => 'Loan or card account';
+
+  @override
+  String get loansAccountPickerEmpty =>
+      'No loan or credit card accounts yet. Create one for this loan.';
+
+  @override
+  String get loansCreateAccount => 'Create a loan account';
+
+  @override
+  String get loansCreateAccountTitle => 'New loan account';
+
+  @override
+  String get loansCreateAccountBody =>
+      'A loan account holds what you owe. Enter what is owed today; it is saved as a negative balance because it is money owed.';
+
+  @override
+  String get loansCreateAccountName => 'Account name';
+
+  @override
+  String get loansCreateAccountOwed => 'Owed today';
+
+  @override
+  String get loansCreateAccountOwedHelp =>
+      'As the lender\'s statement shows it.';
+
+  @override
+  String get loansCreateAccountSave => 'Create account';
+
+  @override
+  String get loansPreviewCurrencyLabel => 'Currency for the preview';
+
+  @override
+  String get loansPreviewCurrencyHelp =>
+      'Until you choose an account. The loan takes its account\'s currency.';
+
+  @override
+  String get loansPrincipalLabel => 'Amount borrowed';
+
+  @override
+  String get loansPriceLabel => 'Item price';
+
+  @override
+  String get loansRateLabel => 'Annual interest rate';
+
+  @override
+  String get loansRateHelp =>
+      'As on the sanction letter, for example 8.5. 0 is allowed.';
+
+  @override
+  String get loansRateInvalid =>
+      'Enter a rate from 0 to 100, with up to 4 decimals.';
+
+  @override
+  String get loansStartLabel => 'Disbursement date';
+
+  @override
+  String get loansStartHelp => 'When the lender paid out the loan.';
+
+  @override
+  String get loansEmiDayLabel => 'EMI day of the month';
+
+  @override
+  String get loansEmiDayHelp =>
+      '1 to 31. In shorter months, the month\'s last day.';
+
+  @override
+  String get loansEmiDayInvalid => 'Enter a day from 1 to 31.';
+
+  @override
+  String get loansFirstDueLabel => 'First EMI date';
+
+  @override
+  String get loansFirstDueDefault => 'The EMI day of the next month';
+
+  @override
+  String get loansTermByLabel => 'Work out the schedule from';
+
+  @override
+  String get loansTermByTenure => 'Tenure';
+
+  @override
+  String get loansTermByEmi => 'EMI';
+
+  @override
+  String get loansTenureFieldLabel => 'Tenure (number of EMIs)';
+
+  @override
+  String get loansTenureHelp => 'For example 240 for 20 years.';
+
+  @override
+  String get loansTenureInvalid => 'Enter 1 to 600 EMIs.';
+
+  @override
+  String get loansTenureLabel => 'Tenure';
+
+  @override
+  String get loansEmiFieldLabel => 'Your EMI';
+
+  @override
+  String get loansEmiFieldHelp =>
+      'As your lender charges it. The tenure follows from it.';
+
+  @override
+  String get loansFeeLabel => 'Processing fee';
+
+  @override
+  String get loansFeeHelp => 'Paid once; not part of the schedule.';
+
+  @override
+  String get loansGstLabel => 'GST on the interest';
+
+  @override
+  String get loansGstHelp =>
+      'From your card statement: the rate depends on the lender.';
+
+  @override
+  String get loansPaidThroughLabel => 'EMIs already paid';
+
+  @override
+  String loansPaidThroughHelp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count EMIs are already due. How many of them did you pay before tracking here?',
+      one: '1 EMI is already due. How many of them did you pay before tracking here?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansPaidThroughHelpPlain =>
+      'EMIs up to this number are shown as paid before tracking.';
+
+  @override
+  String get loansPaidThroughInvalid => 'Enter a number from 0 to 600.';
+
+  @override
+  String loansPaidThroughAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I paid all $count',
+      one: 'I paid it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansNotesLabel => 'Notes';
+
+  @override
+  String get loansNotesHelp =>
+      'Private. Do not write card, account or loan numbers.';
+
+  @override
+  String get loansNeverChangesBalance =>
+      'Montra never moves money or changes your account balance because of a loan: the loan is a plan beside your records.';
+
+  @override
+  String get loansSave => 'Save loan';
+
+  @override
+  String get loansCreated => 'Loan added.';
+
+  @override
+  String get loansSaved => 'Loan saved.';
+
+  @override
+  String get loansEditArchivedTitle => 'This loan is archived';
+
+  @override
+  String get loansPreviewTitle => 'Schedule preview';
+
+  @override
+  String get loansPreviewNote =>
+      'Updates as you type. Nothing is saved until you tap Save loan.';
+
+  @override
+  String get loansPreviewEditNote =>
+      'The schedule these terms give, before your recorded changes are applied. Nothing is saved until you tap Save.';
+
+  @override
+  String get loansPreviewLoading => 'Working out the schedule';
+
+  @override
+  String get loansPreviewEmpty =>
+      'Fill in the amount, rate, disbursement date, EMI day and tenure (or EMI) to see the schedule.';
+
+  @override
+  String get loansFirstEmiLabel => 'First EMI';
+
+  @override
+  String loansMonthsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansPastDueNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count EMIs are already due. Tell Montra how many you paid (\"EMIs already paid\"), or match them to payments after saving.',
+      one: '1 EMI is already due. Tell Montra if you paid it (\"EMIs already paid\"), or match it to a payment after saving.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansShowRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show all $count rows',
+      one: 'Show the 1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansHideRows => 'Hide the rows';
+
+  @override
+  String loansShowAllRows(int count) {
+    return 'Show all $count rows';
+  }
+
+  @override
+  String get loansNoCostTitle => 'No-cost EMI: what it really costs';
+
+  @override
+  String get loansNoCostPrice => 'Item price (sum of EMIs)';
+
+  @override
+  String loansRowTitle(int number, String date) {
+    return 'EMI #$number · $date';
+  }
+
+  @override
+  String loansRowDue(String amount) {
+    return 'Due $amount';
+  }
+
+  @override
+  String loansRowPrincipal(String amount) {
+    return 'principal $amount';
+  }
+
+  @override
+  String loansRowClosing(String amount) {
+    return 'balance after $amount';
+  }
+
+  @override
+  String loansRowPrepaid(String amount) {
+    return 'prepaid $amount';
+  }
+
+  @override
+  String loansRowCapitalized(String amount) {
+    return 'interest added $amount';
+  }
+
+  @override
+  String loansRowCharge(String amount) {
+    return 'charge $amount';
+  }
+
+  @override
+  String get loansRowInterest => 'Interest';
+
+  @override
+  String loansRowInterestShort(String amount) {
+    return 'interest $amount';
+  }
+
+  @override
+  String get loansMoreActions => 'More actions';
+
+  @override
+  String get loansEditTerms => 'Change terms';
+
+  @override
+  String get loansLenderPaste => 'Use the lender\'s schedule';
+
+  @override
+  String get loansUseFormula => 'Use Montra\'s formula';
+
+  @override
+  String get loansUseFormulaTitle => 'Go back to Montra\'s formula?';
+
+  @override
+  String get loansUseFormulaBody =>
+      'The schedule is recalculated from the loan\'s terms and changes. The lender\'s tables are kept.';
+
+  @override
+  String get loansFormulaUsed => 'Now using Montra\'s formula.';
+
+  @override
+  String get loansArchive => 'Archive';
+
+  @override
+  String get loansArchiveTitle => 'Archive this loan?';
+
+  @override
+  String get loansArchiveBody =>
+      'It is kept as a record but leaves your lists, the planner and reminders. You can restore it.';
+
+  @override
+  String get loansArchived => 'Loan archived.';
+
+  @override
+  String get loansUnarchive => 'Restore';
+
+  @override
+  String get loansUnarchived => 'Loan restored.';
+
+  @override
+  String get loansArchivedNotice =>
+      'This loan is archived: kept as a record, out of your lists, the planner and reminders.';
+
+  @override
+  String get loansSummaryTitle => 'Summary';
+
+  @override
+  String get loansEmiInEffect => 'EMI now';
+
+  @override
+  String get loansRateInEffect => 'Rate now';
+
+  @override
+  String get loansNextDueLabel => 'Next EMI';
+
+  @override
+  String loansNextDueValue(int number, String date, String amount) {
+    return '#$number on $date, $amount';
+  }
+
+  @override
+  String get loansInstallmentsLabel => 'EMIs paid';
+
+  @override
+  String loansInstallmentsValue(int paid, int total) {
+    return '$paid of $total';
+  }
+
+  @override
+  String get loansDebtFreeLabel => 'Debt-free by schedule';
+
+  @override
+  String get loansPrepaidLabel => 'Prepaid (planned included)';
+
+  @override
+  String get loansCapitalizedLabel => 'Moratorium interest added';
+
+  @override
+  String get loansChargesLabel => 'Foreclosure charges';
+
+  @override
+  String get loansSeeSchedule => 'See the schedule';
+
+  @override
+  String get loansNotAdvice =>
+      'These figures say what the numbers are. They are not advice about what to pay or borrow.';
+
+  @override
+  String get loansAccountCheckTitle => 'Schedule and account';
+
+  @override
+  String get loansScheduleSays => 'Schedule says owed';
+
+  @override
+  String loansAccountSays(String name) {
+    return '$name says owed';
+  }
+
+  @override
+  String loansSharedAccount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count open loans are on this account; their schedules are added.',
+      one: '1 open loan is on this account.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansAccountMatches => 'They match.';
+
+  @override
+  String get loansAccountDiffersBody =>
+      'Your account balance is the record of truth. If the schedule is right, you can adjust the account with a recorded adjustment; Montra never adjusts it by itself.';
+
+  @override
+  String get loansAdjustAccount => 'Adjust the account balance';
+
+  @override
+  String get loansCardPurchaseTitle => 'From card purchase';
+
+  @override
+  String get loansCardPurchaseCard => 'Card';
+
+  @override
+  String get loansCardPurchaseDate => 'Purchase date';
+
+  @override
+  String get loansCardPurchaseAmount => 'Purchase amount';
+
+  @override
+  String get loansCardPurchaseKind => 'EMI type';
+
+  @override
+  String get loansCardAccountNotCompared =>
+      'This loan is a card EMI. The card\'s balance holds other spending too, so it is not compared with this schedule.';
+
+  @override
+  String loansPlannerInLoans(String amount) {
+    return 'Card EMIs on this card ($amount) are planned as loans and left out of this balance.';
+  }
+
+  @override
+  String get loansScheduleTitle => 'Schedule';
+
+  @override
+  String get loansWhatIfTitle => 'What if';
+
+  @override
+  String get loansWhatIfSub =>
+      'Try an extra payment or a rate change. Nothing is saved.';
+
+  @override
+  String get loansRecordChange => 'Record a change';
+
+  @override
+  String get loansRecordChangeSub =>
+      'Prepayment, rate change, moratorium or foreclosure';
+
+  @override
+  String get loansMatchTitle => 'Match EMI payments';
+
+  @override
+  String loansMatchPast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Match $count past EMIs',
+      one: 'Match 1 past EMI',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansYearsTitle => 'By financial year';
+
+  @override
+  String get loansPlannerTitle => 'Debt-free planner';
+
+  @override
+  String get loansScheduleLoading => 'Loading the schedule';
+
+  @override
+  String get loansScheduleEmpty => 'This schedule has no rows.';
+
+  @override
+  String get loansScheduledPrincipal => 'Principal repaid by the schedule';
+
+  @override
+  String get loansLenderRowsDiffering => 'Rows that differ from the formula';
+
+  @override
+  String get loansLenderPrincipalDifference =>
+      'Lender\'s principal minus this loan\'s';
+
+  @override
+  String get loansLinkNeverChangesBalance =>
+      'Linking a payment to an EMI is a record only: no account balance changes.';
+
+  @override
+  String get loansPaidAmount => 'Paid';
+
+  @override
+  String get loansPaidBeforeTracking => 'Paid before tracking in Montra';
+
+  @override
+  String get loansFormulaMissing =>
+      'Montra\'s formula has no row with this number.';
+
+  @override
+  String loansFormulaRow(String installment, String diff, String interestDiff) {
+    return 'Montra\'s formula: $installment (lender minus formula: $diff; interest $interestDiff)';
+  }
+
+  @override
+  String get loansLinkedPayment => 'Payment';
+
+  @override
+  String get loansLinkNotCounting => 'not counted (voided)';
+
+  @override
+  String get loansUnlink => 'Unlink';
+
+  @override
+  String get loansUnlinkTitle => 'Unlink this payment?';
+
+  @override
+  String loansUnlinkBody(int number) {
+    return 'EMI #$number will no longer count this payment. The link stays in the history; no balance changes.';
+  }
+
+  @override
+  String get loansUnlinked => 'Payment unlinked.';
+
+  @override
+  String loansLinkPayment(int number) {
+    return 'Link a payment to EMI #$number';
+  }
+
+  @override
+  String loansLinkPickTitle(int number) {
+    return 'Payment for EMI #$number';
+  }
+
+  @override
+  String loansLinkConfirmTitle(int number) {
+    return 'This is EMI #$number';
+  }
+
+  @override
+  String get loansLinkConfirmBody =>
+      'The payment is linked as a record. Leave the amount empty to count as much as it covers.';
+
+  @override
+  String get loansLinkAmount => 'Amount for this EMI';
+
+  @override
+  String get loansLinkAmountHelp =>
+      'For a part payment, or when one payment covers several EMIs.';
+
+  @override
+  String get loansLinkConfirm => 'Link';
+
+  @override
+  String loansLinked(int number) {
+    return 'Linked to EMI #$number.';
+  }
+
+  @override
+  String get loansMatchLoading => 'Looking for EMI payments';
+
+  @override
+  String get loansMatchRule =>
+      'Why am I seeing these: payments into this loan\'s account, or naming the lender as payee or in the description, within ±1 % of the EMI and ±5 days of its due date, closest first.';
+
+  @override
+  String get loansMatchEmptyTitle => 'No matching payments';
+
+  @override
+  String get loansMatchEmptyBody =>
+      'No payment looks like an unpaid EMI. You can still link one from the schedule.';
+
+  @override
+  String get loansMatchDue => 'EMI';
+
+  @override
+  String get loansMatchRemaining => 'Still due';
+
+  @override
+  String loansMatchWhy(String reasons, String days, String off) {
+    return 'Why: $reasons; $days; $off off the EMI';
+  }
+
+  @override
+  String get loansMatchOnDay => 'on the due date';
+
+  @override
+  String loansMatchDaysBefore(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days before the due date',
+      one: '1 day before the due date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansMatchDaysAfter(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days after the due date',
+      one: '1 day after the due date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansThisIsEmi(int number) {
+    return 'This is EMI #$number';
+  }
+
+  @override
+  String loansRecordTitle(String kind) {
+    return 'Record: $kind';
+  }
+
+  @override
+  String get loansPrepaymentIntro =>
+      'A part-prepayment lowers the principal on its date. See the old and new schedules before you record it.';
+
+  @override
+  String get loansRateChangeIntro =>
+      'A floating-rate change applies from an EMI. Keeping the EMI changes the tenure (the usual way in India).';
+
+  @override
+  String get loansMoratoriumIntro =>
+      'EMIs are skipped for the months you choose. Interest is added to the loan unless you pay it each month.';
+
+  @override
+  String get loansForeclosureIntro =>
+      'Foreclosure repays everything left on a date, with the lender\'s foreclosure charge, and closes the loan.';
+
+  @override
+  String get loansPlannedLabel => 'Not paid yet: record as planned';
+
+  @override
+  String get loansPlannedHelp => 'Confirm it later when you make the payment.';
+
+  @override
+  String get loansPreviewChange => 'Preview the change';
+
+  @override
+  String get loansPreviewFirst =>
+      'Preview the change to see the old and new schedules before you record it.';
+
+  @override
+  String get loansRecordNote =>
+      'Recording it recalculates the schedule and adds it to the timeline.';
+
+  @override
+  String get loansForeclosureCloses =>
+      'Recording a foreclosure closes the loan. You can void it later to reopen the loan.';
+
+  @override
+  String get loansRecordConfirm => 'Record this change';
+
+  @override
+  String get loansEventRecorded => 'Change recorded.';
+
+  @override
+  String get loansEventFromLabel => 'From EMI number';
+
+  @override
+  String get loansEventFromHelp =>
+      'The first EMI the change affects (see the schedule).';
+
+  @override
+  String get loansInstallmentInvalid => 'Enter an EMI number.';
+
+  @override
+  String get loansEventOnHelp =>
+      'On or after the first EMI. It follows the last EMI due on or before it.';
+
+  @override
+  String get loansPrepaymentOnLabel => 'Prepayment date';
+
+  @override
+  String get loansMonthlyFromLabel => 'Every month from';
+
+  @override
+  String get loansForeclosureOnLabel => 'Foreclosure date';
+
+  @override
+  String get loansPrepaymentAmountLabel => 'Prepayment amount';
+
+  @override
+  String get loansExtraMonthlyLabel => 'Extra each month';
+
+  @override
+  String get loansExtraMonthlyHelp =>
+      'Paid every month on top of the minimums.';
+
+  @override
+  String get loansMonthlyReducesTenure =>
+      'A monthly extra keeps the EMI and shortens the loan.';
+
+  @override
+  String get loansNewRateLabel => 'New annual rate';
+
+  @override
+  String get loansForeclosureChargeLabel => 'Foreclosure charge';
+
+  @override
+  String get loansForeclosureChargeHelp =>
+      'As the lender charges it; 0 when there is none.';
+
+  @override
+  String get loansEventPaymentLabel => 'The payment';
+
+  @override
+  String get loansEventPaymentNone => 'Not linked';
+
+  @override
+  String get loansEventPaymentHelp =>
+      'Link the payment from your transactions (a record only; no balance changes).';
+
+  @override
+  String get loansNoteLabel => 'Note';
+
+  @override
+  String get loansWhatIfNever =>
+      'A what-if is never saved. Only Apply records it.';
+
+  @override
+  String get loansScenarioLabel => 'Try';
+
+  @override
+  String get loansScenarioOnce => 'Pay extra once';
+
+  @override
+  String get loansScenarioMonthly => 'Pay more every month';
+
+  @override
+  String get loansScenarioRate => 'Rate change';
+
+  @override
+  String get loansScenarioMoratorium => 'Moratorium';
+
+  @override
+  String get loansWhatIfRun => 'See the effect';
+
+  @override
+  String get loansCompareBefore => 'Now';
+
+  @override
+  String get loansCompareAfter => 'With the change';
+
+  @override
+  String get loansCompareInstallments => 'Installments';
+
+  @override
+  String get loansCompareRemainingInterest => 'Interest still to pay';
+
+  @override
+  String loansCompareFrom(int number) {
+    return 'The change applies from EMI #$number.';
+  }
+
+  @override
+  String get loansApply => 'Apply';
+
+  @override
+  String get loansApplyTitle => 'Apply this what-if?';
+
+  @override
+  String get loansApplyPlannedBody =>
+      'The prepayment is recorded as planned: it shows in the schedule as your plan. Confirm it when you make the payment.';
+
+  @override
+  String get loansApplyBody =>
+      'The change is recorded on the loan and the schedule is recalculated.';
+
+  @override
+  String get loansAppliedPlanned => 'Recorded as a planned prepayment.';
+
+  @override
+  String get loansYearsLoading => 'Loading the financial years';
+
+  @override
+  String get loansYearsEmpty => 'No financial years yet.';
+
+  @override
+  String get loansYearsIntro =>
+      'Interest and principal per financial year (April to March): what the schedule asks and what was paid (linked payments, interest first; EMIs paid before tracking; recorded prepayments).';
+
+  @override
+  String loansYearTitle(String fy) {
+    return 'FY $fy';
+  }
+
+  @override
+  String get loansYearRange => 'Period';
+
+  @override
+  String get loansYearInterestPaid => 'Interest paid';
+
+  @override
+  String get loansYearPrincipalPaid => 'Principal paid';
+
+  @override
+  String get loansYearInterestScheduled => 'Interest by schedule';
+
+  @override
+  String get loansYearPrincipalScheduled => 'Principal by schedule';
+
+  @override
+  String get loansYearsNotTaxAdvice =>
+      'These are the loan\'s figures, not tax advice: what you can claim depends on the tax rules that apply to you.';
+
+  @override
+  String get loansLenderTitle => 'Lender\'s schedule';
+
+  @override
+  String get loansLenderIntro =>
+      'If your bank rounds differently or uses daily balances, paste its EMI table. Montra then uses the lender\'s figures and shows its own formula next to each row.';
+
+  @override
+  String get loansLenderInUse =>
+      'This loan uses the lender\'s schedule. Pasting a new table replaces it (earlier tables are kept).';
+
+  @override
+  String get loansLenderPasteLabel => 'Lender\'s table';
+
+  @override
+  String get loansLenderPasteHelp =>
+      'Comma, semicolon or tab separated: number, date, EMI, interest, principal (a header row helps; a balance column is ignored).';
+
+  @override
+  String get loansLenderRead => 'Read the table';
+
+  @override
+  String get loansLenderReading => 'Reading the table';
+
+  @override
+  String loansLenderProblems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines could not be read',
+      one: '1 line could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansLenderProblemLine(int line, String problem) {
+    return 'Line $line: $problem';
+  }
+
+  @override
+  String loansLenderRowsRead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows read',
+      one: '1 row read',
+      zero: 'No rows read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansLenderNothingRead =>
+      'Nothing could be read. Check the columns and try again.';
+
+  @override
+  String get loansLenderSaveNote =>
+      'Saving makes these rows the loan\'s schedule. Nothing is saved before that.';
+
+  @override
+  String get loansLenderSave => 'Use these rows';
+
+  @override
+  String get loansLenderSaved => 'The lender\'s schedule is in use.';
+
+  @override
+  String get loansPlannerLoading => 'Loading your debts';
+
+  @override
+  String get loansPlannerEmptyTitle => 'No debts to plan';
+
+  @override
+  String get loansPlannerEmptyBody =>
+      'Open loans and credit cards with money owed appear here.';
+
+  @override
+  String get loansPlannerIntro =>
+      'Every month: interest on each balance, the minimum on everything, and the rest of your budget to the first debt in the order, rolling over once it is cleared. An estimate, not advice.';
+
+  @override
+  String get loansPlannerCurrency => 'Plan in';
+
+  @override
+  String get loansPlannerCurrencyHelp =>
+      'One currency at a time: debts in other currencies are left out, never converted.';
+
+  @override
+  String get loansPlannerDebts => 'Debts';
+
+  @override
+  String get loansDebtLoan => 'Loan';
+
+  @override
+  String get loansDebtCard => 'Credit card';
+
+  @override
+  String loansDebtMinimum(String amount) {
+    return 'minimum $amount';
+  }
+
+  @override
+  String get loansCardTermsNeeded =>
+      'Enter this card\'s APR and minimum due to include it.';
+
+  @override
+  String get loansCardApr => 'APR (annual)';
+
+  @override
+  String get loansCardMinPercent => 'Minimum due (% of balance)';
+
+  @override
+  String get loansCardMinFloor => 'At least each month';
+
+  @override
+  String get loansPlannerStrategy => 'Strategy';
+
+  @override
+  String get loansCustomOrderHelp =>
+      'Extra money goes to the first debt, then the next. Move debts up or down.';
+
+  @override
+  String loansMoveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String loansMoveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String get loansPlannerRun => 'Update the plan';
+
+  @override
+  String get loansPlannerRunning => 'Working out the plan';
+
+  @override
+  String get loansPlannerSave => 'Save settings';
+
+  @override
+  String get loansPlannerSaved => 'Planner settings saved.';
+
+  @override
+  String get loansPlannerStale =>
+      'You changed the settings. Update the plan to see their effect.';
+
+  @override
+  String get loansPlannerAssumptions => 'This plan assumes:';
+
+  @override
+  String get loansNeverFinishesTitle => 'This plan never finishes';
+
+  @override
+  String loansNeverFinishesBody(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'The debts are not repaid within $months months at this budget.',
+      one: 'The debts are not repaid within 1 month at this budget.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansNeverFinishesDiverging =>
+      'A balance keeps growing: its payments never cover its interest. More money each month, or different card terms, would change that.';
+
+  @override
+  String get loansNeverFinishesShort => 'Never, at this budget';
+
+  @override
+  String loansPlanTitle(String strategy) {
+    return 'Plan: $strategy';
+  }
+
+  @override
+  String get loansPlanMonths => 'Months to debt-free';
+
+  @override
+  String get loansCompareStrategies => 'Strategies side by side';
+
+  @override
+  String loansCompareDebtFree(String month) {
+    return 'Debt-free in $month';
+  }
+
+  @override
+  String loansCompareInterest(String amount) {
+    return 'Total interest $amount';
+  }
+
+  @override
+  String loansCompareSaved(String amount) {
+    return '$amount less interest than minimums only';
+  }
+
+  @override
+  String get loansPlanDebts => 'Each debt';
+
+  @override
+  String loansDebtStart(String amount) {
+    return 'Owed now $amount';
+  }
+
+  @override
+  String loansDebtInterest(String amount) {
+    return 'Interest $amount';
+  }
+
+  @override
+  String loansDebtPaidOff(String month) {
+    return 'Paid off in $month';
+  }
+
+  @override
+  String get loansExcludedTitle => 'Not in this plan';
+
+  @override
+  String get loansChartTitle => 'Balance of each debt';
+
+  @override
+  String loansChartSummary(int debts, int months, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      debts,
+      locale: localeName,
+      other: '$debts debts',
+      one: '1 debt',
+    );
+    return '$_temp0, month by month for $months months. All reach zero in $date.';
+  }
+
+  @override
+  String loansChartSummaryNever(int debts, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      debts,
+      locale: localeName,
+      other: '$debts debts',
+      one: '1 debt',
+    );
+    return '$_temp0, month by month for $months months. Not all reach zero at this budget.';
+  }
+
+  @override
+  String loansChartMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more debts are in the table',
+      one: '1 more debt is in the table',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansTableDebtBalance(String name, String amount) {
+    return '$name: $amount';
+  }
+
+  @override
+  String loansShowMoreMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show more ($count months left)',
+      one: 'Show 1 more month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansMonthTableTitle => 'Month by month';
+
+  @override
+  String loansMonthRow(
+    String opening,
+    String interest,
+    String payment,
+    String closing,
+  ) {
+    return 'Owed $opening · interest $interest · paid $payment · left $closing';
+  }
+
+  @override
+  String get loansWidgetEmpty =>
+      'Add a loan to see what you owe, your next EMI and when you will be debt-free.';
+
+  @override
+  String loansWidgetActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open loans',
+      one: '1 open loan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansWidgetOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count EMIs overdue',
+      one: '1 EMI overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansWidgetDueSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count EMIs due soon',
+      one: '1 EMI due soon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loansWidgetNext(String lender, int number) {
+    return 'Next: $lender EMI #$number';
+  }
+
+  @override
+  String get loansWidgetOpen => 'Open Loans';
+
+  @override
+  String get auditLinkedToClaim =>
+      'Linked to a reimbursement claim (now a reimbursement)';
+
+  @override
+  String get auditUnlinkedFromClaim =>
+      'Removed from a reimbursement claim (now an income)';
+
+  @override
+  String get calendarKindDepositMaturity => 'Deposit matures';
+
+  @override
+  String get homePlanInvestments => 'Investments';
+
+  @override
+  String get notifCategoryInvestments => 'Investments';
+
+  @override
+  String get searchSectionHoldings => 'Investments';
+
+  @override
+  String get widgetNetWorth => 'Net worth';
+
+  @override
+  String get widgetNetWorthHelp =>
+      'Today’s net worth per currency: accounts, investments not already in an account, and recorded loans and claims.';
+
+  @override
+  String get invTitle => 'Investments';
+
+  @override
+  String get invAdd => 'Add investment';
+
+  @override
+  String get invAllocationByCurrency => 'Allocation by currency';
+
+  @override
+  String get invAllocationByType => 'Allocation by type';
+
+  @override
+  String get invAmount => 'Amount';
+
+  @override
+  String get invArchive => 'Archive';
+
+  @override
+  String get invAsPerBank => 'As per bank';
+
+  @override
+  String get invAsPerTerms => 'As per these terms';
+
+  @override
+  String get invByUnits =>
+      'Units × NAV or price (gold: grams × price per gram)';
+
+  @override
+  String get invCashPart => 'its balance is the cash part';
+
+  @override
+  String get invCountedInAccount => 'counted in its account';
+
+  @override
+  String get invCurrenciesSeparate =>
+      'Amounts in different currencies are never added together.';
+
+  @override
+  String get invCurrency => 'Currency';
+
+  @override
+  String get invDate => 'Date (YYYY-MM-DD)';
+
+  @override
+  String get invEmptyTitle => 'No investments yet';
+
+  @override
+  String get invEmptyBody =>
+      'Add a fixed deposit, a fund, shares, gold or anything else you own.';
+
+  @override
+  String get invErrAccountNotEligible =>
+      'Link an asset account in the same currency that isn’t closed.';
+
+  @override
+  String get invErrAlreadyVoided => 'This was already voided.';
+
+  @override
+  String get invErrArchived => 'Restore this investment before changing it.';
+
+  @override
+  String get invErrEnded => 'This investment has ended.';
+
+  @override
+  String get invErrMaskedOnly =>
+      'Keep only a label. Montra never stores account or folio numbers; keep at most the last 4 characters.';
+
+  @override
+  String get invErrNoMaturityDate => 'This investment has no maturity date.';
+
+  @override
+  String get invErrNotArchived => 'This investment isn’t archived.';
+
+  @override
+  String get invErrRenewalNotSupported =>
+      'Only a fixed or recurring deposit can be renewed.';
+
+  @override
+  String get invErrSipRecorded => 'This installment is already recorded.';
+
+  @override
+  String get invErrTermsInvalid => 'These deposit terms are out of range.';
+
+  @override
+  String get invErrTransactionLinked =>
+      'That transaction already backs another flow.';
+
+  @override
+  String get invErrTransactionMismatch =>
+      'That transaction doesn’t match: same amount and currency, money out for invest, SIP or fee and money in for redeem or payout.';
+
+  @override
+  String get invExactValue => 'Exact value';
+
+  @override
+  String get invFlowFee => 'Fee';
+
+  @override
+  String get invFlowInvest => 'Invest';
+
+  @override
+  String get invFlowKind => 'Kind';
+
+  @override
+  String get invFlowPayout => 'Dividend, interest or payout';
+
+  @override
+  String get invFlowRedeem => 'Redeem or sell';
+
+  @override
+  String get invFlowSip => 'SIP installment';
+
+  @override
+  String get invFlowsTitle => 'Cash flows';
+
+  @override
+  String get invGain => 'Gain';
+
+  @override
+  String get invGoldDigital => 'Digital gold';
+
+  @override
+  String get invGoldForm => 'Form of gold';
+
+  @override
+  String get invGoldPhysical => 'Physical gold';
+
+  @override
+  String get invGoldSgb => 'Sovereign gold bonds';
+
+  @override
+  String get invHoldingTitle => 'Investment';
+
+  @override
+  String get invHoldingsTitle => 'Your investments';
+
+  @override
+  String get invInstallment => 'Monthly installment';
+
+  @override
+  String get invInstitution => 'Bank, fund house or broker (optional)';
+
+  @override
+  String get invInterest => 'Interest';
+
+  @override
+  String get invInvested => 'Invested';
+
+  @override
+  String get invLabel => 'Label';
+
+  @override
+  String get invLabelHelp =>
+      'A name only. Never enter an account or folio number.';
+
+  @override
+  String get invLabelRequired => 'Enter a label.';
+
+  @override
+  String get invLinked => 'Linked to a transaction';
+
+  @override
+  String get invLinkedAccount => 'Linked account';
+
+  @override
+  String get invMaturities => 'Maturities';
+
+  @override
+  String get invMaturity => 'Maturity';
+
+  @override
+  String get invMonths => 'Tenure in months';
+
+  @override
+  String get invNetInvested => 'Net invested';
+
+  @override
+  String get invNetWorthEmpty =>
+      'Add an account or an investment to see your net worth.';
+
+  @override
+  String get invNetWorthTitle => 'Net worth';
+
+  @override
+  String get invNewTitle => 'Add an investment';
+
+  @override
+  String get invNoDoubleCountingTitle => 'Nothing is counted twice';
+
+  @override
+  String get invNoDoubleCountingRule =>
+      'Each account counts its balance once. An investment linked to an investment account adds its value as the invested part, while the account’s balance is the cash part. An investment marked as already in its account adds nothing more. Lend & Borrow and claims are recorded, not guaranteed.';
+
+  @override
+  String get invNoFlows => 'No flows yet.';
+
+  @override
+  String get invNoValues => 'No values entered yet.';
+
+  @override
+  String get invNotAdvice =>
+      'Montra shows what the numbers are. It does not advise what to buy or sell.';
+
+  @override
+  String get invNwAssets => 'Accounts: assets';
+
+  @override
+  String get invNwClaims => 'Claims to be paid back (recorded)';
+
+  @override
+  String get invNwHoldings => 'Investments (not in an account)';
+
+  @override
+  String get invNwIOwe => 'You owe (recorded)';
+
+  @override
+  String get invNwLiabilities => 'Accounts: owed on cards and loans';
+
+  @override
+  String get invNwOwedToMe => 'Owed to you (recorded)';
+
+  @override
+  String get invNwTotal => 'Total';
+
+  @override
+  String get invOpenNetWorth => 'Net worth';
+
+  @override
+  String get invOpening => 'Amount invested at the start (optional)';
+
+  @override
+  String get invPreviewMaturity => 'Preview maturity';
+
+  @override
+  String get invPrice => 'NAV, price or price per gram';
+
+  @override
+  String get invPrincipal => 'Principal';
+
+  @override
+  String get invRatePercent => 'Annual rate (%)';
+
+  @override
+  String get invRecordFlow => 'Record a flow';
+
+  @override
+  String get invRecordPayout => 'Record maturity payout';
+
+  @override
+  String get invRecordedNote =>
+      'Lend & Borrow and reimbursement claims are recorded, not guaranteed.';
+
+  @override
+  String get invRef => 'Last 4 characters of the number (optional)';
+
+  @override
+  String get invRefHelp => 'Montra keeps at most the last 4 letters or digits.';
+
+  @override
+  String get invReminderHelp =>
+      'Off by default. The reminder never mentions amounts or names.';
+
+  @override
+  String get invReminderSetting => 'Remind me every month to update my values';
+
+  @override
+  String get invRenewals => 'Renewals';
+
+  @override
+  String get invRestore => 'Restore';
+
+  @override
+  String get invRounding => 'Rounding';
+
+  @override
+  String get invSave => 'Save';
+
+  @override
+  String get invSchedule => 'Maturity schedule';
+
+  @override
+  String get invShowCalculation => 'Show the calculation';
+
+  @override
+  String get invSipAccept => 'Record';
+
+  @override
+  String get invSipAmount => 'SIP amount (optional)';
+
+  @override
+  String get invSipHelp =>
+      'A monthly schedule: Montra suggests matching transactions.';
+
+  @override
+  String get invSipRecorded => 'Recorded';
+
+  @override
+  String get invSipTitle => 'Installments and matching transactions';
+
+  @override
+  String get invStale => 'Stale';
+
+  @override
+  String get invStaleTitle => 'Values to update';
+
+  @override
+  String get invStartedOn => 'Started on (YYYY-MM-DD)';
+
+  @override
+  String get invStatus => 'Status';
+
+  @override
+  String get invStatusActive => 'Active';
+
+  @override
+  String get invStatusClosed => 'Closed';
+
+  @override
+  String get invStatusMatured => 'Matured';
+
+  @override
+  String get invStatusRenewed => 'Renewed';
+
+  @override
+  String get invToday => 'Today';
+
+  @override
+  String get invType => 'Type';
+
+  @override
+  String get invTypeEpf => 'EPF';
+
+  @override
+  String get invTypeFd => 'Fixed deposit';
+
+  @override
+  String get invTypeGold => 'Gold';
+
+  @override
+  String get invTypeMutualFund => 'Mutual fund';
+
+  @override
+  String get invTypeNps => 'NPS';
+
+  @override
+  String get invTypeOther => 'Other';
+
+  @override
+  String get invTypePpf => 'PPF';
+
+  @override
+  String get invTypeRd => 'Recurring deposit';
+
+  @override
+  String get invTypeRealEstate => 'Real estate';
+
+  @override
+  String get invTypeStock => 'Stock';
+
+  @override
+  String get invUnits => 'Units or grams';
+
+  @override
+  String get invUpdateValue => 'Update value';
+
+  @override
+  String get invValue => 'Value';
+
+  @override
+  String get invValueAtCost => 'at cost (no value entered yet)';
+
+  @override
+  String get invValueSource => 'Value from';
+
+  @override
+  String get invValuesTitle => 'Values';
+
+  @override
+  String get invVoid => 'Void';
+
+  @override
+  String get invVoided => 'Voided';
+
+  @override
+  String get invXirrNoSignChange =>
+      'XIRR needs money in and money back (or a value).';
+
+  @override
+  String get invXirrNoSolution => 'No rate makes these flows add up.';
+
+  @override
+  String get invXirrNoValue =>
+      'Enter a value first: a value at cost says nothing about the return.';
+
+  @override
+  String get invXirrNotEnough => 'Not enough data';
+
+  @override
+  String get invXirrShowFlows => 'Show the flows used';
+
+  @override
+  String get invXirrTooFewFlows => 'XIRR needs at least two flows.';
+
+  @override
+  String get invXirrValueFlow => 'Value (final inflow)';
+
+  @override
+  String invBreakdownOn(String date) {
+    return 'Breakdown on $date';
+  }
+
+  @override
+  String invEstimateAt(String rate) {
+    return 'Estimate at $rate %';
+  }
+
+  @override
+  String invInCurrency(String currency) {
+    return 'In $currency';
+  }
+
+  @override
+  String invMaturesOn(String date) {
+    return 'Matures on $date';
+  }
+
+  @override
+  String invRoundingValue(String exact, String rounded, String difference) {
+    return '$exact → $rounded (difference $difference)';
+  }
+
+  @override
+  String invSipDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String invSipMatches(int count) {
+    return '$count matching transactions';
+  }
+
+  @override
+  String invStaleLine(String date, int days) {
+    return 'Last value $date ($days days ago)';
+  }
+
+  @override
+  String invValueAsOf(String date) {
+    return 'as of $date';
+  }
+
+  @override
+  String invXirrRate(String rate) {
+    return '$rate % a year';
+  }
+
+  @override
+  String get invEdit => 'Edit';
+
+  @override
+  String get invEditTitle => 'Edit investment';
+
+  @override
+  String get invTransaction => 'Your transaction (optional)';
+
+  @override
+  String get invTransactionHelp =>
+      'Same amount and currency, money out for invest, SIP or fee and money in for redeem or payout.';
+
+  @override
+  String get invNoTransaction => 'Don’t link a transaction';
+
+  @override
+  String get invNoCandidates =>
+      'None of your transactions match this amount and date.';
+
+  @override
+  String get invCandidatesError => 'Matching transactions could not be loaded.';
+
+  @override
+  String get invTermsTitle => 'Deposit terms';
+
+  @override
+  String get invTermsHelp =>
+      'Changing the rate or tenure recalculates the maturity.';
+
+  @override
+  String get invSipSchedule => 'Monthly SIP';
+
+  @override
+  String get invSipEditAmount => 'SIP amount';
+
+  @override
+  String get invSipStart => 'SIP starts on (YYYY-MM-DD)';
+
+  @override
+  String get invSipEnd => 'SIP ends on (optional, YYYY-MM-DD)';
+
+  @override
+  String get invSipDayInvalid => 'Choose a day from 1 to 28.';
+
+  @override
+  String get invWholeNumber => 'Enter a whole number.';
+
+  @override
+  String get invClose => 'Close';
+
+  @override
+  String get invCloseTitle => 'Close this investment';
+
+  @override
+  String get invCloseHelp =>
+      'Use this when you have redeemed or sold all of it.';
+
+  @override
+  String get invCloseDate => 'Closing date (YYYY-MM-DD)';
+
+  @override
+  String get invRecordMaturity => 'Record maturity';
+
+  @override
+  String get invMaturePayout => 'Paid out';
+
+  @override
+  String get invMatureRenewal => 'Renewed';
+
+  @override
+  String get invMatureDate => 'Maturity date (YYYY-MM-DD)';
+
+  @override
+  String get invMatureAmount => 'Amount received (optional)';
+
+  @override
+  String get invRenewAmount => 'Amount renewed (optional)';
+
+  @override
+  String get invRenewHelp =>
+      'A renewal starts a new deposit linked to this one.';
+
+  @override
+  String get invTenureDays => 'Extra days';
+
+  @override
+  String get invCompounding => 'Compounding';
+
+  @override
+  String get invCompMonthly => 'Monthly';
+
+  @override
+  String get invCompQuarterly => 'Quarterly';
+
+  @override
+  String get invCompHalfYearly => 'Half-yearly';
+
+  @override
+  String get invCompYearly => 'Yearly';
+
+  @override
+  String get invCompSimple => 'Simple interest';
+
+  @override
+  String get invSchedCompounding => 'Interest added';
+
+  @override
+  String get invSchedInstallment => 'Installment';
+
+  @override
+  String get invSchedMaturity => 'Maturity';
+
+  @override
+  String get invInstitutionRow => 'Institution';
+
+  @override
+  String get invRefRow => 'Reference';
+
+  @override
+  String get invProjectionFrom => 'Starting balance';
+
+  @override
+  String get invProjectionContribution => 'Yearly contribution';
+
+  @override
+  String get invProjectionYears => 'Years';
+
+  @override
+  String get invProjectionTo => 'Until';
+
+  @override
+  String get invNotes => 'Notes (optional)';
+
+  @override
+  String get invMaturityDate => 'Maturity date (YYYY-MM-DD, optional)';
+
+  @override
+  String get invBankMaturity => 'Bank\'s maturity amount (optional)';
+
+  @override
+  String get invBankMaturityHelp =>
+      'If the bank\'s figure differs, it is shown “as per bank”.';
+
+  @override
+  String get invOpeningUnits =>
+      'Units at the start (optional, up to 4 decimals)';
+
+  @override
+  String get invProjectionRate => 'Estimate rate (%, optional)';
+
+  @override
+  String get invProjectionRateHelp =>
+      'Used only for an estimate, which is labelled as one.';
+
+  @override
+  String get invProjectionContrib =>
+      'Yearly contribution for the estimate (optional)';
+
+  @override
+  String get invSipDay => 'SIP day of the month (1–28)';
+
+  @override
+  String get invAccountNone => 'No linked account';
+
+  @override
+  String get invAccountHelp =>
+      'Optional. An asset account in the same currency that isn’t closed.';
+
+  @override
+  String get invCountedSwitch => 'Already counted in this account';
+
+  @override
+  String get invCountedHelp =>
+      'Turn on if the account\'s balance already includes this investment, so it isn\'t counted twice.';
+
+  @override
+  String get invGrams => 'Grams (up to 4 decimals)';
+
+  @override
+  String get invPricePerGram => 'Price per gram';
+
+  @override
+  String get invUnitsDecimals => 'Units (up to 4 decimals)';
+
+  @override
+  String get invNavPrice => 'NAV or price per unit';
+
+  @override
+  String get invByGrams => 'Grams × price per gram';
+
+  @override
+  String get invPeriods => 'Compounding periods';
+
+  @override
+  String get invRange => 'Range';
+
+  @override
+  String get invDisplayCurrency => 'Converted total';
+
+  @override
+  String get invDisplayNone => 'No converted total';
+
+  @override
+  String get invMaturityDueNow => 'Due now';
+
+  @override
+  String invTenureValue(int months, int days) {
+    return '$months months, $days days';
+  }
+
+  @override
+  String invPeriodsValue(int periods, int perYear) {
+    return '$periods ($perYear a year)';
+  }
+
+  @override
+  String invXirrFormula(String formula) {
+    return 'Formula: $formula';
+  }
+
+  @override
+  String invXirrExcluded(int count) {
+    return '$count flows after the value date are not used.';
+  }
+
+  @override
+  String invChartSummary(int count, String from, String to) {
+    return 'Chart: $count values from $from to $to. The list below has every value.';
+  }
+
+  @override
+  String invDays(int count) {
+    return '$count days';
+  }
+
+  @override
+  String invConvertedTotal(String currency) {
+    return 'Converted total in $currency';
+  }
+
+  @override
+  String invConvertedRate(
+    String base,
+    String rate,
+    String quote,
+    String source,
+    String date,
+  ) {
+    return '1 $base = $rate $quote ($source, $date)';
+  }
+
+  @override
+  String invUnconverted(String currencies) {
+    return 'Left out (no rate): $currencies';
+  }
+
+  @override
+  String invRatePolicy(String date) {
+    return 'Latest rate on or before $date.';
+  }
+
+  @override
+  String invMaturityInDays(int days, String date) {
+    return 'In $days days ($date)';
+  }
+
+  @override
+  String invProjectionYear(int year) {
+    return 'Year $year';
+  }
+
+  @override
+  String invErrRecordLimit(String resource, String limit) {
+    String _temp0 = intl.Intl.selectLogic(resource, {
+      'holdings':
+          'You can keep up to $limit investments. Archive ones you no longer need.',
+      'other': 'This investment has reached $limit entries.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get claimsTitle => 'Reimbursement claims';
+
+  @override
+  String get claimsNew => 'New claim';
+
+  @override
+  String get claimsTabOpen => 'Open';
+
+  @override
+  String get claimsTabSubmitted => 'Submitted';
+
+  @override
+  String get claimsTabPaid => 'Paid';
+
+  @override
+  String get claimsTabCancelled => 'Cancelled';
+
+  @override
+  String get claimsEmptyOpen =>
+      'No draft claims. Start one from expenses you marked reimbursable.';
+
+  @override
+  String get claimsEmptyOther => 'No claims here yet.';
+
+  @override
+  String claimsItemsCount(int count) {
+    return '$count expenses';
+  }
+
+  @override
+  String claimsWaitingDays(int count) {
+    return 'Waiting $count days';
+  }
+
+  @override
+  String get claimsStatusDraft => 'Draft';
+
+  @override
+  String get claimsStatusSubmitted => 'Submitted';
+
+  @override
+  String get claimsStatusApproved => 'Approved';
+
+  @override
+  String get claimsStatusPaid => 'Paid';
+
+  @override
+  String get claimsStatusClosed => 'Closed';
+
+  @override
+  String get claimsStatusCancelled => 'Cancelled';
+
+  @override
+  String get claimsOwedTitle => 'Owed by employers';
+
+  @override
+  String get claimsOwedEmpty => 'Nothing is owed right now.';
+
+  @override
+  String get claimsOwedApproved => 'Approved, unpaid';
+
+  @override
+  String get claimsOwedSubmitted => 'Submitted';
+
+  @override
+  String get claimsOwedTotal => 'Total';
+
+  @override
+  String get claimsOwedLabel => 'Recorded, not guaranteed.';
+
+  @override
+  String claimsOpenCount(int count) {
+    return '$count open claims';
+  }
+
+  @override
+  String claimsOldest(int count) {
+    return 'The oldest has waited $count days';
+  }
+
+  @override
+  String get claimsSettingsNet => 'Show spending net of reimbursements';
+
+  @override
+  String get claimsSettingsNetHelp =>
+      'Dashboard, Analytics and Reports take what employers paid back out of spending.';
+
+  @override
+  String get claimsSettingsReminders =>
+      'Remind me when a claim has waited 30 days';
+
+  @override
+  String get claimsBuilderTitle => 'New reimbursement claim';
+
+  @override
+  String get claimsFieldTitle => 'Title';
+
+  @override
+  String get claimsFieldPayer => 'Payer';
+
+  @override
+  String get claimsFieldNewPayer => 'New payer name';
+
+  @override
+  String get claimsFieldCurrency => 'Claim currency (for example INR)';
+
+  @override
+  String get claimsFieldNotes => 'Notes';
+
+  @override
+  String get claimsChoosePayer =>
+      'Choose a payer to see its unclaimed reimbursable expenses.';
+
+  @override
+  String get claimsNoUnclaimed =>
+      'No unclaimed reimbursable expenses for this payer.';
+
+  @override
+  String claimsRateLabel(String claim, String expense) {
+    return 'Rate ($claim per 1 $expense)';
+  }
+
+  @override
+  String get claimsRateRequired => 'Enter the exchange rate for this expense.';
+
+  @override
+  String get claimsTitleRequired => 'Give the claim a title.';
+
+  @override
+  String get claimsPayerRequired => 'Choose a payer or type a new one.';
+
+  @override
+  String get claimsSave => 'Save claim';
+
+  @override
+  String get claimsSaved => 'Claim saved as a draft';
+
+  @override
+  String get claimsTotals => 'Totals';
+
+  @override
+  String get claimsClaimed => 'Claimed';
+
+  @override
+  String get claimsApproved => 'Approved';
+
+  @override
+  String get claimsRejected => 'Rejected';
+
+  @override
+  String get claimsPaid => 'Paid';
+
+  @override
+  String get claimsOutstanding => 'Still owed';
+
+  @override
+  String get claimsOtherIncome => 'Other income';
+
+  @override
+  String get claimsWrittenOff => 'Written off';
+
+  @override
+  String get claimsFormula =>
+      'Still owed = approved − paid. Rejected expenses never count.';
+
+  @override
+  String get claimsItems => 'Expenses';
+
+  @override
+  String claimsItemRate(String rate, String delta) {
+    return 'Rate $rate (rounding $delta)';
+  }
+
+  @override
+  String get claimsItemRejectedNotClaimed => 'Rejected · back to not claimed';
+
+  @override
+  String get claimsItemRejectedWrittenOff => 'Rejected · written off';
+
+  @override
+  String get claimsItemReimbursed => 'Paid back';
+
+  @override
+  String get claimsRemoveItem => 'Remove from the claim';
+
+  @override
+  String get claimsPayments => 'Payments';
+
+  @override
+  String get claimsNoPayments => 'No payments yet.';
+
+  @override
+  String get claimsPaymentRecorded => 'Recorded into an account';
+
+  @override
+  String get claimsPaymentLinked => 'Linked transaction';
+
+  @override
+  String get claimsRemovePayment => 'Remove payment';
+
+  @override
+  String get claimsRemovePaymentBody =>
+      'It stays in the claim\'s history. Its transaction becomes an income again.';
+
+  @override
+  String get claimsTimeline => 'Status timeline';
+
+  @override
+  String get claimsPacks => 'Claim packs';
+
+  @override
+  String get claimsNoPacks => 'No claim packs yet.';
+
+  @override
+  String get claimsPackSummaryOnly => 'Summary only';
+
+  @override
+  String get claimsDownloadPdf => 'Share PDF';
+
+  @override
+  String get claimsDownloadCsv => 'Share CSV';
+
+  @override
+  String get claimsPackExpired => 'Expired: create it again';
+
+  @override
+  String get claimsActionSubmit => 'Submit';
+
+  @override
+  String get claimsActionApprove => 'Record approval';
+
+  @override
+  String get claimsActionPayment => 'Record a payment';
+
+  @override
+  String get claimsActionClose => 'Close';
+
+  @override
+  String get claimsActionCancel => 'Cancel claim';
+
+  @override
+  String get claimsActionExport => 'Export claim pack';
+
+  @override
+  String get claimsSubmitBody =>
+      'Its expenses are frozen once it is submitted.';
+
+  @override
+  String get claimsCancelBody =>
+      'Its expenses go back to not claimed. The claim is kept as cancelled.';
+
+  @override
+  String get claimsCloseBody => 'A closed claim keeps its history.';
+
+  @override
+  String get claimsCloseWriteOff =>
+      'Stop expecting what is still owed (write it off)';
+
+  @override
+  String get claimsApproveTitle => 'Record the approval';
+
+  @override
+  String get claimsApproveFull => 'Approved';
+
+  @override
+  String get claimsApproveReject => 'Rejected';
+
+  @override
+  String claimsApprovedAmount(String amount) {
+    return 'Approved amount (at most $amount)';
+  }
+
+  @override
+  String get claimsRejectWriteOff =>
+      'Write it off instead of returning it to not claimed';
+
+  @override
+  String get claimsPaymentTitle => 'Record a payment';
+
+  @override
+  String get claimsPaymentRecord => 'Record into an account';
+
+  @override
+  String get claimsPaymentLink => 'Link a transaction';
+
+  @override
+  String get claimsPaymentAccount => 'Account';
+
+  @override
+  String get claimsPaymentAmount => 'Amount received';
+
+  @override
+  String get claimsPaymentExtra =>
+      'Mark anything above what is still owed as other income';
+
+  @override
+  String get claimsPaymentNoCandidates =>
+      'No incoming transactions in this currency near the approval date.';
+
+  @override
+  String get claimsPackParts => 'Include';
+
+  @override
+  String get claimsPartReceipts => 'Receipts';
+
+  @override
+  String get claimsPartCategories => 'Categories';
+
+  @override
+  String get claimsPartDescriptions => 'Descriptions';
+
+  @override
+  String get claimsPartNotes => 'Notes';
+
+  @override
+  String get claimsPartCsv => 'A CSV file too';
+
+  @override
+  String get claimsPackCreate => 'Create pack';
+
+  @override
+  String get claimsDone => 'Saved';
+
+  @override
+  String claimsEvent(String event, String date) {
+    return '$event on $date';
+  }
+
+  @override
+  String get claimsErrExpenseInClaim =>
+      'An expense is already in another claim. An expense can be in only one open claim.';
+
+  @override
+  String get claimsErrOverpaid =>
+      'This is more than what is still owed. Mark the extra as other income, or record less.';
+
+  @override
+  String get claimsErrFxRate =>
+      'An expense in another currency needs the exchange rate the claim uses.';
+
+  @override
+  String get claimsErrNotFullyPaid =>
+      'This claim still has money owed. Record the payment, or write off the rest.';
+
+  @override
+  String get claimsErrPartEmpty =>
+      'There is nothing to include for one of the ticked parts. Untick it.';
+
+  @override
+  String get claimsErrApprovedAbove =>
+      'An approved amount cannot be more than the expense\'s claim amount.';
+
+  @override
+  String get claimsErrHasPayments =>
+      'Remove this claim\'s payments before cancelling it.';
+
+  @override
+  String get claimsErrNotReimbursable =>
+      'Only your posted expenses can be marked reimbursable or claimed.';
+
+  @override
+  String get claimsErrLimit => 'You can keep up to 200 open claims.';
+
+  @override
+  String get claimsMarkReimbursable => 'Mark reimbursable';
+
+  @override
+  String get claimsUnmarkReimbursable => 'Remove reimbursable mark';
+
+  @override
+  String claimsMarked(int count) {
+    return '$count marked reimbursable';
+  }
+
+  @override
+  String claimsReimbursableChip(String payer) {
+    return 'Reimbursable · $payer';
+  }
+
+  @override
+  String get claimsFilterReimbursable => 'Reimbursable only';
+
+  @override
+  String get claimsFilterUnclaimed => 'Reimbursable, not claimed yet';
+
+  @override
+  String claimsUnmarked(int count) {
+    return '$count no longer reimbursable';
+  }
+
+  @override
+  String get claimsUnmarkBody =>
+      'The selected expenses stop being reimbursable. An expense in a claim keeps its mark until it leaves the claim.';
+
+  @override
+  String get claimsDetailStatus => 'Status';
+
+  @override
+  String get claimsDetailPeriod => 'Period';
+
+  @override
+  String get claimsDetailReference => 'Reference';
+
+  @override
+  String get claimsDetailWaiting => 'Waiting';
+
+  @override
+  String get claimsDetailSubmittedOn => 'Submitted on';
+
+  @override
+  String get claimsDetailApprovedOn => 'Approved on';
+
+  @override
+  String get claimsDetailPaidOn => 'Paid on';
+
+  @override
+  String get claimsDetailClosedOn => 'Closed on';
+
+  @override
+  String claimsItemApprovedOf(String amount) {
+    return 'Approved $amount';
+  }
+
+  @override
+  String claimsItemReimbursedOf(String amount) {
+    return 'Paid back $amount';
+  }
+
+  @override
+  String claimsItemExpenseOf(String amount) {
+    return 'Expense $amount';
+  }
+
+  @override
+  String get claimsItemReceipt => 'Receipt attached';
+
+  @override
+  String claimsPackCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get claimsApproveDate => 'Approval date';
+
+  @override
+  String get claimsErrLinkedPayment =>
+      'This payment is linked to a reimbursement claim. Remove it from the claim first.';
+
+  @override
+  String get claimsErrLinkedItem =>
+      'This expense is in a reimbursement claim. Remove it from the claim first.';
+
+  @override
+  String get claimsErrPayerMismatch =>
+      'An expense is marked reimbursable for another payer. Change its payer first.';
+
+  @override
+  String get claimsErrPayerArchived =>
+      'This payer is archived. Restore it or choose another one.';
+
+  @override
+  String get claimsErrPayerExists => 'You already have a payer with this name.';
+
+  @override
+  String get claimsErrNotDraft =>
+      'Only a draft claim\'s expenses can change. The claim has been reloaded.';
+
+  @override
+  String get claimsErrStatusInvalid =>
+      'This claim\'s status changed, so that step is not possible now. The claim has been reloaded.';
+
+  @override
+  String get claimsErrNotApproved =>
+      'Record payments once the claim is approved.';
+
+  @override
+  String get claimsErrEmpty => 'Add at least one expense to the claim first.';
+
+  @override
+  String get claimsErrHasItems =>
+      'The payer and currency change only in a draft without expenses.';
+
+  @override
+  String get claimsErrNothingToAdd =>
+      'There are no unclaimed reimbursable expenses for this payer in that range.';
+
+  @override
+  String claimsErrTooManyItems(String max) {
+    return 'A claim can hold up to $max expenses.';
+  }
+
+  @override
+  String claimsErrOverpaidAmount(String amount) {
+    return 'This is more than the $amount still owed. Mark the extra as other income, or record less.';
+  }
+
+  @override
+  String claimsErrFxRateFor(String currency) {
+    return 'An expense in $currency needs the exchange rate the claim uses.';
+  }
+
+  @override
+  String claimsErrApprovedAboveAmount(String amount) {
+    return 'An approved amount can be at most $amount.';
+  }
+
+  @override
+  String get claimsErrPackTooLarge =>
+      'The receipts are too large for one claim pack. Untick receipts or split the claim.';
+
+  @override
+  String get claimsErrPaymentLocked =>
+      'Payments of a closed or cancelled claim cannot change.';
+
+  @override
+  String get claimsErrPaymentIneligible =>
+      'This transaction cannot pay a claim. Choose a posted income in the claim\'s currency.';
+
+  @override
+  String claimsErrPaymentCurrency(String currency) {
+    return 'The payment must be in $currency, the claim\'s currency.';
+  }
+
+  @override
+  String get claimsEventCreated => 'Created';
+
+  @override
+  String get claimsEventEdited => 'Edited';
+
+  @override
+  String get claimsEventItemAdded => 'Expenses added';
+
+  @override
+  String get claimsEventItemRemoved => 'Expense removed';
+
+  @override
+  String get claimsEventSubmitted => 'Submitted';
+
+  @override
+  String get claimsEventApproved => 'Approval recorded';
+
+  @override
+  String get claimsEventPaymentRecorded => 'Payment recorded';
+
+  @override
+  String get claimsEventPaymentRemoved => 'Payment removed';
+
+  @override
+  String get claimsEventPaid => 'Paid in full';
+
+  @override
+  String get claimsEventClosed => 'Closed';
+
+  @override
+  String get claimsEventCancelled => 'Cancelled';
+
+  @override
+  String get claimsEventPackCreated => 'Claim pack created';
+
+  @override
+  String get claimsEventReminderSent => 'Reminder sent';
+
+  @override
+  String get claimsEventOther => 'Updated';
+
+  @override
+  String get claimsNotFoundTitle => 'Claim not found';
+
+  @override
+  String get claimsNotFoundBody =>
+      'It may have been removed, or it is not yours.';
+
+  @override
+  String get claimsBackToList => 'Back to claims';
+
+  @override
+  String get claimsPaymentDate => 'Date received';
+
+  @override
+  String get claimsPaymentNote => 'Note (optional)';
+
+  @override
+  String get claimsPaymentCandidate => 'Incoming transaction';
+
+  @override
+  String claimsPaymentChooseAccount(String currency) {
+    return 'Choose an account in $currency.';
+  }
+
+  @override
+  String get claimsPaymentChooseCandidate => 'Choose an incoming transaction.';
+
+  @override
+  String claimsPaymentOtherIncomeOf(String amount) {
+    return '$amount as other income';
+  }
+
+  @override
+  String get claimsPaymentVoidToo =>
+      'Also void the reimbursement transaction Montra recorded';
+
+  @override
+  String get claimsPaymentRemoved => 'Removed';
+
+  @override
+  String claimsAmountTooHigh(String amount) {
+    return 'At most $amount.';
+  }
+
+  @override
+  String get claimsModeHand => 'Choose expenses';
+
+  @override
+  String get claimsModeRange => 'All in a date range';
+
+  @override
+  String get claimsRangeFrom => 'Expenses from';
+
+  @override
+  String get claimsRangeTo => 'Expenses to';
+
+  @override
+  String get claimsRangeRequired => 'Choose the first and last day.';
+
+  @override
+  String get claimsRangeOrder => 'The range ends before it starts.';
+
+  @override
+  String claimsRangeCount(int count) {
+    return '$count unclaimed expenses in this range will be added.';
+  }
+
+  @override
+  String get claimsFieldPeriodFrom => 'Claim period from (optional)';
+
+  @override
+  String get claimsFieldPeriodTo => 'Claim period to (optional)';
+
+  @override
+  String get claimsFieldReference => 'Payer\'s claim reference (optional)';
+
+  @override
+  String get claimsCurrencyRequired =>
+      'Enter a three-letter currency code, for example INR.';
+
+  @override
+  String get claimsRatesTitle => 'Exchange rates';
+
+  @override
+  String get claimsRateInvalid => 'Enter a positive rate, for example 83.25.';
+
+  @override
+  String claimsRateConverted(String amount, String rate) {
+    return '≈ $amount at $rate';
+  }
+
+  @override
+  String get claimsExpensesError => 'The expenses could not be loaded.';
+
+  @override
+  String get claimsSettingsError => 'The claim settings could not be loaded.';
+
+  @override
+  String get claimsViewNet =>
+      'Spending is shown net of what employers paid back through claims.';
+
+  @override
+  String claimsViewNetAmount(String amount) {
+    return 'Spending is shown net of what employers paid back through claims ($amount).';
+  }
+
+  @override
+  String get claimsViewGross =>
+      'Spending includes what employers paid back through claims.';
+
+  @override
+  String get claimsOwedByEmployers => 'Owed by employers';
+
+  @override
+  String get claimsActionEdit => 'Edit';
+
+  @override
+  String get claimsActionAddItems => 'Add expenses';
+
+  @override
+  String get claimsEditTitle => 'Edit claim';
+
+  @override
+  String get claimsEditSaved => 'Claim updated';
+
+  @override
+  String get claimsEditNotAllowed => 'A cancelled claim can\'t be edited.';
+
+  @override
+  String get claimsPayerLocked =>
+      'The payer and currency change only while the draft has no expenses.';
+
+  @override
+  String get claimsAddItemsTitle => 'Add expenses to the claim';
+
+  @override
+  String get claimsAddItemsSave => 'Add to the claim';
+
+  @override
+  String get claimsAddItemsNotDraft =>
+      'Expenses can be added only to a draft claim.';
+
+  @override
+  String get claimsItemsAdded => 'Expenses added';
+
+  @override
+  String get claimsChooseItems => 'Tick at least one expense.';
+
+  @override
+  String claimsErrPayerLimit(String limit) {
+    return 'You can keep up to $limit payer labels, archived ones included. Choose an existing payer.';
+  }
+
+  @override
+  String get widgetClaims => 'Reimbursement claims';
+
+  @override
+  String get widgetClaimsHelp =>
+      'What employers still owe you and claims waiting for money.';
+
+  @override
+  String get searchSectionClaims => 'Reimbursement claims';
+
+  @override
+  String get notifCategoryClaims => 'Reimbursement claims';
+
+  @override
+  String get limitsOpenClaims => 'Open reimbursement claims';
+
+  @override
+  String get limitsClaimPayers => 'Reimbursement payers';
+
+  @override
+  String get limitsTaxSaverEntries => 'Tax Saver entries per financial year';
+
+  @override
+  String get calendarKindCardDue => 'Card payment due';
+
+  @override
+  String get calendarKindCardStatement => 'Card statement';
+
+  @override
+  String get widgetCards => 'Credit cards';
+
+  @override
+  String get widgetCardsHelp =>
+      'What your cards owe, how much of each limit is used and the next due date.';
+
+  @override
+  String get homePlanCards => 'Cards';
+
+  @override
+  String get searchSectionCards => 'Credit cards';
+
+  @override
+  String get limitsCards => 'Managed credit cards';
+
+  @override
+  String get limitsHoldings => 'Investments (not archived)';
+
+  @override
+  String get notifCategoryCards => 'Credit cards';
+
+  @override
+  String get cardsTitle => 'Credit cards';
+
+  @override
+  String get cardsDetailTitle => 'Card';
+
+  @override
+  String get cardsLoading => 'Loading cards';
+
+  @override
+  String get cardsEmptyTitle => 'No credit cards yet';
+
+  @override
+  String get cardsEmptyBody =>
+      'Add a credit-card account with its statement day and due day, then manage it here from your own statements. Montra never links to your bank.';
+
+  @override
+  String get cardsAddAccount => 'Add a credit-card account';
+
+  @override
+  String get cardsNoneManaged =>
+      'No card is managed here yet. Choose one of your credit-card accounts below.';
+
+  @override
+  String get cardsManageTitle => 'Manage a card';
+
+  @override
+  String get cardsManageIntro =>
+      'Your credit-card accounts not managed here yet.';
+
+  @override
+  String cardsManageNamed(String name) {
+    return 'Manage $name';
+  }
+
+  @override
+  String get cardsManageBody =>
+      'Billing cycles need the statement day and the due day. The credit limit and last 4 digits are optional and saved on the account.';
+
+  @override
+  String get cardsManageAction => 'Manage this card';
+
+  @override
+  String get cardsManaged => 'Card is now managed here';
+
+  @override
+  String get cardsArchivedTitle => 'Archived cards';
+
+  @override
+  String get cardsArchivedLabel => 'Archived';
+
+  @override
+  String get cardsRestore => 'Restore';
+
+  @override
+  String cardsRestoreNamed(String name) {
+    return 'Restore $name';
+  }
+
+  @override
+  String get cardsRestored => 'Card restored';
+
+  @override
+  String cardsFairUse(int count, int max) {
+    return '$count of $max cards managed (fair use).';
+  }
+
+  @override
+  String get cardsNotLinked =>
+      'Everything here comes from your own statements and transactions. Montra never links to your bank or moves money, and never asks for a full card number.';
+
+  @override
+  String get cardsNeedsCycleDays => 'Set the statement day and due day';
+
+  @override
+  String get cardsNeedsCycleDaysBody =>
+      'Billing cycles, due dates and statements need this card\'s statement day and due day. Set them in card settings.';
+
+  @override
+  String get cardsBalance => 'Balance';
+
+  @override
+  String get cardsNoLimit =>
+      'Set a credit limit in card settings to see how much of it is used.';
+
+  @override
+  String get cardsUtilizationLabel => 'Limit used';
+
+  @override
+  String cardsUtilizationUsed(String percent) {
+    return '$percent % of limit used';
+  }
+
+  @override
+  String cardsOutstandingOfLimit(String outstanding, String limit) {
+    return '$outstanding owed of a $limit limit';
+  }
+
+  @override
+  String get cardsUtilizationNote =>
+      'More than 30 % of the limit is in use. Some lenders look at this; it is only a note.';
+
+  @override
+  String get cardsHowCalculated => 'How is this calculated?';
+
+  @override
+  String cardsInterestFree(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Spend today, pay by $date — $_temp0';
+  }
+
+  @override
+  String cardsNextDue(String date) {
+    return 'Next due $date';
+  }
+
+  @override
+  String get cardsNextDueLabel => 'Next due';
+
+  @override
+  String get cardsEstimate => 'Estimate';
+
+  @override
+  String get cardsEstimateNote =>
+      'Estimate — record your statement for exact figures.';
+
+  @override
+  String get cardsEstimateAmount => 'Montra\'s cycle total';
+
+  @override
+  String get cardsStatusPaidInFull => 'Paid in full';
+
+  @override
+  String get cardsStatusMinimumPaid => 'Minimum paid';
+
+  @override
+  String get cardsStatusPartiallyPaid => 'Partially paid';
+
+  @override
+  String get cardsStatusUnpaid => 'Unpaid';
+
+  @override
+  String get cardsStatusOverdue => 'Overdue';
+
+  @override
+  String get cardsStatusNotRecorded => 'Statement not recorded';
+
+  @override
+  String get cardsStatusLabel => 'Status';
+
+  @override
+  String get cardsMoreActions => 'More card actions';
+
+  @override
+  String get cardsSettingsTitle => 'Card settings';
+
+  @override
+  String get cardsArchive => 'Archive card';
+
+  @override
+  String get cardsArchiveTitle => 'Archive this card?';
+
+  @override
+  String get cardsArchiveBody =>
+      'It leaves the overview, reminders, the calendar and the debt-free planner. Statements, fee tags and EMIs are kept, and the account is not changed. You can restore it later.';
+
+  @override
+  String get cardsArchived => 'Card archived';
+
+  @override
+  String get cardsArchivedNotice =>
+      'This card is archived: it is not in the overview, reminders or the calendar. Its history is kept.';
+
+  @override
+  String get cardsNotFoundTitle => 'Card not found';
+
+  @override
+  String get cardsNotFoundBody => 'This card does not exist or is not yours.';
+
+  @override
+  String get cardsOpenOverview => 'Open credit cards';
+
+  @override
+  String get cardsOpenCard => 'Open the card';
+
+  @override
+  String get cardsBilledTitle => 'Last statement (billed)';
+
+  @override
+  String get cardsUnbilledTitle => 'Current cycle (unbilled)';
+
+  @override
+  String get cardsCycleLabel => 'Cycle';
+
+  @override
+  String get cardsStatementAmount => 'Statement amount';
+
+  @override
+  String get cardsStatementAmountHelp =>
+      'The total amount due on your bank\'s statement.';
+
+  @override
+  String get cardsMinimumDue => 'Minimum due';
+
+  @override
+  String get cardsDueDateLabel => 'Due date';
+
+  @override
+  String get cardsDueDateHelp =>
+      'As printed on the statement: after the statement date, within 90 days.';
+
+  @override
+  String get cardsPaidOnTime => 'Paid by the due date';
+
+  @override
+  String get cardsPaidAfterDue => 'Paid after the due date';
+
+  @override
+  String get cardsRemaining => 'Still to pay';
+
+  @override
+  String get cardsMontraTotal => 'Montra\'s cycle total';
+
+  @override
+  String get cardsMontraTotalWas => 'Montra\'s total for this cycle:';
+
+  @override
+  String get cardsDifference => 'Statement − Montra';
+
+  @override
+  String cardsDifferenceShort(String amount) {
+    return 'Difference $amount';
+  }
+
+  @override
+  String get cardsNoDifference => 'No difference';
+
+  @override
+  String get cardsCompareCycle => 'Compare with Montra';
+
+  @override
+  String get cardsSpends => 'Spends';
+
+  @override
+  String get cardsCredits => 'Refunds and credits';
+
+  @override
+  String cardsCycleTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Cycle total ($_temp0)';
+  }
+
+  @override
+  String get cardsPaymentsNotCounted => 'Payments (not counted as spend)';
+
+  @override
+  String get cardsCycleEmpty => 'No transactions in this cycle.';
+
+  @override
+  String get cardsTxnSpend => 'Spend';
+
+  @override
+  String get cardsTxnCredit => 'Refund or credit';
+
+  @override
+  String get cardsTxnPayment => 'Payment';
+
+  @override
+  String get cardsTxnNotCounted => 'Not counted';
+
+  @override
+  String get cardsTxnPending => 'Pending';
+
+  @override
+  String get cardsRecordStatement => 'Record statement';
+
+  @override
+  String get cardsRecordStatementSub => 'From your bank\'s PDF or SMS';
+
+  @override
+  String get cardsEditStatement => 'Edit statement';
+
+  @override
+  String get cardsRecordPayment => 'Record a payment';
+
+  @override
+  String get cardsRecordPaymentSub =>
+      'A payment you made from one of your accounts';
+
+  @override
+  String get cardsAddFee => 'Add a fee';
+
+  @override
+  String get cardsEmiAction => 'Turn a purchase into an EMI';
+
+  @override
+  String get cardsEmiActionSub =>
+      'Creates a linked loan; balances do not change';
+
+  @override
+  String get cardsStatementsTitle => 'Statements';
+
+  @override
+  String get cardsStatementsEmpty => 'No closed cycles yet.';
+
+  @override
+  String cardsStatementOn(String date) {
+    return 'Statement of $date';
+  }
+
+  @override
+  String get cardsHistory => 'History';
+
+  @override
+  String get cardsHistoryTitle => 'Statement history';
+
+  @override
+  String get cardsHistoryEmpty => 'No revisions.';
+
+  @override
+  String cardsRevision(int revision, String change) {
+    return 'Revision $revision · $change';
+  }
+
+  @override
+  String get cardsChangeRecorded => 'Recorded';
+
+  @override
+  String get cardsChangeEdited => 'Edited';
+
+  @override
+  String get cardsChangeVoided => 'Voided';
+
+  @override
+  String get cardsChangeOther => 'Changed';
+
+  @override
+  String get cardsChangedOn => 'On';
+
+  @override
+  String get cardsVoided => 'Voided';
+
+  @override
+  String get cardsFeesTitle => 'Fees and interest';
+
+  @override
+  String get cardsFeesEmpty => 'No fees recorded in the last 12 months.';
+
+  @override
+  String get cardsFeeFinanceCharge => 'Finance charges';
+
+  @override
+  String get cardsFeeLateFee => 'Late fee';
+
+  @override
+  String get cardsFeeGst => 'GST';
+
+  @override
+  String get cardsFeeAnnualFee => 'Annual fee';
+
+  @override
+  String get cardsFeeOther => 'Other fee';
+
+  @override
+  String get cardsFeeRemove => 'Remove fee tag';
+
+  @override
+  String get cardsFeeRemoveTitle => 'Remove this fee tag?';
+
+  @override
+  String get cardsFeeRemoveBody =>
+      'The transaction stays; only its fee tag is removed (kept as history).';
+
+  @override
+  String get cardsFeeRemoved => 'Fee tag removed';
+
+  @override
+  String get cardsFeeIntro =>
+      'Tag a charge already on this card as a fee, or record a new fee as an expense on the card.';
+
+  @override
+  String get cardsFeeKind => 'Kind of fee';
+
+  @override
+  String get cardsFeeExisting => 'A charge already on this card';
+
+  @override
+  String get cardsFeeNew => 'A new fee';
+
+  @override
+  String get cardsFeeCharge => 'Charge';
+
+  @override
+  String get cardsPickCharge => 'Choose a charge on this card';
+
+  @override
+  String get cardsFeeAmount => 'Amount charged';
+
+  @override
+  String get cardsFeeRecorded => 'Fee recorded';
+
+  @override
+  String get cardsEmisTitle => 'Card EMIs';
+
+  @override
+  String get cardsEmisEmpty => 'No purchases turned into EMIs.';
+
+  @override
+  String get cardsEmiPurchase => 'Purchase';
+
+  @override
+  String get cardsPickPurchase => 'Choose a purchase on this card';
+
+  @override
+  String get cardsEmiNoCost => 'No-cost EMI';
+
+  @override
+  String get cardsEmiNoCostHelp =>
+      '0 %: the bank\'s interest is offset by a discount.';
+
+  @override
+  String get cardsEmiStandard => 'Standard EMI';
+
+  @override
+  String cardsEmiMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardsEmiIntro =>
+      'Creates exactly one loan in Loans & EMI Planner, linked to the purchase, with its first EMI on the date below (by default the due date of the statement that includes the purchase). No balance changes.';
+
+  @override
+  String get cardsEmiTenure => 'Tenure (months)';
+
+  @override
+  String cardsEmiTenureInvalid(int max) {
+    return 'Enter 1 to $max months.';
+  }
+
+  @override
+  String get cardsEmiRate => 'Interest rate a year';
+
+  @override
+  String get cardsEmiProcessingFee => 'Processing fee';
+
+  @override
+  String get cardsEmiGst => 'GST on the interest';
+
+  @override
+  String get cardsEmiGstHelp => 'As shown on your statement.';
+
+  @override
+  String get cardsEmiCreate => 'Create EMI';
+
+  @override
+  String get cardsEmiCreated => 'Card EMI created';
+
+  @override
+  String get cardsEmiUnavailableTitle => 'Card EMIs are not available';
+
+  @override
+  String get cardsEmiUnavailableBody =>
+      'Card EMIs cannot be created on this server right now.';
+
+  @override
+  String get cardsStatementIntro =>
+      'Copy the figures from your bank\'s statement PDF or SMS. Montra compares them with its own cycle total.';
+
+  @override
+  String get cardsStatementDate => 'Statement date';
+
+  @override
+  String get cardsRewardPoints => 'Reward points';
+
+  @override
+  String get cardsRewardPointsInvalid =>
+      'Enter a whole number up to 1,000,000,000.';
+
+  @override
+  String get cardsStatementRecorded => 'Statement recorded';
+
+  @override
+  String get cardsStatementSaved =>
+      'Statement saved; the earlier version is kept in its history';
+
+  @override
+  String get cardsStatementVoided =>
+      'Statement voided; it is kept in its history';
+
+  @override
+  String get cardsStatementNotFoundTitle => 'Statement not found';
+
+  @override
+  String get cardsStatementNotFoundBody =>
+      'This statement is not recorded on this card any more. It may have been voided.';
+
+  @override
+  String get cardsAllRecordedTitle => 'Every statement is recorded';
+
+  @override
+  String get cardsAllRecordedBody =>
+      'Every closed cycle of the last 12 has a recorded statement. Edit one from the card\'s statements list.';
+
+  @override
+  String get cardsVoid => 'Void statement';
+
+  @override
+  String get cardsVoidTitle => 'Void this statement?';
+
+  @override
+  String get cardsVoidBody =>
+      'It is kept as history. The cycle shows Montra\'s estimate again until you record a statement.';
+
+  @override
+  String get cardsBankSide => 'The statement';
+
+  @override
+  String get cardsMontraSide => 'Montra\'s side: counted transactions';
+
+  @override
+  String get cardsWhy => 'Why the figures may differ';
+
+  @override
+  String get cardsPaymentsTitle => 'Payments in this cycle';
+
+  @override
+  String get cardsPaymentsNeverCounted =>
+      'Payments and corrections are never counted as spend.';
+
+  @override
+  String get cardsPaymentsEmpty => 'No payments in this cycle.';
+
+  @override
+  String get cardsBeforeStart => 'Just before the cycle';
+
+  @override
+  String get cardsBeforeStartBody =>
+      'Counted in the 5 days before the cycle start. Your bank may have billed them in this statement.';
+
+  @override
+  String get cardsAfterEnd => 'Just after the statement date';
+
+  @override
+  String get cardsAfterEndBody =>
+      'Counted in the 5 days after the statement date. Your bank may have billed them in this statement.';
+
+  @override
+  String get cardsBoundaryEmpty => 'None.';
+
+  @override
+  String get cardsExplainsDifference => 'Explains the difference';
+
+  @override
+  String get cardsCarriedFromPrevious => 'Left from the previous statement';
+
+  @override
+  String get cardsExplainMatches =>
+      'The statement matches Montra\'s cycle total.';
+
+  @override
+  String get cardsExplainDifferenceShown =>
+      'The statement and Montra\'s total differ. The transactions on each side are listed below.';
+
+  @override
+  String get cardsExplainCarriedBalance =>
+      'Part of the previous statement was unpaid by this statement date; banks include it in the statement amount.';
+
+  @override
+  String get cardsExplainBoundaryMatches =>
+      'A transaction just outside the cycle equals the difference: your bank may have billed it in this statement.';
+
+  @override
+  String get cardsExplainNotRecorded =>
+      'No statement is recorded: the amount is Montra\'s estimate. Record your statement for exact figures.';
+
+  @override
+  String get cardsExplainOther => 'Another reason (update the app to see it).';
+
+  @override
+  String get cardsPaymentIntro =>
+      'Record a payment you made to this card from one of your accounts. It is saved as a transfer; Montra never moves money.';
+
+  @override
+  String get cardsPaymentFrom => 'Paid from';
+
+  @override
+  String get cardsPaymentAmount => 'Amount paid';
+
+  @override
+  String cardsPayRemaining(String amount) {
+    return 'Still to pay: $amount';
+  }
+
+  @override
+  String cardsPayMinimum(String amount) {
+    return 'Minimum due: $amount';
+  }
+
+  @override
+  String get cardsPaymentDescription => 'Credit card payment';
+
+  @override
+  String get cardsPaymentRecorded => 'Payment recorded';
+
+  @override
+  String get cardsSettingsCard => 'Card';
+
+  @override
+  String get cardsLimitLabel => 'Credit limit';
+
+  @override
+  String get cardsLimitHelp => 'Leave empty to clear it.';
+
+  @override
+  String get cardsStatementDay => 'Statement day';
+
+  @override
+  String get cardsStatementDayHelp =>
+      'The day of the month your statement is made. A shorter month uses its last day.';
+
+  @override
+  String get cardsDueDay => 'Due day';
+
+  @override
+  String get cardsDueDayHelp => 'The day of the month your payment is due.';
+
+  @override
+  String cardsDayOfMonth(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get cardsLast4Label => 'Last 4 digits';
+
+  @override
+  String get cardsLast4Help =>
+      'Only the last 4 digits, as a label. Never enter the full card number.';
+
+  @override
+  String get cardsLast4Invalid => 'Enter exactly 4 digits.';
+
+  @override
+  String get cardsSettingsPlanner => 'For the debt-free planner';
+
+  @override
+  String get cardsPlannerOnly =>
+      'Used only by the debt-free planner. Montra never uses them to estimate a statement or a minimum due.';
+
+  @override
+  String get cardsApr => 'Annual percentage rate (APR)';
+
+  @override
+  String get cardsAprHelp => 'As on your card\'s terms, up to 4 decimals.';
+
+  @override
+  String get cardsMinDueRule =>
+      'Minimum-due rule: this percent of the balance, and at least this much. Set both or neither.';
+
+  @override
+  String get cardsMinDuePercent => 'Percent of the balance';
+
+  @override
+  String get cardsMinDueFloor => 'At least';
+
+  @override
+  String get cardsPercentInvalid => 'Enter a percent such as 3.5.';
+
+  @override
+  String get cardsSettingsReminders => 'Reminders';
+
+  @override
+  String get cardsRemindDue => 'A card payment is due in 3 days';
+
+  @override
+  String get cardsRemindStatement => 'A card statement is ready to record';
+
+  @override
+  String get cardsRemindOverdue => 'A card payment is overdue';
+
+  @override
+  String get cardsSettingsSaved => 'Card settings saved';
+
+  @override
+  String get cardsWidgetEmpty => 'No credit cards managed yet.';
+
+  @override
+  String cardsWidgetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards',
+      one: '1 card',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardsWidgetOverdue(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String cardsWidgetDueSoon(int count) {
+    return '$count due within 7 days';
+  }
+
+  @override
+  String cardsWidgetToRecord(int count) {
+    return '$count waiting for a statement';
+  }
+
+  @override
+  String cardsWidgetNeedsSetup(int count) {
+    return '$count need cycle days';
+  }
+
+  @override
+  String cardsWidgetNext(String name) {
+    return 'Next due · $name';
+  }
+
+  @override
+  String get cardsWidgetOpen => 'Open credit cards';
+
+  @override
+  String cardsOutstandingIn(String currency) {
+    return 'Outstanding ($currency)';
+  }
+
+  @override
+  String get cardsErrNotCreditCard =>
+      'Only a credit-card account can be managed as a card.';
+
+  @override
+  String get cardsErrAccountInactive =>
+      'This account is archived or closed. Use an active credit-card account.';
+
+  @override
+  String get cardsErrCycleDaysMissing =>
+      'Set the statement day and the due day first.';
+
+  @override
+  String get cardsErrArchived =>
+      'This card is archived. Restore it to change it.';
+
+  @override
+  String get cardsErrMinDueRuleIncomplete =>
+      'Set both the percent and the minimum amount, or neither.';
+
+  @override
+  String get cardsErrNotStatementDate =>
+      'That is not one of this card\'s statement dates.';
+
+  @override
+  String get cardsErrStatementInFuture =>
+      'The statement date cannot be in the future.';
+
+  @override
+  String get cardsErrMinimumAboveAmount =>
+      'The minimum due cannot be more than the statement amount.';
+
+  @override
+  String get cardsErrDueDateInvalid =>
+      'The due date must be after the statement date and within 90 days of it.';
+
+  @override
+  String get cardsErrStatementExists =>
+      'A statement is already recorded for this date. Edit it instead.';
+
+  @override
+  String get cardsErrStatementVoided =>
+      'This statement was voided and cannot be changed.';
+
+  @override
+  String get cardsErrFeeNotSpend =>
+      'Only a charge on this card can be tagged as a fee.';
+
+  @override
+  String get cardsErrFeeExists => 'This charge is already tagged as a fee.';
+
+  @override
+  String get cardsErrEmiNotPurchase =>
+      'Only a posted purchase on this card can become an EMI.';
+
+  @override
+  String get cardsErrEmiExists => 'This purchase is already a card EMI.';
+
+  @override
+  String get cardsErrEmiRateNotAllowed =>
+      'A no-cost EMI has no interest rate. Leave the rate empty.';
+
+  @override
+  String get cardsStatusPaidLate => 'Paid late';
+
+  @override
+  String get cardsStatusPaidLateNote =>
+      'Paid after the due date. Your bank may charge a late fee and interest.';
+
+  @override
+  String get cardsVoidedStatementsTitle => 'Voided statements';
+
+  @override
+  String cardsVoidedOn(String date) {
+    return 'Voided on $date';
+  }
+
+  @override
+  String get cardsEmiFirstDue => 'First EMI on';
+
+  @override
+  String get cardsEmiFirstDueHelp =>
+      'After the purchase date and within a year of it. Filled in with the due date of the statement that includes the purchase.';
+
+  @override
+  String get cardsEmiFirstDueDefault => 'Due date of the purchase\'s statement';
+
+  @override
+  String get cardsEmiFirstDueInvalid =>
+      'Choose a date after the purchase date and within a year of it.';
+
+  @override
+  String cardsErrEmiTenureTooLong(String max) {
+    return 'This EMI can run for at most $max months.';
+  }
+
+  @override
+  String get cardsErrEmiFirstDueInvalid =>
+      'The first EMI must fall after the purchase date and within a year of it.';
+
+  @override
+  String cardsErrEmiFirstDueInvalidOn(String date) {
+    return 'The first EMI must fall after the purchase date ($date) and within a year of it.';
+  }
+
+  @override
+  String cardsErrEmiLoanLimit(String limit) {
+    return 'You can track up to $limit active loans. Close or archive one in Loans first.';
+  }
+
+  @override
+  String get cardsErrEmiTermsInvalid =>
+      'Loans cannot use these EMI terms. Check the tenure, rate and amounts.';
+
+  @override
+  String get cardsErrMaskedOnly =>
+      'Enter only the last 4 digits. The full card number is never stored.';
+
+  @override
+  String cardsErrLimit(String limit) {
+    return 'You can manage up to $limit cards. Archive one first.';
+  }
+
+  @override
+  String get notifCategoryYearInReview => 'Year in Review';
+
+  @override
+  String get homeYearInReview => 'Year in Review';
+
+  @override
+  String get yirTitle => 'Year in Review';
+
+  @override
+  String get yirLoading => 'Loading your recap';
+
+  @override
+  String get yirIntro =>
+      'A recap counted from your own records. Every figure says how it was counted.';
+
+  @override
+  String get yirFeaturedTitle => 'Ready for you';
+
+  @override
+  String get yirOpenRecap => 'Open recap';
+
+  @override
+  String yirOpenPeriod(String period) {
+    return 'Open the $period recap';
+  }
+
+  @override
+  String get yirEmptyTitle => 'Nothing to recap yet';
+
+  @override
+  String get yirEmptyBody =>
+      'Your recap is counted from the transactions you record. Add a few and come back.';
+
+  @override
+  String yirNextYearOpens(String date) {
+    return 'This year\'s recap opens on $date.';
+  }
+
+  @override
+  String get yirYearsTitle => 'Calendar years';
+
+  @override
+  String get yirFinancialYearsTitle => 'Financial years';
+
+  @override
+  String get yirMonthsTitle => 'Months';
+
+  @override
+  String yirFy(String fy) {
+    return 'FY $fy';
+  }
+
+  @override
+  String yirSoFar(String period) {
+    return '$period (so far)';
+  }
+
+  @override
+  String get yirSettingsTitle => 'Recap settings';
+
+  @override
+  String get yirYearlyNotification => 'Tell me when my year in review is ready';
+
+  @override
+  String get yirYearlyNotificationHint => 'On 1 January.';
+
+  @override
+  String get yirMonthlyNotification => 'Tell me when a monthly recap is ready';
+
+  @override
+  String get yirMonthlyNotificationHint =>
+      'On the 1st of each month, for the month before. Off unless you turn it on.';
+
+  @override
+  String get yirPinned => 'Keep the recap card on Home all year';
+
+  @override
+  String get yirPinnedHint =>
+      'Otherwise it shows from 1 December to 31 January.';
+
+  @override
+  String get yirSaved => 'Saved.';
+
+  @override
+  String get yirNotAvailableTitle => 'Not open yet';
+
+  @override
+  String yirNotAvailableOn(String date) {
+    return 'This recap opens on $date.';
+  }
+
+  @override
+  String get yirNotAvailable => 'This recap is not open yet.';
+
+  @override
+  String get yirAllRecaps => 'All recaps';
+
+  @override
+  String get yirNothingTitle => 'Nothing to show for this period';
+
+  @override
+  String get yirNothingBody =>
+      'There are no records in this period yet. Sections without data are hidden, never shown as zero.';
+
+  @override
+  String get yirStory => 'Story';
+
+  @override
+  String get yirSummary => 'Summary';
+
+  @override
+  String get yirPrevious => 'Previous';
+
+  @override
+  String get yirNext => 'Next';
+
+  @override
+  String yirScreenOf(int index, int total) {
+    return 'Screen $index of $total';
+  }
+
+  @override
+  String get yirSeeSummary => 'See everything on one page';
+
+  @override
+  String get yirReducedMotionNote =>
+      'Showing the summary on one page because reduce motion is on.';
+
+  @override
+  String yirIntroTitle(String period) {
+    return '$period in review';
+  }
+
+  @override
+  String yirRange(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get yirIntroSoFar =>
+      'So far: this period has not ended yet, so the figures will still change.';
+
+  @override
+  String get yirOutroTitle => 'That\'s your recap';
+
+  @override
+  String get yirOutroBody =>
+      'Every figure came from your own records. Share a card with counts and percentages, or see everything on one page.';
+
+  @override
+  String get yirSecMoney => 'Money in and out';
+
+  @override
+  String get yirSecTopCategories => 'Top categories';
+
+  @override
+  String get yirSecTopMerchants => 'Top merchants';
+
+  @override
+  String get yirSecMonths => 'Biggest and quietest months';
+
+  @override
+  String get yirSecNoSpend => 'No-spend days';
+
+  @override
+  String get yirSecSubscriptions => 'Subscriptions';
+
+  @override
+  String get yirSecGoals => 'Goals';
+
+  @override
+  String get yirSecThinkTwice => 'Think Twice';
+
+  @override
+  String get yirSecGroups => 'Groups';
+
+  @override
+  String get yirSecCashDrawer => 'Cash Drawer';
+
+  @override
+  String get yirSecLoanInterest => 'Loan interest';
+
+  @override
+  String get yirSecCardInterest => 'Card interest';
+
+  @override
+  String get yirSecNetWorth => 'Net worth';
+
+  @override
+  String get yirSecReimbursements => 'Reimbursements';
+
+  @override
+  String yirInCurrency(String currency) {
+    return 'In $currency';
+  }
+
+  @override
+  String yirMoneyIn(String amount) {
+    return 'Money in: $amount';
+  }
+
+  @override
+  String yirMoneyOut(String amount) {
+    return 'Money out: $amount';
+  }
+
+  @override
+  String yirNet(String amount) {
+    return 'Difference: $amount';
+  }
+
+  @override
+  String yirSavingsRate(String percent) {
+    return 'Saved $percent of income';
+  }
+
+  @override
+  String yirTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirRankedRow(int rank, String name) {
+    return '$rank. $name';
+  }
+
+  @override
+  String yirShareOfSpending(String percent) {
+    return '$percent of spending';
+  }
+
+  @override
+  String yirBiggestMonth(String month, String amount) {
+    return 'Biggest month: $month, $amount';
+  }
+
+  @override
+  String yirQuietestMonth(String month, String amount) {
+    return 'Quietest month: $month, $amount';
+  }
+
+  @override
+  String yirNoSpendDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count no-spend days',
+      one: '1 no-spend day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirNoSpendShare(String percent, int count) {
+    return '$percent of the $count days counted';
+  }
+
+  @override
+  String yirLongestStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Longest streak: $count days',
+      one: 'Longest streak: 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirSubscriptionCost(String amount) {
+    return 'Paid for subscriptions: $amount';
+  }
+
+  @override
+  String yirSubscriptionPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirSubscriptionsCancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subscriptions cancelled',
+      one: '1 subscription cancelled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirGoalsReached(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count goals reached',
+      one: '1 goal reached',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirItemsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items skipped',
+      one: '1 item skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirKept(String amount) {
+    return 'Kept: $amount';
+  }
+
+  @override
+  String yirGroupExpenses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count group expenses split',
+      one: '1 group expense split',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirSettleUps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count settle-ups',
+      one: '1 settle-up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirUnexplainedCash(String amount) {
+    return 'Unexplained cash: $amount';
+  }
+
+  @override
+  String yirLoanInterest(String amount) {
+    return 'Loan interest paid: $amount';
+  }
+
+  @override
+  String yirCardInterest(String amount) {
+    return 'Card interest paid: $amount';
+  }
+
+  @override
+  String yirRecordsCounted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'From $count records',
+      one: 'From 1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yirNetWorthFromTo(String start, String end) {
+    return 'From $start to $end';
+  }
+
+  @override
+  String yirNetWorthChange(String amount) {
+    return 'Change: $amount';
+  }
+
+  @override
+  String yirNetWorthChangePercent(String amount, String percent) {
+    return 'Change: $amount ($percent)';
+  }
+
+  @override
+  String get yirNetWorthLive =>
+      'The end value is today\'s, while the period is running.';
+
+  @override
+  String yirRecovered(String amount) {
+    return 'Recovered: $amount';
+  }
+
+  @override
+  String yirClaims(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'From $count claims',
+      one: 'From 1 claim',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yirHowWeCounted => 'How we counted';
+
+  @override
+  String yirHowWeCountedFor(String figure) {
+    return 'How we counted: $figure';
+  }
+
+  @override
+  String yirSource(String source) {
+    return 'Same figure as: $source';
+  }
+
+  @override
+  String get yirFigMoneyIn => 'Money in';
+
+  @override
+  String get yirFigMoneyOut => 'Money out';
+
+  @override
+  String get yirFigSavingsRate => 'Savings rate';
+
+  @override
+  String get yirFigTopCategories => 'Top categories';
+
+  @override
+  String get yirFigTopMerchants => 'Top merchants';
+
+  @override
+  String get yirFigBiggestMonth => 'Biggest month';
+
+  @override
+  String get yirFigQuietestMonth => 'Quietest month';
+
+  @override
+  String get yirFigNoSpendDays => 'No-spend days';
+
+  @override
+  String get yirFigLongestStreak => 'Longest streak';
+
+  @override
+  String get yirFigSubscriptionCost => 'Subscription cost';
+
+  @override
+  String get yirFigSubscriptionsCancelled => 'Subscriptions cancelled';
+
+  @override
+  String get yirFigGoalsReached => 'Goals reached';
+
+  @override
+  String get yirFigKept => 'Kept';
+
+  @override
+  String get yirFigGroupExpenses => 'Group expenses split';
+
+  @override
+  String get yirFigSettleUps => 'Settle-ups';
+
+  @override
+  String get yirFigUnexplainedCash => 'Unexplained cash';
+
+  @override
+  String get yirFigLoanInterest => 'Loan interest';
+
+  @override
+  String get yirFigCardInterest => 'Card interest';
+
+  @override
+  String get yirFigNetWorthChange => 'Net-worth change';
+
+  @override
+  String get yirFigReimbursementsRecovered => 'Reimbursements recovered';
+
+  @override
+  String get yirRuleMoneyIn =>
+      'Income dated in the period, plus the part of a reimbursement that is not a claim payment. Transfers between your accounts, balance adjustments and opening balances never count. Each currency is shown on its own and never added to another.';
+
+  @override
+  String get yirRuleMoneyOut =>
+      'Expenses and your share of group expenses dated in the period, minus refunds and reimbursements (net spending, in your reimbursement view). Transfers never count. Each currency is shown on its own.';
+
+  @override
+  String get yirRuleSavingsRate =>
+      '(Money in − money out) ÷ money in, in the same currency, rounded to two decimal places of a percent. Shown only when there was income.';
+
+  @override
+  String get yirRuleTopCategories =>
+      'Your five categories with the most net spending in each currency, subcategories counted in their parent, with each one\'s share of that currency\'s spending.';
+
+  @override
+  String get yirRuleTopMerchants =>
+      'Your five merchants with the most net spending in each currency.';
+
+  @override
+  String get yirRuleBiggestMonth =>
+      'The month with the most net spending in each currency (the earlier month wins a tie).';
+
+  @override
+  String get yirRuleQuietestMonth =>
+      'The month with the least net spending in each currency, among months that had spending.';
+
+  @override
+  String get yirRuleNoSpendDays =>
+      'Days in your time zone with no expense and no share of a group expense in any currency, from the period\'s first day (or your first recorded transaction) up to its last day or today. Transfers, refunds and adjustments are not spending.';
+
+  @override
+  String get yirRuleLongestStreak =>
+      'The longest run of no-spend days in a row (the earliest one when two are as long).';
+
+  @override
+  String get yirRuleSubscriptionCost =>
+      'Payments linked to your subscriptions and dated in the period, per currency.';
+
+  @override
+  String get yirRuleSubscriptionsCancelled =>
+      'Subscriptions whose cancellation date is in the period.';
+
+  @override
+  String get yirRuleGoalsReached =>
+      'Your goals marked reached during the period (cancelled goals do not count).';
+
+  @override
+  String get yirRuleKept =>
+      'Think Twice items you decided to skip during the period, at their price when you skipped them. Kept is not income or savings anywhere else.';
+
+  @override
+  String get yirRuleGroupExpenses =>
+      'Group expenses dated in the period in which you had a share or paid (deleted expenses do not count).';
+
+  @override
+  String get yirRuleSettleUps =>
+      'Confirmed settle-ups dated in the period that you paid or received.';
+
+  @override
+  String get yirRuleUnexplainedCash =>
+      'Cash Drawer counts recorded as unexplained: missing cash, net of extra cash found. It is never part of spending.';
+
+  @override
+  String get yirRuleLoanInterest =>
+      'The interest of loan installments due in the period that is paid (payments cover interest first), as each loan\'s financial years show it.';
+
+  @override
+  String get yirRuleCardInterest =>
+      'Interest charged on your credit cards in the period, as Credit Card Manager records it.';
+
+  @override
+  String get yirRuleNetWorthChange =>
+      'Net worth at the end (today while the period is running, otherwise the last daily snapshot in it) minus net worth at your first daily snapshot in the period, per currency.';
+
+  @override
+  String get yirRuleReimbursementsRecovered =>
+      'Payments received on your reimbursement claims during the period, per currency.';
+
+  @override
+  String get yirShare => 'Share a card';
+
+  @override
+  String get yirShareTitle => 'Share card';
+
+  @override
+  String get yirShareIntro =>
+      'The card is drawn on this phone. It shows counts and percentages; nothing is uploaded to Montra.';
+
+  @override
+  String get yirShareShowAmounts => 'Show amounts on this card';
+
+  @override
+  String get yirShareShowAmountsHint =>
+      'Off by default, for this card only. It is not saved.';
+
+  @override
+  String get yirShareNothing =>
+      'There are no counts or percentages to put on a card for this period.';
+
+  @override
+  String get yirShareFooter => 'Counted with Montra';
+
+  @override
+  String get yirShareImage => 'Share image';
+
+  @override
+  String get yirShareFailed => 'The card could not be shared. Try again.';
+
+  @override
+  String yirShareMoneyLine(String currency, String moneyIn, String moneyOut) {
+    return '$currency: in $moneyIn, out $moneyOut';
+  }
+
+  @override
+  String get yirCardTitle => 'Your year in review';
+
+  @override
+  String yirCardBody(String period) {
+    return 'Your $period recap is ready to look back on.';
+  }
+
+  @override
+  String yirCardBodySoFar(String period) {
+    return 'Look back on $period so far.';
+  }
+
+  @override
+  String get qaddTitle => 'Quick Add';
+
+  @override
+  String get qaddProfileSubtitle =>
+      'Templates and favourites that record in one tap';
+
+  @override
+  String get qaddLimitsTemplates => 'Quick Add templates';
+
+  @override
+  String get qaddLimitsPins => 'Quick Add favourites';
+
+  @override
+  String get qaddRowLabel => 'Favourites: add in one tap';
+
+  @override
+  String get qaddManage => 'Manage';
+
+  @override
+  String get qaddManageSemantics => 'Manage Quick Add templates';
+
+  @override
+  String qaddPillOneTap(String name, String amount) {
+    return 'Add $name, $amount';
+  }
+
+  @override
+  String qaddPillAskAmount(String name) {
+    return 'Add $name, enter the amount';
+  }
+
+  @override
+  String qaddPillNeedsFixing(String name) {
+    return '$name, needs fixing';
+  }
+
+  @override
+  String qaddSuggestionPill(String name) {
+    return 'Save $name?';
+  }
+
+  @override
+  String qaddSuggestionSemantics(String name, String amount) {
+    return 'Suggestion: save $name, $amount, as a favourite';
+  }
+
+  @override
+  String qaddUsed(String amount, String name) {
+    return 'Added $amount · $name.';
+  }
+
+  @override
+  String get qaddUsedDuplicate => 'It looks like one you already recorded.';
+
+  @override
+  String get qaddUndo => 'Undo';
+
+  @override
+  String get qaddUndone => 'Removed. Your balances and budgets are as before.';
+
+  @override
+  String get qaddView => 'View';
+
+  @override
+  String get qaddAddNow => 'Add';
+
+  @override
+  String get qaddOpenFullForm => 'Open in the full form';
+
+  @override
+  String qaddAmountSent(String amount) {
+    return 'Amount sent: $amount';
+  }
+
+  @override
+  String get qaddAmountReceived => 'Amount received';
+
+  @override
+  String get qaddAmountReceivedHelp =>
+      'The accounts use different currencies, so enter what arrives each time.';
+
+  @override
+  String get qaddNeedsFixing => 'Needs fixing';
+
+  @override
+  String get qaddNeedsFixingBody =>
+      'This template points at something that is archived or deleted, so it cannot add in one tap until you fix it.';
+
+  @override
+  String get qaddEditTemplate => 'Edit template';
+
+  @override
+  String get qaddFixNow => 'Fix it';
+
+  @override
+  String get qaddFixHelp =>
+      'Choose the parts below again and save. The parts that still work are already filled in.';
+
+  @override
+  String get qaddProblemAccountInactive => 'The account is archived or closed.';
+
+  @override
+  String get qaddProblemToAccountInactive =>
+      'The account the money goes to is archived or closed.';
+
+  @override
+  String get qaddProblemCurrencyChanged =>
+      'The account\'s currency changed, so the saved amount no longer fits.';
+
+  @override
+  String get qaddProblemCategoryUnavailable =>
+      'The category was archived or deleted.';
+
+  @override
+  String get qaddProblemCategoryMismatch =>
+      'The category no longer fits this type.';
+
+  @override
+  String get qaddProblemMerchantUnavailable =>
+      'The merchant was archived or removed.';
+
+  @override
+  String get qaddProblemPaymentMethodUnavailable =>
+      'The payment method was removed.';
+
+  @override
+  String get qaddProblemTagUnavailable => 'A tag was archived or deleted.';
+
+  @override
+  String get qaddProblemOther =>
+      'Something this template uses is no longer available.';
+
+  @override
+  String get qaddSuggestionTitle => 'Save as a favourite?';
+
+  @override
+  String qaddSuggestionBody(String name, String amount, int times, int days) {
+    return 'You recorded $name for $amount $times times in the last $days days.';
+  }
+
+  @override
+  String qaddSuggestionWould(String category, String account) {
+    return 'It would save: $category · $account.';
+  }
+
+  @override
+  String get qaddSuggestionPinsFull =>
+      'You already have the most favourites you can pin, so it will be saved as a template you can pin later.';
+
+  @override
+  String get qaddSuggestionSave => 'Save as a favourite';
+
+  @override
+  String get qaddSuggestionSaveTemplate => 'Save as a template';
+
+  @override
+  String get qaddSuggestionDismiss => 'Don\'t suggest this again';
+
+  @override
+  String get qaddSuggestionLater => 'Not now';
+
+  @override
+  String get qaddSuggestionDismissed =>
+      'Okay. This will not be suggested again.';
+
+  @override
+  String get qaddSavedFavourite => 'Saved to your favourites.';
+
+  @override
+  String get qaddSavedTemplate => 'Saved as a template.';
+
+  @override
+  String get qaddSaved => 'Template saved.';
+
+  @override
+  String get qaddSavedNeedsFixing =>
+      'Saved. It needs fixing before it can add in one tap.';
+
+  @override
+  String get qaddIntro =>
+      'Templates of the transactions you add again and again. Pin up to 8 as favourites to record them in one tap from Home.';
+
+  @override
+  String get qaddLoading => 'Loading your templates';
+
+  @override
+  String get qaddEmptyTitle => 'No templates yet';
+
+  @override
+  String get qaddEmptyBody =>
+      'Save something you add often, like a daily chai or the metro fare, and record it in one tap. You can also save any transaction as a template from its page.';
+
+  @override
+  String get qaddNew => 'New template';
+
+  @override
+  String get qaddNewTitle => 'New template';
+
+  @override
+  String get qaddEditTitle => 'Edit template';
+
+  @override
+  String qaddCountTemplates(int count, int max) {
+    return '$count of $max templates';
+  }
+
+  @override
+  String qaddCountFavourites(int count, int max) {
+    return '$count of $max favourites';
+  }
+
+  @override
+  String get qaddSortLabel => 'Sort by';
+
+  @override
+  String get qaddSortPinned => 'Favourites first';
+
+  @override
+  String get qaddSortMostUsed => 'Most used';
+
+  @override
+  String get qaddSortRecent => 'Recently used';
+
+  @override
+  String get qaddSortName => 'Name';
+
+  @override
+  String get qaddTypeLabel => 'Type';
+
+  @override
+  String get qaddTypeOther => 'Template';
+
+  @override
+  String qaddActionsFor(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get qaddUseNow => 'Add now';
+
+  @override
+  String get qaddPin => 'Pin as a favourite';
+
+  @override
+  String get qaddUnpin => 'Unpin';
+
+  @override
+  String get qaddMoveUp => 'Move up';
+
+  @override
+  String get qaddMoveDown => 'Move down';
+
+  @override
+  String get qaddAmountAsked => 'Amount asked each time';
+
+  @override
+  String get qaddReceivedAsked =>
+      'Amount received asked each time (different currencies)';
+
+  @override
+  String qaddUsage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used $count times',
+      one: 'Used once',
+      zero: 'Not used yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String qaddLastUsed(String date) {
+    return 'last used $date';
+  }
+
+  @override
+  String qaddFavouriteAt(int position) {
+    return 'Favourite $position';
+  }
+
+  @override
+  String get qaddDeleteTitle => 'Delete this template?';
+
+  @override
+  String qaddDeleteBody(String name) {
+    return '\"$name\" will be removed. Transactions it recorded stay as they are.';
+  }
+
+  @override
+  String get qaddDeleted => 'Template deleted.';
+
+  @override
+  String get qaddNameLabel => 'Name';
+
+  @override
+  String get qaddNameHelp => 'Shown on the favourite. Up to 40 characters.';
+
+  @override
+  String get qaddNameRequired => 'Give the template a name.';
+
+  @override
+  String get qaddAmountHelp =>
+      'Leave it empty to be asked for the amount each time.';
+
+  @override
+  String get qaddAmountHelpCrossCurrency =>
+      'Leave it empty to be asked each time. The amount received is always asked, because the accounts use different currencies.';
+
+  @override
+  String get qaddChooseTags => 'Choose tags';
+
+  @override
+  String get qaddPinSwitch => 'Pin as a favourite';
+
+  @override
+  String get qaddPinSwitchHelp =>
+      'Favourites appear on Home and on the add-transaction screen. You can pin up to 8.';
+
+  @override
+  String get qaddSaveAsTemplate => 'Save as template';
+
+  @override
+  String get qaddSaveAsTemplateBody =>
+      'Keeps this transaction\'s account, category, merchant, payment method, tags, description and notes, so you can add it again quickly.';
+
+  @override
+  String get qaddKeepAmount => 'Keep the amount';
+
+  @override
+  String get qaddKeepAmountHelp =>
+      'Turn it off to be asked for the amount each time.';
+
+  @override
+  String get qaddErrNeedsFixing =>
+      'This template points at something that is archived or deleted. Edit it, or open the full form.';
+
+  @override
+  String get qaddErrAmountRequired => 'Enter the amount to use this template.';
+
+  @override
+  String get qaddErrToAmountRequired =>
+      'Enter the amount received to use this template.';
+
+  @override
+  String qaddErrPinLimit(String limit) {
+    return 'You can pin up to $limit favourites. Unpin one first.';
+  }
+
+  @override
+  String qaddErrRecordLimit(String limit) {
+    return 'You can keep up to $limit templates. Delete ones you no longer need.';
+  }
+
+  @override
+  String get qaddErrTypeUnsupported =>
+      'Only an expense, an income or a transfer can be saved as a template.';
+
+  @override
+  String qaddErrAmountCurrencyChanged(String currency) {
+    return 'Enter the amount again in the account\'s currency ($currency).';
+  }
+
+  @override
+  String get qaddErrAccountInactive =>
+      'This account is archived or closed. Choose another account, or restore it.';
+
+  @override
+  String get qaddErrContainsSecret =>
+      'Never keep card numbers, CVVs, PINs or OTPs in a template.';
+
+  @override
+  String get qaddErrChangedElsewhere =>
+      'This was changed somewhere else, so the latest version was loaded. Try again.';
+
+  @override
+  String get qaddErrNotFound => 'This template no longer exists.';
+
+  @override
+  String get calendarKindPremiumDue => 'Premium due';
+
+  @override
+  String get calendarKindPolicyEnds => 'Policy ends';
+
+  @override
+  String get homePlanInsurance => 'Insurance';
+
+  @override
+  String get limitsPolicies => 'Insurance policies (until deleted)';
+
+  @override
+  String get mmLivePolicy => 'Policy';
+
+  @override
+  String get notifCategoryInsurance => 'Insurance';
+
+  @override
+  String get searchSectionPolicies => 'Insurance policies';
+
+  @override
+  String get widgetInsurance => 'Premiums coming up';
+
+  @override
+  String get widgetInsuranceHelp =>
+      'Each policy\'s next premium due in the next 30 days or already past due.';
+
+  @override
+  String get insTitle => 'Insurance';
+
+  @override
+  String get insLoading => 'Loading your policies…';
+
+  @override
+  String get insAddPolicy => 'Add policy';
+
+  @override
+  String get insEmptyTitle => 'No policies yet';
+
+  @override
+  String get insEmptyBody =>
+      'Add your life, health, motor and other policies to see premiums coming up, renewals and the cover you have on record.';
+
+  @override
+  String get insUpcomingTitle => 'Premiums coming up';
+
+  @override
+  String get insNothingDue => 'No premium is due in the next 60 days.';
+
+  @override
+  String insCountsLine(int active, int inGrace, int lapsed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      active,
+      locale: localeName,
+      other: '$active active',
+      one: '1 active',
+    );
+    return '$_temp0 · $inGrace in grace · $lapsed lapsed';
+  }
+
+  @override
+  String insCoverTitle(String currency) {
+    return 'Cover on record in $currency';
+  }
+
+  @override
+  String get insLifeCover => 'Life cover (term and savings-linked)';
+
+  @override
+  String get insHealthCover => 'Health cover';
+
+  @override
+  String get insCurrenciesSeparate =>
+      'Amounts in different currencies are shown separately and never added together.';
+
+  @override
+  String get insTargetMet => 'Target met';
+
+  @override
+  String insTargetBelow(String amount) {
+    return 'Below your target by $amount';
+  }
+
+  @override
+  String get insNoTarget => 'No target set. Set your own to compare.';
+
+  @override
+  String insYourTarget(String amount) {
+    return 'Your target: $amount';
+  }
+
+  @override
+  String get insSetTarget => 'Set your target';
+
+  @override
+  String get insChangeTarget => 'Change your target';
+
+  @override
+  String get insTargetLifeTitle => 'Your life cover target';
+
+  @override
+  String get insTargetHealthTitle => 'Your health cover target';
+
+  @override
+  String get insTargetHelp =>
+      'This is your own figure. Montra never suggests how much cover you need.';
+
+  @override
+  String insTargetAmount(String currency) {
+    return 'Target ($currency)';
+  }
+
+  @override
+  String get insRemoveTarget => 'Remove the target';
+
+  @override
+  String get insAmountInvalid => 'Enter an amount, like 500000.';
+
+  @override
+  String insPremiumsPerYearTitle(String currency) {
+    return 'Premiums per year in $currency';
+  }
+
+  @override
+  String get insPremiumsPerYearTotal => 'Total per year';
+
+  @override
+  String insPremiumTimes(String premium, String total, int times) {
+    return '$premium × $times = $total';
+  }
+
+  @override
+  String insSinglePremiumsLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count single-premium policies are left out (not a yearly cost).',
+      one: '1 single-premium policy is left out (not a yearly cost).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insEndingSoonTitle => 'Ending soon';
+
+  @override
+  String get insRenewHint => 'Renew it or record how it ended';
+
+  @override
+  String get insPoliciesTitle => 'Policies';
+
+  @override
+  String get insFilterOpen => 'Open';
+
+  @override
+  String get insFilterEnded => 'Ended';
+
+  @override
+  String get insFilterAll => 'All';
+
+  @override
+  String get insNoPolicies => 'No policies here.';
+
+  @override
+  String get insNoEnded => 'No ended policies.';
+
+  @override
+  String insNextPremium(String date) {
+    return 'Next premium $date';
+  }
+
+  @override
+  String get insTermEnded => 'Term ended';
+
+  @override
+  String get insRemindersTitle => 'Reminders';
+
+  @override
+  String get insRemindDue => 'Premium due';
+
+  @override
+  String get insRemindDueHelp =>
+      '30 days, 7 days and 1 day before a premium is due.';
+
+  @override
+  String get insRemindGrace => 'In grace';
+
+  @override
+  String get insRemindGraceHelp =>
+      'When a premium is past due and the grace days have started.';
+
+  @override
+  String get insRemindEnds => 'Policy ends';
+
+  @override
+  String get insRemindEndsHelp => '30 days before a policy\'s term ends.';
+
+  @override
+  String get insOpen => 'Open Insurance';
+
+  @override
+  String get insCardEmpty => 'Add your policies to see premiums coming up.';
+
+  @override
+  String get insCardNothingDue => 'No premium is due in the next 30 days.';
+
+  @override
+  String insCardMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more waiting',
+      one: '1 more waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hcTitle => 'Money health check';
+
+  @override
+  String get hcShortcut => 'Health check';
+
+  @override
+  String get hcLoading => 'Working out your health check…';
+
+  @override
+  String get hcDescription =>
+      'A short checklist of measures of your own money, each with its number, how it was worked out and how it has moved. You decide what matters.';
+
+  @override
+  String get hcSettingsTooltip => 'Health check settings';
+
+  @override
+  String get hcHeroTitle => 'Measures in the good band';
+
+  @override
+  String hcHeadline(int good, int shown) {
+    return '$good of $shown in the good band';
+  }
+
+  @override
+  String hcHeroCounts(int watch, int attention, int notEnough) {
+    return '$watch to watch · $attention need attention · $notEnough without enough data';
+  }
+
+  @override
+  String get hcNoteRules =>
+      'The bands are common rules of thumb, not targets: change any threshold in settings. Nothing here is advice.';
+
+  @override
+  String hcNoteBase(String currency) {
+    return 'Only figures in $currency, your base currency, are counted; other currencies are listed as not included and never converted.';
+  }
+
+  @override
+  String get hcLiquidDefault =>
+      'Until you choose, your active cash, bank, savings and wallet accounts count as liquid.';
+
+  @override
+  String get hcSaveSnapshot => 'Save snapshot';
+
+  @override
+  String get hcSnapshotSaved => 'Snapshot saved';
+
+  @override
+  String get hcSavedToday =>
+      'You saved a snapshot today; you can save another tomorrow.';
+
+  @override
+  String hcLastSnapshot(String date) {
+    return 'Last snapshot: $date.';
+  }
+
+  @override
+  String get hcNoSnapshot => 'No snapshot saved yet.';
+
+  @override
+  String hcNextMonthly(String date) {
+    return 'A snapshot is saved for you on $date.';
+  }
+
+  @override
+  String get hcAllHidden =>
+      'Every measure is hidden. Show measures in settings.';
+
+  @override
+  String get hcHiddenTitle => 'Hidden measures';
+
+  @override
+  String get hcEmptyHint =>
+      'Most measures need more records: they are worked out from your accounts, transactions, budgets, bills, loans, cards and policies.';
+
+  @override
+  String get hcMeasureCushion => 'Cushion';
+
+  @override
+  String get hcMeasureSavingsRate => 'Savings rate';
+
+  @override
+  String get hcMeasureDebtLoad => 'Debt load';
+
+  @override
+  String get hcMeasureCardUtilization => 'Card utilization';
+
+  @override
+  String get hcMeasureBudgetsKept => 'Budgets kept';
+
+  @override
+  String get hcMeasureBillsOnTime => 'Bills on time';
+
+  @override
+  String get hcMeasureCoverOnRecord => 'Cover on record';
+
+  @override
+  String get hcMeasureRecordsUpToDate => 'Records up to date';
+
+  @override
+  String get hcMeasureUnknown => 'Measure';
+
+  @override
+  String get hcBandGood => 'Good';
+
+  @override
+  String get hcBandWatch => 'Watch';
+
+  @override
+  String get hcBandAttention => 'Attention';
+
+  @override
+  String get hcBandNotEnoughData => 'Not enough data';
+
+  @override
+  String get hcBandHidden => 'Hidden';
+
+  @override
+  String hcFigureMonths(String value) {
+    return '$value months';
+  }
+
+  @override
+  String hcFigureRecords(int days, String share) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days since your last transaction',
+      one: '1 day since your last transaction',
+    );
+    return '$_temp0 · $share uncategorized';
+  }
+
+  @override
+  String hcFigureCover(int count, int of) {
+    return '$count of $of on record';
+  }
+
+  @override
+  String get hcRuleOfThumb => 'The common rule of thumb.';
+
+  @override
+  String get hcYourThreshold => 'Your own threshold.';
+
+  @override
+  String hcThresholdsHigher(String good, String attention) {
+    return 'Good at $good or more · watch from $attention up to $good · attention below $attention.';
+  }
+
+  @override
+  String hcThresholdsLower(String good, String attention) {
+    return 'Good at $good or less · watch above $good up to $attention · attention above $attention.';
+  }
+
+  @override
+  String hcThresholdsMonths(String good, String attention) {
+    return 'Good at $good months or more · watch from $attention up to $good · attention below $attention months.';
+  }
+
+  @override
+  String hcThresholdsCover(String kinds) {
+    return 'Good when every kind you want ($kinds) is on record · watch when some are · attention when none is.';
+  }
+
+  @override
+  String hcThresholdsRecords(int goodDays, String share, int attentionDays) {
+    return 'Good within $goodDays days and at most $share uncategorized · attention after $attentionDays days · watch otherwise.';
+  }
+
+  @override
+  String get hcCoverHealth => 'health';
+
+  @override
+  String get hcCoverLife => 'life';
+
+  @override
+  String get hcHowWorkedOut => 'How this is worked out';
+
+  @override
+  String get hcHistory => 'History';
+
+  @override
+  String get hcGoToInputs => 'Go to where it lives';
+
+  @override
+  String get hcChooseEssentials => 'Choose essential categories';
+
+  @override
+  String hcNotIncluded(String currencies) {
+    return 'Not included (other currencies): $currencies.';
+  }
+
+  @override
+  String get hcRoundingDown =>
+      'Rounded down to the last place shown, so the figure never looks better than it is.';
+
+  @override
+  String get hcRoundingUp =>
+      'Rounded up to the last place shown, so the figure never looks better than it is.';
+
+  @override
+  String get hcCountedRecords => 'Counted records';
+
+  @override
+  String get hcYes => 'Yes';
+
+  @override
+  String get hcNo => 'No';
+
+  @override
+  String get hcFormulaCushion =>
+      'Balances of your liquid accounts today ÷ (essential spending over the last 3 full months ÷ 3), in months.';
+
+  @override
+  String get hcFormulaSavingsRate =>
+      '(Income − spending) ÷ income over the last 3 full months. Transfers are never income or spending; refunds reduce spending.';
+
+  @override
+  String get hcFormulaDebtLoad =>
+      '(Monthly EMIs of open loans + the minimum due of each card\'s latest statement) ÷ (income over the last 3 full months ÷ 3). A card EMI is counted once, in its card\'s minimum due.';
+
+  @override
+  String get hcFormulaCardUtilization =>
+      'Outstanding on cards that have a credit limit ÷ their limits.';
+
+  @override
+  String get hcFormulaBudgetsKept =>
+      'Budget periods that stayed within their limit ÷ budget periods, over the last 3 closed periods of each budget.';
+
+  @override
+  String get hcFormulaBillsOnTime =>
+      'Bills paid on or before their due date ÷ bills due, over the last 3 full months. Skipped bills were never due.';
+
+  @override
+  String get hcFormulaCoverOnRecord =>
+      'The kinds of cover you want on record (health, life) that have an active policy recorded in Insurance.';
+
+  @override
+  String get hcFormulaRecordsUpToDate =>
+      'Days since your latest transaction, and the share of the last 30 days\' income, expense and refund transactions without a category.';
+
+  @override
+  String hcPeriodMonths(String from, String to) {
+    return 'Covers $from to $to (the last 3 full months).';
+  }
+
+  @override
+  String hcPeriodBudgets(String from, String to) {
+    return 'Covers $from to $to (the last 3 closed periods of each budget).';
+  }
+
+  @override
+  String hcPeriod30Days(String from, String to) {
+    return 'Covers $from to $to (the last 30 days).';
+  }
+
+  @override
+  String hcPeriodToday(String from) {
+    return 'As of $from.';
+  }
+
+  @override
+  String get hcInputLiquidBalance => 'Liquid balances today';
+
+  @override
+  String get hcInputEssentialSpending => 'Essential spending, 3 months';
+
+  @override
+  String get hcInputIncome => 'Income, 3 months';
+
+  @override
+  String get hcInputSpending => 'Spending, 3 months';
+
+  @override
+  String get hcInputMonthsRecorded => 'Months with records (of 3)';
+
+  @override
+  String get hcInputMonthsCounted => 'Months averaged over';
+
+  @override
+  String get hcInputMonthlyEmis => 'Monthly EMIs';
+
+  @override
+  String get hcInputCardMinimumDues => 'Card minimum dues';
+
+  @override
+  String get hcInputCardsOutstanding => 'Outstanding on cards with a limit';
+
+  @override
+  String get hcInputCardsLimits => 'Their credit limits';
+
+  @override
+  String get hcInputCardsWithoutLimit => 'Cards without a limit (left out)';
+
+  @override
+  String get hcInputBudgetPeriodsKept => 'Budget periods within limit';
+
+  @override
+  String get hcInputBudgetPeriods => 'Budget periods';
+
+  @override
+  String get hcInputBillsPaidOnTime => 'Bills paid on time';
+
+  @override
+  String get hcInputBillsDue => 'Bills due';
+
+  @override
+  String get hcInputBillsPaymentDateUnknown =>
+      'Paid bills with no linked payment (left out)';
+
+  @override
+  String get hcInputHealthCover => 'Active health policy recorded';
+
+  @override
+  String get hcInputLifeCover => 'Active life policy recorded';
+
+  @override
+  String get hcInputDaysSinceLast => 'Days since your last transaction';
+
+  @override
+  String get hcInputLastTransaction => 'Last transaction';
+
+  @override
+  String get hcInputTransactions30 => 'Transactions in the last 30 days';
+
+  @override
+  String get hcInputUncategorized30 => 'Of those, without a category';
+
+  @override
+  String get hcPartNoLimit => 'No credit limit recorded: left out';
+
+  @override
+  String get hcPartNoStatement =>
+      'Statement not recorded: the minimum due is missing';
+
+  @override
+  String get hcPartBilledToCard =>
+      'A card EMI: counted once, in the card\'s minimum due';
+
+  @override
+  String get hcPartMoratorium => 'In a moratorium: no EMI is due now';
+
+  @override
+  String get hcReasonEssentialNotChosen =>
+      'Choose which spending categories are essential first: the cushion does not guess.';
+
+  @override
+  String get hcReasonNoLiquidAccounts =>
+      'No liquid account in your base currency.';
+
+  @override
+  String get hcReasonNoEssentialSpending =>
+      'No essential spending was recorded in the last 3 full months.';
+
+  @override
+  String get hcReasonMonthsNotRecorded =>
+      'Not every one of the last 3 full months has records in your base currency.';
+
+  @override
+  String get hcReasonNoIncome =>
+      'No income was recorded in the last 3 full months.';
+
+  @override
+  String get hcReasonCardStatementMissing =>
+      'A card that owes money has no statement recorded, so its minimum due is missing.';
+
+  @override
+  String get hcReasonNoCards => 'No credit card is managed in Cards.';
+
+  @override
+  String get hcReasonNoCardLimits =>
+      'None of your cards has a credit limit recorded.';
+
+  @override
+  String get hcReasonNoClosedBudgetPeriods =>
+      'No budget has a closed period yet in your base currency.';
+
+  @override
+  String get hcReasonNoBillsDue =>
+      'No bill fell due in the last 3 full months.';
+
+  @override
+  String get hcReasonNoTransactions => 'No transaction has been recorded yet.';
+
+  @override
+  String get hcReasonSourceUnavailable =>
+      'This measure\'s inputs are not available right now.';
+
+  @override
+  String get hcHistoryTitle => 'History';
+
+  @override
+  String get hcHistoryHelp =>
+      'From the snapshots saved on the 1st of each month and the ones you saved. Snapshots keep figures, not records.';
+
+  @override
+  String get hcHistoryLoading => 'Loading the history…';
+
+  @override
+  String get hcHistoryEmpty => 'No snapshots yet';
+
+  @override
+  String get hcHistoryEmptyBody =>
+      'Save a snapshot on the health check, or wait for the one saved for you on the 1st.';
+
+  @override
+  String hcHistorySummary(int count, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count snapshots from $from to $to.',
+      one: '1 snapshot from $from to $to.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hcHistoryMonthly => 'Monthly';
+
+  @override
+  String get hcHistoryManual => 'By you';
+
+  @override
+  String get hcHistoryNoFigure => 'No figure';
+
+  @override
+  String hcHistoryRow(String date, String kind, String figure, String band) {
+    return '$date · $kind · $figure · $band';
+  }
+
+  @override
+  String get hcSettingsTitle => 'Health check settings';
+
+  @override
+  String get hcSettingsLoading => 'Loading your settings…';
+
+  @override
+  String get hcSettingsSaved => 'Health check settings saved';
+
+  @override
+  String get hcSettingsSave => 'Save settings';
+
+  @override
+  String get hcSettingsInvalid => 'Enter a number with at most two decimals.';
+
+  @override
+  String get hcSettingsThresholds => 'Thresholds';
+
+  @override
+  String get hcSettingsThresholdsHelp =>
+      'Changing a threshold changes only the band, never the figure. Type percentages as numbers (30 means 30 %).';
+
+  @override
+  String hcSettingsRuleIs(String text) {
+    return 'Rule of thumb: $text';
+  }
+
+  @override
+  String get hcSettingsUseRule => 'Use the rule of thumb';
+
+  @override
+  String get hcSettingsGood => 'Good boundary';
+
+  @override
+  String get hcSettingsAttention => 'Attention boundary';
+
+  @override
+  String get hcSettingsGoodDays => 'Good within (days)';
+
+  @override
+  String get hcSettingsGoodShare => 'At most uncategorized (%)';
+
+  @override
+  String get hcSettingsAttentionDays => 'Attention after (days)';
+
+  @override
+  String get hcSettingsRequireHealth => 'I want health cover on record';
+
+  @override
+  String get hcSettingsRequireLife => 'I want life cover on record';
+
+  @override
+  String get hcSettingsLiquid => 'Liquid accounts';
+
+  @override
+  String get hcSettingsLiquidDefault => 'The default accounts';
+
+  @override
+  String get hcSettingsLiquidChosen => 'Accounts I choose';
+
+  @override
+  String get hcSettingsLiabilities => 'Cards and loans are never liquid.';
+
+  @override
+  String get hcSettingsEssential => 'Essential categories';
+
+  @override
+  String get hcSettingsEssentialHelp =>
+      'The spending the cushion is measured against, such as rent, groceries and utilities. None is chosen for you. A category includes its subcategories.';
+
+  @override
+  String get hcSettingsNoCategories =>
+      'You have no active spending categories.';
+
+  @override
+  String get hcSettingsHidden => 'Hidden measures';
+
+  @override
+  String hcSettingsHide(String name) {
+    return 'Hide $name';
+  }
+
+  @override
+  String get hcSettingsNotify =>
+      'Tell me when my monthly health check is ready';
+
+  @override
+  String get hcSettingsNotifyHelp =>
+      'Off by default. Sent once a month after the snapshot on the 1st; it never carries a figure.';
+
+  @override
+  String get hcErrorSavedToday =>
+      'You already saved a snapshot today. You can save another tomorrow.';
+
+  @override
+  String get hcErrorThresholdOrder =>
+      'The good boundary must be on the good side of the attention boundary.';
+
+  @override
+  String get hcErrorThresholdRange => 'A boundary is out of range.';
+
+  @override
+  String get hcErrorCoverRequired => 'Choose health, life or both.';
+
+  @override
+  String get hcErrorLiabilityNotLiquid => 'Cards and loans are never liquid.';
+
+  @override
+  String get hcErrorChangedElsewhere =>
+      'Your settings were changed somewhere else. We loaded what is saved now: make your changes again.';
+
+  @override
+  String get hcCardNoAttention => 'No measure is in the attention band.';
+
+  @override
+  String hcCardAttention(String names) {
+    return 'Needs attention: $names.';
+  }
+
+  @override
+  String get hcCardNote =>
+      'Rules of thumb, not advice: open the health check for every formula.';
+
+  @override
+  String get hcCardOpen => 'Open the health check';
+
+  @override
+  String get widgetHealthCheck => 'Money health check';
+
+  @override
+  String get widgetHealthCheckHelp =>
+      'How many of your health check measures are in the good band, and which need attention. No score.';
+
+  @override
+  String get notifCategoryHealthCheck => 'Health check';
+
+  @override
+  String get insKindTermLife => 'Term life';
+
+  @override
+  String get insKindSavingsLife => 'Savings-linked life';
+
+  @override
+  String get insKindHealth => 'Health';
+
+  @override
+  String get insKindAccident => 'Personal accident';
+
+  @override
+  String get insKindCritical => 'Critical illness';
+
+  @override
+  String get insKindMotor => 'Motor';
+
+  @override
+  String get insKindHome => 'Home';
+
+  @override
+  String get insKindTravel => 'Travel';
+
+  @override
+  String get insKindOther => 'Other';
+
+  @override
+  String get insFreqMonthly => 'Monthly';
+
+  @override
+  String get insFreqQuarterly => 'Quarterly';
+
+  @override
+  String get insFreqHalfYearly => 'Half-yearly';
+
+  @override
+  String get insFreqYearly => 'Yearly';
+
+  @override
+  String get insFreqOnce => 'Once (single premium)';
+
+  @override
+  String get insStatusActive => 'Active';
+
+  @override
+  String get insStatusInGrace => 'In grace';
+
+  @override
+  String get insStatusLapsed => 'Lapsed (as recorded)';
+
+  @override
+  String get insStatusMatured => 'Matured';
+
+  @override
+  String get insStatusSurrendered => 'Surrendered';
+
+  @override
+  String get insStatusClaimedOut => 'Claimed out';
+
+  @override
+  String get insStatusClosed => 'Closed';
+
+  @override
+  String insStatusSemantics(String status) {
+    return 'Policy status: $status';
+  }
+
+  @override
+  String get insDuePaid => 'Paid';
+
+  @override
+  String get insDueToday => 'Due today';
+
+  @override
+  String get insDueInGrace => 'In grace';
+
+  @override
+  String get insDueOverdue => 'Overdue (lapsed)';
+
+  @override
+  String get insDueMissed => 'Missed before reinstating';
+
+  @override
+  String get insDueUpcoming => 'Upcoming';
+
+  @override
+  String get insDueTodayText => 'Due today';
+
+  @override
+  String insDueInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Due in $days days',
+      one: 'Due in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insDaysPastDue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days past due',
+      one: '1 day past due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insEndsToday => 'Ends today';
+
+  @override
+  String insEndsInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ends in $days days',
+      one: 'Ends in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insEndedDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ended $days days ago',
+      one: 'Ended 1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insClaimFiled => 'Filed';
+
+  @override
+  String get insClaimInReview => 'In review';
+
+  @override
+  String get insClaimSettled => 'Settled';
+
+  @override
+  String get insClaimPartlySettled => 'Partly settled';
+
+  @override
+  String get insClaimRejected => 'Rejected';
+
+  @override
+  String get insClaimWithdrawn => 'Withdrawn';
+
+  @override
+  String get insNewTitle => 'Add a policy';
+
+  @override
+  String get insEditTitle => 'Edit policy';
+
+  @override
+  String get insKind => 'Kind of policy';
+
+  @override
+  String get insCurrency => 'Currency';
+
+  @override
+  String get insCurrencyHelp =>
+      'The currency of the cover and the premium. It cannot change later.';
+
+  @override
+  String get insLabel => 'Label';
+
+  @override
+  String get insLabelHelp =>
+      'A name you recognise, like \"Family health floater\". Not the policy number.';
+
+  @override
+  String get insLabelRequired => 'Enter a label.';
+
+  @override
+  String get insInsurer => 'Insurer';
+
+  @override
+  String get insRefLast4 => 'Last 4 characters of the policy number';
+
+  @override
+  String get insRefLast4Help =>
+      'Optional. Montra never stores a full policy number, only its last 4 letters or digits so you can tell policies apart.';
+
+  @override
+  String get insCoveredPeople => 'Who is covered';
+
+  @override
+  String get insNominees => 'Nominees';
+
+  @override
+  String get insNamesHelp => 'Names only, up to 10. Type a name and tap add.';
+
+  @override
+  String get insNamesFull => 'You can add up to 10 names.';
+
+  @override
+  String insNameAdd(String field) {
+    return 'Add to $field';
+  }
+
+  @override
+  String insNameRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get insTermSection => 'Term and cover';
+
+  @override
+  String get insStartOn => 'Start date';
+
+  @override
+  String get insStartRequired => 'Choose the start date.';
+
+  @override
+  String get insNoEndDate => 'No end date (whole life)';
+
+  @override
+  String get insNoEndDateHelp => 'A policy with no end date never ends.';
+
+  @override
+  String get insEndOn => 'End date';
+
+  @override
+  String insCoverAmount(String currency) {
+    return 'Cover amount (sum insured, $currency)';
+  }
+
+  @override
+  String get insCoverHelp =>
+      'Optional. It counts in cover on record while the policy is active or in grace.';
+
+  @override
+  String get insPremiumSection => 'Premium';
+
+  @override
+  String get insPaysPremium => 'I pay a premium for this policy';
+
+  @override
+  String get insPaysPremiumHelp =>
+      'Turn off for cover you do not pay for yourself, like an employer\'s policy.';
+
+  @override
+  String insPremiumAmount(String currency) {
+    return 'Premium ($currency)';
+  }
+
+  @override
+  String get insPremiumRequired => 'Enter the premium amount.';
+
+  @override
+  String get insFrequency => 'How often it is paid';
+
+  @override
+  String get insFrequencyChangeHelp =>
+      'Changing it keeps the premiums already paid and rebuilds the ones after them from the next premium date.';
+
+  @override
+  String get insFirstDueOn => 'First premium date';
+
+  @override
+  String get insFirstDueDefault => 'The start date';
+
+  @override
+  String get insFirstDueHelp =>
+      'Later premiums keep its day of the month; a shorter month uses its last day.';
+
+  @override
+  String get insNextDueOn => 'Next premium date';
+
+  @override
+  String get insNextDueKeep => 'Keep the schedule';
+
+  @override
+  String get insNextDueHelp =>
+      'Optional. The schedule runs from this date. Needed when you change the frequency and no premium is waiting.';
+
+  @override
+  String get insGraceDays => 'Grace days';
+
+  @override
+  String get insGraceHelp =>
+      'Days after a due date before the policy counts as lapsed (0 to 365).';
+
+  @override
+  String get insGraceInvalid => 'Enter grace days from 0 to 365.';
+
+  @override
+  String get insContactSection => 'Agent and notes';
+
+  @override
+  String get insAgentLabel => 'Agent or helpline';
+
+  @override
+  String get insAgentPhone => 'Agent or helpline phone';
+
+  @override
+  String get insAgentPhoneHelp =>
+      'With + and the country code, 10 digits, a short helpline or a toll-free 1800 number.';
+
+  @override
+  String get insTopUpNote => 'Top-up (as text)';
+
+  @override
+  String get insRoomRentNote => 'Room-rent limit (as text)';
+
+  @override
+  String get insVehicle => 'Vehicle';
+
+  @override
+  String get insVehicleHelp =>
+      'Optional: the vehicle in Things I Own this policy covers.';
+
+  @override
+  String get insVehicleError =>
+      'Your items could not be loaded. You can still save without a vehicle.';
+
+  @override
+  String get insVehicleNone => 'No vehicle';
+
+  @override
+  String get insNotes => 'Notes';
+
+  @override
+  String get insSave => 'Save';
+
+  @override
+  String get insTermsLocked =>
+      'This policy has ended, so its dates, cover and premium stay as they were. Reopen it to change them.';
+
+  @override
+  String get insPolicy => 'Policy';
+
+  @override
+  String get insEdit => 'Edit';
+
+  @override
+  String get insReinstate => 'Reinstate';
+
+  @override
+  String get insReinstateTitle => 'Reinstate this policy?';
+
+  @override
+  String get insReinstateBody =>
+      'It becomes active from today. Premiums left unpaid until now stop lapsing it and can still be paid; the next premium decides its status.';
+
+  @override
+  String get insReinstated => 'Policy reinstated.';
+
+  @override
+  String get insRenew => 'Renew';
+
+  @override
+  String get insRenewTitle => 'Renew for a new term';
+
+  @override
+  String get insRenewHelp =>
+      'The new term gets its own dates, premium and cover. The earlier term and its payments stay as history.';
+
+  @override
+  String get insRenewDatesRequired =>
+      'Choose the new term\'s start and end dates.';
+
+  @override
+  String get insEnd => 'Record the end';
+
+  @override
+  String get insEndTitle => 'How did this policy end?';
+
+  @override
+  String get insEndHelp =>
+      'Its history stays. You can reopen it if this was a mistake.';
+
+  @override
+  String get insEndHow => 'It';
+
+  @override
+  String get insEndDate => 'Date';
+
+  @override
+  String get insDateRequired => 'Choose a date.';
+
+  @override
+  String get insReopen => 'Reopen';
+
+  @override
+  String get insReopened => 'Policy reopened.';
+
+  @override
+  String get insDelete => 'Delete';
+
+  @override
+  String get insDeleteTitle => 'Delete this policy?';
+
+  @override
+  String get insDeleteBody =>
+      'Its terms, payments, claims and document links are deleted for good. Linked transactions and your files stay untouched.';
+
+  @override
+  String get insDeleted => 'Policy deleted.';
+
+  @override
+  String get insDetailsTitle => 'Details';
+
+  @override
+  String get insRefRow => 'Policy number ends with';
+
+  @override
+  String insRefSemantics(String last4) {
+    return 'Policy number ending $last4';
+  }
+
+  @override
+  String get insCoverRow => 'Cover (sum insured)';
+
+  @override
+  String insCoverValue(String amount) {
+    return 'Cover $amount';
+  }
+
+  @override
+  String get insPremiumRow => 'Premium';
+
+  @override
+  String get insPremiumPerYear => 'Premium per year';
+
+  @override
+  String get insTermRow => 'Term';
+
+  @override
+  String insTermRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String insTermNoEnd(String start) {
+    return 'From $start, no end date';
+  }
+
+  @override
+  String insGraceDaysValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insReinstatedOn => 'Reinstated on';
+
+  @override
+  String get insNextPremiumTitle => 'Next premium';
+
+  @override
+  String get insNoScheduleText =>
+      'No premium schedule: you do not pay a premium for this policy.';
+
+  @override
+  String get insScheduleDone => 'Every premium of this term is paid.';
+
+  @override
+  String insGraceEnds(String date) {
+    return 'Grace ends $date';
+  }
+
+  @override
+  String insLapsedOn(String date) {
+    return 'Lapsed (as recorded) from $date';
+  }
+
+  @override
+  String insEndedOn(String date) {
+    return 'Ended on $date';
+  }
+
+  @override
+  String get insScheduleTitle => 'Premium schedule';
+
+  @override
+  String get insPay => 'Pay';
+
+  @override
+  String insPaidOn(String date) {
+    return 'Paid on $date';
+  }
+
+  @override
+  String insAddToTaxSaver(String category) {
+    return 'Add to Tax Saver ($category)';
+  }
+
+  @override
+  String get insRemovePayment => 'Remove payment';
+
+  @override
+  String get insRemovePaymentTitle => 'Remove this payment?';
+
+  @override
+  String get insRemovePaymentBody =>
+      'The premium becomes unpaid again. The payment stays as history and the transaction is not touched.';
+
+  @override
+  String get insPaymentRemoved => 'Payment removed.';
+
+  @override
+  String get insPaymentsTitle => 'Payments';
+
+  @override
+  String insPaymentFor(String date, int term) {
+    return 'Premium of $date (term $term)';
+  }
+
+  @override
+  String get insPaymentLinked => 'Linked transaction';
+
+  @override
+  String get insPaymentRecorded => 'Recorded from the due row';
+
+  @override
+  String get insPaymentRemovedState => 'Removed';
+
+  @override
+  String get insPaymentVoided => 'Transaction voided: not paid';
+
+  @override
+  String get insTermsTitle => 'Terms';
+
+  @override
+  String insTermNumber(int number) {
+    return 'Term $number';
+  }
+
+  @override
+  String get insTermCurrent => 'Current';
+
+  @override
+  String get insClaimsTitle => 'Claims';
+
+  @override
+  String get insAddClaim => 'Log a claim';
+
+  @override
+  String get insEditClaim => 'Edit claim';
+
+  @override
+  String get insNoClaims => 'No claims logged.';
+
+  @override
+  String get insClaimDate => 'Claim date';
+
+  @override
+  String get insClaimWhatFor => 'What it is for';
+
+  @override
+  String insClaimedAmount(String currency) {
+    return 'Amount claimed ($currency)';
+  }
+
+  @override
+  String insClaimedValue(String amount) {
+    return 'Claimed $amount';
+  }
+
+  @override
+  String insSettledAmount(String currency) {
+    return 'Amount settled ($currency)';
+  }
+
+  @override
+  String insSettledValue(String amount) {
+    return 'Settled $amount';
+  }
+
+  @override
+  String get insClaimStatus => 'Status';
+
+  @override
+  String get insClaimRequired =>
+      'Say what the claim is for and the amount claimed.';
+
+  @override
+  String get insClaimTransaction => 'Money received';
+
+  @override
+  String get insClaimTransactionHelp =>
+      'Optional: your income transaction that received the settlement.';
+
+  @override
+  String get insClaimTransactionNone => 'Not linked';
+
+  @override
+  String get insClaimTransactionLinked => 'Linked transaction';
+
+  @override
+  String get insClaimDeleteTitle => 'Delete this claim?';
+
+  @override
+  String get insClaimDeleteBody =>
+      'It is removed from the log. Its files stay in your files and a linked transaction is not touched.';
+
+  @override
+  String get insClaimDeleted => 'Claim deleted.';
+
+  @override
+  String get insDocumentsTitle => 'Documents';
+
+  @override
+  String get insNoDocuments => 'No documents attached.';
+
+  @override
+  String get insAddDocument => 'Attach a document';
+
+  @override
+  String get insDocumentAttached => 'Document attached.';
+
+  @override
+  String get insDocumentDetached => 'Document detached.';
+
+  @override
+  String get insDocumentUnnamed => 'Document';
+
+  @override
+  String get insDocumentProcessing => 'Processing';
+
+  @override
+  String get insDetach => 'Detach';
+
+  @override
+  String get insDetachTitle => 'Detach this document?';
+
+  @override
+  String get insDetachBody => 'The file stays in your files.';
+
+  @override
+  String insDetachNamed(String name) {
+    return 'Detach $name';
+  }
+
+  @override
+  String insPayTitle(String date) {
+    return 'Pay the premium of $date';
+  }
+
+  @override
+  String get insPayLink => 'Link a transaction';
+
+  @override
+  String get insPayRecord => 'Record the expense';
+
+  @override
+  String get insCandidatesHelp =>
+      'Your posted expenses near the due date that pay no premium yet. Exact amounts first.';
+
+  @override
+  String get insNoCandidates =>
+      'No matching expense was found. Record the expense instead.';
+
+  @override
+  String get insExactAmount => 'Exact amount';
+
+  @override
+  String get insPickTransaction => 'Choose the transaction that paid it.';
+
+  @override
+  String get insRecordHelp =>
+      'Montra records the expense in your account and links it to this premium.';
+
+  @override
+  String get insAccount => 'Account';
+
+  @override
+  String get insPickAccount => 'Choose an account';
+
+  @override
+  String get insNoAccounts => 'You have no open account in this currency.';
+
+  @override
+  String get insPaidOnLabel => 'Paid on';
+
+  @override
+  String get insErrPremiumAfterEnd =>
+      'The premium date must fall before the end date.';
+
+  @override
+  String get insErrNextDueRequired =>
+      'Enter the next premium date: the new schedule runs from it.';
+
+  @override
+  String get insErrPolicyEnded =>
+      'This policy has ended. Reopen it before changing its terms or premiums.';
+
+  @override
+  String get insErrRenewalOverlaps =>
+      'The new term must start on or after the day the current term ends.';
+
+  @override
+  String get insErrPremiumPaid => 'This premium is already paid.';
+
+  @override
+  String get insErrNotADueDate => 'Choose one of the policy\'s premium dates.';
+
+  @override
+  String get insErrNoSchedule =>
+      'This policy has no premium schedule. Add the premium and its frequency first.';
+
+  @override
+  String get insErrAlreadyRemoved => 'This payment was already removed.';
+
+  @override
+  String get insErrExpenseUnavailable =>
+      'Recording the expense is not available right now. Link an existing transaction instead.';
+
+  @override
+  String get insErrClaimTxMismatch =>
+      'Choose your posted income transaction in the policy\'s currency.';
+
+  @override
+  String get insErrClaimTxLinked =>
+      'This transaction is already linked to another claim.';
+
+  @override
+  String get insErrSettledRequired => 'Enter the amount settled.';
+
+  @override
+  String get insErrSettledNotAllowed =>
+      'Only a settled or partly settled claim has an amount settled.';
+
+  @override
+  String get insErrSettledNotPartial =>
+      'A partly settled claim settles less than the amount claimed.';
+
+  @override
+  String get insErrClaimNotSettled =>
+      'Only a settled or partly settled claim links to the money received.';
+
+  @override
+  String get insErrWrongFilePurpose =>
+      'Attach a file uploaded as an insurance document.';
+
+  @override
+  String get insErrDocumentNotReady =>
+      'This file is not ready yet. Finish the upload, then attach it.';
+
+  @override
+  String get insErrMaskedOnly =>
+      'Keep only a label or the last 4 characters. Montra never stores a full policy number.';
+
+  @override
+  String get insErrContainsSecret =>
+      'Never store policy, card or account numbers, CVVs, PINs, OTPs or passwords here.';
+
+  @override
+  String get insErrInvalidPhone =>
+      'Enter a phone number with + and the country code, 10 digits, a short helpline or a toll-free 1800 number.';
+
+  @override
+  String get insErrTransactionLinked =>
+      'This transaction already pays another premium.';
+
+  @override
+  String get insErrTransactionMismatch =>
+      'This transaction cannot pay the premium: choose your posted expense in the policy\'s currency.';
+
+  @override
+  String get insErrAccountNotEligible =>
+      'Choose an account in the policy\'s currency that is not closed.';
+
+  @override
+  String get insErrRenewalNotSupported =>
+      'Only health, motor, home and travel policies are renewed for a new term.';
+
+  @override
+  String get insErrDocumentAttached => 'This file is already attached.';
+
+  @override
+  String get insErrTooManyNames => 'Add at most 10 names.';
+
+  @override
+  String insErrRecordLimit(String limit) {
+    return 'You have reached the limit of $limit here. Delete ones you no longer need.';
+  }
+
+  @override
+  String get forecastTitle => 'Cash-flow forecast';
+
+  @override
+  String get forecastHomeShortcut => 'Forecast';
+
+  @override
+  String get forecastWidgetTitle => 'Safe to spend';
+
+  @override
+  String get forecastWidgetHelp =>
+      'What you can spend until money next comes in, from scheduled and planned items only.';
+
+  @override
+  String get forecastCalendarLowBalance => 'Low balance ahead';
+
+  @override
+  String get forecastNotifCategory => 'Cash-flow forecast';
+
+  @override
+  String get forecastOpen => 'Open forecast';
+
+  @override
+  String get forecastPlannedTitle => 'Planned items';
+
+  @override
+  String get forecastSettingsTitle => 'Forecast settings';
+
+  @override
+  String get forecastEmptyTitle => 'No accounts to project';
+
+  @override
+  String get forecastEmptyBody =>
+      'Add an account to see where your balances are heading.';
+
+  @override
+  String get forecastEmptyAction => 'Go to Accounts';
+
+  @override
+  String get forecastCardNoAccounts =>
+      'Add an account to see what is safe to spend.';
+
+  @override
+  String get forecastHorizonLabel => 'How far ahead';
+
+  @override
+  String forecastDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get forecastIncludePending => 'Include pending transactions';
+
+  @override
+  String get forecastIncludePendingHelp =>
+      'Today\'s balances are your tracked balances, which include pending transactions. Turn this off to leave them out.';
+
+  @override
+  String forecastPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending transactions',
+      one: '1 pending transaction',
+      zero: 'No pending transactions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String forecastRange(String range) {
+    return 'Forecast for $range';
+  }
+
+  @override
+  String get forecastWhatIfTitle => 'What-if: nothing is saved';
+
+  @override
+  String forecastWhatIfBody(int off, int added) {
+    String _temp0 = intl.Intl.pluralLogic(
+      off,
+      locale: localeName,
+      other: '$off items switched off',
+      one: '1 item switched off',
+      zero: 'No items switched off',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      added,
+      locale: localeName,
+      other: '$added added',
+      one: '1 added',
+      zero: 'none added',
+    );
+    return '$_temp0, $_temp1. This changes only this view; your records stay as they are.';
+  }
+
+  @override
+  String get forecastWhatIfReset => 'Reset';
+
+  @override
+  String forecastWhatIfAdded(String direction, String amount, String date) {
+    return '$direction · $amount · $date';
+  }
+
+  @override
+  String forecastWhatIfRemove(String label) {
+    return 'Remove $label from this what-if';
+  }
+
+  @override
+  String get forecastWhatIfAdd => 'Add a what-if item';
+
+  @override
+  String get forecastWhatIfSheetNote =>
+      'See the effect of an income or expense that is not planned. Nothing is saved.';
+
+  @override
+  String get forecastWhatIfTry => 'Show the effect';
+
+  @override
+  String get forecastSpendingDefault =>
+      'Using your everyday accounts until you choose your spending accounts.';
+
+  @override
+  String get forecastChooseSpending => 'Choose spending accounts';
+
+  @override
+  String get forecastSafeTitle => 'Safe to spend';
+
+  @override
+  String get forecastSafeNone =>
+      'No spending accounts yet, so there is no safe-to-spend figure.';
+
+  @override
+  String forecastSafeCurrency(String currency) {
+    return 'Safe to spend in $currency';
+  }
+
+  @override
+  String get forecastShortLabel => 'Short';
+
+  @override
+  String forecastShortBy(String amount, String date) {
+    return 'Short by $amount before $date';
+  }
+
+  @override
+  String forecastSafeUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String forecastNoIncome(int days, String date) {
+    return 'No income is scheduled in the next $days days, so everything up to $date is counted.';
+  }
+
+  @override
+  String forecastNextIncome(String date) {
+    return 'Next income: $date';
+  }
+
+  @override
+  String forecastShowFormula(String currency) {
+    return 'How this is worked out ($currency)';
+  }
+
+  @override
+  String get forecastFormula => 'Balance − outflows − buffers';
+
+  @override
+  String get forecastFormulaBalance =>
+      'Today\'s balance of your spending accounts';
+
+  @override
+  String get forecastFormulaOutflows => '− Scheduled and planned outflows';
+
+  @override
+  String get forecastFormulaBuffers => '− Buffers';
+
+  @override
+  String get forecastFormulaResult => '= Safe to spend';
+
+  @override
+  String get forecastFormulaShort => '= Short by';
+
+  @override
+  String get forecastWindow => 'Window';
+
+  @override
+  String get forecastFormulaAccounts => 'Spending accounts';
+
+  @override
+  String forecastBufferOf(String amount) {
+    return 'Buffer $amount';
+  }
+
+  @override
+  String forecastFormulaItems(int count) {
+    return 'Counted outflows ($count)';
+  }
+
+  @override
+  String get forecastFormulaNoItems =>
+      'No scheduled or planned outflows in this window.';
+
+  @override
+  String get forecastIncomeNotCounted =>
+      'Expected today or overdue: not counted until you record it';
+
+  @override
+  String forecastItemOn(String label, String kind, String date) {
+    return '$label · $kind · $date';
+  }
+
+  @override
+  String get forecastLowTitle => 'Low balance';
+
+  @override
+  String get forecastNoLowDays => 'No account is projected under its buffer.';
+
+  @override
+  String forecastLowDaysSummary(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count low days',
+      one: '1 low day',
+    );
+    return '$_temp0, first on $date';
+  }
+
+  @override
+  String forecastStretch(String range, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$range ($_temp0)';
+  }
+
+  @override
+  String forecastStretchLowest(String amount, String date) {
+    return 'Lowest $amount on $date';
+  }
+
+  @override
+  String get forecastChartTitle => 'Projected balance';
+
+  @override
+  String forecastChartSummary(
+    String name,
+    String opening,
+    String closing,
+    String date,
+    String lowest,
+    String lowestDate,
+    int low,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      low,
+      locale: localeName,
+      other: '$low low days.',
+      one: '1 low day.',
+      zero: 'No low days.',
+    );
+    return '$name: $opening today, $closing on $date. Lowest $lowest on $lowestDate. $_temp0';
+  }
+
+  @override
+  String get forecastLegendBalance => 'Projected balance';
+
+  @override
+  String get forecastLegendBuffer => 'Buffer (dashed)';
+
+  @override
+  String get forecastLegendLow => 'Low day (triangle)';
+
+  @override
+  String get forecastLowLabel => 'Low';
+
+  @override
+  String forecastDayChange(String amount) {
+    return 'Change $amount';
+  }
+
+  @override
+  String get forecastOpening => 'Today';
+
+  @override
+  String get forecastPendingNet => 'Pending part of today\'s balance';
+
+  @override
+  String forecastClosing(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String forecastLowestOn(String date) {
+    return 'Lowest point, on $date';
+  }
+
+  @override
+  String get forecastBuffer => 'Buffer';
+
+  @override
+  String get forecastLiabilityNote =>
+      'Cards and loans have no buffer and are never low; a negative balance is an amount owed.';
+
+  @override
+  String forecastAccountLowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days under the buffer',
+      one: '1 day under the buffer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get forecastCurrencyTitle => 'Totals by currency';
+
+  @override
+  String forecastCurrencyAccounts(String currency, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts',
+      one: '1 account',
+    );
+    return '$currency: $_temp0 (cards and loans not included)';
+  }
+
+  @override
+  String forecastItemsTitle(int count) {
+    return 'Counted items ($count)';
+  }
+
+  @override
+  String get forecastNoItems => 'No scheduled or planned items in this period.';
+
+  @override
+  String forecastWeekOf(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String forecastKindOn(String kind, String date) {
+    return '$kind · $date';
+  }
+
+  @override
+  String forecastIntoAccount(String account) {
+    return 'Into $account';
+  }
+
+  @override
+  String forecastFromAccount(String account) {
+    return 'From $account';
+  }
+
+  @override
+  String forecastTransferAccounts(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String forecastAccountLine(String account) {
+    return 'Account: $account';
+  }
+
+  @override
+  String get forecastAccountFromDefault => 'Taken from your default account';
+
+  @override
+  String forecastOverdue(String date) {
+    return 'Overdue since $date: counts today';
+  }
+
+  @override
+  String get forecastOpenSource => 'Open';
+
+  @override
+  String forecastOpenSourceOf(String label) {
+    return 'Open $label';
+  }
+
+  @override
+  String forecastCountItem(String label) {
+    return 'Count $label in the forecast';
+  }
+
+  @override
+  String get forecastCounted => 'Counted';
+
+  @override
+  String get forecastCountAgain => 'Count again';
+
+  @override
+  String get forecastExcludedTitle => 'Not counted';
+
+  @override
+  String forecastExcludedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items were left out of the totals.',
+      one: '1 item was left out of the totals.',
+      zero: 'No items were left out of the totals.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get forecastNotesTitle => 'How this forecast is built';
+
+  @override
+  String get forecastDefaultAccountNote =>
+      'Some items name no account, so they are taken from your default account.';
+
+  @override
+  String get forecastNoteOnlyScheduled =>
+      'Only scheduled and planned items are counted; everyday spending is not predicted.';
+
+  @override
+  String get forecastNoteCurrenciesSeparate =>
+      'Each currency is shown separately; currencies are never added together.';
+
+  @override
+  String get forecastNotePendingIncluded =>
+      'Today\'s balances include pending transactions.';
+
+  @override
+  String get forecastNotePendingExcluded =>
+      'Pending transactions are left out of today\'s balances.';
+
+  @override
+  String get forecastNoteEstimates =>
+      'Amounts that vary are estimates and are labelled as such.';
+
+  @override
+  String get forecastNoteOverdue => 'Overdue unpaid items count today.';
+
+  @override
+  String get forecastKindBill => 'Bill';
+
+  @override
+  String get forecastKindRecurring => 'Recurring';
+
+  @override
+  String get forecastKindSubscription => 'Subscription';
+
+  @override
+  String get forecastKindLoanEmi => 'Loan EMI';
+
+  @override
+  String get forecastKindCardDue => 'Card due';
+
+  @override
+  String get forecastKindSip => 'SIP instalment';
+
+  @override
+  String get forecastKindDepositMaturity => 'Deposit maturity';
+
+  @override
+  String get forecastKindInsurancePremium => 'Insurance premium';
+
+  @override
+  String get forecastKindPlanned => 'Planned item';
+
+  @override
+  String get forecastKindWhatIf => 'What-if item';
+
+  @override
+  String get forecastKindOther => 'Other';
+
+  @override
+  String get forecastReasonAmountUnknown => 'Amount unknown';
+
+  @override
+  String get forecastReasonNoAccount =>
+      'No account: choose a default account in Forecast settings';
+
+  @override
+  String get forecastReasonAccountInactive =>
+      'Its account is archived or closed';
+
+  @override
+  String get forecastReasonCurrencyMismatch =>
+      'Its currency is not its account\'s';
+
+  @override
+  String get forecastReasonBilledToCard =>
+      'Billed to a credit card: counted once in that card\'s due';
+
+  @override
+  String get forecastReasonSwitchedOff => 'Switched off in this what-if';
+
+  @override
+  String get forecastReasonOther => 'Left out';
+
+  @override
+  String get forecastBasisLastAmount => 'estimate, last amount';
+
+  @override
+  String get forecastBasisExpected => 'estimate, expected amount';
+
+  @override
+  String get forecastStateUpcoming => 'Upcoming';
+
+  @override
+  String get forecastStateDueToday => 'Due today';
+
+  @override
+  String get forecastStatePastDue => 'Did this happen?';
+
+  @override
+  String get forecastStateDone => 'Done';
+
+  @override
+  String get forecastDirectionIn => 'Money in';
+
+  @override
+  String get forecastDirectionOut => 'Money out';
+
+  @override
+  String get forecastIncome => 'Income';
+
+  @override
+  String get forecastExpense => 'Expense';
+
+  @override
+  String get forecastLabelField => 'Label';
+
+  @override
+  String get forecastAccountField => 'Account';
+
+  @override
+  String get forecastAmountField => 'Amount';
+
+  @override
+  String get forecastDateField => 'Date';
+
+  @override
+  String get forecastNotesField => 'Notes (optional)';
+
+  @override
+  String get forecastChooseAccount => 'Choose an account.';
+
+  @override
+  String get forecastChooseDate => 'Choose a date.';
+
+  @override
+  String get forecastPlannedAdd => 'Add planned item';
+
+  @override
+  String get forecastPlannedEdit => 'Edit planned item';
+
+  @override
+  String get forecastPlannedEmptyTitle => 'No planned items';
+
+  @override
+  String get forecastPlannedEmptyBody =>
+      'Add a one-off income or expense you expect, like a bonus or school fees. It is counted in the forecast until you mark it done.';
+
+  @override
+  String get forecastPlannedIntro =>
+      'A planned item is not a transaction and never changes a balance. When the real transaction is recorded, mark the item done or link it.';
+
+  @override
+  String forecastPlannedOpenTab(int count) {
+    return 'Open ($count)';
+  }
+
+  @override
+  String forecastPlannedDoneTab(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get forecastPlannedNoneOpen => 'No open planned items.';
+
+  @override
+  String get forecastPlannedNoneDone => 'No planned items marked done yet.';
+
+  @override
+  String forecastPlannedLine(String direction, String date, String account) {
+    return '$direction · $date · $account';
+  }
+
+  @override
+  String get forecastPlannedLinkedNote => 'Linked to a transaction';
+
+  @override
+  String get forecastPlannedAccountInactive =>
+      'Its account is archived or closed, so it is out of the forecast until you choose another account.';
+
+  @override
+  String get forecastPlannedDidItHappen => 'Did this happen?';
+
+  @override
+  String get forecastPlannedPastDueBody =>
+      'Its date has passed, so it counts today. Mark it done, link the transaction that happened, or remove it.';
+
+  @override
+  String get forecastPlannedMarkDone => 'Mark done';
+
+  @override
+  String get forecastPlannedLink => 'Link a transaction';
+
+  @override
+  String get forecastPlannedReopen => 'Reopen';
+
+  @override
+  String get forecastPlannedRemove => 'Remove';
+
+  @override
+  String forecastPlannedEditOf(String label) {
+    return 'Edit $label';
+  }
+
+  @override
+  String forecastPlannedRemoveOf(String label) {
+    return 'Remove $label';
+  }
+
+  @override
+  String get forecastPlannedRemoveTitle => 'Remove this planned item?';
+
+  @override
+  String forecastPlannedRemoveBody(String label) {
+    return '\"$label\" leaves the forecast and this list. It stays in your data export.';
+  }
+
+  @override
+  String get forecastPlannedRemoved => 'Planned item removed.';
+
+  @override
+  String get forecastPlannedMarkedDone =>
+      'Marked done. It has left the forecast.';
+
+  @override
+  String get forecastPlannedLinked => 'Linked and marked done.';
+
+  @override
+  String get forecastPlannedReopened => 'Reopened. It is back in the forecast.';
+
+  @override
+  String get forecastPlannedSaved => 'Planned item saved.';
+
+  @override
+  String forecastPlannedLinkTitle(String label) {
+    return 'Which transaction was \"$label\"?';
+  }
+
+  @override
+  String get forecastPlannedNoCandidates =>
+      'No matching transactions yet. Record the transaction first, or mark the item done without one.';
+
+  @override
+  String get forecastPlannedTransaction => 'Transaction';
+
+  @override
+  String get forecastSameAmount => 'Same amount';
+
+  @override
+  String get forecastSameAccount => 'Same account';
+
+  @override
+  String get forecastPlannedFormNote =>
+      'A one-off income or expense you expect. It is counted in the forecast on its date until you mark it done.';
+
+  @override
+  String get forecastPlannedLabelHelp =>
+      'For example \"bonus\" or \"school fees\". Never a card or account number.';
+
+  @override
+  String get forecastPlannedDateHelp => 'From today to two years ahead.';
+
+  @override
+  String get forecastSettingsAccounts => 'Accounts';
+
+  @override
+  String get forecastSettingsAccountsHelp =>
+      'Spending accounts count towards safe to spend. A buffer is the balance you do not want to go below.';
+
+  @override
+  String get forecastSettingsDefaultSpending =>
+      'Until you save your choice, your everyday accounts (cash, bank, wallet, UPI, debit and prepaid) are your spending accounts.';
+
+  @override
+  String get forecastSettingsNoAccounts => 'You have no active accounts.';
+
+  @override
+  String get forecastSettingsSaved => 'Forecast settings saved.';
+
+  @override
+  String get forecastLiabilityDisabled =>
+      'Cards and loans are shown in the forecast but can\'t be spending accounts, have no buffer and can\'t be the default account.';
+
+  @override
+  String get forecastSpendingAccount => 'Spending account';
+
+  @override
+  String get forecastSpendingAccountHelp => 'Counts towards safe to spend';
+
+  @override
+  String forecastBufferField(String name) {
+    return 'Buffer for $name';
+  }
+
+  @override
+  String get forecastBufferHelp =>
+      'Leave empty for none. A day under it is a low day.';
+
+  @override
+  String get forecastDefaultAccount => 'Default for items without an account';
+
+  @override
+  String forecastDefaultAccountHelp(String currency) {
+    return 'Loan EMIs, card dues and bills that name no account are taken from it. One per currency ($currency).';
+  }
+
+  @override
+  String get forecastAlertsTitle => 'Alerts (off by default)';
+
+  @override
+  String get forecastAlertLowTitle => 'Low balance ahead';
+
+  @override
+  String get forecastAlertLowBody =>
+      'Sends \"A balance may run low in the coming days.\" At most once per account per low stretch.';
+
+  @override
+  String get forecastAlertPlannedTitle => 'Planned item date passed';
+
+  @override
+  String get forecastAlertPlannedBody =>
+      'Sends \"A planned item\'s date has passed.\" Once per item.';
+
+  @override
+  String forecastErrDateOutOfRange(String min, String max) {
+    return 'Choose a date from $min to $max.';
+  }
+
+  @override
+  String get forecastErrAmountForCurrency =>
+      'Enter the amount again: the new account uses another currency.';
+
+  @override
+  String get forecastErrMismatch =>
+      'That transaction does not match this planned item.';
+
+  @override
+  String get forecastErrMismatchCurrency =>
+      'That transaction is in another currency.';
+
+  @override
+  String get forecastErrMismatchDirection =>
+      'That transaction goes the other way (money in instead of out, or out instead of in).';
+
+  @override
+  String get forecastErrMismatchStatus =>
+      'That transaction is not posted or pending, so it cannot be linked.';
+
+  @override
+  String get forecastErrAlreadyLinked =>
+      'That transaction is already linked to another planned item.';
+
+  @override
+  String get forecastErrItemDone => 'This planned item is already marked done.';
+
+  @override
+  String get forecastErrItemOpen => 'This planned item is already open.';
+
+  @override
+  String get forecastErrLiabilityNoBuffer =>
+      'Cards and loans can\'t be spending accounts, have a buffer or be the default account.';
+
+  @override
+  String get forecastErrOneDefault =>
+      'Choose at most one default account per currency.';
+
+  @override
+  String get homePlanShopping => 'Shopping lists';
+
+  @override
+  String get shopTitle => 'Shopping lists';
+
+  @override
+  String get shopNewList => 'New list';
+
+  @override
+  String get shopLoading => 'Loading your shopping lists…';
+
+  @override
+  String get shopListLoading => 'Loading the list…';
+
+  @override
+  String get shopFilterLabel => 'Which lists';
+
+  @override
+  String get shopFilterActive => 'Active';
+
+  @override
+  String get shopFilterDone => 'Done';
+
+  @override
+  String get shopFilterArchived => 'Archived';
+
+  @override
+  String get shopEmptyTitle => 'No shopping lists yet';
+
+  @override
+  String get shopEmptyBody =>
+      'Start a list for your next shop. Share it with a friend or your household.';
+
+  @override
+  String get shopEmptyDone => 'No finished lists yet';
+
+  @override
+  String get shopEmptyArchived => 'No archived lists';
+
+  @override
+  String get shopNeverBalance =>
+      'A list never changes a balance. Only the purchase you record does.';
+
+  @override
+  String get shopNotFoundTitle => 'List not found';
+
+  @override
+  String get shopNotFoundBody =>
+      'It may have been deleted, or it is no longer shared with you.';
+
+  @override
+  String get shopStatusOpen => 'Open';
+
+  @override
+  String get shopStatusShopping => 'Shopping now';
+
+  @override
+  String get shopStatusDone => 'Done';
+
+  @override
+  String get shopStatusArchived => 'Archived';
+
+  @override
+  String get shopUsuals => 'Usuals';
+
+  @override
+  String shopSharedBy(String name) {
+    return 'Shared by $name';
+  }
+
+  @override
+  String shopSharedPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Shared · $count people',
+      one: 'Shared · 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shopAtStore(String store) {
+    return 'At $store';
+  }
+
+  @override
+  String shopPlannedFor(String date) {
+    return 'Planned for $date';
+  }
+
+  @override
+  String shopTickedOf(int ticked, int count) {
+    return '$ticked of $count ticked';
+  }
+
+  @override
+  String get shopTotalsLabel => 'Totals';
+
+  @override
+  String get shopTotalEstimated => 'Estimated total';
+
+  @override
+  String get shopTotalTicked => 'Ticked';
+
+  @override
+  String get shopTotalRemaining => 'Still to get';
+
+  @override
+  String shopNoEstimateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items have no estimate',
+      one: '1 item has no estimate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopAllEstimated => 'Every item has an estimate';
+
+  @override
+  String shopBudgetLeft(String name) {
+    return 'Left in $name this period';
+  }
+
+  @override
+  String shopBudgetOver(String name) {
+    return 'Over $name this period by';
+  }
+
+  @override
+  String shopBudgetPaused(String name) {
+    return '$name is paused: nothing to show this period.';
+  }
+
+  @override
+  String get shopBudgetOtherCurrency =>
+      'The budget is in another currency, so the figures are shown side by side and not compared.';
+
+  @override
+  String get shopToGet => 'To get';
+
+  @override
+  String get shopInBasket => 'In the basket';
+
+  @override
+  String get shopItemsEmpty => 'Nothing on this list yet. Add the first item.';
+
+  @override
+  String shopQuantityUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String shopTickItem(String name) {
+    return 'Tick $name';
+  }
+
+  @override
+  String shopUntickItem(String name) {
+    return 'Untick $name';
+  }
+
+  @override
+  String shopTickedBy(String name) {
+    return 'Ticked by $name';
+  }
+
+  @override
+  String get shopTickedByYou => 'Ticked by you';
+
+  @override
+  String shopTickedByFormer(String name) {
+    return 'Ticked by $name (no longer on this list)';
+  }
+
+  @override
+  String get shopTickedByDeleted => 'Ticked by a deleted account';
+
+  @override
+  String shopAddedBy(String name) {
+    return 'Added by $name';
+  }
+
+  @override
+  String shopAddedByFormer(String name) {
+    return 'Added by $name (no longer on this list)';
+  }
+
+  @override
+  String shopEditItem(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String shopEstimateLastPrice(String date) {
+    return 'estimate, last price · $date';
+  }
+
+  @override
+  String get shopEstimateTyped => 'your estimate';
+
+  @override
+  String get shopNoEstimateNotLinked =>
+      'No estimate: type one or link a Price Book product';
+
+  @override
+  String get shopNoEstimateNoPrice => 'No estimate: no price paid yet';
+
+  @override
+  String get shopNoEstimateOtherCurrency =>
+      'No estimate: last bought in another currency (never converted)';
+
+  @override
+  String get shopNoEstimateUnit =>
+      'No estimate: the unit doesn’t match the product’s';
+
+  @override
+  String get shopWhyThisNumber => 'Why this number';
+
+  @override
+  String shopEstimateFormula(
+    String perUnit,
+    String unit,
+    String units,
+    String exact,
+    String amount,
+  ) {
+    return '$perUnit per $unit × $units $unit = $exact, rounded to $amount';
+  }
+
+  @override
+  String shopLinkedTo(String product) {
+    return 'Linked to $product in your Price Book';
+  }
+
+  @override
+  String get shopLinkedOther =>
+      'Linked to someone else’s Price Book: you see the estimate only';
+
+  @override
+  String get shopAddItem => 'Add item';
+
+  @override
+  String get shopAdd => 'Add';
+
+  @override
+  String shopItemAdded(String name) {
+    return 'Added $name';
+  }
+
+  @override
+  String get shopItemNameRequired => 'Name the item.';
+
+  @override
+  String shopSuggestProduct(String name) {
+    return '$name · your Price Book';
+  }
+
+  @override
+  String shopSuggestItem(String name) {
+    return '$name · earlier list';
+  }
+
+  @override
+  String get shopFieldItem => 'Item';
+
+  @override
+  String get shopFieldQuantity => 'Quantity';
+
+  @override
+  String get shopFieldUnit => 'Unit';
+
+  @override
+  String get shopUnitNone => 'No unit';
+
+  @override
+  String get shopFieldNote => 'Note';
+
+  @override
+  String get shopFieldEstimate => 'Your estimate for the line (optional)';
+
+  @override
+  String get shopFieldEstimateHelp =>
+      'Leave empty to use the last price from your Price Book.';
+
+  @override
+  String get shopEditItemTitle => 'Edit item';
+
+  @override
+  String get shopSaveItem => 'Save item';
+
+  @override
+  String get shopUnlinkProduct => 'Unlink the product';
+
+  @override
+  String get shopRemoveItem => 'Remove item';
+
+  @override
+  String shopRemoveItemTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get shopRemoveItemBody => 'It is removed for everyone on the list.';
+
+  @override
+  String get shopUnitKg => 'kg';
+
+  @override
+  String get shopUnitG => 'g';
+
+  @override
+  String get shopUnitL => 'L';
+
+  @override
+  String get shopUnitMl => 'ml';
+
+  @override
+  String get shopUnitPiece => 'piece';
+
+  @override
+  String get shopUnitPack => 'pack';
+
+  @override
+  String get shopUnitKm => 'km';
+
+  @override
+  String get shopUnitHour => 'hour';
+
+  @override
+  String get shopUnitVisit => 'visit';
+
+  @override
+  String get shopUnitMonth => 'month';
+
+  @override
+  String get shopCreateTitle => 'New shopping list';
+
+  @override
+  String get shopSettingsTitle => 'List settings';
+
+  @override
+  String get shopFromUsuals => 'Start from usuals';
+
+  @override
+  String get shopFromUsualsNone => 'Start empty';
+
+  @override
+  String get shopFieldName => 'Name';
+
+  @override
+  String get shopNameRequired => 'Give the list a name.';
+
+  @override
+  String get shopFieldStore => 'Store (optional)';
+
+  @override
+  String get shopFieldStoreHelp =>
+      'Becomes the merchant of the purchase you record.';
+
+  @override
+  String get shopFieldPlanned => 'Planned date';
+
+  @override
+  String get shopNoDate => 'No date';
+
+  @override
+  String get shopClearDate => 'Clear the date';
+
+  @override
+  String get shopFieldBudget => 'Linked budget (optional)';
+
+  @override
+  String get shopFieldBudgetHelp =>
+      'Shows what is left in it beside the estimated total. Nothing is written to the budget.';
+
+  @override
+  String get shopNoBudget => 'No budget';
+
+  @override
+  String get shopFieldCategory => 'Category for the purchase (optional)';
+
+  @override
+  String get shopNoCategory => 'No category';
+
+  @override
+  String get shopFieldUsuals =>
+      'Keep as a list of usuals to start new lists from';
+
+  @override
+  String get shopCreate => 'Create list';
+
+  @override
+  String get shopSaveSettings => 'Save settings';
+
+  @override
+  String get shopMoreActions => 'List actions';
+
+  @override
+  String get shopSettings => 'Settings';
+
+  @override
+  String get shopShare => 'Share';
+
+  @override
+  String get shopDuplicate => 'Duplicate';
+
+  @override
+  String get shopDuplicated => 'List duplicated';
+
+  @override
+  String get shopReopen => 'Reopen';
+
+  @override
+  String get shopArchive => 'Archive';
+
+  @override
+  String get shopRestore => 'Restore';
+
+  @override
+  String get shopDelete => 'Delete list';
+
+  @override
+  String get shopDeleteTitle => 'Delete this list for everyone?';
+
+  @override
+  String get shopDeleteBody =>
+      'Everyone it is shared with loses it too. A purchase you recorded stays.';
+
+  @override
+  String get shopDeleted => 'List deleted';
+
+  @override
+  String get shopStart => 'Start shopping';
+
+  @override
+  String get shopRecordPurchase => 'Record the purchase';
+
+  @override
+  String shopCarry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Carry $count unticked items to a new list',
+      one: 'Carry 1 unticked item to a new list',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopCarried => 'Unticked items moved to a new list';
+
+  @override
+  String get shopPeopleTitle => 'People on this list';
+
+  @override
+  String shopPersonYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get shopRoleOwner => 'Owner';
+
+  @override
+  String get shopRoleFriend => 'Friend';
+
+  @override
+  String get shopRoleGroup => 'Through the group';
+
+  @override
+  String shopRemovePerson(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String shopRemovedPerson(String name) {
+    return '$name can no longer open this list';
+  }
+
+  @override
+  String get shopOwnerManages => 'Only the owner manages who is on the list.';
+
+  @override
+  String shopSharedWithGroup(String name) {
+    return 'Shared with $name';
+  }
+
+  @override
+  String get shopAGroup => 'a group';
+
+  @override
+  String get shopLeave => 'Leave this list';
+
+  @override
+  String get shopLeaveTitle => 'Leave this list?';
+
+  @override
+  String get shopLeaveBody =>
+      'You will no longer see it. Your ticks keep your name.';
+
+  @override
+  String get shopLeft => 'You left the list';
+
+  @override
+  String get shopShareTitle => 'Share this list';
+
+  @override
+  String get shopShareFriends => 'With a friend';
+
+  @override
+  String get shopNoFriends => 'Add friends first to share a list with them.';
+
+  @override
+  String get shopShareGroup => 'With a group';
+
+  @override
+  String get shopShareGroupHelp =>
+      'Everyone in the group can open it while they are in the group.';
+
+  @override
+  String shopSharedWith(String name) {
+    return 'Shared with $name';
+  }
+
+  @override
+  String get shopUnshareGroup => 'Stop sharing with the group';
+
+  @override
+  String get shopUnshared => 'No longer shared with the group';
+
+  @override
+  String get shopFinishTitle => 'Record the purchase';
+
+  @override
+  String get shopFinishBody =>
+      'Record what you paid with the usual add-expense form, then mark the list done. It is linked once, even if you retry.';
+
+  @override
+  String get shopRecordMyExpense => 'Record my expense';
+
+  @override
+  String get shopRecordGroupExpense => 'Record a group expense';
+
+  @override
+  String shopGroupHelp(String name) {
+    return 'This list is shared with $name: you can split the bill there.';
+  }
+
+  @override
+  String get shopDoneWithout => 'Mark done without recording a purchase';
+
+  @override
+  String get shopRecorded =>
+      'The expense is recorded. Mark the list done to link it.';
+
+  @override
+  String get shopRecordedGroup =>
+      'The group expense is recorded. Mark the list done to link it.';
+
+  @override
+  String get shopPricesTitle => 'Prices paid (optional)';
+
+  @override
+  String get shopPricesHelp =>
+      'Each price you enter is added to your Price Book for that product.';
+
+  @override
+  String get shopNoPricesToAdd =>
+      'No items here are linked to your own Price Book products.';
+
+  @override
+  String shopPriceFor(String name, String quantity) {
+    return 'Price paid for $quantity of $name';
+  }
+
+  @override
+  String get shopMarkDone => 'Mark done';
+
+  @override
+  String get shopTryAgain => 'Try again';
+
+  @override
+  String get shopFinishFailed =>
+      'The purchase is recorded, but the list isn’t marked done yet. Try again: nothing is recorded twice.';
+
+  @override
+  String get shopAlreadyDone => 'This list is already done.';
+
+  @override
+  String get shopDoneTitle => 'List done';
+
+  @override
+  String shopFinishedBy(String name, String date) {
+    return 'Finished by $name on $date';
+  }
+
+  @override
+  String shopFinishedByYou(String date) {
+    return 'Finished by you on $date';
+  }
+
+  @override
+  String get shopNoPurchase => 'Marked done without recording a purchase.';
+
+  @override
+  String get shopViewExpense => 'View the expense';
+
+  @override
+  String get shopViewGroupExpense => 'View the group expense';
+
+  @override
+  String get shopErrListNotOpen =>
+      'This list is done or archived. Reopen or duplicate it to change it.';
+
+  @override
+  String get shopErrOwnerOnly => 'Only the list’s owner can do this.';
+
+  @override
+  String get shopErrMustBeFriend =>
+      'You can share a list only with your friends.';
+
+  @override
+  String get shopErrOwnerCannotLeave =>
+      'You own this list: delete or archive it instead.';
+
+  @override
+  String get shopErrPurchaseRecorded =>
+      'A purchase was recorded for this list. Duplicate it to shop again.';
+
+  @override
+  String get shopErrAlreadyDone => 'This list is already done.';
+
+  @override
+  String get shopErrPurchaseLinked =>
+      'That expense already finished another list.';
+
+  @override
+  String get shopErrTransactionMismatch =>
+      'That expense can’t finish this list (it must be an expense in the list’s currency).';
+
+  @override
+  String get shopErrNotGroupShared =>
+      'Only a list shared with a group ends as a group expense.';
+
+  @override
+  String get shopErrCarriedOver =>
+      'Its unticked items were already carried to a new list.';
+
+  @override
+  String get shopErrListNotDone => 'Finish the list first.';
+
+  @override
+  String get shopErrNotUsuals => 'That list is not marked as usuals.';
+
+  @override
+  String get shopErrCurrencyLocked =>
+      'The currency can change only while the list is empty.';
+
+  @override
+  String get shopErrNotYourProduct =>
+      'A price is added only for items linked to your own Price Book products.';
+
+  @override
+  String get shopErrPriceBookUnavailable =>
+      'The Price Book is not available right now.';
+
+  @override
+  String shopErrItemLimit(String limit) {
+    return 'A list holds up to $limit items. Remove ones you no longer need.';
+  }
+
+  @override
+  String shopErrListLimit(String limit) {
+    return 'You reached the fair-use limit of $limit. Finish or archive what you no longer need.';
+  }
+
+  @override
+  String get shopErrChangedElsewhere =>
+      'Someone changed this meanwhile. It was reloaded: please make your change again.';
+
+  @override
+  String get notifCategoryShopping => 'Shopping lists shared with you';
+
+  @override
+  String get notifCategoryShoppingChanges => 'Changes to shared shopping lists';
+
+  @override
+  String get pbSourceShoppingList => 'From a shopping list';
+
+  @override
+  String get limitsShoppingListsLabel => 'Open shopping lists';
+
+  @override
+  String get limitsShoppingItemsLabel => 'Items on one shopping list';
+
+  @override
+  String get limitsPlannedItemsLabel =>
+      'Open planned items (Cash-flow forecast)';
+
+  @override
+  String filterNoticeText(String label) {
+    return 'Filtered: $label';
+  }
+
+  @override
+  String get filterNoticeShowAll => 'Show all';
+
+  @override
+  String billsFilterDueWithin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Active bills due in the next $count days or overdue',
+      one: 'Active bills due in the next day or overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetsFilterNearLimit =>
+      'Active budgets that used 80 % or more of this period\'s limit';
+
+  @override
+  String get budgetsNearLimitEmpty => 'No budget is over or close to its limit';
+
+  @override
+  String get goalsFilterBehind =>
+      'Active goals with a target date that are not on track';
+
+  @override
+  String get goalsBehindEmpty => 'No goal is behind its pace';
+
+  @override
+  String subscriptionsFilterRenewing(String from, String to) {
+    return 'Trial and active subscriptions renewing from $from to $to';
+  }
+
+  @override
+  String get wrTitle => 'Weekly review';
+
+  @override
+  String get wrLoading => 'Loading this week\'s review…';
+
+  @override
+  String get wrIntro =>
+      'A few minutes a week to bring your records up to date. Every count comes from your own records and opens where it is.';
+
+  @override
+  String get wrHistoryTitle => 'Past reviews';
+
+  @override
+  String get wrTasksTitle => 'What needs attention';
+
+  @override
+  String get wrTasksEmptyTitle => 'Nothing needs attention this week';
+
+  @override
+  String get wrTasksEmptyBody =>
+      'Tasks appear here when your records have something to tidy up, such as a transaction without a category.';
+
+  @override
+  String wrTasksSummary(int open, int done, int skipped) {
+    return '$open open · $done done · $skipped not this week';
+  }
+
+  @override
+  String wrWeekOf(String range) {
+    return 'Week of $range';
+  }
+
+  @override
+  String wrStreakWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks in a row',
+      one: '1 week in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrStreakNone => 'Weeks you finish in a row are counted here.';
+
+  @override
+  String get wrStreakIncludesThisWeek => 'Including this week.';
+
+  @override
+  String get wrStreakUntilLastWeek => 'Up to last week.';
+
+  @override
+  String wrStreakLongest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Longest: $count weeks.',
+      one: 'Longest: 1 week.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrFinishedBadge => 'This week is finished';
+
+  @override
+  String wrOpenTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks with something to do',
+      one: '1 task with something to do',
+      zero: 'No task with something to do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskUncategorized => 'Transactions without a category';
+
+  @override
+  String wrTaskUncategorizedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses and incomes have no category.',
+      one: '1 expense or income has no category.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskOldPending => 'Pending for a week or more';
+
+  @override
+  String wrTaskOldPendingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending transactions are dated 7 or more days ago.',
+      one: '1 pending transaction is dated 7 or more days ago.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskReceipts => 'Receipts to review';
+
+  @override
+  String wrTaskReceiptsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receipts are waiting to be reviewed.',
+      one: '1 receipt is waiting to be reviewed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskTransfers => 'Possible transfers';
+
+  @override
+  String wrTaskTransfersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count expense and income pairs look like transfers between your accounts.',
+      one: '1 expense and income pair looks like a transfer between your accounts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskDuplicates => 'Possible duplicates';
+
+  @override
+  String wrTaskDuplicatesBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pairs of transactions look alike.',
+      one: '1 pair of transactions looks alike.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskBills => 'Bills due soon or overdue';
+
+  @override
+  String wrTaskBillsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills are due in the next 7 days or overdue.',
+      one: '1 bill is due in the next 7 days or overdue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskBudgets => 'Budgets near their limit';
+
+  @override
+  String wrTaskBudgetsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count budgets have used 80 % or more of this period\'s limit.',
+      one: '1 budget has used 80 % or more of this period\'s limit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskRenewals => 'Renewing this week';
+
+  @override
+  String wrTaskRenewalsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subscriptions renew this week.',
+      one: '1 subscription renews this week.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskGoals => 'Goals behind their pace';
+
+  @override
+  String wrTaskGoalsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count goals are not on track for their target dates.',
+      one: '1 goal is not on track for its target date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskIous => 'Lend & Borrow: waiting for you';
+
+  @override
+  String wrTaskIousBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count loans, changes or repayments are waiting for your answer.',
+      one: '1 loan, change or repayment is waiting for your answer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskClaims => 'Draft claims';
+
+  @override
+  String wrTaskClaimsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reimbursement claims are still drafts.',
+      one: '1 reimbursement claim is still a draft.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskPlanned => 'Planned items past their date';
+
+  @override
+  String wrTaskPlannedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count planned items\' dates have passed.',
+      one: '1 planned item\'s date has passed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskLowDays => 'Low days in the forecast';
+
+  @override
+  String wrTaskLowDaysBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in the forecast have a balance under its buffer.',
+      one: '1 day in the forecast has a balance under its buffer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrTaskDoneBody => 'Nothing left to do here this week.';
+
+  @override
+  String get wrTaskOpen => 'Open';
+
+  @override
+  String wrTaskOpenFor(String title) {
+    return 'Open $title';
+  }
+
+  @override
+  String get wrTaskSkip => 'Not this week';
+
+  @override
+  String get wrTaskUnskip => 'Undo “not this week”';
+
+  @override
+  String get wrStatusOpen => 'To do';
+
+  @override
+  String get wrStatusDone => 'Done';
+
+  @override
+  String get wrStatusSkipped => 'Not this week';
+
+  @override
+  String get wrNumbersTitle => 'The week in numbers';
+
+  @override
+  String wrNumbersRange(String week, String previous) {
+    return '$week, against the week before ($previous).';
+  }
+
+  @override
+  String get wrNumbersEmpty =>
+      'No transactions recorded this week or the week before.';
+
+  @override
+  String get wrNumbersNotePosted =>
+      'Posted transactions only, as on the analytics screens.';
+
+  @override
+  String get wrNumbersNoteTransfers =>
+      'Transfers and balance adjustments are not spending or income.';
+
+  @override
+  String get wrNumbersNoteRefunds => 'Refunds reduce spending.';
+
+  @override
+  String get wrNumbersNoteCurrencies =>
+      'Each currency is shown on its own and never added to another.';
+
+  @override
+  String get wrNumbersSpending => 'Spending this week';
+
+  @override
+  String get wrNumbersPreviousSpending => 'Spending the week before';
+
+  @override
+  String get wrNumbersChange => 'Change';
+
+  @override
+  String get wrNumbersIncome => 'Income this week';
+
+  @override
+  String get wrNumbersPreviousIncome => 'Income the week before';
+
+  @override
+  String get wrNumbersTopCategories => 'Largest categories';
+
+  @override
+  String get wrNumbersNoSpending => 'No spending recorded this week.';
+
+  @override
+  String get wrNumbersUncategorized => 'Uncategorized';
+
+  @override
+  String get wrNumbersLargest => 'Largest transaction';
+
+  @override
+  String get wrNumbersATransaction => 'A transaction';
+
+  @override
+  String get wrNoteLabel => 'Private note (optional)';
+
+  @override
+  String get wrNoteHelp => 'Up to 1000 characters. Only you can see it.';
+
+  @override
+  String get wrNoteTitle => 'Your note';
+
+  @override
+  String get wrNotePrivate =>
+      'Only you can see it. It is the only part of a finished review you can change.';
+
+  @override
+  String get wrNoteSave => 'Save note';
+
+  @override
+  String get wrNoteSaved => 'Note saved';
+
+  @override
+  String get wrFinishTitle => 'Finish the review';
+
+  @override
+  String get wrFinishBody =>
+      'Finishing keeps a snapshot of the counts and your note. You can finish once a week.';
+
+  @override
+  String get wrFinishAction => 'Finish review';
+
+  @override
+  String get wrFinished => 'Review finished';
+
+  @override
+  String get wrFinishDoneTitle => 'This week\'s review is finished';
+
+  @override
+  String get wrFinishView => 'View it';
+
+  @override
+  String wrFinishOpenNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tasks still have something to do; they are kept in the snapshot.',
+      one: '1 task still has something to do; it is kept in the snapshot.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrReminderTitle => 'Weekly reminder';
+
+  @override
+  String get wrReminderBody =>
+      '“Your weekly review is ready”, once a week. It has no counts or names, and it is not sent for a week you already finished.';
+
+  @override
+  String get wrReminderEnable => 'Remind me every week';
+
+  @override
+  String get wrReminderEnableHelp =>
+      'Off by default. You can also turn it off in notification settings.';
+
+  @override
+  String get wrReminderDay => 'Day';
+
+  @override
+  String get wrReminderTime => 'Time';
+
+  @override
+  String wrReminderTimeHelp(String zone) {
+    return 'In your time zone ($zone); sent within 15 minutes.';
+  }
+
+  @override
+  String get wrReminderSave => 'Save reminder';
+
+  @override
+  String get wrReminderSaved => 'Reminder saved';
+
+  @override
+  String get wrWeekdayMonday => 'Monday';
+
+  @override
+  String get wrWeekdayTuesday => 'Tuesday';
+
+  @override
+  String get wrWeekdayWednesday => 'Wednesday';
+
+  @override
+  String get wrWeekdayThursday => 'Thursday';
+
+  @override
+  String get wrWeekdayFriday => 'Friday';
+
+  @override
+  String get wrWeekdaySaturday => 'Saturday';
+
+  @override
+  String get wrWeekdaySunday => 'Sunday';
+
+  @override
+  String get wrErrWeekChanged =>
+      'A new week has started (or your week start changed). The review has been reloaded.';
+
+  @override
+  String get wrErrAlreadyFinished => 'This week\'s review is already finished.';
+
+  @override
+  String get wrErrNothingToDo => 'This task has nothing to do this week.';
+
+  @override
+  String get wrErrNoteSecret =>
+      'Never store card or account numbers, CVVs, PINs, OTPs or passwords here.';
+
+  @override
+  String get wrErrNoteTooLong => 'Keep the note to 1000 characters.';
+
+  @override
+  String get wrHistoryEmptyTitle => 'No finished reviews yet';
+
+  @override
+  String get wrHistoryEmptyBody => 'Reviews you finish are listed here.';
+
+  @override
+  String wrHistoryFinishedOn(String date) {
+    return 'Finished on $date';
+  }
+
+  @override
+  String wrHistoryTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wrHistoryOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count still to do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrHistoryHasNote => 'Note';
+
+  @override
+  String get wrRecordTitle => 'Past review';
+
+  @override
+  String get wrRecordNotFound => 'Review not found';
+
+  @override
+  String get wrRecordNotFoundBody => 'It may not exist, or it is not yours.';
+
+  @override
+  String get wrRecordBack => 'Back to past reviews';
+
+  @override
+  String get wrRecordSnapshot => 'Tasks when finished';
+
+  @override
+  String wrRecordCountsFor(String range) {
+    return 'Since you changed your week start, it counts for the week of $range.';
+  }
+
+  @override
+  String get wrRecordNoTasks => 'Nothing needed attention that week.';
+
+  @override
+  String wrRecordCount(int count) {
+    return 'Count: $count';
+  }
+
+  @override
+  String get wrCardNothing => 'Nothing needs attention this week.';
+
+  @override
+  String get wrCardOpen => 'Open the review';
+
+  @override
+  String get wrHomeCardTitle => 'Your weekly review';
+
+  @override
+  String get wrShortcut => 'Weekly review';
+
+  @override
+  String get wrWidgetTitle => 'Weekly review';
+
+  @override
+  String get wrWidgetHelp =>
+      'This week\'s tasks with something to do and the weeks you finished in a row.';
+
+  @override
+  String get wrNotifCategory => 'Weekly review';
 }

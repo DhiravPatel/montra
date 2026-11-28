@@ -174,9 +174,11 @@ func (s *Service) evaluateOne(ctx context.Context, tx pgx.Tx, b *budgetRow) erro
 			if err != nil {
 				return err
 			}
+			// The service clock (not the database's) decides whether a snooze
+			// is still on, as UpdateAlert and ListAlerts do.
 			var snoozed bool
 			if err := tx.QueryRow(ctx, `select exists (select 1 from budget_alerts where budget_id = $1 and user_id = $2 and status = 'snoozed'
-				and snoozed_until > now())`, b.ID, uid).Scan(&snoozed); err != nil {
+				and snoozed_until > $3)`, b.ID, uid, s.now()).Scan(&snoozed); err != nil {
 				return err
 			}
 			if snoozed {
@@ -196,11 +198,15 @@ func (s *Service) evaluateOne(ctx context.Context, tx pgx.Tx, b *budgetRow) erro
 	return nil
 }
 
-// AlertDTO is a raised budget alert.
+// AlertDTO is a raised budget alert: a budget's, or a Gift Register
+// season's (source gift_season, docs/DECISIONS.md ADR-057).
 type AlertDTO struct {
 	ID           uuid.UUID  `json:"id"`
-	BudgetID     uuid.UUID  `json:"budget_id"`
-	BudgetName   string     `json:"budget_name"`
+	Source       string     `json:"source" enum:"budget,gift_season" doc:"gift_season: an 80 % / 100 % alert of a Gift Register season budget (owner and co-editor only)"`
+	BudgetID     *uuid.UUID `json:"budget_id,omitempty" doc:"source budget"`
+	GiftSeasonID *uuid.UUID `json:"gift_season_id,omitempty" doc:"source gift_season: open /gifts/seasons/{id}"`
+	Currency     *string    `json:"currency,omitempty" doc:"source gift_season: the season budget's currency"`
+	BudgetName   string     `json:"budget_name" doc:"The budget's name, or the gift season's"`
 	PeriodStart  string     `json:"period_start"`
 	Kind         string     `json:"kind" enum:"threshold,forecast_overspend,unusual_spend" doc:"unusual_spend is reserved and not raised today (unusual transactions appear as insights)"`
 	Threshold    int16      `json:"threshold"`
@@ -228,15 +234,22 @@ func (s *Service) ListAlerts(ctx context.Context, status string, budgetID *uuid.
 		// The first page and later pages use separate SQL texts, so a cached
 		// generic plan can still bound the index scan by the cursor
 		// (docs/QUERY_PLAN_REVIEW.md, R-F).
-		q := `select a.id, a.budget_id, b.name, a.period_start, a.kind, a.threshold, a.status, a.snoozed_until, a.triggered_at
-			from budget_alerts a join budgets b on b.id = a.budget_id where a.user_id = $1 and ($2 = '' or a.status = $2)
+		// A snooze that has ended leaves the alert active again.
+		const effective = `case when a.status = 'snoozed' and a.snoozed_until <= $4 then 'active' else a.status end`
+		// Gift season alerts (ADR-057) join their season; RLS on budgets,
+		// gift_seasons and budget_alerts leaves out anything the caller can
+		// no longer open.
+		q := `select a.id, a.budget_id, a.gift_season_id, a.currency, coalesce(b.name, gs.name), a.period_start, a.kind, a.threshold, ` + effective + `,
+			a.snoozed_until, a.triggered_at
+			from budget_alerts a left join budgets b on b.id = a.budget_id left join gift_seasons gs on gs.id = a.gift_season_id
+			where a.user_id = $1 and (b.id is not null or gs.id is not null) and ($2 = '' or ` + effective + ` = $2)
 			and ($3::uuid is null or a.budget_id = $3)`
-		args := []any{uid, status, budgetID}
+		args := []any{uid, status, budgetID, s.now()}
 		if cur.At != nil {
-			q += ` and (a.triggered_at, a.id) < ($4::timestamptz, $5::uuid) order by a.triggered_at desc, a.id desc limit $6`
+			q += ` and (a.triggered_at, a.id) < ($5::timestamptz, $6::uuid) order by a.triggered_at desc, a.id desc limit $7`
 			args = append(args, *cur.At, cur.ID, limit+1)
 		} else {
-			q += ` order by a.triggered_at desc, a.id desc limit $4`
+			q += ` order by a.triggered_at desc, a.id desc limit $5`
 			args = append(args, limit+1)
 		}
 		rows, err := tx.Query(ctx, q, args...)
@@ -247,8 +260,13 @@ func (s *Service) ListAlerts(ctx context.Context, status string, budgetID *uuid.
 		for rows.Next() {
 			var a AlertDTO
 			var ps time.Time
-			if err := rows.Scan(&a.ID, &a.BudgetID, &a.BudgetName, &ps, &a.Kind, &a.Threshold, &a.Status, &a.SnoozedUntil, &a.TriggeredAt); err != nil {
+			if err := rows.Scan(&a.ID, &a.BudgetID, &a.GiftSeasonID, &a.Currency, &a.BudgetName, &ps, &a.Kind, &a.Threshold, &a.Status,
+				&a.SnoozedUntil, &a.TriggeredAt); err != nil {
 				return err
+			}
+			a.Source = "budget"
+			if a.GiftSeasonID != nil {
+				a.Source = "gift_season"
 			}
 			a.PeriodStart = finance.LocalDateString(ps)
 			out = append(out, a)

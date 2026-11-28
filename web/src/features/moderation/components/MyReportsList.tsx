@@ -29,7 +29,7 @@ export function MyReportsList({
         return (
           <li key={report.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="font-medium text-fg">
+              <h3 className="font-semibold text-fg">
                 {t('moderation.reports.item', {
                   target: t(targetLabel(report.target_type)),
                   reason: t(reasonLabel(report.reason)),
@@ -41,7 +41,7 @@ export function MyReportsList({
             </div>
             {report.details ? (
               <p className="text-sm text-fg">
-                <span className="font-medium">{t('moderation.reports.yourNote')}</span>{' '}
+                <span className="font-semibold">{t('moderation.reports.yourNote')}</span>{' '}
                 <span className="whitespace-pre-line">{report.details}</span>
               </p>
             ) : null}

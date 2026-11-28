@@ -34,9 +34,9 @@ const messages = {
     'You never need to link a bank, and Montra never asks for bank passwords.',
   'onboarding.privacy.factAi': 'AI features stay off unless you turn them on and agree to them.',
   'onboarding.privacy.factControl': 'You can export or delete your data at any time.',
-  'onboarding.privacy.analytics': 'Share anonymous usage statistics',
+  'onboarding.privacy.analytics': 'Share anonymous usage counts',
   'onboarding.privacy.analyticsHelp':
-    'Optional. Records your choice: Montra collects no usage statistics today. If it ever does, they will never include amounts, merchants or other financial details.',
+    'Optional and off unless you tick it. If you turn this on, Montra counts which screens you open (the kind of screen, such as budget details, never which budget), which features you use, whether you finish or skip each onboarding step and which error codes you see. Counts are added to daily totals per app version and device type. Montra never sends amounts, merchants, names, notes, account or transaction IDs, search terms, your location or exact times, and nothing goes to another company. You can turn it off at any time in Privacy settings.',
   'onboarding.region.title': 'Where you are',
   'onboarding.region.country': 'Country',
   'onboarding.region.countryPlaceholder': 'Choose your country',

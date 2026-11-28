@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:montra_mobile/core/api/api_client.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
+import 'package:montra_mobile/core/files/file_export.dart';
 import 'package:montra_mobile/core/files/file_policy.dart';
 import 'package:montra_mobile/core/files/file_source.dart';
 import 'package:montra_mobile/core/files/file_uploader.dart';
@@ -111,8 +112,8 @@ void main() {
       expect(p.acceptsImages, isTrue);
     });
 
-    test('statement imports take CSV, XLSX and OFX only (no PDF: that '
-        'needs AI reading)', () {
+    test('statement imports take CSV, XLSX, OFX and PDF (text-layer PDFs '
+        'are read without AI)', () {
       const UploadPurpose p = UploadPurpose.statementImport;
       expect(p.wire, 'statement_import');
       expect(p.maxBytes, 10 << 20);
@@ -121,13 +122,14 @@ void main() {
       expect(p.check('bank.xlsx', 1), isNull);
       expect(p.check('bank.ofx', 1), isNull);
       expect(p.check('bank.qfx', 1), isNull);
-      expect(p.check('bank.pdf', 1), FileProblem.unsupportedType);
+      expect(p.check('bank.pdf', 1), isNull);
+      expect(p.check('bank.docx', 1), FileProblem.unsupportedType);
       expect(p.acceptsImages, isFalse);
       expect(
         p.pickerExtensions,
-        containsAll(<String>['csv', 'xlsx', 'ofx', 'qfx', 'txt']),
+        containsAll(<String>['csv', 'xlsx', 'ofx', 'qfx', 'txt', 'pdf']),
       );
-      expect(p.pickerExtensions, isNot(contains('pdf')));
+      expect(p.pickerExtensions, isNot(contains('docx')));
     });
 
     test('attachments match receipts; every purpose is a contract value', () {
@@ -262,7 +264,7 @@ void main() {
       );
       await expectLater(
         uploader.upload(
-          PickedFile(name: 'statement.pdf', bytes: _bytes('%PDF')),
+          PickedFile(name: 'statement.docx', bytes: _bytes('PK')),
           UploadPurpose.statementImport,
         ),
         throwsA(
@@ -313,6 +315,43 @@ void main() {
           ),
         ),
       );
+    });
+  });
+
+  group('variants', () {
+    test('ask /access for the thumb or preview variant and take what the '
+        'server serves', () async {
+      final FakeHttpAdapter adapter = FakeHttpAdapter(
+        (RequestOptions o) async => jsonResponse(
+          200,
+          envelope(<String, Object?>{
+            'url': 'http://localhost:8080/api/v1/files/f-1/content?exp=1&sub=u&sig=s',
+            'expires_at': '2026-11-16T10:05:00Z',
+            'content_type': 'image/jpeg',
+            'filename': 'receipt.jpg',
+            'variant': 'original',
+            'note': 'variant_pending',
+          }),
+        ),
+      );
+      final FileDownloader downloader = FileDownloader(
+        ApiClient(
+          createApiDio(testConfig, adapter: adapter, enableLogging: false),
+        ),
+      );
+      final Access pending = await downloader.access(
+        'f-1',
+        variant: FileVariant.thumb,
+      );
+      expect(pending.variant, AccessVariant.original);
+      expect(pending.note, AccessNote.variantPending);
+      expect(adapter.requests.single.uri.path, '/api/v1/files/f-1/access');
+      expect(adapter.requests.single.uri.queryParameters, <String, String>{
+        'variant': 'thumb',
+      });
+      adapter.requests.clear();
+      await downloader.access('f-1');
+      expect(adapter.requests.single.uri.queryParameters, isEmpty);
     });
   });
 

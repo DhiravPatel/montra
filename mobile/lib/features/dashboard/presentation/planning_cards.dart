@@ -192,7 +192,11 @@ class _Line extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(Insets.md, 0, Insets.md, Insets.xs),
-    child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.bodyMedium
+          ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+    ),
   );
 }
 
@@ -218,7 +222,12 @@ class _EmptyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(text, style: Theme.of(context).textTheme.bodyMedium),
+          Text(
+            text,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
           if (label != null && target != null) ...<Widget>[
             const SizedBox(height: Insets.sm),
             OutlinedButton.icon(
@@ -252,7 +261,9 @@ class _ShowingFirst extends StatelessWidget {
           ),
           child: Text(
             context.l10n.dashPlanShowingFirst(shown, total),
-            style: Theme.of(context).textTheme.bodySmall,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         );
 }
@@ -394,7 +405,9 @@ class _Upcoming extends StatelessWidget {
             ),
             child: Text(
               l10n.dashPlanUpcomingMore(more),
-              style: Theme.of(context).textTheme.bodySmall,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           )
         else
@@ -441,9 +454,11 @@ class _UpcomingTile extends StatelessWidget {
       child: ListTile(
         onTap: location == null ? null : () => context.push(location),
         leading: CircleAvatar(
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+          foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
           child: ExcludeSemantics(child: Icon(calendarKindIcon(item.kind))),
         ),
-        title: Text(item.title),
+        title: Text(calendarItemTitle(l10n, item)),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: Insets.xs),
           child: Wrap(
@@ -456,7 +471,18 @@ class _UpcomingTile extends StatelessWidget {
             ],
           ),
         ),
-        trailing: amount == null ? null : MoneyText(amount),
+        trailing: amount == null
+            ? null
+            : ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+                ),
+                child: MoneyText(
+                  amount,
+                  style: Theme.of(context).textTheme.titleMedium,
+                  textAlign: TextAlign.end,
+                ),
+              ),
       ),
     );
   }
@@ -644,7 +670,9 @@ class _AlertsState extends ConsumerState<_Alerts> {
         _Line(l10n.dashPlanAlertsSummary(planning.alertCount)),
         for (final AlertDto a in alerts) ...<Widget>[
           _Row(
-            onTap: () => context.push(AppRoutes.budgetDetail(a.budgetId)),
+            // A budget's alert opens the budget; a gift season's, the
+            // season.
+            onTap: () => context.push(budgetAlertRoute(a)),
             children: <Widget>[
               Text(budgetAlertTitle(l10n, a), style: text.titleSmall),
               const SizedBox(height: Insets.xs),

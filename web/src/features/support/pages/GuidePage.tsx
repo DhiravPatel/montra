@@ -40,7 +40,7 @@ function Blocks({ blocks }: { blocks: readonly GuideBlock[] }) {
     const run = items;
     items = [];
     out.push(
-      <ul key={`list-${run[0]?.key ?? ''}`} className="list-disc space-y-1.5 ps-5">
+      <ul key={`list-${run[0]?.key ?? ''}`} className="list-disc space-y-2 ps-5">
         {run.map((item) => (
           <li key={item.key}>{t(item.key)}</li>
         ))}
@@ -90,16 +90,16 @@ export function GuidePage() {
         </TextLink>
       </p>
       <PageHeader title={t(`helpGuides.${id}.title`)} description={t(`helpGuides.${id}.summary`)} />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(16rem,40%))] lg:items-start">
         <article className="min-w-0 space-y-6">
           {sections.map((section) => (
             <section
               key={section.id}
               id={section.id}
               aria-labelledby={`${section.id}-title`}
-              className="scroll-mt-24 space-y-3 rounded-xl border border-line bg-surface p-5 text-fg shadow-card sm:p-6"
+              className="scroll-mt-24 space-y-3 rounded-2xl border border-line bg-surface p-5 text-fg shadow-card sm:p-6"
             >
-              <h2 id={`${section.id}-title`} className="text-lg font-semibold">
+              <h2 id={`${section.id}-title`} className="text-lg font-bold tracking-tight">
                 {t(section.title)}
               </h2>
               <div className="space-y-3 leading-relaxed text-fg-muted">

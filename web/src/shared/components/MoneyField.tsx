@@ -33,7 +33,7 @@ export function MoneyField({
   const { inputId, helpId, errorId, describedBy } = useFieldIds(id, Boolean(help), Boolean(error));
   const currencyId = `${inputId}-currency`;
   return (
-    <div className={cx('space-y-1.5', className)}>
+    <div className={cx('max-w-full space-y-1.5', className)}>
       <FieldLabel htmlFor={inputId} optional={optional}>
         {label}
       </FieldLabel>

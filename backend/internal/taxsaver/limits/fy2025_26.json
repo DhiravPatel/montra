@@ -1,0 +1,32 @@
+{
+  "fy": "2025-26",
+  "start_year": 2025,
+  "act": "income_tax_act_1961",
+  "act_label": "Income-tax Act, 1961",
+  "status": "pending_review",
+  "review_note": "verify before release",
+  "source": "Income-tax Act, 1961 as it applies to FY 2025-26 (sections 80C, 80CCD(1B), 80D, 80E, 24(b), 80G, 80TTA and 80TTB), recorded from the widely published limits. Not yet signed off by the owner: see docs/TAX_SAVER_LIMITS.md.",
+  "categories": [
+    {"category": "investments_and_insurance", "section_label": "Section 80C", "limit": 150000,
+     "note": "PPF, ELSS, life insurance premiums, tuition fees, home-loan principal and similar, together."},
+    {"category": "home_loan_principal", "section_label": "Section 80C (home-loan principal)", "within": "investments_and_insurance",
+     "note": "Counted inside the Section 80C limit."},
+    {"category": "nps_additional", "section_label": "Section 80CCD(1B)", "limit": 50000,
+     "note": "Your own NPS contributions, over and above Section 80C."},
+    {"category": "health_insurance_self_family", "section_label": "Section 80D (self, spouse and children)", "limit": 25000,
+     "senior_limit": 50000, "senior_basis": "self", "note": "50,000 when you are a senior citizen."},
+    {"category": "health_insurance_parents", "section_label": "Section 80D (parents)", "limit": 25000,
+     "senior_limit": 50000, "senior_basis": "parents", "note": "50,000 when a parent is a senior citizen."},
+    {"category": "preventive_health_checkup", "section_label": "Section 80D (preventive health check-up)", "limit": 5000,
+     "within": "health_insurance", "note": "Up to 5,000 in total, counted inside the health insurance limits above."},
+    {"category": "education_loan_interest", "section_label": "Section 80E", "note": "Interest on an education loan; no upper limit."},
+    {"category": "home_loan_interest_self_occupied", "section_label": "Section 24(b)", "limit": 200000,
+     "note": "Interest on a loan for a self-occupied house."},
+    {"category": "savings_interest", "section_label": "Section 80TTA / 80TTB", "limit": 10000, "senior_limit": 50000, "senior_basis": "self",
+     "note": "Section 80TTA: savings-account interest up to 10,000. Section 80TTB for senior citizens: deposit interest up to 50,000."},
+    {"category": "donations", "section_label": "Section 80G",
+     "note": "Tracked with the 50 % or 100 % eligibility you choose. Montra does not compute a qualifying limit."},
+    {"category": "rent_paid", "section_label": "HRA (rent paid)",
+     "note": "Rent paid and receipts only. Montra does not compute an HRA exemption."}
+  ]
+}

@@ -621,7 +621,7 @@ func TestImportsReconciliationContractShapes(t *testing.T) {
 	matchReasons := "[same_amount_direction same_date one_day_apart within_3_days within_a_week same_reference similar_description amounts_add_up " +
 		"all_within_a_week dates_far_apart pending_replaced_by_posted pending_amount_differs entered_manually_and_imported]"
 	for _, x := range []struct{ schema, field, want string }{
-		{"ImportBatchDTO", "mapping_note_codes", "[no_header_row ambiguous_date_order unknown_date_format decimal_comma mapping_incomplete check_sign_convention pdf_read_by_ai]"},
+		{"ImportBatchDTO", "mapping_note_codes", "[no_header_row ambiguous_date_order unknown_date_format decimal_comma mapping_incomplete check_sign_convention pdf_read_by_ai pdf_text_layer pdf_table_detected_by_header pdf_rows_joined pdf_balance_column_used_for_sign pdf_credit_suffix_used_for_sign]"},
 		{"ImportRowDTO", "error_field", "[posted_date amount category_id description]"},
 		{"ImportRowDTO", "duplicate_reason_codes", "[same_amount_direction same_date one_day_apart within_3_days within_a_week same_reference similar_description]"},
 		{"ReconCandidate", "reason_codes", "[same_amount_direction same_date one_day_apart within_3_days within_a_week same_reference similar_description amounts_add_up all_within_a_week]"},

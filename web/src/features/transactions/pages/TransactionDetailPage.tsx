@@ -20,6 +20,7 @@ import {
   groupExpensePath,
   groupPath,
   paths,
+  priceBookTransactionPath,
   settlementPath,
   transactionEditPath,
   transactionPath,
@@ -36,7 +37,7 @@ import {
 import { paymentMethodLabel } from '@/shared/finance/options';
 import { useCategories, usePaymentMethods } from '@/shared/finance/reference';
 import { transactionTitle } from '@/shared/finance/transactionDisplay';
-import type { Transaction } from '@/shared/finance/types';
+import type { Transaction, TransferPairSuggestion } from '@/shared/finance/types';
 import { formatDateTime, formatLocalDate, parseTimestamp } from '@/shared/formatting/dates';
 import { isZeroDecimal } from '@/shared/formatting/decimal';
 import { useFormatMoney } from '@/shared/formatting/useFormatMoney';
@@ -45,12 +46,19 @@ import { describeError } from '@/shared/i18n/describeError';
 import { useI18n } from '@/shared/i18n/I18nContext';
 import { transactionsApi, useTransaction } from '../api';
 import { AttachmentsCard } from '../components/AttachmentsCard';
+import { AutomationHistoryCard } from '@/features/automation/components/AutomationHistoryCard';
 import { AuditHistory } from '../components/AuditHistory';
+import { ConvertConfirmDialog } from '../components/ConvertConfirmDialog';
+import { ConvertToTransferDialog } from '../components/ConvertToTransferDialog';
 import { DuplicateDialog } from '../components/DuplicateDialog';
+import { SaveAsTemplateButton } from '@/features/quick-add/components/SaveAsTemplateButton';
+import { canSaveAsTemplate } from '@/features/quick-add/text';
 import { DuplicateHints } from '../components/DuplicateHints';
 import { RefundDialog } from '../components/RefundDialog';
+import { TrackItemCard } from '../components/TrackItemCard';
 import { TransferSection } from '../components/TransferSection';
 import { readCreatedState } from '../duplicates';
+import { trackItemPath } from '../trackPrompt';
 import { domainRuleMessage } from '@/shared/finance/domainErrors';
 
 const GROUP_TYPES = new Set(['group_expense', 'settlement']);
@@ -170,7 +178,10 @@ function AmountCard({ transaction }: { transaction: Transaction }) {
   const refunded = !isZeroDecimal(transaction.refunded_total.amount);
   return (
     <Card title={t('transactions.detail.amount')}>
-      <TransactionAmount transaction={transaction} className="text-3xl" />
+      <TransactionAmount
+        transaction={transaction}
+        className="block text-3xl font-extrabold! tracking-tight whitespace-normal! [overflow-wrap:anywhere] sm:text-4xl"
+      />
       <Facts className="mt-4">
         {transaction.original_amount ? (
           <Fact label={t('transactions.detail.originalAmount')}>
@@ -217,6 +228,8 @@ export function TransactionDetailPage() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [refundOpen, setRefundOpen] = useState(false);
   const [duplicateOpen, setDuplicateOpen] = useState(false);
+  const [convertOpen, setConvertOpen] = useState(false);
+  const [convertPair, setConvertPair] = useState<TransferPairSuggestion | null>(null);
   const duplicates = readCreatedState(location.state);
 
   const lifecycle = useMutation({
@@ -282,8 +295,17 @@ export function TransactionDetailPage() {
   const canEdit = owned && !voided;
   const canVoid = owned && !voided && !groupLinked;
   const canRefund = owned && !voided && transaction.type === 'expense' && !isTransfer;
+  // Things I Own: an own expense can become a tracked item (spec §5.4 A).
+  const canTrack = owned && !voided && transaction.type === 'expense' && !isTransfer;
   const canDuplicate =
     owned && (transaction.type === 'expense' || transaction.type === 'income') && !isTransfer;
+  // An own posted expense or income can be re-linked with its other side
+  // into a transfer (bookkeeping only); the server checks eligibility.
+  const canConvert =
+    owned &&
+    transaction.status === 'posted' &&
+    (transaction.type === 'expense' || transaction.type === 'income') &&
+    !isTransfer;
 
   const runLifecycle = () => {
     if (!confirm || lifecycle.isPending) return;
@@ -350,6 +372,18 @@ export function TransactionDetailPage() {
                 {t('transactions.refund.action')}
               </Button>
             ) : null}
+            {canTrack ? (
+              <ButtonLink to={trackItemPath(transaction.id)} variant="secondary">
+                <Icon name="package" className="size-4" />
+                {t('transactions.track.action')}
+              </ButtonLink>
+            ) : null}
+            {canTrack ? (
+              <ButtonLink to={priceBookTransactionPath(transaction.id)} variant="secondary">
+                <Icon name="tag" className="size-4" />
+                {t('transactions.priceBook.action')}
+              </ButtonLink>
+            ) : null}
             {canDuplicate ? (
               <Button
                 variant="secondary"
@@ -359,6 +393,20 @@ export function TransactionDetailPage() {
               >
                 <Icon name="copy" className="size-4" />
                 {t('transactions.duplicate.action')}
+              </Button>
+            ) : null}
+            {canSaveAsTemplate(transaction) ? (
+              <SaveAsTemplateButton transaction={transaction} />
+            ) : null}
+            {canConvert ? (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setConvertOpen(true);
+                }}
+              >
+                <Icon name="arrow-left-right" className="size-4" />
+                {t('transactions.convert.action')}
               </Button>
             ) : null}
             {canVoid ? (
@@ -378,6 +426,7 @@ export function TransactionDetailPage() {
       />
       <div className="mb-6 space-y-4">
         <DuplicateHints hints={duplicates} />
+        {canTrack ? <TrackItemCard transactionId={transaction.id} /> : null}
         {voided ? (
           <Alert tone="info" title={t('transactions.detail.voidedTitle')}>
             <p>{t('transactions.detail.voidedBody')}</p>
@@ -413,6 +462,18 @@ export function TransactionDetailPage() {
             )}
           </Alert>
         ) : null}
+        {transaction.type === 'lending_transfer' ? (
+          <Alert tone="info" title={t('transactions.detail.lendingTitle')}>
+            <p>{t('transactions.detail.lendingBody')}</p>
+            <TextLink to={paths.lendBorrow}>{t('transactions.detail.lendingOpen')}</TextLink>
+          </Alert>
+        ) : null}
+        {transaction.type === 'kitty_transfer' ? (
+          <Alert tone="info" title={t('transactions.detail.kittyTitle')}>
+            <p>{t('transactions.detail.kittyBody')}</p>
+            <TextLink to={paths.groups}>{t('transactions.detail.kittyOpen')}</TextLink>
+          </Alert>
+        ) : null}
         {!owned ? (
           <Alert tone="info" title={t('accounts.detail.readOnlyTitle')}>
             {t('transactions.detail.sharedBody')}
@@ -434,6 +495,7 @@ export function TransactionDetailPage() {
         </div>
         <div className="space-y-6">
           <AttachmentsCard transactionId={transaction.id} editable={canEdit} />
+          <AutomationHistoryCard transactionId={transaction.id} />
           <AuditHistory transactionId={transaction.id} />
         </div>
       </div>
@@ -447,6 +509,24 @@ export function TransactionDetailPage() {
           onOpenChange={setDuplicateOpen}
         />
       ) : null}
+      {canConvert ? (
+        <ConvertToTransferDialog
+          transaction={transaction}
+          open={convertOpen}
+          onOpenChange={setConvertOpen}
+          onPick={(pair) => {
+            setConvertOpen(false);
+            setConvertPair(pair);
+          }}
+        />
+      ) : null}
+      <ConvertConfirmDialog
+        pair={convertPair}
+        origin="manual"
+        onClose={() => {
+          setConvertPair(null);
+        }}
+      />
       <ConfirmDialog
         open={confirm !== null}
         onOpenChange={(open) => {

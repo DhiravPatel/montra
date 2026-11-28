@@ -73,7 +73,7 @@ export function SyncHistory({ status, timeZone, id }: SyncHistoryProps) {
   }
 
   return (
-    <div id={id} className="mt-4 rounded-lg border border-line p-4">
+    <div id={id} className="mt-4 rounded-lg bg-surface-muted p-4">
       <h4 className="mb-3 text-sm font-semibold text-fg">{t('integrations.history.title')}</h4>
       {content}
     </div>

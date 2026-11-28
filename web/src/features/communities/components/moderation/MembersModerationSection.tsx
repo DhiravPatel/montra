@@ -145,7 +145,7 @@ export function MembersModerationSection({ community }: { community: Community }
           />
           <TextField
             type="search"
-            className="min-w-56 flex-1"
+            className="min-w-[min(14rem,100%)] flex-1"
             label={t('communities.settings.members.filter')}
             aria-required={false}
             autoComplete="off"

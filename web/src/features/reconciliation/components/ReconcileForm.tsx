@@ -279,10 +279,10 @@ export function ReconcileResult({
   return (
     <section
       aria-labelledby="reconcile-result-title"
-      className="space-y-4 rounded-lg border border-line p-4"
+      className="space-y-4 rounded-lg bg-surface-muted p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center gap-3">
-        <h3 id="reconcile-result-title" className="text-base font-semibold text-fg">
+        <h3 id="reconcile-result-title" className="text-base font-bold tracking-tight text-fg">
           {t('reconciliation.result.title', {
             date: formatLocalDate(result.statement_date, formatLocale, 'long'),
           })}

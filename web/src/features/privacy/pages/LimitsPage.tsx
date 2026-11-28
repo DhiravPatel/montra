@@ -48,8 +48,8 @@ const NEARLY_FULL_BP = 8_000;
 
 function LimitRow({ label, value, meaning }: { label: string; value: ReactNode; meaning: string }) {
   return (
-    <div className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-3 sm:gap-4">
-      <dt className="text-sm font-medium text-fg">{label}</dt>
+    <div className="grid gap-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-3 sm:gap-4">
+      <dt className="text-sm font-semibold text-fg">{label}</dt>
       <dd className="sm:col-span-2">
         <span className="block font-semibold text-fg tabular-nums">{value}</span>
         <span className="block text-sm text-fg-muted">{meaning}</span>
@@ -65,7 +65,9 @@ function StorageCard({ limits }: { limits: Limits }) {
   if (!capped) {
     return (
       <Card title={t('privacySettings.limits.storage.title')}>
-        <p className="text-fg">{t('privacySettings.limits.storage.noCap', { used })}</p>
+        <p className="text-2xl font-bold tracking-tight text-fg">
+          {t('privacySettings.limits.storage.noCap', { used })}
+        </p>
       </Card>
     );
   }
@@ -86,7 +88,7 @@ function StorageCard({ limits }: { limits: Limits }) {
     >
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-semibold text-fg tabular-nums">{summary}</p>
+          <p className="text-2xl font-bold tracking-tight text-fg">{summary}</p>
           {full ? (
             <StatusBadge tone="danger">{t('privacySettings.limits.storage.full')}</StatusBadge>
           ) : nearlyFull ? (
@@ -186,6 +188,116 @@ export function LimitsPage() {
               meaning={t('privacySettings.limits.openGoalsHelp')}
             />
             <LimitRow
+              label={t('privacySettings.limits.openWishlistItems')}
+              value={number(data.max_open_wishlist_items)}
+              meaning={t('privacySettings.limits.openWishlistItemsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.openIous')}
+              value={number(data.max_open_ious)}
+              meaning={t('privacySettings.limits.openIousHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.openItemLoans')}
+              value={number(data.max_open_item_loans)}
+              meaning={t('privacySettings.limits.openItemLoansHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.gifts')}
+              value={number(data.max_gifts)}
+              meaning={t('privacySettings.limits.giftsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.giftFamilies')}
+              value={number(data.max_gift_families)}
+              meaning={t('privacySettings.limits.giftFamiliesHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.ownedItems')}
+              value={number(data.max_owned_items)}
+              meaning={t('privacySettings.limits.ownedItemsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.openClaims')}
+              value={number(data.max_open_claims)}
+              meaning={t('privacySettings.limits.openClaimsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.claimPayers')}
+              value={number(data.max_reimbursement_payers)}
+              meaning={t('privacySettings.limits.claimPayersHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.activeLoans')}
+              value={number(data.max_active_loans)}
+              meaning={t('privacySettings.limits.activeLoansHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.cards')}
+              value={number(data.max_cards)}
+              meaning={t('privacySettings.limits.cardsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.holdings')}
+              value={number(data.max_holdings)}
+              meaning={t('privacySettings.limits.holdingsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.plannedItems')}
+              value={number(data.max_open_planned_items)}
+              meaning={t('privacySettings.limits.plannedItemsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.policies')}
+              value={number(data.max_policies)}
+              meaning={t('privacySettings.limits.policiesHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.trackedProducts')}
+              value={number(data.max_tracked_products)}
+              meaning={t('privacySettings.limits.trackedProductsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.pricePoints')}
+              value={number(data.max_price_points)}
+              meaning={t('privacySettings.limits.pricePointsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.shoppingLists')}
+              value={number(data.max_open_shopping_lists)}
+              meaning={t('privacySettings.limits.shoppingListsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.shoppingItems')}
+              value={number(data.max_shopping_list_items)}
+              meaning={t('privacySettings.limits.shoppingItemsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.automationRules')}
+              value={number(data.max_automation_rules)}
+              meaning={t('privacySettings.limits.automationRulesHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.automationApply')}
+              value={number(data.max_automation_apply_transactions)}
+              meaning={t('privacySettings.limits.automationApplyHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.quickAddTemplates')}
+              value={number(data.max_quick_add_templates)}
+              meaning={t('privacySettings.limits.quickAddTemplatesHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.quickAddPins')}
+              value={number(data.max_quick_add_pins)}
+              meaning={t('privacySettings.limits.quickAddPinsHelp')}
+            />
+            <LimitRow
+              label={t('privacySettings.limits.taxSaverEntries')}
+              value={number(data.max_tax_saver_entries_per_year)}
+              meaning={t('privacySettings.limits.taxSaverEntriesHelp')}
+            />
+            <LimitRow
               label={t('privacySettings.limits.supportRequests')}
               value={t('privacySettings.limits.perDay', { count: data.support_requests_per_day })}
               meaning={t('privacySettings.limits.supportRequestsHelp')}
@@ -228,13 +340,13 @@ export function LimitsPage() {
                 <caption className="sr-only">{t('privacySettings.limits.rates.title')}</caption>
                 <thead>
                   <tr className="border-b border-line">
-                    <th scope="col" className="py-2 pe-4 text-start font-medium text-fg-muted">
+                    <th scope="col" className="py-3 pe-4 text-start font-medium text-fg-muted">
                       {t('privacySettings.limits.rates.kind')}
                     </th>
-                    <th scope="col" className="py-2 pe-4 text-end font-medium text-fg-muted">
+                    <th scope="col" className="py-3 pe-4 text-end font-medium text-fg-muted">
                       {t('privacySettings.limits.rates.perMinute')}
                     </th>
-                    <th scope="col" className="py-2 pe-4 text-end font-medium text-fg-muted">
+                    <th scope="col" className="py-3 pe-4 text-end font-medium text-fg-muted">
                       {t('privacySettings.limits.rates.burst')}
                     </th>
                   </tr>
@@ -242,16 +354,18 @@ export function LimitsPage() {
                 <tbody>
                   {data.rate_limits.map((rate) => (
                     <tr key={rate.policy} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="py-2 pe-4 text-start font-normal">
-                        <span className="block text-fg">{t(policyLabel[rate.policy])}</span>
+                      <th scope="row" className="py-3 pe-4 text-start font-normal">
+                        <span className="block font-semibold text-fg">
+                          {t(policyLabel[rate.policy])}
+                        </span>
                         <span className="block text-xs text-fg-muted">
                           {t(policyHelp[rate.policy])}
                         </span>
                       </th>
-                      <td className="py-2 pe-4 text-end text-fg tabular-nums">
+                      <td className="py-3 pe-4 text-end text-fg tabular-nums">
                         {number(rate.per_minute)}
                       </td>
-                      <td className="py-2 pe-4 text-end text-fg tabular-nums">
+                      <td className="py-3 pe-4 text-end text-fg tabular-nums">
                         {number(rate.burst)}
                       </td>
                     </tr>

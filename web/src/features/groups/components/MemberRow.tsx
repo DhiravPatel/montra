@@ -43,15 +43,15 @@ export function MemberRow({
         : null;
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
-      <div className="flex min-w-0 flex-1 gap-3">
+      <div className="flex min-w-0 flex-1 flex-wrap gap-3">
         <span
           aria-hidden="true"
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-sm font-semibold text-fg-muted"
         >
           {initials(member.display_name)}
         </span>
-        <div className="min-w-0 space-y-1">
-          <p className="font-medium break-words text-fg">
+        <div className="min-w-[min(7rem,100%)] flex-1 space-y-1">
+          <p className="font-semibold break-words text-fg">
             {member.display_name}
             {isMe ? (
               <span className="font-normal text-fg-muted"> {t('groups.members.you')}</span>
@@ -73,7 +73,7 @@ export function MemberRow({
           </div>
         </div>
       </div>
-      {children ? <div className="flex shrink-0 flex-wrap gap-2">{children}</div> : null}
+      {children ? <div className="flex max-w-full shrink-0 flex-wrap gap-2">{children}</div> : null}
     </li>
   );
 }

@@ -23,6 +23,7 @@ const messages = {
   'subscriptions.status.cancellation_pending': 'रद्द हो रहा है',
   'subscriptions.status.cancelled': 'रद्द',
   'subscriptions.filter.label': 'दिखाएँ',
+  'subscriptions.filter.renewing': '{from} से {to} तक नवीनीकृत होने वाली ट्रायल और चालू सदस्यताएँ',
   'subscriptions.filter.current': 'मौजूदा (रद्द नहीं)',
   'subscriptions.filter.trial': 'मुफ़्त ट्रायल',
   'subscriptions.filter.active': 'चालू',

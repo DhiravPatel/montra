@@ -50,11 +50,11 @@ export function Dialog({
       }}
     >
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-overlay" />
+        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-overlay backdrop-blur-[2px]" />
         <RadixDialog.Content
           className={cx(
             'fixed inset-x-4 top-1/2 z-50 mx-auto max-h-[calc(100dvh-2rem)] -translate-y-1/2 overflow-y-auto',
-            'rounded-xl border border-line bg-surface p-6 text-fg shadow-overlay',
+            'rounded-2xl border border-line bg-surface p-6 text-fg shadow-overlay sm:p-7',
             widths[size],
           )}
           onOpenAutoFocus={
@@ -75,7 +75,9 @@ export function Dialog({
           }}
           {...(description ? {} : { 'aria-describedby': undefined })}
         >
-          <RadixDialog.Title className="pe-10 text-lg font-semibold">{title}</RadixDialog.Title>
+          <RadixDialog.Title className="pe-10 text-xl font-bold tracking-tight">
+            {title}
+          </RadixDialog.Title>
           {description ? (
             <RadixDialog.Description asChild>
               <div className="mt-2 text-sm text-fg-muted">{description}</div>

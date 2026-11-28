@@ -18,7 +18,7 @@ export function BudgetAlertButtons({ alert, message, actions }: BudgetAlertButto
   const t = useT();
   const busy = actions.busy(alert);
   return (
-    <div className="flex shrink-0 flex-wrap gap-2">
+    <div className="flex max-w-full shrink-0 flex-wrap gap-2">
       {alert.status === 'active' ? (
         <Menu>
           <MenuTrigger

@@ -157,6 +157,9 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // Lay out the row scrollUntilVisible jumped into view before tapping
+    // (Profile is a long list; it may still be under the navigation bar).
+    await tester.pumpAndSettle();
     expect(find.text('Security'), findsOneWidget);
     expect(secure.values[CredentialStore.refreshTokenKey], 'r2');
 

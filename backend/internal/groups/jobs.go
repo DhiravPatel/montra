@@ -75,6 +75,9 @@ var notices = map[string]notice{
 	"recurring_expense_resumed": {audAll, false, "group", "A recurring expense in %g was resumed", "Open the group to see the schedule."},
 	"recurring_expense_stopped": {audAll, false, "group", "A recurring expense in %g was stopped", "Past expenses stay in the balances."},
 	"recurring_expense_skipped": {audAll, false, "group", "A recurring expense in %g was skipped", "Nothing was added this time."},
+	// One entry per Splitwise import batch, never one per imported row.
+	"splitwise_imported":      {audAll, false, "group", "%a imported records from Splitwise into %g", "Open the group to see the balances."},
+	"splitwise_import_undone": {audAll, false, "group", "A Splitwise import in %g was undone", "Balances were updated."},
 }
 
 // RegisterJobs registers group jobs.
@@ -255,6 +258,14 @@ func (s *Service) notifyActivity(ctx context.Context, tx pgx.Tx, activityID int6
 					where d.id = $2 and p.user_id = m.user_id) or
 				exists (select 1 from group_disputes d join settlements st on st.id = d.settlement_id
 					where d.id = $2 and m.user_id in (st.payer_user_id, st.payee_user_id)))`, groupID, *entity)
+			if err == nil && (kind == "expense_updated" || kind == "expense_deleted") {
+				// A kitty-paid expense has no payers: an edit or deletion changes
+				// every kitty member's position and the cash on hand, so every
+				// member of the kitty hears about it (spec §1.8), at their level.
+				err = addQuery(`select km.user_id from group_expenses e join kitty_members km on km.kitty_id = e.payer_kitty_id
+					join group_members m on m.group_id = e.group_id and m.user_id = km.user_id and m.status = 'active'
+					where e.id = $1 and e.group_id = $2`, *entity, groupID)
+			}
 			if err == nil && kind == "expense_disputed" {
 				err = addQuery(`select user_id from group_members where group_id = $1 and status = 'active' and role in ('owner','admin')`, groupID)
 			}
@@ -330,7 +341,7 @@ func (s *Service) notifyActivity(ctx context.Context, tx pgx.Tx, activityID int6
 
 // activityLink is where an activity notification leads: a web route with
 // IDs only (/groups, /groups/{id}, /groups/{id}/settings,
-// /groups/{id}/recurring, /groups/{id}/expenses/{expenseId},
+// /groups/{id}/recurring, /groups/{id}/splitwise-import, /groups/{id}/expenses/{expenseId},
 // /groups/{id}/settlements/{settlementId}), with the entity the link names.
 // A dispute leads to the disputed expense or settlement; people who can no
 // longer open the group (it was deleted, or they were removed) go to the
@@ -369,6 +380,8 @@ func activityLink(ctx context.Context, tx pgx.Tx, groupID uuid.UUID, kind, entit
 		return group + "/settings", entityType, entity, nil // admins decide requests in the group's settings
 	case "group_recurring_expense":
 		return group + "/recurring", entityType, entity, nil
+	case "splitwise_import":
+		return group + "/splitwise-import", entityType, entity, nil // the import history (with undo for admins)
 	}
 	return group, entityType, entity, nil
 }
@@ -413,7 +426,8 @@ func (s *Service) syncExpenseRecords(ctx context.Context, tx pgx.Tx, expenseID u
 		return err
 	}
 	rows, err := tx.Query(ctx, `select t.id, t.user_id,
-		coalesce((select p.amount_minor from group_expense_payers p where p.expense_id = $1 and p.user_id = t.user_id), 0),
+		coalesce((select p.amount_minor from group_expense_payers p where p.expense_id = $1 and p.user_id = t.user_id),
+			(select e.amount_minor from group_expenses e join kitties k on k.id = e.payer_kitty_id where e.id = $1 and k.holder_user_id = t.user_id), 0),
 		coalesce((select sh.share_minor from group_expense_shares sh where sh.expense_id = $1 and sh.user_id = t.user_id), 0)
 		from transactions t where t.group_expense_id = $1 and t.status <> 'voided' order by t.id`, expenseID)
 	if err != nil {

@@ -8,17 +8,33 @@ import 'package:montra_mobile/core/files/file_uploader.dart';
 import 'package:montra_mobile/core/formatting/file_size.dart';
 import 'package:montra_mobile/core/formatting/relative_time.dart';
 import 'package:montra_mobile/features/challenges/domain/challenge_codes.dart';
+import 'package:montra_mobile/features/claims/domain/claims_codes.dart';
 import 'package:montra_mobile/features/communities/domain/community_codes.dart';
+import 'package:montra_mobile/features/credit_cards/domain/credit_cards_codes.dart';
+import 'package:montra_mobile/features/forecast/domain/forecast_codes.dart';
 import 'package:montra_mobile/features/group_money/domain/group_money_codes.dart';
 import 'package:montra_mobile/features/groups/domain/group_codes.dart';
 import 'package:montra_mobile/features/groups/domain/group_display.dart'
     show invitationStatusWord;
+import 'package:montra_mobile/features/insurance/domain/insurance_codes.dart';
 import 'package:montra_mobile/features/integrations/domain/integration_codes.dart';
+import 'package:montra_mobile/features/investments/domain/investments_codes.dart';
+import 'package:montra_mobile/features/kitty/domain/kitty_codes.dart';
+import 'package:montra_mobile/features/lend_borrow/domain/lend_borrow_codes.dart';
+import 'package:montra_mobile/features/loans/domain/loans_codes.dart';
 import 'package:montra_mobile/features/moderation/domain/moderation_codes.dart';
+import 'package:montra_mobile/features/money_map/domain/money_map_codes.dart';
 import 'package:montra_mobile/features/notifications/domain/notification_codes.dart';
+import 'package:montra_mobile/features/price_book/domain/price_book_codes.dart';
 import 'package:montra_mobile/features/privacy/domain/privacy_display.dart';
+import 'package:montra_mobile/features/shopping/domain/shopping_codes.dart';
 import 'package:montra_mobile/features/social/domain/social_codes.dart';
+import 'package:montra_mobile/features/splitwise_import/domain/splitwise_import_codes.dart';
 import 'package:montra_mobile/features/support/domain/support_display.dart';
+import 'package:montra_mobile/features/tax_saver/domain/tax_saver_codes.dart';
+import 'package:montra_mobile/features/things_i_own/domain/things_i_own_codes.dart';
+import 'package:montra_mobile/features/weekly_review/domain/weekly_review_codes.dart';
+import 'package:montra_mobile/features/year_in_review/domain/year_in_review_codes.dart';
 
 /// Localized, user-facing text for any failure.
 ///
@@ -95,6 +111,10 @@ String describeError(AppLocalizations l10n, Object error) {
     ErrorObjectCode.providerUnavailable ||
     ErrorObjectCode.timeout => l10n.errorServiceUnavailable,
     ErrorObjectCode.payloadTooLarge => l10n.errorPayloadTooLarge,
+    // A photo that still records where it was taken (community images).
+    ErrorObjectCode.unsupportedMediaType
+        when coded?.code == 'location_metadata' =>
+      l10n.fileLocationMetadata,
     ErrorObjectCode.unsupportedMediaType => l10n.errorUnsupportedFile,
     ErrorObjectCode.internalError => l10n.errorGenericBody,
     ErrorObjectCode.unauthenticated => l10n.errorSessionEnded,
@@ -244,6 +264,11 @@ String detailMessage(AppLocalizations l10n, Detail detail) {
     ),
     'receipt_incomplete' => l10n.errorRuleReceiptIncomplete,
     'file_in_use' => l10n.errorFileInUse,
+    'location_metadata' => l10n.fileLocationMetadata,
+    // Malware scanning (409 CONFLICT on attaching or reading a file).
+    'file_scan_pending' => l10n.fileScanPending,
+    'file_infected' => l10n.fileInfected,
+    'file_scan_failed' => l10n.fileScanFailed,
     'page_not_ready' => l10n.errorPageNotReady,
     'receipt_linked' => l10n.errorReceiptLinked,
     'receipt_discarded' => l10n.errorReceiptDiscarded,
@@ -284,15 +309,31 @@ String? featureDetailMessage(AppLocalizations l10n, Detail detail) {
 const List<String? Function(AppLocalizations, Detail)> _featureCodes =
     <String? Function(AppLocalizations, Detail)>[
       challengeDetailMessage,
+      claimGlobalDetailMessage,
       communityDetailMessage,
+      cardDetailMessage,
+      forecastDetailMessage,
       groupDetailMessage,
       groupMoneyDetailMessage,
+      insuranceDetailMessage,
       integrationDetailMessage,
+      investmentsDetailMessage,
+      kittyDetailMessage,
+      lendBorrowDetailMessage,
+      loanDetailMessage,
       moderationDetailMessage,
+      moneyMapDetailMessage,
       notificationDetailMessage,
+      priceBookDetailMessage,
       privacyDetailMessage,
+      shoppingDetailMessage,
       socialDetailMessage,
+      splitwiseDetailMessage,
       supportDetailMessage,
+      taxSaverDetailMessage,
+      thingsIOwnDetailMessage,
+      weeklyReviewDetailMessage,
+      yearReviewDetailMessage,
     ];
 
 /// A record status named in a coded error (`invalid_status_transition`'s

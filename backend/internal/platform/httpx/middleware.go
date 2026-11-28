@@ -16,10 +16,13 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
 
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/logging"
 	"montra/backend/internal/platform/observability"
+	"montra/backend/internal/platform/tracing"
 )
 
 type ctxKey int
@@ -304,12 +307,22 @@ func (s *statusRecorder) Flush() {
 func (s *statusRecorder) Unwrap() http.ResponseWriter { return s.ResponseWriter }
 
 // AccessLog logs one line per request using the route pattern (never the raw
-// query string, which may carry signed tokens) and records metrics.
+// query string, which may carry signed tokens) and records metrics. When
+// tracing is on it also runs the request's server span (OPS-004): a W3C
+// traceparent is continued, the span is named "<METHOD> <route pattern>"
+// and the log line carries the trace_id of sampled requests.
 func AccessLog(metrics *observability.Metrics) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			start := time.Now()
 			rec := &statusRecorder{ResponseWriter: w}
+			var span trace.Span
+			if traced := tracing.Enabled() && !untracedPath(r.URL.Path); traced {
+				ctx := tracing.Extract(r.Context(), r.Header)
+				ctx, span = tracing.Tracer().Start(ctx, r.Method, trace.WithSpanKind(trace.SpanKindServer),
+					trace.WithAttributes(attribute.String("http.request.method", r.Method)))
+				r = r.WithContext(ctx)
+			}
 			next.ServeHTTP(rec, r)
 			if rec.status == 0 {
 				rec.status = http.StatusOK
@@ -320,6 +333,13 @@ func AccessLog(metrics *observability.Metrics) func(http.Handler) http.Handler {
 				if p := route.RoutePattern(); p != "" {
 					pattern = p
 				}
+			}
+			var errCode, errDetail, errField string
+			if rec.status >= 400 {
+				errCode, errDetail, errField = errorCodes(rec.errBody)
+			}
+			if span != nil {
+				endServerSpan(r.Context(), span, r.Method, pattern, rec.status, errCode)
 			}
 			dur := time.Since(start)
 			if metrics != nil {
@@ -339,20 +359,45 @@ func AccessLog(metrics *observability.Metrics) func(http.Handler) http.Handler {
 				slog.Int64("duration_ms", dur.Milliseconds()),
 				slog.String("client", Client(r.Context()).Kind),
 			}
-			if rec.status >= 400 {
-				if code, detail, field := errorCodes(rec.errBody); code != "" {
-					attrs = append(attrs, slog.String("error_code", code))
-					if detail != "" {
-						attrs = append(attrs, slog.String("detail_code", detail))
-					}
-					if field != "" {
-						attrs = append(attrs, slog.String("detail_field", field))
-					}
+			if errCode != "" {
+				attrs = append(attrs, slog.String("error_code", errCode))
+				if errDetail != "" {
+					attrs = append(attrs, slog.String("detail_code", errDetail))
 				}
+				if errField != "" {
+					attrs = append(attrs, slog.String("detail_field", errField))
+				}
+			}
+			if sc := trace.SpanContextFromContext(r.Context()); span != nil && sc.IsSampled() {
+				attrs = append(attrs, slog.String("trace_id", sc.TraceID().String()))
 			}
 			slog.Log(r.Context(), level, "http request", attrs...)
 		})
 	}
+}
+
+// untracedPath skips probes and metric scrapes (no useful spans).
+func untracedPath(p string) bool {
+	return strings.HasPrefix(p, "/health") || p == "/metrics"
+}
+
+// endServerSpan names the server span after the route template (never the
+// raw URL) and records the status, request ID and error code.
+func endServerSpan(ctx context.Context, span trace.Span, method, pattern string, status int, errCode string) {
+	span.SetName(method + " " + pattern)
+	span.SetAttributes(attribute.String("http.route", pattern), attribute.Int("http.response.status_code", status),
+		attribute.String("montra.request_id", logging.RequestID(ctx)), attribute.String("montra.client_kind", Client(ctx).Kind))
+	if errCode != "" {
+		span.SetAttributes(attribute.String("montra.error_code", errCode))
+	}
+	if status >= 500 {
+		code := errCode
+		if code == "" {
+			code = strconv.Itoa(status)
+		}
+		tracing.Fail(span, code)
+	}
+	span.End()
 }
 
 // RetryAfter formats a Retry-After header value in seconds.

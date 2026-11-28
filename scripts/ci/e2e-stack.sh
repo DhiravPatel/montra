@@ -85,6 +85,8 @@ export_runtime_env() {
   export AUTH_REQUIRE_EMAIL_VERIFIED=true
   export AUTH_DEV_AUTO_VERIFY_EMAIL=true
   export AUTH_DEV_RATE_PER_MINUTE=600
+  # End-to-end test hooks instead of database writes (development/test only).
+  export TEST_HOOKS_ENABLED=true
   export STORAGE_PROVIDER=local_disk STORAGE_LOCAL_DIR="$STATE_DIR/storage"
   export EMAIL_PROVIDER=dev_mailbox DEV_MAIL_DIR="$STATE_DIR/mail"
   export AI_PROVIDER=disabled FX_PROVIDER=manual

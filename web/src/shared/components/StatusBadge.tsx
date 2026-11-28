@@ -14,7 +14,9 @@ export function StatusBadge({ tone = 'neutral', icon, children }: StatusBadgePro
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium text-fg',
+        // In a cramped column (large text) the label wraps, even inside a word,
+        // rather than running past the screen edge.
+        'inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold [overflow-wrap:anywhere] text-fg',
         toneSurface[tone],
       )}
     >

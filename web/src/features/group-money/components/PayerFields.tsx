@@ -7,6 +7,7 @@ import { useT } from '@/shared/i18n/I18nContext';
 import type { People } from '../people';
 import { type PayerMode, type SplitContext, type SplitShape, payersGuidance } from '../splitForm';
 import { GuidanceLine, SectionError } from './FormBits';
+import { kittyIdOf, kittyPayerValue } from '../kittyPayer';
 
 interface PayerFieldsProps {
   people: People;
@@ -15,15 +16,29 @@ interface PayerFieldsProps {
   context: SplitContext;
   /** Recurring expenses: "whoever adds it pays" is offered (and is the default). */
   allowAdder?: boolean;
+  /** Open kitties that can pay instead of a person ("Kitty — {name}"). */
+  kitties?: readonly { id: string; name: string }[];
+  /** A kitty-paid expense being edited: who paid cannot change. */
+  fixedKitty?: { name: string } | null;
 }
 
 /** Who paid: one person (the whole amount) or several people with their amounts. */
-export function PayerFields({ people, total, context, allowAdder = false }: PayerFieldsProps) {
+export function PayerFields({
+  people,
+  total,
+  context,
+  allowAdder = false,
+  kitties = [],
+  fixedKitty = null,
+}: PayerFieldsProps) {
   const t = useT();
   const errorId = useId();
   const { register, control, formState } = useFormContext<SplitShape>();
   const errors = formState.errors;
-  const [mode, payers] = useWatch({ control, name: ['payerMode', 'payers'] });
+  const [mode, payers, singlePayer] = useWatch({
+    control,
+    name: ['payerMode', 'payers', 'singlePayer'],
+  });
   const options: RadioOption<PayerMode>[] = [
     ...(allowAdder
       ? [
@@ -38,10 +53,26 @@ export function PayerFields({ people, total, context, allowAdder = false }: Paye
     { value: 'several', label: t('groupMoney.form.payers.several') },
   ];
   const sectionError = errors.checks?.payers?.message;
+  const personOptions = people.active.map((member) => ({
+    value: member.user_id,
+    label: people.optionLabel(member),
+  }));
+
+  if (fixedKitty) {
+    return (
+      <fieldset className="space-y-2">
+        <legend className="mb-3 text-base font-bold tracking-tight text-fg">
+          {t('groupMoney.form.payers.legend')}
+        </legend>
+        <p className="text-sm text-fg">{t('groupMoney.kitty.paidBy', { name: fixedKitty.name })}</p>
+        <p className="text-sm text-fg-muted">{t('groupMoney.kitty.payerFixed')}</p>
+      </fieldset>
+    );
+  }
 
   return (
     <fieldset className="space-y-4" aria-describedby={sectionError ? errorId : undefined}>
-      <legend className="mb-1 text-base font-semibold text-fg">
+      <legend className="mb-3 text-base font-bold tracking-tight text-fg">
         {t('groupMoney.form.payers.legend')}
       </legend>
       <Controller
@@ -61,11 +92,25 @@ export function PayerFields({ people, total, context, allowAdder = false }: Paye
       {mode === 'one' ? (
         <Select
           label={t('groupMoney.form.payers.paidBy')}
-          options={people.active.map((member) => ({
-            value: member.user_id,
-            label: people.optionLabel(member),
-          }))}
-          help={t('groupMoney.form.payers.paidByHelp')}
+          {...(kitties.length > 0
+            ? {
+                groups: [
+                  { label: t('groupMoney.kitty.people'), options: personOptions },
+                  {
+                    label: t('groupMoney.kitty.kitties'),
+                    options: kitties.map((kitty) => ({
+                      value: kittyPayerValue(kitty.id),
+                      label: t('groupMoney.kitty.option', { name: kitty.name }),
+                    })),
+                  },
+                ],
+              }
+            : { options: personOptions })}
+          help={
+            kittyIdOf(singlePayer)
+              ? t('groupMoney.kitty.paidByHelp')
+              : t('groupMoney.form.payers.paidByHelp')
+          }
           error={errors.singlePayer?.message}
           {...register('singlePayer')}
         />

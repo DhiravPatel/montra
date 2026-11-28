@@ -91,7 +91,7 @@ export function ActionLogSection({ community }: { community: Community }) {
             return (
               <li key={action.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-medium text-fg">
+                  <span className="font-semibold text-fg">
                     {t('communities.mod.log.heading', { action: done, target })}
                   </span>
                   {reversed ? (

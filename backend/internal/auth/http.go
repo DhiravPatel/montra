@@ -64,9 +64,10 @@ type resetBody struct {
 }
 
 type reauthBody struct {
-	Password     string `json:"password" maxLength:"128"`
-	Code         string `json:"code,omitempty" maxLength:"6" doc:"Authenticator code when two-step verification is on"`
-	RecoveryCode string `json:"recovery_code,omitempty" maxLength:"20" doc:"Single-use recovery code instead of an authenticator code"`
+	Password     string                `json:"password,omitempty" maxLength:"128" doc:"Required unless a passkey assertion is sent"`
+	Code         string                `json:"code,omitempty" maxLength:"6" doc:"Authenticator code when two-step verification is on"`
+	RecoveryCode string                `json:"recovery_code,omitempty" maxLength:"20" doc:"Single-use recovery code instead of an authenticator code"`
+	Passkey      *passkeyAssertionBody `json:"passkey,omitempty" doc:"Confirm with a passkey instead of the password: the assertion for a challenge from POST /auth/passkey/options requested by this session"`
 }
 
 type changePasswordBody struct {
@@ -250,7 +251,8 @@ func (s *Service) Routes(api huma.API) {
 
 	httpx.Protected(api, authRate(httpx.Op("auth-reauthenticate", http.MethodPost, "/auth/reauthenticate", "Confirm password (and code) before sensitive actions", tag)),
 		func(ctx context.Context, in *struct{ Body reauthBody }) (*httpx.Response[httpx.Empty], error) {
-			if err := s.Reauthenticate(ctx, in.Body.Password, in.Body.Code, in.Body.RecoveryCode); err != nil {
+			if err := s.Reauthenticate(ctx, ReauthInput{Password: in.Body.Password, Code: in.Body.Code, RecoveryCode: in.Body.RecoveryCode,
+				Passkey: in.Body.Passkey.input()}); err != nil {
 				return nil, err
 			}
 			return httpx.Done(ctx), nil
@@ -342,4 +344,7 @@ func (s *Service) Routes(api huma.API) {
 			}
 			return httpx.OK(ctx, *out), nil
 		})
+
+	s.passkeyRoutes(api, tag, meTag, authRate)
+	s.googleRoutes(api, tag, meTag, authRate)
 }

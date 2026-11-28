@@ -14,6 +14,7 @@ import (
 	"montra/backend/internal/domain/money"
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/identity"
 	"montra/backend/internal/platform/outbox"
 )
@@ -84,7 +85,8 @@ type TransactionPatch struct {
 // metadataOnlyTypes may change only descriptive fields here (amounts are
 // owned by their dedicated workflows).
 var metadataOnlyTypes = map[string]bool{ledger.TypeTransfer: true, ledger.TypeOpeningBalance: true, ledger.TypeAdjustment: true,
-	ledger.TypeGroupExpense: true, ledger.TypeSettlement: true}
+	ledger.TypeGroupExpense: true, ledger.TypeSettlement: true, ledger.TypeLendingTransfer: true,
+	ledger.TypeKittyTransfer: true}
 
 // UpdateTransaction applies a versioned edit, appending reversing and new
 // ledger entries when the financial effect changes (no silent mutation).
@@ -186,6 +188,12 @@ func (s *Service) UpdateTransaction(ctx context.Context, id uuid.UUID, p Transac
 					map[string]string{"from": old.Status, "to": *p.Status})
 			}
 			nt.Status = *p.Status
+		}
+		// A claimed expense or a claim payment keeps its amount and status (ADR-060).
+		if nt.Amount != old.Amount || nt.Status != old.Status {
+			if err := refuseClaimLinked(ctx, tx, id); err != nil {
+				return err
+			}
 		}
 		// Refund cap (as a refund) and refunded-total floor (as an original).
 		if old.OriginalTxID != nil && (nt.Amount != old.Amount || nt.IsCorrection != old.IsCorrection) {
@@ -320,6 +328,9 @@ func (s *Service) UpdateTransaction(ctx context.Context, id uuid.UUID, p Transac
 			Payload: map[string]any{"account_id": nt.AccountID, "local_date": LocalDateString(nt.LocalDate), "previous_local_date": LocalDateString(old.LocalDate)}}); err != nil {
 			return err
 		}
+		if err := s.automationEdited(ctx, tx, uid, id, d); err != nil {
+			return err
+		}
 		out, err = getTx(ctx, tx, id, uid)
 		return err
 	})
@@ -386,6 +397,9 @@ func (s *Service) voidInTx(ctx context.Context, tx pgx.Tx, uid, id uuid.UUID) er
 	}
 	if active > 0 {
 		return apperr.Rule("has_linked_refunds", "Delete the linked refunds or reimbursements first.", nil)
+	}
+	if err := refuseClaimLinked(ctx, tx, id); err != nil {
+		return err
 	}
 	return voidRow(ctx, tx, uid, t)
 }
@@ -589,6 +603,7 @@ func (s *Service) BulkUpdate(ctx context.Context, in BulkUpdateInput) (*BulkResu
 	if err != nil {
 		return nil, err
 	}
+	ctx = AutomationBatch(ctx) // rules that run on edits read their records once
 	out := &BulkResult{}
 	err = s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
 		var destCur string
@@ -602,7 +617,9 @@ func (s *Service) BulkUpdate(ctx context.Context, in BulkUpdateInput) (*BulkResu
 				return err
 			}
 		}
-		for _, id := range dedupeIDs(in.TransactionIDs) {
+		// uuid order: bulk edits, rule runs and their undo lock
+		// transactions in one order, so they cannot deadlock.
+		for _, id := range lockOrder(in.TransactionIDs) {
 			t, err := lockTx(ctx, tx, id, uid)
 			if err != nil {
 				return err
@@ -659,6 +676,9 @@ func (s *Service) BulkUpdate(ctx context.Context, in BulkUpdateInput) (*BulkResu
 			if err := txAudit(ctx, tx, uid, id, "user", "bulk_updated", nv, d); err != nil {
 				return err
 			}
+			if err := s.automationEdited(ctx, tx, uid, id, d); err != nil {
+				return err
+			}
 			out.Updated++
 		}
 		return outbox.Emit(ctx, tx, outbox.Event{Type: "transactions.bulk_updated", AggregateType: "user", AggregateID: uid, UserID: &uid,
@@ -678,7 +698,7 @@ func (s *Service) BulkDelete(ctx context.Context, ids []uuid.UUID, confirm bool)
 	}
 	out := &BulkResult{}
 	err = s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
-		for _, id := range dedupeIDs(ids) {
+		for _, id := range lockOrder(ids) {
 			if err := s.voidInTx(ctx, tx, uid, id); err != nil {
 				return err
 			}
@@ -720,6 +740,9 @@ func (s *Service) AttachFile(ctx context.Context, txID, fileID uuid.UUID) (*Tran
 		}
 		if err != nil {
 			return err
+		}
+		if err := filescan.Gate(ctx, tx, fileID); err != nil {
+			return err // not attachable until it is clean (scanning on)
 		}
 		if status != "ready" && status != "uploaded" {
 			return apperr.Rule("file_not_ready", "Finish uploading the file before attaching it.", nil)
@@ -807,7 +830,7 @@ func (s *Service) ListAttachments(ctx context.Context, txID uuid.UUID) ([]Attach
 // AuditEventDTO is one entry of a transaction's history.
 type AuditEventDTO struct {
 	ID        int64     `json:"id"`
-	Action    string    `json:"action" enum:"created,updated,voided,restored,refund_added,reimbursement_added,reconciled,unreconciled,attachment_added,attachment_removed,bulk_updated,duplicated,imported,rule_categorized,receipt_linked,tags_changed"`
+	Action    string    `json:"action" enum:"created,updated,voided,restored,refund_added,reimbursement_added,reconciled,unreconciled,attachment_added,attachment_removed,bulk_updated,duplicated,imported,rule_categorized,receipt_linked,tags_changed,converted_to_transfer,conversion_undone,linked_to_loan,linked_to_claim,unlinked_from_claim,automation_applied,automation_undone" doc:"linked_to_loan: an expense or income linked to a loan or repayment in Lend & Borrow became a lending transfer (never income or spending). linked_to_claim / unlinked_from_claim: an incoming transaction became (or stopped being) a payment for reimbursement claims. automation_applied / automation_undone: an Automation Rule changed the category, merchant, notes or tags (or its change was undone); the rule, version and run are in changes"`
 	ActorKind string    `json:"actor_kind" enum:"user,system,import,recurring,integration"`
 	Version   int32     `json:"version"`
 	Changes   AuditDiff `json:"changes" doc:"For updates: changed fields as {field: {from, to}} (amount_minor in minor units, ids as strings); other actions carry action-specific keys such as previous_status, reason, type"`

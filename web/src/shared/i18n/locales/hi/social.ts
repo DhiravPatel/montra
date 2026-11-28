@@ -209,6 +209,96 @@ const messages = {
     'आप जो भी चुनें, दोस्त कभी आपके लेन-देन या बैलेंस नहीं देखते। बजट और लक्ष्य तभी साझा होते हैं, जब आप उन्हें साझा करते हैं।',
   'social.privacy.save': 'गोपनीयता सेटिंग सहेजें',
   'social.privacy.saved': 'गोपनीयता सेटिंग सहेजी गई',
+  // संपर्कों से खोज (FRND-003)
+  'social.contacts.title': 'अपने संपर्कों से दोस्त ढूँढें',
+  'social.contacts.description':
+    'देखें कि आपकी पता-पुस्तिका के कौन लोग Montra पर हैं और ढूँढे जाने के लिए सहमत हैं। आपके संपर्क कभी इस डिवाइस से बाहर नहीं जाते।',
+  'social.contacts.how': 'यह कैसे काम करता है',
+  'social.contacts.howHashed':
+    'हर ईमेल पता और फ़ोन नंबर यहाँ आपके ब्राउज़र में एक फ़िंगरप्रिंट (SHA-256 हैश) में बदला जाता है। केवल फ़िंगरप्रिंट भेजे जाते हैं, कभी नाम, पते या नंबर नहीं।',
+  'social.contacts.howStored':
+    'Montra केवल आपके सत्यापित ईमेल और आपके दर्ज किए फ़ोन नंबर का एक कुंजीबद्ध फ़िंगरप्रिंट रखता है, ताकि जिनके पास ये हों वे आपको ढूँढ सकें। आपके भेजे फ़िंगरप्रिंट मिलाकर मिटा दिए जाते हैं; संपर्क सूची अपलोड या सुरक्षित नहीं की जाती, और केवल यह दर्ज होता है कि आपने कितने भेजे और कितने मिले।',
+  'social.contacts.howTwoSided':
+    'मिलान दोनों तरफ़ से और केवल उन लोगों के बीच होता है जिन्होंने इसे चालू किया: आप केवल सहमत लोगों को ढूँढते हैं, और केवल वे आपको ढूँढ सकते हैं।',
+  'social.contacts.howWithdraw':
+    'इसे कभी भी यहाँ या गोपनीयता और डेटा में बंद करें। आपके फ़िंगरप्रिंट तुरंत हटा दिए जाते हैं और दोनों दिशाओं में मिलान रुक जाता है।',
+  'social.contacts.consentLabel':
+    'संपर्कों से खोज चालू करें: मेरे सत्यापित ईमेल और मेरे फ़ोन नंबर को हैश करें ताकि जिनके पास ये हों वे मुझे ढूँढ सकें, और मुझे भी इसी तरह अपने संपर्क खोजने दें। मेरी पता-पुस्तिका से कुछ भी अपलोड या सुरक्षित नहीं किया जाता।',
+  'social.contacts.consentOn': '{date} से चालू (संस्करण {version})',
+  'social.contacts.consentOff':
+    'बंद। संपर्कों से आपको नहीं ढूँढा जा सकता, और आप अपने संपर्क नहीं खोज सकते।',
+  'social.contacts.turnedOn': 'संपर्कों से खोज चालू है',
+  'social.contacts.turnedOnBody':
+    'जिनके पास आपका ईमेल या फ़ोन नंबर है और जिन्होंने इसे चालू किया है, वे अब आपको ढूँढ सकते हैं।',
+  'social.contacts.turnedOff': 'संपर्कों से खोज बंद है',
+  'social.contacts.turnedOffBody':
+    'आपके फ़िंगरप्रिंट हटा दिए गए। अब कोई आपको संपर्क से नहीं ढूँढ सकता।',
+  'social.contacts.changeFailed': 'संपर्कों से खोज बदली नहीं जा सकी',
+  'social.contacts.unavailable':
+    'इस Montra सर्वर पर संपर्कों से खोज उपलब्ध नहीं है। यूज़रनेम से ढूँढा जाना अभी भी काम करता है।',
+  'social.contacts.phone.title': 'आपका फ़ोन नंबर',
+  'social.contacts.phone.label': 'फ़ोन नंबर',
+  'social.contacts.phone.optional':
+    'वैकल्पिक। इसे जोड़ें ताकि जिनके पास आपका नंबर है वे आपको ढूँढ सकें। Montra इसे सत्यापित नहीं करता और किसी को नहीं दिखाता; केवल इसका फ़िंगरप्रिंट उपयोग होता है।',
+  'social.contacts.phone.help':
+    'देश कोड के साथ, जैसे +91 98765 43210। बिना कोड के, आपके खाते का देश माना जाता है।',
+  'social.contacts.phone.current': 'आपका नंबर {number} है।',
+  'social.contacts.phone.none': 'कोई फ़ोन नंबर नहीं: आपको केवल ईमेल से ढूँढा जा सकता है।',
+  'social.contacts.phone.save': 'नंबर सहेजें',
+  'social.contacts.phone.remove': 'नंबर हटाएँ',
+  'social.contacts.phone.saved': 'फ़ोन नंबर सहेजा गया',
+  'social.contacts.phone.removed': 'फ़ोन नंबर हटाया गया',
+  'social.contacts.phone.invalid':
+    'देश कोड के साथ फ़ोन नंबर लिखें (+91 98765 43210), या 10 अंकों का भारतीय मोबाइल नंबर।',
+  'social.contacts.findableBy': 'लोग आपको इनसे ढूँढ सकते हैं: {kinds}।',
+  'social.contacts.findableByNone': 'अभी कोई आपको संपर्क से नहीं ढूँढ सकता।',
+  'social.contacts.kind.email': 'ईमेल',
+  'social.contacts.kind.phone': 'फ़ोन नंबर',
+  'social.contacts.source.title': 'आपके संपर्क',
+  'social.contacts.source.picker': 'अपने संपर्कों से चुनें',
+  'social.contacts.source.pickerHelp':
+    'आपके डिवाइस का संपर्क चयनकर्ता खोलता है। केवल आपके चुने ईमेल और नंबर पढ़े जाते हैं, और कुछ भी भेजने से पहले उन्हें हैश किया जाता है।',
+  'social.contacts.source.pickerUnavailable':
+    'आपके ब्राउज़र में संपर्क चयनकर्ता नहीं है (Android पर Chrome में है)। इसके बजाय ईमेल या नंबर पेस्ट करें, या CSV आयात करें।',
+  'social.contacts.source.pasteLabel': 'ईमेल या फ़ोन नंबर',
+  'social.contacts.source.pasteHelp':
+    'हर पंक्ति में एक, या अल्पविराम से अलग। बिना देश कोड के नंबर {region} के नंबर माने जाते हैं।',
+  'social.contacts.source.csv': 'CSV फ़ाइल आयात करें',
+  'social.contacts.source.csvHelp':
+    'संपर्कों का निर्यात (CSV)। इसे यहाँ आपके ब्राउज़र में पढ़ा जाता है; केवल मिले ईमेल और नंबरों के हैश भेजे जाते हैं।',
+  'social.contacts.source.csvNone': 'उस फ़ाइल में कोई ईमेल पता या फ़ोन नंबर नहीं मिला।',
+  'social.contacts.find': 'दोस्त ढूँढें',
+  'social.contacts.finding': 'फ़िंगरप्रिंट मिलाए जा रहे हैं…',
+  'social.contacts.needConsent': 'अपने संपर्क खोजने के लिए ऊपर संपर्कों से खोज चालू करें।',
+  'social.contacts.nothingToSend': 'पहले कम से कम एक ईमेल पता या फ़ोन नंबर जोड़ें।',
+  'social.contacts.skipped': {
+    one: '{count} प्रविष्टि ईमेल या फ़ोन नंबर के रूप में पढ़ी नहीं जा सकी और छोड़ दी गई।',
+    other: '{count} प्रविष्टियाँ ईमेल या फ़ोन नंबर के रूप में पढ़ी नहीं जा सकीं और छोड़ दी गईं।',
+  },
+  'social.contacts.capped': 'केवल पहले {max} संपर्क मिलाए गए। बाक़ी के साथ फिर चलाएँ।',
+  'social.contacts.remaining': {
+    one: 'आज आप इसे {count} बार और चला सकते हैं।',
+    other: 'आज आप इसे {count} बार और चला सकते हैं।',
+  },
+  'social.contacts.sent': {
+    one: '{count} फ़िंगरप्रिंट मिलाया गया।',
+    other: '{count} फ़िंगरप्रिंट मिलाए गए।',
+  },
+  'social.contacts.results': 'लोग जिन्हें आप जानते होंगे',
+  'social.contacts.matchedBy.email': 'ईमेल से मिला',
+  'social.contacts.matchedBy.phone': 'फ़ोन नंबर से मिला',
+  'social.contacts.none': 'इनमें से कोई संपर्क संपर्कों से खोज चालू करके Montra पर नहीं है।',
+  'social.contacts.noneBody':
+    'लोग यहाँ तभी दिखते हैं जब उन्होंने भी संपर्कों से खोज चालू की हो। आप उन्हें यूज़रनेम से अभी भी ढूँढ सकते हैं, या अपना साझा कर सकते हैं।',
+  'social.contacts.foundAnnouncement': {
+    one: '{count} व्यक्ति मिला जिसे आप जानते होंगे।',
+    other: '{count} लोग मिले जिन्हें आप जानते होंगे।',
+  },
+  'social.contacts.error': 'आपके संपर्क खोजे नहीं जा सके',
+  'social.contacts.rateLimited': 'आपने आज की 5 खोजें इस्तेमाल कर ली हैं। कल फिर कोशिश करें।',
+  'social.contacts.consentRequiredError':
+    'आपके खाते के लिए संपर्कों से खोज बंद है। पहले इसे चालू करें।',
+  'social.contacts.notTold': 'जब तक आप अनुरोध न भेजें, किसी को नहीं बताया जाता कि वह मिला।',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

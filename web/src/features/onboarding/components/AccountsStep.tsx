@@ -50,12 +50,12 @@ export function AccountsStep({ preferences, onNext, onBack, advancing }: StepPro
           <h3 id="onboarding-accounts-added" className="mb-2 font-semibold text-fg">
             {t('onboarding.accounts.added')}
           </h3>
-          <ul className="divide-y divide-line rounded-lg border border-line">
+          <ul className="divide-y divide-line rounded-lg bg-surface-muted px-4">
             {list.map((account) => (
-              <li key={account.id} className="flex items-center gap-3 p-3">
+              <li key={account.id} className="flex items-center gap-3 py-3.5">
                 <Icon name="check-circle" className="text-success" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium text-fg">{account.name}</p>
+                  <p className="font-semibold text-fg">{account.name}</p>
                   <p className="text-sm text-fg-muted">{t(accountLabel(account))}</p>
                 </div>
                 <AccountBalance account={account} />
@@ -66,7 +66,7 @@ export function AccountsStep({ preferences, onNext, onBack, advancing }: StepPro
       ) : null}
       <section
         aria-labelledby="onboarding-accounts-form"
-        className="rounded-lg border border-line p-4 sm:p-5"
+        className="rounded-lg bg-surface-muted p-4 sm:p-5"
       >
         <h3 id="onboarding-accounts-form" className="mb-4 font-semibold text-fg">
           {list.length > 0

@@ -52,6 +52,7 @@ class TransactionFilter {
     this.reconciliationState,
     this.hasAttachment,
     this.recurring,
+    this.reimbursable,
     this.sort = 'date_desc',
   });
 
@@ -102,6 +103,11 @@ class TransactionFilter {
       reconciliationState: oneOf('reconciliation_state', _reconciliation),
       hasAttachment: oneOf('has_attachment', const <String>{'true', 'false'}),
       recurring: oneOf('recurring', const <String>{'true', 'false'}),
+      reimbursable: oneOf('reimbursable', const <String>{
+        'true',
+        'false',
+        'unclaimed',
+      }),
       sort: oneOf('sort', transactionSorts.toSet()) ?? 'date_desc',
     );
   }
@@ -279,6 +285,9 @@ class TransactionFilter {
   /// `true`/`false`.
   final String? recurring;
 
+  /// Reimbursement Claims marks: `true`, `false` or `unclaimed`.
+  final String? reimbursable;
+
   /// Sort order.
   final String sort;
 
@@ -301,6 +310,7 @@ class TransactionFilter {
     reconciliationState != null,
     hasAttachment != null,
     recurring != null,
+    reimbursable != null,
   ].where((bool on) => on).length;
 
   /// Whether nothing narrows the list.
@@ -328,6 +338,7 @@ class TransactionFilter {
     'reconciliation_state': reconciliationState,
     'has_attachment': hasAttachment,
     'recurring': recurring,
+    'reimbursable': reimbursable,
     if (sort != 'date_desc') 'sort': sort,
   };
 
@@ -387,6 +398,8 @@ class TransactionFilter {
     bool clearHasAttachment = false,
     String? recurring,
     bool clearRecurring = false,
+    String? reimbursable,
+    bool clearReimbursable = false,
     String? sort,
   }) => TransactionFilter(
     range: clearDates ? range : (range ?? this.range),
@@ -419,6 +432,9 @@ class TransactionFilter {
         ? null
         : (hasAttachment ?? this.hasAttachment),
     recurring: clearRecurring ? null : (recurring ?? this.recurring),
+    reimbursable: clearReimbursable
+        ? null
+        : (reimbursable ?? this.reimbursable),
     sort: sort ?? this.sort,
   );
 
@@ -448,6 +464,7 @@ class TransactionFilter {
       other.reconciliationState == reconciliationState &&
       other.hasAttachment == hasAttachment &&
       other.recurring == recurring &&
+      other.reimbursable == reimbursable &&
       other.sort == sort;
 
   @override
@@ -472,6 +489,7 @@ class TransactionFilter {
     reconciliationState,
     hasAttachment,
     recurring,
+    reimbursable,
     sort,
   ]);
 

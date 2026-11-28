@@ -21,6 +21,7 @@ void registerFileFallbacks() {
   );
   registerFallbackValue(UploadPurpose.receipt);
   registerFallbackValue(FileOrigin.files);
+  registerFallbackValue(FileVariant.thumb);
   registerFallbackValue(
     DownloadedFile(
       name: 'fallback.pdf',
@@ -161,6 +162,7 @@ Access access({
   'expires_at': '2026-11-05T10:05:00Z',
   'content_type': contentType,
   'filename': filename,
+  'variant': 'original',
 });
 
 /// A downloaded file.

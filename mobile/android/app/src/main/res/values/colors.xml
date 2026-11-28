@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <!-- Accent of push notifications (the app's seed colour, AppTheme.seed). -->
+    <color name="notification_accent">#08775A</color>
+</resources>

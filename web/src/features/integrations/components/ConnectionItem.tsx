@@ -107,15 +107,15 @@ export function ConnectionItem({
           {t(look.label)}
         </StatusBadge>
       </div>
-      <dl className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+      <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         {accountName ? (
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-x-1">
             <dt className="text-fg-muted">{t('integrations.connection.account')}</dt>
             <dd className="font-medium text-fg">{accountName}</dd>
           </div>
         ) : null}
         {expires && !ended ? (
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-x-1">
             <dt className="text-fg-muted">
               {connection.status === 'consent_expired'
                 ? t('integrations.connection.consentEnded')
@@ -124,7 +124,7 @@ export function ConnectionItem({
             <dd className="text-fg">{formatDateTime(expires, formatLocale, timeZone)}</dd>
           </div>
         ) : null}
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-x-1">
           <dt className="text-fg-muted">{t('integrations.connection.lastSync')}</dt>
           <dd className="text-fg">
             {lastSync

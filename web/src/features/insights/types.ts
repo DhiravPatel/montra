@@ -18,6 +18,21 @@ export type InsightMute = Schemas['InsightMuteDTO'];
 /** What DELETE /insights/mutes did: the rule removed and the insights it reopened. */
 export type UnmuteResult = Schemas['UnmuteResult'];
 export type Money = Schemas['Money'];
+/** A savings suggestion's calculation, horizon, assumptions and trade-offs. */
+export type Savings = Schemas['SavingsDTO'];
+export type SavingsProjection = Savings['projection'];
+export type SavingsInput = Schemas['SavingsInputDTO'];
+export type SavingsStep = Schemas['SavingsStepDTO'];
+export type SavingsStepOp = SavingsStep['op'];
+export type SavingsRate = Schemas['SavingsRateDTO'];
+/** An assumption or trade-off: a stable code with the values it refers to. */
+export type CodedNote = Schemas['CodedNoteDTO'];
+/** How an anomaly compares with the same time in earlier years. */
+export type Seasonality = Schemas['SeasonalityDTO'];
+export type SeasonalityCode = Seasonality['code'];
+/** A record an insight cites (always the caller's own). */
+export type EvidenceRef = Schemas['EvidenceRefDTO'];
+export type EvidenceRefType = EvidenceRef['type'];
 
 type ListParams = NonNullable<operations['insights-list']['parameters']['query']>;
 
@@ -28,6 +43,8 @@ export interface InsightListQuery {
   /** Include dismissed, snoozed, expected, resolved and muted insights. */
   all: boolean;
   kind: InsightKindFilter;
+  /** Only one rule (subtype), e.g. possible_duplicate from a Weekly Review task. */
+  subtype?: string;
 }
 
 /** One cursor page of GET /insights. */

@@ -19,13 +19,13 @@ export function ChallengeCard({ challenge, today }: { challenge: Challenge; toda
   ];
   const me = challenge.me && challenge.me.status !== 'left' ? challenge.me : null;
   return (
-    <article className="flex h-full flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-card">
+    <article className="flex h-full flex-col gap-4 rounded-lg bg-surface-muted p-4 sm:p-5">
       <div className="flex items-start gap-3">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
           <Icon name={challengeTypeIcon(challenge.challenge_type)} />
         </span>
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="text-base font-semibold break-words text-fg">
+          <h3 className="text-base font-bold tracking-tight break-words text-fg">
             <Link
               to={challengePath(challenge.id)}
               className="underline-offset-4 hover:underline focus-visible:underline"

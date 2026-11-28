@@ -6,6 +6,7 @@ package crypto
 import (
 	"crypto/aes"
 	"crypto/cipher"
+	"crypto/hkdf"
 	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha1" //nolint:gosec // RFC 6238 TOTP mandates HMAC-SHA1 for interoperability with authenticator apps.
@@ -181,6 +182,39 @@ func (k *Keyring) Encrypt(plaintext, aad []byte) ([]byte, string, error) {
 		return nil, "", err
 	}
 	return gcm.Seal(nonce, nonce, plaintext, aad), key.ID, nil
+}
+
+// Derive returns a keyring for one key purpose: every key is replaced by
+// HKDF-SHA256(key, info "montra/<purpose>/v1") under the same key ID, so
+// rotation works exactly as for the base keyring while ciphertext of one
+// purpose can never be opened with another purpose's keys (or with the
+// base keys). Purposes are fixed strings such as "money_map".
+func (k *Keyring) Derive(purpose string) (*Keyring, error) {
+	if purpose == "" {
+		return nil, errors.New("key purpose is required")
+	}
+	keys := make([]Key, 0, len(k.keys))
+	for _, base := range k.keys {
+		sub, err := hkdf.Key(sha256.New, base.Key, nil, "montra/"+purpose+"/v1", 32)
+		if err != nil {
+			return nil, err
+		}
+		keys = append(keys, Key{ID: base.ID, Key: sub})
+	}
+	return NewKeyring(keys)
+}
+
+// Fingerprint is a keyed HMAC-SHA256 of data under the primary key (hex):
+// it lets a record compare requests (for example an idempotency check)
+// without storing a guessable hash of encrypted content.
+func (k *Keyring) Fingerprint(data []byte) string {
+	sub, err := hkdf.Key(sha256.New, k.keys[0].Key, nil, "montra/fingerprint/v1", 32)
+	if err != nil {
+		sub = k.keys[0].Key
+	}
+	m := hmac.New(sha256.New, sub)
+	m.Write(data)
+	return k.keys[0].ID + ":" + fmt.Sprintf("%x", m.Sum(nil))
 }
 
 // ErrDecrypt indicates the ciphertext could not be authenticated.

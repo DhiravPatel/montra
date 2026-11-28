@@ -1,11 +1,13 @@
 // Package budgetcalc computes budget progress, pace, projections,
 // rollovers and threshold crossings with exact integer arithmetic
-// (spec §4.6, §20B.7).
+// (spec §4.6, §20B.7). The pace projection itself is domain/forecast.
 package budgetcalc
 
 import (
 	"math/big"
 	"sort"
+
+	"montra/backend/internal/domain/forecast"
 )
 
 // Pace classifications.
@@ -69,17 +71,11 @@ func Compute(limit, spent int64, elapsed, total int) Progress {
 	if limit > 0 {
 		p.PercentBP = ratio(spent, 10000, limit)
 	}
-	p.ExpectedByNowMinor = ratio(limit, int64(elapsed), int64(total))
-	if elapsed > 0 {
-		p.ProjectedMinor = ratio(spent, int64(total), int64(elapsed))
+	if f, err := forecast.Budget(limit, spent, elapsed, total); err == nil {
+		p.ExpectedByNowMinor, p.ProjectedMinor = f.ExpectedByNowMinor, f.ProjectedMinor
+		p.ProjectedOverMinor, p.DailyAllowanceMinor = f.ProjectedOverMinor, f.DailyAllowanceMinor
 	} else {
-		p.ProjectedMinor = spent
-	}
-	if p.ProjectedMinor > limit {
-		p.ProjectedOverMinor = p.ProjectedMinor - limit
-	}
-	if left := total - elapsed; left > 0 {
-		p.DailyAllowanceMinor = p.RemainingMinor / int64(left)
+		p.ProjectedMinor = spent // beyond int64 there is no meaningful projection
 	}
 	switch {
 	case spent > limit:

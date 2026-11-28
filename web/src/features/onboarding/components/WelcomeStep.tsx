@@ -20,17 +20,19 @@ export function WelcomeStep({ onStart, onSkipAll, skipping }: WelcomeStepProps) 
   return (
     <div className="space-y-6">
       <p className="text-fg">{t('onboarding.welcome.body')}</p>
-      <ul className="grid gap-4 sm:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-3">
         {points.map((point) => (
-          <li key={point.title} className="rounded-lg border border-line p-4">
-            <Icon name={point.icon} className="text-accent" />
-            <p className="mt-2 font-semibold text-fg">{t(point.title)}</p>
+          <li key={point.title} className="rounded-lg bg-surface-muted p-4">
+            <span className="inline-flex size-10 items-center justify-center rounded-full bg-surface text-accent">
+              <Icon name={point.icon} />
+            </span>
+            <p className="mt-3 font-semibold text-fg">{t(point.title)}</p>
             <p className="mt-1 text-sm text-fg-muted">{t(point.body)}</p>
           </li>
         ))}
       </ul>
       <p className="text-sm text-fg-muted">{t('onboarding.welcome.optional')}</p>
-      <div className="flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:justify-end">
         <Button variant="ghost" loading={skipping} onClick={onSkipAll}>
           {t('onboarding.skipAll')}
         </Button>

@@ -13,10 +13,13 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
 
 	"montra/backend/internal/platform/database"
 	"montra/backend/internal/platform/jobs"
 	"montra/backend/internal/platform/logging"
+	"montra/backend/internal/platform/tracing"
 )
 
 // Event is a domain event.
@@ -109,7 +112,9 @@ func (r *Relay) Run(ctx context.Context) error {
 // RelayOnce processes one batch atomically and returns the number relayed.
 func (r *Relay) RelayOnce(ctx context.Context, limit int) (int, error) {
 	n := 0
+	start := time.Now()
 	err := r.db.WithSystemTx(ctx, func(tx pgx.Tx) error {
+		ctx := ctx
 		rows, err := tx.Query(ctx, `select id, event_type, aggregate_type, aggregate_id, user_id, group_id, payload,
 			coalesce(request_id,''), created_at from outbox_events where processed_at is null order by id limit $1 for update skip locked`, limit)
 		if err != nil {
@@ -128,6 +133,22 @@ func (r *Relay) RelayOnce(ctx context.Context, limit int) (int, error) {
 		if err := rows.Err(); err != nil {
 			return err
 		}
+		if len(batch) == 0 {
+			return nil
+		}
+		// A span per non-empty batch (OPS-004): counts only, never payloads.
+		// Empty polls get none, so an idle relay produces no traces.
+		var span trace.Span
+		ctx, span = tracing.Tracer().Start(ctx, "outbox.relay", trace.WithNewRoot(), trace.WithTimestamp(start),
+			trace.WithAttributes(attribute.Int("montra.outbox.events", len(batch))))
+		failed := 0
+		defer func() {
+			span.SetAttributes(attribute.Int("montra.outbox.relayed", len(batch)-failed), attribute.Int("montra.outbox.failed", failed))
+			if failed > 0 {
+				tracing.Fail(span, "routing_failed")
+			}
+			span.End()
+		}()
 		ids := make([]int64, 0, len(batch))
 		for _, ev := range batch {
 			// Each event routes inside a savepoint so one failing event cannot
@@ -150,6 +171,7 @@ func (r *Relay) RelayOnce(ctx context.Context, limit int) (int, error) {
 				return nil
 			}()
 			if routeErr != nil {
+				failed++
 				_ = sp.Rollback(ctx)
 				slog.ErrorContext(ctx, "outbox event routing failed", slog.Int64("event_id", ev.ID), slog.String("type", ev.Type), slog.Any("error", routeErr))
 				// Dead-letter after repeated failures (processed_at set, error kept).

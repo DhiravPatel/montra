@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/shared/components/toast/ToastContext';
+import { budgetPath, giftSeasonPath } from '@/shared/config/paths';
 import { financeKeys } from '@/shared/finance/keys';
 import type { BudgetAlert, BudgetAlertUpdate } from '@/shared/finance/types';
 import { formatBasisPoints, formatDateTime, parseTimestamp } from '@/shared/formatting/dates';
@@ -15,8 +16,22 @@ function snoozeUntil(days: number): string {
   return new Date(Date.now() + days * DAY_MS).toISOString();
 }
 
-/** The alert in words: the budget's name, what happened and the threshold reached. */
+/**
+ * The alert in words: the budget's name, what happened and the threshold
+ * reached. A Gift Register season budget's alert (source gift_season) names
+ * the season and the currency of its budget.
+ */
 export function alertMessage(alert: BudgetAlert, t: Translate, locale: string): string {
+  if (alert.source === 'gift_season') {
+    const percent = formatBasisPoints(alert.threshold * 100, locale);
+    return alert.currency
+      ? t('budgets.alerts.giftSeason', {
+          name: alert.budget_name,
+          percent,
+          currency: alert.currency,
+        })
+      : t('budgets.alerts.giftSeasonAnyCurrency', { name: alert.budget_name, percent });
+  }
   switch (alert.kind) {
     case 'threshold':
       return t('budgets.alerts.threshold', {
@@ -28,6 +43,14 @@ export function alertMessage(alert: BudgetAlert, t: Translate, locale: string): 
     case 'unusual_spend':
       return t('budgets.alerts.unusual', { name: alert.budget_name });
   }
+}
+
+/** Where an alert leads: its budget, or the gift season it was raised for (null: nowhere). */
+export function alertPath(alert: BudgetAlert): string | null {
+  if (alert.source === 'gift_season') {
+    return alert.gift_season_id ? giftSeasonPath(alert.gift_season_id) : null;
+  }
+  return alert.budget_id ? budgetPath(alert.budget_id) : null;
 }
 
 interface AlertChange {
@@ -44,12 +67,17 @@ export interface BudgetAlertActions {
   busy: (alert: BudgetAlert) => boolean;
 }
 
+interface BudgetAlertActionsOptions {
+  /** Also refreshes this screen's own copy of the alerts (e.g. a gift season's). */
+  onSettled?: () => Promise<unknown>;
+}
+
 /**
  * Dismiss, snooze and reactivate budget alerts (PATCH /budget-alerts/{id})
  * with a toast for the outcome. Every alert list and the dashboard's
  * planning cards are fetched again afterwards, so all of them agree.
  */
-export function useBudgetAlertActions(): BudgetAlertActions {
+export function useBudgetAlertActions(options: BudgetAlertActionsOptions = {}): BudgetAlertActions {
   const { t, formatLocale } = useI18n();
   const toast = useToast();
   const queryClient = useQueryClient();
@@ -59,6 +87,7 @@ export function useBudgetAlertActions(): BudgetAlertActions {
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['finance', 'budget-alerts'] }),
         queryClient.invalidateQueries({ queryKey: financeKeys.dashboardPlanning() }),
+        options.onSettled?.(),
       ]),
   });
 

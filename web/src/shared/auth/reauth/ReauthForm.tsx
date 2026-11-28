@@ -3,6 +3,12 @@ import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import {
+  getPasskey,
+  isPasskeyError,
+  isPasskeySupported,
+  passkeyOptions,
+} from '@/shared/auth/webauthn';
 import { api } from '@/shared/api/client';
 import { hasErrorCode } from '@/shared/api/errors';
 import { sensitiveMutation } from '@/shared/api/mutationOptions';
@@ -23,6 +29,10 @@ import {
 interface ReauthFormProps {
   email: string;
   mfaEnabled: boolean;
+  /** False for accounts created with Google that never set a password. */
+  hasPassword?: boolean;
+  /** Registered passkeys: offers "Use a passkey instead" when the browser supports them. */
+  passkeyCount?: number;
   onConfirmed: () => void;
   onCancel: () => void;
   onPendingChange: (pending: boolean) => void;
@@ -43,6 +53,8 @@ type SecondFactor = 'none' | 'code' | 'recovery';
 export function ReauthForm({
   email,
   mfaEnabled,
+  hasPassword = true,
+  passkeyCount = 0,
   onConfirmed,
   onCancel,
   onPendingChange,
@@ -51,6 +63,47 @@ export function ReauthForm({
   const [factor, setFactor] = useState<SecondFactor>(mfaEnabled ? 'code' : 'none');
   const [formError, setFormError] = useState<string | null>(null);
   const switched = useRef(false);
+  const passkeysUsable = passkeyCount > 0 && isPasskeySupported();
+  const [method, setMethod] = useState<'password' | 'passkey'>(
+    !hasPassword && passkeysUsable ? 'passkey' : 'password',
+  );
+
+  const passkey = useMutation({
+    ...sensitiveMutation,
+    mutationFn: async () => {
+      // With a session, the options are bound to this account's passkeys.
+      const { challenge_id, options } = await passkeyOptions();
+      const credential = await getPasskey(options);
+      return apiData(
+        api.POST('/auth/reauthenticate', {
+          body: { passkey: { challenge_id, credential } },
+        }),
+      );
+    },
+  });
+
+  const confirmWithPasskey = async () => {
+    if (passkey.isPending) return;
+    setFormError(null);
+    onPendingChange(true);
+    try {
+      await passkey.mutateAsync();
+      onConfirmed();
+    } catch (error) {
+      if (isPasskeyError(error)) {
+        if (error.reason !== 'cancelled') setFormError(t('reauth.passkey.failed'));
+      } else if (
+        hasErrorCode(error, 'REAUTH_REQUIRED') ||
+        hasErrorCode(error, 'MFA_CHALLENGE_EXPIRED')
+      ) {
+        setFormError(t('reauth.passkey.failed'));
+      } else {
+        setFormError(describeError(error, t));
+      }
+    } finally {
+      onPendingChange(false);
+    }
+  };
 
   const schema = useMemo(
     () =>
@@ -99,7 +152,10 @@ export function ReauthForm({
       if (hasErrorCode(error, 'REAUTH_REQUIRED')) {
         form.setError(
           'password',
-          { type: 'server', message: t('reauth.wrongPassword') },
+          {
+            type: 'server',
+            message: hasPassword ? t('reauth.wrongPassword') : t('reauth.noPassword'),
+          },
           { shouldFocus: true },
         );
       } else if (hasErrorCode(error, 'MFA_REQUIRED')) {
@@ -141,9 +197,43 @@ export function ReauthForm({
 
   const { errors } = form.formState;
 
+  if (method === 'passkey') {
+    return (
+      <div className="space-y-4">
+        <FormAlert message={formError} />
+        <p className="text-sm text-fg-muted">{t('reauth.passkey.description')}</p>
+        <Button
+          className="w-full"
+          loading={passkey.isPending}
+          onClick={() => void confirmWithPasskey()}
+        >
+          {t('reauth.passkey.action')}
+        </Button>
+        {hasPassword ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setFormError(null);
+              setMethod('password');
+            }}
+          >
+            {t('reauth.usePassword')}
+          </Button>
+        ) : null}
+        <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+          <Button variant="secondary" disabled={passkey.isPending} onClick={onCancel}>
+            {t('common.cancel')}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       <FormAlert message={formError} />
+      {hasPassword ? null : <FormAlert message={t('reauth.noPassword')} tone="warning" />}
       {/* Lets password managers match the saved credential. */}
       <input type="email" name="username" autoComplete="username" value={email} readOnly hidden />
       <PasswordField
@@ -178,6 +268,18 @@ export function ReauthForm({
       {factor !== 'none' ? (
         <Button variant="ghost" size="sm" onClick={switchFactor}>
           {factor === 'code' ? t('auth.mfa.useRecovery') : t('auth.mfa.useCode')}
+        </Button>
+      ) : null}
+      {passkeysUsable ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setFormError(null);
+            setMethod('passkey');
+          }}
+        >
+          {t('reauth.usePasskey')}
         </Button>
       ) : null}
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">

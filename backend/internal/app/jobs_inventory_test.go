@@ -48,6 +48,32 @@ func TestJobInventory(t *testing.T) {
 	if len(relay.Events()) == 0 {
 		t.Error("no outbox routes registered")
 	}
+	// Money Map (spec §8.4-8.6): inactivity scan with check-ins and the
+	// waiting-period expiry, review reminders and the post-deletion purge.
+	scheduled := map[string]bool{}
+	for _, p := range Periodic() {
+		scheduled[p.JobType] = true
+	}
+	for _, jt := range []string{"money_map.scan", "money_map.review", "money_map.purge"} {
+		if !scheduled[jt] {
+			t.Errorf("%s is not scheduled", jt)
+		}
+	}
+	// Think Twice possible purchases (ADR-067): the matching job has a
+	// handler and runs after expense changes and items bought or unlinked.
+	if _, ok := handlers["think_twice.match_purchases"]; !ok {
+		t.Error("think_twice.match_purchases has no handler")
+	}
+	routed := map[string]bool{}
+	for _, ev := range relay.Events() {
+		routed[ev] = true
+	}
+	for _, ev := range []string{"transaction.created", "transaction.updated", "transaction.voided", "transaction.restored",
+		"transactions.bulk_updated", "think_twice.match_requested"} {
+		if !routed[ev] {
+			t.Errorf("%s has no outbox route (think_twice.match_purchases)", ev)
+		}
+	}
 	if os.Getenv("MONTRA_PRINT_JOBS") != "1" {
 		return
 	}

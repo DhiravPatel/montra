@@ -19,17 +19,33 @@ import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
+import 'package:montra_mobile/features/automation/presentation/automation_history_section.dart';
 import 'package:montra_mobile/features/labels/domain/label_display.dart';
 import 'package:montra_mobile/features/payment_methods/application/payment_methods_providers.dart';
+import 'package:montra_mobile/features/quick_add/domain/quick_add_display.dart';
+import 'package:montra_mobile/features/quick_add/presentation/save_as_template_sheet.dart';
 import 'package:montra_mobile/features/receipts/presentation/file_actions.dart';
+import 'package:montra_mobile/features/things_i_own/presentation/track_prompt_card.dart';
 import 'package:montra_mobile/features/transactions/application/transactions_providers.dart';
 import 'package:montra_mobile/features/transactions/data/transactions_api.dart';
 import 'package:montra_mobile/features/transactions/domain/transaction_display.dart';
 
-enum _TxAction { edit, duplicate, refund, reimburse, delete, restore }
+enum _TxAction {
+  edit,
+  duplicate,
+  refund,
+  reimburse,
+  convertToTransfer,
+  trackItem,
+  addToPriceBook,
+  saveAsTemplate,
+  delete,
+  restore,
+}
 
 /// One transaction: amount and direction, every recorded field, links to
 /// the transfer or original it belongs to, attachments and the audit
@@ -65,6 +81,14 @@ class _TransactionDetailScreenState
         await context.push(
           AppRoutes.refundTransaction(t.id, reimbursement: true),
         );
+      case _TxAction.convertToTransfer:
+        await context.push(AppRoutes.convertToTransfer(t.id));
+      case _TxAction.trackItem:
+        await context.push(AppRoutes.ownedItemNew(transactionId: t.id));
+      case _TxAction.addToPriceBook:
+        await context.push(AppRoutes.priceBookFromTransaction(t.id));
+      case _TxAction.saveAsTemplate:
+        await showSaveAsTemplateSheet(context, t);
       case _TxAction.duplicate:
         await _duplicate(t);
       case _TxAction.delete:
@@ -189,6 +213,7 @@ class _TransactionDetailScreenState
               ..invalidate(transactionDetailProvider(t.id))
               ..invalidate(transactionAuditProvider(t.id))
               ..invalidate(transactionAttachmentsProvider(t.id));
+            refreshAutomationHistory(ref, t.id);
             try {
               await ref.read(transactionDetailProvider(t.id).future);
             } on Object {
@@ -200,6 +225,7 @@ class _TransactionDetailScreenState
             physics: const AlwaysScrollableScrollPhysics(),
             children: <Widget>[
               _Header(transaction: t),
+              if (_canTrack(t)) TrackWarrantyPromptCard(transactionId: t.id),
               if (t.status == TransactionDtoStatus.voided) ...<Widget>[
                 const SizedBox(height: Insets.md),
                 NoticeBanner(
@@ -226,6 +252,7 @@ class _TransactionDetailScreenState
               const SizedBox(height: Insets.md),
               _Attachments(transaction: t),
               const SizedBox(height: Insets.md),
+              if (t.owned) AutomationHistorySection(transactionId: t.id),
               _History(transaction: t),
               const SizedBox(height: Insets.lg),
             ],
@@ -258,6 +285,26 @@ class _TransactionDetailScreenState
           child: Text(l10n.reimbursementAction),
         ),
       ],
+      if (canConvertToTransfer(t))
+        PopupMenuItem<_TxAction>(
+          value: _TxAction.convertToTransfer,
+          child: Text(l10n.transferConvertAction),
+        ),
+      if (_canTrack(t))
+        PopupMenuItem<_TxAction>(
+          value: _TxAction.trackItem,
+          child: Text(l10n.tioTrackThisItem),
+        ),
+      if (_canTrack(t))
+        PopupMenuItem<_TxAction>(
+          value: _TxAction.addToPriceBook,
+          child: Text(l10n.pbAddToPriceBook),
+        ),
+      if (canSaveAsTemplate(t))
+        PopupMenuItem<_TxAction>(
+          value: _TxAction.saveAsTemplate,
+          child: Text(l10n.qaddSaveAsTemplate),
+        ),
       if (isDeletable(t))
         PopupMenuItem<_TxAction>(
           value: _TxAction.delete,
@@ -281,6 +328,14 @@ class _TransactionDetailScreenState
   }
 }
 
+/// Whether [t] can become a Things I Own item: one of the user's own
+/// expenses (or their share of a group expense) that is not deleted.
+bool _canTrack(TransactionDto t) =>
+    t.owned &&
+    t.status != TransactionDtoStatus.voided &&
+    (t.typeValue == TransactionDtoType.expense ||
+        t.typeValue == TransactionDtoType.groupExpense);
+
 class _Header extends ConsumerWidget {
   const _Header({required this.transaction});
 
@@ -289,71 +344,75 @@ class _Header extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final ThemeData theme = Theme.of(context);
     final TransactionDto t = transaction;
     final String? category = t.category == null
         ? null
         : categoryRefDisplay(l10n, t.category!);
     final bool voided = t.status == TransactionDtoStatus.voided;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Insets.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              transactionTitle(l10n, t, categoryName: category),
-              style: theme.textTheme.titleLarge?.copyWith(
-                decoration: voided ? TextDecoration.lineThrough : null,
-              ),
-            ),
-            const SizedBox(height: Insets.sm),
-            MoneyText(
-              t.amount,
-              flow: flowOf(t),
-              colored: true,
-              style: theme.textTheme.headlineMedium,
-            ),
-            if (t.personalShare case final Money share) ...<Widget>[
-              const SizedBox(height: Insets.xs),
+    return HeroSurface(
+      // A builder so the theme read below is the hero's.
+      child: Builder(
+        builder: (BuildContext context) {
+          final ThemeData theme = Theme.of(context);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
               Text(
-                l10n.personalShareLabel(formatMoney(context, ref, share)),
-                style: theme.textTheme.bodyMedium,
+                transactionTitle(l10n, t, categoryName: category),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  decoration: voided ? TextDecoration.lineThrough : null,
+                ),
+              ),
+              const SizedBox(height: Insets.sm),
+              MoneyText(
+                t.amount,
+                flow: flowOf(t),
+                colored: true,
+                style: theme.textTheme.headlineLarge,
+              ),
+              if (t.personalShare case final Money share) ...<Widget>[
+                const SizedBox(height: Insets.xs),
+                Text(
+                  l10n.personalShareLabel(formatMoney(context, ref, share)),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+              const SizedBox(height: Insets.md),
+              Wrap(
+                spacing: Insets.sm,
+                runSpacing: Insets.xs,
+                children: <Widget>[
+                  StatusLabel(
+                    text: transactionTypeLabel(l10n, t.typeValue),
+                    icon: transactionTypeIcon(t.typeValue),
+                  ),
+                  StatusLabel(
+                    text: transactionStatusLabel(l10n, t.status),
+                    tone: voided
+                        ? StatusTone.caution
+                        : (t.status == TransactionDtoStatus.posted
+                              ? StatusTone.positive
+                              : StatusTone.neutral),
+                  ),
+                  if (t.refundedTotal.amountMinor > 0)
+                    StatusLabel(
+                      text: l10n.txRefundedAmount(
+                        formatMoney(context, ref, t.refundedTotal),
+                      ),
+                      icon: Icons.undo,
+                    ),
+                  if (t.isCorrection)
+                    StatusLabel(
+                      text: l10n.correctionLabel,
+                      icon: Icons.build_outlined,
+                    ),
+                ],
               ),
             ],
-            const SizedBox(height: Insets.sm),
-            Wrap(
-              spacing: Insets.xs,
-              runSpacing: Insets.xs,
-              children: <Widget>[
-                StatusLabel(
-                  text: transactionTypeLabel(l10n, t.typeValue),
-                  icon: transactionTypeIcon(t.typeValue),
-                ),
-                StatusLabel(
-                  text: transactionStatusLabel(l10n, t.status),
-                  tone: voided
-                      ? StatusTone.caution
-                      : (t.status == TransactionDtoStatus.posted
-                            ? StatusTone.positive
-                            : StatusTone.neutral),
-                ),
-                if (t.refundedTotal.amountMinor > 0)
-                  StatusLabel(
-                    text: l10n.txRefundedAmount(
-                      formatMoney(context, ref, t.refundedTotal),
-                    ),
-                    icon: Icons.undo,
-                  ),
-                if (t.isCorrection)
-                  StatusLabel(
-                    text: l10n.correctionLabel,
-                    icon: Icons.build_outlined,
-                  ),
-              ],
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -371,7 +430,15 @@ class _Links extends StatelessWidget {
     final List<Widget> links = <Widget>[
       if (t.transferId case final String transferId)
         ListTile(
-          leading: const Icon(Icons.swap_horiz),
+          leading: ExcludeSemantics(
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .surfaceContainerHigh,
+              foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              child: const Icon(Icons.swap_horiz),
+            ),
+          ),
           title: Text(l10n.partOfTransfer),
           subtitle: Text(l10n.partOfTransferHelp),
           trailing: const Icon(Icons.chevron_right),
@@ -379,7 +446,15 @@ class _Links extends StatelessWidget {
         ),
       if (t.originalTransactionId case final String originalId)
         ListTile(
-          leading: const Icon(Icons.link),
+          leading: ExcludeSemantics(
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .surfaceContainerHigh,
+              foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              child: const Icon(Icons.link),
+            ),
+          ),
           title: Text(
             t.typeValue == TransactionDtoType.reimbursement
                 ? l10n.reimbursementOf
@@ -390,7 +465,15 @@ class _Links extends StatelessWidget {
         ),
       if (t.receiptId case final String receiptId)
         ListTile(
-          leading: const Icon(Icons.receipt_outlined),
+          leading: ExcludeSemantics(
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .surfaceContainerHigh,
+              foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              child: const Icon(Icons.receipt_outlined),
+            ),
+          ),
           title: Text(l10n.attachmentReceiptLink),
           subtitle: Text(l10n.attachmentReceiptLinkHelp),
           trailing: const Icon(Icons.chevron_right),
@@ -398,11 +481,53 @@ class _Links extends StatelessWidget {
         ),
       if (groupRecordLocation(t) case final String location)
         ListTile(
-          leading: const Icon(Icons.groups_outlined),
+          leading: ExcludeSemantics(
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .surfaceContainerHigh,
+              foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              child: const Icon(Icons.groups_outlined),
+            ),
+          ),
           title: Text(l10n.groupLinkedRecord),
           subtitle: Text(l10n.groupLinkedRecordHelp),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(location),
+        ),
+      // Lend & Borrow and Kitty records move money between people; they
+      // change the balance but are never income or spending.
+      if (t.typeValue == TransactionDtoType.lendingTransfer)
+        ListTile(
+          leading: ExcludeSemantics(
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .surfaceContainerHigh,
+              foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              child: Icon(transactionTypeIcon(t.typeValue)),
+            ),
+          ),
+          title: Text(l10n.txLendingTransferNote),
+          subtitle: Text(l10n.txLendingTransferNoteHelp),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(AppRoutes.lendBorrow),
+        ),
+      if (t.typeValue == TransactionDtoType.kittyTransfer)
+        ListTile(
+          leading: ExcludeSemantics(
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .surfaceContainerHigh,
+              foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              child: Icon(transactionTypeIcon(t.typeValue)),
+            ),
+          ),
+          title: Text(l10n.txKittyTransferNote),
+          subtitle: Text(l10n.txKittyTransferNoteHelp),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(AppRoutes.groups),
         ),
     ];
     if (links.isEmpty) {
@@ -698,6 +823,13 @@ String auditActionLabel(AppLocalizations l10n, AuditEventDtoAction action) =>
       AuditEventDtoAction.ruleCategorized => l10n.auditRuleCategorized,
       AuditEventDtoAction.receiptLinked => l10n.auditReceiptLinked,
       AuditEventDtoAction.tagsChanged => l10n.auditTagsChanged,
+      AuditEventDtoAction.convertedToTransfer => l10n.auditConvertedToTransfer,
+      AuditEventDtoAction.conversionUndone => l10n.auditConversionUndone,
+      AuditEventDtoAction.linkedToLoan => l10n.auditLinkedToLoan,
+      AuditEventDtoAction.linkedToClaim => l10n.auditLinkedToClaim,
+      AuditEventDtoAction.unlinkedFromClaim => l10n.auditUnlinkedFromClaim,
+      AuditEventDtoAction.automationApplied => l10n.auditAutomationApplied,
+      AuditEventDtoAction.automationUndone => l10n.auditAutomationUndone,
       AuditEventDtoAction.unrecognized => l10n.auditOther,
     };
 
@@ -834,12 +966,27 @@ class _History extends ConsumerWidget {
           if (events.isEmpty)
             Padding(
               padding: const EdgeInsets.all(Insets.md),
-              child: Text(l10n.historyEmpty),
+              child: Text(
+                l10n.historyEmpty,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             )
           else
             for (final AuditEventDto e in events.reversed)
               ListTile(
-                leading: const ExcludeSemantics(child: Icon(Icons.history)),
+                leading: ExcludeSemantics(
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHigh,
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                    child: const Icon(Icons.history),
+                  ),
+                ),
                 title: Text(auditActionLabel(l10n, e.action)),
                 subtitle: Text(
                   <String>[

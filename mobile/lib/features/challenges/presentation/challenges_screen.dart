@@ -111,7 +111,7 @@ class ChallengeTile extends StatelessWidget {
     final ChallengeParticipationDto? me = c.me;
     final String? scope = c.group?.name ?? c.community?.name;
     return ListTile(
-      leading: const Icon(Icons.flag_outlined),
+      leading: const CircleAvatar(child: Icon(Icons.flag_outlined, size: 20)),
       title: Text(c.title),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

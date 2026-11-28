@@ -7,6 +7,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/shared/components/states
 import { StatusBadge } from '@/shared/components/StatusBadge';
 import { TextLink } from '@/shared/components/TextLink';
 import { useToast } from '@/shared/components/toast/ToastContext';
+import { VirtualList } from '@/shared/components/VirtualList';
 import { transactionPath } from '@/shared/config/paths';
 import { TransactionAmount } from '@/shared/finance/components/TransactionAmount';
 import { formatLocalDate } from '@/shared/formatting/dates';
@@ -176,11 +177,13 @@ export function RowsReview({ batch, filters, editable, initialFilter = '' }: Row
         <EmptyState icon="list" title={t('imports.rows.empty')} />
       ) : (
         <>
-          <ul className="divide-y divide-line" aria-busy={rows.isFetching || undefined}>
-            {items.map((row) => (
-              <RowItem key={row.id} batch={batch} row={row} actions={actionsFor(row)} />
-            ))}
-          </ul>
+          <VirtualList
+            items={items}
+            getKey={(row) => row.id}
+            estimateSize={120}
+            aria-busy={rows.isFetching}
+            renderItem={(row) => <RowItem batch={batch} row={row} actions={actionsFor(row)} />}
+          />
           {rows.hasNextPage ? (
             <div className="mt-4 flex justify-center">
               <Button
@@ -241,10 +244,10 @@ function RowItem({
     row.reference ? t('imports.rows.reference', { reference: row.reference }) : null,
   ].filter(Boolean);
   return (
-    <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
       <div className="min-w-0 flex-1 space-y-1">
         <p className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-fg">
+          <span className="font-semibold text-fg">
             {t('imports.rows.rowNumber', { number: row.row_number })}
           </span>
           <RowStatusBadge row={row} />
@@ -299,6 +302,6 @@ function RowItem({
         ) : null}
         {actions.length > 0 ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
       </div>
-    </li>
+    </div>
   );
 }

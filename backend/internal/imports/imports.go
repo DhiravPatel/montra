@@ -25,10 +25,12 @@ import (
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/audit"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/idempotency"
 	"montra/backend/internal/platform/identity"
 	"montra/backend/internal/platform/observability"
+	"montra/backend/internal/platform/outbox"
 )
 
 // Job types.
@@ -51,8 +53,9 @@ type Service struct {
 	DB      *database.DB
 	Finance *finance.Service
 	Files   *files.Service
-	// PDF reads statement PDFs (AI); nil or unconfigured means PDFs are
-	// refused with a hint to export CSV/XLSX/OFX.
+	// PDF is the AI statement reader, used only as a fallback when a PDF has
+	// no readable text layer, the user opted in for the import and AI is on
+	// with the consent; nil or unconfigured means text-only PDF reading.
 	PDF PDFReader
 	Now func() time.Time
 	// Metrics counts imported/failed/duplicate rows (optional).
@@ -94,8 +97,8 @@ type ImportBatchDTO struct {
 	Header            []string                 `json:"header"`
 	Mapping           *statement.ColumnMapping `json:"mapping,omitempty"`
 	MappingNotes      []string                 `json:"mapping_notes" doc:"What to check in the suggested mapping (English; localize by mapping_note_codes)"`
-	MappingNoteCodes  []string                 `json:"mapping_note_codes" enum:"no_header_row,ambiguous_date_order,unknown_date_format,decimal_comma,mapping_incomplete,check_sign_convention,pdf_read_by_ai" doc:"Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized)"`
-	MappingNoteParams map[string]string        `json:"mapping_note_params" doc:"Values the note codes refer to: assumed_date_format and alternative_date_format (ambiguous_date_order)"`
+	MappingNoteCodes  []string                 `json:"mapping_note_codes" enum:"no_header_row,ambiguous_date_order,unknown_date_format,decimal_comma,mapping_incomplete,check_sign_convention,pdf_read_by_ai,pdf_text_layer,pdf_table_detected_by_header,pdf_rows_joined,pdf_balance_column_used_for_sign,pdf_credit_suffix_used_for_sign" doc:"Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized). PDFs carry pdf_text_layer (read from the text layer, no AI) or pdf_read_by_ai (the AI fallback)"`
+	MappingNoteParams map[string]string        `json:"mapping_note_params" doc:"Values the note codes refer to: assumed_date_format and alternative_date_format (ambiguous_date_order); header_page (pdf_table_detected_by_header); joined_lines (pdf_rows_joined); unsigned_rows (pdf_balance_column_used_for_sign)"`
 	TotalRows         int32                    `json:"total_rows" doc:"Data rows after the header"`
 	ValidRows         int32                    `json:"valid_rows"`
 	InvalidRows       int32                    `json:"invalid_rows"`
@@ -109,7 +112,7 @@ type ImportBatchDTO struct {
 	OpeningBalance    *apitypes.Money          `json:"statement_opening_balance,omitempty"`
 	ClosingBalance    *apitypes.Money          `json:"statement_closing_balance,omitempty"`
 	Totals            *RowTotals               `json:"totals,omitempty" doc:"Sums of valid rows and running-balance check"`
-	ErrorCode         *string                  `json:"error_code,omitempty" doc:"Why the import failed or was undone (stable; localize by it): unsupported_format, pdf_needs_ai, pdf_unreadable, file_unavailable, empty, malformed, too_large, too_many_rows, too_many_columns, currency_mismatch, rolled_back"`
+	ErrorCode         *string                  `json:"error_code,omitempty" doc:"Why the import failed or was undone (stable; localize by it): unsupported_format, pdf_no_text_layer, pdf_encrypted, pdf_table_not_found, pdf_too_many_pages, pdf_unreadable, pdf_needs_ai, file_unavailable, empty, malformed, too_large, too_many_rows, too_many_columns, currency_mismatch, rolled_back"`
 	ErrorMessage      *string                  `json:"error_message,omitempty" doc:"English; localize by error_code"`
 	ErrorParams       map[string]string        `json:"error_params,omitempty" doc:"Values error_code refers to: currency_mismatch has statement_currency and account_currency; rolled_back has voided and kept (counts)"`
 	PreviousImport    *uuid.UUID               `json:"previous_import_of_file,omitempty" doc:"An earlier batch of the same file into this account"`
@@ -257,8 +260,8 @@ func (s *Service) loadBatch(ctx context.Context, tx pgx.Tx, id uuid.UUID, lock b
 type ImportCreateInput struct {
 	AccountID uuid.UUID `json:"account_id"`
 	FileID    uuid.UUID `json:"file_id" doc:"A ready file uploaded with purpose statement_import"`
-	// AllowAIExtraction is the explicit per-import opt-in for PDFs.
-	AllowAIExtraction bool `json:"allow_ai_extraction,omitempty" doc:"PDF statements only: let AI read this PDF (needs AI turned on with the ai_processing consent); every row is reviewed before import"`
+	// AllowAIExtraction is the explicit per-import opt-in for the AI fallback.
+	AllowAIExtraction bool `json:"allow_ai_extraction,omitempty" doc:"PDF statements only. Text-based PDFs are read without AI. If the text cannot be read (a scanned image, no recognizable table), let AI read this PDF instead (needs AI turned on with the ai_processing consent); every row is reviewed before import. Without it such a PDF fails with pdf_no_text_layer or pdf_table_not_found"`
 }
 
 func formatFor(mime string) string {
@@ -318,6 +321,9 @@ func (s *Service) createTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Imp
 	if f.OwnerID != uid || f.Purpose != "statement_import" {
 		return nil, apperr.FieldError("body.file_id", "Upload the statement with purpose statement_import.")
 	}
+	if err := filescan.Gate(ctx, tx, in.FileID); err != nil {
+		return nil, err // still being checked, or blocked as malware
+	}
 	if f.Status != "ready" {
 		return nil, apperr.Conflict("The statement upload is not complete yet.")
 	}
@@ -327,26 +333,12 @@ func (s *Service) createTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Imp
 	}
 	id := uuid.New()
 	batchStatus, code, msg := "uploaded", (*string)(nil), (*string)(nil)
-	switch format {
-	case "":
-		c, m := "unsupported_format", "This file type cannot be imported. Use CSV, XLSX, OFX/QFX or a PDF statement."
+	if format == "" {
+		c, m := "unsupported_format", "This file type cannot be imported. Use CSV, XLSX, OFX/QFX or a text-based PDF statement."
 		batchStatus, code, msg = "failed", &c, &m
-	case "pdf":
-		allowed := false
-		if s.PDF != nil && s.PDF.Configured() && in.AllowAIExtraction {
-			if allowed, err = pdfAllowed(ctx, tx, uid); err != nil {
-				return nil, err
-			}
-		}
-		if !allowed {
-			c, m := "pdf_needs_ai", "PDF statements are read by AI. Turn AI on (Settings → AI), then import again with allow_ai_extraction, "+
-				"or export CSV, XLSX or OFX from your bank."
-			if s.PDF == nil || !s.PDF.Configured() {
-				c, m = "unsupported_format", "PDF statements cannot be read in this environment. Export CSV, XLSX or OFX from your bank."
-			}
-			batchStatus, code, msg = "failed", &c, &m
-		}
 	}
+	// PDFs are parsed from their text layer like any other format; the AI
+	// opt-in travels with the parse job and matters only if that fails.
 	var fmtPtr *string
 	if format != "" {
 		fmtPtr = &format
@@ -357,7 +349,7 @@ func (s *Service) createTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Imp
 		return nil, err
 	}
 	if batchStatus == "uploaded" {
-		if err := enqueue(ctx, tx, JobParse, uid, id, ""); err != nil {
+		if err := enqueueParse(ctx, tx, uid, id, format == "pdf" && in.AllowAIExtraction); err != nil {
 			return nil, err
 		}
 	}
@@ -532,7 +524,7 @@ func raw2key(b []byte) string {
 // ImportRowDTO is one statement row with its normalized values.
 type ImportRowDTO struct {
 	ID                       uuid.UUID         `json:"id"`
-	RowNumber                int32             `json:"row_number" doc:"Line (CSV), sheet row (XLSX) or record (OFX) in the original file"`
+	RowNumber                int32             `json:"row_number" doc:"Line (CSV), sheet row (XLSX), record (OFX) or table row (PDF, header first) in the original file"`
 	Raw                      []string          `json:"raw" doc:"Cells as read (never evaluated)"`
 	PostedDate               *string           `json:"posted_date,omitempty"`
 	Amount                   *apitypes.Money   `json:"amount,omitempty"`
@@ -750,6 +742,9 @@ func (s *Service) UpdateRow(ctx context.Context, batchID, rowID uuid.UUID, in Im
 			}
 		}
 		if err := s.recount(ctx, tx, batchID); err != nil {
+			return err
+		}
+		if err := rowsChanged(ctx, tx, b); err != nil {
 			return err
 		}
 		if err := audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "import_row", EntityID: &rowID, Action: "updated",
@@ -1175,7 +1170,21 @@ func (s *Service) normalizeBatch(ctx context.Context, tx pgx.Tx, b *batchRow) er
 		b.ID, tj, totals.FirstDate, totals.LastDate, totals.OpeningBalance, totals.ClosingBalance); err != nil {
 		return err
 	}
-	return s.recount(ctx, tx, b.ID)
+	if err := s.recount(ctx, tx, b.ID); err != nil {
+		return err
+	}
+	return rowsChanged(ctx, tx, b)
+}
+
+// EventRowsChanged is emitted when a batch's statement rows appear or
+// change (preview ready, a row edited, the import finished or was rolled
+// back); the reconciliation candidates job follows it. IDs only.
+const EventRowsChanged = "import.rows_changed"
+
+func rowsChanged(ctx context.Context, tx pgx.Tx, b *batchRow) error {
+	uid := b.userID
+	return outbox.Emit(ctx, tx, outbox.Event{Type: EventRowsChanged, AggregateType: "import_batch", AggregateID: b.ID, UserID: &uid,
+		Payload: map[string]any{"account_id": b.AccountID, "batch_id": b.ID}})
 }
 
 // paramsJSON encodes the values a reason code refers to (nil when none), for

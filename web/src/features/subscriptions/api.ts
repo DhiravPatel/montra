@@ -32,10 +32,20 @@ function signalOption(signal?: AbortSignal) {
 
 /** Subscriptions and detection review (spec: subscriptions). Never cancels anything itself. */
 export const subscriptionsApi = {
-  list: (status: SubscriptionListStatus, signal?: AbortSignal): Promise<Subscription[]> =>
+  /** renews: only trial and active subscriptions renewing between from and to (inclusive). */
+  list: (
+    status: SubscriptionListStatus,
+    signal?: AbortSignal,
+    renews?: RenewalRange,
+  ): Promise<Subscription[]> =>
     apiData(
       api.GET('/subscriptions', {
-        params: { query: status ? { status } : {} },
+        params: {
+          query: {
+            ...(status ? { status } : {}),
+            ...(renews ? { renews_from: renews.from, renews_to: renews.to } : {}),
+          },
+        },
         ...signalOption(signal),
       }),
     ),
@@ -130,10 +140,18 @@ export const subscriptionsApi = {
     apiData(api.POST('/subscriptions/detections/refresh')),
 };
 
-export function useSubscriptions(status: SubscriptionListStatus) {
+/** A renewal date range from a link (`?renews_from=…&renews_to=…`, local dates). */
+export interface RenewalRange {
+  from: string;
+  to: string;
+}
+
+export function useSubscriptions(status: SubscriptionListStatus, renews?: RenewalRange) {
   return useQuery({
-    queryKey: financeKeys.subscriptions(status),
-    queryFn: ({ signal }) => subscriptionsApi.list(status, signal),
+    queryKey: renews
+      ? [...financeKeys.subscriptions(status), { renews }]
+      : financeKeys.subscriptions(status),
+    queryFn: ({ signal }) => subscriptionsApi.list(status, signal, renews),
   });
 }
 

@@ -73,7 +73,9 @@ class SecurityScreen extends ConsumerWidget {
               child: Column(
                 children: <Widget>[
                   ListTile(
-                    leading: const Icon(Icons.verified_user_outlined),
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.verified_user_outlined, size: 20),
+                    ),
                     title: Text(l10n.twoStepTitle),
                     subtitle: Padding(
                       padding: const EdgeInsets.only(top: Insets.xs),
@@ -96,14 +98,38 @@ class SecurityScreen extends ConsumerWidget {
                     onTap: () => context.push(AppRoutes.twoStep),
                   ),
                   ListTile(
-                    leading: const Icon(Icons.devices_outlined),
+                    key: const Key('security.passkeys'),
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.key_outlined, size: 20),
+                    ),
+                    title: Text(l10n.passkeysTitle),
+                    subtitle: Text(l10n.passkeysSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(AppRoutes.passkeys),
+                  ),
+                  ListTile(
+                    key: const Key('security.linkedAccounts'),
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.account_circle_outlined, size: 20),
+                    ),
+                    title: Text(l10n.linkedAccountsTitle),
+                    subtitle: Text(l10n.linkedAccountsSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(AppRoutes.linkedAccounts),
+                  ),
+                  ListTile(
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.devices_outlined, size: 20),
+                    ),
                     title: Text(l10n.sessionsTitle),
                     subtitle: Text(l10n.sessionsSubtitle),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(AppRoutes.sessions),
                   ),
                   ListTile(
-                    leading: const Icon(Icons.password_outlined),
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.password_outlined, size: 20),
+                    ),
                     title: Text(l10n.changePasswordTitle),
                     subtitle: Text(l10n.changePasswordSubtitle),
                     trailing: const Icon(Icons.chevron_right),

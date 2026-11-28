@@ -96,7 +96,7 @@ export function JoinRequestsSection({ group, reload }: { group: GroupDetail; rel
               className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start"
             >
               <div className="min-w-0 flex-1 space-y-1">
-                <p className="font-medium break-words text-fg">{request.display_name}</p>
+                <p className="font-semibold break-words text-fg">{request.display_name}</p>
                 {when || request.invitation_id ? (
                   <p className="text-sm text-fg-muted">
                     {[
@@ -112,13 +112,13 @@ export function JoinRequestsSection({ group, reload }: { group: GroupDetail; rel
                   </p>
                 ) : null}
                 {request.message ? (
-                  <blockquote className="border-s-4 border-line ps-3 text-sm break-words whitespace-pre-line text-fg">
+                  <blockquote className="rounded-lg bg-surface-muted px-4 py-3 text-sm break-words whitespace-pre-line text-fg">
                     {request.message}
                   </blockquote>
                 ) : null}
               </div>
               {active ? (
-                <div className="flex shrink-0 gap-2">
+                <div className="flex max-w-full shrink-0 flex-wrap gap-2">
                   <Button
                     size="sm"
                     loading={pending && decide.variables.approve}

@@ -39,6 +39,20 @@ class DownloadedFile {
   String toString() => 'DownloadedFile(${bytes.length} bytes)';
 }
 
+/// A rendered image variant: [thumb] (longest edge 256 px) for lists,
+/// grids and avatars, [preview] (1024 px) for a page or a full-screen view.
+/// The server renders them after the upload is ready (the `files.preview`
+/// job); while a variant is not there yet, or the file never gets one, the
+/// link serves the original instead (`Access.note`), so asking for a
+/// variant is always safe.
+enum FileVariant {
+  /// Longest edge 256 px.
+  thumb,
+
+  /// Longest edge 1024 px.
+  preview,
+}
+
 /// Downloads private files through short-lived signed links:
 /// `GET /files/{fileId}/access` (or a report's `GET /reports/{id}/download`)
 /// returns an [Access], whose URL is fetched right away. Links are never
@@ -49,10 +63,14 @@ class FileDownloader {
 
   final ApiClient _client;
 
-  /// `GET /files/{fileId}/access`: a signed link valid for a few minutes.
-  Future<Access> access(String fileId) => _client.send(
+  /// `GET /files/{fileId}/access`: a signed link valid for a few minutes;
+  /// with [variant], to the rendered thumb or preview when available.
+  Future<Access> access(String fileId, {FileVariant? variant}) => _client.send(
     ApiEndpoints.fileAccess,
     pathParameters: <String, String>{'fileId': fileId},
+    query: variant == null
+        ? const <String, Object?>{}
+        : <String, Object?>{'variant': variant.name},
     decode: (Map<String, Object?> json) => decodeEnvelopeAccess(json).data,
   );
 
@@ -82,9 +100,12 @@ class FileDownloader {
     );
   }
 
-  /// Downloads file [fileId] (access, then fetch).
-  Future<DownloadedFile> download(String fileId) async =>
-      fetch(await access(fileId));
+  /// Downloads file [fileId] (access, then fetch); with [variant], its
+  /// rendered thumb or preview, or the original while there is none.
+  Future<DownloadedFile> download(
+    String fileId, {
+    FileVariant? variant,
+  }) async => fetch(await access(fileId, variant: variant));
 }
 
 /// The downloader used by screens. Overridden in tests.

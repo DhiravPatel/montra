@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
+import 'package:montra_mobile/core/analytics/product_analytics.dart';
 import 'package:montra_mobile/core/api/api_exception.dart';
+import 'package:montra_mobile/core/api/generated/models.dart'
+    show AnalyticsEventInputCode;
 import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
 
@@ -80,13 +83,22 @@ class MessageStateView extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               ExcludeSemantics(
-                child: Icon(
-                  icon,
-                  size: 48,
-                  color: theme.colorScheme.onSurfaceVariant,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Icon(
+                      icon,
+                      size: 34,
+                      color: theme.colorScheme.onPrimaryContainer,
+                    ),
+                  ),
                 ),
               ),
-              const SizedBox(height: Insets.md),
+              const SizedBox(height: Insets.md + Insets.xs),
               Semantics(
                 header: true,
                 child: Text(
@@ -121,7 +133,11 @@ class MessageStateView extends StatelessWidget {
 
 /// The right error state for [error]: offline, permission denied, or a
 /// generic failure with the request reference. Always offers [onRetry].
-class ErrorStateView extends StatelessWidget {
+///
+/// This is the app's one full-page error state, so it is also where an
+/// `error_shown` analytics event is reported: the error code only, once
+/// per code shown (a no-op unless the user opted in).
+class ErrorStateView extends StatefulWidget {
   /// Creates the view.
   const ErrorStateView({required this.error, required this.onRetry, super.key});
 
@@ -132,14 +148,52 @@ class ErrorStateView extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
+  State<ErrorStateView> createState() => _ErrorStateViewState();
+}
+
+class _ErrorStateViewState extends State<ErrorStateView> {
+  AnalyticsEventInputCode? _reported;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _report();
+  }
+
+  @override
+  void didUpdateWidget(ErrorStateView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.error, widget.error)) {
+      _report();
+    }
+  }
+
+  void _report() {
+    try {
+      final AnalyticsEventInputCode code = analyticsErrorCode(widget.error);
+      if (code == _reported) {
+        return;
+      }
+      _reported = code;
+      ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(productAnalyticsProvider).errorShown(code);
+    } on Object {
+      // Analytics never affects the error state.
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final VoidCallback onRetry = widget.onRetry;
     final AppLocalizations l10n = context.l10n;
     final Widget retry = OutlinedButton.icon(
       onPressed: onRetry,
       icon: const Icon(Icons.refresh),
       label: Text(l10n.actionRetry),
     );
-    final Object e = error;
+    final Object e = widget.error;
     if (e is ApiException && e.isConnectivityProblem) {
       return MessageStateView(
         icon: Icons.cloud_off_outlined,

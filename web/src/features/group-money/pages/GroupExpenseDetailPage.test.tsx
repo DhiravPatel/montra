@@ -318,6 +318,31 @@ describe('GroupExpenseDetailPage', () => {
     expect(bodies).toEqual([{ action: 'link', account_id: ACCOUNT_CASH }, { action: 'unlink' }]);
   });
 
+  it('marks an expense imported from Splitwise, and a net entry as such', async () => {
+    serveMoneyGroup();
+    const state = serveExpense(
+      makeExpenseDetail({
+        import: {
+          source: 'splitwise',
+          batch_id: '5b5b5b5b-0000-4000-8000-000000000001',
+          net: false,
+        },
+      }),
+    );
+    const { unmount } = renderRoute(PATH, { user: signedIn() });
+    await findPageHeading('Groceries');
+    expect(screen.getByText('Imported from Splitwise', { exact: true })).toBeInTheDocument();
+    unmount();
+
+    state.current = makeExpenseDetail({
+      import: { source: 'splitwise', batch_id: '5b5b5b5b-0000-4000-8000-000000000001', net: true },
+    });
+    renderRoute(PATH, { user: signedIn() });
+    await findPageHeading('Groceries');
+    expect(screen.getByText('Imported from Splitwise (net)', { exact: true })).toBeInTheDocument();
+    expect(screen.queryByText('Imported from Splitwise', { exact: true })).not.toBeInTheDocument();
+  });
+
   it('says when the expense is gone', async () => {
     serveMoneyGroup();
     server.use(

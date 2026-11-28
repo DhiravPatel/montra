@@ -123,7 +123,7 @@ export function BudgetMembersCard({ budget }: { budget: Budget }) {
                 className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0 flex-1 space-y-1">
-                  <p className="font-medium text-fg">
+                  <p className="font-semibold text-fg">
                     {member.display_name}
                     {you ? (
                       <span className="font-normal text-fg-muted"> {t('budgets.members.you')}</span>

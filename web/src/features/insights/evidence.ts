@@ -96,13 +96,25 @@ const KNOWN_FACTS: readonly (readonly [key: string, label: MessageKey, type: Fac
   ['yearly', 'insights.fact.yearly', 'money'],
   ['average_spent', 'insights.fact.averageSpent', 'money'],
   ['average_overspend', 'insights.fact.averageOverspend', 'money'],
+  ['month_total', 'insights.fact.monthTotal', 'money'],
+  ['usual_month', 'insights.fact.usualMonth', 'money'],
+  ['monthly_total', 'insights.fact.monthlyTotal', 'money'],
+  ['total', 'insights.fact.total', 'money'],
+  ['previous_amount', 'insights.fact.previousAmount', 'money'],
+  ['increase', 'insights.fact.increase', 'money'],
+  ['per_unit', 'insights.fact.perUnit', 'money'],
+  ['usual', 'insights.fact.usualPerUnit', 'money'],
+  ['unit', 'insights.fact.priceUnit', 'text'],
   ['change_percent', 'insights.fact.changePercent', 'percent'],
   ['recent_count', 'insights.fact.recentCount', 'number'],
   ['baseline_count', 'insights.fact.baselineCount', 'number'],
   ['baseline_weekly_average', 'insights.fact.weeklyAverage', 'perWeek'],
   ['history_count', 'insights.fact.historyCount', 'number'],
   ['over_count', 'insights.fact.overCount', 'number'],
+  ['transaction_count', 'insights.fact.transactionCount', 'number'],
   ['count', 'insights.fact.count', 'number'],
+  ['basis_count', 'insights.fact.basisCount', 'number'],
+  ['threshold_pct', 'insights.fact.thresholdPct', 'number'],
   ['window_days', 'insights.fact.windowDays', 'days'],
   ['baseline_days', 'insights.fact.baselineDays', 'days'],
   ['months_compared', 'insights.fact.monthsCompared', 'months'],
@@ -161,6 +173,12 @@ function humanize(key: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/** Rules whose `count` is a number of subscriptions. */
+const SUBSCRIPTION_COUNTS: ReadonlySet<string> = new Set([
+  'subscription_costs',
+  'overlapping_subscriptions',
+]);
+
 /** The labelled facts behind an insight, known keys first, then any others the rule added. */
 export function insightFacts(insight: Insight): InsightFact[] {
   const evidence = insight.evidence;
@@ -173,7 +191,7 @@ export function insightFacts(insight: Insight): InsightFact[] {
     const value = toFactValue(type, evidence[key], moneyFor(amounts, key, evidence[key]));
     if (!value) continue;
     const labelKey =
-      key === 'count' && insight.subtype === 'subscription_costs'
+      key === 'count' && SUBSCRIPTION_COUNTS.has(insight.subtype)
         ? 'insights.fact.subscriptionCount'
         : label;
     facts.push({ key, labelKey, fallbackLabel: humanize(key), value });

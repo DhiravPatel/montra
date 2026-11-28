@@ -371,7 +371,7 @@ function RecurringCard({
         </Facts>
 
         <section aria-labelledby={`occurrences-${rule.id}`} className="space-y-3">
-          <h3 id={`occurrences-${rule.id}`} className="text-base font-semibold text-fg">
+          <h3 id={`occurrences-${rule.id}`} className="text-base font-bold tracking-tight text-fg">
             {t('groupMoney.recurring.occurrences')}
           </h3>
           {recurring.occurrences.length === 0 ? (
@@ -384,10 +384,10 @@ function RecurringCard({
                 return (
                   <li
                     key={occurrence.id}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0 flex-1 space-y-1">
-                      <p className="font-medium text-fg">{date}</p>
+                      <p className="font-semibold text-fg">{date}</p>
                       <div className="flex flex-wrap items-center gap-2">
                         <OccurrenceStatusBadge status={occurrence.status} />
                         {occurrence.group_expense_id ? (
@@ -401,7 +401,7 @@ function RecurringCard({
                       </div>
                     </div>
                     {occurrence.amount ? (
-                      <MoneyText money={occurrence.amount} className="font-medium" />
+                      <MoneyText money={occurrence.amount} className="font-bold" />
                     ) : null}
                     {open && editable && rule.status === 'active' ? (
                       <div className="flex flex-wrap gap-2">

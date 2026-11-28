@@ -55,6 +55,69 @@ const messages = {
   'settings.mfa.disable.invalid':
     'That code didn’t work or was already used. Wait for a new code and try again.',
   'settings.mfa.disable.done': 'Two-step verification is off',
+  // Passkeys (AUTH-014)
+  'settings.passkeys.title': 'Passkeys',
+  'settings.passkeys.description':
+    'Sign in with your face, fingerprint or device PIN instead of a password. Passkeys can’t be phished and count as two-step verification.',
+  'settings.passkeys.add': 'Add a passkey',
+  'settings.passkeys.loading': 'Loading your passkeys…',
+  'settings.passkeys.error': 'We couldn’t load your passkeys',
+  'settings.passkeys.empty.title': 'No passkeys yet',
+  'settings.passkeys.empty.body': 'Add one on this device to sign in without typing your password.',
+  'settings.passkeys.unsupported':
+    'This browser doesn’t support passkeys. You can still manage the ones you have.',
+  'settings.passkeys.synced': 'Syncs across your devices',
+  'settings.passkeys.deviceBound': 'This device only',
+  'settings.passkeys.added': 'Added <time>{when}</time>',
+  'settings.passkeys.lastUsed': 'last used <time>{when}</time>',
+  'settings.passkeys.neverUsed': 'not used yet',
+  'settings.passkeys.rename': 'Rename',
+  'settings.passkeys.remove': 'Remove',
+  'settings.passkeys.nickname.label': 'Name',
+  'settings.passkeys.nickname.help': 'Something you’ll recognise, like “Work laptop” or “Phone”.',
+  'settings.passkeys.nickname.required': 'Give the passkey a name.',
+  'settings.passkeys.nickname.tooLong': 'Use at most 60 characters.',
+  'settings.passkeys.create.title': 'Add a passkey',
+  'settings.passkeys.create.body':
+    'Your browser will ask you to confirm with your face, fingerprint or device PIN.',
+  'settings.passkeys.create.submit': 'Create passkey',
+  'settings.passkeys.create.pending': 'Waiting for your device…',
+  'settings.passkeys.create.cancelled': 'The passkey wasn’t created. You can try again.',
+  'settings.passkeys.create.exists': 'This device already holds a passkey for your account.',
+  'settings.passkeys.create.failed': 'The passkey could not be verified. Try again.',
+  'settings.passkeys.create.limit':
+    'You’ve reached the maximum number of passkeys. Remove one first.',
+  'settings.passkeys.created': 'Passkey “{name}” added',
+  'settings.passkeys.rename.title': 'Rename passkey',
+  'settings.passkeys.rename.submit': 'Save name',
+  'settings.passkeys.renamed': 'Passkey renamed',
+  'settings.passkeys.remove.title': 'Remove this passkey?',
+  'settings.passkeys.remove.body':
+    '“{name}” will no longer sign you in. Remove it from your device’s password manager as well.',
+  'settings.passkeys.remove.confirm': 'Remove passkey',
+  'settings.passkeys.removed': 'Passkey “{name}” removed',
+  'settings.passkeys.remove.last':
+    'This passkey is the only way to sign in to this account. Set a password first.',
+  // Linked accounts (Google)
+  'settings.linked.title': 'Connected accounts',
+  'settings.linked.description': 'Sign in to Montra with an account you already have.',
+  'settings.linked.google': 'Google',
+  'settings.linked.connected': 'Connected',
+  'settings.linked.notConnected': 'Not connected',
+  'settings.linked.connect': 'Connect Google',
+  'settings.linked.disconnect': 'Disconnect',
+  'settings.linked.connectedAs': 'Connected as {email}',
+  'settings.linked.loading': 'Loading connected accounts…',
+  'settings.linked.error': 'We couldn’t load your connected accounts',
+  'settings.linked.disconnect.title': 'Disconnect Google?',
+  'settings.linked.disconnect.body':
+    'You’ll no longer be able to sign in with Google. Your password and passkeys keep working.',
+  'settings.linked.disconnect.confirm': 'Disconnect',
+  'settings.linked.disconnected': 'Google disconnected',
+  'settings.linked.lastMethod':
+    'Google is the only way to sign in to this account. Set a password or add a passkey first.',
+  'settings.linked.noPassword':
+    'Your account has no password yet. To set one, use “Forgot your password?” on the sign-in page.',
   'settings.sessions.title': 'Signed-in devices',
   'settings.sessions.description':
     'These devices are signed in to your account. Sign out any you don’t recognize.',

@@ -32,8 +32,9 @@ func (s *Service) Routes(api huma.API, fin *finance.Service) {
 	httpx.Protected(api, httpx.Op("budgets-list", http.MethodGet, "/budgets", "List budgets with current progress", tag),
 		func(ctx context.Context, in *struct {
 			IncludeArchived bool `query:"include_archived"`
+			NearLimit       bool `query:"near_limit" doc:"Only active budgets whose current period has used 80 % or more of the limit (over budget included)"`
 		}) (*httpx.Response[[]BudgetDTO], error) {
-			l, err := s.List(ctx, in.IncludeArchived)
+			l, err := s.ListFiltered(ctx, BudgetListFilter{IncludeArchived: in.IncludeArchived, NearLimit: in.NearLimit})
 			if err != nil {
 				return nil, err
 			}

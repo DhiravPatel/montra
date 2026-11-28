@@ -50,9 +50,21 @@ class SubscriptionsApi {
   /// `GET /subscriptions`. Without [status] everything but cancelled ones
   /// is listed; `all` includes them. The server returns at most
   /// [listCap] subscriptions.
-  Future<List<SubscriptionDto>> list({String? status}) => _client.send(
+  ///
+  /// [renewsFrom] and [renewsTo] (local dates, together) keep only trial
+  /// and active subscriptions renewing in that range (the Weekly Review's
+  /// "renewing this week" task).
+  Future<List<SubscriptionDto>> list({
+    String? status,
+    String? renewsFrom,
+    String? renewsTo,
+  }) => _client.send(
     ApiEndpoints.listSubscriptions,
-    query: <String, Object?>{'status': status},
+    query: <String, Object?>{
+      'status': status,
+      'renews_from': renewsFrom,
+      'renews_to': renewsTo,
+    },
     decode: (Map<String, Object?> json) =>
         decodeEnvelopeListSubscriptionDto(json).data,
   );

@@ -223,6 +223,15 @@ export function TransactionFilters({
       },
     });
   }
+  if (url.reimbursable) {
+    chips.push({
+      key: 'reimbursable',
+      label: t(`transactions.filters.reimbursable.${url.reimbursable}`),
+      remove: () => {
+        set({ reimbursable: '' });
+      },
+    });
+  }
   if (url.source) {
     chips.push({
       key: 'source',
@@ -268,7 +277,7 @@ export function TransactionFilters({
   return (
     <section
       aria-label={t('transactions.filters.label')}
-      className="mb-6 rounded-xl border border-line bg-surface p-4 shadow-card sm:p-5"
+      className="mb-6 rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5"
     >
       <div className="flex flex-wrap items-start gap-3">
         <TextField
@@ -278,7 +287,7 @@ export function TransactionFilters({
           value={search}
           maxLength={100}
           autoComplete="off"
-          className="min-w-56 flex-[2]"
+          className="min-w-[min(14rem,100%)] flex-[2]"
           onChange={(event) => {
             onSearchChange(event.target.value);
           }}
@@ -295,7 +304,7 @@ export function TransactionFilters({
         <Select
           label={t('transactions.filters.sort')}
           value={url.sort}
-          className="min-w-44"
+          className="min-w-[min(11rem,100%)]"
           options={(Object.keys(sortLabel) as (keyof typeof sortLabel)[]).map((sort) => ({
             value: sort,
             label: t(sortLabel[sort]),
@@ -443,6 +452,24 @@ export function TransactionFilters({
             }}
           />
           <Select
+            label={t('transactions.filters.reimbursable')}
+            optional
+            placeholder={t('transactions.filters.reimbursable.any')}
+            value={url.reimbursable}
+            options={[
+              { value: 'true', label: t('transactions.filters.reimbursable.true') },
+              { value: 'unclaimed', label: t('transactions.filters.reimbursable.unclaimed') },
+              { value: 'false', label: t('transactions.filters.reimbursable.false') },
+            ]}
+            onChange={(event) => {
+              const value = event.target.value;
+              set({
+                reimbursable:
+                  value === 'true' || value === 'false' || value === 'unclaimed' ? value : '',
+              });
+            }}
+          />
+          <Select
             label={t('transactions.filters.source')}
             optional
             placeholder={t('finance.source.any')}
@@ -477,7 +504,7 @@ export function TransactionFilters({
           />
         </div>
         <fieldset className="mt-5">
-          <legend className="mb-1.5 text-sm font-medium text-fg">
+          <legend className="mb-1.5 text-sm font-semibold text-fg">
             {t('transactions.filters.amount')}
           </legend>
           <p className="mb-3 text-sm text-fg-muted">{t('transactions.filters.amountHelp')}</p>

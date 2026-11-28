@@ -7,14 +7,20 @@ import type {
   Attachment,
   AuditEvent,
   BulkUpdateInput,
+  ConvertTransferInput,
   CreateResult,
+  DismissTransferPairInput,
   RefundInput,
   Transaction,
   TransactionInput,
   TransactionListQuery,
   TransactionPatch,
   Transfer,
+  TransferConversion,
   TransferInput,
+  TransferPairDismissal,
+  TransferPairSuggestion,
+  TransferSuggestionsQuery,
 } from '@/shared/finance/types';
 
 function signalOption(signal?: AbortSignal) {
@@ -117,6 +123,39 @@ export const transactionsApi = {
         ...signalOption(signal),
       }),
     ),
+  /** Expense + income pairs that look like transfers between your accounts (spec §20B.11). */
+  transferSuggestions: async (
+    query: TransferSuggestionsQuery,
+    signal?: AbortSignal,
+  ): Promise<{ items: TransferPairSuggestion[]; nextCursor: string | null }> => {
+    const envelope = await apiEnvelope(
+      api.GET('/transactions/transfer-suggestions', { params: { query }, ...signalOption(signal) }),
+    );
+    return { items: envelope.data, nextCursor: envelope.meta.next_cursor ?? null };
+  },
+  /** Counterparts a transaction could be converted into a transfer with (picked by hand). */
+  transferCounterparts: (id: string, signal?: AbortSignal): Promise<TransferPairSuggestion[]> =>
+    apiData(
+      api.GET('/transactions/{id}/transfer-counterparts', {
+        params: { path: { id } },
+        ...signalOption(signal),
+      }),
+    ),
+  /** Re-links an expense and an income as one transfer (bookkeeping only; no money moves). */
+  convertToTransfer: (body: ConvertTransferInput, key: string): Promise<TransferConversion> =>
+    apiData(
+      api.POST('/transactions/transfers/convert', { params: { header: idempotent(key) }, body }),
+    ),
+  /** Turns a converted transfer back into the original expense and income. */
+  undoConversion: (transferId: string): Promise<TransferConversion> =>
+    apiData(
+      api.POST('/transactions/transfers/{id}/undo-conversion', {
+        params: { path: { id: transferId } },
+      }),
+    ),
+  /** Hides a suggested pair for good (it can still be converted by hand). */
+  dismissTransferPair: (body: DismissTransferPairInput): Promise<TransferPairDismissal> =>
+    apiData(api.POST('/transactions/transfer-suggestions/dismissals', { body })),
 };
 
 export const PAGE_SIZE = 50;
@@ -162,5 +201,34 @@ export function useTransfer(id: string | undefined) {
     queryKey: financeKeys.transfer(id ?? ''),
     queryFn: ({ signal }) => transactionsApi.getTransfer(id ?? '', signal),
     enabled: Boolean(id),
+  });
+}
+
+export const SUGGESTIONS_PAGE_SIZE = 20;
+
+/** Transfer pair suggestions, a cursor page at a time (kept in memory only). */
+export function useTransferSuggestions(accountId?: string) {
+  return useInfiniteQuery({
+    queryKey: financeKeys.transferSuggestions(accountId ?? ''),
+    queryFn: ({ pageParam, signal }) =>
+      transactionsApi.transferSuggestions(
+        {
+          limit: SUGGESTIONS_PAGE_SIZE,
+          ...(accountId ? { account_id: accountId } : {}),
+          ...(pageParam ? { cursor: pageParam } : {}),
+        },
+        signal,
+      ),
+    initialPageParam: '',
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
+  });
+}
+
+export function useTransferCounterparts(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: financeKeys.transferCounterparts(id),
+    queryFn: ({ signal }) => transactionsApi.transferCounterparts(id, signal),
+    enabled,
+    retry: false,
   });
 }

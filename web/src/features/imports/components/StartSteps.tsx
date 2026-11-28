@@ -20,13 +20,12 @@ import { FileField } from './FileField';
 import { ProcessingNotice } from './Notices';
 import { WizardCard } from './WizardCard';
 
-const STATEMENT_EXTENSIONS = ['csv', 'xlsx', 'ofx', 'qfx'];
+const STATEMENT_EXTENSIONS = ['csv', 'xlsx', 'ofx', 'qfx', 'pdf'];
 const MAX_MB = Math.round(filePolicies.statement_import.maxBytes / (1024 * 1024));
 
 /** Client-side checks before anything is sent (the server re-checks the content). */
 function fileProblem(file: File, t: Translate): string | null {
   const extension = file.name.includes('.') ? (file.name.split('.').pop() ?? '').toLowerCase() : '';
-  if (extension === 'pdf' || file.type === 'application/pdf') return t('imports.file.pdf');
   if (!STATEMENT_EXTENSIONS.includes(extension)) return t('imports.file.type');
   if (file.size === 0) return t('imports.file.empty');
   if (file.size > filePolicies.statement_import.maxBytes)
@@ -285,7 +284,7 @@ function FileStep({
           }}
         />
         <Alert tone="info">
-          <p>{t('imports.file.noPdf')}</p>
+          <p>{t('imports.file.pdfHint')}</p>
         </Alert>
         <p className="flex items-start gap-2 text-sm text-fg-muted">
           <Icon name="lock" className="mt-0.5 size-4 shrink-0" />

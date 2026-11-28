@@ -137,7 +137,7 @@ export function RecurringRulesPage() {
             <Select
               label={t('recurring.filter.kind')}
               hideLabel
-              className="min-w-40"
+              className="min-w-[min(10rem,100%)]"
               value={kind}
               options={KINDS.map((value) => ({ value, label: t(kindFilterLabel[value]) }))}
               onChange={(event) => {
@@ -147,7 +147,7 @@ export function RecurringRulesPage() {
             <Select
               label={t('recurring.filter.status')}
               hideLabel
-              className="min-w-40"
+              className="min-w-[min(10rem,100%)]"
               value={status}
               options={STATUSES.map((value) => ({ value, label: t(statusFilterLabel[value]) }))}
               onChange={(event) => {
@@ -175,13 +175,13 @@ function RuleRow({ rule, accountName }: { rule: RecurringRule; accountName?: str
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 gap-3">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
           <Icon name={recurringKindIcon[rule.kind]} />
         </span>
         <div className="min-w-0 space-y-1">
           <Link
             to={recurringPath(rule.id)}
-            className="font-medium text-fg underline-offset-4 hover:underline"
+            className="font-semibold text-fg underline-offset-4 hover:underline"
           >
             {rule.name}
           </Link>
@@ -203,7 +203,7 @@ function RuleRow({ rule, accountName }: { rule: RecurringRule; accountName?: str
       </div>
       <div className="shrink-0 sm:text-end">
         {rule.amount && !rule.amount_is_variable ? (
-          <MoneyText money={rule.amount} className="font-medium text-fg" />
+          <MoneyText money={rule.amount} className="font-semibold text-fg" />
         ) : (
           <span className="text-sm text-fg-muted">{t('recurring.amountVaries')}</span>
         )}

@@ -144,11 +144,11 @@ export function InvitationsToMeCard() {
               className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 flex-1 gap-3">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <Icon name="mail" />
                 </span>
                 <div className="min-w-0 space-y-1">
-                  <p className="font-medium break-words text-fg">
+                  <p className="font-semibold break-words text-fg">
                     {t('groups.invitations.to', { name: invitation.group_name })}
                   </p>
                   {invitation.invited_by ? (
@@ -167,7 +167,7 @@ export function InvitationsToMeCard() {
                   ) : null}
                 </div>
               </div>
-              <div className="flex shrink-0 gap-2">
+              <div className="flex max-w-full shrink-0 flex-wrap gap-2">
                 <Button
                   size="sm"
                   loading={joiningThis}

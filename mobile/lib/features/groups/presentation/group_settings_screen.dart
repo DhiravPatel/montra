@@ -455,12 +455,22 @@ class _InvitationsCard extends ConsumerWidget {
         if (invitations.hasError && invitations.value == null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-            child: Text(l10n.groupInvitationsUnavailable),
+            child: Text(
+              l10n.groupInvitationsUnavailable,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           )
         else if (invitations.value != null && list.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-            child: Text(l10n.groupInvitationsEmpty),
+            child: Text(
+              l10n.groupInvitationsEmpty,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
         for (final GroupInvitationDto i in list)
           ListTile(
@@ -555,12 +565,22 @@ class _JoinRequestsCard extends ConsumerWidget {
         if (requests.hasError && requests.value == null)
           Padding(
             padding: const EdgeInsets.all(Insets.md),
-            child: Text(l10n.groupJoinRequestsUnavailable),
+            child: Text(
+              l10n.groupJoinRequestsUnavailable,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           )
         else if (requests.value != null && pending.isEmpty)
           Padding(
             padding: const EdgeInsets.all(Insets.md),
-            child: Text(l10n.groupJoinRequestsEmpty),
+            child: Text(
+              l10n.groupJoinRequestsEmpty,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
         for (final GroupJoinRequestDto r in pending)
           Column(

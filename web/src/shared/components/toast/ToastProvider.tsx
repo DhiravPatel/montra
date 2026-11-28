@@ -56,7 +56,7 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: numbe
     <div
       ref={cardRef}
       className={cx(
-        'pointer-events-auto flex w-full items-start gap-3 rounded-lg border p-4 text-sm text-fg shadow-overlay',
+        'pointer-events-auto flex w-full items-start gap-3 rounded-xl border p-4 text-sm text-fg shadow-overlay',
         toneSurface[item.tone],
       )}
     >

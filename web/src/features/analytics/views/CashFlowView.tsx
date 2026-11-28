@@ -20,12 +20,16 @@ import {
 } from '../components/Blocks';
 import { ConvertedTotalsCard } from '../components/ConvertedTotalsCard';
 import { CoverageCard } from '../components/CoverageCard';
+import { ClaimsReimbursedLine, ReimbursementViewText } from '../components/ReimbursementViewNote';
 import { TrendChart } from '../components/TrendChart';
+import { UnexplainedCash } from '../components/UnexplainedCash';
 import { DisplayCurrencySelect, GroupBySelect, ViewOptions } from '../components/ViewOptions';
 import { type AnalyticsFilters, cashFlowQuery } from '../filters';
 import { CASH_FLOW_TYPES, transactionsLink } from '../links';
 import { activeTotals, pointsByCurrency } from '../trend';
+import type { ReimbursementView } from '../reimbursementView';
 import type { CashFlowTotals } from '../types';
+import { hasUnexplainedCash } from '../unexplained';
 import { useAnnounceSettled } from '../useAnnounceSettled';
 
 export interface ViewProps {
@@ -38,9 +42,11 @@ export interface ViewProps {
 function CashFlowStats({
   total,
   previous,
+  view,
 }: {
   total: CashFlowTotals;
   previous: CashFlowTotals | undefined;
+  view: ReimbursementView | undefined;
 }) {
   const { t, formatLocale } = useI18n();
   const format = useFormatMoney();
@@ -91,6 +97,7 @@ function CashFlowStats({
           count: total.transaction_count,
         })}
       </p>
+      <ClaimsReimbursedLine view={view} reimbursed={total.claims_reimbursed} />
     </>
   );
 }
@@ -135,7 +142,11 @@ export function CashFlowView({ filters, onChange, enabled }: ViewProps) {
     );
   } else {
     const data = report.data;
-    const totals = activeTotals(data.totals);
+    // Currencies with counted activity, plus any whose only figure is
+    // unexplained cash from a count (not a transaction, so not counted).
+    const totals = data.totals.filter(
+      (total) => total.transaction_count > 0 || hasUnexplainedCash(total.unexplained_cash),
+    );
     const previous = new Map(data.previous_period.map((total) => [total.currency, total]));
     const series = pointsByCurrency(data.series);
     // The dates of the previous-period figures, as the API resolved them.
@@ -173,6 +184,7 @@ export function CashFlowView({ filters, onChange, enabled }: ViewProps) {
                 {t('analytics.cashFlow.previousWindow', {
                   period: formatLocalDateRange(before.from, before.to, formatLocale),
                 })}
+                <ReimbursementViewText view={data.reimbursement_view} />
               </>
             }
             actions={
@@ -187,26 +199,45 @@ export function CashFlowView({ filters, onChange, enabled }: ViewProps) {
             }
           >
             <div className="space-y-10">
-              {totals.map((total) => (
-                <CurrencySection
-                  key={total.currency}
-                  currency={total.currency}
-                  showHeading={totals.length > 1}
-                >
-                  <CashFlowStats total={total} previous={previous.get(total.currency)} />
-                  <TrendChart
-                    label={t('analytics.cashFlow.chartLabel', { currency: total.currency })}
+              {totals.map((total) => {
+                const counted = total.transaction_count > 0;
+                return (
+                  <CurrencySection
+                    key={total.currency}
                     currency={total.currency}
-                    points={series.get(total.currency) ?? []}
-                    granularity={data.series_granularity}
-                    measures={['income', 'spending']}
-                  />
-                </CurrencySection>
-              ))}
+                    showHeading={totals.length > 1}
+                  >
+                    {counted ? (
+                      <CashFlowStats
+                        total={total}
+                        previous={previous.get(total.currency)}
+                        view={data.reimbursement_view}
+                      />
+                    ) : null}
+                    {/* Its own line: never part of spending or net cash flow. */}
+                    {hasUnexplainedCash(total.unexplained_cash) ? (
+                      <UnexplainedCash money={total.unexplained_cash} />
+                    ) : null}
+                    {counted ? (
+                      <TrendChart
+                        label={t('analytics.cashFlow.chartLabel', { currency: total.currency })}
+                        currency={total.currency}
+                        points={series.get(total.currency) ?? []}
+                        granularity={data.series_granularity}
+                        measures={['income', 'spending']}
+                      />
+                    ) : null}
+                  </CurrencySection>
+                );
+              })}
             </div>
           </Card>
           {data.converted ? (
-            <ConvertedTotalsCard converted={data.converted} totals={totals} window={data.window} />
+            <ConvertedTotalsCard
+              converted={data.converted}
+              totals={activeTotals(data.totals)}
+              window={data.window}
+            />
           ) : null}
           <CoverageCard coverage={data.coverage} window={data.window} filters={filters} />
         </Refreshing>

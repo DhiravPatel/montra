@@ -25,6 +25,8 @@ import {
 import { insightText } from '../messages';
 import type { Insight, InsightActionInput, InsightFeedbackState } from '../types';
 import { InsightFacts } from './InsightFacts';
+import { SavingsDetails } from './SavingsDetails';
+import { WhyThis } from './WhyThis';
 
 /** Snooze choices offered (the API accepts 1 to 90 days). */
 const SNOOZE_DAYS = [1, 7, 30] as const;
@@ -93,7 +95,7 @@ export function InsightCard({
     <article
       aria-labelledby={titleId}
       aria-busy={busy || undefined}
-      className="space-y-4 rounded-xl border border-line bg-surface p-5 shadow-card sm:p-6"
+      className="space-y-4 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
     >
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge tone={severityTone[insight.severity]} icon={severityIcon[insight.severity]}>
@@ -110,7 +112,11 @@ export function InsightCard({
       </div>
 
       <div className="space-y-1">
-        <h3 id={titleId} tabIndex={-1} className="text-lg font-semibold text-fg outline-none">
+        <h3
+          id={titleId}
+          tabIndex={-1}
+          className="text-lg font-bold tracking-tight text-fg outline-none"
+        >
           {text.title}
         </h3>
         <p className="text-sm text-fg-muted">
@@ -130,7 +136,14 @@ export function InsightCard({
       <p className="text-fg">{text.body}</p>
 
       <Disclosure summary={t('insights.facts.toggle')} defaultOpen={highlighted}>
-        <InsightFacts insight={insight} />
+        <div className="space-y-5">
+          <InsightFacts insight={insight} />
+          {insight.savings ? <SavingsDetails savings={insight.savings} /> : null}
+        </div>
+      </Disclosure>
+
+      <Disclosure summary={t('insights.why.toggle')} defaultOpen={highlighted}>
+        <WhyThis insight={insight} />
       </Disclosure>
 
       {links.length > 0 ? (

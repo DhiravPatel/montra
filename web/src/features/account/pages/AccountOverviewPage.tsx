@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
 import { useCurrentUser } from '@/shared/auth/AuthContext';
 import { ButtonLink } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
+import { Fact, Facts } from '@/shared/components/Facts';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { StatusBadge } from '@/shared/components/StatusBadge';
 import { TextLink } from '@/shared/components/TextLink';
@@ -12,15 +12,6 @@ import { formatDate, parseTimestamp } from '@/shared/formatting/dates';
 import { localeDisplayName } from '@/shared/formatting/names';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useI18n } from '@/shared/i18n/I18nContext';
-
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-      <dt className="text-sm font-medium text-fg-muted">{label}</dt>
-      <dd className="text-fg sm:col-span-2">{children}</dd>
-    </div>
-  );
-}
 
 /** Signed-in landing page: the user's own account details, no finance data. */
 export function AccountOverviewPage() {
@@ -50,7 +41,7 @@ export function AccountOverviewPage() {
             </ButtonLink>
           }
         >
-          <dl className="divide-y divide-line">
+          <Facts>
             <Fact label={t('account.profile.name')}>{user.display_name}</Fact>
             <Fact label={t('social.username.label')}>
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -81,7 +72,7 @@ export function AccountOverviewPage() {
                 </time>
               </Fact>
             ) : null}
-          </dl>
+          </Facts>
         </Card>
 
         <Card
@@ -93,7 +84,7 @@ export function AccountOverviewPage() {
             </ButtonLink>
           }
         >
-          <dl className="divide-y divide-line">
+          <Facts>
             <Fact label={t('account.preferences.currency')}>
               <span className="flex flex-wrap items-center gap-2">
                 {`${currencyName(user.base_currency, formatLocale, baseCurrency?.name)} (${user.base_currency})`}
@@ -117,7 +108,7 @@ export function AccountOverviewPage() {
               {localeDisplayName(user.locale, formatLocale)}
             </Fact>
             <Fact label={t('account.preferences.timezone')}>{user.timezone}</Fact>
-          </dl>
+          </Facts>
         </Card>
 
         <Card
@@ -128,7 +119,7 @@ export function AccountOverviewPage() {
             </ButtonLink>
           }
         >
-          <dl className="divide-y divide-line">
+          <Facts>
             <Fact label={t('settings.mfa.title')}>
               {user.mfa_enabled ? (
                 <StatusBadge tone="success" icon="shield-check">
@@ -140,7 +131,7 @@ export function AccountOverviewPage() {
                 </StatusBadge>
               )}
             </Fact>
-          </dl>
+          </Facts>
         </Card>
       </div>
     </>

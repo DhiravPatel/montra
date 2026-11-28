@@ -10,8 +10,9 @@ export interface SubNavItem {
 }
 
 const tabClasses =
-  'inline-flex min-h-11 items-center gap-2 border-b-4 border-transparent px-1 text-sm font-medium whitespace-nowrap text-fg-muted ' +
-  'hover:text-fg aria-[current=page]:border-accent aria-[current=page]:font-semibold aria-[current=page]:text-fg';
+  'inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-transparent px-4 text-sm font-medium whitespace-nowrap text-fg-muted ' +
+  'transition-colors motion-reduce:transition-none hover:bg-surface-muted hover:text-fg ' +
+  'aria-[current=page]:border-accent aria-[current=page]:bg-accent-soft aria-[current=page]:font-bold aria-[current=page]:text-fg';
 
 /**
  * Tabs between the pages of one area (e.g. categories, rules, tags and
@@ -20,8 +21,8 @@ const tabClasses =
  */
 export function SubNav({ label, items }: { label: string; items: readonly SubNavItem[] }) {
   return (
-    <nav aria-label={label} className="mb-6 overflow-x-auto border-b border-line">
-      <ul className="flex gap-6">
+    <nav aria-label={label} className="-mx-1 mb-6 overflow-x-auto px-1 py-1">
+      <ul className="flex gap-1.5">
         {items.map((item) => (
           <li key={item.to}>
             <NavLink to={item.to} end={item.end} className={tabClasses}>

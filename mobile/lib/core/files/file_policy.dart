@@ -116,13 +116,14 @@ enum UploadPurpose {
     FileKind.png,
   ]),
 
-  /// A bank statement to import. The server also takes PDF statements, but
-  /// reading them needs AI extraction, which Montra does not use, so the
-  /// app offers CSV, XLSX and OFX only.
+  /// A bank statement to import: CSV, XLSX, OFX or a text-based PDF (the
+  /// server reads the PDF's own text, without AI; scanned PDFs fail with a
+  /// clear reason).
   statementImport('statement_import', 10 * _mb, <FileKind>[
     FileKind.csv,
     FileKind.xlsx,
     FileKind.ofx,
+    FileKind.pdf,
   ]),
 
   /// A file attached to a group expense or settlement (needs the group).
@@ -133,7 +134,77 @@ enum UploadPurpose {
     FileKind.jpeg,
     FileKind.png,
     FileKind.webp,
-  ]);
+  ]),
+
+  /// An image on a community post (private; the server refuses an image
+  /// that still records where it was taken, so it always goes through the
+  /// uploader's `ImagePreparer`).
+  communityMedia('community_media', 15 * _mb, <FileKind>[
+    FileKind.jpeg,
+    FileKind.png,
+    FileKind.webp,
+  ]),
+
+  /// A Think Twice item's photo (private; the server refuses an image that
+  /// still records where it was taken, so it always goes through the
+  /// uploader's `ImagePreparer`).
+  wishlistPhoto('wishlist_photo', 10 * _mb, <FileKind>[
+    FileKind.jpeg,
+    FileKind.png,
+    FileKind.webp,
+  ]),
+
+  /// A Lend & Borrow item loan's photo (private; the server refuses an
+  /// image that still records where it was taken, so it always goes
+  /// through the uploader's `ImagePreparer`).
+  itemLoanPhoto('item_loan_photo', 10 * _mb, <FileKind>[
+    FileKind.jpeg,
+    FileKind.png,
+    FileKind.webp,
+  ]),
+
+  /// A Gift Register gift's photo (the register's co-editor can see it, so
+  /// the server refuses an image that still records where it was taken; it
+  /// always goes through the uploader's `ImagePreparer`).
+  giftPhoto('gift_photo', 10 * _mb, <FileKind>[
+    FileKind.jpeg,
+    FileKind.png,
+    FileKind.webp,
+  ]),
+
+  /// A Things I Own item's photo (private; the server refuses an image that
+  /// still records where it was taken, so it always goes through the
+  /// uploader's `ImagePreparer`).
+  ownedItemPhoto('owned_item_photo', 10 * _mb, <FileKind>[
+    FileKind.jpeg,
+    FileKind.png,
+    FileKind.webp,
+  ]),
+
+  /// A Things I Own item's invoice, warranty card or job card (private;
+  /// images go through the uploader's `ImagePreparer` because the server
+  /// refuses one that still records where it was taken).
+  ownedItemDocument('owned_item_document', 15 * _mb, <FileKind>[
+    FileKind.jpeg,
+    FileKind.png,
+    FileKind.webp,
+    FileKind.pdf,
+  ]),
+
+  /// A Splitwise group export to import into a group (CSV only, private;
+  /// read by the server's versioned parser).
+  splitwiseImport('splitwise_import', 10 * _mb, <FileKind>[FileKind.csv]),
+
+  /// A Tax Saver entry's proof: a receipt, certificate or rent agreement
+  /// (private; images go through the uploader's `ImagePreparer` because
+  /// the server refuses one that still records where it was taken).
+  taxProof('tax_proof', 15 * _mb, _imagesAndPdf),
+
+  /// An Insurance Tracker document (a policy schedule, a premium receipt or
+  /// claim papers; private; images go through the uploader's
+  /// `ImagePreparer` because the server refuses one that still records
+  /// where it was taken).
+  insuranceDocument('insurance_document', 15 * _mb, _imagesAndPdf);
 
   const UploadPurpose(this.wire, this.maxBytes, this.kinds);
 

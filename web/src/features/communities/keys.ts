@@ -36,6 +36,11 @@ export const communitiesKeys = {
   feed: (communityId: string, query: FeedQuery) =>
     ['communities', 'feed', communityId, query] as const,
   post: (id: string) => ['communities', 'post', id] as const,
+  /** A post image as a `data:` URL (downloaded through its short-lived signed link); a prefix of every variant's key. */
+  image: (fileId: string) => ['communities', 'image', fileId] as const,
+  /** One rendered variant (thumb for compact grids, preview for tiles and the lightbox) of a post image. */
+  imageVariant: (fileId: string, variant: 'thumb' | 'preview') =>
+    ['communities', 'image', fileId, variant] as const,
   moderation: (communityId: string) => ['communities', 'moderation', communityId] as const,
   reports: (communityId: string, status: string) =>
     ['communities', 'moderation', communityId, 'reports', { status }] as const,

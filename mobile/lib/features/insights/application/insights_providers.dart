@@ -25,9 +25,10 @@ class InsightsRevision extends Notifier<int> {
   void bump() => state++;
 }
 
-/// What the insights list shows: active ones or everything ([all]), and
-/// one kind (`''` = every kind).
-typedef InsightFilter = ({bool all, String kind});
+/// What the insights list shows: active ones or everything ([all]), one
+/// kind (`''` = every kind) and one rule (`subtype`, `''` = every rule; a
+/// link's `subtype`, e.g. from the Weekly Review).
+typedef InsightFilter = ({bool all, String kind, String subtype});
 
 /// Insights for an [InsightFilter], page by page ("Load more"). Re-read
 /// after insight changes and after finance writes (new records can raise
@@ -64,6 +65,7 @@ class InsightsController extends PagedListController<InsightDto> {
       .list(
         all: filter.all,
         kind: filter.kind.isEmpty ? null : filter.kind,
+        subtype: filter.subtype.isEmpty ? null : filter.subtype,
         cursor: cursor,
       );
 

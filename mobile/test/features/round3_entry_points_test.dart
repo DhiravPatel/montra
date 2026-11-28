@@ -26,26 +26,12 @@ import '../helpers/imports_fakes.dart';
 import '../helpers/insights_fakes.dart';
 import '../helpers/receipts_fakes.dart';
 import '../helpers/router_app.dart';
+import '../helpers/support_fakes.dart' show limitsDto;
 
 class MockLimitsApi extends Mock implements LimitsApi {}
 
-Limits limits({int used = 1536 * 1024}) => Limits.fromJson(<String, Object?>{
-  'storage_quota_bytes': 2147483648,
-  'storage_used_bytes': used,
-  'max_upload_bytes': 20971520,
-  'import_max_rows': 20000,
-  'max_open_recurring_rules': 500,
-  'max_open_bills': 200,
-  'max_open_subscriptions': 500,
-  'max_open_goals': 200,
-  'support_requests_per_day': 10,
-  'rate_limits': <Object?>[],
-  'deletion_grace_days': 7,
-  'export_download_days': 7,
-  'ai_requests_per_day': 0,
-  'note': 'Every feature is free for everyone.',
-  'note_code': 'fair_use_same_for_everyone',
-});
+/// `GET /limits` with 1.5 MB used (the shared, current-contract fixture).
+Limits limits({int used = 1536 * 1024}) => limitsDto(used: used);
 
 /// Round-3 entry points: Profile "Records and insights" (with file storage
 /// from GET /limits), the Home "Review your money" row and the account
@@ -187,6 +173,10 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
+      // The last step of scrollUntilVisible jumps the row into view; lay
+      // it out before tapping (the Profile list is long, so the row may
+      // still be under the navigation bar until the next frame).
+      await tester.pumpAndSettle();
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
       expect(locationOf(router), path, reason: label);
@@ -204,6 +194,7 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.pumpAndSettle();
     expect(find.text('1.5 MB of 2048 MB used'), findsOneWidget);
     await tester.ensureVisible(find.text('File storage'));
     await tester.pumpAndSettle();
@@ -218,7 +209,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('20,000'), findsOneWidget);
+    // Import rows and Price Book prices are both 20,000.
+    expect(find.text('20,000'), findsWidgets);
   });
 
   testWidgets('the storage row is left out when the limits cannot load', (

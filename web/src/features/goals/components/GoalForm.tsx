@@ -352,8 +352,10 @@ function GoalFormInner({
         />
       </div>
 
-      <fieldset className="space-y-5 rounded-lg border border-line p-4">
-        <legend className="px-1 text-sm font-semibold text-fg">{t('goals.form.plan')}</legend>
+      <fieldset className="space-y-5 rounded-lg bg-surface-muted p-4">
+        <legend className="float-start w-full text-sm font-bold text-fg [&+*]:clear-both">
+          {t('goals.form.plan')}
+        </legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <Select
             label={t('goals.form.schedule')}
@@ -391,17 +393,22 @@ function GoalFormInner({
         />
       </fieldset>
 
-      <fieldset className="space-y-4 rounded-lg border border-line p-4">
-        <legend className="px-1 text-sm font-semibold text-fg">{t('goals.form.milestones')}</legend>
+      <fieldset className="space-y-4 rounded-lg bg-surface-muted p-4">
+        <legend className="float-start w-full text-sm font-bold text-fg [&+*]:clear-both">
+          {t('goals.form.milestones')}
+        </legend>
         <p className="text-sm text-fg-muted">{t('goals.form.milestonesHelp')}</p>
         {milestones.fields.length === 0 ? (
           <p className="text-sm text-fg-muted">{t('goals.form.noMilestones')}</p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="@container space-y-3">
             {milestones.fields.map((field, index) => {
               const number = index + 1;
               return (
-                <li key={field.id} className="grid items-start gap-3 sm:grid-cols-[8rem_1fr_auto]">
+                <li
+                  key={field.id}
+                  className="grid items-start gap-3 sm:@min-[24rem]:grid-cols-[8rem_1fr_auto]"
+                >
                   <TextField
                     label={t('goals.form.milestonePercent', { index: number })}
                     inputMode="numeric"

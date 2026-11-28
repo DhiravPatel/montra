@@ -19,10 +19,13 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 
 	"montra/backend/internal/auth"
+	"montra/backend/internal/domain/contact"
 	"montra/backend/internal/domain/currency"
+	"montra/backend/internal/domain/moneymap"
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/audit"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/httpx"
 	"montra/backend/internal/platform/identity"
 	"montra/backend/internal/store/db"
@@ -32,6 +35,18 @@ import (
 type Service struct {
 	DB   *database.DB
 	Auth *auth.Service
+	// ContactHashSync, when set (the social service), brings the user's
+	// contact discovery hashes in line with their contacts_discovery consent
+	// and phone number, inside the same transaction (FRND-003).
+	ContactHashSync func(ctx context.Context, tx pgx.Tx, userID uuid.UUID) error
+}
+
+// syncContactHashes runs the hook when one is set.
+func (s *Service) syncContactHashes(ctx context.Context, tx pgx.Tx, uid uuid.UUID) error {
+	if s.ContactHashSync == nil {
+		return nil
+	}
+	return s.ContactHashSync(ctx, tx, uid)
 }
 
 // ProfileDTO is the user's own profile.
@@ -46,6 +61,7 @@ type ProfileDTO struct {
 	DiscoverableByUsername bool       `json:"discoverable_by_username"`
 	ShowAchievements       bool       `json:"show_achievements"`
 	AllowFriendRequests    string     `json:"allow_friend_requests" enum:"everyone,friends_of_friends,nobody"`
+	PhoneNumber            *string    `json:"phone_number,omitempty" doc:"Your phone number in E.164 as you entered it (not verified by SMS). Only you see it; with the contacts_discovery consent its hash lets people who have your number find you"`
 	UpdatedAt              time.Time  `json:"updated_at"`
 }
 
@@ -72,7 +88,7 @@ type PreferencesDTO struct {
 	QuietHoursEnd       string     `json:"quiet_hours_end"`
 	EmailDigest         string     `json:"email_digest" enum:"off,daily,weekly"`
 	AIEnabled           bool       `json:"ai_enabled" doc:"Change via /ai/preferences (requires consent)"`
-	AnalyticsOptIn      bool       `json:"analytics_opt_in"`
+	AnalyticsOptIn      bool       `json:"analytics_opt_in" doc:"Product analytics opt-in. The same setting as the product_analytics consent (it mirrors whether that consent is active at its current version)."`
 	OnboardingCompleted bool       `json:"onboarding_completed"`
 	UpdatedAt           time.Time  `json:"updated_at"`
 }
@@ -91,7 +107,7 @@ func toProfile(r db.GetProfileRow) ProfileDTO {
 	return ProfileDTO{DisplayName: r.DisplayName, Username: r.Username, AvatarFileID: r.AvatarFileID, Bio: r.Bio,
 		Interests: r.Interests, CoarseLocation: r.CoarseLocation, ProfileVisibility: r.ProfileVisibility,
 		DiscoverableByUsername: r.DiscoverableByUsername, ShowAchievements: r.ShowAchievements,
-		AllowFriendRequests: r.AllowFriendRequests, UpdatedAt: r.UpdatedAt}
+		AllowFriendRequests: r.AllowFriendRequests, PhoneNumber: r.PhoneNumber, UpdatedAt: r.UpdatedAt}
 }
 
 func fmtTime(t pgtype.Time) string {
@@ -159,6 +175,7 @@ type ProfilePatch struct {
 	ShowAchievements       *bool     `json:"show_achievements,omitempty"`
 	AllowFriendRequests    *string   `json:"allow_friend_requests,omitempty" enum:"everyone,friends_of_friends,nobody"`
 	AvatarFileID           *string   `json:"avatar_file_id,omitempty" doc:"A ready image you uploaded with purpose avatar (POST /files/upload-intent); empty string removes the avatar. The file is not deleted"`
+	PhoneNumber            *string   `json:"phone_number,omitempty" maxLength:"32" doc:"Your phone number in any common format; stored as E.164 using your account country (India when unset); empty string removes it. Not verified. Used only so people who have your number can find you when you both allow contact discovery (422 phone_invalid)"`
 }
 
 var usernameRe = regexp.MustCompile(`^[a-z0-9_.]{3,30}$`)
@@ -244,6 +261,9 @@ func (s *Service) UpdateProfile(ctx context.Context, in ProfilePatch) (*ProfileD
 					return err
 				}
 				if !ok {
+					if err := filescan.Gate(ctx, tx, *avatar); err != nil {
+						return err // still being checked, or blocked as malware
+					}
 					return apperr.FieldCode("body.avatar_file_id", "avatar_file_invalid",
 						"Upload the image with purpose avatar and finish the upload first.", nil)
 				}
@@ -252,11 +272,37 @@ func (s *Service) UpdateProfile(ctx context.Context, in ProfilePatch) (*ProfileD
 				return err
 			}
 		}
+		if in.PhoneNumber != nil {
+			params.SetPhone = true
+			if raw := strings.TrimSpace(*in.PhoneNumber); raw != "" {
+				// Numbers without a country code take the account country's.
+				var country *string
+				if err := tx.QueryRow(ctx, `select country from user_preferences where user_id = $1`, uid).Scan(&country); err != nil {
+					return err
+				}
+				region := contact.DefaultRegion
+				if country != nil {
+					region = *country
+				}
+				n, ok := contact.NormalizePhone(raw, region)
+				if !ok {
+					return apperr.FieldCode("body.phone_number", "phone_invalid",
+						"Enter a phone number with its country code (+91 98765 43210), or a 10-digit Indian mobile number.", nil)
+				}
+				params.PhoneNumber = &n
+			}
+		}
 		r, err := db.New(tx).UpdateProfile(ctx, params)
 		if err != nil {
 			return err
 		}
 		out = toProfile(db.GetProfileRow(r))
+		if in.PhoneNumber != nil {
+			// The database trigger dropped the old phone hash; store the new one (consent permitting).
+			if err := s.syncContactHashes(ctx, tx, uid); err != nil {
+				return err
+			}
+		}
 		return audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "profile", EntityID: &uid, Action: "updated",
 			Changes: map[string]any{"fields": changedProfileFields(in)}})
 	})
@@ -284,6 +330,7 @@ func changedProfileFields(p ProfilePatch) []string {
 	add(p.ShowAchievements != nil, "show_achievements")
 	add(p.AllowFriendRequests != nil, "allow_friend_requests")
 	add(p.AvatarFileID != nil, "avatar_file_id")
+	add(p.PhoneNumber != nil, "phone_number")
 	return f
 }
 
@@ -310,7 +357,7 @@ type PreferencesPatch struct {
 	QuietHoursStart   *string    `json:"quiet_hours_start,omitempty" pattern:"^[0-2][0-9]:[0-5][0-9]$"`
 	QuietHoursEnd     *string    `json:"quiet_hours_end,omitempty" pattern:"^[0-2][0-9]:[0-5][0-9]$"`
 	EmailDigest       *string    `json:"email_digest,omitempty" enum:"off,daily,weekly"`
-	AnalyticsOptIn    *bool      `json:"analytics_opt_in,omitempty"`
+	AnalyticsOptIn    *bool      `json:"analytics_opt_in,omitempty" doc:"true grants the product_analytics consent at its current version; false withdraws it (one setting)"`
 }
 
 // UpdatePreferences validates and applies preference changes.
@@ -391,6 +438,11 @@ func (s *Service) UpdatePreferences(ctx context.Context, in PreferencesPatch) (*
 			return err
 		}
 		out = toPrefs(r)
+		if in.AnalyticsOptIn != nil {
+			if err := syncAnalyticsConsent(ctx, tx, uid, *in.AnalyticsOptIn); err != nil {
+				return err
+			}
+		}
 		return audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "preferences", EntityID: &uid, Action: "updated"})
 	})
 	return &out, database.MapError(err)
@@ -527,8 +579,60 @@ type ConsentDTO struct {
 // Consent types users manage directly (terms/privacy are recorded at sign-up).
 var grantable = map[string]string{
 	"ai_processing": "2026-11-01", "ai_receipt_processing": "2026-11-01", "marketing_email": "2026-11-01",
-	"product_analytics": "2026-11-01", "location": "2026-11-01", "contacts_discovery": "2026-11-01",
+	"product_analytics": analyticsConsentVersion, "location": "2026-11-01", contact.ConsentType: contact.ConsentVersion,
 	"push_notifications": "2026-11-01", "terms": auth.TermsVersion, "privacy_policy": auth.PrivacyVersion,
+	moneymap.ConsentType: moneymap.ConsentVersion,
+}
+
+// analyticsConsentVersion is the product_analytics wording that covers
+// counting aggregate usage events (PA-001). Consents to the earlier wording
+// ("recorded only") were withdrawn by migration 20261113000034.
+const analyticsConsentVersion = "2026-11-13"
+
+// analyticsConsent is the consent the analytics_opt_in preference mirrors.
+const analyticsConsent = "product_analytics"
+
+// syncAnalyticsConsent applies the analytics_opt_in preference to the
+// product_analytics consent (one setting): on grants the current version
+// unless it is already active, off withdraws it.
+func syncAnalyticsConsent(ctx context.Context, tx pgx.Tx, uid uuid.UUID, on bool) error {
+	q := db.New(tx)
+	if !on {
+		n, err := q.RevokeConsent(ctx, db.RevokeConsentParams{UserID: uid, ConsentType: analyticsConsent})
+		if err != nil || n == 0 {
+			return err
+		}
+		return audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "consent", Action: "revoked",
+			Changes: map[string]any{"consent_type": analyticsConsent}})
+	}
+	var current bool
+	if err := tx.QueryRow(ctx, `select exists (select 1 from user_consents where user_id = $1 and consent_type = $2
+		and revoked_at is null and scope is null and version = $3)`, uid, analyticsConsent, analyticsConsentVersion).Scan(&current); err != nil {
+		return err
+	}
+	if current {
+		return nil
+	}
+	if _, err := q.RevokeConsent(ctx, db.RevokeConsentParams{UserID: uid, ConsentType: analyticsConsent}); err != nil {
+		return err
+	}
+	var ck *string
+	if p, ok := identity.From(ctx); ok {
+		ck = &p.ClientKind
+	}
+	r, err := q.GrantConsent(ctx, db.GrantConsentParams{UserID: uid, ConsentType: analyticsConsent, Version: analyticsConsentVersion, ClientKind: ck})
+	if err != nil {
+		return err
+	}
+	return audit.Record(ctx, tx, audit.Event{UserID: &uid, ActorUserID: &uid, EntityType: "consent", EntityID: &r.ID, Action: "granted",
+		Changes: map[string]any{"consent_type": analyticsConsent, "version": analyticsConsentVersion}})
+}
+
+// setAnalyticsOptIn keeps the analytics_opt_in preference equal to the
+// product_analytics consent.
+func setAnalyticsOptIn(ctx context.Context, tx pgx.Tx, uid uuid.UUID, on bool) error {
+	_, err := tx.Exec(ctx, `update user_preferences set analytics_opt_in = $2 where user_id = $1`, uid, on)
+	return err
 }
 
 // CurrentConsentVersion returns the version users must accept for a type.
@@ -536,11 +640,11 @@ func CurrentConsentVersion(t string) (string, bool) { v, ok := grantable[t]; ret
 
 // consentOrder is the published order of consent types.
 var consentOrder = []string{"terms", "privacy_policy", "ai_processing", "ai_receipt_processing", "marketing_email", "product_analytics",
-	"location", "contacts_discovery", "push_notifications"}
+	"location", "contacts_discovery", "push_notifications", moneymap.ConsentType}
 
 // ConsentVersionDTO is the current wording version of one consent type.
 type ConsentVersionDTO struct {
-	Type     string `json:"type" enum:"terms,privacy_policy,ai_processing,ai_receipt_processing,marketing_email,product_analytics,location,contacts_discovery,push_notifications"`
+	Type     string `json:"type" enum:"terms,privacy_policy,ai_processing,ai_receipt_processing,marketing_email,product_analytics,location,contacts_discovery,push_notifications,money_map_release"`
 	Version  string `json:"version" doc:"Send this version in POST /me/consents"`
 	Required bool   `json:"required" doc:"Accepted at sign-up and cannot be revoked (terms and privacy policy)"`
 }
@@ -594,7 +698,9 @@ func (s *Service) GrantConsent(ctx context.Context, consentType, version string,
 		return nil, err
 	}
 	want, ok := grantable[consentType]
-	if !ok || consentType == "integration" {
+	// money_map_release is recorded by saving the Money Map release rules
+	// (PUT /money-map/release-settings), never granted on its own.
+	if !ok || consentType == "integration" || consentType == moneymap.ConsentType {
 		return nil, apperr.FieldError("body.consent_type", "This consent type cannot be granted here.")
 	}
 	if version != want {
@@ -614,6 +720,17 @@ func (s *Service) GrantConsent(ctx context.Context, consentType, version string,
 			return err
 		}
 		out = ConsentDTO(r)
+		if consentType == analyticsConsent && scope == nil {
+			if err := setAnalyticsOptIn(ctx, tx, p.UserID, true); err != nil {
+				return err
+			}
+		}
+		if consentType == contact.ConsentType && scope == nil {
+			// Findable from now on: store the hashes of the verified email and phone number.
+			if err := s.syncContactHashes(ctx, tx, p.UserID); err != nil {
+				return err
+			}
+		}
 		return audit.Record(ctx, tx, audit.Event{UserID: &p.UserID, ActorUserID: &p.UserID, EntityType: "consent", EntityID: &r.ID, Action: "granted",
 			Changes: map[string]any{"consent_type": consentType, "version": version}})
 	})
@@ -638,8 +755,25 @@ func (s *Service) RevokeConsent(ctx context.Context, consentType string, scope *
 		if n == 0 {
 			return apperr.NotFound("consent")
 		}
+		if consentType == moneymap.ConsentType {
+			// Withdrawing it turns automatic release off; a pending release is cancelled by the next scan.
+			if _, err := tx.Exec(ctx, `update money_maps set rules_enabled = false, version = version + 1 where user_id = $1`, uid); err != nil {
+				return err
+			}
+		}
 		if consentType == "ai_processing" {
 			if err := q.SetAIEnabled(ctx, db.SetAIEnabledParams{Enabled: false, UserID: uid}); err != nil {
+				return err
+			}
+		}
+		if consentType == analyticsConsent && scope == nil {
+			if err := setAnalyticsOptIn(ctx, tx, uid, false); err != nil {
+				return err
+			}
+		}
+		if consentType == contact.ConsentType && scope == nil {
+			// Withdrawing removes the hashes at once: no longer findable, no longer able to search.
+			if err := s.syncContactHashes(ctx, tx, uid); err != nil {
 				return err
 			}
 		}

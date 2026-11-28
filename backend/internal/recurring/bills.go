@@ -15,6 +15,7 @@ import (
 	"montra/backend/internal/platform/audit"
 	"montra/backend/internal/platform/caps"
 	"montra/backend/internal/platform/database"
+	"montra/backend/internal/platform/filescan"
 	"montra/backend/internal/platform/idempotency"
 	"montra/backend/internal/platform/identity"
 )
@@ -167,6 +168,9 @@ func (s *Service) checkBillDocument(ctx context.Context, tx pgx.Tx, uid uuid.UUI
 		return err
 	}
 	if !ok {
+		if err := filescan.Gate(ctx, tx, *fileID); err != nil {
+			return err // still being checked, or blocked as malware
+		}
 		return apperr.FieldError("body.document_file_id", "Upload the bill document first (purpose bill_document).")
 	}
 	return nil
@@ -236,32 +240,80 @@ func (s *Service) billDetail(ctx context.Context, tx pgx.Tx, me, id uuid.UUID) (
 	return &BillDetail{BillDTO: *b, Occurrences: occ}, nil
 }
 
-// ListBills lists bills (active and paused by default).
+// BillListFilter selects bills: Status as GET /bills (empty: every bill
+// that is not archived) and, when DueWithinDays is set, only active bills
+// whose oldest unpaid occurrence is due on or before today + that many
+// days in the bill's time zone (overdue ones included).
+type BillListFilter struct {
+	Status        string
+	DueWithinDays *int
+}
+
+// MaxDueWithinDays bounds BillListFilter.DueWithinDays.
+const MaxDueWithinDays = 60
+
+// ListBills lists bills with payment state.
 func (s *Service) ListBills(ctx context.Context, status string) ([]BillDTO, error) {
+	return s.ListBillsFiltered(ctx, BillListFilter{Status: status})
+}
+
+// ListBillsFiltered lists bills with payment state matching f.
+func (s *Service) ListBillsFiltered(ctx context.Context, f BillListFilter) ([]BillDTO, error) {
 	uid, err := identity.UserID(ctx)
 	if err != nil {
 		return nil, err
 	}
-	out := []BillDTO{}
+	var out []BillDTO
 	err = s.DB.WithUserReadTx(ctx, uid, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `select id from bills where ($1 = 'all' or ($1 = '' and status <> 'archived') or status = $1) order by name`, status)
-		if err != nil {
-			return err
-		}
-		ids, err := pgx.CollectRows(rows, pgx.RowTo[uuid.UUID])
-		if err != nil {
-			return err
-		}
-		for _, id := range ids {
-			b, err := s.loadBill(ctx, tx, uid, id)
-			if err != nil {
-				return err
-			}
-			out = append(out, *b)
-		}
-		return nil
+		out, err = s.listBillsInTx(ctx, tx, uid, f)
+		return err
 	})
 	return out, database.MapError(err)
+}
+
+// BillCountInTx counts the bills GET /bills lists for uid with f, inside tx
+// (their RLS transaction). The Weekly Review's "bills due" task links to
+// /planning/bills?due_within_days=7.
+func (s *Service) BillCountInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f BillListFilter) (int, error) {
+	l, err := s.listBillsInTx(ctx, tx, uid, f)
+	return len(l), err
+}
+
+func (s *Service) listBillsInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f BillListFilter) ([]BillDTO, error) {
+	out := []BillDTO{}
+	rows, err := tx.Query(ctx, `select id from bills where ($1 = 'all' or ($1 = '' and status <> 'archived') or status = $1) order by name`, f.Status)
+	if err != nil {
+		return nil, err
+	}
+	ids, err := pgx.CollectRows(rows, pgx.RowTo[uuid.UUID])
+	if err != nil {
+		return nil, err
+	}
+	for _, id := range ids {
+		b, err := s.loadBill(ctx, tx, uid, id)
+		if err != nil {
+			return nil, err
+		}
+		if f.DueWithinDays != nil && !s.dueWithin(b, *f.DueWithinDays) {
+			continue
+		}
+		out = append(out, *b)
+	}
+	return out, nil
+}
+
+// dueWithin reports whether an active bill's oldest unpaid occurrence is
+// due on or before today + days (overdue included), in the bill's zone.
+func (s *Service) dueWithin(b *BillDTO, days int) bool {
+	if b.Status != "active" || b.NextDue == nil {
+		return false
+	}
+	loc, err := time.LoadLocation(b.Schedule.Timezone)
+	if err != nil {
+		loc = time.UTC
+	}
+	due, err := time.Parse("2006-01-02", b.NextDue.EffectiveDate)
+	return err == nil && !due.After(localToday(s.now(), loc).AddDate(0, 0, days))
 }
 
 // GetBill returns a bill with history.

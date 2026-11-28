@@ -17,10 +17,67 @@ import (
 
 // Caps on records that are still open (not ended, archived or cancelled).
 const (
-	OpenRecurringRules = 500 // personal rules not ended (bills' schedules included)
-	OpenBills          = 200 // bills not archived
-	OpenSubscriptions  = 500 // subscriptions not cancelled
-	OpenGoals          = 200 // goals not archived
+	OpenRecurringRules = 500  // personal rules not ended (bills' schedules included)
+	OpenBills          = 200  // bills not archived
+	OpenSubscriptions  = 500  // subscriptions not cancelled
+	OpenGoals          = 200  // goals not archived
+	OpenWishlistItems  = 300  // Think Twice items waiting or ready to decide
+	OpenIOUs           = 500  // Lend & Borrow IOUs drafted, waiting or open (yours and shared with you)
+	OpenItemLoans      = 500  // Lend & Borrow item loans still lent
+	OwnedItems         = 1000 // Things I Own items (ended ones included: they keep their history)
+	ActiveLoans        = 50   // Loans & EMI Planner loans that are active (closed and archived ones do not count)
+	Holdings           = 500  // Investments holdings that are not archived
+	Cards              = 30   // Credit Card Manager cards that are not archived
+	OpenPlannedItems   = 200  // Cash-flow Forecast planned items that are still open (done and removed ones do not count)
+	Policies           = 200  // Insurance Tracker policies (ended ones included until deleted)
+)
+
+// Caps on Investments records kept as history, per holding (voided ones
+// count).
+const (
+	HoldingFlows  = 2000 // cash flows
+	HoldingValues = 2000 // recorded values
+)
+
+// Caps on My Price Book records kept as history (archived products and
+// every price point count).
+const (
+	TrackedProducts = 500   // tracked products
+	PricePoints     = 20000 // price points (bought and seen)
+)
+
+// Caps on Gift Register records kept as history (counted whether archived
+// or not), per register.
+const (
+	GiftRecords  = 5000 // gifts
+	GiftFamilies = 2000 // family and person cards
+)
+
+// Caps on Reimbursement Claims records: open claims (draft, submitted or
+// approved; paid, closed and cancelled ones keep their history and do not
+// count) and payer labels (archived ones included).
+const (
+	OpenClaims          = 200
+	ReimbursementPayers = 200
+)
+
+// Tax Saver: live entries per financial year (removed ones are kept as
+// history and do not count).
+const TaxSaverEntriesPerYear = 2000
+
+// Caps on Import from Splitwise: exports read per user in a rolling 24
+// hours (each becomes a draft), and rows per export (every row is written
+// in one transaction so the balances always match the file).
+const (
+	SplitwiseUploadsPerDay = 30
+	SplitwiseImportRows    = 5000
+)
+
+// Quick Add (W4 §3): templates per person (pinned or not; R3) and how many
+// of them can be pinned as favourites.
+const (
+	QuickAddTemplates = 100
+	QuickAddPins      = 8
 )
 
 // Check refuses to open another record once the user has limit open ones.

@@ -5,7 +5,7 @@ import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/help/help_guide.dart';
 import 'package:montra_mobile/core/help/help_guide_button.dart';
-import 'package:montra_mobile/core/widgets/banners.dart';
+import 'package:montra_mobile/core/push/push_service.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
 import 'package:montra_mobile/core/widgets/dialogs.dart';
 import 'package:montra_mobile/core/widgets/error_messages.dart';
@@ -13,6 +13,7 @@ import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/notifications/application/notifications_providers.dart';
 import 'package:montra_mobile/features/notifications/data/notifications_api.dart';
 import 'package:montra_mobile/features/notifications/domain/notification_display.dart';
+import 'package:montra_mobile/features/notifications/presentation/push_card.dart';
 import 'package:montra_mobile/features/people/application/people_providers.dart';
 import 'package:montra_mobile/features/settings/application/preferences_providers.dart';
 import 'package:montra_mobile/features/settings/data/preferences_api.dart';
@@ -231,18 +232,7 @@ class _NotificationSettingsScreenState
             child: ListView(
               padding: const EdgeInsets.only(bottom: Insets.xl),
               children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Insets.md,
-                    Insets.md,
-                    Insets.md,
-                    0,
-                  ),
-                  child: NoticeBanner(
-                    title: l10n.notifPushTitle,
-                    message: l10n.notifPushNotConfigured,
-                  ),
-                ),
+                const PushCard(),
                 _accountSection(context),
                 for (final String category in _categoriesOf(all))
                   _categorySection(context, category, all),
@@ -354,7 +344,13 @@ class _NotificationSettingsScreenState
     final String? note = p.locked
         ? l10n.notifAlwaysOn
         : switch (p.channel) {
-            PreferenceDtoChannel.push => l10n.notifPushChannelNote,
+            PreferenceDtoChannel.push => switch (ref.watch(
+              pushServiceProvider,
+            )) {
+              PushOn() => null,
+              PushOff() || PushDenied() => l10n.notifPushChannelOffNote,
+              PushUnavailable() => l10n.notifPushChannelNote,
+            },
             PreferenceDtoChannel.webPush => l10n.notifWebPushChannelNote,
             _ => null,
           };

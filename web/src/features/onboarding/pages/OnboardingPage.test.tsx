@@ -11,6 +11,7 @@ import {
   starterCategories,
 } from '@/tests/financeFixtures';
 import { makeGoal } from '@/tests/goalsFixtures';
+import { productAnalytics } from '@/shared/analytics/instance';
 import { testBackend } from '@/tests/msw/backend';
 import { server } from '@/tests/msw/server';
 import { findPageHeading, renderRoute } from '@/tests/render';
@@ -93,7 +94,10 @@ describe('OnboardingPage', () => {
       expect(privacy).toHaveFocus();
     });
     expect(screen.getByText(/never asks for bank passwords/)).toBeInTheDocument();
-    await user.click(screen.getByLabelText(/Share anonymous usage statistics/));
+    expect(
+      screen.getByText(/Montra counts which screens you open .* never which budget/),
+    ).toBeInTheDocument();
+    await user.click(screen.getByLabelText(/Share anonymous usage counts/));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     // Region: currency, time zone, week start and month start.
@@ -142,6 +146,24 @@ describe('OnboardingPage', () => {
 
     expect(await stepHeading('You’re all set')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Go to Home' })).toHaveAttribute('href', '/dashboard');
+
+    // Opted in at the privacy step: later steps and features used are counted
+    // (the welcome came before the choice, so it is not), with no personal values.
+    await productAnalytics.flush();
+    const sent = testBackend.analyticsBatches.flatMap((batch) => batch.events);
+    expect(sent).toEqual(
+      expect.arrayContaining([
+        { name: 'onboarding_step', step: 'privacy', outcome: 'completed' },
+        { name: 'onboarding_step', step: 'region', outcome: 'completed' },
+        { name: 'onboarding_step', step: 'goals', outcome: 'completed' },
+        { name: 'onboarding_step', step: 'accounts', outcome: 'completed' },
+        { name: 'onboarding_step', step: 'notifications', outcome: 'completed' },
+        { name: 'feature_used', feature: 'goal_created' },
+        { name: 'feature_used', feature: 'account_created' },
+      ]),
+    );
+    expect(sent).not.toContainEqual(expect.objectContaining({ step: 'welcome' }));
+    expect(JSON.stringify(sent)).not.toMatch(/Wallet|Emergency|500|EUR/);
 
     expect(patches).toEqual([
       { analytics_opt_in: true },

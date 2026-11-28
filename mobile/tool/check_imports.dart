@@ -32,16 +32,32 @@ const Set<String> sharedAppModules = {
 /// code and display tables that core's error and label mapping uses.
 const Set<String> coreFeatureImports = {
   'challenges/domain/challenge_codes.dart',
+  'claims/domain/claims_codes.dart',
   'communities/domain/community_codes.dart',
+  'credit_cards/domain/credit_cards_codes.dart',
+  'forecast/domain/forecast_codes.dart',
   'group_money/domain/group_money_codes.dart',
   'groups/domain/group_codes.dart',
   'groups/domain/group_display.dart',
   'integrations/domain/integration_codes.dart',
+  'kitty/domain/kitty_codes.dart',
+  'lend_borrow/domain/lend_borrow_codes.dart',
+  'insurance/domain/insurance_codes.dart',
+  'investments/domain/investments_codes.dart',
+  'loans/domain/loans_codes.dart',
   'moderation/domain/moderation_codes.dart',
+  'money_map/domain/money_map_codes.dart',
   'notifications/domain/notification_codes.dart',
+  'price_book/domain/price_book_codes.dart',
   'privacy/domain/privacy_display.dart',
+  'shopping/domain/shopping_codes.dart',
   'social/domain/social_codes.dart',
+  'splitwise_import/domain/splitwise_import_codes.dart',
   'support/domain/support_display.dart',
+  'tax_saver/domain/tax_saver_codes.dart',
+  'things_i_own/domain/things_i_own_codes.dart',
+  'weekly_review/domain/weekly_review_codes.dart',
+  'year_in_review/domain/year_in_review_codes.dart',
 };
 
 /// Importing feature -> files of other features it may import (paths under
@@ -49,6 +65,7 @@ const Set<String> coreFeatureImports = {
 const Map<String, Set<String>> featureImports = {
   'accounts': {
     'auth/presentation/currency_picker.dart',
+    'kitty/presentation/kitty_held_line.dart',
     'transactions/domain/transaction_filter.dart',
     'transactions/presentation/transaction_tile.dart',
   },
@@ -58,6 +75,17 @@ const Map<String, Set<String>> featureImports = {
     'recurring/domain/recurring_display.dart',
     'transactions/domain/transaction_filter.dart',
   },
+  'automation': {
+    'accounts/presentation/account_picker.dart',
+    'auth/presentation/currency_picker.dart',
+    'cash_drawer/application/cash_drawer_providers.dart',
+    'labels/application/labels_providers.dart',
+    'labels/presentation/label_pickers.dart',
+    'payment_methods/presentation/payment_method_picker.dart',
+    'people/presentation/people_pickers.dart',
+  },
+  // A payment is recorded into one of your accounts in the claim's currency.
+  'claims': {'accounts/application/accounts_providers.dart'},
   'bills': {
     'accounts/application/accounts_providers.dart',
     'accounts/presentation/account_picker.dart',
@@ -86,6 +114,13 @@ const Map<String, Set<String>> featureImports = {
     'transactions/presentation/transaction_tile.dart',
   },
   'calendar': {'recurring/domain/recurring_display.dart'},
+  'cash_drawer': {
+    'accounts/application/accounts_providers.dart',
+    'labels/application/labels_providers.dart',
+    'labels/application/paged_list.dart',
+    'labels/presentation/label_pickers.dart',
+    'labels/presentation/load_more_footer.dart',
+  },
   'challenges': {
     'communities/application/communities_providers.dart',
     'communities/presentation/community_form_errors.dart',
@@ -108,19 +143,56 @@ const Map<String, Set<String>> featureImports = {
     'budgets/presentation/budget_alerts_banner.dart',
     'budgets/presentation/budget_widgets.dart',
     'calendar/presentation/calendar_screen.dart',
+    'cash_drawer/presentation/cash_drawer_dashboard_card.dart',
+    'gift_register/presentation/gift_dashboard_card.dart',
     'goals/application/goals_providers.dart',
     'goals/domain/goal_display.dart',
     'goals/presentation/goal_widgets.dart',
     'groups/domain/group_display.dart',
+    'kitty/presentation/kitty_dashboard_card.dart',
     'labels/domain/label_display.dart',
+    'lend_borrow/presentation/lend_borrow_dashboard_card.dart',
+    'insurance/presentation/insurance_dashboard_card.dart',
+    'forecast/presentation/safe_to_spend_card.dart',
+    'health_check/presentation/health_check_dashboard_card.dart',
+    // The weekly_review widget and the Home card while tasks are open (WAVE4 §6).
+    'weekly_review/presentation/weekly_review_cards.dart',
+    'investments/presentation/net_worth_dashboard_card.dart',
+    'claims/presentation/claims_dashboard_card.dart',
+    'credit_cards/presentation/cards_dashboard_card.dart',
+    'loans/presentation/loans_dashboard_card.dart',
     'notifications/presentation/notification_bell.dart',
+    'quick_add/presentation/quick_add_row.dart',
+    'tax_saver/presentation/tax_saver_dashboard_card.dart',
     'recurring/domain/recurring_display.dart',
     'settings/application/preferences_providers.dart',
+    'things_i_own/presentation/ownership_dashboard_card.dart',
+    'think_twice/presentation/think_twice_dashboard_card.dart',
     'transactions/domain/transaction_filter.dart',
     'transactions/presentation/transaction_tile.dart',
     'transactions/presentation/transactions_screen.dart',
+    'year_in_review/presentation/year_review_dashboard_card.dart',
+  },
+  'forecast': {'notifications/domain/deep_links.dart'},
+  // A measure links to where its inputs live (web paths, translated like deep links).
+  'health_check': {'notifications/domain/deep_links.dart'},
+  // Tasks open the transactions list with their filter (like drill-downs);
+  // past reviews page like other lists.
+  'weekly_review': {
+    'labels/application/paged_list.dart',
+    'labels/presentation/load_more_footer.dart',
+    'transactions/domain/transaction_filter.dart',
   },
   'fx': {'auth/presentation/currency_picker.dart'},
+  'gift_register': {
+    'accounts/presentation/account_picker.dart',
+    'auth/presentation/currency_picker.dart',
+    // Season alerts are budget alerts: the same snooze and dismiss.
+    'budgets/presentation/budget_alert_actions.dart',
+    'labels/application/paged_list.dart',
+    'labels/presentation/load_more_footer.dart',
+    'people/presentation/people_pickers.dart',
+  },
   'goals': {
     'accounts/application/accounts_providers.dart',
     'accounts/presentation/account_picker.dart',
@@ -137,6 +209,7 @@ const Map<String, Set<String>> featureImports = {
     'accounts/presentation/account_picker.dart',
     'auth/presentation/currency_picker.dart',
     'goals/domain/goal_export.dart',
+    'kitty/presentation/kitty_expense_payer.dart',
     'labels/application/paged_list.dart',
     'labels/domain/label_display.dart',
     'labels/presentation/load_more_footer.dart',
@@ -147,14 +220,17 @@ const Map<String, Set<String>> featureImports = {
     'recurring/domain/recurring_display.dart',
     'recurring/domain/schedule.dart',
     'recurring/presentation/schedule_editor.dart',
+    'splitwise_import/presentation/splitwise_import_chip.dart',
   },
   'groups': {
     'auth/presentation/currency_picker.dart',
+    'kitty/presentation/group_kitties_section.dart',
     'people/application/people_providers.dart',
     'people/presentation/people_pickers.dart',
     'social/data/social_api.dart',
     'social/domain/social_display.dart',
     'social/presentation/person_widgets.dart',
+    'splitwise_import/presentation/splitwise_import_entry.dart',
   },
   'imports': {
     'accounts/application/accounts_providers.dart',
@@ -172,6 +248,32 @@ const Map<String, Set<String>> featureImports = {
     'labels/presentation/load_more_footer.dart',
   },
   'integrations': {'accounts/presentation/account_picker.dart'},
+  // A premium is recorded into one of your accounts or paid by one of your
+  // transactions; a motor policy links a vehicle in Things I Own;
+  // documents use the shared upload dialog.
+  'insurance': {
+    'accounts/application/accounts_providers.dart',
+    'auth/presentation/currency_picker.dart',
+    'receipts/presentation/file_actions.dart',
+    'things_i_own/application/things_i_own_providers.dart',
+    'transactions/domain/transaction_filter.dart',
+    'transactions/presentation/transaction_picker.dart',
+  },
+  // A holding links an asset account; converted totals name their rates.
+  'investments': {
+    'accounts/application/accounts_providers.dart',
+    'auth/presentation/currency_picker.dart',
+    'fx/domain/fx_display.dart',
+  },
+  'kitty': {
+    'accounts/application/accounts_providers.dart',
+    'accounts/presentation/account_picker.dart',
+    'auth/presentation/currency_picker.dart',
+    'cash_drawer/application/cash_drawer_providers.dart',
+    'fx/data/fx_api.dart',
+    'people/application/people_providers.dart',
+    'people/presentation/people_pickers.dart',
+  },
   'labels': {
     'accounts/application/accounts_providers.dart',
     'accounts/presentation/account_picker.dart',
@@ -181,7 +283,38 @@ const Map<String, Set<String>> featureImports = {
     'transactions/domain/transaction_filter.dart',
     'transactions/presentation/transaction_tile.dart',
   },
+  'lend_borrow': {
+    'accounts/application/accounts_providers.dart',
+    'accounts/presentation/account_picker.dart',
+    'auth/presentation/currency_picker.dart',
+    'people/application/people_providers.dart',
+    'people/presentation/people_pickers.dart',
+    'things_i_own/presentation/owned_item_picker.dart',
+  },
+  'loans': {
+    'accounts/application/accounts_providers.dart',
+    'accounts/data/accounts_api.dart',
+    'accounts/domain/account_types.dart',
+    'auth/presentation/currency_picker.dart',
+    'transactions/domain/transaction_filter.dart',
+    'transactions/presentation/transaction_picker.dart',
+  },
+  // A card payment is a transfer from one of your accounts (existing
+  // transfer endpoint); fees and EMIs pick a spend on the card.
+  'credit_cards': {
+    'accounts/application/accounts_providers.dart',
+    'accounts/presentation/account_picker.dart',
+    'transactions/data/transactions_api.dart',
+    'transactions/domain/transaction_filter.dart',
+    'transactions/presentation/transaction_picker.dart',
+  },
   'moderation': {'communities/domain/community_display.dart'},
+  'money_map': {
+    'people/presentation/people_pickers.dart',
+    // Sensitive actions (contacts, release rules, share now, deny) retry
+    // after re-authentication.
+    'settings/presentation/reauth_sheet.dart',
+  },
   'notifications': {
     'labels/application/paged_list.dart',
     'labels/presentation/load_more_footer.dart',
@@ -206,9 +339,37 @@ const Map<String, Set<String>> featureImports = {
     'accounts/application/accounts_providers.dart',
     'accounts/presentation/account_picker.dart',
   },
+  'price_book': {
+    'auth/presentation/currency_picker.dart',
+    'labels/presentation/label_pickers.dart',
+  },
+  // A list links a budget and a category, is shared with friends or a
+  // group, and "Record the purchase" hands the add-expense form its
+  // starting values (WAVE4 §4).
+  'shopping': {
+    'budgets/application/budgets_providers.dart',
+    'groups/application/groups_providers.dart',
+    'labels/application/labels_providers.dart',
+    'people/application/people_providers.dart',
+    'transactions/domain/transaction_prefill.dart',
+  },
   'privacy': {
+    'settings/application/preferences_providers.dart',
     'settings/data/limits_api.dart',
     'settings/presentation/reauth_sheet.dart',
+  },
+  // A template points at an account, category, merchant, payment method
+  // and tags, and "Open in the full form" hands the transaction forms their
+  // starting values.
+  'quick_add': {
+    'accounts/application/accounts_providers.dart',
+    'accounts/presentation/account_picker.dart',
+    'labels/application/labels_providers.dart',
+    'labels/domain/label_display.dart',
+    'labels/presentation/label_pickers.dart',
+    'payment_methods/application/payment_methods_providers.dart',
+    'payment_methods/presentation/payment_method_picker.dart',
+    'transactions/domain/transaction_prefill.dart',
   },
   'receipts': {
     'accounts/application/accounts_providers.dart',
@@ -217,6 +378,7 @@ const Map<String, Set<String>> featureImports = {
     'labels/application/labels_providers.dart',
     'labels/domain/label_display.dart',
     'labels/presentation/label_pickers.dart',
+    'price_book/presentation/receipt_price_suggestions.dart',
     'transactions/domain/transaction_filter.dart',
     'transactions/presentation/transaction_picker.dart',
   },
@@ -238,11 +400,17 @@ const Map<String, Set<String>> featureImports = {
     'transactions/presentation/transaction_picker.dart',
   },
   'search': {
+    'claims/domain/claims_display.dart',
+    'credit_cards/domain/credit_cards_display.dart',
     'accounts/domain/account_types.dart',
     'budgets/domain/budget_display.dart',
     'goals/domain/goal_display.dart',
     'labels/domain/organize_display.dart',
+    'insurance/domain/insurance_display.dart',
+    'investments/domain/investments_display.dart',
+    'loans/domain/loans_display.dart',
     'people/presentation/people_pickers.dart',
+    'tax_saver/domain/tax_saver_display.dart',
   },
   'settings': {
     'accounts/application/accounts_providers.dart',
@@ -263,6 +431,14 @@ const Map<String, Set<String>> featureImports = {
     'labels/presentation/load_more_footer.dart',
     'people/application/people_providers.dart',
     'people/presentation/people_pickers.dart',
+    // Contact discovery grants and withdraws the contacts_discovery consent.
+    'privacy/application/privacy_providers.dart',
+    'privacy/data/privacy_api.dart',
+  },
+  'splitwise_import': {
+    'groups/application/groups_providers.dart',
+    'people/application/people_providers.dart',
+    'receipts/presentation/file_actions.dart',
   },
   'subscriptions': {
     'accounts/application/accounts_providers.dart',
@@ -278,16 +454,57 @@ const Map<String, Set<String>> featureImports = {
     'transactions/domain/transaction_filter.dart',
     'transactions/presentation/transaction_picker.dart',
   },
+  // Proofs use the shared upload dialog; an entry can come from one of
+  // your transactions.
+  'tax_saver': {
+    'receipts/presentation/file_actions.dart',
+    'transactions/domain/transaction_filter.dart',
+    'transactions/presentation/transaction_picker.dart',
+  },
+  'things_i_own': {
+    'accounts/presentation/account_picker.dart',
+    'auth/presentation/currency_picker.dart',
+    'gift_register/presentation/family_picker.dart',
+    'labels/application/labels_providers.dart',
+    'labels/application/paged_list.dart',
+    'labels/presentation/label_pickers.dart',
+    'labels/presentation/load_more_footer.dart',
+    'receipts/presentation/file_actions.dart',
+    'transactions/domain/transaction_filter.dart',
+    'transactions/presentation/transaction_picker.dart',
+  },
+  'think_twice': {
+    'accounts/presentation/account_picker.dart',
+    'auth/presentation/currency_picker.dart',
+    'goals/application/goals_providers.dart',
+    'labels/application/labels_providers.dart',
+    'labels/application/paged_list.dart',
+    'labels/presentation/label_pickers.dart',
+    'labels/presentation/load_more_footer.dart',
+    'people/presentation/people_pickers.dart',
+    'transactions/domain/transaction_filter.dart',
+    'transactions/presentation/transaction_picker.dart',
+  },
   'transactions': {
+    'claims/data/claims_api.dart',
+    'claims/domain/claims_display.dart',
     'accounts/application/accounts_providers.dart',
     'accounts/presentation/account_picker.dart',
     'auth/presentation/currency_picker.dart',
+    'cash_drawer/presentation/transaction_envelope_field.dart',
+    'automation/presentation/automation_history_section.dart',
     'labels/application/labels_providers.dart',
     'labels/domain/label_display.dart',
     'labels/presentation/label_pickers.dart',
     'payment_methods/application/payment_methods_providers.dart',
     'payment_methods/presentation/payment_method_picker.dart',
+    // Quick Add: the favourites row on the add form and "Save as template"
+    // on the detail screen.
+    'quick_add/domain/quick_add_display.dart',
+    'quick_add/presentation/quick_add_row.dart',
+    'quick_add/presentation/save_as_template_sheet.dart',
     'receipts/presentation/file_actions.dart',
+    'things_i_own/presentation/track_prompt_card.dart',
   },
 };
 

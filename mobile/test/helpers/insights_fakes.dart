@@ -81,6 +81,7 @@ Map<String, Object?> cashFlowTotalsJson({
   'income': moneyJson(income, currency: currency),
   'gross_expense': moneyJson(grossExpense, currency: currency),
   'refunds': moneyJson(refunds, currency: currency),
+  'claims_reimbursed': moneyJson('0.00', currency: currency),
   'net_expense': moneyJson(netExpense, currency: currency),
   'net_cash_flow': moneyJson(net, currency: currency),
   'savings_rate_bp': ?savingsRateBp,
@@ -156,6 +157,7 @@ CashFlowReport cashFlowReport({
     ],
   ],
   'series_granularity': granularity,
+  'series_source': 'live',
   'coverage': <String, Object?>{
     'transaction_count': empty ? 0 : 7,
     'uncategorized_count': empty ? 0 : 7,
@@ -305,6 +307,10 @@ PaymentMethodReport paymentMethodReport({bool empty = false}) =>
 /// An `AccountsReport` with INR and USD totals.
 AccountsReport accountsReport({bool empty = false}) =>
     AccountsReport.fromJson(<String, Object?>{
+      // Lend & Borrow totals (owed to me / I owe); none in these fixtures.
+      'recorded': <Object?>[],
+      'recorded_label': 'Recorded, not guaranteed',
+      'recorded_label_code': 'recorded_not_guaranteed',
       'totals': <Object?>[
         if (!empty) ...<Object?>[
           <String, Object?>{

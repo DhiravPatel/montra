@@ -14,6 +14,7 @@ import 'package:montra_mobile/core/widgets/status_label.dart';
 import 'package:montra_mobile/features/communities/application/communities_providers.dart';
 import 'package:montra_mobile/features/communities/data/communities_api.dart';
 import 'package:montra_mobile/features/communities/domain/community_display.dart';
+import 'package:montra_mobile/features/communities/presentation/community_images.dart';
 import 'package:montra_mobile/features/communities/presentation/community_paths.dart';
 import 'package:montra_mobile/features/communities/presentation/community_screen.dart';
 import 'package:montra_mobile/features/communities/presentation/community_widgets.dart';
@@ -242,14 +243,16 @@ class _PostBodyState extends ConsumerState<_PostBody> {
               postKindLabel(l10n, p.kind.json),
               postLabelText(l10n, p.label.json),
             ].join(' · '),
-            style: theme.textTheme.labelMedium,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
           ),
           const SizedBox(height: Insets.xs),
           Semantics(
             header: true,
             child: Text(p.title, style: theme.textTheme.headlineSmall),
           ),
-          const SizedBox(height: Insets.sm),
+          const SizedBox(height: Insets.md),
           AuthorLine(
             author: p.author,
             createdAt: p.createdAt,
@@ -270,7 +273,18 @@ class _PostBodyState extends ConsumerState<_PostBody> {
           ],
           if (p.body.isNotEmpty) ...<Widget>[
             const SizedBox(height: Insets.md),
-            SelectableText(p.body, style: theme.textTheme.bodyLarge),
+            SelectableText(
+              p.body,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+            ),
+          ],
+          if (p.images.isNotEmpty || p.imageCount > 0) ...<Widget>[
+            const SizedBox(height: Insets.md),
+            PostImageGallery(
+              images: p.images,
+              imageCount: p.imageCount,
+              status: p.status.json,
+            ),
           ],
           if (p.linkUrl case final String url when url.isNotEmpty) ...<Widget>[
             const SizedBox(height: Insets.md),
@@ -284,7 +298,12 @@ class _PostBodyState extends ConsumerState<_PostBody> {
                 ),
               )
             else
-              Text(l10n.communityLinkNotOpened),
+              Text(
+                l10n.communityLinkNotOpened,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
           ],
           if (p.poll case final CommunityPollDto poll) ...<Widget>[
             const SizedBox(height: Insets.md),
@@ -317,7 +336,12 @@ class _PostBodyState extends ConsumerState<_PostBody> {
           if (thread.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Insets.md),
-              child: Text(l10n.commentsEmpty),
+              child: Text(
+                l10n.commentsEmpty,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
           for (final ({CommunityCommentDto comment, int depth}) item in thread)
             CommentTile(
@@ -489,7 +513,7 @@ class CommentTile extends ConsumerWidget {
     final double indent = (depth.clamp(0, 3)) * Insets.lg;
     final bool hasMenu = published || canModerate;
     return Padding(
-      padding: EdgeInsetsDirectional.only(start: indent, bottom: Insets.sm),
+      padding: EdgeInsetsDirectional.only(start: indent, bottom: Insets.md),
       child: DecoratedBox(
         decoration: BoxDecoration(
           border: BorderDirectional(
@@ -507,7 +531,6 @@ class CommentTile extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Expanded(
                     child: AuthorLine(
@@ -586,7 +609,7 @@ class CommentTile extends ConsumerWidget {
                     ),
                   ),
                 ),
-              const SizedBox(height: Insets.xs),
+              const SizedBox(height: Insets.sm),
               if (gone || c.body.isEmpty)
                 Text(
                   c.status == CommunityCommentDtoStatus.deleted
@@ -594,12 +617,16 @@ class CommentTile extends ConsumerWidget {
                       : l10n.commentRemovedText,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontStyle: FontStyle.italic,
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 )
               else
-                SelectableText(c.body),
+                SelectableText(
+                  c.body,
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                ),
               if (published) ...<Widget>[
-                const SizedBox(height: Insets.xs),
+                const SizedBox(height: Insets.sm),
                 ReactionBar(
                   target: ReactionTarget.comment,
                   id: c.id,
@@ -611,6 +638,9 @@ class CommentTile extends ConsumerWidget {
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: theme.colorScheme.onSurfaceVariant,
+                      ),
                       onPressed: onReply,
                       icon: const Icon(Icons.reply_outlined),
                       label: Text(l10n.commentReply),

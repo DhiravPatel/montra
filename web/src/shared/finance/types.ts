@@ -14,6 +14,7 @@ export type BalanceTotals = Schemas['BalanceTotals'];
 
 export type Transaction = Schemas['TransactionDTO'];
 export type TransactionType = Transaction['type'];
+export type DescriptionCode = NonNullable<Transaction['description_code']>;
 export type TransactionStatus = Transaction['status'];
 export type TransactionInput = Schemas['TransactionInput'];
 export type TransactionPatch = Schemas['TransactionPatch'];
@@ -25,6 +26,16 @@ export type AuditEvent = Schemas['AuditEventDTO'];
 export type Attachment = Schemas['AttachmentDTO'];
 export type Transfer = Schemas['TransferDTO'];
 export type TransferInput = Schemas['TransferInput'];
+export type TransferPairLeg = Schemas['TransferPairLeg'];
+export type TransferPairSuggestion = Schemas['TransferPairSuggestion'];
+export type TransferPairReasonCode = TransferPairSuggestion['reason_codes'][number];
+export type ConvertTransferInput = Schemas['ConvertTransferInput'];
+export type TransferConversion = Schemas['TransferConversionDTO'];
+export type TransferPairDismissal = Schemas['TransferPairDismissalDTO'];
+export type DismissTransferPairInput = Schemas['DismissTransferPairInput'];
+export type TransferSuggestionsQuery = NonNullable<
+  operations['transfer-suggestions-list']['parameters']['query']
+>;
 export type TransactionListQuery = NonNullable<
   operations['transactions-list']['parameters']['query']
 >;

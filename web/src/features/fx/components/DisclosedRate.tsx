@@ -17,7 +17,7 @@ export function DisclosedRateText({ rate }: { rate: DisclosedRate }) {
   const source = sourceDisplay[rate.source];
   return (
     <div className="space-y-1.5">
-      <p className="font-medium text-fg">
+      <p className="font-semibold text-fg">
         {t('fx.rate.equation', {
           base: rate.base,
           rate: formatRate(rate.rate, formatLocale),

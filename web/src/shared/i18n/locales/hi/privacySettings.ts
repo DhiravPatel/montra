@@ -57,17 +57,17 @@ const messages = {
     'Montra की नई सुविधाओं के बारे में कभी-कभार ईमेल।',
   'privacySettings.consent.marketing_email.off':
     'Montra अभी उत्पाद समाचार नहीं भेजता; अगर यह बदले, तो इसके लिए आपकी पसंद दर्ज रहती है। खाते और सुरक्षा से जुड़े ईमेल हमेशा भेजे जाते हैं।',
-  'privacySettings.consent.product_analytics.title': 'उत्पाद विश्लेषण',
+  'privacySettings.consent.product_analytics.title': 'गुमनाम उपयोग गिनती',
   'privacySettings.consent.product_analytics.body':
-    'Montra की सुविधाओं के इस्तेमाल के बारे में कुल आँकड़ों की अनुमति देता है।',
+    'इसे चालू करने पर Montra गिनता है कि आप कौन-सी स्क्रीन खोलते हैं (स्क्रीन का प्रकार, जैसे बजट का विवरण, कभी नहीं कि कौन-सा बजट), कौन-सी सुविधाएँ इस्तेमाल करते हैं, ऑनबोर्डिंग का हर चरण पूरा करते हैं या छोड़ते हैं, और आपको कौन-से त्रुटि कोड दिखते हैं। ये गिनतियाँ ऐप संस्करण और डिवाइस के प्रकार के अनुसार दैनिक कुल में जुड़ती हैं। Montra कभी राशि, व्यापारी, नाम, नोट, खाता या लेन-देन ID, खोज शब्द, आपका स्थान या सटीक समय नहीं भेजता, और कुछ भी किसी दूसरी कंपनी को नहीं जाता।',
   'privacySettings.consent.product_analytics.off':
-    'Montra अभी कोई उत्पाद विश्लेषण नहीं जुटाता; अगर यह बदले, तो इसके लिए आपकी पसंद दर्ज रहती है।',
-  'privacySettings.consent.contacts_discovery.title': 'आपके संपर्क आपको ढूँढ सकें',
+    'कुछ नहीं भेजा जाता। इसे बंद करते ही भेजना तुरंत रुक जाता है। दैनिक कुल में ऐसा कुछ नहीं है जो आप तक पहुँचे, इसलिए आपका हटाने लायक कुछ नहीं है।',
+  'privacySettings.consent.contacts_discovery.title': 'अपने संपर्कों से दोस्त ढूँढें',
   'privacySettings.consent.contacts_discovery.body':
-    'जिन लोगों के पास पहले से आपकी संपर्क जानकारी है, वे आपको Montra पर ढूँढ सकें।',
+    'Montra आपके सत्यापित ईमेल और आपके दर्ज किए फ़ोन नंबर का एक कुंजीबद्ध फ़िंगरप्रिंट (हैश) रखता है, ताकि जिनके पास ये हों वे आपको ढूँढ सकें, और आप भी इसी तरह अपने संपर्क खोज सकें: आपका ऐप हर पता और नंबर आपके डिवाइस पर हैश करता है और केवल हैश भेजता है, जो मिलाकर मिटा दिए जाते हैं। मिलान केवल उन लोगों के बीच होता है जिन्होंने इसे चालू किया। आपकी संपर्क सूची कभी अपलोड या सुरक्षित नहीं की जाती; केवल यह दर्ज होता है कि आपने कितने हैश भेजे और कितने मिले।',
   'privacySettings.consent.contacts_discovery.off':
-    'Montra में अभी संपर्क मिलाने की सुविधा नहीं है; अगर यह बदले, तो इसके लिए आपकी पसंद दर्ज रहती है। यूज़रनेम से ढूँढा जाना एक अलग सेटिंग है।',
-  'privacySettings.consent.contacts_discovery.link': 'यूज़रनेम से आपको कौन ढूँढ सकता है',
+    'वापस लेने पर आपके फ़िंगरप्रिंट तुरंत हट जाते हैं: कोई आपको संपर्क से नहीं ढूँढ सकता और आप अपने संपर्क नहीं खोज सकते। यूज़रनेम से ढूँढा जाना एक अलग सेटिंग है।',
+  'privacySettings.consent.contacts_discovery.link': 'अपने संपर्कों से दोस्त ढूँढें',
   'privacySettings.consent.ai_processing.title': 'AI सुविधाएँ',
   'privacySettings.consent.ai_processing.body':
     'इससे Montra की वैकल्पिक AI सुविधाएँ आपको जवाब देने के लिए आपके डेटा का इस्तेमाल कर सकती हैं।',
@@ -81,6 +81,7 @@ const messages = {
   'privacySettings.consent.terms.title': 'उपयोग की शर्तें',
   'privacySettings.consent.privacy_policy.title': 'गोपनीयता सूचना',
   'privacySettings.consent.integration.title': 'जुड़ी हुई सेवा',
+  'privacySettings.consent.money_map_release.title': 'मनी मैप रिलीज़ के नियम',
   'privacySettings.consent.other.title': 'अन्य सहमति',
   'privacySettings.export.title': 'अपना डेटा डाउनलोड करें',
   'privacySettings.export.description':
@@ -228,6 +229,58 @@ const messages = {
   'privacySettings.limits.openSubscriptionsHelp': 'वे सब्सक्रिप्शन जो रद्द नहीं हुए हैं।',
   'privacySettings.limits.openGoals': 'लक्ष्य',
   'privacySettings.limits.openGoalsHelp': 'वे लक्ष्य जो संग्रहित नहीं हैं।',
+  'privacySettings.limits.openWishlistItems': '"दो बार सोचें" की चीज़ें',
+  'privacySettings.limits.openWishlistItemsHelp': 'इंतज़ार में या फ़ैसले के लिए तैयार चीज़ें।',
+  'privacySettings.limits.openIous': 'खुले उधार (उधार लेन-देन)',
+  'privacySettings.limits.openIousHelp':
+    'उधार दिए या लिए पैसे जो चुकता, माफ़ या अस्वीकार नहीं हुए।',
+  'privacySettings.limits.openItemLoans': 'उधार दी या ली गई खुली चीज़ें',
+  'privacySettings.limits.openItemLoansHelp': 'चीज़ें जो अभी लौटाई, दी या बंद नहीं की गईं।',
+  'privacySettings.limits.gifts': 'एक उपहार रजिस्टर में उपहार',
+  'privacySettings.limits.giftsHelp': 'एक रजिस्टर में दर्ज दिए और मिले उपहार।',
+  'privacySettings.limits.giftFamilies': 'एक उपहार रजिस्टर में परिवार कार्ड',
+  'privacySettings.limits.giftFamiliesHelp':
+    'एक रजिस्टर में परिवार और व्यक्ति के कार्ड, संग्रहित कार्ड भी।',
+  'privacySettings.limits.ownedItems': 'आपकी चीज़ें',
+  'privacySettings.limits.ownedItemsHelp':
+    'मेरी चीज़ें में ट्रैक की गई चीज़ें, बेची या हटाई गई चीज़ें भी।',
+  'privacySettings.limits.activeLoans': 'चालू लोन',
+  'privacySettings.limits.activeLoansHelp':
+    'लोन और EMI में चालू लोन (बंद और संग्रहित लोन नहीं गिने जाते)।',
+  'privacySettings.limits.cards': 'प्रबंधित क्रेडिट कार्ड',
+  'privacySettings.limits.cardsHelp': 'क्रेडिट कार्ड में वे कार्ड जो संग्रहित नहीं हैं।',
+  'privacySettings.limits.holdings': 'निवेश',
+  'privacySettings.limits.holdingsHelp': 'वे निवेश जो संग्रहित नहीं हैं।',
+  'privacySettings.limits.plannedItems': 'योजना वाली चीज़ें',
+  'privacySettings.limits.plannedItemsHelp': 'नक़दी प्रवाह पूर्वानुमान में खुली योजना वाली चीज़ें।',
+  'privacySettings.limits.policies': 'बीमा पॉलिसियाँ',
+  'privacySettings.limits.policiesHelp':
+    'आपकी रखी बीमा पॉलिसियाँ (खत्म हुई पॉलिसियाँ भी, जब तक आप उन्हें हटा न दें)।',
+  'privacySettings.limits.trackedProducts': 'प्राइस बुक प्रोडक्ट',
+  'privacySettings.limits.trackedProductsHelp':
+    'मेरी प्राइस बुक में आपके ट्रैक किए प्रोडक्ट, संग्रहित भी।',
+  'privacySettings.limits.pricePoints': 'प्राइस बुक क़ीमतें',
+  'privacySettings.limits.pricePointsHelp':
+    'मेरी प्राइस बुक की क़ीमतें, क़ीमत की जाँच और ईंधन भरवाना भी।',
+  'privacySettings.limits.shoppingLists': 'खुली ख़रीदारी सूचियाँ',
+  'privacySettings.limits.shoppingListsHelp':
+    'आपकी वे ख़रीदारी सूचियाँ जो खुली हैं या जिनकी ख़रीदारी चल रही है (पूरी और संग्रहित नहीं गिनी जातीं)।',
+  'privacySettings.limits.shoppingItems': 'एक ख़रीदारी सूची की चीज़ें',
+  'privacySettings.limits.shoppingItemsHelp': 'एक सूची में लेने की चीज़ें।',
+  'privacySettings.limits.automationRules': 'ऑटोमेशन नियम',
+  'privacySettings.limits.automationRulesHelp': 'आप जितने नियम रख सकते हैं, बंद नियमों समेत।',
+  'privacySettings.limits.automationApply': 'पुराने लेन-देन पर एक रन में लेन-देन',
+  'privacySettings.limits.automationApplyHelp':
+    'पुराने लेन-देन पर किसी नियम का एक रन अधिकतम इतने लेन-देन कवर कर सकता है; ज़्यादा के लिए तारीख़ें छोटी करें।',
+  'privacySettings.limits.quickAddTemplates': 'झटपट जोड़ें टेम्पलेट',
+  'privacySettings.limits.quickAddTemplatesHelp':
+    'जितने टेम्पलेट आप रख सकते हैं, पिन किए हों या नहीं।',
+  'privacySettings.limits.quickAddPins': 'झटपट जोड़ें पसंदीदा',
+  'privacySettings.limits.quickAddPinsHelp':
+    'जितने टेम्पलेट आप होम और जोड़ने वाले फ़ॉर्म पर पिन कर सकते हैं।',
+  'privacySettings.limits.taxSaverEntries': 'हर वित्त वर्ष में टैक्स सेवर एंट्री',
+  'privacySettings.limits.taxSaverEntriesHelp':
+    'टैक्स सेवर के एक वित्त वर्ष में रखी गई एंट्री; हटाई गई एंट्री नहीं गिनी जातीं।',
   'privacySettings.limits.supportRequests': 'सहायता अनुरोध',
   'privacySettings.limits.perDay': { one: 'रोज़ {count}', other: 'रोज़ {count}' },
   'privacySettings.limits.supportRequestsHelp':
@@ -297,6 +350,12 @@ const messages = {
     '“{name}” का मालिकाना हक़ उसके सबसे पुराने एडमिन या सदस्य को मिल जाएगा।',
   'privacySettings.deletion.code.group_deleted':
     '“{name}” में कोई और सदस्य नहीं है, इसलिए उसे मिटा दिया जाएगा।',
+  'privacySettings.limits.openClaims': 'खुले प्रतिपूर्ति दावे',
+  'privacySettings.limits.openClaimsHelp':
+    'मसौदा, जमा या स्वीकृत दावे। भुगतान हुए, बंद और रद्द दावे नहीं गिने जाते।',
+  'privacySettings.limits.claimPayers': 'प्रतिपूर्ति भुगतानकर्ता',
+  'privacySettings.limits.claimPayersHelp':
+    'आपके नियोक्ता या क्लाइंट जैसे भुगतानकर्ता लेबल, संग्रहीत भी।',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

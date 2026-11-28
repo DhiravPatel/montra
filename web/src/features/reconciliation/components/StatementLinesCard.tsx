@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/shared/components/states
 import { StatusBadge } from '@/shared/components/StatusBadge';
 import { TextLink } from '@/shared/components/TextLink';
 import { useToast } from '@/shared/components/toast/ToastContext';
+import { VirtualList } from '@/shared/components/VirtualList';
 import { importPath, transactionPath } from '@/shared/config/paths';
 import { LoadMoreButton } from '@/shared/finance/components/LoadMoreButton';
 import { TransactionAmount } from '@/shared/finance/components/TransactionAmount';
@@ -107,10 +108,14 @@ export function StatementLinesCard({ accountId, batchId }: StatementLinesCardPro
   } else {
     content = (
       <>
-        <ul className="divide-y divide-line">
-          {loaded.map((line) => (
+        <VirtualList
+          items={loaded}
+          getKey={(line) => line.import_row_id}
+          estimateSize={96}
+          spacing="sm"
+          aria-label={t('reconciliation.lines.title')}
+          renderItem={(line) => (
             <LineItem
-              key={line.import_row_id}
               line={line}
               showImport={batchId === ''}
               onMatch={
@@ -122,8 +127,8 @@ export function StatementLinesCard({ accountId, batchId }: StatementLinesCardPro
                   : null
               }
             />
-          ))}
-        </ul>
+          )}
+        />
         <LoadMoreButton
           hasMore={lines.hasNextPage}
           loading={lines.isFetchingNextPage}
@@ -217,10 +222,10 @@ function LineItem({
   );
   const title = line.description ?? t('reconciliation.candidates.noDescription');
   return (
-    <li className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-start">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
       <div className="min-w-0 flex-1 space-y-1">
         <p className="flex flex-wrap items-center gap-2">
-          <span className="break-words font-medium text-fg">{title}</span>
+          <span className="font-semibold break-words text-fg">{title}</span>
           {line.match_id ? (
             <StatusBadge tone="success" icon="link">
               {t('reconciliation.lines.matchedBadge')}
@@ -270,6 +275,6 @@ function LineItem({
           </Button>
         ) : null}
       </div>
-    </li>
+    </div>
   );
 }

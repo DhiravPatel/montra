@@ -327,6 +327,13 @@ class _ImportDetailScreenState extends ConsumerState<ImportDetailScreen> {
                   ),
                 ),
               ],
+              if (importReadPathText(l10n, b) case final String readPath?
+                  when b.status == ImportBatchDtoStatus.needsMapping ||
+                      b.status ==
+                          ImportBatchDtoStatus.previewReady) ...<Widget>[
+                const SizedBox(height: Insets.md),
+                Text(readPath, style: Theme.of(context).textTheme.bodySmall),
+              ],
               if (importMappingNotes(l10n, b) case final List<String> notes
                   when notes.isNotEmpty &&
                       (b.status == ImportBatchDtoStatus.needsMapping ||

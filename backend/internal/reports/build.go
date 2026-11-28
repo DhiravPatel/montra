@@ -49,7 +49,53 @@ var (
 		func(c *analytics.ConvertedTotals) apitypes.Money { return c.NetExpense }}
 	mFlow = flowMetric{"Net cash flow", func(t analytics.CashFlowTotals) apitypes.Money { return t.NetCashFlow },
 		func(c *analytics.ConvertedTotals) apitypes.Money { return c.NetCashFlow }}
+	// mUnexplained is Cash Drawer's unexplained cash: its own line, never
+	// part of spending, net cash flow or a category (not converted).
+	mUnexplained = flowMetric{"Unexplained cash", func(t analytics.CashFlowTotals) apitypes.Money {
+		if t.UnexplainedCash != nil {
+			return *t.UnexplainedCash
+		}
+		return apitypes.M(0, t.Currency)
+	}, nil}
 )
+
+// unexplainedNote explains the unexplained cash line of a report.
+const unexplainedNote = "Unexplained cash is cash found missing (positive) or extra (negative) when counting a cash account, with no explanation recorded. " +
+	"It is its own line: never part of spending, net cash flow or any category."
+
+// sUnexplained is the series column of unexplained cash.
+var sUnexplained = seriesMetric{"Unexplained cash", func(p analytics.SeriesPoint) apitypes.Money {
+	if p.UnexplainedCash != nil {
+		return *p.UnexplainedCash
+	}
+	return apitypes.M(0, p.Currency)
+}}
+
+// withUnexplained adds the unexplained cash line to a cash-flow or expense
+// view when the report has any (an income report never shows it).
+func withUnexplained(v flowView, r *analytics.CashFlowReport, reportType string) flowView {
+	if reportType == "income" {
+		return v
+	}
+	totals := false
+	for _, list := range [][]analytics.CashFlowTotals{r.Totals, r.Previous} {
+		for _, t := range list {
+			totals = totals || t.UnexplainedCash != nil
+		}
+	}
+	series := false
+	for _, p := range r.Series {
+		series = series || p.UnexplainedCash != nil
+	}
+	if totals {
+		v.metrics = append(append([]flowMetric{}, v.metrics...), mUnexplained)
+		v.notes = append(append([]string{}, v.notes...), unexplainedNote)
+	}
+	if series {
+		v.series = append(append([]seriesMetric{}, v.series...), sUnexplained)
+	}
+	return v
+}
 
 // seriesMetric is one series column.
 type seriesMetric struct {
@@ -88,8 +134,17 @@ func viewFor(reportType string) flowView {
 		notes: []string{"Transfers, adjustments, opening balances and settlements are excluded; refunds and reimbursements reduce spending.", currenciesNote}}
 }
 
+// viewNote says which reimbursement view the figures use (ADR-060), the
+// same as Dashboard and Analytics.
+func viewNote(view string) string {
+	if view == analytics.ViewGross {
+		return "Spending is gross: what employers paid back through reimbursement claims stays in it."
+	}
+	return "Spending is net of reimbursements: what employers paid back through reimbursement claims is taken out of it, on each expense's own date."
+}
+
 func cashFlowSections(r *analytics.CashFlowReport, reportType string) []render.Section {
-	v := viewFor(reportType)
+	v := withUnexplained(viewFor(reportType), r, reportType)
 	cols := []render.Column{{Title: "Currency", Kind: render.Text}}
 	for _, m := range v.metrics {
 		cols = append(cols, render.Column{Title: m.title, Kind: render.Money})
@@ -116,7 +171,7 @@ func cashFlowSections(r *analytics.CashFlowReport, reportType string) []render.S
 		}
 		return out
 	}
-	totals := render.Section{Title: "Totals", Columns: cols, Rows: rows(r.Totals), Notes: v.notes}
+	totals := render.Section{Title: "Totals", Columns: cols, Rows: rows(r.Totals), Notes: append(append([]string{}, v.notes...), viewNote(r.ReimbursementView))}
 	prev := render.Section{Title: "Previous period", Columns: cols, Rows: rows(r.Previous)}
 	if w := r.PreviousWindow; w.From != "" {
 		prev.Notes = []string{fmt.Sprintf("The %d days before the report period: %s to %s.", w.Days, w.From, w.To)}
@@ -126,6 +181,9 @@ func cashFlowSections(r *analytics.CashFlowReport, reportType string) []render.S
 		conv := render.Section{Title: "Converted to " + c.Currency, Columns: []render.Column{{Title: "Metric", Kind: render.Text},
 			{Title: "Amount", Kind: render.Money}, {Title: "Currency", Kind: render.Text}}, Notes: []string{c.RatePolicy}}
 		for _, m := range v.metrics {
+			if m.conv == nil {
+				continue
+			}
 			conv.Rows = append(conv.Rows, []string{m.title, m.conv(c).Amount, c.Currency})
 		}
 		for _, rt := range c.Rates {
@@ -161,6 +219,20 @@ func categorySection(r *analytics.CategoryReport) render.Section {
 		sec.Rows = append(sec.Rows, []string{c.Name, c.Currency, c.Amount.Amount, pct(c.ShareBP), fmt.Sprint(c.Count)})
 	}
 	return sec
+}
+
+// unexplainedSection lists a category report's unexplained cash per
+// currency as its own section, outside the categories (false when none).
+func unexplainedSection(r *analytics.CategoryReport) (render.Section, bool) {
+	if r.Kind == analytics.KindIncome || len(r.UnexplainedCash) == 0 {
+		return render.Section{}, false
+	}
+	sec := render.Section{Title: "Unexplained cash", Columns: []render.Column{{Title: "Currency", Kind: render.Text},
+		{Title: "Unexplained cash", Kind: render.Money}}, Notes: []string{unexplainedNote}}
+	for _, m := range r.UnexplainedCash {
+		sec.Rows = append(sec.Rows, []string{m.Currency, m.Amount})
+	}
+	return sec, true
 }
 
 func merchantSection(r *analytics.MerchantReport) render.Section {
@@ -304,6 +376,9 @@ func (s *Service) build(ctx context.Context, r *ReportDTO) (render.Document, int
 		}
 		if cr != nil {
 			doc.Sections = append(doc.Sections, categorySection(cr))
+			if sec, ok := unexplainedSection(cr); ok {
+				doc.Sections = append(doc.Sections, sec)
+			}
 		}
 		if r.ReportType == "monthly_summary" || r.ReportType == "yearly_summary" {
 			mr, err := a.Merchants(ctx, f, 20)
@@ -326,6 +401,9 @@ func (s *Service) build(ctx context.Context, r *ReportDTO) (render.Document, int
 		}
 		win = cr.Window
 		doc.Sections = append(doc.Sections, categorySection(cr))
+		if sec, ok := unexplainedSection(cr); ok {
+			doc.Sections = append(doc.Sections, sec)
+		}
 	case "merchant":
 		mr, err := a.Merchants(ctx, f, 100)
 		if err != nil {

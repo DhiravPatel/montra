@@ -74,7 +74,7 @@ const allocationFields: Readonly<Record<string, keyof AllocationValues>> = {
   member_user_id: 'memberUserId',
 };
 
-const sectionLegend = 'mb-4 text-lg font-semibold text-fg';
+const sectionLegend = 'mb-4 text-lg font-bold tracking-tight text-fg';
 
 interface BudgetFormProps {
   mode: 'create' | 'edit';

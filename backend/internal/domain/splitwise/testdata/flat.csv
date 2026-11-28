@@ -1,0 +1,12 @@
+﻿Date,Description,Category,Cost,Currency,Asha Rao,Bilal Khan,Chen Wei
+
+2026-01-03,"Groceries, week 1",Groceries,"1,200.00",INR,800.00,-400.00,-400.00
+2026-01-05,Dinner,Dining out,900.00,INR,-300.00,600.00,-300.00
+2026-01-06,Taxi,Taxi,300.00,INR,-0.00,150.00,-150.00
+2026-01-08,Shared rent (two payers),Rent,30000.00,INR,5000.00,5000.00,-10000.00
+2026-01-09,Asha paid Bilal,Payment,250.00,INR,250.00,-250.00,0.00
+2026-01-10,Nothing owed,General,100.00,INR,0.00,0.00,0.00
+2026-01-12,Museum,Entertainment,30.00,USD,20.00,-10.00,-10.00
+
+2026-01-31,Total balance, , ,INR,5750.00,5100.00,-10850.00
+2026-01-31,Total balance, , ,USD,20.00,-10.00,-10.00

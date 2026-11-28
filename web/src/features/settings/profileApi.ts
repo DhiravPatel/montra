@@ -48,7 +48,8 @@ export function useSavePreferences() {
 export function useAvatarPreview(fileId: string | undefined) {
   return useQuery({
     queryKey: ['me', 'avatar', fileId ?? ''] as const,
-    queryFn: ({ signal }) => loadFilePreview(fileId ?? '', signal),
+    // Avatars are shown small: the 256 px thumb variant (the original while it is not rendered yet).
+    queryFn: ({ signal }) => loadFilePreview(fileId ?? '', signal, 'thumb'),
     enabled: Boolean(fileId),
     staleTime: Number.POSITIVE_INFINITY,
     refetchOnWindowFocus: false,

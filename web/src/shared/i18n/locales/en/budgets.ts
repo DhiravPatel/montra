@@ -13,6 +13,8 @@ const messages = {
   'budgets.showArchived': 'Show archived',
   'budgets.empty.title': 'No budgets yet',
   'budgets.empty.archivedTitle': 'No budgets to show',
+  'budgets.empty.nearLimitTitle': 'No budget is over or close to its limit',
+  'budgets.filter.nearLimit': 'active budgets that used 80 % or more of this period’s limit',
   'budgets.empty.body':
     'Create a budget for a period, like a month of groceries, to see what is left as you go.',
   'budgets.create.action': 'Create budget',
@@ -167,6 +169,8 @@ const messages = {
   'budgets.alerts.threshold': '{name} reached {percent} of its limit',
   'budgets.alerts.forecast': '{name} may go over its limit before the period ends (an estimate)',
   'budgets.alerts.unusual': '{name} has unusual spending this period',
+  'budgets.alerts.giftSeason': 'Gift season “{name}” at {percent} of its budget ({currency})',
+  'budgets.alerts.giftSeasonAnyCurrency': 'Gift season “{name}” at {percent} of its budget',
   'budgets.alerts.raised': 'Raised {when}',
   'budgets.alerts.snoozedLabel': 'Snoozed until {when}',
   'budgets.alerts.snooze': 'Snooze',

@@ -92,7 +92,7 @@ function LinkedTransaction({ id }: { id: string }) {
   const data = transaction.data;
   return (
     <div className="flex items-start gap-3">
-      <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+      <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
         <Icon name="link" className="size-4" />
       </span>
       <div className="min-w-0 flex-1 space-y-1">

@@ -4,6 +4,20 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    // Firebase Cloud Messaging (mobile push, MOB-005): generates the Firebase
+    // resources from google-services.json.
+    id("com.google.gms.google-services")
+}
+
+// Push without the owner's credentials: google-services.json is git-ignored
+// (it is the owner's; see google-services.json.README.md). When it is absent,
+// the committed placeholder (project "montra-placeholder") is copied in so
+// the build succeeds; the app recognises the placeholder project at runtime
+// and does not initialise push.
+val googleServicesFile = file("google-services.json")
+if (!googleServicesFile.exists()) {
+    file("google-services.placeholder.json").copyTo(googleServicesFile, overwrite = true)
+    logger.lifecycle("montra: using the placeholder google-services.json (push disabled in this build)")
 }
 
 // Release signing is owner-controlled (see README "Release signing"). When

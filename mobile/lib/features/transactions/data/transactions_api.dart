@@ -193,6 +193,83 @@ class TransactionsApi {
     decode: (Map<String, Object?> json) => decodeEnvelopeTransferDto(json).data,
   );
 
+  /// One page of `GET /transactions/transfer-suggestions`: expense and
+  /// income pairs on two of the user's accounts that look like one
+  /// transfer, best first (each transaction in at most one pair).
+  Future<CursorPage<TransferPairSuggestion>> transferSuggestions({
+    String? accountId,
+    String? cursor,
+    int limit = suggestionsPageSize,
+  }) => _client.send(
+    ApiEndpoints.transferSuggestions,
+    query: <String, Object?>{
+      'account_id': accountId,
+      'cursor': cursor,
+      'limit': limit,
+    },
+    decode: (Map<String, Object?> json) {
+      final EnvelopeListTransferPairSuggestion envelope =
+          decodeEnvelopeListTransferPairSuggestion(json);
+      return CursorPage<TransferPairSuggestion>(
+        envelope.data,
+        envelope.meta.nextCursor,
+      );
+    },
+  );
+
+  /// Page size of [transferSuggestions].
+  static const int suggestionsPageSize = 20;
+
+  /// `GET /transactions/{id}/transfer-counterparts` — the pairs [id] could
+  /// form a transfer with (picked by hand), best first. An ineligible
+  /// transaction answers `transfer_pair_ineligible` with the reason.
+  Future<List<TransferPairSuggestion>> transferCounterparts(String id) =>
+      _client.send(
+        ApiEndpoints.transferCounterparts,
+        pathParameters: <String, String>{'id': id},
+        decode: (Map<String, Object?> json) =>
+            decodeEnvelopeListTransferPairSuggestion(json).data,
+      );
+
+  /// `POST /transactions/transfers/convert` — idempotent; re-links an
+  /// expense and an income into one transfer (bookkeeping only: no money
+  /// moves, balances stay as they are). Both versions are checked.
+  Future<TransferConversionDto> convertToTransfer(
+    ConvertTransferInput input, {
+    required String key,
+  }) => _client.send(
+    ApiEndpoints.convertToTransfer,
+    body: input.toJson(),
+    headers: <String, String>{Idempotency.header: key},
+    decode: (Map<String, Object?> json) =>
+        decodeEnvelopeTransferConversionDto(json).data,
+  );
+
+  /// `POST /transactions/transfers/{id}/undo-conversion` — the expense and
+  /// the income come back exactly as they were (idempotent).
+  Future<TransferConversionDto> undoConversion(String transferId) =>
+      _client.send(
+        ApiEndpoints.undoTransferConversion,
+        pathParameters: <String, String>{'id': transferId},
+        decode: (Map<String, Object?> json) =>
+            decodeEnvelopeTransferConversionDto(json).data,
+      );
+
+  /// `POST /transactions/transfer-suggestions/dismissals` — the pair is
+  /// not suggested again (durable, idempotent).
+  Future<TransferPairDismissalDto> dismissTransferPair({
+    required String fromTransactionId,
+    required String toTransactionId,
+  }) => _client.send(
+    ApiEndpoints.dismissTransferSuggestion,
+    body: DismissTransferPairInput(
+      fromTransactionId: fromTransactionId,
+      toTransactionId: toTransactionId,
+    ).toJson(),
+    decode: (Map<String, Object?> json) =>
+        decodeEnvelopeTransferPairDismissalDto(json).data,
+  );
+
   static TransactionDto _decodeTransaction(Map<String, Object?> json) =>
       decodeEnvelopeTransactionDto(json).data;
 

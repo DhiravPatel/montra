@@ -21,7 +21,8 @@ import (
 // recurring and renewals due soon), renewals (next 30 days), recurring,
 // goals and group_balances read GET /dashboard/planning.
 var widgetRegistry = []string{"balances", "cash_flow", "alerts", "budgets", "upcoming", "renewals", "income_vs_expense", "cash_flow_trend",
-	"category_breakdown", "top_merchants", "recurring", "goals", "group_balances", "recent_transactions", "data_coverage"}
+	"category_breakdown", "top_merchants", "recurring", "goals", "group_balances", "recent_transactions", "data_coverage", "think_twice",
+	"cash_drawer", "lend_borrow", "gift_events", "ownership", "kitty", "claims", "loans", "net_worth", "cards", "tax_saver", "insurance"}
 
 // RegisterWidget adds a widget key (called by feature modules at startup).
 func RegisterWidget(key string) {
@@ -33,6 +34,10 @@ func RegisterWidget(key string) {
 	widgetRegistry = append(widgetRegistry, key)
 }
 
+// WidgetKeys returns the registered widget keys in default order (the
+// built-in ones and those feature wiring registered).
+func WidgetKeys() []string { return append([]string(nil), widgetRegistry...) }
+
 // DashboardSummary is the computed dashboard (never a stored source of truth).
 type DashboardSummary struct {
 	Window           Window                   `json:"window"`
@@ -41,6 +46,7 @@ type DashboardSummary struct {
 	PreviousCashFlow []CashFlowTotals         `json:"previous_cash_flow"`
 	Trend            []SeriesPoint            `json:"trend" doc:"Zero-filled buckets for each currency with activity"`
 	TrendBy          string                   `json:"trend_granularity" enum:"day,week,month,year" doc:"Bucket size of trend (weeks start on your week_start preference)"`
+	TrendSource      string                   `json:"trend_source" enum:"live,rollup" doc:"Where trend was computed: live from your transactions, or from the daily rollups (windows over 62 days whose rollups are current; identical figures)"`
 	TopCategories    []CategorySlice          `json:"top_categories" doc:"Largest net spending first, up to 8 per currency"`
 	TopMerchants     []MerchantSlice          `json:"top_merchants" doc:"Largest net spending first, up to 5 per currency"`
 	Recent           []finance.TransactionDTO `json:"recent_transactions"`
@@ -48,6 +54,8 @@ type DashboardSummary struct {
 	GeneratedAt      time.Time                `json:"generated_at"`
 	Notes            []string                 `json:"notes" doc:"How figures are calculated (English; localize by note_codes)"`
 	NoteCodes        []string                 `json:"note_codes" enum:"excludes_transfers_adjustments,refunds_reduce_spending,currencies_separate,balances_tracked_not_verified" doc:"Stable codes for notes, same order"`
+	// ReimbursementView is the view of spending the figures use (ADR-060).
+	ReimbursementView string `json:"reimbursement_view" required:"false" enum:"net,gross" doc:"net: what employers paid back through reimbursement claims is out of spending (cash_flow[].claims_reimbursed); gross: it stays in"`
 }
 
 var dashboardNotes = []string{
@@ -73,13 +81,14 @@ func (s *Service) Summary(ctx context.Context, f Filter, fin *finance.Service) (
 			return err
 		}
 		out.Window = sc.window
+		out.ReimbursementView = sc.view()
 		if out.Balances, err = s.balances(ctx, tx, uid, true); err != nil {
 			return err
 		}
 		if out.CashFlow, err = s.cashFlow(ctx, tx, sc); err != nil {
 			return err
 		}
-		if out.Trend, err = s.series(ctx, tx, sc, ""); err != nil {
+		if out.Trend, out.TrendSource, err = s.series(ctx, tx, sc, ""); err != nil {
 			return err
 		}
 		out.TrendBy = seriesGranularity(sc, "")
@@ -107,7 +116,9 @@ func (s *Service) Summary(ctx context.Context, f Filter, fin *finance.Service) (
 	if err != nil {
 		return nil, database.MapError(err)
 	}
-	recent, _, err := fin.ListTransactions(ctx, finance.ListFilter{Limit: 8})
+	// Recent activity follows the overview: accounts excluded from it stay
+	// out of the dashboard entirely (their own views still list them).
+	recent, _, err := fin.ListTransactions(ctx, finance.ListFilter{Limit: 8, OverviewOnly: true})
 	if err != nil {
 		return nil, err
 	}
@@ -117,7 +128,7 @@ func (s *Service) Summary(ctx context.Context, f Filter, fin *finance.Service) (
 
 // WidgetDTO is one dashboard widget's layout.
 type WidgetDTO struct {
-	Key      string          `json:"key" enum:"balances,cash_flow,alerts,budgets,upcoming,renewals,income_vs_expense,cash_flow_trend,category_breakdown,top_merchants,recurring,goals,group_balances,recent_transactions,data_coverage" doc:"New widgets may be added; clients skip keys they do not know"`
+	Key      string          `json:"key" enum:"balances,cash_flow,alerts,budgets,upcoming,renewals,income_vs_expense,cash_flow_trend,category_breakdown,top_merchants,recurring,goals,group_balances,recent_transactions,data_coverage,think_twice,cash_drawer,lend_borrow,gift_events,ownership,kitty,claims,loans,net_worth,cards,tax_saver,insurance,safe_to_spend,health_check,weekly_review" doc:"New widgets may be added; clients skip keys they do not know"`
 	Position int16           `json:"position"`
 	Visible  bool            `json:"visible"`
 	Settings json.RawMessage `json:"settings" doc:"Widget-specific settings (e.g. default range)"`

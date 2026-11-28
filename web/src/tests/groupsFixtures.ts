@@ -209,6 +209,7 @@ function memberBalance(overrides: Partial<GroupMemberBalance> = {}): GroupMember
     net: money('0.00'),
     pending_out: money('0.00'),
     pending_in: money('0.00'),
+    kitty_moved: money('0.00'),
     ...overrides,
   };
 }

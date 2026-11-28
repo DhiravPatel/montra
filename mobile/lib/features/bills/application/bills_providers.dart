@@ -13,6 +13,16 @@ final FutureProviderFamily<List<BillDto>, String> billsProvider = FutureProvider
       return ref.read(billsApiProvider).list(status: status);
     });
 
+/// Active bills due within the given number of days or overdue (a link's
+/// `due_within_days`, e.g. from the Weekly Review).
+final FutureProviderFamily<List<BillDto>, int> billsDueWithinProvider =
+    FutureProvider.autoDispose.family<List<BillDto>, int>((Ref ref, int days) {
+      ref.watch(financeRevisionProvider);
+      return ref
+          .read(billsApiProvider)
+          .list(status: 'active', dueWithinDays: days);
+    });
+
 /// One bill with its payment history.
 final FutureProviderFamily<BillDetail, String> billProvider = FutureProvider
     .autoDispose

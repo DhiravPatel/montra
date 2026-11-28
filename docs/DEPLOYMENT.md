@@ -292,7 +292,12 @@ Ground rules:
   live in the owner's password manager and keychain, never in the
   repository, CI secrets or a shared drive. `.gitignore` excludes `*.jks`,
   `*.keystore`, `*.p12`, `*.key`, `key.properties`, `google-services.json`
-  and `GoogleService-Info.plist`.
+  and `GoogleService-Info.plist`. The repository tracks only labelled
+  **placeholders** of the two Firebase files
+  (`mobile/android/app/google-services.placeholder.json`,
+  `mobile/ios/Runner/GoogleService-Info.placeholder.plist`, project
+  `montra-placeholder`), so builds and CI work without the owner's
+  credentials and the app knows push is not set up (§5.2).
 - **No production credentials in the app or the repository.** The app
   receives only public build-time settings (`--dart-define`). It never
   holds API keys, database URLs or provider secrets (spec §1.4).
@@ -325,10 +330,9 @@ Ground rules:
    SHA-256 fingerprint of the Play **app signing** key, and
    `/.well-known/apple-app-site-association` with the Team ID and bundle
    ID (mobile/README.md, "Deep links").
-6. Native push is not in this build (no Firebase SDK; mobile/README.md,
-   "Limitations and owner actions"). Adding it later needs the owner's
-   Firebase project, `google-services.json` and `GoogleService-Info.plist`
-   (git-ignored), and an APNs key uploaded to Firebase.
+6. Native push (MOB-005) is built and tested against a local FCM
+   stand-in, but sends nothing until the owner's Firebase project is
+   connected: §5.2.
 
 **Android, every release:**
 
@@ -394,6 +398,56 @@ Ground rules:
   older app versions keep working.
 - Record the version, build numbers, date and smoke-test result in
   `docs/IMPLEMENTATION_STATUS.md`.
+
+### 5.2 Mobile push (Firebase Cloud Messaging) — owner steps
+
+The app (`mobile/lib/core/push`) and the worker
+(`backend/internal/notifications/fcm.go`) are wired end to end: a phone
+registers its FCM token for its session (`POST /me/push-endpoints`, kind
+`fcm`), `notifications.deliver` posts to FCM HTTP v1 with identifiers only
+(`notification_id`, `deep_link`, `category`), a per-category collapse key
+and the app's Android channel (`montra_default`), quiet hours hold push
+like email, and an `UNREGISTERED` token disables the endpoint and tells
+the person in the app. Without the files below every build is honest:
+Settings → Notifications says "Phone notifications are not set up" and the
+permission prompt never appears.
+
+1. **Firebase project** (owner's Google account; Blaze is not needed for
+   FCM). Add an Android app with package `app.montra.mobile` (enter the
+   SHA-256 of the Play app-signing key and of the upload key) and an iOS
+   app with bundle id `app.montra.mobile`.
+2. **Backend credentials.** Project settings → Service accounts →
+   *Generate new private key*. Mount the JSON as a secret file on the API
+   and worker hosts and set `FCM_PROJECT_ID=<project id>` and
+   `FCM_CREDENTIALS_FILE=/run/secrets/fcm.json`. The worker loads it at
+   start-up and refuses a malformed key; `GET /notifications/push-config`
+   then reports `fcm.available: true`. Rotate the key through the same
+   page (§7).
+3. **Android.** Download `google-services.json` into `mobile/android/app/`
+   (it is git-ignored: `git check-ignore -v` must list it). Gradle uses it
+   instead of the placeholder. Build with
+   `--dart-define=PUSH_ENABLED=true` (plus the usual `API_BASE_URL` and
+   `-Pmontra.linkHost`); without the define push stays off even with the
+   real file.
+4. **iOS.** Apple Developer → Keys → an **APNs authentication key** (.p8);
+   upload it with its Key ID and Team ID in Firebase (Project settings →
+   Cloud Messaging → Apple app configuration). Download
+   `GoogleService-Info.plist` into `mobile/ios/Runner/` (git-ignored) and
+   add it to the Runner target in Xcode; add the **Push Notifications**
+   and **Background Modes → Remote notifications** capabilities
+   (`Info.plist` already lists `remote-notification`;
+   `Runner.entitlements` already carries `aps-environment` next to the
+   Associated Domains entry, which is unaffected). Set
+   `platform :ios, '15.0'` in the Podfile (Firebase 12). Build with
+   `--dart-define=PUSH_ENABLED=true`.
+5. **Verify.** Sign in on a device, Settings → Notifications → *Turn on
+   push*, accept the system prompt; `GET /me/push-endpoints` lists the
+   phone; trigger a notification (for example a bill reminder) and check
+   `notification_deliveries.status = 'sent'` for channel `push` and
+   `montra_provider_calls_total{provider="fcm"}`. The "fcm" circuit breaker
+   (docs/OPERATIONS.md) opens on 5xx/429 from FCM.
+6. **Store declarations.** Push notifications are optional and off by
+   default; payloads carry no amounts, merchants or names (docs/PRIVACY.md).
 
 ## 6. Release checklist
 

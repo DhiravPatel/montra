@@ -13,8 +13,11 @@ import 'package:montra_mobile/features/receipts/presentation/receipts_screen.dar
 List<RouteBase> receiptRoutes() => <RouteBase>[
   GoRoute(
     path: AppRoutes.receipts,
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        routePage(state, const ReceiptsScreen()),
+    // `?status=needs_review`: the Weekly Review's "receipts to review" task.
+    pageBuilder: (BuildContext context, GoRouterState state) => routePage(
+      state,
+      ReceiptsScreen(status: state.uri.queryParameters['status'] ?? ''),
+    ),
   ),
   GoRoute(
     path: AppRoutes.newReceipt,

@@ -35,34 +35,41 @@ export function ProviderItem({ provider, onConnect }: ProviderItemProps) {
 
   return (
     <li className="flex flex-col gap-3 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0 space-y-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-base font-semibold text-fg">{provider.name}</h3>
-          <StatusBadge tone={look.tone} icon={look.icon}>
-            {t(look.label)}
-          </StatusBadge>
-        </div>
-        <p className="text-sm text-fg-muted">
-          {[t(providerKindLabel[provider.kind]), countries.join(', ')].filter(Boolean).join(' · ')}
-        </p>
-        {capabilities.length > 0 ? (
+      <div className="flex min-w-0 gap-3">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
+          <Icon name="link" />
+        </span>
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-base font-semibold text-fg">{provider.name}</h3>
+            <StatusBadge tone={look.tone} icon={look.icon}>
+              {t(look.label)}
+            </StatusBadge>
+          </div>
           <p className="text-sm text-fg-muted">
-            {t('integrations.provider.reads', { data: capabilities.join(', ') })}
+            {[t(providerKindLabel[provider.kind]), countries.join(', ')]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
-        ) : null}
-        {provider.status === 'available' ? null : (
-          <p className="text-sm text-fg">
-            {provider.status === 'not_configured'
-              ? t('integrations.provider.notConfiguredHelp')
-              : t('integrations.provider.unavailableHelp')}
-            {provider.status_reason ? (
-              <>
-                {' '}
-                <span lang={lang === 'en' ? undefined : 'en'}>{provider.status_reason}</span>
-              </>
-            ) : null}
-          </p>
-        )}
+          {capabilities.length > 0 ? (
+            <p className="text-sm text-fg-muted">
+              {t('integrations.provider.reads', { data: capabilities.join(', ') })}
+            </p>
+          ) : null}
+          {provider.status === 'available' ? null : (
+            <p className="text-sm text-fg">
+              {provider.status === 'not_configured'
+                ? t('integrations.provider.notConfiguredHelp')
+                : t('integrations.provider.unavailableHelp')}
+              {provider.status_reason ? (
+                <>
+                  {' '}
+                  <span lang={lang === 'en' ? undefined : 'en'}>{provider.status_reason}</span>
+                </>
+              ) : null}
+            </p>
+          )}
+        </div>
       </div>
       {provider.status === 'available' ? (
         <Button

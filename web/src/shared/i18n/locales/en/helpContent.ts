@@ -136,7 +136,7 @@ const messages = {
   'helpContent.imports.failed.4':
     'Currency doesn’t match: choose the account in the statement’s currency, or create one.',
   'helpContent.imports.failed.5':
-    'PDF statements: PDFs can’t be read today. Download CSV, XLSX, OFX or QFX instead.',
+    'PDF statements: text-based PDFs from net banking are read as they are, without AI. Scanned or password-protected PDFs can’t be read; download CSV, XLSX, OFX or QFX instead.',
   'helpContent.imports.rows.title': 'If some rows fail',
   'helpContent.imports.rows.1':
     'Each refused row names the value to fix, such as a date or amount that can’t be read. Correct it in the row and confirm again. If the import finished with errors, retry the failed rows once you’ve fixed them.',

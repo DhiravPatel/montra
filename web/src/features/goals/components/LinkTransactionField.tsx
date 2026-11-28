@@ -72,7 +72,7 @@ export function LinkTransactionField({ kind, linked, onLinkedChange }: LinkTrans
       </h3>
       <p className="text-sm text-fg-muted">{t('goals.contribute.linkHelp')}</p>
       {linked ? (
-        <div className="flex flex-wrap items-start gap-3 rounded-md border border-line p-3 text-sm">
+        <div className="flex flex-wrap items-start gap-3 rounded-lg bg-surface-muted p-4 text-sm">
           <Icon name="link" className="mt-0.5 size-4 text-fg-muted" />
           <div className="min-w-0 flex-1">
             <p className="font-medium text-fg">{transactionTitle(linked, t)}</p>

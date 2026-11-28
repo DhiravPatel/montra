@@ -24,7 +24,7 @@ export function TextArea({
 }: TextAreaProps) {
   const { inputId, helpId, errorId, describedBy } = useFieldIds(id, Boolean(help), Boolean(error));
   return (
-    <div className={cx('space-y-1.5', className)}>
+    <div className={cx('max-w-full space-y-1.5', className)}>
       <FieldLabel htmlFor={inputId} optional={optional}>
         {label}
       </FieldLabel>
@@ -36,7 +36,8 @@ export function TextArea({
         aria-describedby={describedBy}
         aria-required={optional ? undefined : true}
         className={cx(
-          'block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-base text-fg',
+          'block w-full rounded-md border border-line-strong bg-surface px-3.5 py-2.5 text-base text-fg',
+          'transition-[border-color,box-shadow] duration-150 hover:border-fg-muted motion-reduce:transition-none',
           'placeholder:text-fg-muted aria-[invalid=true]:border-danger disabled:cursor-not-allowed disabled:opacity-60',
         )}
         {...props}

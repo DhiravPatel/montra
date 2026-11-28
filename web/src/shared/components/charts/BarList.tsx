@@ -29,16 +29,18 @@ export function BarList({ rows }: { rows: readonly BarRow[] }) {
         <li key={row.key}>
           <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
             <span className="min-w-0 text-fg">{row.label}</span>
-            <span className="shrink-0 font-medium tabular-nums text-fg">{row.valueText}</span>
+            <span className="min-w-0 text-end font-semibold tabular-nums [overflow-wrap:anywhere] text-fg">
+              {row.valueText}
+            </span>
           </div>
           <div aria-hidden="true" className="space-y-1">
             <div
-              className={cx('h-3 rounded-e', row.barClass)}
+              className={cx('h-3 rounded-full', row.barClass)}
               style={{ width: barPercent(row.value, max) }}
             />
             {row.comparison ? (
               <div
-                className={cx('h-1.5 rounded-e', row.comparison.barClass)}
+                className={cx('h-1.5 rounded-full', row.comparison.barClass)}
                 style={{ width: barPercent(row.comparison.value, max) }}
               />
             ) : null}

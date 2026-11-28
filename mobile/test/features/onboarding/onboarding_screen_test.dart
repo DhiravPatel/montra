@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:montra_mobile/core/analytics/product_analytics.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/settings/app_preferences.dart';
 import 'package:montra_mobile/features/dashboard/data/dashboard_api.dart';
@@ -113,10 +114,14 @@ void main() {
     goalsApiProvider.overrideWithValue(goals),
   ];
 
-  Future<GoRouter> pump(WidgetTester tester, {Locale? locale}) async {
+  Future<GoRouter> pump(
+    WidgetTester tester, {
+    Locale? locale,
+    List<Override> extra = const <Override>[],
+  }) async {
     final ({Widget app, GoRouter router}) r = routedApp(
       '/onboarding',
-      overrides: overrides(),
+      overrides: <Override>[...overrides(), ...extra],
       locale: locale ?? const Locale('en'),
     );
     await tester.pumpWidget(r.app);
@@ -238,6 +243,71 @@ void main() {
     ]);
     expect(recorded.last.$2, <String>['goals', 'accounts']);
     expect(locationOf(router), '/home');
+  });
+
+  testWidgets('the privacy step offers anonymous usage counts, off by '
+      'default and saved only when changed; each page outcome is counted', (
+    WidgetTester tester,
+  ) async {
+    final ProductAnalytics analytics = ProductAnalytics(
+      send: (AnalyticsBatchInput b) async {},
+      clientVersion: '1.0.0+1',
+    )..setEnabled(true);
+    await pump(
+      tester,
+      extra: <Override>[productAnalyticsProvider.overrideWithValue(analytics)],
+    );
+    await tapContinue(tester);
+    final Finder share = find.widgetWithText(
+      SwitchListTile,
+      'Share anonymous usage counts',
+    );
+    expect(tester.widget<SwitchListTile>(share).value, isFalse);
+    expect(
+      find.textContaining('Optional and off unless you turn it on.'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('You can turn it off at any time in Privacy.'),
+      findsOneWidget,
+    );
+    await tester.ensureVisible(share);
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(share).value, isTrue);
+    await tapContinue(tester);
+    expect(patches.single.toJson(), <String, Object?>{
+      'analytics_opt_in': true,
+    });
+    expect(find.text('Currency and time zone'), findsOneWidget);
+
+    // Region skipped, then the rest skipped at once.
+    await tapText(tester, 'Skip this step');
+    await tapText(tester, 'Skip setup');
+    expect(
+      <(AnalyticsEventInputStep?, AnalyticsEventInputOutcome?)>[
+        for (final AnalyticsEventInput e in analytics.pending)
+          (e.step, e.outcome),
+      ],
+      <(AnalyticsEventInputStep?, AnalyticsEventInputOutcome?)>[
+        (AnalyticsEventInputStep.welcome, AnalyticsEventInputOutcome.completed),
+        (AnalyticsEventInputStep.privacy, AnalyticsEventInputOutcome.completed),
+        (AnalyticsEventInputStep.region, AnalyticsEventInputOutcome.skipped),
+        (AnalyticsEventInputStep.income, AnalyticsEventInputOutcome.skipped),
+        (AnalyticsEventInputStep.goals, AnalyticsEventInputOutcome.skipped),
+        (AnalyticsEventInputStep.accounts, AnalyticsEventInputOutcome.skipped),
+        (
+          AnalyticsEventInputStep.categories,
+          AnalyticsEventInputOutcome.skipped,
+        ),
+        (
+          AnalyticsEventInputStep.notifications,
+          AnalyticsEventInputOutcome.skipped,
+        ),
+      ],
+    );
+    // Drops the queue (and its pending send) before the test ends.
+    analytics.setEnabled(false);
   });
 
   testWidgets('the region step saves the first day of the week and of the '

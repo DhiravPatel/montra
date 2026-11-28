@@ -417,6 +417,7 @@ DashboardSummary summary({
             'income': moneyJson('85000.00'),
             'gross_expense': moneyJson('1260.75'),
             'refunds': moneyJson('250.75'),
+            'claims_reimbursed': moneyJson('0.00'),
             'net_expense': moneyJson('1010.00'),
             'net_cash_flow': moneyJson('83990.00'),
             'savings_rate_bp': 9881,
@@ -428,6 +429,7 @@ DashboardSummary summary({
               'income': moneyJson('0.00', currency: 'USD'),
               'gross_expense': moneyJson('40.00', currency: 'USD'),
               'refunds': moneyJson('0.00', currency: 'USD'),
+              'claims_reimbursed': moneyJson('0.00', currency: 'USD'),
               'net_expense': moneyJson('40.00', currency: 'USD'),
               'net_cash_flow': moneyJson('-40.00', currency: 'USD'),
               'transaction_count': 1,
@@ -512,6 +514,7 @@ DashboardSummary summary({
     ],
     'note_codes': <String>['excludes_transfers_adjustments'],
     'trend_granularity': 'day',
+    'trend_source': 'live',
   });
 }
 

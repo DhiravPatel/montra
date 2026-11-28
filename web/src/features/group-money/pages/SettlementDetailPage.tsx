@@ -12,7 +12,7 @@ import { MoneyText } from '@/shared/components/MoneyText';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { TextLink } from '@/shared/components/TextLink';
 import { useToast } from '@/shared/components/toast/ToastContext';
-import { groupBalancesPath, settlementPath, transactionPath } from '@/shared/config/paths';
+import { groupBalancesPath, iouPath, settlementPath, transactionPath } from '@/shared/config/paths';
 import { formatDateTime, formatLocalDate, parseTimestamp } from '@/shared/formatting/dates';
 import { useFormatMoney } from '@/shared/formatting/useFormatMoney';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
@@ -23,7 +23,7 @@ import { groupMoneyApi, useSettlement } from '../api';
 import { AccountActionDialog } from '../components/AccountActionDialog';
 import { GroupMoneyPage } from '../components/GroupMoneyPage';
 import { SettlementDialog } from '../components/SettlementDialog';
-import { CountedBadge, SettlementStatusBadge } from '../components/StatusBadges';
+import { CountedBadge, ImportedBadge, SettlementStatusBadge } from '../components/StatusBadges';
 import { TextPromptDialog } from '../components/TextPromptDialog';
 import { groupMoneyErrorMessage, isStateConflict } from '../errors';
 import { groupMoneyKeys, refreshAfterGroupWrite, reloadGroupAfterConflict } from '../keys';
@@ -110,10 +110,10 @@ function SideLine({
   children: ReactNode;
 }) {
   return (
-    <li className="flex items-start gap-3">
+    <li className="flex items-start gap-3 rounded-lg bg-surface-muted p-4">
       <Icon name={icon} className={cx('mt-0.5 size-5 shrink-0', tone)} />
       <div className="min-w-0">
-        <p className="font-medium text-fg">{who}</p>
+        <p className="font-semibold text-fg">{who}</p>
         <p className="text-sm text-fg-muted">{children}</p>
       </div>
     </li>
@@ -168,16 +168,19 @@ function SettlementDetail({
   // A payment to someone who left (or was removed) is confirmed by an admin on their behalf.
   const payeeFormer = !people.isActiveMember(settlement.payee_user_id);
   const confirmForFormer = !isPayee && admin && payeeFormer;
+  // A balance moved to Lend & Borrow changes only there (the API refuses changes here).
+  const converted = settlement.converted_to_iou;
+  const editable = !readOnly && !converted;
 
   const can = {
-    markPaid: !readOnly && isPayer && status === 'proposed',
+    markPaid: editable && isPayer && status === 'proposed',
     confirm:
-      !readOnly &&
+      editable &&
       (isPayee || confirmForFormer) &&
       (status === 'proposed' || status === 'user_reported_paid' || status === 'disputed'),
-    dispute: !readOnly && party && (status === 'user_reported_paid' || status === 'confirmed'),
-    void: !readOnly && !voided && (party || admin || people.isMe(settlement.proposed_by)),
-    correct: !readOnly && !voided && (party || admin),
+    dispute: editable && party && (status === 'user_reported_paid' || status === 'confirmed'),
+    void: editable && !voided && (party || admin || people.isMe(settlement.proposed_by)),
+    correct: editable && !voided && (party || admin),
     record:
       !settlement.my_transaction_id &&
       ((isPayer &&
@@ -329,6 +332,16 @@ function SettlementDetail({
         </Alert>
       ) : null}
       <Alert tone="info">{t('groupMoney.settlement.noMoney')}</Alert>
+      {converted ? (
+        <Alert tone="info" title={t('groupMoney.settlement.convertedTitle')}>
+          <p>{t('groupMoney.settlement.convertedBody')}</p>
+          {settlement.iou_id ? (
+            <TextLink to={iouPath(settlement.iou_id)}>
+              {t('groupMoney.settlement.convertedOpen')}
+            </TextLink>
+          ) : null}
+        </Alert>
+      ) : null}
       {voided ? (
         <Alert tone="neutral" title={t('groupMoney.settlement.voidedTitle')}>
           {settlement.void_reason
@@ -340,20 +353,24 @@ function SettlementDetail({
       <Card title={t('groupMoney.settlement.summary')}>
         <div className="space-y-5">
           <div className="space-y-2">
-            <p className="text-lg font-semibold text-fg">
+            <p className="text-sm font-medium text-fg-muted">
               {settlementTitle(settlement, people, t)}
             </p>
-            <MoneyText money={settlement.amount} className="block text-2xl font-semibold" />
-            <div className="flex flex-wrap gap-2">
+            <MoneyText
+              money={settlement.amount}
+              className="block text-3xl font-extrabold tracking-tight text-fg sm:text-4xl"
+            />
+            <div className="flex flex-wrap gap-2 pt-1">
               <SettlementStatusBadge status={status} />
               <CountedBadge counted={settlement.counted} />
+              <ImportedBadge mark={settlement.import} />
             </div>
           </div>
           <section aria-label={t('groupMoney.settlement.sides')}>
-            <h3 className="mb-3 text-base font-semibold text-fg">
+            <h3 className="mb-3 text-xs font-bold tracking-[0.08em] text-fg-muted uppercase">
               {t('groupMoney.settlement.sides')}
             </h3>
-            <ol className="space-y-3">
+            <ol className="grid gap-3 sm:grid-cols-2">
               <SideLine
                 icon={payerSide.icon}
                 tone={payerSide.tone}

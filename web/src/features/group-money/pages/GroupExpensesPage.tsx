@@ -6,16 +6,18 @@ import { Button, ButtonLink } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
 import { Icon } from '@/shared/components/Icon';
 import { MoneyText } from '@/shared/components/MoneyText';
+import { StatusBadge } from '@/shared/components/StatusBadge';
 import { Select } from '@/shared/components/Select';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { TextField } from '@/shared/components/TextField';
+import { VirtualList } from '@/shared/components/VirtualList';
 import { groupExpenseNewPath, groupExpensePath } from '@/shared/config/paths';
 import { formatLocalDate, isLocalDate } from '@/shared/formatting/dates';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useI18n } from '@/shared/i18n/I18nContext';
 import { useGroupExpenses } from '../api';
 import { GroupMoneyPage } from '../components/GroupMoneyPage';
-import { ExpenseStatusBadge } from '../components/StatusBadges';
+import { ExpenseStatusBadge, ImportedBadge } from '../components/StatusBadges';
 import { categoryKeyName, categoryKeyOptions, splitMethodName } from '../labels';
 import { type People, isReadOnlyGroup, usePeople } from '../people';
 import type { ExpenseFilters, ExpenseStatus, GroupDetail, GroupExpense } from '../types';
@@ -191,11 +193,15 @@ function ExpensesList({ group }: { group: GroupDetail }) {
             ? t('groupMoney.expenses.countMore', { count: items.length })
             : t('groupMoney.expenses.count', { count: items.length })}
         </p>
-        <ul className="divide-y divide-line">
-          {items.map((expense) => (
-            <ExpenseRow key={expense.id} expense={expense} people={people} groupId={group.id} />
-          ))}
-        </ul>
+        <VirtualList
+          items={items}
+          getKey={(expense) => expense.id}
+          estimateSize={112}
+          aria-label={t('groupMoney.expenses.listTitle')}
+          renderItem={(expense) => (
+            <ExpenseRow expense={expense} people={people} groupId={group.id} />
+          )}
+        />
         {expenses.isFetchNextPageError ? (
           <p role="alert" className="mt-4 flex items-start gap-1.5 text-sm text-danger">
             <Icon name="alert-circle" className="mt-0.5 size-4 shrink-0" />
@@ -228,13 +234,13 @@ function ExpensesList({ group }: { group: GroupDetail }) {
         noValidate
         aria-label={t('groupMoney.expenses.filters')}
         onSubmit={applyDates}
-        className="mb-6 flex flex-wrap items-end gap-4 border-b border-line pb-6"
+        className="mb-6 flex flex-wrap items-end gap-4 rounded-lg bg-surface-muted p-4"
       >
         <Select
           label={t('groupMoney.expenses.filter.status')}
           options={statusOptions}
           value={filters.status}
-          className="min-w-40"
+          className="min-w-[min(10rem,100%)]"
           onChange={(event) => {
             const next = event.target.value;
             update({ status: isStatus(next) ? next : '' });
@@ -244,7 +250,7 @@ function ExpensesList({ group }: { group: GroupDetail }) {
           label={t('groupMoney.expenses.filter.paidBy')}
           options={payerOptions}
           value={filters.payerUserId}
-          className="min-w-44"
+          className="min-w-[min(11rem,100%)]"
           onChange={(event) => {
             update({ payerUserId: event.target.value });
           }}
@@ -253,7 +259,7 @@ function ExpensesList({ group }: { group: GroupDetail }) {
           label={t('groupMoney.expenses.filter.category')}
           options={categoryOptions}
           value={filters.categoryKey}
-          className="min-w-44"
+          className="min-w-[min(11rem,100%)]"
           onChange={(event) => {
             update({ categoryKey: event.target.value });
           }}
@@ -262,7 +268,7 @@ function ExpensesList({ group }: { group: GroupDetail }) {
           label={t('finance.range.from')}
           type="date"
           value={dates.from}
-          className="min-w-40"
+          className="min-w-[min(10rem,100%)]"
           onChange={(event) => {
             setDates((current) => ({ ...current, from: event.target.value }));
           }}
@@ -271,7 +277,7 @@ function ExpensesList({ group }: { group: GroupDetail }) {
           label={t('finance.range.to')}
           type="date"
           value={dates.to}
-          className="min-w-40"
+          className="min-w-[min(10rem,100%)]"
           error={dateError ?? undefined}
           onChange={(event) => {
             setDates((current) => ({ ...current, to: event.target.value }));
@@ -314,8 +320,9 @@ function ExpenseRow({
 }) {
   const { t, formatLocale } = useI18n();
   const firstPayer = expense.payers[0];
-  const paidBy =
-    expense.payers.length === 1 && firstPayer
+  const paidBy = expense.paid_by_kitty
+    ? t('groupMoney.kitty.paidBy', { name: expense.paid_by_kitty.name })
+    : expense.payers.length === 1 && firstPayer
       ? t('groupMoney.expenses.paidBy', { name: people.inSentence(firstPayer.user_id) })
       : t('groupMoney.expenses.paidByMany', { count: expense.payers.length });
   const details = [
@@ -324,33 +331,46 @@ function ExpenseRow({
     splitMethodName(expense.split_method, t),
   ];
   return (
-    <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0 space-y-1">
-        <Link
-          to={groupExpensePath(groupId, expense.id)}
-          className="font-medium text-fg underline-offset-4 hover:underline"
-        >
-          {expense.description}
-        </Link>
-        <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
-        <p className="text-sm text-fg-muted">{paidBy}</p>
-        {expense.status !== 'active' ? (
-          <div>
-            <ExpenseStatusBadge status={expense.status} />
-          </div>
-        ) : null}
-      </div>
-      <div className="shrink-0 space-y-1 text-start sm:text-end">
-        <MoneyText money={expense.amount} className="block font-semibold text-fg" />
-        {expense.original_amount ? (
-          <p className="text-sm text-fg-muted">
-            {t('groupMoney.expenses.original')} <MoneyText money={expense.original_amount} />
+    <div className="flex gap-4">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
+        <Icon name={expense.paid_by_kitty ? 'wallet' : 'receipt'} className="size-5" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 space-y-1">
+          <Link
+            to={groupExpensePath(groupId, expense.id)}
+            className="font-semibold text-fg underline-offset-4 hover:underline"
+          >
+            {expense.description}
+          </Link>
+          <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
+          <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
+            {expense.paid_by_kitty ? (
+              <StatusBadge tone="info" icon="wallet">
+                {t('groupMoney.kitty.badge')}
+              </StatusBadge>
+            ) : null}
+            <ImportedBadge mark={expense.import} />
+            {paidBy}
           </p>
-        ) : null}
-        <p className="text-sm text-fg-muted">
-          {t('groupMoney.expenses.yourShare')} <MoneyText money={expense.my_share} />
-        </p>
+          {expense.status !== 'active' ? (
+            <div>
+              <ExpenseStatusBadge status={expense.status} />
+            </div>
+          ) : null}
+        </div>
+        <div className="min-w-0 space-y-1 text-start sm:max-w-[55%] sm:text-end">
+          <MoneyText money={expense.amount} className="block font-bold text-fg" />
+          {expense.original_amount ? (
+            <p className="text-sm text-fg-muted">
+              {t('groupMoney.expenses.original')} <MoneyText money={expense.original_amount} />
+            </p>
+          ) : null}
+          <p className="text-sm text-fg-muted">
+            {t('groupMoney.expenses.yourShare')} <MoneyText money={expense.my_share} />
+          </p>
+        </div>
       </div>
-    </li>
+    </div>
   );
 }

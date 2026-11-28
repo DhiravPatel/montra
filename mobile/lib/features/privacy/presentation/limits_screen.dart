@@ -88,7 +88,7 @@ class _LimitsBody extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: share,
                           minHeight: 8,
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(999),
                         ),
                       ),
                     ),
@@ -123,6 +123,87 @@ class _LimitsBody extends StatelessWidget {
               DetailRow(
                 label: l10n.limitsOpenGoalsLabel,
                 value: n(limits.maxOpenGoals),
+              ),
+              DetailRow(
+                label: l10n.limitsOpenWishlistLabel,
+                value: n(limits.maxOpenWishlistItems),
+              ),
+              DetailRow(
+                label: l10n.limitsOpenIousLabel,
+                value: n(limits.maxOpenIous),
+              ),
+              DetailRow(
+                label: l10n.limitsOpenItemLoansLabel,
+                value: n(limits.maxOpenItemLoans),
+              ),
+              DetailRow(
+                label: l10n.limitsGiftsLabel,
+                value: n(limits.maxGifts),
+              ),
+              DetailRow(
+                label: l10n.limitsGiftFamiliesLabel,
+                value: n(limits.maxGiftFamilies),
+              ),
+              DetailRow(
+                label: l10n.limitsOwnedItemsLabel,
+                value: n(limits.maxOwnedItems),
+              ),
+              DetailRow(
+                label: l10n.limitsOpenClaims,
+                value: n(limits.maxOpenClaims),
+              ),
+              DetailRow(
+                label: l10n.limitsClaimPayers,
+                value: n(limits.maxReimbursementPayers),
+              ),
+              DetailRow(
+                label: l10n.limitsTaxSaverEntries,
+                value: n(limits.maxTaxSaverEntriesPerYear),
+              ),
+              DetailRow(
+                label: l10n.qaddLimitsTemplates,
+                value: n(limits.maxQuickAddTemplates),
+              ),
+              DetailRow(
+                label: l10n.qaddLimitsPins,
+                value: n(limits.maxQuickAddPins),
+              ),
+              DetailRow(label: l10n.limitsCards, value: n(limits.maxCards)),
+              DetailRow(
+                label: l10n.limitsHoldings,
+                value: n(limits.maxHoldings),
+              ),
+              DetailRow(
+                label: l10n.limitsPolicies,
+                value: n(limits.maxPolicies),
+              ),
+              DetailRow(
+                label: l10n.limitsPlannedItemsLabel,
+                value: n(limits.maxOpenPlannedItems),
+              ),
+              DetailRow(
+                label: l10n.limitsTrackedProductsLabel,
+                value: n(limits.maxTrackedProducts),
+              ),
+              DetailRow(
+                label: l10n.limitsPricePointsLabel,
+                value: n(limits.maxPricePoints),
+              ),
+              DetailRow(
+                label: l10n.limitsShoppingListsLabel,
+                value: n(limits.maxOpenShoppingLists),
+              ),
+              DetailRow(
+                label: l10n.limitsShoppingItemsLabel,
+                value: n(limits.maxShoppingListItems),
+              ),
+              DetailRow(
+                label: l10n.limitsAutomationRulesLabel,
+                value: n(limits.maxAutomationRules),
+              ),
+              DetailRow(
+                label: l10n.limitsAutomationApplyLabel,
+                value: n(limits.maxAutomationApplyTransactions),
               ),
               Padding(
                 padding: const EdgeInsets.all(Insets.md),

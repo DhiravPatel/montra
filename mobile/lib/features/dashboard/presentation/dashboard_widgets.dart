@@ -7,15 +7,32 @@ import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/finance/number_locale.dart';
+import 'package:montra_mobile/core/finance/reimbursement_view.dart';
 import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/widgets/charts.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
+import 'package:montra_mobile/features/cash_drawer/presentation/cash_drawer_dashboard_card.dart';
+import 'package:montra_mobile/features/claims/presentation/claims_dashboard_card.dart';
+import 'package:montra_mobile/features/credit_cards/presentation/cards_dashboard_card.dart';
 import 'package:montra_mobile/features/dashboard/domain/widget_info.dart';
 import 'package:montra_mobile/features/dashboard/presentation/planning_cards.dart';
+import 'package:montra_mobile/features/forecast/presentation/safe_to_spend_card.dart';
+import 'package:montra_mobile/features/gift_register/presentation/gift_dashboard_card.dart';
+import 'package:montra_mobile/features/health_check/presentation/health_check_dashboard_card.dart';
+import 'package:montra_mobile/features/insurance/presentation/insurance_dashboard_card.dart';
+import 'package:montra_mobile/features/investments/presentation/net_worth_dashboard_card.dart';
+import 'package:montra_mobile/features/kitty/presentation/kitty_dashboard_card.dart';
 import 'package:montra_mobile/features/labels/domain/label_display.dart';
+import 'package:montra_mobile/features/lend_borrow/presentation/lend_borrow_dashboard_card.dart';
+import 'package:montra_mobile/features/loans/presentation/loans_dashboard_card.dart';
+import 'package:montra_mobile/features/tax_saver/presentation/tax_saver_dashboard_card.dart';
+import 'package:montra_mobile/features/things_i_own/presentation/ownership_dashboard_card.dart';
+import 'package:montra_mobile/features/think_twice/presentation/think_twice_dashboard_card.dart';
 import 'package:montra_mobile/features/transactions/domain/transaction_filter.dart';
 import 'package:montra_mobile/features/transactions/presentation/transaction_tile.dart';
+import 'package:montra_mobile/features/weekly_review/presentation/weekly_review_cards.dart';
 
 /// Basis points (10000 = 100 %) as a percentage in [locale].
 String formatBasisPoints(int bp, String locale) {
@@ -156,6 +173,51 @@ class DashboardWidgetCard extends StatelessWidget {
       return PlanningCard(kind: kind);
     }
     final AppLocalizations l10n = context.l10n;
+    if (kind == DashboardWidgetKind.thinkTwice) {
+      return ThinkTwiceDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.cashDrawer) {
+      return CashDrawerDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.lendBorrow) {
+      return LendBorrowDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.giftEvents) {
+      return GiftEventsDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.ownership) {
+      return OwnershipDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.kitty) {
+      return KittyDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.claims) {
+      return ClaimsDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.loans) {
+      return LoansDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.netWorth) {
+      return NetWorthDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.cards) {
+      return CardsDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.insurance) {
+      return InsuranceDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.taxSaver) {
+      return TaxSaverDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.healthCheck) {
+      return HealthCheckDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.weeklyReview) {
+      return WeeklyReviewDashboardCard(title: widgetTitle(l10n, kind));
+    }
+    if (kind == DashboardWidgetKind.safeToSpend) {
+      return SafeToSpendDashboardCard(title: widgetTitle(l10n, kind));
+    }
     final Widget body = switch (kind) {
       DashboardWidgetKind.balances => _Balances(data: data),
       DashboardWidgetKind.cashFlow => _CashFlow(data: data),
@@ -171,7 +233,22 @@ class DashboardWidgetCard extends StatelessWidget {
       DashboardWidgetKind.renewals ||
       DashboardWidgetKind.recurring ||
       DashboardWidgetKind.goals ||
-      DashboardWidgetKind.groupBalances => const SizedBox.shrink(),
+      DashboardWidgetKind.groupBalances ||
+      DashboardWidgetKind.thinkTwice ||
+      DashboardWidgetKind.cashDrawer ||
+      DashboardWidgetKind.lendBorrow ||
+      DashboardWidgetKind.giftEvents ||
+      DashboardWidgetKind.ownership ||
+      DashboardWidgetKind.kitty ||
+      DashboardWidgetKind.claims ||
+      DashboardWidgetKind.loans ||
+      DashboardWidgetKind.netWorth ||
+      DashboardWidgetKind.cards ||
+      DashboardWidgetKind.taxSaver ||
+      DashboardWidgetKind.insurance ||
+      DashboardWidgetKind.safeToSpend ||
+      DashboardWidgetKind.healthCheck ||
+      DashboardWidgetKind.weeklyReview => const SizedBox.shrink(),
     };
     return SectionCard(
       title: widgetTitle(l10n, kind),
@@ -207,7 +284,11 @@ class _Empty extends StatelessWidget {
       Insets.md,
       Insets.md,
     ),
-    child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.bodyMedium
+          ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+    ),
   );
 }
 
@@ -224,7 +305,11 @@ class _Note extends StatelessWidget {
       Insets.md,
       Insets.sm,
     ),
-    child: Text(text, style: Theme.of(context).textTheme.bodySmall),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.bodySmall
+          ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+    ),
   );
 }
 
@@ -262,7 +347,9 @@ class _MoneyRow extends ConsumerWidget {
           if (before != null)
             Text(
               l10n.dashboardPreviousValue(formatMoney(context, ref, before)),
-              style: Theme.of(context).textTheme.bodySmall,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
         ],
       ),
@@ -317,15 +404,93 @@ class _Balances extends ConsumerWidget {
                 style: Theme.of(context).textTheme.labelLarge,
               ),
             ),
-          _MoneyRow(label: l10n.netWorthLabel, money: t.netWorth),
-          _MoneyRow(label: l10n.assetsLabel, money: t.assets),
-          _MoneyRow(label: l10n.liabilitiesLabel, money: t.liabilities),
-          _Note(l10n.dashboardAccountCount(t.accountCount)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Insets.md,
+              Insets.sm,
+              Insets.md,
+              Insets.sm,
+            ),
+            child: HeroSurface(child: _BalanceHero(totals: t)),
+          ),
         ],
         _Note(
           data.summary.coverage.providerSynced
               ? l10n.providerBalanceNote
               : l10n.trackedBalanceNote,
+        ),
+      ],
+    );
+  }
+}
+
+/// One currency's tracked net worth on the hero surface: the headline
+/// figure, then what you have and what you owe.
+class _BalanceHero extends ConsumerWidget {
+  const _BalanceHero({required this.totals});
+
+  final BalanceTotals totals;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
+    final ThemeData theme = Theme.of(context);
+    final TextStyle? muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    Widget stat(String label, Money money) => MergeSemantics(
+      child: Semantics(
+        label: '$label: ${formatMoney(context, ref, money)}',
+        excludeSemantics: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(label, style: muted),
+            const SizedBox(height: 2),
+            MoneyText(money, style: theme.textTheme.titleMedium),
+          ],
+        ),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        MergeSemantics(
+          child: Semantics(
+            label:
+                '${l10n.netWorthLabel}: '
+                '${formatMoney(context, ref, totals.netWorth)}',
+            excludeSemantics: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(l10n.netWorthLabel, style: muted),
+                const SizedBox(height: Insets.xs),
+                MoneyText(
+                  totals.netWorth,
+                  style: theme.textTheme.headlineLarge,
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: Insets.md),
+        const Divider(),
+        const SizedBox(height: Insets.md),
+        Wrap(
+          spacing: Insets.xl,
+          runSpacing: Insets.sm + Insets.xs,
+          children: <Widget>[
+            stat(l10n.assetsLabel, totals.assets),
+            stat(l10n.liabilitiesLabel, totals.liabilities),
+          ],
+        ),
+        const SizedBox(height: Insets.sm + Insets.xs),
+        Text(
+          l10n.dashboardAccountCount(totals.accountCount),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
       ],
     );
@@ -370,6 +535,14 @@ class _CashFlow extends ConsumerWidget {
               formatMoney(context, ref, c.refunds),
             ),
           ),
+        if (reimbursementViewNote(
+              l10n,
+              view: data.summary.reimbursementView?.json,
+              reimbursed: c.claimsReimbursed,
+              format: (Money m) => formatMoney(context, ref, m),
+            )
+            case final String note)
+          _Note(note),
         _MoneyRow(
           label: l10n.netCashFlowLabel,
           money: c.netCashFlow,
@@ -641,14 +814,26 @@ class _Merchants extends ConsumerWidget {
       children: <Widget>[
         for (final MerchantSlice m in merchants)
           ListTile(
-            leading: const ExcludeSemantics(
-              child: Icon(Icons.storefront_outlined),
+            leading: ExcludeSemantics(
+              child: CircleAvatar(
+                backgroundColor: Theme.of(context)
+                    .colorScheme
+                    .surfaceContainerHigh,
+                foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+                child: const Icon(Icons.storefront_outlined),
+              ),
             ),
             title: Text(m.name),
             subtitle: Text(l10n.merchantTransactionCount(m.count)),
-            trailing: MoneyText(
-              m.netExpense,
-              style: Theme.of(context).textTheme.titleSmall,
+            trailing: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+              ),
+              child: MoneyText(
+                m.netExpense,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.end,
+              ),
             ),
             onTap: m.merchantId == null
                 ? null

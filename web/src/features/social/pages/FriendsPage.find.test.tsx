@@ -276,7 +276,12 @@ describe('FriendsPage: find people', () => {
 
     await search(user, 'meera_s');
     expect(await screen.findByText('We couldn’t search right now')).toBeInTheDocument();
-    expect(screen.getByText(/Too many attempts\. Try again in/)).toBeInTheDocument();
+    // The polite announcer repeats the message a moment later; read the visible one.
+    expect(
+      screen.getByText(/Too many attempts\. Try again in/, {
+        ignore: '[data-testid^="announcer"], [data-testid^="announcer"] *, script, style',
+      }),
+    ).toBeInTheDocument();
   });
 
   it('explains at the field when the API wants a longer username (query_too_short)', async () => {

@@ -59,11 +59,11 @@ export function BudgetsWidget({ title, planning }: PlanningWidgetProps) {
           {data.budgets.map((budget) => {
             const progress = budget.progress;
             return (
-              <li key={budget.id} className="space-y-2 py-3 first:pt-0">
+              <li key={budget.id} className="space-y-2.5 py-4 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <Link
                     to={budgetPath(budget.id)}
-                    className="font-medium break-words text-fg underline-offset-4 hover:underline"
+                    className="font-semibold break-words text-fg underline-offset-4 hover:underline"
                   >
                     {budget.name}
                   </Link>

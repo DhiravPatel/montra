@@ -184,7 +184,7 @@ export function ForeignCurrencyFields({
   }
 
   return (
-    <div className="space-y-5 rounded-lg border border-line p-4">
+    <div className="space-y-5 rounded-lg bg-surface-muted p-4">
       <div className="grid gap-5 sm:grid-cols-2">
         <Select
           label={t('groupMoney.form.fx.currency')}
@@ -228,7 +228,7 @@ export function ForeignCurrencyFields({
       {errors.checks?.rate?.message ? (
         <FieldError id="group-expense-rate-error">{errors.checks.rate.message}</FieldError>
       ) : null}
-      <div role="status" className="rounded-md bg-surface-muted p-3 text-sm">
+      <div role="status" className="rounded-md bg-surface p-3 text-sm">
         {outcome}
       </div>
     </div>

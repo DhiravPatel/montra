@@ -94,9 +94,10 @@ void main() {
     when(() => prefs.preferences()).thenAnswer((_) async => preferences());
     when(() => accounts.list(includeArchived: any(named: 'includeArchived')))
         .thenAnswer((_) async => <AccountDto>[account()]);
-    when(() => downloader.download(any())).thenAnswer(
-      (_) async => downloadedFile(name: 'me.png', mimeType: 'image/png'),
-    );
+    when(() => downloader.download(any(), variant: any(named: 'variant')))
+        .thenAnswer(
+          (_) async => downloadedFile(name: 'me.png', mimeType: 'image/png'),
+        );
   });
 
   List<Override> overrides() => <Override>[
@@ -373,7 +374,8 @@ void main() {
         'avatar_file_id': 'f-avatar',
       });
       expect(find.text('Profile photo updated.'), findsOneWidget);
-      verify(() => downloader.download('f-avatar')).called(1);
+      verify(() => downloader.download('f-avatar', variant: FileVariant.thumb))
+          .called(1);
 
       await tester.tap(find.text('Remove photo'));
       await tester.pumpAndSettle();

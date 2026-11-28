@@ -2,6 +2,7 @@ package finance
 
 import (
 	"context"
+	"errors"
 	"time"
 
 	"github.com/google/uuid"
@@ -10,6 +11,7 @@ import (
 	"montra/backend/internal/apitypes"
 	"montra/backend/internal/domain/ledger"
 	"montra/backend/internal/domain/money"
+	"montra/backend/internal/domain/transfer"
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/audit"
 	"montra/backend/internal/platform/database"
@@ -29,6 +31,13 @@ type TransferInput struct {
 	LocalDate     string    `json:"local_date,omitempty"`
 	Description   string    `json:"description,omitempty" maxLength:"500"`
 	Notes         string    `json:"notes,omitempty" maxLength:"4000"`
+	// DescriptionCode names a transfer Montra records for the person
+	// (Cash Drawer's ATM withdrawal or cash deposit) on both legs; Description
+	// then holds only text the person typed. FeeDescriptionCode does the same
+	// for the fee leg (instead of the English "Transfer fee"). Never from the
+	// request body.
+	DescriptionCode    string `json:"-"`
+	FeeDescriptionCode string `json:"-"`
 }
 
 // TransferDTO describes a transfer and its legs.
@@ -44,16 +53,18 @@ type TransferDTO struct {
 	FXRate            *string         `json:"fx_rate,omitempty"`
 	FXRateSource      *string         `json:"fx_rate_source,omitempty"`
 	Fee               *apitypes.Money `json:"fee,omitempty"`
-	Status            string          `json:"status" enum:"posted,voided"`
+	Status            string          `json:"status" enum:"posted,voided,unconverted" doc:"unconverted: a conversion that was undone (its transactions are an expense and an income again)"`
 	LocalDate         string          `json:"local_date" doc:"YYYY-MM-DD (from the outgoing leg)"`
 	Description       *string         `json:"description,omitempty"`
+	DescriptionCode   *string         `json:"description_code,omitempty" enum:"atm_withdrawal,cash_deposit" doc:"A transfer Montra recorded for you (Cash Drawer ATM withdrawal or cash deposit): show its label in your language when there is no description"`
 	Notes             *string         `json:"notes,omitempty"`
+	ConversionID      *uuid.UUID      `json:"conversion_id,omitempty" doc:"Set when the transfer was converted from an existing expense and income (undo with POST /transactions/transfers/{id}/undo-conversion)"`
 	CreatedAt         time.Time       `json:"created_at"`
 }
 
 const transferSelect = `select tr.id, tr.from_account_id, tr.to_account_id, tr.from_transaction_id, tr.to_transaction_id, tr.fee_transaction_id,
 	tr.from_amount_minor, tr.from_currency, tr.to_amount_minor, tr.to_currency, tr.fx_rate::text, tr.fx_rate_source, tr.fee_minor, tr.status,
-	ft.local_date, ft.description, ft.notes, tr.created_at
+	ft.local_date, ft.description, ft.notes, tr.created_at, (select c.id from transfer_conversions c where c.transfer_id = tr.id), ft.description_code
 	from transfers tr join transactions ft on ft.id = tr.from_transaction_id`
 
 func scanTransfer(r pgx.Row) (*TransferDTO, error) {
@@ -62,7 +73,7 @@ func scanTransfer(r pgx.Row) (*TransferDTO, error) {
 	var fc, tc string
 	var d time.Time
 	if err := r.Scan(&t.ID, &t.FromAccountID, &t.ToAccountID, &t.FromTransactionID, &t.ToTransactionID, &t.FeeTransactionID,
-		&fa, &fc, &ta, &tc, &t.FXRate, &t.FXRateSource, &fee, &t.Status, &d, &t.Description, &t.Notes, &t.CreatedAt); err != nil {
+		&fa, &fc, &ta, &tc, &t.FXRate, &t.FXRateSource, &fee, &t.Status, &d, &t.Description, &t.Notes, &t.CreatedAt, &t.ConversionID, &t.DescriptionCode); err != nil {
 		return nil, err
 	}
 	t.LocalDate = LocalDateString(d)
@@ -140,46 +151,41 @@ func (s *Service) createTransfer(ctx context.Context, tx pgx.Tx, uid uuid.UUID, 
 	if err != nil {
 		return TransferDTO{}, err
 	}
-	toAmount := amount
-	var rate, rateSrc *string
-	changes := map[string]any{}
-	if fromCur != toCur {
-		src := "manual"
-		switch {
-		case in.ToAmount != "":
-			if toAmount, err = ParseAmount("body.to_amount", in.ToAmount, toCur); err != nil {
-				return TransferDTO{}, err
+	// The pairing rules (two legs, currencies, rate, fee) are domain/transfer;
+	// this layer parses the decimal strings and maps rule failures to field errors.
+	spec := transfer.Spec{FromAccount: in.FromAccountID.String(), ToAccount: in.ToAccountID.String(),
+		FromCurrency: fromCur, ToCurrency: toCur, AmountMinor: amount}
+	if in.ToAmount != "" {
+		v, err := ParseAmount("body.to_amount", in.ToAmount, toCur)
+		if err != nil {
+			if fromCur == toCur {
+				return TransferDTO{}, transferError(transfer.ErrReceivedMismatch)
 			}
-			r := ratePerUnit(toAmount, toCur, amount, fromCur)
-			rate, rateSrc = &r, &src
-		case in.FXRate != "":
-			rr, err := money.ParseRate(in.FXRate)
-			if err != nil {
-				return TransferDTO{}, apperr.FieldError("body.fx_rate", "Enter a positive exact rate such as 83.1234.")
-			}
-			conv, err := money.Convert(amount, fromCur, toCur, rr)
-			if err != nil {
-				return TransferDTO{}, apperr.FieldError("body.fx_rate", "The converted amount is out of range.")
-			}
-			if conv.ToMinor <= 0 {
-				return TransferDTO{}, apperr.FieldError("body.fx_rate", "The converted amount rounds to zero.")
-			}
-			toAmount = conv.ToMinor
-			r := money.FormatRate(rr)
-			rate, rateSrc = &r, &src
-			changes["rounding_delta_minor_units"] = conv.RoundingDelta
-		default:
-			return TransferDTO{}, apperr.FieldError("body.to_amount", "Cross-currency transfers need the received amount or an exchange rate.")
+			return TransferDTO{}, err
 		}
-	} else if in.ToAmount != "" {
-		if v, err := ParseAmount("body.to_amount", in.ToAmount, toCur); err != nil || v != amount {
-			return TransferDTO{}, apperr.FieldError("body.to_amount", "Same-currency transfers move the same amount; record fees with the fee field.")
+		spec.ToAmountMinor = &v
+	} else if in.FXRate != "" && fromCur != toCur {
+		if spec.Rate, err = money.ParseRate(in.FXRate); err != nil {
+			return TransferDTO{}, transferError(transfer.ErrInvalidRate)
 		}
 	}
-	var fee int64
 	if in.Fee != "" {
-		if fee, err = ParseSignedAmount("body.fee", in.Fee, fromCur); err != nil || fee < 0 {
-			return TransferDTO{}, apperr.FieldError("body.fee", "Fee must be zero or positive.")
+		if spec.FeeMinor, err = ParseSignedAmount("body.fee", in.Fee, fromCur); err != nil {
+			spec.FeeMinor = -1 // reported after the currency rules, as a negative fee
+		}
+	}
+	pair, err := transfer.Build(spec)
+	if err != nil {
+		return TransferDTO{}, transferError(err)
+	}
+	toAmount, fee := pair.To.AmountMinor, spec.FeeMinor
+	var rate, rateSrc *string
+	changes := map[string]any{}
+	if pair.Rate != nil {
+		r, src := money.FormatRate(pair.Rate), "manual"
+		rate, rateSrc = &r, &src
+		if !pair.RateDerived {
+			changes["rounding_delta_minor_units"] = pair.RoundingDelta
 		}
 	}
 	date := todayIn(s.now(), u.Loc)
@@ -208,11 +214,12 @@ func (s *Service) createTransfer(ctx context.Context, tx pgx.Tx, uid uuid.UUID, 
 	desc := trimPtr(&in.Description, 500)
 	notes := trimPtr(&in.Notes, 4000)
 	transferID, fromTx, toTx := uuid.New(), uuid.New(), uuid.New()
-	insertLeg := func(id, acct uuid.UUID, typ, dir string, amt int64, cur string, category *uuid.UUID, d *string) error {
+	insertLeg := func(id, acct uuid.UUID, typ, dir string, amt int64, cur string, category *uuid.UUID, d, code *string) error {
 		if _, err := tx.Exec(ctx, `insert into transactions (id, user_id, account_id, type, direction, status, amount_minor, currency,
-			occurred_at, local_date, timezone, posted_at, description, notes, transfer_id, category_id, source, recurring_rule_id, recurring_occurrence_id)
-			values ($1,$2,$3,$4,$5,'posted',$6,$7,$8,$9,$10,now(),$11,$12,$13,$14,$15,$16,$17)`,
-			id, uid, acct, typ, dir, amt, cur, occurred, date, u.Timezone, d, notes, transferID, category, source, recRule, occ); err != nil {
+			occurred_at, local_date, timezone, posted_at, description, notes, transfer_id, category_id, source, recurring_rule_id, recurring_occurrence_id,
+			description_code)
+			values ($1,$2,$3,$4,$5,'posted',$6,$7,$8,$9,$10,now(),$11,$12,$13,$14,$15,$16,$17,$18)`,
+			id, uid, acct, typ, dir, amt, cur, occurred, date, u.Timezone, d, notes, transferID, category, source, recRule, occ, code); err != nil {
 			return err
 		}
 		if err := postLedger(ctx, tx, uid, id, acct, 1, dir, amt, cur, date); err != nil {
@@ -220,10 +227,11 @@ func (s *Service) createTransfer(ctx context.Context, tx pgx.Tx, uid uuid.UUID, 
 		}
 		return txAudit(ctx, tx, uid, id, actor, "created", 1, map[string]any{"type": typ, "transfer_id": transferID, "source": source})
 	}
-	if err := insertLeg(fromTx, in.FromAccountID, ledger.TypeTransfer, ledger.Outflow, amount, fromCur, nil, desc); err != nil {
+	code := trimPtr(&in.DescriptionCode, 40)
+	if err := insertLeg(fromTx, in.FromAccountID, ledger.TypeTransfer, ledger.Outflow, amount, fromCur, nil, desc, code); err != nil {
 		return TransferDTO{}, err
 	}
-	if err := insertLeg(toTx, in.ToAccountID, ledger.TypeTransfer, ledger.Inflow, toAmount, toCur, nil, desc); err != nil {
+	if err := insertLeg(toTx, in.ToAccountID, ledger.TypeTransfer, ledger.Inflow, toAmount, toCur, nil, desc, code); err != nil {
 		return TransferDTO{}, err
 	}
 	var feeTx *uuid.UUID
@@ -231,8 +239,13 @@ func (s *Service) createTransfer(ctx context.Context, tx pgx.Tx, uid uuid.UUID, 
 		var feeCat *uuid.UUID
 		_ = tx.QueryRow(ctx, `select id from categories where user_id = $1 and system_key = 'taxes_fees' and status = 'active'`, uid).Scan(&feeCat)
 		fid := uuid.New()
-		feeDesc := "Transfer fee"
-		if err := insertLeg(fid, in.FromAccountID, ledger.TypeExpense, ledger.Outflow, fee, fromCur, feeCat, &feeDesc); err != nil {
+		var feeDesc *string
+		feeCode := trimPtr(&in.FeeDescriptionCode, 40)
+		if feeCode == nil {
+			d := "Transfer fee"
+			feeDesc = &d
+		}
+		if err := insertLeg(fid, in.FromAccountID, ledger.TypeExpense, ledger.Outflow, fee, fromCur, feeCat, feeDesc, feeCode); err != nil {
 			return TransferDTO{}, err
 		}
 		feeTx = &fid
@@ -262,6 +275,31 @@ func (s *Service) createTransfer(ctx context.Context, tx pgx.Tx, uid uuid.UUID, 
 	return *t, nil
 }
 
+// transferError maps a domain/transfer rule failure to the API's field errors.
+func transferError(err error) error {
+	var e *transfer.Error
+	if !errors.As(err, &e) {
+		return err
+	}
+	switch {
+	case errors.Is(err, transfer.ErrSameAccount):
+		return apperr.FieldError("body.to_account_id", "Choose two different accounts.")
+	case errors.Is(err, transfer.ErrRateRequired):
+		return apperr.FieldError("body.to_amount", "Cross-currency transfers need the received amount or an exchange rate.")
+	case errors.Is(err, transfer.ErrReceivedMismatch):
+		return apperr.FieldError("body.to_amount", "Same-currency transfers move the same amount; record fees with the fee field.")
+	case errors.Is(err, transfer.ErrInvalidRate):
+		return apperr.FieldError("body.fx_rate", "Enter a positive exact rate such as 83.1234.")
+	case errors.Is(err, transfer.ErrConvertedOutOfRange):
+		return apperr.FieldError("body.fx_rate", "The converted amount is out of range.")
+	case errors.Is(err, transfer.ErrConvertedZero):
+		return apperr.FieldError("body.fx_rate", "The converted amount rounds to zero.")
+	case errors.Is(err, transfer.ErrNegativeFee):
+		return apperr.FieldError("body.fee", "Fee must be zero or positive.")
+	}
+	return apperr.FieldError("body."+e.Field, e.Message)
+}
+
 // GetTransfer returns a transfer.
 func (s *Service) GetTransfer(ctx context.Context, id uuid.UUID) (*TransferDTO, error) {
 	uid, err := identity.UserID(ctx)
@@ -284,12 +322,16 @@ func (s *Service) GetTransfer(ctx context.Context, id uuid.UUID) (*TransferDTO, 
 func (s *Service) setTransferVoided(ctx context.Context, tx pgx.Tx, uid, transferID uuid.UUID, void bool) error {
 	var fromTx, toTx uuid.UUID
 	var feeTx *uuid.UUID
-	if err := tx.QueryRow(ctx, `select from_transaction_id, to_transaction_id, fee_transaction_id from transfers where id = $1 and user_id = $2 for update`,
-		transferID, uid).Scan(&fromTx, &toTx, &feeTx); err != nil {
+	var current string
+	if err := tx.QueryRow(ctx, `select from_transaction_id, to_transaction_id, fee_transaction_id, status from transfers where id = $1 and user_id = $2 for update`,
+		transferID, uid).Scan(&fromTx, &toTx, &feeTx, &current); err != nil {
 		if database.IsNoRows(err) {
 			return apperr.NotFound("transfer")
 		}
 		return err
+	}
+	if current == "unconverted" { // its former legs are an expense and an income again
+		return errUnconverted()
 	}
 	legs := []uuid.UUID{fromTx, toTx}
 	if feeTx != nil {
@@ -344,6 +386,9 @@ func (s *Service) setTransferState(ctx context.Context, id uuid.UUID, void bool)
 			}
 			return err
 		}
+		if status == "unconverted" {
+			return errUnconverted()
+		}
 		if (void && status != "voided") || (!void && status == "voided") {
 			if err := s.setTransferVoided(ctx, tx, uid, id, void); err != nil {
 				return err
@@ -354,4 +399,10 @@ func (s *Service) setTransferState(ctx context.Context, id uuid.UUID, void bool)
 		return err
 	})
 	return out, database.MapError(err)
+}
+
+// errUnconverted refuses voiding or restoring a transfer whose conversion
+// was undone: it no longer has legs.
+func errUnconverted() error {
+	return apperr.Rule("transfer_unconverted", "This transfer's conversion was undone; its transactions are an expense and an income again.", nil)
 }

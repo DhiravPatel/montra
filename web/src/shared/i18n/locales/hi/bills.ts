@@ -20,6 +20,10 @@ const messages = {
   'bills.filter.paused': 'रुके हुए',
   'bills.filter.archived': 'संग्रहित',
   'bills.filter.all': 'सभी बिल',
+  'bills.filter.dueWithin': {
+    one: 'अगले {count} दिन में देय या बकाया चालू बिल',
+    other: 'अगले {count} दिनों में देय या बकाया चालू बिल',
+  },
   'bills.group.dueNow': 'अभी देय',
   'bills.group.others': 'अन्य बिल',
   'bills.group.all': 'सभी बिल',

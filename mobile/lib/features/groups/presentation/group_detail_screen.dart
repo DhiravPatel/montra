@@ -10,14 +10,17 @@ import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/formatting/relative_time.dart';
 import 'package:montra_mobile/core/widgets/banners.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
 import 'package:montra_mobile/features/groups/application/groups_providers.dart';
 import 'package:montra_mobile/features/groups/domain/group_display.dart';
 import 'package:montra_mobile/features/groups/presentation/group_widgets.dart';
+import 'package:montra_mobile/features/kitty/presentation/group_kitties_section.dart';
 import 'package:montra_mobile/features/people/application/people_providers.dart';
 import 'package:montra_mobile/features/people/presentation/people_pickers.dart';
+import 'package:montra_mobile/features/splitwise_import/presentation/splitwise_import_entry.dart';
 
 /// Names of a group's members by user ID (former members included), for
 /// activity sentences.
@@ -77,6 +80,9 @@ class GroupDetailScreen extends ConsumerWidget {
                   groupTypeLabel(l10n, g.groupType.json),
                   g.memberCount,
                 ),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
               if (g.status == GroupDetailStatus.archived) ...<Widget>[
                 const SizedBox(height: Insets.sm),
@@ -89,6 +95,10 @@ class GroupDetailScreen extends ConsumerWidget {
               _BalanceCard(group: g),
               const SizedBox(height: Insets.md),
               _MoneyLinks(groupId: g.id),
+              const SizedBox(height: Insets.md),
+              GroupKittiesSection(groupId: g.id, canCreate: canStartKitty(g)),
+              const SizedBox(height: Insets.md),
+              SplitwiseImportEntry(group: g),
               if (groupTypeHasDates(g.groupType.json) &&
                   (g.destination != null ||
                       g.startDate != null ||
@@ -108,7 +118,10 @@ class GroupDetailScreen extends ConsumerWidget {
                           horizontal: Insets.md,
                           vertical: Insets.xs,
                         ),
-                        child: Text(g.description!),
+                        child: Text(
+                          g.description!,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
                       ),
                     if ((g.rules ?? '').isNotEmpty)
                       DetailRow(label: l10n.groupRulesLabel, value: g.rules),
@@ -134,52 +147,103 @@ class _BalanceCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AppLocalizations l10n = context.l10n;
     final AsyncValue<GroupBalancesDto> balances = ref.watch(
       groupBalancesProvider(group.id),
     );
     final GroupBalancesDto? data = balances.value;
+    return HeroSurface(
+      padding: const EdgeInsets.symmetric(vertical: Insets.md + Insets.xs),
+      child: _BalanceHero(
+        group: group,
+        balances: data,
+        unavailable: balances.hasError && data == null,
+      ),
+    );
+  }
+}
+
+/// The user's position in the group on the hero surface: the amount as the
+/// headline with its meaning in words, then who owes whom and "Settle up".
+class _BalanceHero extends ConsumerWidget {
+  const _BalanceHero({
+    required this.group,
+    required this.balances,
+    required this.unavailable,
+  });
+
+  final GroupDetail group;
+  final GroupBalancesDto? balances;
+  final bool unavailable;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
+    final ThemeData theme = Theme.of(context);
+    final TextStyle? muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final GroupBalancesDto? data = balances;
     final String? me = ref.watch(currentUserIdProvider);
-    return SectionCard(
-      title: l10n.groupBalanceTitle,
+    final Money net = data?.myNet ?? group.myNet;
+    final List<GroupMemberBalance> others = <GroupMemberBalance>[
+      if (data != null)
+        for (final GroupMemberBalance b in data.balances)
+          if (b.userId != me && b.net.amountMinor != 0) b,
+    ];
+    const EdgeInsets gutter = EdgeInsets.symmetric(horizontal: Insets.md);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Insets.md,
-            vertical: Insets.xs,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: GroupNetLabel(data?.myNet ?? group.myNet),
+          padding: gutter,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Semantics(
+                header: true,
+                child: Text(l10n.groupBalanceTitle, style: muted),
+              ),
+              const SizedBox(height: Insets.xs),
+              // The words below carry the amount for screen readers.
+              ExcludeSemantics(
+                child: Text(
+                  formatMoney(context, ref, unsignedNet(net)),
+                  style: theme.textTheme.headlineLarge,
+                ),
+              ),
+              const SizedBox(height: Insets.sm),
+              GroupNetLabel(net),
+            ],
           ),
         ),
-        if (data != null)
-          for (final GroupMemberBalance b in data.balances)
-            if (b.userId != me && b.net.amountMinor != 0)
-              DetailRow(
-                label: b.memberStatus == GroupMemberBalanceMemberStatus.active
-                    ? b.displayName
-                    : l10n.groupFormerMember(b.displayName),
-                child: _MemberNet(net: b.net),
-              ),
+        if (others.isNotEmpty) ...<Widget>[
+          const SizedBox(height: Insets.md),
+          const Padding(padding: gutter, child: Divider()),
+          const SizedBox(height: Insets.xs),
+          for (final GroupMemberBalance b in others)
+            DetailRow(
+              label: b.memberStatus == GroupMemberBalanceMemberStatus.active
+                  ? b.displayName
+                  : l10n.groupFormerMember(b.displayName),
+              child: _MemberNet(net: b.net),
+            ),
+        ],
         if (data != null && data.disputedExpenses > 0)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-            child: Text(l10n.groupDisputedExpenses(data.disputedExpenses)),
+            padding: gutter.copyWith(top: Insets.sm),
+            child: Text(
+              l10n.groupDisputedExpenses(data.disputedExpenses),
+              style: muted,
+            ),
           ),
-        if (balances.hasError && data == null)
+        if (unavailable)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-            child: Text(l10n.groupBalancesUnavailable),
+            padding: gutter.copyWith(top: Insets.sm),
+            child: Text(l10n.groupBalancesUnavailable, style: muted),
           ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-            Insets.md,
-            Insets.sm,
-            Insets.md,
-            0,
-          ),
-          child: FilledButton.tonalIcon(
+          padding: gutter.copyWith(top: Insets.md),
+          child: FilledButton.icon(
             onPressed: () => context.push(AppRoutes.groupBalances(group.id)),
             icon: const Icon(Icons.handshake_outlined),
             label: Text(l10n.groupSettleUp),
@@ -203,6 +267,8 @@ class _MemberNet extends ConsumerWidget {
       net.amountMinor > 0
           ? l10n.groupMemberIsOwed(amount)
           : l10n.groupMemberOwes(amount),
+      style: Theme.of(context).textTheme.titleSmall,
+      textAlign: TextAlign.end,
     );
   }
 }
@@ -216,7 +282,7 @@ class _MoneyLinks extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     Widget link(IconData icon, String title, String location) => ListTile(
-      leading: Icon(icon),
+      leading: CircleAvatar(child: Icon(icon, size: 20)),
       title: Text(title),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => context.push(location),
@@ -358,12 +424,22 @@ class _RecentActivity extends ConsumerWidget {
         if (feed.hasError && feed.value == null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-            child: Text(l10n.groupActivityUnavailable),
+            child: Text(
+              l10n.groupActivityUnavailable,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           )
         else if (feed.value != null && events.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-            child: Text(l10n.groupActivityEmpty),
+            child: Text(
+              l10n.groupActivityEmpty,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
         for (final GroupActivityDto e in events.take(5))
           ActivityTile(event: e, names: memberNames(group), groupId: group.id),
@@ -410,7 +486,11 @@ class ActivityTile extends StatelessWidget {
     final String? link = groupId == null ? null : activityLink(groupId!, event);
     return ListTile(
       dense: true,
-      leading: const Icon(Icons.history, size: 20),
+      leading: CircleAvatar(
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+        foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        child: const Icon(Icons.history, size: 20),
+      ),
       trailing: link == null ? null : const Icon(Icons.chevron_right),
       onTap: link == null ? null : () => context.push(link),
       title: Text(activitySentence(l10n, event, actor: actor, target: target)),

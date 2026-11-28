@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:montra_mobile/app/l10n/l10n.dart';
-import 'package:montra_mobile/app/router/app_routes.dart';
 import 'package:montra_mobile/app/theme/app_theme.dart';
 import 'package:montra_mobile/core/api/generated/models.dart';
 import 'package:montra_mobile/core/formatting/dates.dart';
@@ -34,8 +33,9 @@ enum BudgetAlertFilter {
 }
 
 /// Budget alerts: thresholds reached, likely overspending and unusual
-/// spending. Each can be dismissed, snoozed or shown again, and opens its
-/// budget.
+/// spending, and gift season budgets reaching 80 % or 100 %. Each can be
+/// dismissed, snoozed or shown again, and opens its budget (or its gift
+/// season).
 class BudgetAlertsScreen extends ConsumerStatefulWidget {
   /// Creates the screen.
   const BudgetAlertsScreen({super.key});
@@ -194,6 +194,7 @@ class _AlertCard extends StatelessWidget {
   final ValueChanged<BudgetAlertsUpdateRequestStatus> onUpdate;
 
   IconData get _icon => switch (alert.kind) {
+    _ when alert.source == AlertDtoSource.giftSeason => Icons.redeem_outlined,
     AlertDtoKind.threshold => Icons.data_usage,
     AlertDtoKind.forecastOverspend => Icons.trending_up,
     AlertDtoKind.unusualSpend => Icons.insights_outlined,
@@ -236,7 +237,7 @@ class _AlertCard extends StatelessWidget {
         children: <Widget>[
           MergeSemantics(
             child: InkWell(
-              onTap: () => context.push(AppRoutes.budgetDetail(alert.budgetId)),
+              onTap: () => context.push(budgetAlertRoute(alert)),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   Insets.md,

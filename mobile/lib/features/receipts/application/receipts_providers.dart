@@ -146,3 +146,20 @@ final FutureProviderFamily<DownloadedFile, String> privateFileProvider =
     ) {
       return ref.read(fileDownloaderProvider).download(fileId);
     });
+
+/// A private image shown small: its rendered [FileVariant] (thumb for
+/// avatars, preview for receipt pages), or the original while the server
+/// has not rendered one yet. Kept only while a screen shows it.
+final FutureProviderFamily<
+  DownloadedFile,
+  ({String fileId, FileVariant variant})
+>
+privateImageProvider = FutureProvider.autoDispose
+    .family<DownloadedFile, ({String fileId, FileVariant variant})>((
+      Ref ref,
+      ({String fileId, FileVariant variant}) key,
+    ) {
+      return ref
+          .read(fileDownloaderProvider)
+          .download(key.fileId, variant: key.variant);
+    });

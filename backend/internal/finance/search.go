@@ -25,6 +25,7 @@ type ListFilter struct {
 	To              string      `query:"to" doc:"YYYY-MM-DD"`
 	Types           []string    `query:"type" doc:"Comma-separated, e.g. expense,income"`
 	AccountIDs      []uuid.UUID `query:"account_id" doc:"Comma-separated"`
+	OverviewOnly    bool        `query:"overview_only" doc:"Only accounts included in the overview (include_in_overview)"`
 	CategoryIDs     []uuid.UUID `query:"category_id" doc:"Comma-separated; includes subcategories"`
 	MerchantID      string      `query:"merchant_id"`
 	PaymentMethodID string      `query:"payment_method_id" doc:"A payment method ID, or none for transactions without a payment method"`
@@ -40,10 +41,13 @@ type ListFilter struct {
 	HasAttachment   string      `query:"has_attachment" enum:"true,false,"`
 	Uncategorized   bool        `query:"uncategorized" doc:"Only transactions without a category"`
 	Recurring       string      `query:"recurring" enum:"true,false,"`
-	IncludeShared   bool        `query:"include_shared" doc:"Include household accounts shared with you"`
-	Sort            string      `query:"sort" enum:"date_desc,date_asc,amount_desc,amount_asc," default:"date_desc"`
-	Cursor          string      `query:"cursor" maxLength:"512"`
-	Limit           int         `query:"limit" minimum:"1" maximum:"200" default:"50"`
+	// Reimbursable filters on Reimbursement Claims marks (claimlinks.go).
+	Reimbursable        string `query:"reimbursable" enum:"true,false,unclaimed," doc:"true: expenses you marked reimbursable; false: not marked; unclaimed: marked, not in a claim and not written off"`
+	ReimbursablePayerID string `query:"reimbursable_payer_id" doc:"Only expenses marked reimbursable for this payer"`
+	IncludeShared       bool   `query:"include_shared" doc:"Include household accounts shared with you"`
+	Sort                string `query:"sort" enum:"date_desc,date_asc,amount_desc,amount_asc," default:"date_desc"`
+	Cursor              string `query:"cursor" maxLength:"512"`
+	Limit               int    `query:"limit" minimum:"1" maximum:"200" default:"50"`
 	// OnlyIDs is internal (not a request parameter): when non-nil, only
 	// these transactions match (an empty list matches none). Used by
 	// drill-downs that select exactly the records an aggregate counted.
@@ -153,6 +157,34 @@ func (s *Service) ListTransactions(ctx context.Context, f ListFilter) ([]Transac
 	return out, next, database.MapError(err)
 }
 
+// txCountFrom is the FROM clause of txSelect (the list's joins), so a count
+// matches exactly what GET /transactions lists for the same filter.
+const txCountFrom = `select count(*) from transactions t join financial_accounts a on a.id = t.account_id
+	left join categories c on c.id = t.category_id left join merchants mer on mer.id = t.merchant_id`
+
+// CountTransactionsInTx counts the transactions GET /transactions lists for
+// uid with filter f (every page; Cursor, Sort and Limit are ignored), inside
+// tx (their RLS transaction). The Weekly Review links its transaction tasks
+// to the list with the same filter, so the two always agree.
+func (s *Service) CountTransactionsInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f ListFilter) (int, error) {
+	u, err := LoadUser(ctx, tx, uid)
+	if err != nil {
+		return 0, err
+	}
+	b := &qb{}
+	if f.IncludeShared {
+		b.add("(t.user_id = " + b.arg(uid) + " or " + sharedTxVisible + ")")
+	} else {
+		b.add("t.user_id = " + b.arg(uid))
+	}
+	if err := s.applyFilter(ctx, tx, b, f, u); err != nil {
+		return 0, err
+	}
+	var n int
+	err = tx.QueryRow(ctx, txCountFrom+" where "+strings.Join(b.where, " and "), b.args...).Scan(&n)
+	return n, err
+}
+
 // applyFilter translates a ListFilter into SQL conditions.
 func (s *Service) applyFilter(ctx context.Context, tx pgx.Tx, b *qb, f ListFilter, u UserContext) error {
 	switch {
@@ -193,6 +225,9 @@ func (s *Service) applyFilter(ctx context.Context, tx pgx.Tx, b *qb, f ListFilte
 	}
 	if len(f.AccountIDs) > 0 {
 		b.add("t.account_id = any(" + b.arg(f.AccountIDs) + ")")
+	}
+	if f.OverviewOnly {
+		b.add("a.include_in_overview")
 	}
 	if len(f.CategoryIDs) > 0 && f.Uncategorized {
 		return apperr.FieldError("query.uncategorized", "Choose categories or uncategorized, not both.")
@@ -277,7 +312,7 @@ func (s *Service) applyFilter(ctx context.Context, tx pgx.Tx, b *qb, f ListFilte
 	case "false":
 		b.add("t.recurring_rule_id is null")
 	}
-	return nil
+	return applyReimbursableFilter(b, f)
 }
 
 // SavedFilterDTO is a named filter.

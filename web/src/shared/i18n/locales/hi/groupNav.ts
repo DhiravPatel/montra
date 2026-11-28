@@ -7,6 +7,7 @@ const messages = {
   'groupNav.label': 'समूह के पेज',
   'groupNav.overview': 'सारांश',
   'groupNav.expenses': 'खर्च',
+  'groupNav.kitty': 'किटी',
   'groupNav.balances': 'बकाया',
   'groupNav.recurring': 'आवर्ती',
   'groupNav.reports': 'रिपोर्ट',

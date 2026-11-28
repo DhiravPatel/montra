@@ -404,6 +404,76 @@ describe('SearchPage', () => {
     });
   });
 
+  it('shows IOUs by person, translating a deleted or hidden person from its code', async () => {
+    recentBackend([]);
+    searchBackend((params) =>
+      HttpResponse.json(
+        envelope({
+          ...emptyResults(params.get('q') ?? '', 'ious'),
+          ious: [
+            {
+              id: '11111111-1111-4111-8111-111111111111',
+              party_kind: 'named',
+              name: 'Rohan Mehta',
+              status: 'open',
+            },
+            {
+              id: '22222222-2222-4222-8222-222222222222',
+              party_kind: 'deleted',
+              status: 'settled',
+            },
+            {
+              id: '33333333-3333-4333-8333-333333333333',
+              party_kind: 'montra_user',
+              status: 'pending_confirmation',
+            },
+          ],
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderRoute('/search', { user: user0() });
+    await findPageHeading('Search');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Look in' }), 'ious');
+    await user.type(field(), 'rohan');
+    expect(await screen.findByRole('link', { name: /Rohan Mehta/ })).toHaveAttribute(
+      'href',
+      '/lend-borrow/ious/11111111-1111-4111-8111-111111111111',
+    );
+    expect(screen.getByRole('link', { name: /Deleted member/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Montra member/ })).toBeInTheDocument();
+  });
+
+  it('shows Things I own items by name, model or serial with their status', async () => {
+    recentBackend([]);
+    searchBackend((params) =>
+      HttpResponse.json(
+        envelope({
+          ...emptyResults(params.get('q') ?? '', 'owned_items'),
+          owned_items: [
+            {
+              id: 'e5e5e5e5-0000-4000-8000-000000000001',
+              name: 'Pixel phone',
+              model: 'Pixel 9',
+              status: 'lent',
+            },
+          ],
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderRoute('/search', { user: user0() });
+    await findPageHeading('Search');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Look in' }), 'owned_items');
+    await user.type(field(), 'pixel');
+    const link = await screen.findByRole('link', { name: /Pixel phone/ });
+    expect(link).toHaveAttribute(
+      'href',
+      '/things-i-own/items/e5e5e5e5-0000-4000-8000-000000000001',
+    );
+    expect(link).toHaveTextContent(/Pixel 9 · Lent out/);
+  });
+
   it('shows an error with a retry', async () => {
     recentBackend([]);
     let fail = true;

@@ -50,7 +50,7 @@ export function DeactivateCard() {
       title={t('privacySettings.deactivate.title')}
       description={t('privacySettings.deactivate.description')}
     >
-      <ul className="mb-5 list-disc space-y-1 ps-5 text-sm text-fg-muted">
+      <ul className="mb-5 list-disc space-y-1.5 ps-5 text-sm text-fg-muted">
         <li>{t('privacySettings.deactivate.signOut')}</li>
         <li>{t('privacySettings.deactivate.kept')}</li>
         <li>{t('privacySettings.deactivate.return')}</li>

@@ -26,7 +26,8 @@ const MB = 1024 * 1024;
  * Client-side mirror of the server's per-purpose file policy (backend
  * internal/files Policies). The server re-checks type (by content), size
  * and checksum; this only gives early, friendly feedback. Statement imports
- * offer CSV, XLSX and OFX: reading PDF statements needs AI, which is off.
+ * take CSV, XLSX, OFX and text-based PDF statements (read from the PDF's
+ * text layer, without AI; scanned PDFs are refused by the server).
  */
 export const filePolicies = {
   receipt: { accept: `${IMAGES},application/pdf,.pdf`, maxBytes: 15 * MB },
@@ -39,12 +40,50 @@ export const filePolicies = {
   },
   statement_import: {
     accept:
-      'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/x-ofx,.csv,.xlsx,.ofx,.qfx',
+      'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/x-ofx,application/pdf,.csv,.xlsx,.ofx,.qfx,.pdf',
     maxBytes: 10 * MB,
   },
   avatar: { accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp', maxBytes: 5 * MB },
   group_attachment: { accept: `${IMAGES},application/pdf,.pdf`, maxBytes: 15 * MB },
   trip_document: { accept: `${IMAGES},application/pdf,.pdf`, maxBytes: 15 * MB },
+  // Community post images: no HEIC or PDF; the server also refuses images that carry a location.
+  community_media: {
+    accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
+    maxBytes: 15 * MB,
+  },
+  // Think Twice item photos: no HEIC or PDF; the server refuses images that carry a location.
+  wishlist_photo: {
+    accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
+    maxBytes: 10 * MB,
+  },
+  // Lend & Borrow item photos (the other person can see them): no location metadata.
+  item_loan_photo: {
+    accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
+    maxBytes: 10 * MB,
+  },
+  // Gift Register photos (the register's co-editor can see them): no location metadata.
+  gift_photo: {
+    accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
+    maxBytes: 10 * MB,
+  },
+  // Things I Own photos: no HEIC or PDF; the server refuses images that carry a location.
+  owned_item_photo: {
+    accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
+    maxBytes: 10 * MB,
+  },
+  // Things I Own invoices, warranty cards and job cards (images lose their metadata, or a PDF).
+  owned_item_document: {
+    accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,application/pdf,.pdf',
+    maxBytes: 15 * MB,
+  },
+  // Import from Splitwise: a group export CSV (private to the person who uploads it).
+  splitwise_import: { accept: 'text/csv,.csv', maxBytes: 10 * MB },
+  // Tax Saver proofs (receipts, certificates, rent agreements): pictures lose their metadata
+  // (the server refuses one that records a location), or a PDF.
+  tax_proof: { accept: `${IMAGES},application/pdf,.pdf`, maxBytes: 15 * MB },
+  // Insurance Tracker documents (policy schedules, premium receipts, claim papers): pictures lose
+  // their metadata (the server refuses one that records a location), or a PDF.
+  insurance_document: { accept: `${IMAGES},application/pdf,.pdf`, maxBytes: 15 * MB },
 } as const satisfies Record<FilePurpose, PurposePolicy>;
 
 /** Thrown before any request when a file is larger than its purpose allows. */

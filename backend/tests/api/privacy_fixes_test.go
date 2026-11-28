@@ -25,7 +25,7 @@ func TestLegalConsentVersionsExportsListDeletionCodesAndLimitsNote(t *testing.T)
 		m := x.(map[string]any)
 		byType[m["type"].(string)] = m
 	}
-	if len(byType) != 9 || byType["terms"]["required"] != true || byType["terms"]["version"] != legal["terms_version"] ||
+	if len(byType) != 10 || byType["money_map_release"]["required"] != false || byType["terms"]["required"] != true || byType["terms"]["version"] != legal["terms_version"] ||
 		byType["privacy_policy"]["version"] != legal["privacy_version"] || byType["ai_processing"]["required"] != false || byType["push_notifications"] == nil {
 		t.Fatalf("legal consents: %v", legal)
 	}

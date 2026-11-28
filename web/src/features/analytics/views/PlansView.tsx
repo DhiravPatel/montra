@@ -267,7 +267,7 @@ function SubscriptionList({
   if (items.length === 0) return null;
   return (
     <div>
-      <h3 className="mb-2 text-sm font-semibold text-fg">{label}</h3>
+      <h3 className="mb-2 text-sm font-bold text-fg">{label}</h3>
       <ul className="divide-y divide-line">
         {items.map((item) => {
           const when = date(item);

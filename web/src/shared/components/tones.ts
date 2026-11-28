@@ -11,10 +11,10 @@ export const toneIcon: Readonly<Record<Tone, IconName>> = {
 };
 
 export const toneSurface: Readonly<Record<Tone, string>> = {
-  info: 'border-info/40 bg-info-soft',
-  success: 'border-success/40 bg-success-soft',
-  warning: 'border-warning/40 bg-warning-soft',
-  danger: 'border-danger/40 bg-danger-soft',
+  info: 'border-info/25 bg-info-soft',
+  success: 'border-success/25 bg-success-soft',
+  warning: 'border-warning/25 bg-warning-soft',
+  danger: 'border-danger/25 bg-danger-soft',
   neutral: 'border-line bg-surface-muted',
 };
 

@@ -192,7 +192,12 @@ describe('TransactionsPage', () => {
     await user.selectOptions(within(bar).getByLabelText('Change'), 'addTag');
     await user.selectOptions(within(bar).getByLabelText('Tag'), makeTag().id);
     await user.click(within(bar).getByRole('button', { name: 'Apply' }));
-    expect(await screen.findByText('Updated 2 transactions')).toBeInTheDocument();
+    // The polite announcer repeats the toast a moment later; read the visible one.
+    expect(
+      await screen.findByText('Updated 2 transactions', {
+        ignore: '[data-testid^="announcer"], [data-testid^="announcer"] *, script, style',
+      }),
+    ).toBeInTheDocument();
     expect(update).toEqual({
       transaction_ids: [TX_GROCERIES, TX_SALARY],
       add_tag_ids: [makeTag().id],
@@ -206,7 +211,11 @@ describe('TransactionsPage', () => {
     );
     const dialog = await screen.findByRole('dialog', { name: 'Delete 1 transaction?' });
     await user.click(within(dialog).getByRole('button', { name: 'Delete 1 transaction' }));
-    expect(await screen.findByText('Deleted 1 transaction')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Deleted 1 transaction', {
+        ignore: '[data-testid^="announcer"], [data-testid^="announcer"] *, script, style',
+      }),
+    ).toBeInTheDocument();
     expect(remove).toEqual({ confirm: true, transaction_ids: [TX_GROCERIES] });
   });
 

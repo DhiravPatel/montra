@@ -106,12 +106,23 @@ class _RuleTile extends StatelessWidget {
     final String? next = r.nextOccurrence;
     final Money? amount = r.amount;
     return ListTile(
-      leading: const Icon(Icons.event_repeat),
+      leading: const CircleAvatar(child: Icon(Icons.event_repeat, size: 20)),
       title: Text(r.name),
+      trailing: amount == null
+          ? null
+          : ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+              ),
+              child: MoneyText(
+                amount,
+                textAlign: TextAlign.end,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          if (amount != null) MoneyText(amount),
           Text(
             scheduleSummary(l10n, ScheduleValue.fromRule(r), locale: locale),
           ),

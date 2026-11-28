@@ -122,7 +122,12 @@ class _RequestBody extends ConsumerWidget {
               else if (thread.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(Insets.md),
-                  child: Text(l10n.helpNoMessages),
+                  child: Text(
+                    l10n.helpNoMessages,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 )
               else
                 for (final MessageDto m in thread) _MessageTile(m),
@@ -165,7 +170,7 @@ class _MessageTile extends StatelessWidget {
           color: staff
               ? theme.colorScheme.secondaryContainer
               : theme.colorScheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -7,6 +7,7 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { useT } from '@/shared/i18n/I18nContext';
 import { AnalyticsFilterBar } from '../components/AnalyticsFilterBar';
 import { AnalyticsTabs } from '../components/AnalyticsTabs';
+import { ReimbursementToggle } from '../components/ReimbursementToggle';
 import {
   type AnalyticsFilters,
   type AnalyticsView,
@@ -80,6 +81,7 @@ export function AnalyticsPage() {
       {PERIOD_VIEWS.has(filters.view) ? (
         <AnalyticsFilterBar value={filters} onChange={setFilters} />
       ) : null}
+      {PERIOD_VIEWS.has(filters.view) ? <ReimbursementToggle /> : null}
       {content}
     </>
   );

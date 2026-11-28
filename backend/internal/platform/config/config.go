@@ -9,6 +9,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"net"
 	"net/url"
 	"os"
 	"strconv"
@@ -65,6 +66,45 @@ type Config struct {
 	FX       FXConfig
 	Jobs     JobsConfig
 	Product  ProductConfig
+	Tracing  TracingConfig
+	FileScan FileScanConfig
+	Social   SocialConfig
+
+	// TestHooksEnabled mounts the development/test-only hooks that
+	// end-to-end tests use instead of writing to the database (for example
+	// ending a Think Twice wait now). TEST_HOOKS_ENABLED=true is refused
+	// unless APP_ENV is development or test, so the hooks can never exist
+	// in staging or production.
+	TestHooksEnabled bool
+}
+
+// SocialConfig configures contact discovery (FRND-003). It is off unless
+// SOCIAL_CONTACT_DISCOVERY_ENABLED=true, and then needs the pepper that the
+// API applies to client contact hashes before storing or comparing them.
+// The pepper never leaves the API process; rotating it invalidates every
+// stored hash (they are re-derived when people next use the feature).
+type SocialConfig struct {
+	ContactDiscoveryEnabled bool
+	// ContactHashKey is the 32-byte HMAC-SHA256 pepper (SOCIAL_CONTACT_HASH_KEY, base64).
+	ContactHashKey []byte
+}
+
+// TracingConfig configures OpenTelemetry tracing (OPS-004). It is off by
+// default. The exporter itself reads the standard OTEL_EXPORTER_OTLP_*
+// variables (endpoint, headers, timeout); Endpoint only records that one is
+// set so start-up can refuse an enabled tracer with nowhere to send spans.
+type TracingConfig struct {
+	Enabled bool
+	// SampleRatio is the share of new traces kept (0..1).
+	SampleRatio float64
+	Endpoint    string
+}
+
+// FileScanConfig configures upload malware scanning (JOB-001). An empty
+// ClamdAddr turns scanning off (files are marked skipped).
+type FileScanConfig struct {
+	ClamdAddr string // host:port of a clamd TCP socket
+	Timeout   time.Duration
 }
 
 // HTTPConfig configures the API server.
@@ -122,7 +162,26 @@ type AuthConfig struct {
 	MFAIssuer            string
 	AllowRegistration    bool
 	MinimumAgeYears      int
+	// Passkeys (WebAuthn, AUTH-014). RPID defaults to the host of
+	// WEB_APP_URL; Origins to the web app origin. Android app origins use
+	// the form android:apk-key-hash:<base64url-sha256>.
+	PasskeyRPID    string
+	PasskeyRPName  string
+	PasskeyOrigins []string
+	// Google sign-in (OIDC authorization code + PKCE). Empty client id and
+	// secret turn the feature off (GET /auth/providers reports it).
+	GoogleClientID     string
+	GoogleClientSecret string
+	// GoogleIssuer is https://accounts.google.com; another value (a fake
+	// provider) is allowed only in development and test.
+	GoogleIssuer string
 }
+
+// GoogleEnabled reports whether Google sign-in is configured.
+func (a AuthConfig) GoogleEnabled() bool { return a.GoogleClientID != "" && a.GoogleClientSecret != "" }
+
+// GoogleDefaultIssuer is Google's OpenID Connect issuer.
+const GoogleDefaultIssuer = "https://accounts.google.com"
 
 // SecurityConfig holds key material.
 type SecurityConfig struct {
@@ -307,6 +366,19 @@ func (l *loader) duration(key string, def time.Duration) time.Duration {
 	return d
 }
 
+func (l *loader) ratio(key string, def float64) float64 {
+	v := l.str(key, "")
+	if v == "" {
+		return def
+	}
+	f, err := strconv.ParseFloat(v, 64)
+	if err != nil || f < 0 || f > 1 {
+		l.errs = append(l.errs, fmt.Errorf("%s must be a number between 0 and 1", key))
+		return def
+	}
+	return f
+}
+
 func (l *loader) list(key string, def []string) []string {
 	v := l.str(key, "")
 	if v == "" {
@@ -331,6 +403,7 @@ func LoadFrom(lookup LookupFunc) (*Config, error) {
 	c.Version = l.str("APP_VERSION", "0.1.0-dev")
 	c.LogLevel = l.str("LOG_LEVEL", "info")
 	c.LogFormat = l.str("LOG_FORMAT", "json")
+	c.TestHooksEnabled = l.boolean("TEST_HOOKS_ENABLED", false)
 
 	c.HTTP = HTTPConfig{
 		Addr:               l.str("HTTP_ADDR", ":8080"),
@@ -379,6 +452,20 @@ func LoadFrom(lookup LookupFunc) (*Config, error) {
 		MFAIssuer:            l.str("AUTH_MFA_ISSUER", "Montra"),
 		AllowRegistration:    l.boolean("AUTH_ALLOW_REGISTRATION", true),
 		MinimumAgeYears:      l.integer("AUTH_MINIMUM_AGE_YEARS", 18),
+		PasskeyRPID:          l.str("AUTH_PASSKEY_RP_ID", ""),
+		PasskeyRPName:        l.str("AUTH_PASSKEY_RP_NAME", "Montra"),
+		PasskeyOrigins:       l.list("AUTH_PASSKEY_ORIGINS", nil),
+		GoogleClientID:       l.str("AUTH_GOOGLE_CLIENT_ID", ""),
+		GoogleClientSecret:   l.str("AUTH_GOOGLE_CLIENT_SECRET", ""),
+		GoogleIssuer:         strings.TrimRight(l.str("AUTH_GOOGLE_ISSUER", GoogleDefaultIssuer), "/"),
+	}
+	if web, err := url.Parse(c.HTTP.WebAppURL); err == nil && web.Host != "" {
+		if c.Auth.PasskeyRPID == "" {
+			c.Auth.PasskeyRPID = web.Hostname()
+		}
+		if len(c.Auth.PasskeyOrigins) == 0 {
+			c.Auth.PasskeyOrigins = []string{web.Scheme + "://" + web.Host}
+		}
 	}
 
 	c.Security.DataEncryptionKeys = parseKeyring(l, "DATA_ENCRYPTION_KEYS")
@@ -462,6 +549,22 @@ func LoadFrom(lookup LookupFunc) (*Config, error) {
 		},
 	}
 
+	c.Tracing = TracingConfig{
+		Enabled:     l.boolean("TRACING_ENABLED", false),
+		SampleRatio: l.ratio("TRACING_SAMPLE_RATIO", 0.1),
+		Endpoint:    l.str("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", l.str("OTEL_EXPORTER_OTLP_ENDPOINT", "")),
+	}
+
+	c.FileScan = FileScanConfig{
+		ClamdAddr: l.str("FILE_SCAN_CLAMD_ADDR", ""),
+		Timeout:   l.duration("FILE_SCAN_TIMEOUT", time.Minute),
+	}
+
+	c.Social = SocialConfig{
+		ContactDiscoveryEnabled: l.boolean("SOCIAL_CONTACT_DISCOVERY_ENABLED", false),
+		ContactHashKey:          decodeKey(l, "SOCIAL_CONTACT_HASH_KEY", 32),
+	}
+
 	c.validate(l)
 	if len(l.errs) > 0 {
 		return nil, errors.Join(l.errs...)
@@ -532,6 +635,9 @@ func (c *Config) validate(l *loader) {
 	if c.Auth.DevAuthRatePerMinute < 0 || c.Auth.DevAuthRatePerMinute > 6000 {
 		l.errs = append(l.errs, errors.New("AUTH_DEV_RATE_PER_MINUTE must be between 0 and 6000"))
 	}
+	if c.TestHooksEnabled && !c.IsDevelopmentLike() {
+		l.errs = append(l.errs, errors.New("TEST_HOOKS_ENABLED is only allowed when APP_ENV is development or test"))
+	}
 	if c.Auth.DevAutoVerifyEmail && c.Env != EnvDevelopment {
 		l.errs = append(l.errs, errors.New("AUTH_DEV_AUTO_VERIFY_EMAIL=true is only allowed when APP_ENV=development"))
 	}
@@ -548,12 +654,44 @@ func (c *Config) validate(l *loader) {
 			}
 		}
 	}
+	if c.Auth.PasskeyRPID == "" || len(c.Auth.PasskeyOrigins) == 0 {
+		l.errs = append(l.errs, errors.New("AUTH_PASSKEY_RP_ID and AUTH_PASSKEY_ORIGINS could not be derived from WEB_APP_URL; set them explicitly"))
+	}
+	for _, o := range c.Auth.PasskeyOrigins {
+		if !validPasskeyOrigin(o) {
+			l.errs = append(l.errs, fmt.Errorf("AUTH_PASSKEY_ORIGINS entry %q must be an http(s) origin or android:apk-key-hash:<base64url-sha256>", o))
+		}
+	}
+	if (c.Auth.GoogleClientID == "") != (c.Auth.GoogleClientSecret == "") {
+		l.errs = append(l.errs, errors.New("AUTH_GOOGLE_CLIENT_ID and AUTH_GOOGLE_CLIENT_SECRET must be set together (both empty turns Google sign-in off)"))
+	}
+	if c.Auth.GoogleIssuer != GoogleDefaultIssuer {
+		if !c.IsDevelopmentLike() {
+			l.errs = append(l.errs, errors.New("AUTH_GOOGLE_ISSUER may only differ from "+GoogleDefaultIssuer+" when APP_ENV is development or test"))
+		} else if u, err := url.Parse(c.Auth.GoogleIssuer); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			l.errs = append(l.errs, errors.New("AUTH_GOOGLE_ISSUER must be an http(s) URL"))
+		}
+	}
 	if c.Auth.PasswordMinLength < 10 || c.Auth.PasswordMinLength > 64 {
 		// The contract advertises a 10-character minimum; the server may be stricter, never looser.
 		l.errs = append(l.errs, errors.New("AUTH_PASSWORD_MIN_LENGTH must be between 10 and 64"))
 	}
 	if c.Jobs.Concurrency < 1 || c.Jobs.Concurrency > 64 {
 		l.errs = append(l.errs, errors.New("WORKER_CONCURRENCY must be between 1 and 64"))
+	}
+	if c.Tracing.Enabled && c.Tracing.Endpoint == "" {
+		l.errs = append(l.errs, errors.New("TRACING_ENABLED=true requires OTEL_EXPORTER_OTLP_ENDPOINT (or OTEL_EXPORTER_OTLP_TRACES_ENDPOINT)"))
+	}
+	if a := c.FileScan.ClamdAddr; a != "" {
+		if host, port, err := net.SplitHostPort(a); err != nil || host == "" || port == "" {
+			l.errs = append(l.errs, errors.New("FILE_SCAN_CLAMD_ADDR must be host:port of a clamd TCP socket (empty turns scanning off)"))
+		}
+	}
+	if c.FileScan.Timeout <= 0 {
+		l.errs = append(l.errs, errors.New("FILE_SCAN_TIMEOUT must be positive"))
+	}
+	if c.Social.ContactDiscoveryEnabled && len(c.Social.ContactHashKey) == 0 {
+		l.errs = append(l.errs, errors.New("SOCIAL_CONTACT_DISCOVERY_ENABLED=true requires SOCIAL_CONTACT_HASH_KEY (base64, 32 bytes)"))
 	}
 	if c.Database.MaxConns < 1 {
 		l.errs = append(l.errs, errors.New("DATABASE_MAX_CONNS must be at least 1"))
@@ -651,4 +789,23 @@ func parseMap(v string) map[string]string {
 		}
 	}
 	return out
+}
+
+// validPasskeyOrigin accepts a web origin (scheme://host[:port], no path)
+// or an Android app origin (android:apk-key-hash:<base64url-sha256>).
+func validPasskeyOrigin(o string) bool {
+	if rest, ok := strings.CutPrefix(o, "android:apk-key-hash:"); ok {
+		if len(rest) < 40 || len(rest) > 48 {
+			return false
+		}
+		for _, r := range rest {
+			ok := r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' || r >= '0' && r <= '9' || r == '-' || r == '_'
+			if !ok {
+				return false
+			}
+		}
+		return true
+	}
+	u, err := url.Parse(o)
+	return err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Host != "" && u.Path == "" && u.RawQuery == "" && u.Fragment == "" && u.User == nil
 }

@@ -253,6 +253,11 @@ func (s *Service) RemoveMember(ctx context.Context, groupID, userID uuid.UUID) e
 				}
 			}
 		}
+		if s.Kitty != nil {
+			if err := s.Kitty.LeaveGuard(ctx, tx, groupID, userID); err != nil {
+				return err
+			}
+		}
 		status, kind := "removed", "member_removed"
 		if self {
 			status, kind = "left", "member_left"
@@ -339,6 +344,11 @@ type GroupActivitySummary struct {
 	Target          *uuid.UUID `json:"target,omitempty" doc:"dispute_resolved / dispute_withdrawn: the disputed expense or settlement"`
 	TargetType      string     `json:"target_type,omitempty" enum:"expense,settlement" doc:"dispute_resolved / dispute_withdrawn: what target is (absent on older events, which were always expenses)"`
 	Date            string     `json:"date,omitempty" doc:"recurring_expense_skipped: the skipped occurrence date (YYYY-MM-DD)"`
+	KittyName       string     `json:"kitty_name,omitempty" doc:"kitty_started / kitty_closed / kitty_position_moved: the kitty name (user text)"`
+	CloseRule       string     `json:"close_rule,omitempty" enum:"return_by_usage,return_equally,return_by_contribution,roll_over,donate" doc:"kitty_closed: the close rule used"`
+	Count           int        `json:"count,omitempty" doc:"splitwise_imported / splitwise_import_undone: how many records the Splitwise import added or removed"`
+	Expenses        int        `json:"expenses,omitempty" doc:"splitwise_imported: how many of them are expenses"`
+	Payments        int        `json:"payments,omitempty" doc:"splitwise_imported: how many of them are settlements"`
 }
 
 // GroupActivityDTO is one activity event (no amounts beyond what members
@@ -347,8 +357,8 @@ type GroupActivitySummary struct {
 type GroupActivityDTO struct {
 	ID         int64                `json:"id"`
 	ActorID    *uuid.UUID           `json:"actor_id,omitempty"`
-	Kind       string               `json:"kind" enum:"group_created,group_updated,group_archived,group_restored,group_deleted,invitation_created,invitation_revoked,join_requested,member_joined,member_left,member_removed,member_role_changed,ownership_transferred,expense_added,expense_updated,expense_deleted,expense_commented,expense_disputed,dispute_resolved,dispute_withdrawn,settlement_proposed,settlement_reported,settlement_confirmed,settlement_disputed,settlement_voided,settlement_corrected,recurring_expense_created,recurring_expense_updated,recurring_expense_paused,recurring_expense_resumed,recurring_expense_stopped,recurring_expense_skipped"`
-	EntityType string               `json:"entity_type" enum:"group,group_invitation,group_join_request,group_member,group_expense,group_dispute,settlement,group_recurring_expense" doc:"What entity_id refers to (group_member: a user ID)"`
+	Kind       string               `json:"kind" enum:"group_created,group_updated,group_archived,group_restored,group_deleted,invitation_created,invitation_revoked,join_requested,member_joined,member_left,member_removed,member_role_changed,ownership_transferred,expense_added,expense_updated,expense_deleted,expense_commented,expense_disputed,dispute_resolved,dispute_withdrawn,settlement_proposed,settlement_reported,settlement_confirmed,settlement_disputed,settlement_voided,settlement_corrected,recurring_expense_created,recurring_expense_updated,recurring_expense_paused,recurring_expense_resumed,recurring_expense_stopped,recurring_expense_skipped,kitty_started,kitty_closed,kitty_position_moved,splitwise_imported,splitwise_import_undone"`
+	EntityType string               `json:"entity_type" enum:"group,group_invitation,group_join_request,group_member,group_expense,group_dispute,settlement,group_recurring_expense,kitty,splitwise_import" doc:"What entity_id refers to (group_member: a user ID; splitwise_import: an import batch)"`
 	EntityID   *uuid.UUID           `json:"entity_id,omitempty"`
 	Summary    GroupActivitySummary `json:"summary"`
 	CreatedAt  time.Time            `json:"created_at"`

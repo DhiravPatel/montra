@@ -20,7 +20,7 @@ import { importsApi, useImportBatch } from '../api';
 import { reviewCounts, resultCounts } from '../counts';
 import { importErrorMessage, isStateConflict } from '../errors';
 import { importKeys } from '../keys';
-import { batchReason } from '../reasons';
+import { batchReason, readPathNote } from '../reasons';
 import { canCancel, isBusy, isFinished } from '../status';
 import type { ImportBatch, ImportStatus } from '../types';
 import { CountGrid } from './CountGrid';
@@ -264,6 +264,12 @@ export function BatchSteps({ importId, onStepChange }: BatchStepsProps) {
         ) : (
           <div className="space-y-6">
             <PreviousImportAlert batch={current} />
+            {readPathNote(current, t) ? (
+              <p className="flex items-start gap-2 text-sm text-fg-muted">
+                <Icon name="file-text" className="mt-0.5 size-4 shrink-0" />
+                <span>{readPathNote(current, t)}</span>
+              </p>
+            ) : null}
             <CountGrid items={reviewCounts(current, t)} />
             <Disclosure summary={t('imports.statement.show')}>
               <StatementFacts batch={current} />
@@ -417,7 +423,7 @@ function ConfirmStep({
         </p>
         <CountGrid items={reviewCounts(batch, t)} />
         <section aria-labelledby="confirm-statement" className="space-y-3">
-          <h3 id="confirm-statement" className="text-base font-semibold text-fg">
+          <h3 id="confirm-statement" className="text-base font-bold tracking-tight text-fg">
             {t('imports.statement.title')}
           </h3>
           <p className="text-sm text-fg-muted">{t('imports.statement.help')}</p>

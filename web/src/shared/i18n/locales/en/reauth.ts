@@ -15,6 +15,13 @@ const messages = {
   'reauth.wrongCode': 'That code didn’t work. Wait for a new code and try again.',
   'reauth.recoveryHelp': 'Each recovery code works once, so using one here uses it up.',
   'reauth.wrongRecovery': 'That recovery code didn’t work or was already used.',
+  'reauth.usePasskey': 'Use a passkey instead',
+  'reauth.usePassword': 'Use your password instead',
+  'reauth.passkey.description': 'For your security, confirm with one of your passkeys to continue.',
+  'reauth.passkey.action': 'Confirm with a passkey',
+  'reauth.passkey.failed': 'That passkey could not be verified. Try again.',
+  'reauth.noPassword':
+    'This account has no password. Confirm with a passkey, or set a password with “Forgot your password?” on the sign-in page.',
 } as const satisfies Record<string, Message>;
 
 export default messages;

@@ -11,6 +11,7 @@ import 'package:montra_mobile/core/formatting/dates.dart';
 import 'package:montra_mobile/core/formatting/money_formatter.dart';
 import 'package:montra_mobile/core/widgets/charts.dart';
 import 'package:montra_mobile/core/widgets/detail_rows.dart';
+import 'package:montra_mobile/core/widgets/hero_surface.dart';
 import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/core/widgets/status_label.dart';
@@ -82,50 +83,71 @@ class BudgetSummaryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AppLocalizations l10n = context.l10n;
-    final TextTheme text = Theme.of(context).textTheme;
-    final String locale = Localizations.localeOf(context).toString();
-    final ProgressDto? progress = budget.progress;
     final String? groupId = budget.groupId;
     final String? groupName = groupId == null
         ? null
         : ref.watch(groupIndexProvider)[groupId]?.name;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Insets.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              budgetSubtitle(l10n, budget, groupName: groupName),
-              style: text.bodyMedium,
+    final Widget content = _BudgetSummary(budget: budget, groupName: groupName);
+    // This period's figures are the screen's headline; a budget without
+    // progress (paused, archived) has none and stays a plain card.
+    return budget.progress != null
+        ? HeroSurface(child: content)
+        : Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Insets.md),
+              child: content,
             ),
-            if (budget.status != BudgetDtoStatus.active) ...<Widget>[
-              const SizedBox(height: Insets.sm),
-              StatusLabel(
-                text: budgetStatusLabel(l10n, budget.status),
-                icon: budget.status == BudgetDtoStatus.paused
-                    ? Icons.pause_circle_outline
-                    : Icons.inventory_2_outlined,
-              ),
-            ],
-            if (progress != null) ...<Widget>[
-              const SizedBox(height: Insets.md),
-              Semantics(
-                header: true,
-                child: Text(l10n.budgetThisPeriod, style: text.titleSmall),
-              ),
-              Text(
-                '${LocalDates.displayRange(progress.periodStart, progress.periodEnd, locale: locale)}'
-                ' · ${l10n.budgetDayOf(progress.elapsedDays, progress.totalDays)}',
-                style: text.bodySmall,
-              ),
-              const SizedBox(height: Insets.sm),
-              BudgetProgressSummary(progress: progress),
-            ],
-          ],
+          );
+  }
+}
+
+/// The summary's content. A widget of its own so the theme it reads is the
+/// hero's when it sits on one.
+class _BudgetSummary extends StatelessWidget {
+  const _BudgetSummary({required this.budget, required this.groupName});
+
+  final BudgetDto budget;
+  final String? groupName;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    final ThemeData theme = Theme.of(context);
+    final TextTheme text = theme.textTheme;
+    final Color muted = theme.colorScheme.onSurfaceVariant;
+    final String locale = Localizations.localeOf(context).toString();
+    final ProgressDto? progress = budget.progress;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          budgetSubtitle(l10n, budget, groupName: groupName),
+          style: text.bodyMedium?.copyWith(color: muted),
         ),
-      ),
+        if (budget.status != BudgetDtoStatus.active) ...<Widget>[
+          const SizedBox(height: Insets.sm),
+          StatusLabel(
+            text: budgetStatusLabel(l10n, budget.status),
+            icon: budget.status == BudgetDtoStatus.paused
+                ? Icons.pause_circle_outline
+                : Icons.inventory_2_outlined,
+          ),
+        ],
+        if (progress != null) ...<Widget>[
+          const SizedBox(height: Insets.md),
+          Semantics(
+            header: true,
+            child: Text(l10n.budgetThisPeriod, style: text.titleMedium),
+          ),
+          Text(
+            '${LocalDates.displayRange(progress.periodStart, progress.periodEnd, locale: locale)}'
+            ' · ${l10n.budgetDayOf(progress.elapsedDays, progress.totalDays)}',
+            style: text.bodySmall?.copyWith(color: muted),
+          ),
+          const SizedBox(height: Insets.sm + Insets.xs),
+          BudgetProgressSummary(progress: progress, headline: true),
+        ],
+      ],
     );
   }
 }
@@ -287,7 +309,11 @@ class BudgetHistoryCard extends ConsumerWidget {
     if (data.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(Insets.md),
-        child: Text(l10n.budgetHistoryEmpty),
+        child: Text(
+          l10n.budgetHistoryEmpty,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       );
     }
     final String locale = Localizations.localeOf(context).toString();
@@ -392,17 +418,23 @@ class BudgetTransactionsCard extends ConsumerStatefulWidget {
       _BudgetTransactionsCardState();
 }
 
-class _BudgetTransactionsCardState
-    extends ConsumerState<BudgetTransactionsCard> {
+class _BudgetTransactionsCardState extends ConsumerState<BudgetTransactionsCard>
+    with AutomaticKeepAliveClientMixin<BudgetTransactionsCard> {
   static const int _preview = 5;
 
   bool _expanded = false;
+
+  // An expanded list stays expanded when the page scrolls it out of view
+  // (the page is a lazy list, which would otherwise drop this state).
+  @override
+  bool get wantKeepAlive => _expanded;
 
   Widget _note(String text) =>
       Padding(padding: const EdgeInsets.all(Insets.md), child: Text(text));
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final AppLocalizations l10n = context.l10n;
     final BudgetDto budget = widget.budget;
     if (budget.groupId != null) {
@@ -456,7 +488,10 @@ class _BudgetTransactionsCardState
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Insets.sm),
                 child: TextButton(
-                  onPressed: () => setState(() => _expanded = true),
+                  onPressed: () {
+                    setState(() => _expanded = true);
+                    updateKeepAlive();
+                  },
                   child: Text(
                     l10n.budgetTransactionsShowAll(total ?? data.items.length),
                   ),
@@ -844,8 +879,11 @@ class BudgetOwnAlerts extends ConsumerWidget {
         children: <Widget>[
           for (final AlertDto a in alerts)
             ListTile(
-              leading: const ExcludeSemantics(
-                child: Icon(Icons.notifications_active_outlined),
+              leading: ExcludeSemantics(
+                child: Icon(
+                  Icons.notifications_active_outlined,
+                  color: StatusColors.of(context).warning,
+                ),
               ),
               title: Text(budgetAlertTitle(l10n, a)),
             ),

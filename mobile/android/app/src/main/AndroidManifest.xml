@@ -1,6 +1,19 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Required in every build type: the app talks to the Montra API. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!--
+      Phone notifications (MOB-005). Android 13+ asks at runtime; the app
+      requests it only after the person taps "Turn on push" in Settings →
+      Notifications and reads what is sent (lib/core/push).
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!--
+      "Find friends from your contacts" (FRND-003): read-only access to the
+      address book, requested only after the person gave the contacts_discovery
+      consent and tapped Find. Emails and numbers are hashed on the device;
+      only the hashes are sent and the list is never uploaded or kept.
+    -->
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
 
     <!--
       Backups are disabled: the refresh token lives in Keystore-backed storage
@@ -40,6 +53,17 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <!--
+              Think Twice share target: "Share" a product link from any app
+              into Montra. MainActivity.kt hands the shared text to Dart
+              (lib/core/share), which opens Think Twice → Add with the
+              first https link filled in. The link is never fetched.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!--
               Verified App Links for emailed links:
                 https://<montraLinkHost>/verify-email#token=...
                 https://<montraLinkHost>/reset-password#token=...
@@ -57,8 +81,25 @@
                 <data android:path="/reset-password" />
                 <data android:path="/groups/join" />
                 <data android:path="/communities/join" />
+                <!-- Google sign-in callback (AUTH-014): ?code=…&state=… -->
+                <data android:path="/auth/google/callback" />
             </intent-filter>
         </activity>
+        <!--
+          Push notifications: the default channel (created in MainActivity.kt
+          so it has the app's name and importance), the monochrome status-bar
+          icon and the accent colour. The server names the same channel id
+          (notifications.AndroidChannelID).
+        -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="montra_default" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_accent" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

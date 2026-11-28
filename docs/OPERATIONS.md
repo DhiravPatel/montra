@@ -132,7 +132,10 @@ refusal fallback beta. Usage and estimated cost are in `ai_usage`
   start-up. Rotating the key pair invalidates existing browser
   subscriptions; clients re-subscribe with the new public key.
 - FCM: set `FCM_PROJECT_ID` and `FCM_CREDENTIALS_FILE` (service-account
-  JSON mounted as a secret, never committed).
+  JSON mounted as a secret, never committed; owner steps in
+  docs/DEPLOYMENT.md §5.2). Messages carry identifiers only plus a
+  per-category collapse key; an `UNREGISTERED` token disables the
+  endpoint and the person is told in the app.
 - Email: SMTP settings per ADR-014. Digests go out from the hourly
   `notifications.digest_scan` job at 08:00 user-local time.
 - Without credentials the channel reports `not_configured` and in-app
@@ -235,10 +238,121 @@ DEFINER helpers `admin_jobs`, `admin_job_attempts` and `admin_job_retry`
   p95 (ADR-025), RLS denials, sign-in failure spikes, job backlog, dead
   jobs, a stalled worker, the deletion backlog, provider and notification
   failure rates, and AI spend. Each alert links its runbook.
-- **Traces:** not implemented. Request IDs join logs across the API and
-  worker. OpenTelemetry is a post-launch option.
+- **Traces:** OpenTelemetry, off by default (see "Distributed tracing"
+  below). Request IDs still join logs across the API and worker; with
+  tracing on, the access log line also carries `trace_id`.
+- **File scans:** `montra_file_scans_total{result}` (clean, infected,
+  unavailable, rejected, skipped) and the `filescan.clamd` circuit breaker.
 - **Imports:** `montra_import_rows_total` counts rows by outcome
   (imported, failed, duplicate).
+
+## Distributed tracing (OPS-004)
+
+The API and worker export OpenTelemetry spans over OTLP/HTTP when
+`TRACING_ENABLED=true`. Libraries: `go.opentelemetry.io/otel`,
+`otel/sdk` and `otel/exporters/otlp/otlptrace/otlptracehttp` v1.47.0
+(Apache-2.0, free). Nothing else changes when it is off (the default).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `TRACING_ENABLED` | `false` | export spans |
+| `TRACING_SAMPLE_RATIO` | `0.1` | share of new traces kept (0..1); a caller's sampled flag is not trusted, the ratio decides |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | collector base URL, e.g. `http://localhost:4318` (required when enabled; `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` also works) |
+| `OTEL_EXPORTER_OTLP_HEADERS`, `…_TIMEOUT`, `…_CERTIFICATE` | — | standard exporter settings (auth header for a hosted collector goes in the secret store) |
+
+`service.name` is `montra-api` or `montra-worker`, `service.version` is
+`APP_VERSION` (set by the image build argument) and the VCS revision
+stamped by `go build` is added when present. Graceful shutdown flushes
+buffered spans (5 s bound) after the HTTP server and worker drain.
+
+**Spans:**
+
+| Span | Name | Attributes |
+|---|---|---|
+| HTTP server | `<METHOD> <route template>`, e.g. `GET /api/v1/files/{fileId}/content` | method, `http.route`, status, `montra.operation_id`, `montra.request_id`, client kind, error code |
+| Database (pgx) | `<KIND> <table>`, e.g. `SELECT files` | `db.operation.name`, `db.collection.name`, SQLSTATE on failure — never SQL text or parameters |
+| Job | `job <type>` (new root per attempt) | type, job ID, attempt, max attempts, outcome, error code, correlation (request) ID |
+| Outbox relay | `outbox.relay` (non-empty batches only) | events, relayed, failed counts |
+| Outbound HTTP / SMTP / clamd | `<METHOD> <host>`, `smtp send <host>`, `clamd INSTREAM <host>` | host and port, status, error type — never paths, queries, headers or bodies |
+
+Incoming W3C `traceparent` headers are continued (the request ID is
+unchanged); trace context is not sent to third-party providers. Health
+probes and `/metrics` are not traced, and database queries outside a
+request or job (worker polling) get no span.
+
+**Pointing it at a collector (all free):**
+
+```sh
+# Jaeger all-in-one (UI on http://localhost:16686, OTLP/HTTP on 4318)
+docker run --rm -p 16686:16686 -p 4318:4318 jaegertracing/all-in-one:latest
+# or Grafana Tempo (OTLP/HTTP on 4318; query it from Grafana)
+# then, in backend/.env.local:
+TRACING_ENABLED=true
+TRACING_SAMPLE_RATIO=1
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+```
+
+Hosted environments point `OTEL_EXPORTER_OTLP_ENDPOINT` at their
+collector (an OpenTelemetry Collector, Grafana Tempo or Jaeger) over
+HTTPS. Redaction rules are in `docs/SECURITY.md`.
+
+## Upload malware scanning (JOB-001)
+
+Off by default: with `FILE_SCAN_CLAMD_ADDR` empty, uploads are marked
+`scan_status = skipped` and become `ready` on `files.complete`, as before.
+Setting it to a clamd TCP socket (`host:port`) turns scanning on. Montra
+speaks the clamd `INSTREAM` protocol itself (no extra dependency);
+`FILE_SCAN_TIMEOUT` (default `1m`) bounds one scan.
+
+**Flow and states** (`files.status` / `files.scan_status`):
+
+1. Upload content → `uploaded` / `not_scanned`.
+2. `files.complete` → `processing` / `not_scanned`, and the `files.scan`
+   job is queued in the same transaction (dedupe key per file, 12
+   attempts).
+3. The job streams the stored object to clamd:
+   - clean → `ready` / `clean`, audited (`scanned`), `file.ready` emitted;
+   - infected → `quarantined` / `infected` with `rejection_reason =
+     'malware detected'`, audited (`quarantined`, with the signature) and a
+     `file_malware_detected` security event (severity warning). The
+     object is never served; the owner can delete it;
+   - clamd unreachable → retried with exponential backoff through the
+     `filescan.clamd` circuit breaker (job code `file_scan_unavailable`,
+     or `provider_circuit_open` while the breaker is open). After the last
+     attempt the file is marked `error` (`scan_failed` audited) and stays
+     unservable; retry the dead job from `GET /api/v1/admin/jobs` once
+     clamd is back;
+   - clamd refuses the file (larger than its `StreamMaxLength`) → `error`
+     without retries. Keep `StreamMaxLength` ≥ `STORAGE_MAX_UPLOAD_BYTES`.
+
+While a file is not clean, downloads (`/files/{id}/access` and the signed
+`/files/{id}/content`) and every consumer that takes a file ID (receipts,
+imports, transaction attachments, bill documents, subscription invoices,
+group expense and settlement receipts, avatars) refuse with 409 CONFLICT
+and one of these detail codes; clients poll `GET /files/{id}` and retry:
+
+| Detail code | When |
+|---|---|
+| `file_scan_pending` | still being checked (`Retry-After: 5`) |
+| `file_infected` | quarantined: malware found |
+| `file_scan_failed` | could not be checked; upload it again |
+
+Turning scanning off while files are queued: the job marks them `skipped`
+and `ready`. Turning it on does not rescan files that are already ready.
+Generated exports and reports are created by Montra itself and are
+`skipped`.
+
+**Running clamd locally (optional):**
+
+```sh
+docker run --rm -p 3310:3310 --name clamd clamav/clamav:stable
+# first start downloads signatures (a few minutes); then in backend/.env.local:
+FILE_SCAN_CLAMD_ADDR=localhost:3310
+```
+
+Test with the EICAR test string (a harmless file every scanner reports):
+it is quarantined. Readiness reports `checks.file_scan` (`clamd` or
+`disabled`); clamd being down does not fail readiness — uploads wait.
 
 ## Runbooks
 

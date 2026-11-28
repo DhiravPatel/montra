@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { MoneyText } from '@/shared/components/MoneyText';
 import { EmptyState } from '@/shared/components/states';
+import { claimsReimbursedView } from '@/shared/finance/reimbursementView';
 import type { CashFlowTotals } from '@/shared/finance/types';
 import { formatBasisPoints } from '@/shared/formatting/dates';
 import { amountSign } from '@/shared/formatting/money';
@@ -19,9 +20,9 @@ function Stat({
   note?: string | null;
 }) {
   return (
-    <div className="rounded-lg border border-line p-4">
-      <dt className="text-sm text-fg-muted">{label}</dt>
-      <dd className="mt-1 text-2xl font-semibold text-fg">{children}</dd>
+    <div className="rounded-lg bg-surface-muted p-4 sm:p-5">
+      <dt className="text-sm font-medium text-fg-muted">{label}</dt>
+      <dd className="mt-1.5 text-2xl font-bold tracking-tight text-fg">{children}</dd>
       {note ? <dd className="mt-1 text-sm text-fg-muted">{note}</dd> : null}
     </div>
   );
@@ -39,6 +40,16 @@ export function CashFlowWidget({ summary, title, drill }: WidgetProps) {
   ) => {
     const before = previous.get(total.currency);
     return before ? t('dashboard.previous', { value: format(pick(before)) }) : null;
+  };
+  // Optional in the contract: with no view sent, nothing is called net or gross.
+  const view = summary.reimbursement_view;
+  const paidBack = (total: CashFlowTotals) => {
+    const shown = claimsReimbursedView(view, total.claims_reimbursed);
+    if (!shown || !total.claims_reimbursed) return null;
+    return t(
+      shown === 'net' ? 'dashboard.cashFlow.paidBackNet' : 'dashboard.cashFlow.paidBackGross',
+      { amount: format(total.claims_reimbursed) },
+    );
   };
   const netLabel = (total: CashFlowTotals) => {
     const sign = amountSign(total.net_cash_flow.amount);
@@ -106,6 +117,9 @@ export function CashFlowWidget({ summary, title, drill }: WidgetProps) {
                   count: total.transaction_count,
                 })}
               </p>
+              {paidBack(total) ? (
+                <p className="mt-1 text-sm text-fg-muted">{paidBack(total)}</p>
+              ) : null}
             </section>
           ))}
         </div>

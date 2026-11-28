@@ -7,6 +7,8 @@ import (
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humachi"
 	"github.com/go-chi/chi/v5"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
 )
 
 // APIVersion is the contract version published in OpenAPI.
@@ -38,7 +40,18 @@ func NewAPI(r chi.Router, enableDocs bool) huma.API {
 		cfg.OpenAPIPath = ""
 		cfg.SchemasPath = ""
 	}
-	return humachi.New(r, cfg)
+	api := humachi.New(r, cfg)
+	api.UseMiddleware(traceOperation)
+	return api
+}
+
+// traceOperation adds the operationId to the request's server span (a no-op
+// span when tracing is off).
+func traceOperation(ctx huma.Context, next func(huma.Context)) {
+	if op := ctx.Operation(); op != nil && op.OperationID != "" {
+		trace.SpanFromContext(ctx.Context()).SetAttributes(attribute.String("montra.operation_id", op.OperationID))
+	}
+	next(ctx)
 }
 
 // Cookie names (web sessions).

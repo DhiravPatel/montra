@@ -23,6 +23,7 @@ import 'package:montra_mobile/features/group_money/presentation/group_expense_de
 import 'package:montra_mobile/features/group_money/presentation/group_money_paths.dart';
 import 'package:montra_mobile/features/group_money/presentation/group_money_widgets.dart';
 import 'package:montra_mobile/features/receipts/presentation/file_actions.dart';
+import 'package:montra_mobile/features/splitwise_import/presentation/splitwise_import_chip.dart';
 
 /// One settlement with its lifecycle: the payer marks a planned payment
 /// paid, the payee confirms it (an admin confirms for a former member),
@@ -248,8 +249,33 @@ class _SettlementDetailScreenState
         const SizedBox(height: Insets.xs),
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: StatusLabel(text: status, tone: tone),
+          child: Wrap(
+            spacing: Insets.sm,
+            runSpacing: Insets.xs,
+            children: <Widget>[
+              StatusLabel(text: status, tone: tone),
+              if (s.convertedToIou)
+                StatusLabel(
+                  text: l10n.lbMovedBadge,
+                  tone: StatusTone.neutral,
+                  icon: Icons.handshake_outlined,
+                ),
+              if (s.importValue case final ImportMark mark)
+                ImportedRecordLabels(mark: mark),
+            ],
+          ),
         ),
+        if (s.iouId case final String iouId) ...<Widget>[
+          const SizedBox(height: Insets.xs),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => context.push(AppRoutes.lendBorrowIou(iouId)),
+              icon: const Icon(Icons.open_in_new),
+              label: Text(l10n.lbOpenIou),
+            ),
+          ),
+        ],
         const SizedBox(height: Insets.sm),
         Text(_statusHelp(l10n, s), style: theme.textTheme.bodyMedium),
         const SizedBox(height: Insets.md),

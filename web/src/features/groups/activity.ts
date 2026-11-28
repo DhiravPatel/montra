@@ -1,5 +1,11 @@
 import type { IconName } from '@/shared/components/Icon';
-import { groupExpensePath, groupRecurringPath, settlementPath } from '@/shared/config/paths';
+import {
+  groupExpensePath,
+  groupRecurringPath,
+  groupSplitwiseImportPath,
+  kittyPath,
+  settlementPath,
+} from '@/shared/config/paths';
 import { formatLocalDate, isLocalDate } from '@/shared/formatting/dates';
 import type { MessageKey, Translate } from '@/shared/i18n/types';
 import { groupTypeLabel, isGroupType } from './labels';
@@ -74,12 +80,110 @@ function linkFor(event: GroupActivity, groupId: string): string | null {
       : groupExpensePath(groupId, target);
   }
   switch (event.entity_type) {
+    case 'kitty':
+      return kittyPath(groupId, id);
     case 'group_expense':
       return groupExpensePath(groupId, id);
     case 'settlement':
       return settlementPath(groupId, id);
     case 'group_recurring_expense':
       return groupRecurringPath(groupId);
+    case 'splitwise_import':
+      // The import history (undo lives there while it's possible).
+      return groupSplitwiseImportPath(groupId);
+    default:
+      return null;
+  }
+}
+
+/** The close rule a closed kitty used (kitty_closed's summary card). */
+const closeRuleKey: Readonly<Record<NonNullable<GroupActivitySummary['close_rule']>, MessageKey>> =
+  {
+    return_by_usage: 'groups.activity.kittyRule.return_by_usage',
+    return_equally: 'groups.activity.kittyRule.return_equally',
+    return_by_contribution: 'groups.activity.kittyRule.return_by_contribution',
+    roll_over: 'groups.activity.kittyRule.roll_over',
+    donate: 'groups.activity.kittyRule.donate',
+  };
+
+/**
+ * Kitty events: kitty_started, kitty_closed (the summary card, with the
+ * close rule used) and kitty_position_moved. Their summary carries the
+ * kitty's name as typed.
+ */
+function kittyActivity(
+  event: GroupActivity,
+  actor: string,
+  t: Translate,
+): { text: string; icon: IconName } | null {
+  const name = typedText(event.summary.kitty_name);
+  switch (event.kind) {
+    case 'kitty_started':
+      return {
+        text: name
+          ? t('groups.activity.kitty_started_named', { actor, name })
+          : t('groups.activity.kitty_started', { actor }),
+        icon: 'wallet',
+      };
+    case 'kitty_closed': {
+      const closed = name
+        ? t('groups.activity.kitty_closed_named', { name })
+        : t('groups.activity.kitty_closed');
+      const rule = event.summary.close_rule;
+      return {
+        text: rule
+          ? t('groups.activity.kitty_closed_rule', {
+              closed,
+              rule: t(closeRuleKey[rule]),
+            })
+          : closed,
+        icon: 'check-circle',
+      };
+    }
+    case 'kitty_position_moved':
+      return {
+        text: name
+          ? t('groups.activity.kitty_position_moved_named', { actor, name })
+          : t('groups.activity.kitty_position_moved', { actor }),
+        icon: 'users',
+      };
+    default:
+      return null;
+  }
+}
+
+/** A whole-number count from a summary (it comes from the network). */
+function summaryCount(value: unknown): number | null {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
+/**
+ * Import from Splitwise: one entry per import or undo, with how many
+ * records it added or removed (never one entry per row).
+ */
+function splitwiseActivity(
+  event: GroupActivity,
+  actor: string,
+  t: Translate,
+): { text: string; icon: IconName } | null {
+  const count = summaryCount(event.summary.count);
+  switch (event.kind) {
+    case 'splitwise_imported':
+      return {
+        text:
+          count === null
+            ? t('groups.activity.splitwise_imported_generic', { actor })
+            : t('groups.activity.splitwise_imported', { actor, count }),
+        icon: 'download',
+      };
+    case 'splitwise_import_undone':
+      return {
+        text:
+          count === null
+            ? t('groups.activity.splitwise_import_undone_generic', { actor })
+            : t('groups.activity.splitwise_import_undone', { actor, count }),
+        icon: 'undo',
+      };
     default:
       return null;
   }
@@ -107,6 +211,12 @@ export function describeActivity(event: GroupActivity, context: ActivityContext)
 
   const simple = simpleEvents[event.kind];
   if (simple) return { text: t(simple.key, { actor }), icon: simple.icon, to };
+
+  const kitty = kittyActivity(event, actor, t);
+  if (kitty) return { ...kitty, to };
+
+  const splitwise = splitwiseActivity(event, actor, t);
+  if (splitwise) return { ...splitwise, to };
 
   switch (event.kind) {
     case 'group_created': {

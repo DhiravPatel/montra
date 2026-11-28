@@ -343,11 +343,11 @@ function InvitationRow({
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 gap-3">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
           <Icon name={link ? 'link' : 'user'} />
         </span>
         <div className="min-w-0 space-y-1">
-          <p className="font-medium break-words text-fg">{title}</p>
+          <p className="font-semibold break-words text-fg">{title}</p>
           <p className="text-sm text-fg-muted">{details.join(' · ')}</p>
           <StatusBadge
             tone={invitationStatusTone[invitation.status]}
@@ -482,7 +482,7 @@ export function InvitationsSection({ group, reload }: { group: GroupDetail; relo
         )}
         <section aria-labelledby={headingId} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 id={headingId} className="text-base font-semibold text-fg">
+            <h3 id={headingId} className="text-base font-bold tracking-tight text-fg">
               {t('groups.invite.listTitle')}
             </h3>
             <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm text-fg">

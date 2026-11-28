@@ -89,3 +89,80 @@ func TestTOTPVectors(t *testing.T) {
 		t.Fatal("stale code accepted")
 	}
 }
+
+func TestKeyringDerivePurpose(t *testing.T) {
+	base, err := NewKeyring([]Key{{ID: "k1", Key: bytes.Repeat([]byte{7}, 32)}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	mm, err := base.Derive("money_map")
+	if err != nil {
+		t.Fatal(err)
+	}
+	again, _ := base.Derive("money_map")
+	other, _ := base.Derive("other")
+	ct, kid, err := mm.Encrypt([]byte("plain"), []byte("aad"))
+	if err != nil || kid != "k1" {
+		t.Fatalf("encrypt: %v %s", err, kid)
+	}
+	if pt, err := again.Decrypt(ct, kid, []byte("aad")); err != nil || string(pt) != "plain" {
+		t.Fatalf("same purpose must decrypt: %v", err)
+	}
+	if _, err := base.Decrypt(ct, kid, []byte("aad")); err == nil {
+		t.Fatal("the base keyring must not open a derived purpose")
+	}
+	if _, err := other.Decrypt(ct, kid, []byte("aad")); err == nil {
+		t.Fatal("another purpose must not open it")
+	}
+	if _, err := base.Derive(""); err == nil {
+		t.Fatal("empty purpose")
+	}
+}
+
+func TestKeyringFingerprint(t *testing.T) {
+	a, _ := NewKeyring([]Key{{ID: "k1", Key: bytes.Repeat([]byte{7}, 32)}})
+	b, _ := NewKeyring([]Key{{ID: "k1", Key: bytes.Repeat([]byte{8}, 32)}})
+	x1, x2 := a.Fingerprint([]byte("x")), a.Fingerprint([]byte("x"))
+	if x1 != x2 || x1 == a.Fingerprint([]byte("y")) {
+		t.Fatal("fingerprint must be stable and distinguish inputs")
+	}
+	if a.Fingerprint([]byte("x")) == b.Fingerprint([]byte("x")) {
+		t.Fatal("fingerprint must depend on the key")
+	}
+}
+
+// A derived purpose keyring rotates like the base one: with a new primary
+// key added in front, ciphertext under the old key still opens, new
+// ciphertext uses the new key ID, and a ring without the old key cannot
+// open the old ciphertext.
+func TestKeyringDeriveRotation(t *testing.T) {
+	k1 := Key{ID: "k1", Key: bytes.Repeat([]byte{7}, 32)}
+	k2 := Key{ID: "k2", Key: bytes.Repeat([]byte{9}, 32)}
+	before, _ := NewKeyring([]Key{k1})
+	after, _ := NewKeyring([]Key{k2, k1})
+	only2, _ := NewKeyring([]Key{k2})
+	oldRing, _ := before.Derive("money_map")
+	newRing, _ := after.Derive("money_map")
+	onlyNew, _ := only2.Derive("money_map")
+	aad := []byte("money_map:entry:row")
+	ct, kid, err := oldRing.Encrypt([]byte("old"), aad)
+	if err != nil || kid != "k1" {
+		t.Fatalf("old encrypt: %v %s", err, kid)
+	}
+	if pt, err := newRing.Decrypt(ct, kid, aad); err != nil || string(pt) != "old" {
+		t.Fatalf("old ciphertext after rotation: %v", err)
+	}
+	ct2, kid2, err := newRing.Encrypt([]byte("new"), aad)
+	if err != nil || kid2 != "k2" || newRing.PrimaryKeyID() != "k2" {
+		t.Fatalf("new writes use the new key: %v %s", err, kid2)
+	}
+	if _, err := oldRing.Decrypt(ct2, kid2, aad); err == nil {
+		t.Fatal("the old ring cannot know the new key")
+	}
+	if _, err := onlyNew.Decrypt(ct, kid, aad); err == nil {
+		t.Fatal("without the old key the old ciphertext must not open")
+	}
+	if _, err := newRing.Decrypt(ct, kid, []byte("money_map:entry:other")); err == nil {
+		t.Fatal("another row's associated data must not open it")
+	}
+}

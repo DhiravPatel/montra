@@ -13,6 +13,7 @@ import 'package:montra_mobile/features/moderation/data/moderation_api.dart';
 import '../../helpers/challenges_fakes.dart';
 import '../../helpers/communities_fakes.dart';
 import '../../helpers/fakes.dart';
+import '../../helpers/files_fakes.dart';
 
 /// Request shapes of every community, challenge and moderation operation
 /// (method, path, query and body), answered with live-shaped JSON that the
@@ -95,6 +96,12 @@ void main() {
     if (is_('POST', '/communities/[^/]+/moderation/actions') ||
         is_('POST', '/moderation/actions/[^/]+/reverse')) {
       return envelope(modAction().toJson());
+    }
+    if (is_('GET', '/files/[^/]+')) {
+      return envelope(<String, Object?>{
+        ...fileDtoJson(id: 'f-1', purpose: 'community_media'),
+        'status': 'processing',
+      });
     }
     if (is_('GET', '/challenges')) {
       return page(<Object?>[challenge().toJson()], next: 'c2');
@@ -311,6 +318,55 @@ void main() {
     expect(sent(13).path, '/comments/cmt-1/reactions/support');
     expect(sent(14).path, '/posts/post-1/reports');
     expect(sent(14).body, <String, Object?>{'details': 'x', 'reason': 'spam'});
+  });
+
+  test('post images: sent in order with alt text, decoded with their size; '
+      'uploads polled and discarded', () async {
+    final CommunitiesApi api = CommunitiesApi(client);
+    await api.createPost(
+      'com-1',
+      const CommunityPostInput(
+        title: 'Board',
+        images: <CommunityPostImageInput>[
+          CommunityPostImageInput(fileId: 'f-2', altText: 'Budget board'),
+          CommunityPostImageInput(fileId: 'f-1'),
+        ],
+      ),
+    );
+    await api.updatePost(
+      'post-1',
+      const CommunityPostInput(
+        title: 'Board',
+        images: <CommunityPostImageInput>[],
+      ),
+    );
+    final FileDto file = await api.uploadStatus('f-1');
+    await api.deleteUpload('f-1');
+    expect(sent(0).body, <String, Object?>{
+      'images': <Object?>[
+        <String, Object?>{'alt_text': 'Budget board', 'file_id': 'f-2'},
+        <String, Object?>{'file_id': 'f-1'},
+      ],
+      'title': 'Board',
+    });
+    expect(sent(1).body, <String, Object?>{
+      'images': <Object?>[],
+      'title': 'Board',
+    });
+    expect((sent(2).method, sent(2).path), ('GET', '/files/f-1'));
+    expect(file.status, FileDtoStatus.processing);
+    expect((sent(3).method, sent(3).path), ('DELETE', '/files/f-1'));
+    final CommunityPostDto p = CommunityPostDto.fromJson(
+      postJson(
+        images: <Map<String, Object?>>[
+          postImageJson('img-1', 0, alt: 'Receipt'),
+        ],
+        imageCount: 2,
+      ),
+    );
+    expect(p.images.single.width, 1600);
+    expect(p.images.single.altText, 'Receipt');
+    expect(p.imageCount, 2);
   });
 
   test('community moderation: queue, act, appeals, log, reverse', () async {

@@ -15,6 +15,7 @@ import (
 	"montra/backend/internal/domain/currency"
 	"montra/backend/internal/domain/ledger"
 	"montra/backend/internal/domain/money"
+	"montra/backend/internal/domain/transfer"
 	"montra/backend/internal/platform/apperr"
 	"montra/backend/internal/platform/database"
 	"montra/backend/internal/platform/idempotency"
@@ -50,7 +51,7 @@ type TransactionDTO struct {
 	ID                    uuid.UUID       `json:"id"`
 	AccountID             uuid.UUID       `json:"account_id"`
 	AccountName           string          `json:"account_name"`
-	Type                  string          `json:"type" enum:"expense,income,transfer,refund,reimbursement,adjustment,opening_balance,group_expense,settlement"`
+	Type                  string          `json:"type" enum:"expense,income,transfer,refund,reimbursement,adjustment,opening_balance,group_expense,settlement,lending_transfer,kitty_transfer"`
 	Direction             string          `json:"direction" enum:"inflow,outflow"`
 	Status                string          `json:"status" enum:"draft,pending,posted,voided,reversed"`
 	Amount                apitypes.Money  `json:"amount"`
@@ -66,6 +67,7 @@ type TransactionDTO struct {
 	Merchant              *MerchantRef    `json:"merchant,omitempty"`
 	PaymentMethodID       *uuid.UUID      `json:"payment_method_id,omitempty"`
 	Description           *string         `json:"description,omitempty"`
+	DescriptionCode       *string         `json:"description_code,omitempty" enum:"atm_withdrawal,cash_deposit,atm_fee,cash_count_unexplained" doc:"A transaction Montra recorded for you (Cash Drawer) names itself with this code, never stored English: show its label in your language when there is no merchant and no description (description holds only text you typed)"`
 	Notes                 *string         `json:"notes,omitempty"`
 	LocationText          *string         `json:"location_text,omitempty"`
 	Tags                  []TagRef        `json:"tags"`
@@ -88,6 +90,18 @@ type TransactionDTO struct {
 	CreatedAt             time.Time       `json:"created_at"`
 	UpdatedAt             time.Time       `json:"updated_at"`
 	DeletedAt             *time.Time      `json:"deleted_at,omitempty"`
+	// Reimbursement Claims (ADR-060), your own transactions only.
+	Reimbursable    *ReimbursableRef `json:"reimbursable,omitempty" doc:"Set when you marked this expense reimbursable (Reimbursement Claims)"`
+	ClaimReimbursed *apitypes.Money  `json:"claim_reimbursed,omitempty" doc:"What employers paid back of this expense through reimbursement claims (absent when nothing)"`
+	ClaimSettled    *apitypes.Money  `json:"claim_settled,omitempty" doc:"An incoming reimbursement paying reimbursement claims: the part that settles them (never income or spending); the rest of it is other income"`
+}
+
+// ReimbursableRef is an expense's reimbursable mark (Reimbursement Claims).
+type ReimbursableRef struct {
+	PayerID   uuid.UUID  `json:"payer_id"`
+	PayerName string     `json:"payer_name"`
+	Status    string     `json:"status" enum:"unclaimed,in_claim,reimbursed,written_off" doc:"unclaimed: not in a claim yet; in_claim: in a draft, submitted or approved claim; reimbursed: in a paid or closed claim; written_off: rejected and given up"`
+	ClaimID   *uuid.UUID `json:"claim_id,omitempty" doc:"The claim it is in (in_claim or reimbursed)"`
 }
 
 const txSelect = `select t.id, t.account_id, a.name, t.type, t.direction, t.status, t.amount_minor, t.currency,
@@ -104,7 +118,8 @@ const txSelect = `select t.id, t.account_id, a.name, t.type, t.direction, t.stat
 	   from transaction_tags tt join tags tg on tg.id = tt.tag_id where tt.transaction_id = t.id), '[]'::jsonb),
 	t.version, t.created_at, t.updated_at, t.deleted_at, t.user_id,
 	coalesce((select ge.group_id from group_expenses ge where ge.id = t.group_expense_id),
-	   (select st.group_id from settlements st where st.id = t.settlement_id))
+	   (select st.group_id from settlements st where st.id = t.settlement_id)),
+	` + reimbursableSelect + `, t.claim_reimbursed_minor, t.claim_settled_minor, t.description_code
 	from transactions t join financial_accounts a on a.id = t.account_id
 	left join categories c on c.id = t.category_id left join merchants mer on mer.id = t.merchant_id`
 
@@ -118,17 +133,21 @@ func scanTx(r pgx.Row, me uuid.UUID) (*TransactionDTO, error) {
 	var catID, catParent, merID *uuid.UUID
 	var catName, catIcon, catColor, catKey, merName *string
 	var share *int64
-	var tagsJSON []byte
+	var tagsJSON, reimbJSON []byte
 	var owner uuid.UUID
+	var claimReimbursed, claimSettled int64
 	if err := r.Scan(&t.ID, &t.AccountID, &t.AccountName, &t.Type, &t.Direction, &t.Status, &amount, &cur,
 		&origAmt, &origCur, &t.FXRate, &t.FXRateSource, &t.FXRateAt, &t.OccurredAt, &localDate, &t.Timezone, &t.PostedAt,
 		&catID, &catName, &catIcon, &catColor, &catParent, &catKey, &merID, &merName, &t.PaymentMethodID, &t.Description, &t.Notes, &t.LocationText,
 		&t.OriginalTransactionID, &t.TransferID, &t.RecurringRuleID, &t.GroupExpenseID, &t.SettlementID, &t.ReceiptID,
 		&share, &t.Source, &t.ExternalID, &t.ReconciliationState, &t.IsCorrection, &refunded, &t.AttachmentCount, &tagsJSON,
-		&t.Version, &t.CreatedAt, &t.UpdatedAt, &t.DeletedAt, &owner, &t.GroupID); err != nil {
+		&t.Version, &t.CreatedAt, &t.UpdatedAt, &t.DeletedAt, &owner, &t.GroupID, &reimbJSON, &claimReimbursed, &claimSettled, &t.DescriptionCode); err != nil {
 		return nil, err
 	}
 	t.Amount = m(amount, cur)
+	if owner == me {
+		t.Reimbursable, t.ClaimReimbursed, t.ClaimSettled = claimView(reimbJSON, claimReimbursed, claimSettled, cur)
+	}
 	t.RefundedTotal = m(refunded, cur)
 	t.LocalDate = LocalDateString(localDate)
 	t.Owned = owner == me
@@ -204,6 +223,8 @@ type TransactionInput struct {
 	TagNames              []string    `json:"tag_names,omitempty" maxItems:"20" doc:"Created when missing"`
 	OriginalTransactionID *uuid.UUID  `json:"original_transaction_id,omitempty" doc:"Required for reimbursements; optional link for refunds"`
 	IsCorrection          bool        `json:"is_correction,omitempty" doc:"Explicit correction allowing refunds above the original"`
+	// CashEnvelope is the Cash Drawer envelope a cash expense is paid from.
+	CashEnvelope *TransactionCashEnvelopeInput `json:"cash_envelope,omitempty" doc:"Cash Drawer: the envelope this expense is paid from (your own cash accounts, expenses only). When the envelope would go below zero the request answers 422 envelope_would_go_negative (params available, shortfall) unless cover or allow_negative is set. Omitted: the envelope linked to the category, else Unassigned."`
 }
 
 // DuplicateHint explains a possible duplicate (never auto-merged).
@@ -219,6 +240,8 @@ type DuplicateHint struct {
 type CreateResult struct {
 	Transaction        TransactionDTO  `json:"transaction"`
 	PossibleDuplicates []DuplicateHint `json:"possible_duplicates"`
+	// CashEnvelope says which envelope a cash expense is paid from.
+	CashEnvelope *TransactionCashEnvelopeDTO `json:"cash_envelope,omitempty" doc:"Present when cash_envelope was sent: the envelope the expense is paid from"`
 }
 
 // CreateTransaction creates a transaction idempotently.
@@ -231,19 +254,7 @@ func (s *Service) CreateTransaction(ctx context.Context, key string, in Transact
 	var replayed bool
 	err = s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
 		res, replayed, err = idempotency.Run(ctx, tx, uid, key, "transaction.create", in, func() (CreateResult, error) {
-			id, err := s.createTx(ctx, tx, uid, in, "manual", nil)
-			if err != nil {
-				return CreateResult{}, err
-			}
-			t, err := getTx(ctx, tx, id, uid)
-			if err != nil {
-				return CreateResult{}, err
-			}
-			dups, err := findDuplicates(ctx, tx, t)
-			if err != nil {
-				return CreateResult{}, err
-			}
-			return CreateResult{Transaction: *t, PossibleDuplicates: dups}, nil
+			return s.CreateManualInTx(ctx, tx, uid, in)
 		})
 		return err
 	})
@@ -251,6 +262,40 @@ func (s *Service) CreateTransaction(ctx context.Context, key string, in Transact
 		return nil, false, database.MapError(err)
 	}
 	return &res, replayed, nil
+}
+
+// CreateManualInTx is the whole of a hand-made create (POST /transactions)
+// inside the caller's transaction: the transaction with source "manual",
+// its Cash Drawer envelope when one was sent, the Automation Rules, and the
+// result with its duplicate hints. CreateTransaction runs exactly this, and
+// so does Quick Add's one-tap use (ADR-071), so a one-tap transaction is an
+// ordinary transaction. The caller provides idempotency.
+func (s *Service) CreateManualInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in TransactionInput) (CreateResult, error) {
+	id, err := s.createTx(ctx, tx, uid, in, "manual", nil)
+	if err != nil {
+		return CreateResult{}, err
+	}
+	var env *TransactionCashEnvelopeDTO
+	if in.CashEnvelope != nil {
+		if s.CashEnvelope == nil {
+			return CreateResult{}, apperr.FieldError("body.cash_envelope", "Envelopes are not available.")
+		}
+		if env, err = s.CashEnvelope(ctx, tx, uid, id, in); err != nil {
+			return CreateResult{}, err
+		}
+	}
+	if err := s.automationCreated(ctx, tx, uid, id, in, "manual"); err != nil {
+		return CreateResult{}, err
+	}
+	t, err := getTx(ctx, tx, id, uid)
+	if err != nil {
+		return CreateResult{}, err
+	}
+	dups, err := findDuplicates(ctx, tx, t)
+	if err != nil {
+		return CreateResult{}, err
+	}
+	return CreateResult{Transaction: *t, PossibleDuplicates: dups, CashEnvelope: env}, nil
 }
 
 // Provenance carries source details for system-created transactions
@@ -267,8 +312,27 @@ type Provenance struct {
 
 // CreateInTx creates a transaction inside an existing transaction (used by
 // imports, receipts and recurring generation).
+// Automation Rules run on it inside tx (ADR-058).
 func (s *Service) CreateInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in TransactionInput, source string, prov *Provenance) (uuid.UUID, error) {
-	return s.createTx(ctx, tx, uid, in, source, prov)
+	return s.CreateInTxThen(ctx, tx, uid, in, source, prov, nil)
+}
+
+// CreateInTxThen is CreateInTx with a step between the create and the
+// Automation Rules: what the feature records with the new transaction (for
+// example a Cash Drawer envelope choice) exists before the rules run, so
+// they see it as the person's choice, as POST /transactions does.
+func (s *Service) CreateInTxThen(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in TransactionInput, source string, prov *Provenance,
+	then func(id uuid.UUID) error) (uuid.UUID, error) {
+	id, err := s.createTx(ctx, tx, uid, in, source, prov)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	if then != nil {
+		if err := then(id); err != nil {
+			return uuid.Nil, err
+		}
+	}
+	return id, s.automationCreated(ctx, tx, uid, id, in, source)
 }
 
 func (s *Service) createTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in TransactionInput, source string, prov *Provenance) (uuid.UUID, error) {
@@ -377,6 +441,9 @@ func (s *Service) createTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Tra
 		}
 		if !ledger.RefundableTypes(oType) || oStatus == ledger.StatusVoided {
 			return uuid.Nil, apperr.Rule("original_not_refundable", "Only active expenses can be refunded or reimbursed.", nil)
+		}
+		if err := refuseClaimLinked(ctx, tx, *in.OriginalTransactionID); err != nil {
+			return uuid.Nil, err
 		}
 		if oCur != acctCur {
 			return uuid.Nil, apperr.Rule("currency_mismatch", "The refund must be in the same currency as the original transaction.",
@@ -495,12 +562,8 @@ func (s *Service) createTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Tra
 // ratePerUnit derives the exact conversion rate (account units per one
 // original unit) from the two amounts, at 12 decimal places.
 func ratePerUnit(amount int64, cur string, orig int64, origCur string) string {
-	r := new(big.Rat).SetFrac64(amount, orig)
-	r.Mul(r, new(big.Rat).SetFrac(pow10(currency.Exponent(origCur)), pow10(currency.Exponent(cur))))
-	return money.FormatRate(r)
+	return money.FormatRate(transfer.RatePerUnit(amount, cur, orig, origCur))
 }
-
-func pow10(n int) *big.Int { return new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(n)), nil) }
 
 var digitRun = regexp.MustCompile(`(?:\d[ -]?){13,19}`)
 var secretWords = regexp.MustCompile(`(?i)\b(cvv|cvc|upi pin|otp|one[- ]time password|netbanking password)\b\s*[:=]?\s*\d{3,8}`)

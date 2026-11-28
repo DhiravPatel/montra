@@ -44,6 +44,113 @@ export const dashboardApi = {
   },
 };
 
+/**
+ * Think Twice at a glance (the think_twice widget; GET /think-twice/summary).
+ * Same key as the Think Twice screens, so their writes refresh it.
+ */
+export function useThinkTwiceSummary() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'think-twice', 'summary'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/think-twice/summary', { signal })),
+  });
+}
+
+/** What employers owe and open claims (the claims widget; same key as Reimbursement Claims). */
+export function useClaimsSummary() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'claims', 'summary'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/claims/summary', { signal })),
+  });
+}
+
+/** Lend & Borrow totals and the next promise date (the lend_borrow widget; same key as the feature's). */
+export function useLendBorrowSummary() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'lend-borrow', 'summary'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/lend-borrow/summary', { signal })),
+  });
+}
+
+/**
+ * Open loans: outstanding and monthly EMI per currency, the next EMI and
+ * the debt-free date (the loans widget; same key as the Loans screens).
+ */
+export function useLoansSummary() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'loans', 'summary'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/loans/summary', { signal })),
+  });
+}
+
+/**
+ * Tax Saver this financial year: each category against its limit, sources to
+ * confirm and the limits table's FY, Act and review status (the tax_saver
+ * widget; same key as the Tax Saver screens). `show` says whether to draw it
+ * (January–March, or pinned).
+ */
+export function useTaxSaverSummary() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'tax-saver', 'summary'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/tax-saver/summary', { signal })),
+  });
+}
+
+/**
+ * Managed credit cards: outstanding, limits and utilization per currency,
+ * the soonest due date and what needs attention (the cards widget; same key
+ * as the Credit Card Manager screens).
+ */
+export function useCardsSummary() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'cards', 'summary'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/cards/summary', { signal })),
+  });
+}
+
+/**
+ * Upcoming gift events in your register and the one you co-edit (the
+ * gift_events widget; same key as the Gift Register screens).
+ */
+export function useGiftUpcoming() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'gift-register', 'upcoming', 30, 5] as const,
+    queryFn: ({ signal }) =>
+      apiData(
+        api.GET('/gift-register/upcoming', { params: { query: { days: 30, limit: 5 } }, signal }),
+      ),
+  });
+}
+
+/**
+ * Things I Own at a glance: coverage ending soon and services due (the
+ * ownership widget; same key as the Things I Own screens).
+ */
+export function useOwnershipSummary() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'things-i-own', 'summary'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/owned-items/summary', { signal })),
+  });
+}
+
+/**
+ * My open kitties across groups with cash on hand and my position (the
+ * kitty widget; same key as the Kitty screens, so their writes refresh it).
+ */
+export function useMyKitties() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'kitty', 'mine'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/kitties', { signal })),
+  });
+}
+
+/** The caller's cash drawers (the cash_drawer widget; GET /cash-drawer). */
+export function useCashDrawers() {
+  return useQuery({
+    queryKey: [...financeKeys.all, 'cash-drawer', 'drawers'] as const,
+    queryFn: ({ signal }) => apiData(api.GET('/cash-drawer', { signal })),
+  });
+}
+
 export function useDashboardSummary(query: DashboardQuery, enabled: boolean) {
   return useQuery({
     queryKey: financeKeys.dashboard(query),

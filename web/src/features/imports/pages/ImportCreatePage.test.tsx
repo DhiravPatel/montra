@@ -96,9 +96,14 @@ describe('ImportCreatePage: account and file', () => {
       'accept',
       expect.stringContaining('.csv') as string,
     );
-    expect(screen.getByLabelText('Statement file').getAttribute('accept')).not.toContain('pdf');
+    expect(screen.getByLabelText('Statement file').getAttribute('accept')).toContain(
+      'application/pdf',
+    );
+    expect(screen.getByLabelText('Statement file')).toHaveAccessibleDescription(
+      /CSV, XLSX, OFX, QFX or a text-based PDF, up to 10 MB\./,
+    );
     expect(
-      screen.getByText(/PDF statements can’t be imported, because reading them needs AI/),
+      screen.getByText(/PDF statements downloaded from net banking work.*without AI.*Scanned/),
     ).toBeInTheDocument();
   });
 
@@ -113,7 +118,7 @@ describe('ImportCreatePage: account and file', () => {
     );
   });
 
-  it('refuses PDFs, other types and oversized files before uploading anything', async () => {
+  it('refuses other types and oversized files before uploading anything', async () => {
     const intents: unknown[] = [];
     server.use(
       http.post(`${API}/files/upload-intent`, () => {
@@ -129,14 +134,6 @@ describe('ImportCreatePage: account and file', () => {
     await user.click(screen.getByRole('button', { name: 'Upload and read' }));
     await waitFor(() => {
       expect(input).toHaveAccessibleDescription(/Choose a statement file\./);
-    });
-
-    await user.upload(input, statementFile('statement.pdf', 'application/pdf'));
-    await user.click(screen.getByRole('button', { name: 'Upload and read' }));
-    await waitFor(() => {
-      expect(input).toHaveAccessibleDescription(
-        /PDF statements can’t be imported\. Choose a CSV, XLSX or OFX file\./,
-      );
     });
 
     await user.upload(input, statementFile('notes.txt', 'text/plain'));

@@ -13,8 +13,10 @@ import 'package:montra_mobile/core/widgets/money_text.dart';
 import 'package:montra_mobile/core/widgets/state_views.dart';
 import 'package:montra_mobile/features/group_money/application/group_money_providers.dart';
 import 'package:montra_mobile/features/group_money/domain/group_money_display.dart';
+import 'package:montra_mobile/features/kitty/presentation/kitty_expense_payer.dart';
 import 'package:montra_mobile/features/people/application/people_providers.dart';
 import 'package:montra_mobile/features/people/presentation/people_pickers.dart';
+import 'package:montra_mobile/features/splitwise_import/presentation/splitwise_import_chip.dart';
 
 /// Loads the people of [groupId] (members, roles, currency) and builds
 /// [builder] with them; loading and error states fill [title]'s page.
@@ -494,7 +496,12 @@ Future<String?> showMemberPicker(
           if (members.every((GroupMemberDto m) => exclude.contains(m.userId)))
             Padding(
               padding: const EdgeInsets.all(Insets.md),
-              child: Text(l10n.gxNoOneToPick),
+              child: Text(
+                l10n.gxNoOneToPick,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
         ],
       ),
@@ -539,18 +546,36 @@ class ExpenseSummaryTile extends ConsumerWidget {
       if (e.status != GroupExpenseDtoStatus.active) statusText,
     ];
     return ListTile(
-      leading: Icon(
-        e.status == GroupExpenseDtoStatus.disputed
-            ? Icons.report_outlined
-            : e.status == GroupExpenseDtoStatus.deleted
-            ? Icons.delete_outline
-            : Icons.receipt_long_outlined,
+      leading: CircleAvatar(
+        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+        foregroundColor: theme.colorScheme.onSurfaceVariant,
+        child: Icon(
+          e.status == GroupExpenseDtoStatus.disputed
+              ? Icons.report_outlined
+              : e.status == GroupExpenseDtoStatus.deleted
+              ? Icons.delete_outline
+              : Icons.receipt_long_outlined,
+          size: 20,
+        ),
       ),
       title: Text(e.description),
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+        ),
+        child: MoneyText(
+          e.amount,
+          textAlign: TextAlign.end,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          MoneyText(e.amount, style: theme.textTheme.titleSmall),
+          if (e.paidByKitty case final KittyPayerDto kitty)
+            KittyBadge(name: kitty.name),
+          if (e.importValue case final ImportMark mark)
+            ImportedRecordLabels(mark: mark),
           Text(lines.join('\n')),
         ],
       ),

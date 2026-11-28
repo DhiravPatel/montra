@@ -222,6 +222,45 @@ describe('GroupExpensesPage', () => {
     ]);
   });
 
+  it('marks imported expenses in the list, and net entries as such', async () => {
+    serveMoneyGroup();
+    server.use(
+      http.get(`${API}/groups/:id/expenses`, () =>
+        HttpResponse.json(
+          envelope([
+            makeGroupExpense({
+              import: {
+                source: 'splitwise',
+                batch_id: '5b5b5b5b-0000-4000-8000-000000000001',
+                net: false,
+              },
+            }),
+            makeGroupExpense({
+              id: EXPENSE_2,
+              description: 'Trip dinner',
+              import: {
+                source: 'splitwise',
+                batch_id: '5b5b5b5b-0000-4000-8000-000000000001',
+                net: true,
+              },
+            }),
+            makeGroupExpense({ id: EXPENSE_3, description: 'Electricity' }),
+          ]),
+        ),
+      ),
+    );
+    renderRoute(PATH, { user: signedIn() });
+    await findPageHeading('Expenses');
+    const row = async (name: string) => (await screen.findByRole('link', { name })).closest('li')!;
+    expect(
+      within(await row('Groceries')).getByText('Imported from Splitwise', { exact: true }),
+    ).toBeInTheDocument();
+    expect(
+      within(await row('Trip dinner')).getByText('Imported from Splitwise (net)', { exact: true }),
+    ).toBeInTheDocument();
+    expect(within(await row('Electricity')).queryByText(/Imported from Splitwise/)).toBeNull();
+  });
+
   it('shows a first-use empty state with the add action', async () => {
     serveMoneyGroup();
     server.use(http.get(`${API}/groups/:id/expenses`, () => HttpResponse.json(envelope([]))));

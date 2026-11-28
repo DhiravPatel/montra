@@ -453,7 +453,12 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
           ),
           const SizedBox(height: Insets.sm),
           if (_interests.isEmpty)
-            Text(l10n.profileEditInterestsNone)
+            Text(
+              l10n.profileEditInterestsNone,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            )
           else
             Wrap(
               spacing: Insets.sm,
@@ -568,7 +573,11 @@ class ProfileAvatar extends ConsumerWidget {
     final String? id = fileId;
     final DownloadedFile? file = id == null
         ? null
-        : ref.watch(privateFileProvider(id)).value;
+        : ref
+              .watch(
+                privateImageProvider((fileId: id, variant: FileVariant.thumb)),
+              )
+              .value;
     final Widget initials = Text(
       initialsOf(name),
       style: TextStyle(fontSize: radius * 0.7),
