@@ -224,6 +224,7 @@
     <node id="doc:DISASTER_RECOVERY.md"><data key="label">DISASTER_RECOVERY.md</data><data key="ntype">doc</data><data key="nprops">{"file": "docs/DISASTER_RECOVERY.md", "title": "Montra — Disaster Recovery"}</data></node>
     <node id="doc:FEATURES.md"><data key="label">FEATURES.md</data><data key="ntype">doc</data><data key="nprops">{"file": "docs/FEATURES.md", "title": "Montra — Features and How They Work"}</data></node>
     <node id="doc:FEATURE_COVERAGE.md"><data key="label">FEATURE_COVERAGE.md</data><data key="ntype">doc</data><data key="nprops">{"file": "docs/FEATURE_COVERAGE.md", "title": "Montra — Feature Coverage"}</data></node>
+    <node id="doc:FEATURE_IDEAS.md"><data key="label">FEATURE_IDEAS.md</data><data key="ntype">doc</data><data key="nprops">{"file": "docs/FEATURE_IDEAS.md", "title": "Montra: Feature Review and Ideas"}</data></node>
     <node id="doc:IMPLEMENTATION_PLAN.md"><data key="label">IMPLEMENTATION_PLAN.md</data><data key="ntype">doc</data><data key="nprops">{"file": "docs/IMPLEMENTATION_PLAN.md", "title": "Montra — Implementation Plan"}</data></node>
     <node id="doc:IMPLEMENTATION_STATUS.md"><data key="label">IMPLEMENTATION_STATUS.md</data><data key="ntype">doc</data><data key="nprops">{"file": "docs/IMPLEMENTATION_STATUS.md", "title": "Montra — Implementation Status"}</data></node>
     <node id="doc:INCIDENT_RESPONSE.md"><data key="label">INCIDENT_RESPONSE.md</data><data key="ntype">doc</data><data key="nprops">{"file": "docs/INCIDENT_RESPONSE.md", "title": "Montra — Incident Response"}</data></node>
@@ -927,7 +928,7 @@
     <node id="flow:feature-3.53"><data key="label">§3.53 Money Health Check</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.53", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:feature-3.54"><data key="label">§3.54 Weekly Review</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.54", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:feature-3.6"><data key="label">§3.6 Categories, merchants, tags and rules</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.6", "status": "implemented", "steps": 5}</data></node>
-    <node id="flow:feature-3.7"><data key="label">§3.7 Budgets and alerts</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.7", "status": "implemented", "steps": 7}</data></node>
+    <node id="flow:feature-3.7"><data key="label">§3.7 Budgets and alerts</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.7", "status": "implemented", "steps": 8}</data></node>
     <node id="flow:feature-3.8"><data key="label">§3.8 Recurring rules, bills and the calendar</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.8", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:feature-3.9"><data key="label">§3.9 Subscriptions and detection</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.9", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:journey-01"><data key="label">Journey 1: Register and verify</data><data key="ntype">flow</data><data key="nprops">{"number": 1, "source": "spec §14", "status": "implemented"}</data></node>
@@ -2662,7 +2663,7 @@
     <node id="pkg:domain/settlement"><data key="label">domain/settlement</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/settlement", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:domain/split"><data key="label">domain/split</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/split", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:domain/splitwise"><data key="label">domain/splitwise</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/splitwise", "files": 4, "kind": "domain"}</data></node>
-    <node id="pkg:domain/statement"><data key="label">domain/statement</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/statement", "files": 6, "kind": "domain"}</data></node>
+    <node id="pkg:domain/statement"><data key="label">domain/statement</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/statement", "files": 7, "kind": "domain"}</data></node>
     <node id="pkg:domain/statement/pdfgen"><data key="label">domain/statement/pdfgen</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/statement/pdfgen", "files": 2, "kind": "domain"}</data></node>
     <node id="pkg:domain/subdetect"><data key="label">domain/subdetect</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/subdetect", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:domain/taxcalc"><data key="label">domain/taxcalc</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/taxcalc", "files": 1, "kind": "domain"}</data></node>
@@ -4336,7 +4337,7 @@
     <node id="step:feature-3.10/06"><data key="label">`POST /receipts/{id}/unlink`, `POST /receipts/{id}/discard` and `POST /receipts/{id}/restore` (optional `?version=`) are audited.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.10", "order": 6}</data></node>
     <node id="step:feature-3.10/07"><data key="label">`GET /receipts` is the inbox, newest first, cursor-paged, filtered by status.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.10", "order": 7}</data></node>
     <node id="step:feature-3.11/01"><data key="label">Upload the file with purpose `statement_import`, then `POST /imports` (with `Idempotency-Key`) naming the account. The batch is `uploaded`; `imports.parse` …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.11", "order": 1}</data></node>
-    <node id="step:feature-3.11/02"><data key="label">The parser suggests a mapping with `mapping_note_codes` (`no_header_row`, `ambiguous_date_order`, `decimal_comma`, `check_sign_convention`, ...). When the …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.11", "order": 2}</data></node>
+    <node id="step:feature-3.11/02"><data key="label">The parser suggests a mapping with `mapping_note_codes` (`no_header_row`, `ambiguous_date_order`, `decimal_comma`, `check_sign_convention`, ...). For CSV …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.11", "order": 2}</data></node>
     <node id="step:feature-3.11/03"><data key="label">Normalization computes fingerprints and flags duplicates: `already_imported` (same fingerprint or external ID) and `possible_duplicate` with reason codes. …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.11", "order": 3}</data></node>
     <node id="step:feature-3.11/04"><data key="label">`GET /imports/{id}/rows` lists rows by status; `PATCH /imports/{id}/rows/{rowId}` corrects a value (`posted_date`, `amount`, `category_id`, `description`) …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.11", "order": 4}</data></node>
     <node id="step:feature-3.11/05"><data key="label">`POST /imports/{id}/confirm` (with `Idempotency-Key`) queues `imports.process`, which creates one transaction per row in its own database transaction with …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.11", "order": 5}</data></node>
@@ -4637,6 +4638,7 @@
     <node id="step:feature-3.7/05"><data key="label">Sharing: `POST /budgets/{id}/members`, `PATCH /budgets/{id}/members/{userId}` (role `editor` or `viewer`), `DELETE /budgets/{id}/members/{userId}`. Members …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.7", "order": 5}</data></node>
     <node id="step:feature-3.7/06"><data key="label">Group budgets (`group_id`) count all of the group's expenses and can be split between current members.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.7", "order": 6}</data></node>
     <node id="step:feature-3.7/07"><data key="label">Lifecycle: `POST /budgets/{id}/pause`, `POST /budgets/{id}/resume`, `DELETE /budgets/{id}` (archive), `POST /budgets/{id}/restore`. `PATCH /budgets/{id}` …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.7", "order": 7}</data></node>
+    <node id="step:feature-3.7/08"><data key="label">Copying (web) opens `/budgets/new?from={id}` with the owner's settings filled in and saves through `POST /budgets`. The copy starts today, asks for a new …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.7", "order": 8}</data></node>
     <node id="step:feature-3.8/01"><data key="label">Rules. `POST /recurring-rules` (with `Idempotency-Key`) stores the schedule (`frequency`, `interval_count`/`interval_unit`, `by_month_day`, `by_weekday`, …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.8", "order": 1}</data></node>
     <node id="step:feature-3.8/02"><data key="label">Generation. Every 15 minutes `recurring.generate` materializes occurrences up to now and ahead (`recurring_occurrences`, unique per rule and date), …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.8", "order": 2}</data></node>
     <node id="step:feature-3.8/03"><data key="label">Occurrences. `POST /recurring-occurrences/{id}/actions` (with `Idempotency-Key`): `skip`, `reopen`, `postpone`, `set_amount`, `confirm` (record the …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.8", "order": 3}</data></node>
@@ -5307,6 +5309,7 @@
     <node id="test:backend/internal/domain/statement/pdf_test.go::TestPDFHelpers"><data key="label">TestPDFHelpers</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/statement/pdf_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/statement/pdf_test.go::TestPDFICICILikeSingleAmountWithDrCrSuffix"><data key="label">TestPDFICICILikeSingleAmountWithDrCrSuffix</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/statement/pdf_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/statement/pdf_test.go::TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance"><data key="label">TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/statement/pdf_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/statement/remember_test.go::TestRemember"><data key="label">TestRemember</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/statement/remember_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount"><data key="label">FuzzParseAmount</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/statement/statement_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/statement/statement_test.go::FuzzParseCSV"><data key="label">FuzzParseCSV</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/statement/statement_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/statement/statement_test.go::FuzzParseXLSXAndOFX"><data key="label">FuzzParseXLSXAndOFX</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/statement/statement_test.go", "kind": "go_unit"}</data></node>
@@ -5685,6 +5688,7 @@
     <node id="test:backend/tests/api/imports_recon_fixes_test.go::TestReconciliationReasonCodesItemsTotalsAndPages"><data key="label">TestReconciliationReasonCodesItemsTotalsAndPages</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_recon_fixes_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_recon_fixes_test.go::TestStatementLinesManualMatchAndExactUndo"><data key="label">TestStatementLinesManualMatchAndExactUndo</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_recon_fixes_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_test.go::TestImportMappingRetryRollbackCancelAndUnsupported"><data key="label">TestImportMappingRetryRollbackCancelAndUnsupported</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/imports_test.go::TestImportRemembersMapping"><data key="label">TestImportRemembersMapping</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_test.go::TestReceiptsExtractionReviewMatchAndCreate"><data key="label">TestReceiptsExtractionReviewMatchAndCreate</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_test.go::TestReconciliationMatchesUnmatchAndBalance"><data key="label">TestReconciliationMatchesUnmatchAndBalance</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_test.go::TestStatementImportDuplicatesIdempotencyAndReimport"><data key="label">TestStatementImportDuplicatesIdempotencyAndReimport</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_test.go", "kind": "go_api"}</data></node>
@@ -6373,7 +6377,7 @@
     <node id="test:web/src/features/automation/pages/AutomationRunPage.test.tsx"><data key="label">AutomationRunPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 3, "file": "web/src/features/automation/pages/AutomationRunPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/automation/pages/AutomationSuggestionsPage.test.tsx"><data key="label">AutomationSuggestionsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/automation/pages/AutomationSuggestionsPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/budgets/pages/BudgetDetailPage.test.tsx"><data key="label">BudgetDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/features/budgets/pages/BudgetDetailPage.test.tsx", "kind": "web_unit"}</data></node>
-    <node id="test:web/src/features/budgets/pages/BudgetFormPages.test.tsx"><data key="label">BudgetFormPages.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 12, "file": "web/src/features/budgets/pages/BudgetFormPages.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/budgets/pages/BudgetFormPages.test.tsx"><data key="label">BudgetFormPages.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 15, "file": "web/src/features/budgets/pages/BudgetFormPages.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/budgets/pages/BudgetsPage.test.tsx"><data key="label">BudgetsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 9, "file": "web/src/features/budgets/pages/BudgetsPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/cash-drawer/pages/CashCountDetailPage.test.tsx"><data key="label">CashCountDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/cash-drawer/pages/CashCountDetailPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/cash-drawer/pages/CashCountPage.test.tsx"><data key="label">CashCountPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 13, "file": "web/src/features/cash-drawer/pages/CashCountPage.test.tsx", "kind": "web_unit"}</data></node>
@@ -7322,6 +7326,7 @@
     <edge source="ci:ci/backend" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFHelpers"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFICICILikeSingleAmountWithDrCrSuffix"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/statement/remember_test.go::TestRemember"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseCSV"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseXLSXAndOFX"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -7700,6 +7705,7 @@
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_recon_fixes_test.go::TestReconciliationReasonCodesItemsTotalsAndPages"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_recon_fixes_test.go::TestStatementLinesManualMatchAndExactUndo"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_test.go::TestImportMappingRetryRollbackCancelAndUnsupported"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/imports_test.go::TestImportRemembersMapping"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_test.go::TestReceiptsExtractionReviewMatchAndCreate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_test.go::TestReconciliationMatchesUnmatchAndBalance"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_test.go::TestStatementImportDuplicatesIdempotencyAndReimport"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8964,6 +8970,7 @@
     <edge source="doc:AUTHORIZATION_MATRIX.md" target="app:docs"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="doc:BACKGROUND_JOBS.md" target="app:docs"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="doc:CHANGELOG.md" target="doc:FEATURES.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
+    <edge source="doc:CHANGELOG.md" target="doc:FEATURE_IDEAS.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
     <edge source="doc:CHANGELOG.md" target="doc:IMPLEMENTATION_PLAN.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
     <edge source="doc:CHANGELOG.md" target="doc:IMPLEMENTATION_STATUS.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
     <edge source="doc:CHANGELOG.md" target="doc:PENDING_FEATURE.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
@@ -9037,6 +9044,8 @@
     <edge source="doc:FEATURE_COVERAGE.md" target="doc:TAX_SAVER_LIMITS.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
     <edge source="doc:FEATURE_COVERAGE.md" target="doc:WAVE3_FEATURES.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
     <edge source="doc:FEATURE_COVERAGE.md" target="app:docs"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="doc:FEATURE_IDEAS.md" target="doc:FEATURES.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
+    <edge source="doc:FEATURE_IDEAS.md" target="app:docs"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="doc:IMPLEMENTATION_PLAN.md" target="doc:IMPLEMENTATION_STATUS.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
     <edge source="doc:IMPLEMENTATION_PLAN.md" target="doc:METRICS.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
     <edge source="doc:IMPLEMENTATION_PLAN.md" target="doc:REQUIREMENTS_TRACEABILITY.md"><data key="etype">links_to</data><data key="eprops">{}</data></edge>
@@ -10612,6 +10621,7 @@
     <edge source="flow:feature-3.7" target="step:feature-3.7/05"><data key="etype">has_step</data><data key="eprops">{"order": 5}</data></edge>
     <edge source="flow:feature-3.7" target="step:feature-3.7/06"><data key="etype">has_step</data><data key="eprops">{"order": 6}</data></edge>
     <edge source="flow:feature-3.7" target="step:feature-3.7/07"><data key="etype">has_step</data><data key="eprops">{"order": 7}</data></edge>
+    <edge source="flow:feature-3.7" target="step:feature-3.7/08"><data key="etype">has_step</data><data key="eprops">{"order": 8}</data></edge>
     <edge source="flow:feature-3.7" target="table:budget_alerts"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.7" target="table:budget_allocations"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.7" target="table:budget_members"><data key="etype">involves</data><data key="eprops">{}</data></edge>
@@ -11909,6 +11919,7 @@
     <edge source="make:fuzz" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFHelpers"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFICICILikeSingleAmountWithDrCrSuffix"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/statement/remember_test.go::TestRemember"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseCSV"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseXLSXAndOFX"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -12448,6 +12459,7 @@
     <edge source="make:test-backend" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFHelpers"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFICICILikeSingleAmountWithDrCrSuffix"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/statement/remember_test.go::TestRemember"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseCSV"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseXLSXAndOFX"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -12959,6 +12971,7 @@
     <edge source="make:test-integration" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFHelpers"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFICICILikeSingleAmountWithDrCrSuffix"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/statement/pdf_test.go::TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/statement/remember_test.go::TestRemember"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseCSV"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/statement/statement_test.go::FuzzParseXLSXAndOFX"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13337,6 +13350,7 @@
     <edge source="make:test-integration" target="test:backend/tests/api/imports_recon_fixes_test.go::TestReconciliationReasonCodesItemsTotalsAndPages"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_recon_fixes_test.go::TestStatementLinesManualMatchAndExactUndo"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_test.go::TestImportMappingRetryRollbackCancelAndUnsupported"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/imports_test.go::TestImportRemembersMapping"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_test.go::TestReceiptsExtractionReviewMatchAndCreate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_test.go::TestReconciliationMatchesUnmatchAndBalance"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_test.go::TestStatementImportDuplicatesIdempotencyAndReimport"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -20665,8 +20679,8 @@
     <edge source="pkg:imports" target="err:row_invalid"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:imports" target="table:categories"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:imports" target="table:financial_accounts"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
-    <edge source="pkg:imports" target="table:import_batches"><data key="etype">reads</data><data key="eprops">{"literals": 4}</data></edge>
-    <edge source="pkg:imports" target="table:import_rows"><data key="etype">reads</data><data key="eprops">{"literals": 11}</data></edge>
+    <edge source="pkg:imports" target="table:import_batches"><data key="etype">reads</data><data key="eprops">{"literals": 5}</data></edge>
+    <edge source="pkg:imports" target="table:import_rows"><data key="etype">reads</data><data key="eprops">{"literals": 12}</data></edge>
     <edge source="pkg:imports" target="table:merchants"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:imports" target="table:receipts"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:imports" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 5}</data></edge>
@@ -30021,6 +30035,8 @@
     <edge source="step:feature-3.7/07" target="op:budgets-restore"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.7/07" target="op:budgets-resume"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.7/07" target="op:budgets-update"><data key="etype">calls</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.7/07" target="step:feature-3.7/08"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.7/08" target="op:budgets-create"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.8/01" target="op:recurring-create"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.8/01" target="step:feature-3.8/02"><data key="etype">next</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.8/02" target="table:recurring_occurrences"><data key="etype">involves</data><data key="eprops">{}</data></edge>
@@ -32352,6 +32368,8 @@
     <edge source="test:backend/internal/domain/statement/pdf_test.go::TestPDFICICILikeSingleAmountWithDrCrSuffix" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/statement/pdf_test.go::TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance" target="pkg:domain/statement"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/statement/pdf_test.go::TestPDFSBILikeDebitCreditColumnsWrappedNarrationAndOpeningBalance" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/statement/remember_test.go::TestRemember" target="pkg:domain/statement"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/statement/remember_test.go::TestRemember" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount" target="pkg:domain/statement"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/statement/statement_test.go::FuzzParseCSV" target="pkg:domain/statement"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -34610,47 +34628,18 @@
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:accounts-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:auth-reauthenticate"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:bills-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:bills-mark-paid"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:calendar"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:cards-emis-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:cards-manage"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:cards-statements-record"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:categories-list"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:communities-posts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:dashboard-widgets-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-done"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-link-candidates"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-remove"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-reopen"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-safe-to-spend"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-planned-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-settings-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-settings-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-what-if"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:insurance-policies-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:insurance-policies-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:insurance-premiums-pay"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:forecast-settings-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:investments-holdings-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:investments-holdings-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:limits-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:loans-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:me-export-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:me-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:notifications-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:recurring-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:subscriptions-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:transactions-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="op:transactions-transfer"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastDailyBalancesFromEverySource" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastExportAndDeletion" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/forecast_test.go::TestForecastExportAndDeletion" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
@@ -35634,6 +35623,19 @@
     <edge source="test:backend/tests/api/imports_test.go::TestImportMappingRetryRollbackCancelAndUnsupported" target="op:transactions-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/imports_test.go::TestImportMappingRetryRollbackCancelAndUnsupported" target="op:transactions-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/imports_test.go::TestImportMappingRetryRollbackCancelAndUnsupported" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:files-complete"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:files-upload-intent"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:imports-confirm"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:imports-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:imports-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:imports-mapping"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:imports-rollback"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="op:imports-rows"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/imports_test.go::TestImportRemembersMapping" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/api/imports_test.go::TestReceiptsExtractionReviewMatchAndCreate" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/imports_test.go::TestReceiptsExtractionReviewMatchAndCreate" target="op:accounts-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/imports_test.go::TestReceiptsExtractionReviewMatchAndCreate" target="op:ai-preferences-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
@@ -39139,9 +39141,6 @@
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:friend-requests-accept"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:friend-requests-send"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:group-invitations-accept-link"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:groups-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:groups-invitations-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions" target="op:me-export-request"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
@@ -39163,9 +39162,6 @@
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:friend-requests-accept"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:friend-requests-send"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:group-invitations-accept-link"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:groups-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:groups-invitations-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:groups-members-remove"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingEstimatesAndTotals" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
@@ -39202,9 +39198,6 @@
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:categories-list"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:friend-requests-accept"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:friend-requests-send"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:group-invitations-accept-link"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:groups-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:groups-invitations-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:price-book-points-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingFinishRecordsThePurchaseOnce" target="op:price-book-products-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
@@ -39221,9 +39214,6 @@
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:friend-requests-accept"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:friend-requests-send"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:group-invitations-accept-link"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:groups-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:groups-invitations-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingLinkedProductsStayPrivate" target="op:me-export-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
@@ -39242,9 +39232,6 @@
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:friend-requests-accept"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:friend-requests-send"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:group-invitations-accept-link"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:groups-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:groups-invitations-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingNotifications" target="op:me-export-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
@@ -39264,9 +39251,6 @@
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:friend-requests-accept"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:friend-requests-send"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:group-invitations-accept-link"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:groups-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
-    <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:groups-invitations-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:groups-members-remove"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/shopping_test.go::TestShoppingSharingAndAccess" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>

@@ -174,6 +174,8 @@ const messages = {
     'This row couldn’t be added with these values. Check its date and amount, fix it, then retry the rows that weren’t added.',
   'imports.note.noHeader': 'No row with column names was found. Choose the columns yourself.',
   'imports.note.decimalComma': 'Amounts use a comma for decimals.',
+  'imports.note.remembered':
+    'The columns are set as in your last import with the same headings. Check the preview before importing.',
   'imports.note.incomplete':
     'Some required columns weren’t recognized. Complete the choices below.',
   'imports.note.checkSign':

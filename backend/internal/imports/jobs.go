@@ -160,23 +160,10 @@ var aiFallbackCodes = map[string]bool{"pdf_no_text_layer": true, "pdf_table_not_
 // NotePDFReadByAI is the mapping note code of statements read from a PDF.
 const NotePDFReadByAI = "pdf_read_by_ai"
 
-// storeParsed stores parsed rows, applies the suggested mapping and, when
-// complete, normalizes the batch.
+// storeParsed stores parsed rows, applies the remembered or suggested
+// mapping and, when complete, normalizes the batch.
 func (s *Service) storeParsed(ctx context.Context, id uuid.UUID, b *batchRow, t *statement.Table, extraNotes []statement.Note) error {
 	sg := statement.Suggest(t)
-	// Never nil: mapping_notes and mapping_note_codes are NOT NULL. Codes
-	// keep the order of the English notes; each code appears once, so its
-	// values share one map.
-	notes := append(append(make([]statement.Note, 0, len(extraNotes)+len(sg.Notes)), extraNotes...), sg.Notes...)
-	texts, codes, params := make([]string, 0, len(notes)), make([]string, 0, len(notes)), map[string]string{}
-	for _, n := range notes {
-		texts, codes = append(texts, n.Text), append(codes, n.Code)
-		maps.Copy(params, n.Params)
-	}
-	noteParams, err := json.Marshal(params)
-	if err != nil {
-		return err
-	}
 	return s.DB.WithSystemTx(ctx, func(tx pgx.Tx) error {
 		var status string
 		if err := tx.QueryRow(ctx, `select status from import_batches where id = $1 for update`, id).Scan(&status); err != nil {
@@ -215,6 +202,26 @@ func (s *Service) storeParsed(ctx context.Context, id uuid.UUID, b *batchRow, t 
 		if t.HeaderRow >= 0 && t.HeaderRow < len(t.Rows) {
 			header = t.Rows[t.HeaderRow]
 		}
+		past, err := s.pastMappings(ctx, tx, b)
+		if err != nil {
+			return err
+		}
+		if r, ok := statement.Remember(t, sg, past, b.Currency); ok {
+			sg, header = r, t.Rows[r.Mapping.HeaderRow]
+		}
+		// Never nil: mapping_notes and mapping_note_codes are NOT NULL. Codes
+		// keep the order of the English notes; each code appears once, so its
+		// values share one map.
+		notes := append(append(make([]statement.Note, 0, len(extraNotes)+len(sg.Notes)), extraNotes...), sg.Notes...)
+		texts, codes, params := make([]string, 0, len(notes)), make([]string, 0, len(notes)), map[string]string{}
+		for _, n := range notes {
+			texts, codes = append(texts, n.Text), append(codes, n.Code)
+			maps.Copy(params, n.Params)
+		}
+		noteParams, err := json.Marshal(params)
+		if err != nil {
+			return err
+		}
 		mapping, err := json.Marshal(sg.Mapping)
 		if err != nil {
 			return err
@@ -249,6 +256,33 @@ func (s *Service) storeParsed(ctx context.Context, id uuid.UUID, b *batchRow, t 
 			return err
 		}
 		return s.normalizeBatch(ctx, tx, nb)
+	})
+}
+
+// pastMappings are the mappings of the person's latest completed imports
+// into the same account from the same kind of file, newest first, each with
+// the heading line it named (stored on confirm: the person may have pointed
+// at a line the parser did not recognize). Only CSV and XLSX files
+// are remembered: OFX needs no mapping, and a PDF's sign handling depends on
+// how each file was read. An import that was rolled back is cancelled, so
+// its mapping is not used again.
+func (s *Service) pastMappings(ctx context.Context, tx pgx.Tx, b *batchRow) ([]statement.PastMapping, error) {
+	if b.SourceFormat == nil || (*b.SourceFormat != "csv" && *b.SourceFormat != "xlsx") {
+		return nil, nil
+	}
+	rows, err := tx.Query(ctx, `select mapping, header_row from import_batches where account_id = $1 and user_id = $2 and source_format = $3
+		and status in ('completed','completed_with_errors') and (mapping->>'header_row')::int >= 0 and header_row is not null
+		order by created_at desc, id desc limit 5`, b.AccountID, b.userID, *b.SourceFormat)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (statement.PastMapping, error) {
+		var p statement.PastMapping
+		var mapping []byte
+		if err := r.Scan(&mapping, &p.Header); err != nil {
+			return p, err
+		}
+		return p, json.Unmarshal(mapping, &p.Mapping)
 	})
 }
 

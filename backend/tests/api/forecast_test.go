@@ -250,10 +250,18 @@ func TestForecastDailyBalancesFromEverySource(t *testing.T) {
 	if n := len(fcItems(f, "recurring", "Rent")); n != 0 {
 		t.Fatalf("the bill's rule is counted again as recurring (%d)", n)
 	}
-	// An overdue unpaid bill counts today (its next occurrence, 30 days on, is the horizon's last day).
-	if its := fcItems(f, "bill", "Power"); len(its) != 2 || its[0]["source_id"] != power || its[0]["overdue"] != true || its[0]["date"] != d(0) ||
-		its[0]["due_on"] != d(-6) || its[1]["overdue"] != false || its[0]["key"] == its[1]["key"] {
+	// An overdue unpaid bill counts today. Its next monthly occurrence is inside the 30-day horizon only
+	// when this month has at most 30 days.
+	wantPower := 1
+	if time.Date(today.Year(), today.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day() <= 30 {
+		wantPower = 2
+	}
+	its := fcItems(f, "bill", "Power")
+	if len(its) != wantPower || its[0]["source_id"] != power || its[0]["overdue"] != true || its[0]["date"] != d(0) || its[0]["due_on"] != d(-6) {
 		t.Fatalf("overdue bill = %v", its)
+	}
+	if wantPower == 2 && (its[1]["overdue"] != false || its[0]["key"] == its[1]["key"]) {
+		t.Fatalf("next power bill = %v", its)
 	}
 	if it := one("recurring", "Salary"); it["source_id"] != salary || it["direction"] != "in" || it["date"] != d(12) || it["link"] != "/planning/recurring/"+salary {
 		t.Fatalf("salary = %v", it)
@@ -720,7 +728,7 @@ func TestForecastPlannedItemsLifecycleAndPrivacy(t *testing.T) {
 	if ttMap(p["amount"])["currency"] != "USD" || p["account_name"] != "Dollars" {
 		t.Fatalf("moved = %v", p)
 	}
-	p = patch(map[string]any{"account_id": bank, "amount": "41000.50", "version": 3}).Expect(t, http.StatusOK).Data()
+	patch(map[string]any{"account_id": bank, "amount": "41000.50", "version": 3}).Expect(t, http.StatusOK)
 
 	// Done with the transaction that happened: it must match, and one transaction backs one item.
 	income := createTx(t, c, map[string]any{"account_id": bank, "type": "income", "amount": "41000.50", "local_date": d(0)})["id"].(string)

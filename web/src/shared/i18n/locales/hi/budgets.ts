@@ -227,6 +227,15 @@ const messages = {
   'budgets.create.description': 'चुनें कि क्या गिनना है, सीमा क्या है और हम आपको कब बताएँ।',
   'budgets.create.submit': 'बजट बनाएँ',
   'budgets.create.done': 'बजट बन गया',
+  'budgets.copy.action': 'कॉपी बनाएँ',
+  'budgets.copy.title': 'बजट कॉपी करें',
+  'budgets.copy.description': '“{name}” की सेटिंग और सीमाएँ। उन्हें जाँचें, फिर नया बजट बनाएँ।',
+  'budgets.copy.name': '{name} (कॉपी)',
+  'budgets.copy.note':
+    'कॉपी आज से शुरू होती है और किसी मित्र के साथ साझा नहीं होती। अगर मूल बजट की अंतिम तारीख है, तो नई तारीख चुनें।',
+  'budgets.copy.notYours': 'इस बजट को सिर्फ़ इसका मालिक कॉपी कर सकता है',
+  'budgets.copy.notYoursBody':
+    'इसमें मालिक के अपने खाते और श्रेणियाँ हैं। आप इसकी जगह अपना बजट बना सकते हैं।',
   'budgets.edit.title': 'बजट बदलें',
   'budgets.edit.submit': 'बदलाव सहेजें',
   'budgets.edit.done': 'बजट अपडेट हुआ',

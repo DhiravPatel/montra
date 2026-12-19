@@ -167,6 +167,7 @@ const noteKeys: Readonly<Partial<Record<NoteCode, MessageKey>>> = {
   unknown_date_format: 'imports.note.unknownDateFormat',
   decimal_comma: 'imports.note.decimalComma',
   mapping_incomplete: 'imports.note.incomplete',
+  mapping_remembered: 'imports.note.remembered',
   check_sign_convention: 'imports.note.checkSign',
   pdf_text_layer: 'imports.note.pdfTextLayer',
   pdf_read_by_ai: 'imports.note.pdfReadByAi',

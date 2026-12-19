@@ -166,6 +166,8 @@ export const automationRunPath = (id: string) =>
   `${paths.automation}/runs/${encodeURIComponent(id)}`;
 export const budgetPath = (id: string) => `${paths.budgets}/${encodeURIComponent(id)}`;
 export const budgetEditPath = (id: string) => `${budgetPath(id)}/edit`;
+/** The create form, filled in from one of your own budgets. */
+export const budgetCopyPath = (id: string) => `${paths.budgetNew}?from=${encodeURIComponent(id)}`;
 export const billPath = (id: string) => `${paths.bills}/${encodeURIComponent(id)}`;
 export const billEditPath = (id: string) => `${billPath(id)}/edit`;
 export const recurringPath = (id: string) => `${paths.recurring}/${encodeURIComponent(id)}`;

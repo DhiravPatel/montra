@@ -1096,7 +1096,9 @@ refresh.
     deprecated.
   - `mapping_note_codes` follow `mapping_notes` in order:
     `no_header_row`, `ambiguous_date_order`, `unknown_date_format`,
-    `decimal_comma`, `mapping_incomplete`, `check_sign_convention`, and for
+    `decimal_comma`, `mapping_incomplete`, `check_sign_convention`,
+    `mapping_remembered` (columns reused from the last completed CSV or XLSX
+    import into the account with the same headings), and for
     PDFs `pdf_text_layer` (read from the PDF's own text, no AI),
     `pdf_table_detected_by_header`, `pdf_rows_joined`,
     `pdf_balance_column_used_for_sign`, `pdf_credit_suffix_used_for_sign`

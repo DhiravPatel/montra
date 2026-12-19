@@ -28989,7 +28989,7 @@
             "$ref": "#/components/schemas/ColumnMapping"
           },
           "mapping_note_codes": {
-            "description": "Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized). PDFs carry pdf_text_layer (read from the text layer, no AI) or pdf_read_by_ai (the AI fallback)",
+            "description": "Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized). PDFs carry pdf_text_layer (read from the text layer, no AI) or pdf_read_by_ai (the AI fallback). mapping_remembered: the columns come from the last completed import into this account with the same headings",
             "items": {
               "enum": [
                 "no_header_row",
@@ -29003,7 +29003,8 @@
                 "pdf_table_detected_by_header",
                 "pdf_rows_joined",
                 "pdf_balance_column_used_for_sign",
-                "pdf_credit_suffix_used_for_sign"
+                "pdf_credit_suffix_used_for_sign",
+                "mapping_remembered"
               ],
               "type": "string"
             },

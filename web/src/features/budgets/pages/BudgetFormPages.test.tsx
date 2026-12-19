@@ -8,6 +8,7 @@ import {
   makeProgress,
   makeSharedBudget,
   previousProgress,
+  SHARED_BUDGET_ID,
 } from '@/tests/budgetsFixtures';
 import { CATEGORY_GROCERIES, makeAccount, money, starterCategories } from '@/tests/financeFixtures';
 import { API, envelope, errorBody, makeUser } from '@/tests/fixtures';
@@ -321,6 +322,89 @@ describe('BudgetCreatePage shape rules', () => {
         within(screen.getByRole('group', { name: 'Allocation 1' })).getByLabelText('Applies to'),
       ),
     ).toEqual(['category', 'account', 'label']);
+  });
+});
+
+describe('copying a budget', () => {
+  it('opens the form with the budget’s settings and creates a separate one', async () => {
+    testBackend.categories = starterCategories();
+    let body: Record<string, unknown> = {};
+    server.use(
+      http.get(`${API}/budgets/:id`, () =>
+        HttpResponse.json(
+          envelope(
+            makeBudget({
+              rollover_policy: 'carry_unused',
+              alert_thresholds: [80],
+              members: [{ user_id: GROUP_MEMBER_ID, display_name: 'Ravi', role: 'viewer' }],
+            }),
+          ),
+        ),
+      ),
+      http.post(`${API}/budgets`, async ({ request }) => {
+        body = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json(envelope(makeBudget({ name: 'Food (copy)' })), { status: 201 });
+      }),
+      ...detailReads(),
+    );
+    const user = userEvent.setup();
+    renderRoute(`/budgets/${BUDGET_ID}`, { user: signedIn() });
+    await findPageHeading('Food');
+    await user.click(screen.getByRole('link', { name: 'Make a copy' }));
+
+    await findPageHeading('Copy a budget');
+    expect(await screen.findByLabelText('Name')).toHaveValue('Food (copy)');
+    expect(screen.getByLabelText('Limit for each period')).toHaveValue('5000.00');
+    await user.click(screen.getByRole('button', { name: 'Create budget' }));
+
+    await waitFor(() => {
+      expect(body).toMatchObject({
+        name: 'Food (copy)',
+        budget_type: 'category',
+        limit: '5000.00',
+        rollover_policy: 'carry_unused',
+        alert_thresholds: [80],
+      });
+    });
+    // A new start date, and nobody gets access without being asked for.
+    expect(body.starts_on).toMatch(DATE);
+    expect(body.starts_on).not.toBe('2026-11-01');
+    expect(body).not.toHaveProperty('members');
+  });
+
+  it('asks for a new end date when the original had one', async () => {
+    server.use(
+      http.get(`${API}/budgets/:id`, () =>
+        HttpResponse.json(
+          envelope(
+            makeBudget({
+              budget_type: 'total',
+              allocations: [],
+              period: 'custom',
+              ends_on: '2026-11-30',
+            }),
+          ),
+        ),
+      ),
+    );
+    const user = userEvent.setup();
+    renderRoute(`/budgets/new?from=${BUDGET_ID}`, { user: signedIn() });
+    await findPageHeading('Copy a budget');
+    await user.click(await screen.findByRole('button', { name: 'Create budget' }));
+    expect(
+      (await screen.findAllByText('Choose the last day for a budget with custom dates.')).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('is for the owner only', async () => {
+    server.use(
+      http.get(`${API}/budgets/:id`, () =>
+        HttpResponse.json(envelope(makeSharedBudget({ access: 'editor' }))),
+      ),
+    );
+    renderRoute(`/budgets/new?from=${SHARED_BUDGET_ID}`, { user: signedIn() });
+    expect(await screen.findByText('Only the owner can copy this budget')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Create budget' })).not.toBeInTheDocument();
   });
 });
 

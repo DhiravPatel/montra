@@ -176,6 +176,30 @@ export function budgetToValues(budget: Budget, locale: string): BudgetFormValues
   };
 }
 
+/** `BudgetInput.name` maxLength in the contract. */
+const NAME_MAX_LENGTH = 80;
+
+/**
+ * A new budget with another one's settings. It starts today; a custom
+ * period's end date is left for the person to choose. People the budget is
+ * shared with are not copied, so nobody gains access unnoticed.
+ */
+export function copiedBudgetValues(
+  budget: Budget,
+  locale: string,
+  today: string,
+  copyName: (name: string) => string,
+): BudgetFormValues {
+  const name = copyName(budget.name);
+  return {
+    ...budgetToValues(budget, locale),
+    // A name too long to take the suffix is kept as it is.
+    name: name.length <= NAME_MAX_LENGTH ? name : budget.name,
+    startsOn: today,
+    endsOn: '',
+  };
+}
+
 function allocationInput(values: AllocationValues, limit: string): BudgetAllocationInput {
   const label = values.label.trim();
   const input: BudgetAllocationInput = { limit, ...(label ? { label } : {}) };

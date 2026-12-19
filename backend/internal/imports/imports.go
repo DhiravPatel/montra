@@ -97,7 +97,7 @@ type ImportBatchDTO struct {
 	Header            []string                 `json:"header"`
 	Mapping           *statement.ColumnMapping `json:"mapping,omitempty"`
 	MappingNotes      []string                 `json:"mapping_notes" doc:"What to check in the suggested mapping (English; localize by mapping_note_codes)"`
-	MappingNoteCodes  []string                 `json:"mapping_note_codes" enum:"no_header_row,ambiguous_date_order,unknown_date_format,decimal_comma,mapping_incomplete,check_sign_convention,pdf_read_by_ai,pdf_text_layer,pdf_table_detected_by_header,pdf_rows_joined,pdf_balance_column_used_for_sign,pdf_credit_suffix_used_for_sign" doc:"Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized). PDFs carry pdf_text_layer (read from the text layer, no AI) or pdf_read_by_ai (the AI fallback)"`
+	MappingNoteCodes  []string                 `json:"mapping_note_codes" enum:"no_header_row,ambiguous_date_order,unknown_date_format,decimal_comma,mapping_incomplete,check_sign_convention,pdf_read_by_ai,pdf_text_layer,pdf_table_detected_by_header,pdf_rows_joined,pdf_balance_column_used_for_sign,pdf_credit_suffix_used_for_sign,mapping_remembered" doc:"Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized). PDFs carry pdf_text_layer (read from the text layer, no AI) or pdf_read_by_ai (the AI fallback). mapping_remembered: the columns come from the last completed import into this account with the same headings"`
 	MappingNoteParams map[string]string        `json:"mapping_note_params" doc:"Values the note codes refer to: assumed_date_format and alternative_date_format (ambiguous_date_order); header_page (pdf_table_detected_by_header); joined_lines (pdf_rows_joined); unsigned_rows (pdf_balance_column_used_for_sign)"`
 	TotalRows         int32                    `json:"total_rows" doc:"Data rows after the header"`
 	ValidRows         int32                    `json:"valid_rows"`
@@ -824,7 +824,13 @@ func (s *Service) confirmTx(ctx context.Context, tx pgx.Tx, uid, id uuid.UUID, i
 	if n == 0 {
 		return nil, apperr.Rule("no_rows", "There are no rows to import.", nil)
 	}
-	if _, err := tx.Exec(ctx, `update import_batches set status = 'confirmed', confirmed_at = now(), version = version + 1 where id = $1`, id); err != nil {
+	// The heading line the mapping names is kept on the batch: the next import
+	// with the same headings reuses the mapping (pastMappings), also after
+	// retention has removed the raw rows.
+	if _, err := tx.Exec(ctx, `update import_batches set status = 'confirmed', confirmed_at = now(), version = version + 1,
+		header_row = coalesce((select array(select jsonb_array_elements_text(h.raw)) from (select r.raw from import_rows r
+		  where r.batch_id = $1 and (mapping->>'header_row')::int >= 0 order by r.row_number
+		  offset greatest((mapping->>'header_row')::int, 0) limit 1) h), header_row) where id = $1`, id); err != nil {
 		return nil, err
 	}
 	if err := enqueue(ctx, tx, JobProcess, uid, id, "confirm"); err != nil {

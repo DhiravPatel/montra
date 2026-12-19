@@ -441,3 +441,61 @@ func TestReconciliationMatchesUnmatchAndBalance(t *testing.T) {
 	other.Do(t, http.MethodGet, "/reconciliation/candidates?account_id="+acct, nil).Expect(t, http.StatusNotFound)
 	other.Do(t, http.MethodDelete, "/reconciliation/matches/"+mt["id"].(string), nil).Expect(t, http.StatusNotFound)
 }
+
+// A mapping chosen once is reused for the next file with the same headings
+// in the same account, never across accounts, people or rolled-back imports.
+func TestImportRemembersMapping(t *testing.T) {
+	s := apitest.New(t, nil)
+	c, _ := s.Login(t, s.Register(t, "remember"))
+	other, _ := s.Login(t, s.Register(t, "rememberother"))
+	today := time.Now()
+	account := func(c *apitest.Client, name string) string {
+		return createAccount(t, c, map[string]any{"name": name, "account_type": "bank", "currency": "INR", "opening_balance": "10000",
+			"opening_date": today.AddDate(0, -1, 0).Format(day)})["id"].(string)
+	}
+	acct, second, foreign := account(c, "Main"), account(c, "Second"), account(other, "Theirs")
+	n := 0
+	csv := func(what string) []byte {
+		n++ // another amount each time: not a possible duplicate
+		return []byte(fmt.Sprintf("When,What,How much\n%s,%s,%d.00\n", today.AddDate(0, 0, -3).Format(day), what, 100*n))
+	}
+	first := startImport(t, s, c, acct, csv("Lunch"))
+	if first["status"] != "needs_mapping" {
+		t.Fatalf("first = %v", first)
+	}
+	path := "/imports/" + first["id"].(string)
+	c.Do(t, http.MethodPatch, path+"/mapping", map[string]any{"version": first["version"], "mapping": map[string]any{"header_row": 0,
+		"date_column": 0, "date_format": "YYYY-MM-DD", "amount_column": 2, "sign_convention": "positive_is_outflow",
+		"description_columns": []int{1}}}).Expect(t, http.StatusOK)
+	s.RunJobs(t)
+	// Not confirmed yet: nothing is remembered.
+	if b := startImport(t, s, c, acct, csv("Early")); b["status"] != "needs_mapping" {
+		t.Fatalf("an unconfirmed mapping was reused: %v", b)
+	}
+	c.Do(t, http.MethodPost, path+"/confirm", map[string]any{"version": batch(t, c, first["id"].(string))["version"]},
+		"Idempotency-Key", key()).Expect(t, http.StatusAccepted)
+	s.RunJobs(t)
+
+	// Retention removes old raw rows; the headings stay known.
+	s.Env.ExecWorker(t, `update import_rows set raw = '[]'::jsonb where batch_id = $1`, first["id"])
+	b := startImport(t, s, c, acct, csv("Dinner"))
+	if codes := strList(b["mapping_note_codes"]); b["status"] != "preview_ready" || len(codes) != 1 || codes[0] != "mapping_remembered" ||
+		len(b["mapping_notes"].([]any)) != 1 {
+		t.Fatalf("second = %v", b)
+	}
+	if rows := importRows(t, c, b["id"].(string), "ready"); len(rows) != 1 || rows[0]["description"] != "Dinner" || rows[0]["direction"] != "outflow" {
+		t.Fatalf("rows = %v", rows)
+	}
+	if b := startImport(t, s, c, second, csv("Dinner")); b["status"] != "needs_mapping" {
+		t.Fatalf("reused in another account: %v", b)
+	}
+	if b := startImport(t, s, other, foreign, csv("Dinner")); b["status"] != "needs_mapping" {
+		t.Fatalf("reused for another person: %v", b)
+	}
+	// Undoing the import forgets its mapping.
+	c.Do(t, http.MethodPost, path+"/rollback", nil).Expect(t, http.StatusOK)
+	s.RunJobs(t)
+	if b := startImport(t, s, c, acct, csv("Supper")); b["status"] != "needs_mapping" {
+		t.Fatalf("a rolled-back mapping was reused: %v", b)
+	}
+}

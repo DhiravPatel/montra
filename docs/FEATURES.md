@@ -1208,8 +1208,8 @@ Create budgets by total, category, merchant, account, envelope or
 zero-based allocation; weekly, monthly, annual or custom periods; with
 rollover of unused money or overspend; choose alert thresholds; see
 progress and pace; share a budget with friends or group members as
-editors or viewers; pause, resume, archive and restore; and dismiss or
-snooze alerts.
+editors or viewers; copy one of their own budgets (web); pause, resume,
+archive and restore; and dismiss or snooze alerts.
 
 #### How it works end to end
 
@@ -1242,6 +1242,9 @@ snooze alerts.
 7. Lifecycle: `POST /budgets/{id}/pause`, `POST /budgets/{id}/resume`,
    `DELETE /budgets/{id}` (archive), `POST /budgets/{id}/restore`.
    `PATCH /budgets/{id}` applies from the current period onward.
+8. Copying (web) opens `/budgets/new?from={id}` with the owner's settings
+   filled in and saves through `POST /budgets`. The copy starts today, asks
+   for a new end date when the original had one, and is shared with nobody.
 
 #### Rules and safeguards
 
@@ -1605,7 +1608,10 @@ against a statement balance.
    `pdf_balance_column_used_for_sign`, `pdf_credit_suffix_used_for_sign`).
 2. The parser suggests a mapping with `mapping_note_codes`
    (`no_header_row`, `ambiguous_date_order`, `decimal_comma`,
-   `check_sign_convention`, ...). When the mapping is complete it
+   `check_sign_convention`, ...). For CSV and XLSX it first looks in
+   the file for the heading line of the person's last five completed imports
+   into the same account and reuses that mapping (`mapping_remembered`), unless it
+   would read fewer rows than the suggestion. When the mapping is complete it
    normalizes the rows; otherwise the batch waits in `needs_mapping`.
    `PATCH /imports/{id}/mapping` sets columns, date format and sign
    convention, and `imports.normalize` re-derives the rows (earlier

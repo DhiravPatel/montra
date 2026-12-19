@@ -320,11 +320,11 @@ func TestShoppingEstimatesAndTotals(t *testing.T) {
 
 func shGroup(t *testing.T, owner lbUser, others ...lbUser) string {
 	t.Helper()
-	gid := owner.c.Do(t, http.MethodPost, "/groups", map[string]any{"name": "Flat 4B", "group_type": "household", "base_currency": "INR"}).
+	gid := shDo(t, owner.c, http.MethodPost, "/groups", map[string]any{"name": "Flat 4B", "group_type": "household", "base_currency": "INR"}).
 		Expect(t, http.StatusCreated).Data()["id"].(string)
 	for _, o := range others {
-		inv := owner.c.Do(t, http.MethodPost, "/groups/"+gid+"/invitations", map[string]any{"kind": "link"}).Expect(t, http.StatusCreated).Data()
-		o.c.Do(t, http.MethodPost, "/group-invitations/accept", map[string]any{"token": inv["token"]}).Expect(t, http.StatusOK)
+		inv := shDo(t, owner.c, http.MethodPost, "/groups/"+gid+"/invitations", map[string]any{"kind": "link"}).Expect(t, http.StatusCreated).Data()
+		shDo(t, o.c, http.MethodPost, "/group-invitations/accept", map[string]any{"token": inv["token"]}).Expect(t, http.StatusOK)
 	}
 	return gid
 }
@@ -347,7 +347,7 @@ func TestShoppingSharingAndAccess(t *testing.T) {
 
 	l := shCreate(t, o, map[string]any{"name": "Party"})
 	id := shID(l)
-	l = shAdd(t, o, id, map[string]any{"name": "Chips"})
+	shAdd(t, o, id, map[string]any{"name": "Chips"})
 	shAdd(t, o, id, map[string]any{"name": "Juice"})
 	shAdd(t, o, id, map[string]any{"name": "Cake"})
 	l = shAdd(t, o, id, map[string]any{"name": "Candles"})
@@ -529,11 +529,10 @@ func TestShoppingConcurrentTicksAndVersions(t *testing.T) {
 	id := shID(shCreate(t, o, map[string]any{"name": "Big shop"}))
 	shDo(t, o.c, http.MethodPut, "/shopping/lists/"+id+"/members/"+f.id, nil).Expect(t, http.StatusOK)
 	const n = 16
-	var l map[string]any
 	for i := 0; i < n; i++ {
-		l = shAdd(t, o, id, map[string]any{"name": "Item " + strconv.Itoa(i), "estimate": "10"})
+		shAdd(t, o, id, map[string]any{"name": "Item " + strconv.Itoa(i), "estimate": "10"})
 	}
-	l = shAdd(t, o, id, map[string]any{"name": "Shared item", "estimate": "5"})
+	l := shAdd(t, o, id, map[string]any{"name": "Shared item", "estimate": "5"})
 	shared := shItem(t, l, "Shared item")["id"].(string)
 	ids := make([]string, n)
 	for i := 0; i < n; i++ {

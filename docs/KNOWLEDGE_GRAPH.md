@@ -122,17 +122,17 @@ IDs are stable and namespaced: `<prefix><natural key>`.
 
 <!-- BEGIN GENERATED: knowledge graph counts (scripts/docs/gen_knowledge_graph.py) -->
 
-**6927 nodes, 37291 edges.**
+**6931 nodes, 37271 edges.**
 
 | Node type | Count | Edge type | Count |
 |---|---|---|---|
 | `app` | 7 | `alters` | 104 |
 | `ci_job` | 10 | `belongs_to` | 2035 |
-| `config` | 115 | `calls` | 2913 |
+| `config` | 115 | `calls` | 2914 |
 | `decision` | 73 | `checks` | 45 |
-| `doc` | 34 | `configured_by` | 36 |
+| `doc` | 35 | `configured_by` | 36 |
 | `error_code` | 544 | `configures` | 149 |
-| `event` | 42 | `covers` | 9514 |
+| `event` | 42 | `covers` | 9480 |
 | `feature` | 46 | `created_in` | 281 |
 | `flow` | 79 | `defined_in` | 145 |
 | `job` | 91 | `defines` | 1017 |
@@ -142,24 +142,24 @@ IDs are stable and namespaced: `<prefix><natural key>`.
 | `mobile_route` | 302 | `enqueues` | 24 |
 | `notification_type` | 68 | `handled_by` | 513 |
 | `operation` | 914 | `handled_in` | 91 |
-| `package` | 125 | `has_step` | 400 |
+| `package` | 125 | `has_step` | 401 |
 | `policy` | 903 | `implemented_in` | 912 |
 | `provider` | 10 | `includes` | 249 |
 | `requirement` | 671 | `integrates` | 12 |
 | `sql_function` | 114 | `involves` | 375 |
-| `step` | 400 | `links_to` | 194 |
+| `step` | 401 | `links_to` | 196 |
 | `table` | 281 | `located_in` | 1401 |
-| `test` | 1653 | `mirrors` | 8 |
-| `web_feature` | 57 | `next` | 321 |
+| `test` | 1655 | `mirrors` | 8 |
+| `web_feature` | 57 | `next` | 322 |
 | `web_route` | 221 | `opens` | 67 |
-| `workflow` | 2 | `part_of` | 3345 |
+| `workflow` | 2 | `part_of` | 3348 |
 |  |  | `protects` | 903 |
 |  |  | `raises` | 824 |
 |  |  | `reads` | 1035 |
 |  |  | `redefines` | 21 |
 |  |  | `redirects_to` | 10 |
 |  |  | `references` | 213 |
-|  |  | `runs` | 4303 |
+|  |  | `runs` | 4309 |
 |  |  | `sends` | 163 |
 |  |  | `shown_on` | 471 |
 |  |  | `triggers` | 35 |
@@ -419,7 +419,7 @@ to the flow itself. Journey 22 (AI question) is marked `deferred`.
 | analytics | `feature-3.12` §3.12 Analytics, reports and exports | implemented | 5 | 23 | 5 | 4 | 0 | 0 |
 | analytics | `feature-3.3` §3.3 Dashboard | implemented | 5 | 4 | 9 | 1 | 0 | 0 |
 | automation | `feature-3.41` §3.41 Automation Rules | implemented | 7 | 12 | 7 | 2 | 0 | 0 |
-| budgets | `feature-3.7` §3.7 Budgets and alerts | implemented | 7 | 15 | 5 | 2 | 1 | 0 |
+| budgets | `feature-3.7` §3.7 Budgets and alerts | implemented | 8 | 15 | 5 | 2 | 1 | 0 |
 | budgets | `journey-08` Journey 8: Budget and threshold alert | implemented | 4 | 6 | 6 | 2 | 1 | 3 |
 | cards | `feature-3.44` §3.44 Credit Card Manager | implemented | 8 | 15 | 6 | 1 | 0 | 0 |
 | cashdrawer | `feature-3.35` §3.35 Cash Drawer: count cash, resolve the gap, envelopes | implemented | 5 | 10 | 8 | 2 | 0 | 0 |

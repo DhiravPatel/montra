@@ -4,6 +4,23 @@ Unreleased development history by phase (docs/IMPLEMENTATION_PLAN.md).
 Dates are 2026-11-04 unless noted. Detailed evidence is in
 IMPLEMENTATION_STATUS.md.
 
+## Wave 5 — in progress (from 2026-12-19)
+
+Ideas and order in `docs/FEATURE_IDEAS.md`.
+
+- **Remembered import columns** (FEATURES.md §3.11, 2026-12-19): a CSV or
+  XLSX statement whose heading line equals that of one of the person's last
+  five completed imports into the same account reuses its mapping, also when
+  the parser does not recognize the headings. It is used only when it reads
+  at least as many rows as the suggestion; a rolled-back import is
+  forgotten. Note code `mapping_remembered`; the heading line is stored in
+  `import_batches.header_row` on confirm, so it outlives the raw rows. No
+  migration. Web shows the note; the mobile client is still to be
+  regenerated.
+- **Copy a budget** (FEATURES.md §3.7, 2026-12-19): "Make a copy" on your own
+  budget opens the create form with its settings. Starts today, shared with
+  nobody. Web only so far.
+
 ## Wave 4 — in progress (from 2026-11-21)
 
 Specified in `docs/WAVE4_FEATURES.md`, traced in section 32 of the

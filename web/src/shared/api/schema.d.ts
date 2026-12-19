@@ -23143,8 +23143,8 @@ export interface components {
             /** Format: int32 */
             invalid_rows: number;
             mapping?: components["schemas"]["ColumnMapping"];
-            /** @description Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized). PDFs carry pdf_text_layer (read from the text layer, no AI) or pdf_read_by_ai (the AI fallback) */
-            mapping_note_codes: ("no_header_row" | "ambiguous_date_order" | "unknown_date_format" | "decimal_comma" | "mapping_incomplete" | "check_sign_convention" | "pdf_read_by_ai" | "pdf_text_layer" | "pdf_table_detected_by_header" | "pdf_rows_joined" | "pdf_balance_column_used_for_sign" | "pdf_credit_suffix_used_for_sign")[];
+            /** @description Stable codes for mapping_notes, same order (empty only for imports read before codes existed whose notes were not recognized). PDFs carry pdf_text_layer (read from the text layer, no AI) or pdf_read_by_ai (the AI fallback). mapping_remembered: the columns come from the last completed import into this account with the same headings */
+            mapping_note_codes: ("no_header_row" | "ambiguous_date_order" | "unknown_date_format" | "decimal_comma" | "mapping_incomplete" | "check_sign_convention" | "pdf_read_by_ai" | "pdf_text_layer" | "pdf_table_detected_by_header" | "pdf_rows_joined" | "pdf_balance_column_used_for_sign" | "pdf_credit_suffix_used_for_sign" | "mapping_remembered")[];
             /** @description Values the note codes refer to: assumed_date_format and alternative_date_format (ambiguous_date_order); header_page (pdf_table_detected_by_header); joined_lines (pdf_rows_joined); unsigned_rows (pdf_balance_column_used_for_sign) */
             mapping_note_params: {
                 [key: string]: string;

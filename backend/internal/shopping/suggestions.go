@@ -53,7 +53,7 @@ func (s *Service) Suggestions(ctx context.Context, in ShoppingSuggestionsInput) 
 				return err
 			}
 			for _, p := range ps {
-				out.Products = append(out.Products, ShoppingProductSuggestion{ID: p.ID, Name: p.Name, Group: p.Group, Unit: p.Unit})
+				out.Products = append(out.Products, ShoppingProductSuggestion(p))
 			}
 		}
 		rows, err := tx.Query(ctx, `select name, quantity, unit, product_id from (

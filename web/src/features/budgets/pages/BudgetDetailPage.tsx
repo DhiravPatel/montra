@@ -11,7 +11,7 @@ import { PageHeader } from '@/shared/components/PageHeader';
 import { EmptyState, ErrorState, LoadingState, PermissionDenied } from '@/shared/components/states';
 import { StatusBadge } from '@/shared/components/StatusBadge';
 import { useToast } from '@/shared/components/toast/ToastContext';
-import { budgetEditPath, paths } from '@/shared/config/paths';
+import { budgetCopyPath, budgetEditPath, paths } from '@/shared/config/paths';
 import { financeErrorMessage, isStaleRecordError } from '@/shared/finance/domainErrors';
 import { financeKeys, invalidateFinance } from '@/shared/finance/keys';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
@@ -125,6 +125,15 @@ export function BudgetDetailPage() {
     );
   };
 
+  // Only your own: a shared budget refers to its owner's accounts and categories.
+  const copyLink =
+    budget.access === 'owner' ? (
+      <ButtonLink to={budgetCopyPath(budget.id)} variant="secondary">
+        <Icon name="copy" className="size-4" />
+        {t('budgets.copy.action')}
+      </ButtonLink>
+    ) : null;
+
   return (
     <>
       <PageHeader
@@ -133,6 +142,7 @@ export function BudgetDetailPage() {
         actions={
           canChange ? (
             <>
+              {copyLink}
               <ButtonLink to={budgetEditPath(budget.id)} variant="secondary">
                 <Icon name="pencil" className="size-4" />
                 {t('common.edit')}
@@ -172,16 +182,19 @@ export function BudgetDetailPage() {
               </Button>
             </>
           ) : editor && archived ? (
-            <Button
-              variant="secondary"
-              loading={pendingAction === 'restore'}
-              onClick={() => {
-                act('restore');
-              }}
-            >
-              <Icon name="archive-restore" className="size-4" />
-              {t('budgets.restore')}
-            </Button>
+            <>
+              {copyLink}
+              <Button
+                variant="secondary"
+                loading={pendingAction === 'restore'}
+                onClick={() => {
+                  act('restore');
+                }}
+              >
+                <Icon name="archive-restore" className="size-4" />
+                {t('budgets.restore')}
+              </Button>
+            </>
           ) : null
         }
       />

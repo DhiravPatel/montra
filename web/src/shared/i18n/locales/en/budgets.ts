@@ -229,6 +229,16 @@ const messages = {
   'budgets.create.description': 'Choose what to count, the limit and when we should let you know.',
   'budgets.create.submit': 'Create budget',
   'budgets.create.done': 'Budget created',
+  'budgets.copy.action': 'Make a copy',
+  'budgets.copy.title': 'Copy a budget',
+  'budgets.copy.description':
+    'Settings and limits from “{name}”. Check them, then create the new budget.',
+  'budgets.copy.name': '{name} (copy)',
+  'budgets.copy.note':
+    'The copy starts today and isn’t shared with any friends. If the original has an end date, choose a new one.',
+  'budgets.copy.notYours': 'Only the owner can copy this budget',
+  'budgets.copy.notYoursBody':
+    'It uses the owner’s own accounts and categories. You can create your own budget instead.',
   'budgets.edit.title': 'Edit budget',
   'budgets.edit.submit': 'Save changes',
   'budgets.edit.done': 'Budget updated',
