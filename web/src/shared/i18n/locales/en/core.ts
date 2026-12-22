@@ -223,6 +223,10 @@ const messages = {
   // Session check while the app starts
   'session.checking': 'Checking your session…',
   'session.checkFailed': 'We couldn’t check your session',
+  // Hide amounts (per device)
+  'amounts.hide': 'Hide amounts',
+  'amounts.hiddenHint': 'Amounts are hidden on this device. Select to show them.',
+  'amounts.hiddenValue': 'Amount hidden',
 } as const satisfies Record<string, Message>;
 
 export default messages;

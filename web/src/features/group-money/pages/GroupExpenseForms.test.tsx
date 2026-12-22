@@ -18,7 +18,7 @@ import {
 import { testBackend } from '@/tests/msw/backend';
 import { server } from '@/tests/msw/server';
 import { findPageHeading, renderRoute } from '@/tests/render';
-import type { GroupExpenseDetail } from '../types';
+import type { GroupExpenseDetail, SplitPreset } from '../types';
 
 function signedIn() {
   return makeUser({ onboarding_completed: true });
@@ -201,6 +201,136 @@ describe('GroupExpenseCreatePage', () => {
     const ravi = within(await sharesTable()).getByRole('row', { name: /^Ravi Kumar/ });
     expect(within(ravi).getByText('33.34%')).toBeInTheDocument();
     expect(within(ravi).getByText('₹333.39')).toBeInTheDocument();
+  });
+
+  it('applies a saved split, and skips one whose member left', async () => {
+    const preset = (overrides: Partial<SplitPreset>): SplitPreset => ({
+      id: '6a0f0d8e-1111-4c1d-9c5e-000000000001',
+      group_id: MONEY_GROUP,
+      name: 'Rent',
+      split_method: 'percentage',
+      members: [
+        { user_id: ME, display_name: 'Asha Rao', value: '60', active: true },
+        { user_id: MEERA, display_name: 'Meera Rao', value: '40', active: true },
+      ],
+      usable: true,
+      can_manage: true,
+      created_by: ME,
+      version: 0,
+      created_at: '2026-12-01T00:00:00Z',
+      updated_at: '2026-12-01T00:00:00Z',
+      ...overrides,
+    });
+    server.use(
+      http.get(`${API}/groups/:id/split-presets`, () =>
+        HttpResponse.json(
+          envelope([
+            preset({}),
+            preset({
+              id: '6a0f0d8e-1111-4c1d-9c5e-000000000002',
+              name: 'Old flat',
+              usable: false,
+              unusable_reason: 'member_left',
+            }),
+          ]),
+        ),
+      ),
+    );
+    const captured = serveCreate(makeExpenseDetail({ split_method: 'percentage' }));
+    const { user } = await openCreate();
+    await user.type(screen.getByLabelText('Amount'), '100');
+    const picker = await screen.findByLabelText('Use a saved split');
+    expect(
+      within(picker).getByRole('option', { name: 'Old flat (someone in it left)' }),
+    ).toBeDisabled();
+    await user.selectOptions(picker, 'Rent');
+
+    expect(screen.getByRole('radio', { name: 'Percentages' })).toBeChecked();
+    expect(screen.getByLabelText(`Percent for ${ME_LABEL}`)).toHaveValue('60');
+    expect(screen.getByLabelText(`Percent for ${MEERA_LABEL}`)).toHaveValue('40');
+    expect(screen.getByText('Adds up to 100%.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Add expense' }));
+    await waitFor(() => {
+      expect(captured.body).toMatchObject({
+        split_method: 'percentage',
+        participants: [
+          { user_id: ME, value: '60' },
+          { user_id: MEERA, value: '40' },
+        ],
+      });
+    });
+  });
+
+  it('saves the split on screen with an Idempotency-Key and deletes a saved one with its version', async () => {
+    const saved: { body: Record<string, unknown> | null; key: string | null } = {
+      body: null,
+      key: null,
+    };
+    let deleted: string | null = null;
+    let list: SplitPreset[] = [];
+    server.use(
+      http.get(`${API}/groups/:id/split-presets`, () => HttpResponse.json(envelope(list))),
+      http.post(`${API}/groups/:id/split-presets`, async ({ request }) => {
+        saved.body = (await request.json()) as Record<string, unknown>;
+        saved.key = request.headers.get('Idempotency-Key');
+        const created: SplitPreset = {
+          id: '6a0f0d8e-1111-4c1d-9c5e-000000000003',
+          group_id: MONEY_GROUP,
+          name: 'Trip',
+          split_method: 'shares',
+          members: [
+            { user_id: ME, display_name: 'Asha Rao', value: '2', active: true },
+            { user_id: RAVI, display_name: 'Ravi Kumar', value: '1', active: true },
+          ],
+          usable: true,
+          can_manage: true,
+          created_by: ME,
+          version: 3,
+          created_at: '2026-12-01T00:00:00Z',
+          updated_at: '2026-12-01T00:00:00Z',
+        };
+        list = [created];
+        return HttpResponse.json(envelope(created), { status: 201 });
+      }),
+      http.delete(`${API}/groups/:id/split-presets/:presetId`, ({ request }) => {
+        deleted = new URL(request.url).searchParams.get('version');
+        list = [];
+        return HttpResponse.json(envelope({ ok: true }));
+      }),
+    );
+    const { user } = await openCreate();
+    expect(screen.queryByRole('button', { name: 'Save this split' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Shares' }));
+    await user.click(screen.getByRole('checkbox', { name: MEERA_LABEL }));
+    await user.type(screen.getByLabelText(`Shares for ${ME_LABEL}`), '2');
+    await user.type(screen.getByLabelText(`Shares for ${RAVI_LABEL}`), '1');
+    await user.click(screen.getByRole('button', { name: 'Save this split' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Save this split' });
+    await user.type(within(dialog).getByLabelText('Name'), '  Trip ');
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByText('Saved “Trip”')).toBeInTheDocument();
+    expect(saved.key).toMatch(/^web-[0-9a-f-]{36}$/);
+    expect(saved.body).toEqual({
+      name: 'Trip',
+      split_method: 'shares',
+      members: [
+        { user_id: ME, value: '2' },
+        { user_id: RAVI, value: '1' },
+      ],
+    });
+
+    await user.click(await screen.findByRole('button', { name: 'Manage saved splits' }));
+    const manage = await screen.findByRole('dialog', { name: 'Saved splits' });
+    expect(within(manage).getByText('Asha Rao × 2 · Ravi Kumar × 1')).toBeInTheDocument();
+    await user.click(within(manage).getByRole('button', { name: 'Delete Trip' }));
+    const confirm = await screen.findByRole('dialog', { name: 'Delete saved split?' });
+    await user.click(within(confirm).getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Saved split deleted')).toBeInTheDocument();
+    expect(deleted).toBe('3');
+    await waitFor(() => {
+      expect(screen.queryByLabelText('Use a saved split')).not.toBeInTheDocument();
+    });
   });
 
   it('splits by shares with several payers and records my payment in my account', async () => {

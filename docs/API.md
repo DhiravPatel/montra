@@ -2570,7 +2570,7 @@ fallback.
 
 <!-- BEGIN GENERATED: error codes (scripts/docs/gen_error_codes.py) -->
 
-### 422 `DOMAIN_RULE_VIOLATION` (309 codes)
+### 422 `DOMAIN_RULE_VIOLATION` (310 codes)
 
 | Code | Example message |
 |---|---|
@@ -2795,6 +2795,7 @@ fallback.
 | `payment_currency_mismatch` | The payment must be in the claim's currency. |
 | `payment_ineligible` | This transaction cannot pay a claim: choose a posted income (or a claim payment with something left) that is not part of a transfer, a group record, a refund, a subscription, goal or recurring payment. |
 | `pdf_too_large` | Too many rows for a PDF. Choose CSV. |
+| `percentages_must_total_100` | The percentages must add up to exactly 100. |
 | `pin_limit_reached` | You can pin up to 8 favourites. Unpin one first. |
 | `planned_transaction_mismatch` | This transaction does not match the planned item (currency, direction or status). |
 | `poll_closed` | This poll is closed. |

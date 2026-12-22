@@ -64,6 +64,30 @@ const messages = {
   },
   'calendar.commitments.note.fixed_amounts_expectations':
     'केवल तय राशियाँ गिनी गई हैं। बिल और आय अनुमान हैं, अभी दर्ज पैसा नहीं।',
+  'calendar.export.open': 'कैलेंडर में एक्सपोर्ट करें',
+  'calendar.export.title': 'अपने कैलेंडर में एक्सपोर्ट करें',
+  'calendar.export.body':
+    'एक .ics फ़ाइल डाउनलोड करें और इन तारीखों को अपने कैलेंडर में जोड़ने के लिए उसे फ़ोन या कंप्यूटर पर खोलें। यह इसी डिवाइस पर बनती है; Montra इसे किसी से साझा नहीं करता।',
+  'calendar.export.range': 'कितना आगे तक',
+  'calendar.export.range.30': 'अगले 30 दिन',
+  'calendar.export.range.90': 'अगले 3 महीने',
+  'calendar.export.range.365': 'अगले 12 महीने',
+  'calendar.export.amounts': 'रकम भी शामिल करें',
+  'calendar.export.amountsHelp':
+    'कैलेंडर अक्सर लॉक स्क्रीन पर इवेंट के नाम दिखाते हैं, इसलिए रकम तभी शामिल होती है जब आप चुनें।',
+  'calendar.export.download': '.ics डाउनलोड करें',
+  'calendar.export.nothing':
+    'उस समय में कुछ आने वाला नहीं है, इसलिए एक्सपोर्ट करने को कुछ नहीं है।',
+  'calendar.export.done': {
+    one: '1 तारीख डाउनलोड हुई। इसे कैलेंडर में जोड़ने के लिए फ़ाइल खोलें।',
+    other: '{count} तारीखें डाउनलोड हुईं। इन्हें कैलेंडर में जोड़ने के लिए फ़ाइल खोलें।',
+  },
+  'calendar.export.calendarName': 'Montra',
+  'calendar.export.summary': '{kind}: {title}',
+  'calendar.export.summaryAmount': '{summary} ({amount})',
+  'calendar.export.description':
+    'Montra से। नया एक्सपोर्ट इम्पोर्ट करने पर ये तारीखें अपडेट हो जाती हैं।',
+  'calendar.export.kindOther': 'रिमाइंडर',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

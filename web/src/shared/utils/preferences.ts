@@ -6,7 +6,7 @@
  * Never store tokens, personal details, or financial data here: the key
  * union below is deliberately closed.
  */
-type PreferenceKey = 'theme' | 'lang' | 'display';
+type PreferenceKey = 'theme' | 'lang' | 'display' | 'hideAmounts';
 
 const PREFIX = 'montra.';
 

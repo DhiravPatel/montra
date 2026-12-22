@@ -17,6 +17,7 @@ import type { SettlementStatus } from './types';
  */
 const ruleMessages: Readonly<Record<string, MessageKey>> = {
   split_mismatch: 'groupMoney.rule.split_mismatch',
+  percentages_must_total_100: 'groupMoney.rule.percentages_must_total_100',
   payers_total_mismatch: 'groupMoney.rule.payers_total_mismatch',
   items_exceed_total: 'groupMoney.rule.items_exceed_total',
   items_need_amount: 'groupMoney.rule.items_need_amount',

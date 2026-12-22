@@ -121,4 +121,8 @@ two plus screens · **L** = a full feature area.
 |---|---|---|---|---|
 | 1 | Remembered import mapping | Done | Done | To do: regenerate the client, show the note |
 | 1 | Copy a budget | Not needed | Done | To do |
-| 1 | Hide amounts, app lock, split presets, calendar export, spending calendar | To do | To do | To do |
+| 1 | Hide amounts | Not needed (per device) | Done | To do |
+| 1 | Saved split presets | Done | Done | To do |
+| 1 | Calendar export (.ics) | Not needed (built from GET /calendar) | Done | To do |
+| 1 | Spending calendar | Not needed (GET /analytics/expenses by day) | Done | To do |
+| 1 | App lock | Not needed (on device) | Not planned (mobile only) | To do: needs Flutter |

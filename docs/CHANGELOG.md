@@ -21,6 +21,29 @@ Ideas and order in `docs/FEATURE_IDEAS.md`.
   budget opens the create form with its settings. Starts today, shared with
   nobody. Web only so far.
 
+- **Hide amounts** (FEATURES.md §3.26, 2026-12-22): an eye toggle in the
+  web header masks every money figure on this device (`₹••••`, no sign or
+  colour, chart axes too, "Amount hidden" for screen readers). Per device,
+  followed across tabs, nothing sent to the server. Web only so far.
+- **Saved splits** (FEATURES.md §3.18, 2026-12-22): save a percentage or
+  shares split under a name and apply it to later group expenses. New
+  `group_split_presets` and `group_split_preset_members` tables with RLS
+  (members read and add; the creator or an admin edits or deletes), endpoints
+  under `/groups/{id}/split-presets`, a cap of 20 per group, and inclusion
+  in the data export. Web only so far.
+- **Export to calendar** (FEATURES.md §3.8, 2026-12-22): download upcoming
+  bills, renewals, EMIs and other dates as an `.ics` file for 30 days,
+  3 months or 12 months. Built in the browser from `GET /calendar`, with
+  titles in the app language, amounts only when asked, and stable UIDs so
+  re-importing updates events. No API change. Web only so far.
+- **Spending calendar** (FEATURES.md §3.12, 2026-12-22): a "Calendar" tab
+  in Analytics with daily spending for a month, no-spend days, the longest
+  no-spend streak and the biggest day, each day linking to its
+  transactions. Built on `GET /analytics/expenses?granularity=day`. No API
+  change. Web only so far.
+- Tests: the Lend & Borrow new-loan tests now pin "today", so their
+  promise and due-back dates stay in the future.
+
 ## Wave 4 — in progress (from 2026-11-21)
 
 Specified in `docs/WAVE4_FEATURES.md`, traced in section 32 of the

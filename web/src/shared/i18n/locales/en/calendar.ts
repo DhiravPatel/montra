@@ -64,6 +64,28 @@ const messages = {
   },
   'calendar.commitments.note.fixed_amounts_expectations':
     'Only fixed amounts are counted. Bills and income are what you expect, not money recorded yet.',
+  'calendar.export.open': 'Export to calendar',
+  'calendar.export.title': 'Export to your calendar',
+  'calendar.export.body':
+    'Download an .ics file and open it on your phone or computer to add these dates to your calendar. It is made on this device; Montra doesn’t share it.',
+  'calendar.export.range': 'How far ahead',
+  'calendar.export.range.30': 'Next 30 days',
+  'calendar.export.range.90': 'Next 3 months',
+  'calendar.export.range.365': 'Next 12 months',
+  'calendar.export.amounts': 'Include amounts',
+  'calendar.export.amountsHelp':
+    'Calendars often show event titles on the lock screen, so amounts are left out unless you include them.',
+  'calendar.export.download': 'Download .ics',
+  'calendar.export.nothing': 'Nothing is coming up in that time, so there is nothing to export.',
+  'calendar.export.done': {
+    one: 'Downloaded 1 date. Open the file to add it to your calendar.',
+    other: 'Downloaded {count} dates. Open the file to add them to your calendar.',
+  },
+  'calendar.export.calendarName': 'Montra',
+  'calendar.export.summary': '{kind}: {title}',
+  'calendar.export.summaryAmount': '{summary} ({amount})',
+  'calendar.export.description': 'From Montra. Importing a newer export updates these dates.',
+  'calendar.export.kindOther': 'Reminder',
 } as const satisfies Record<string, Message>;
 
 export default messages;

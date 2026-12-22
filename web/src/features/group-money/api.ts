@@ -29,6 +29,9 @@ import type {
   SettlementAction,
   SettlementActionBody,
   SettlementInput,
+  SplitPreset,
+  SplitPresetInput,
+  SplitPresetUpdate,
 } from './types';
 
 function signalOption(signal?: AbortSignal) {
@@ -278,6 +281,41 @@ export const groupMoneyApi = {
         return apiData(api.POST('/groups/{id}/settlements/{settlementId}/void', params));
     }
   },
+
+  // Saved split presets (they only fill in the expense form).
+  splitPresets: (groupId: string, signal?: AbortSignal): Promise<SplitPreset[]> =>
+    apiData(
+      api.GET('/groups/{id}/split-presets', {
+        params: { path: { id: groupId } },
+        ...signalOption(signal),
+      }),
+    ),
+  /** Idempotent: the same key replays the saved split instead of adding it twice. */
+  createSplitPreset: (groupId: string, body: SplitPresetInput, key: string): Promise<SplitPreset> =>
+    apiData(
+      api.POST('/groups/{id}/split-presets', {
+        params: { path: { id: groupId }, header: idempotent(key) },
+        body,
+      }),
+    ),
+  /** Versioned (409 VERSION_CONFLICT when stale). */
+  updateSplitPreset: (
+    groupId: string,
+    presetId: string,
+    body: SplitPresetUpdate,
+  ): Promise<SplitPreset> =>
+    apiData(
+      api.PATCH('/groups/{id}/split-presets/{presetId}', {
+        params: { path: { id: groupId, presetId } },
+        body,
+      }),
+    ),
+  deleteSplitPreset: (groupId: string, presetId: string, version: number) =>
+    apiData(
+      api.DELETE('/groups/{id}/split-presets/{presetId}', {
+        params: { path: { id: groupId, presetId }, query: { version } },
+      }),
+    ),
 
   // Recurring shared expenses.
   recurring: (groupId: string, signal?: AbortSignal): Promise<GroupRecurring[]> =>

@@ -309,6 +309,32 @@ const messages = {
   'analytics.reimbursements.paidBackGross':
     '{amount} paid back by employers through claims is still counted as spending.',
   'analytics.reimbursements.saveError': 'We couldn’t save this setting. We reloaded it; try again.',
+  'analytics.view.spendingCalendar': 'Calendar',
+  'analytics.spendingCalendar.loading': 'Loading the month’s spending…',
+  'analytics.spendingCalendar.error': 'We couldn’t load the spending calendar.',
+  'analytics.spendingCalendar.currency': 'Currency',
+  'analytics.spendingCalendar.noSpendDays': 'No-spend days',
+  'analytics.spendingCalendar.ofDays': {
+    one: 'of {count} day so far',
+    other: 'of {count} days so far',
+  },
+  'analytics.spendingCalendar.longestRun': 'Longest no-spend streak',
+  'analytics.spendingCalendar.days': {
+    one: '{count} day',
+    other: '{count} days',
+  },
+  'analytics.spendingCalendar.biggestDay': 'Biggest day',
+  'analytics.spendingCalendar.empty.title': 'No spending in {month} yet',
+  'analytics.spendingCalendar.empty.body':
+    'Every day so far is a no-spend day. Spending you add shows up here by day.',
+  'analytics.spendingCalendar.caption': 'Spending by day in {month} ({currency})',
+  'analytics.spendingCalendar.dayNoSpend': '{date}: no spending',
+  'analytics.spendingCalendar.daySpent': '{date}: spent {amount}',
+  'analytics.spendingCalendar.legendNoSpend': 'No-spend day',
+  'analytics.spendingCalendar.legendBar': 'Bar: compared with the month’s biggest day',
+  'analytics.spendingCalendar.previous': 'Previous month',
+  'analytics.spendingCalendar.next': 'Next month',
+  'analytics.spendingCalendar.thisMonth': 'This month',
 } as const satisfies Record<string, Message>;
 
 export default messages;

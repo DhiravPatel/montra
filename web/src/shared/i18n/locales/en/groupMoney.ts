@@ -774,6 +774,38 @@ const messages = {
     'This recurring expense can’t be added as it is set up. Edit it first.',
   'groupMoney.rule.recurring_template_invalid_field':
     'This recurring expense can’t be added as it is set up ({field}). Edit it first.',
+  'groupMoney.presets.use': 'Use a saved split',
+  'groupMoney.presets.useHelp':
+    'Fills in the method and each person’s part. You can still change them.',
+  'groupMoney.presets.choose': 'Choose a saved split',
+  'groupMoney.presets.needsFix': '{name} (someone in it left)',
+  'groupMoney.presets.applied': 'Applied “{name}”',
+  'groupMoney.presets.save': 'Save this split',
+  'groupMoney.presets.saveTitle': 'Save this split',
+  'groupMoney.presets.saveBody': 'Everyone in the group can use it on new expenses.',
+  'groupMoney.presets.name': 'Name',
+  'groupMoney.presets.nameRequired': 'Enter a name.',
+  'groupMoney.presets.saveConfirm': 'Save',
+  'groupMoney.presets.saved': 'Saved “{name}”',
+  'groupMoney.presets.manage': 'Manage saved splits',
+  'groupMoney.presets.manageTitle': 'Saved splits',
+  'groupMoney.presets.manageBody':
+    'The person who saved a split, or a group admin, can rename or delete it.',
+  'groupMoney.presets.memberPercent': '{name} {value}%',
+  'groupMoney.presets.memberShares': '{name} × {value}',
+  'groupMoney.presets.memberLeft':
+    'Someone in this split left the group, so it can’t be used. Save a new one.',
+  'groupMoney.presets.rename': 'Rename',
+  'groupMoney.presets.renameItem': 'Rename {name}',
+  'groupMoney.presets.renameTitle': 'Rename saved split',
+  'groupMoney.presets.delete': 'Delete',
+  'groupMoney.presets.deleteItem': 'Delete {name}',
+  'groupMoney.presets.deleteTitle': 'Delete saved split?',
+  'groupMoney.presets.deleteBody':
+    '“{name}” will be removed for everyone in the group. Expenses already split with it don’t change.',
+  'groupMoney.presets.deleted': 'Saved split deleted',
+  'groupMoney.rule.percentages_must_total_100':
+    'The percentages must add up to exactly 100% to save this split.',
 } as const satisfies Record<string, Message>;
 
 export default messages;

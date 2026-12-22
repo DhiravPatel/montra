@@ -37,6 +37,12 @@ type RulePath struct {
 	RuleID uuid.UUID `path:"ruleId"`
 }
 
+// PresetPath binds {id} and {presetId}.
+type PresetPath struct {
+	ID       uuid.UUID `path:"id"`
+	PresetID uuid.UUID `path:"presetId"`
+}
+
 // MemberPath binds {id} and {userId}.
 type MemberPath struct {
 	ID     uuid.UUID `path:"id"`
@@ -551,6 +557,55 @@ func (s *Service) Routes(api huma.API) {
 				return nil, err
 			}
 			return httpx.OK(ctx, *e), nil
+		})
+
+	// Saved split presets.
+	httpx.Protected(api, httpx.Op("groups-split-presets-list", http.MethodGet, "/groups/{id}/split-presets",
+		"Saved ways to split an expense in this group, by name (any member)", tag),
+		func(ctx context.Context, in *IDPath) (*httpx.Response[[]SplitPresetDTO], error) {
+			l, err := s.ListSplitPresets(ctx, in.ID)
+			if err != nil {
+				return nil, err
+			}
+			return httpx.OK(ctx, l), nil
+		})
+	httpx.Protected(api, httpx.Created(write(describe(httpx.Op("groups-split-presets-create", http.MethodPost, "/groups/{id}/split-presets",
+		"Save a split for the group (any member; idempotent)", tag),
+		"A percentage split adds up to exactly 100 (422 percentages_must_total_100); everyone in it is a current member. "+
+			"20 per group (422 record_limit_reached). It only fills in the add-expense form: expenses keep their own shares."))),
+		func(ctx context.Context, in *struct {
+			IDPath
+			httpx.IdemHeader
+			Body SplitPresetInput
+		}) (*httpx.ReplayOutput[SplitPresetDTO], error) {
+			p, replayed, err := s.CreateSplitPreset(ctx, in.Key, in.ID, in.Body)
+			if err != nil {
+				return nil, err
+			}
+			return httpx.Replay(ctx, *p, replayed), nil
+		})
+	httpx.Protected(api, write(httpx.Op("groups-split-presets-update", http.MethodPatch, "/groups/{id}/split-presets/{presetId}",
+		"Rename a saved split or replace its people and values (its creator or admins; versioned)", tag)),
+		func(ctx context.Context, in *struct {
+			PresetPath
+			Body SplitPresetUpdate
+		}) (*httpx.Response[SplitPresetDTO], error) {
+			p, err := s.UpdateSplitPreset(ctx, in.ID, in.PresetID, in.Body)
+			if err != nil {
+				return nil, err
+			}
+			return httpx.OK(ctx, *p), nil
+		})
+	httpx.Protected(api, write(httpx.Op("groups-split-presets-delete", http.MethodDelete, "/groups/{id}/split-presets/{presetId}",
+		"Delete a saved split (its creator or admins; versioned). Expenses split with it are unchanged", tag)),
+		func(ctx context.Context, in *struct {
+			PresetPath
+			Version int32 `query:"version" minimum:"1" required:"true" doc:"The preset's current version"`
+		}) (*httpx.Response[httpx.Empty], error) {
+			if err := s.DeleteSplitPreset(ctx, in.ID, in.PresetID, in.Version); err != nil {
+				return nil, err
+			}
+			return httpx.Done(ctx), nil
 		})
 
 	// Recurring shared expenses (household bills).

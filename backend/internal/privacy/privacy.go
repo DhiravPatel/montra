@@ -425,6 +425,10 @@ var exportSections = []struct{ name, sql string }{
 		'joined_at', m.joined_at) from group_members m join groups g on g.id = m.group_id where m.user_id = $1`},
 	{"group_expense_shares", `select to_jsonb(s) from group_expense_shares s where user_id = $1`},
 	{"group_expense_payments", `select to_jsonb(p) from group_expense_payers p where user_id = $1`},
+	// Saved splits you made, with their people and values (members see them in the group).
+	{"group_split_presets", `select to_jsonb(p) || jsonb_build_object('members', coalesce((select jsonb_agg(jsonb_build_object('user_id', m.user_id,
+		'value', m.value) order by m.position) from group_split_preset_members m where m.preset_id = p.id), '[]'::jsonb))
+		from group_split_presets p where p.created_by = $1`},
 	{"settlements", `select to_jsonb(s) from settlements s where payer_user_id = $1 or payee_user_id = $1`},
 	// Import from Splitwise: imports you started, confirmed or undid (a draft keeps its parsed file). The records they created are
 	// group records, exported above with your shares, payments and settlements.

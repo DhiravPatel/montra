@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeViolations } from '@/tests/axe';
 import { ACCOUNT_CASH, makeAccount } from '@/tests/financeFixtures';
 import { API, envelope, errorBody, makeUser } from '@/tests/fixtures';
@@ -29,6 +29,16 @@ function friends() {
 }
 
 describe('LendBorrowNewPage', () => {
+  // The promise and due-back dates below must stay in the future: only Date
+  // is faked, "today" is 5 Nov 2026.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-05T06:00:00Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('records money lent to a friend, sends it for confirmation and keeps retries idempotent', async () => {
     friends();
     const bodies: unknown[] = [];

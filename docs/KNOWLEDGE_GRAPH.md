@@ -122,51 +122,51 @@ IDs are stable and namespaced: `<prefix><natural key>`.
 
 <!-- BEGIN GENERATED: knowledge graph counts (scripts/docs/gen_knowledge_graph.py) -->
 
-**6931 nodes, 37271 edges.**
+**6958 nodes, 37391 edges.**
 
 | Node type | Count | Edge type | Count |
 |---|---|---|---|
 | `app` | 7 | `alters` | 104 |
-| `ci_job` | 10 | `belongs_to` | 2035 |
-| `config` | 115 | `calls` | 2914 |
+| `ci_job` | 10 | `belongs_to` | 2041 |
+| `config` | 115 | `calls` | 2922 |
 | `decision` | 73 | `checks` | 45 |
 | `doc` | 35 | `configured_by` | 36 |
-| `error_code` | 544 | `configures` | 149 |
-| `event` | 42 | `covers` | 9480 |
-| `feature` | 46 | `created_in` | 281 |
+| `error_code` | 545 | `configures` | 149 |
+| `event` | 42 | `covers` | 9495 |
+| `feature` | 46 | `created_in` | 283 |
 | `flow` | 79 | `defined_in` | 145 |
-| `job` | 91 | `defines` | 1017 |
+| `job` | 91 | `defines` | 1026 |
 | `make_target` | 37 | `depends_on` | 1317 |
-| `migration` | 71 | `documented_in` | 73 |
+| `migration` | 72 | `documented_in` | 73 |
 | `mobile_feature` | 57 | `emits` | 118 |
 | `mobile_route` | 302 | `enqueues` | 24 |
 | `notification_type` | 68 | `handled_by` | 513 |
-| `operation` | 914 | `handled_in` | 91 |
-| `package` | 125 | `has_step` | 401 |
-| `policy` | 903 | `implemented_in` | 912 |
+| `operation` | 918 | `handled_in` | 91 |
+| `package` | 125 | `has_step` | 402 |
+| `policy` | 912 | `implemented_in` | 916 |
 | `provider` | 10 | `includes` | 249 |
 | `requirement` | 671 | `integrates` | 12 |
-| `sql_function` | 114 | `involves` | 375 |
-| `step` | 401 | `links_to` | 196 |
-| `table` | 281 | `located_in` | 1401 |
-| `test` | 1655 | `mirrors` | 8 |
-| `web_feature` | 57 | `next` | 322 |
+| `sql_function` | 114 | `involves` | 377 |
+| `step` | 402 | `links_to` | 196 |
+| `table` | 283 | `located_in` | 1401 |
+| `test` | 1664 | `mirrors` | 8 |
+| `web_feature` | 57 | `next` | 323 |
 | `web_route` | 221 | `opens` | 67 |
-| `workflow` | 2 | `part_of` | 3348 |
-|  |  | `protects` | 903 |
-|  |  | `raises` | 824 |
-|  |  | `reads` | 1035 |
+| `workflow` | 2 | `part_of` | 3364 |
+|  |  | `protects` | 912 |
+|  |  | `raises` | 826 |
+|  |  | `reads` | 1041 |
 |  |  | `redefines` | 21 |
 |  |  | `redirects_to` | 10 |
 |  |  | `references` | 213 |
-|  |  | `runs` | 4309 |
+|  |  | `runs` | 4329 |
 |  |  | `sends` | 163 |
 |  |  | `shown_on` | 471 |
 |  |  | `triggers` | 35 |
-|  |  | `uses` | 950 |
+|  |  | `uses` | 967 |
 |  |  | `verified_by` | 2029 |
 |  |  | `verifies` | 65 |
-|  |  | `writes` | 610 |
+|  |  | `writes` | 612 |
 
 <!-- END GENERATED: knowledge graph counts -->
 
@@ -225,7 +225,7 @@ flowchart LR
     challenges["Challenges<br/>10 ops"]
     communities["Communities<br/>34 ops"]
     giftregister["Shagun & Gift Register (gifts given and received)<br/>42 ops"]
-    groups["Groups, splits & settlements<br/>56 ops"]
+    groups["Groups, splits & settlements<br/>60 ops"]
     kitty["Kitty (group pool)<br/>34 ops"]
     lendborrow["Lend & Borrow (IOUs for money and things)<br/>39 ops"]
     moderation["Moderation<br/>16 ops"]
@@ -358,7 +358,7 @@ Arrows: the source domain's Go packages import the target's packages (plain), wr
 | **Multi-currency** (`fx`) | `domain/currency`, `fx` | 4 | 1 | 1 | fx | fx | 7: V4 T3 |
 | **Shagun & Gift Register (gifts given and received)** (`giftregister`) | `domain/giftcalc`, `giftregister` | 42 | 9 | 4 | gift-register | gift_register | 7: T7 |
 | **Goals & savings** (`goals`) | `goals` | 18 | 4 | 3 | goals | goals | 9: V7 T2 |
-| **Groups, splits & settlements** (`groups`) | `domain/settlement`, `domain/split`, `groups` | 56 | 15 | 5 | group-money, groups | group_money, groups | 22: V10 T11 I1 |
+| **Groups, splits & settlements** (`groups`) | `domain/settlement`, `domain/split`, `groups` | 60 | 17 | 5 | group-money, groups | group_money, groups | 22: V10 T11 I1 |
 | **Money Health Check (eight measures with formulas, bands, thresholds, monthly and on-demand snapshots)** (`healthcheck`) | `domain/healthcalc`, `healthcheck` | 8 | 5 | 1 | health-check | health_check | 28: T28 |
 | **Identity, auth & profile** (`identity`) | `auth`, `auth/oidctest`, `auth/passkeytest`, `platform/identity`, `store/db`, `users` | 38 | 16 | 4 | account, auth, onboarding, settings | auth, onboarding, settings | 21: V5 T15 I1 |
 | **Imports & reconciliation** (`imports`) | `domain/reconcile`, `domain/statement`, `domain/statement/pdfgen`, `imports`, `reconciliation` | 17 | 7 | 5 | imports, reconciliation | imports, reconciliation | 12: V4 T8 |
@@ -435,7 +435,7 @@ to the flow itself. Journey 22 (AI question) is marked `deferred`.
 | goals | `feature-3.15` §3.15 Goals | implemented | 7 | 13 | 4 | 3 | 0 | 0 |
 | goals | `journey-13` Journey 13: Create a goal and contribute | implemented | 3 | 4 | 3 | 1 | 1 | 3 |
 | groups | `feature-3.17` §3.17 Groups | implemented | 8 | 18 | 6 | 3 | 0 | 0 |
-| groups | `feature-3.18` §3.18 Group money | implemented | 8 | 32 | 12 | 5 | 0 | 0 |
+| groups | `feature-3.18` §3.18 Group money | implemented | 9 | 36 | 14 | 5 | 0 | 0 |
 | groups | `journey-14` Journey 14: Create a group and invite | implemented | 3 | 4 | 3 | 1 | 2 | 3 |
 | groups | `journey-15` Journey 15: Equal, exact and itemized splits | implemented | 2 | 3 | 5 | 2 | 1 | 3 |
 | groups | `journey-16` Journey 16: Settlement suggestion and partial settlement | implemented | 2 | 3 | 3 | 2 | 2 | 2 |
@@ -736,9 +736,9 @@ Answers at generation time (the same questions, computed by the generator):
 
 - Tables `pkg:budgets` touches (13): `budget_alerts`, `budget_allocations`, `budget_members`, `budget_period_snapshots`, `budgets`, `categories`, `group_expense_shares`, `group_expenses`, `group_members`, `groups`, `profiles`, `transactions`, `user_preferences`
   - of which it writes (5): `budget_alerts`, `budget_allocations`, `budget_members`, `budget_period_snapshots`, `budgets`
-- Operations with no web or mobile caller: **20** of 914 (web calls 889, mobile calls 876, both 871). By tag: AI 12, Files 1, Gift Register 1, Health check 1, Insights 1, Integrations 1, Receipts 1, Reimbursement Claims 2
+- Operations with no web or mobile caller: **20** of 918 (web calls 893, mobile calls 876, both 871). By tag: AI 12, Files 1, Gift Register 1, Health check 1, Insights 1, Integrations 1, Receipts 1, Reimbursement Claims 2
 - Requirements of `feature:groups` not VERIFIED (12): `req:BAL-002` TESTED, `req:GRP-001` TESTED, `req:GRP-002` TESTED, `req:GRP-004` TESTED, `req:GRP-006` TESTED, `req:HH-001` TESTED, `req:HH-002` TESTED, `req:SETL-003` IMPLEMENTED, `req:SPLT-001` TESTED, `req:SPLT-004` TESTED, `req:SPLT-005` TESTED, `req:TRIP-001` TESTED
-- Operations with no backend API test: **111** of 914 (803 covered by `backend/tests/api`): `automation-runs-list`, `claims-approve`, `claims-close`, `claims-payers-create`, `claims-payers-list`, `claims-submit`, `files-download-variant`, `forecast-get`, `gift-envelopes-get`, `gift-events-create`, `gift-events-list`, `gift-families-archive`, `gift-families-unarchive`, `gift-register-suggestion`, `gift-register-upcoming`, `gift-seasons-create`, `gift-seasons-delete`, `gift-seasons-get`, `gift-seasons-list`, `group-splitwise-imports-confirm`, `group-splitwise-imports-discard`, `health-check-settings-update`, `kitties-accept-holding`, `kitties-approve-treat`, `kitties-cancel`, `kitties-cash-counts-create`, `kitties-close`, `kitties-contributions-confirm`, `kitties-contributions-dispute`, `kitties-contributions-void`, `kitties-decline-holding`, `kitties-decline-treat`, `kitties-handovers-cancel`, `kitties-handovers-create`, `kitties-handovers-decline`, `kitties-holder-account`, `kitties-members-add`, `kitties-settlements-confirm`, `kitties-settlements-dispute`, `kitties-settlements-move`, `kitties-settlements-report`, `kitties-settlements-waive`, `kitties-start`, `kitties-start-spending`, `kitties-top-ups-create`, `kitties-top-ups-preview`, `kitties-update`, `lend-borrow-ious-decline`, `lend-borrow-ious-declined-transfer`, `lend-borrow-ious-forgive`, `lend-borrow-ious-keep-private`, `lend-borrow-ious-proposals-accept`, `lend-borrow-ious-proposals-create`, `lend-borrow-ious-proposals-reject`, `lend-borrow-ious-proposals-withdraw`, `lend-borrow-ious-remind`, `lend-borrow-ious-send`, `lend-borrow-items-proposals-create`, `lend-borrow-items-proposals-reject`, `lend-borrow-items-proposals-withdraw`, `lend-borrow-repayments-reject`, `owned-items-back`, `owned-items-claim-open`, `owned-items-coverage-add`, `owned-items-coverage-remove`, `owned-items-coverage-update`, `owned-items-document-add`, `owned-items-document-remove`, `owned-items-end`, `owned-items-repair`, `owned-items-schedule-add`, `owned-items-schedule-remove`, `owned-items-schedule-update`, `owned-items-service-add`, `owned-items-service-void`, `owned-items-usage-remove`, `quick-add-suggestions-dismiss`, `quick-add-templates-list`, `shopping-group-share`, `shopping-group-unshare`, `shopping-items-create`, `shopping-items-delete`, `shopping-items-tick`, `shopping-items-update`, `shopping-lists-archive`, `shopping-lists-create`, `shopping-lists-delete`, `shopping-lists-finish`, `shopping-lists-get`, `shopping-lists-list`, `shopping-lists-reopen`, `shopping-lists-restore`, `shopping-lists-start`, `shopping-lists-update`, `shopping-members-add`, `shopping-members-remove`, `shopping-suggestions`, `tax-saver-entries-get`, `tax-saver-proofs-detach`, `think-twice-reopen`, `think-twice-unlink`, `weekly-review-finish`, `weekly-review-get`, `weekly-review-history`, `weekly-review-history-get`, `weekly-review-note-update`, `weekly-review-settings-get`, `weekly-review-settings-update`, `weekly-review-summary`, `weekly-review-task-skip`, `weekly-review-task-unskip`
+- Operations with no backend API test: **115** of 918 (803 covered by `backend/tests/api`): `automation-runs-list`, `claims-approve`, `claims-close`, `claims-payers-create`, `claims-payers-list`, `claims-submit`, `files-download-variant`, `forecast-get`, `gift-envelopes-get`, `gift-events-create`, `gift-events-list`, `gift-families-archive`, `gift-families-unarchive`, `gift-register-suggestion`, `gift-register-upcoming`, `gift-seasons-create`, `gift-seasons-delete`, `gift-seasons-get`, `gift-seasons-list`, `group-splitwise-imports-confirm`, `group-splitwise-imports-discard`, `groups-split-presets-create`, `groups-split-presets-delete`, `groups-split-presets-list`, `groups-split-presets-update`, `health-check-settings-update`, `kitties-accept-holding`, `kitties-approve-treat`, `kitties-cancel`, `kitties-cash-counts-create`, `kitties-close`, `kitties-contributions-confirm`, `kitties-contributions-dispute`, `kitties-contributions-void`, `kitties-decline-holding`, `kitties-decline-treat`, `kitties-handovers-cancel`, `kitties-handovers-create`, `kitties-handovers-decline`, `kitties-holder-account`, `kitties-members-add`, `kitties-settlements-confirm`, `kitties-settlements-dispute`, `kitties-settlements-move`, `kitties-settlements-report`, `kitties-settlements-waive`, `kitties-start`, `kitties-start-spending`, `kitties-top-ups-create`, `kitties-top-ups-preview`, `kitties-update`, `lend-borrow-ious-decline`, `lend-borrow-ious-declined-transfer`, `lend-borrow-ious-forgive`, `lend-borrow-ious-keep-private`, `lend-borrow-ious-proposals-accept`, `lend-borrow-ious-proposals-create`, `lend-borrow-ious-proposals-reject`, `lend-borrow-ious-proposals-withdraw`, `lend-borrow-ious-remind`, `lend-borrow-ious-send`, `lend-borrow-items-proposals-create`, `lend-borrow-items-proposals-reject`, `lend-borrow-items-proposals-withdraw`, `lend-borrow-repayments-reject`, `owned-items-back`, `owned-items-claim-open`, `owned-items-coverage-add`, `owned-items-coverage-remove`, `owned-items-coverage-update`, `owned-items-document-add`, `owned-items-document-remove`, `owned-items-end`, `owned-items-repair`, `owned-items-schedule-add`, `owned-items-schedule-remove`, `owned-items-schedule-update`, `owned-items-service-add`, `owned-items-service-void`, `owned-items-usage-remove`, `quick-add-suggestions-dismiss`, `quick-add-templates-list`, `shopping-group-share`, `shopping-group-unshare`, `shopping-items-create`, `shopping-items-delete`, `shopping-items-tick`, `shopping-items-update`, `shopping-lists-archive`, `shopping-lists-create`, `shopping-lists-delete`, `shopping-lists-finish`, `shopping-lists-get`, `shopping-lists-list`, `shopping-lists-reopen`, `shopping-lists-restore`, `shopping-lists-start`, `shopping-lists-update`, `shopping-members-add`, `shopping-members-remove`, `shopping-suggestions`, `tax-saver-entries-get`, `tax-saver-proofs-detach`, `think-twice-reopen`, `think-twice-unlink`, `weekly-review-finish`, `weekly-review-get`, `weekly-review-history`, `weekly-review-history-get`, `weekly-review-note-update`, `weekly-review-settings-get`, `weekly-review-settings-update`, `weekly-review-summary`, `weekly-review-task-skip`, `weekly-review-task-unskip`
 - `event:transaction.created` is emitted by `pkg:finance` and triggers `job:budgets.evaluate` (handled in `pkg:budgets`; sends `notif:budget/budget_*`)
 - Policies protecting `table:transactions`: `policy:transactions.app_owner_all`, `policy:transactions.app_transactions_group_read`, `policy:transactions.worker_all`; they use `fn:montra.current_user_id`, `fn:montra.is_group_member`
 - `provider:appwrite` (needs_owner_credentials) is configured by `APPWRITE_API_KEY`, `APPWRITE_BUCKET_EXPORTS`, `APPWRITE_BUCKET_GROUP`, `APPWRITE_BUCKET_PRIVATE`, `APPWRITE_BUCKET_PUBLIC_MEDIA`, `APPWRITE_BUCKET_TEMP`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`, `APPWRITE_TIMEOUT`, `STORAGE_PROVIDER`

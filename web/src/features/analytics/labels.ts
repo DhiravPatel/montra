@@ -18,6 +18,7 @@ export const viewLabel: Readonly<Record<AnalyticsView, MessageKey>> = {
   'payment-methods': 'analytics.view.paymentMethods',
   compare: 'analytics.view.compare',
   accounts: 'analytics.view.accounts',
+  'spending-calendar': 'analytics.view.spendingCalendar',
   plans: 'analytics.view.plans',
 };
 
@@ -28,6 +29,7 @@ export const viewIcon: Readonly<Record<AnalyticsView, IconName>> = {
   'payment-methods': 'credit-card',
   compare: 'scale',
   accounts: 'wallet',
+  'spending-calendar': 'calendar',
   plans: 'target',
 };
 

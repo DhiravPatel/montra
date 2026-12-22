@@ -8,9 +8,13 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Offers `content` to the user as a downloaded plain-text file. */
-export function downloadTextFile(fileName: string, content: string): void {
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+/** Offers `content` to the user as a downloaded text file (plain text unless `type` says otherwise). */
+export function downloadTextFile(
+  fileName: string,
+  content: string,
+  type = 'text/plain;charset=utf-8',
+): void {
+  const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

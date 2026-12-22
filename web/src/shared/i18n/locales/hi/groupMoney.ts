@@ -768,6 +768,38 @@ const messages = {
     'यह आवर्ती खर्च जैसा सेट है वैसा जोड़ा नहीं जा सकता। पहले इसे बदलें।',
   'groupMoney.rule.recurring_template_invalid_field':
     'यह आवर्ती खर्च जैसा सेट है वैसा जोड़ा नहीं जा सकता ({field})। पहले इसे बदलें।',
+  'groupMoney.presets.use': 'सहेजा गया बंटवारा इस्तेमाल करें',
+  'groupMoney.presets.useHelp':
+    'तरीका और हर व्यक्ति का हिस्सा भर देता है। आप उन्हें फिर भी बदल सकते हैं।',
+  'groupMoney.presets.choose': 'सहेजा गया बंटवारा चुनें',
+  'groupMoney.presets.needsFix': '{name} (इसमें से कोई समूह छोड़ चुका है)',
+  'groupMoney.presets.applied': '“{name}” लागू किया गया',
+  'groupMoney.presets.save': 'यह बंटवारा सहेजें',
+  'groupMoney.presets.saveTitle': 'यह बंटवारा सहेजें',
+  'groupMoney.presets.saveBody': 'समूह का हर सदस्य इसे नए खर्चों पर इस्तेमाल कर सकता है।',
+  'groupMoney.presets.name': 'नाम',
+  'groupMoney.presets.nameRequired': 'नाम दर्ज करें।',
+  'groupMoney.presets.saveConfirm': 'सहेजें',
+  'groupMoney.presets.saved': '“{name}” सहेजा गया',
+  'groupMoney.presets.manage': 'सहेजे गए बंटवारे संभालें',
+  'groupMoney.presets.manageTitle': 'सहेजे गए बंटवारे',
+  'groupMoney.presets.manageBody':
+    'जिसने बंटवारा सहेजा है वह, या समूह एडमिन, इसका नाम बदल या इसे हटा सकता है।',
+  'groupMoney.presets.memberPercent': '{name} {value}%',
+  'groupMoney.presets.memberShares': '{name} × {value}',
+  'groupMoney.presets.memberLeft':
+    'इस बंटवारे में से कोई समूह छोड़ चुका है, इसलिए इसे इस्तेमाल नहीं किया जा सकता। नया सहेजें।',
+  'groupMoney.presets.rename': 'नाम बदलें',
+  'groupMoney.presets.renameItem': '{name} का नाम बदलें',
+  'groupMoney.presets.renameTitle': 'सहेजे गए बंटवारे का नाम बदलें',
+  'groupMoney.presets.delete': 'हटाएं',
+  'groupMoney.presets.deleteItem': '{name} हटाएं',
+  'groupMoney.presets.deleteTitle': 'सहेजा गया बंटवारा हटाएं?',
+  'groupMoney.presets.deleteBody':
+    '“{name}” समूह के सभी लोगों के लिए हटा दिया जाएगा। जो खर्च पहले से इससे बंटे हैं, वे नहीं बदलेंगे।',
+  'groupMoney.presets.deleted': 'सहेजा गया बंटवारा हटाया गया',
+  'groupMoney.rule.percentages_must_total_100':
+    'इस बंटवारे को सहेजने के लिए प्रतिशत का जोड़ ठीक 100% होना चाहिए।',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

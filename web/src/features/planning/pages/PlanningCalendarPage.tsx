@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { hasErrorCode } from '@/shared/api/errors';
 import { useCurrentUser } from '@/shared/auth/AuthContext';
@@ -24,6 +25,7 @@ import {
   parseMonth,
   shiftMonth,
 } from '../calendarMonth';
+import { CalendarExportDialog } from '../components/CalendarExportDialog';
 import { CommitmentList } from '../components/CommitmentList';
 import { PlanningSubNav } from '../components/PlanningSubNav';
 import { calendarItemTitle, calendarKindLook, calendarStatusLook } from '../labels';
@@ -40,6 +42,7 @@ export function PlanningCalendarPage() {
   const { from, to } = monthRange(month);
   const calendar = useCalendar(from, to);
   const label = monthLabel(month, formatLocale);
+  const [exporting, setExporting] = useState(false);
 
   const goTo = (next: string) => {
     setParams(next === currentMonth ? {} : { month: next }, { replace: true });
@@ -124,6 +127,15 @@ export function PlanningCalendarPage() {
         description={t('calendar.description')}
         actions={
           <>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setExporting(true);
+              }}
+            >
+              <Icon name="download" className="size-4" />
+              {t('calendar.export.open')}
+            </Button>
             <ButtonLink to={paths.billNew} variant="secondary">
               <Icon name="plus" className="size-4" />
               {t('bills.add')}
@@ -136,6 +148,7 @@ export function PlanningCalendarPage() {
         }
       />
       <PlanningSubNav />
+      <CalendarExportDialog open={exporting} onOpenChange={setExporting} />
       <div className="grid items-start gap-6 lg:grid-cols-3">
         <section
           aria-labelledby="calendar-month-heading"

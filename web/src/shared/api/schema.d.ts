@@ -5715,6 +5715,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/groups/{id}/split-presets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Saved ways to split an expense in this group, by name (any member) */
+        get: operations["groups-split-presets-list"];
+        put?: never;
+        /**
+         * Save a split for the group (any member; idempotent)
+         * @description A percentage split adds up to exactly 100 (422 percentages_must_total_100); everyone in it is a current member. 20 per group (422 record_limit_reached). It only fills in the add-expense form: expenses keep their own shares.
+         */
+        post: operations["groups-split-presets-create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/groups/{id}/split-presets/{presetId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a saved split (its creator or admins; versioned). Expenses split with it are unchanged */
+        delete: operations["groups-split-presets-delete"];
+        options?: never;
+        head?: never;
+        /** Rename a saved split or replace its people and values (its creator or admins; versioned) */
+        patch: operations["groups-split-presets-update"];
+        trace?: never;
+    };
     "/groups/{id}/splitwise-imports": {
         parameters: {
             query?: never;
@@ -19394,6 +19433,10 @@ export interface components {
             data: components["schemas"]["ShoppingList"][];
             meta: components["schemas"]["Meta"];
         };
+        EnvelopeListSplitPresetDTO: {
+            data: components["schemas"]["SplitPresetDTO"][];
+            meta: components["schemas"]["Meta"];
+        };
         EnvelopeListSplitwiseBatchSummaryDTO: {
             data: components["schemas"]["SplitwiseBatchSummaryDTO"][];
             meta: components["schemas"]["Meta"];
@@ -19792,6 +19835,10 @@ export interface components {
         };
         EnvelopeShoppingTickResult: {
             data: components["schemas"]["ShoppingTickResult"];
+            meta: components["schemas"]["Meta"];
+        };
+        EnvelopeSplitPresetDTO: {
+            data: components["schemas"]["SplitPresetDTO"];
             meta: components["schemas"]["Meta"];
         };
         EnvelopeSplitwiseBatchDTO: {
@@ -31537,6 +31584,64 @@ export interface components {
             ticked_without_estimate: number;
         };
         ShoppingVersionInput: {
+            /** Format: int32 */
+            version: number;
+        };
+        SplitPresetDTO: {
+            /** @description You may edit and delete it: its creator or a group admin */
+            can_manage: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Absent when its creator deleted their account */
+            created_by?: string;
+            group_id: string;
+            id: string;
+            members: components["schemas"]["SplitPresetMemberDTO"][];
+            name: string;
+            /** @enum {string} */
+            split_method: "percentage" | "shares";
+            /**
+             * @description Why usable is false: someone in it left the group or deleted their account (edit the preset)
+             * @enum {string}
+             */
+            unusable_reason?: "member_left";
+            /** Format: date-time */
+            updated_at: string;
+            /** @description It can fill in an expense as saved: every person in a percentage split is still a member (a shares split needs one) */
+            usable: boolean;
+            /** Format: int32 */
+            version: number;
+        };
+        SplitPresetInput: {
+            /** @description In display order; each person once */
+            members: components["schemas"]["SplitPresetMemberInput"][];
+            name: string;
+            /** @enum {string} */
+            split_method: "percentage" | "shares";
+        };
+        SplitPresetMemberDTO: {
+            /** @description Still a member of the group */
+            active: boolean;
+            display_name: string;
+            user_id: string;
+            /** @description percentage: "33.33"; shares: "2" (the form of SplitPresetMemberInput.value) */
+            value: string;
+        };
+        SplitPresetMemberInput: {
+            /** @description A current member of the group */
+            user_id: string;
+            /** @description percentage: a percent with up to 2 decimals (the values add up to exactly 100); shares: a whole-number weight from 1 to 1000000 */
+            value: string;
+        };
+        SplitPresetUpdate: {
+            /** @description Replaces the whole list */
+            members?: components["schemas"]["SplitPresetMemberInput"][];
+            name?: string;
+            /**
+             * @description Send with members
+             * @enum {string}
+             */
+            split_method?: "percentage" | "shares";
             /** Format: int32 */
             version: number;
         };
@@ -79969,6 +80074,498 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EnvelopeSettlementDTO"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "groups-split-presets-list": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeListSplitPresetDTO"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "groups-split-presets-create": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Client-generated unique key; retries return the original result */
+                "Idempotency-Key": string;
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SplitPresetInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    "Idempotent-Replayed"?: string;
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeSplitPresetDTO"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "groups-split-presets-delete": {
+        parameters: {
+            query: {
+                /** @description The preset's current version */
+                version: number;
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+                presetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeEmpty"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "groups-split-presets-update": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+                presetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SplitPresetUpdate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeSplitPresetDTO"];
                 };
             };
             /** @description Bad Request */

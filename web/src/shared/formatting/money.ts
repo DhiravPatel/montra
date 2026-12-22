@@ -1,3 +1,4 @@
+import { amountsHidden, HIDDEN_DIGITS } from '@/shared/privacy/amountsHidden';
 /**
  * Exact money formatting (ADR-006).
  *
@@ -20,6 +21,8 @@ export interface FormatMoneyOptions {
   signDisplay?: 'auto' | 'always' | 'exceptZero' | 'never';
   /** Use the locale's accounting format for negatives, e.g. ($5.00). */
   accounting?: boolean;
+  /** Show the digits even while "Hide amounts" is on (rare: values the person must check). */
+  reveal?: boolean;
 }
 
 const DECIMAL = /^([+-])?(\d+)(?:\.(\d+))?$/;
@@ -88,6 +91,9 @@ function localDigits(locale: string, numberingSystem: string): readonly string[]
  * @param amount exact decimal string from the API, e.g. "-1234.50"
  * @param currency ISO 4217 code, e.g. "INR"
  * @param locale BCP 47 locale, e.g. "en-IN"
+ * While "Hide amounts" is on (and options.reveal is not set) the digits
+ * and the sign are replaced by a fixed mask, keeping the currency symbol.
+ *
  * @throws RangeError when the amount is not a plain decimal string or the
  *   currency code is malformed. The error never includes the amount.
  */
@@ -110,6 +116,21 @@ export function formatMoney(
   if (digits > MAX_FRACTION_DIGITS) throw new RangeError('formatMoney: too many fraction digits');
 
   const formatter = currencyFormatter(locale, currency, digits, options);
+  if (amountsHidden() && !options.reveal) {
+    // A positive layout without sign parts (signDisplay may ask for "+"), so
+    // neither the direction nor accounting brackets show.
+    const parts = formatter
+      .formatToParts(1)
+      .filter((part) => part.type !== 'plusSign' && part.type !== 'minusSign');
+    const first = parts.findIndex((part) => NUMERIC_PARTS.has(part.type));
+    const last = parts.findLastIndex((part) => NUMERIC_PARTS.has(part.type));
+    if (first === -1) return HIDDEN_DIGITS;
+    return [
+      ...parts.slice(0, first).map((part) => part.value),
+      HIDDEN_DIGITS,
+      ...parts.slice(last + 1).map((part) => part.value),
+    ].join('');
+  }
   const magnitude = BigInt(integerDigits);
   const fraction = fractionDigits.padEnd(digits, '0');
   const isZero = magnitude === 0n && !/[1-9]/.test(fraction);

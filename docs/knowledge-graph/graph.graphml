@@ -622,6 +622,7 @@
     <node id="err:payment_currency_mismatch"><data key="label">payment_currency_mismatch</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "The payment must be in the claim's currency.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:payment_ineligible"><data key="label">payment_ineligible</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction cannot pay a claim: choose a posted income (or a claim payment with something left) that is not part of a transfer, a group record, a refund, a", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:pdf_too_large"><data key="label">pdf_too_large</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Too many rows for a PDF. Choose CSV.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:percentages_must_total_100"><data key="label">percentages_must_total_100</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "The percentages must add up to exactly 100.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:phone_invalid"><data key="label">phone_invalid</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Enter a phone number with its country code (+91 98765 43210), or a 10-digit Indian mobile number.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:pin_limit_reached"><data key="label">pin_limit_reached</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "You can pin up to 8 favourites. Unpin one first.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:planned_item_done"><data key="label">planned_item_done</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This planned item is marked done. Reopen it to change it.", "top_code": "CONFLICT"}</data></node>
@@ -887,7 +888,7 @@
     <node id="flow:feature-3.15"><data key="label">§3.15 Goals</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.15", "status": "implemented", "steps": 7}</data></node>
     <node id="flow:feature-3.16"><data key="label">§3.16 Friends and social</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.16", "status": "implemented", "steps": 5}</data></node>
     <node id="flow:feature-3.17"><data key="label">§3.17 Groups</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.17", "status": "implemented", "steps": 8}</data></node>
-    <node id="flow:feature-3.18"><data key="label">§3.18 Group money</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.18", "status": "implemented", "steps": 8}</data></node>
+    <node id="flow:feature-3.18"><data key="label">§3.18 Group money</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.18", "status": "implemented", "steps": 9}</data></node>
     <node id="flow:feature-3.19"><data key="label">§3.19 Communities, posts and comments</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.19", "status": "implemented", "steps": 7}</data></node>
     <node id="flow:feature-3.2"><data key="label">§3.2 Onboarding</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.2", "status": "implemented", "steps": 4}</data></node>
     <node id="flow:feature-3.20"><data key="label">§3.20 Challenges</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.20", "status": "implemented", "steps": 5}</data></node>
@@ -1270,6 +1271,7 @@
     <node id="migration:20261119000080_shopping_lists"><data key="label">20261119000080_shopping_lists.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261119000080_shopping_lists.sql"}</data></node>
     <node id="migration:20261119000081_health_check"><data key="label">20261119000081_health_check.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261119000081_health_check.sql"}</data></node>
     <node id="migration:20261119000082_weekly_review"><data key="label">20261119000082_weekly_review.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261119000082_weekly_review.sql"}</data></node>
+    <node id="migration:20261222000083_group_split_presets"><data key="label">20261222000083_group_split_presets.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261222000083_group_split_presets.sql"}</data></node>
     <node id="mobile:_app"><data key="label">mobile app shell</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/app", "files": 51}</data></node>
     <node id="mobile:_core"><data key="label">mobile core</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib (core, l10n, main)", "files": 84}</data></node>
     <node id="mobile:accounts"><data key="label">accounts</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/features/accounts", "files": 9}</data></node>
@@ -2085,6 +2087,10 @@
     <node id="op:groups-settlements-record"><data key="label">POST /groups/{id}/settlements/{settlementId}/record</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/groups/{id}/settlements/{settlementId}/record", "rate_policy": "write", "summary": "Record this settlement in one of your accounts (never income or spending)", "tag": "Groups"}</data></node>
     <node id="op:groups-settlements-unlink"><data key="label">POST /groups/{id}/settlements/{settlementId}/unlink</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/groups/{id}/settlements/{settlementId}/unlink", "rate_policy": "write", "summary": "Remove your account record of this settlement", "tag": "Groups"}</data></node>
     <node id="op:groups-settlements-void"><data key="label">POST /groups/{id}/settlements/{settlementId}/void</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/groups/{id}/settlements/{settlementId}/void", "rate_policy": "write", "summary": "Void a settlement with a reason (either party or an admin)", "tag": "Groups"}</data></node>
+    <node id="op:groups-split-presets-create"><data key="label">POST /groups/{id}/split-presets</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/groups/{id}/split-presets", "summary": "Save a split for the group (any member; idempotent)", "tag": "Groups"}</data></node>
+    <node id="op:groups-split-presets-delete"><data key="label">DELETE /groups/{id}/split-presets/{presetId}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "DELETE", "path": "/groups/{id}/split-presets/{presetId}", "summary": "Delete a saved split (its creator or admins; versioned). Expenses split with it are unchanged", "tag": "Groups"}</data></node>
+    <node id="op:groups-split-presets-list"><data key="label">GET /groups/{id}/split-presets</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/groups/{id}/split-presets", "summary": "Saved ways to split an expense in this group, by name (any member)", "tag": "Groups"}</data></node>
+    <node id="op:groups-split-presets-update"><data key="label">PATCH /groups/{id}/split-presets/{presetId}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "PATCH", "path": "/groups/{id}/split-presets/{presetId}", "summary": "Rename a saved split or replace its people and values (its creator or admins; versioned)", "tag": "Groups"}</data></node>
     <node id="op:groups-transfer-ownership"><data key="label">POST /groups/{id}/transfer-ownership</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/groups/{id}/transfer-ownership", "rate_policy": "write", "summary": "Make another member the owner (you become an admin)", "tag": "Groups"}</data></node>
     <node id="op:groups-update"><data key="label">PATCH /groups/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "PATCH", "path": "/groups/{id}", "rate_policy": "write", "summary": "Update settings (admins; the currency is fixed once expenses exist)", "tag": "Groups"}</data></node>
     <node id="op:health-check-get"><data key="label">GET /health-check</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "GET", "path": "/health-check", "rate_policy": "default", "summary": "Your money health check: every measure with its figure, band, thresholds, formula and inputs", "tag": "Health check"}</data></node>
@@ -2677,7 +2683,7 @@
     <node id="pkg:fx"><data key="label">fx</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/fx", "files": 2, "kind": "service"}</data></node>
     <node id="pkg:giftregister"><data key="label">giftregister</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/giftregister", "files": 12, "kind": "service"}</data></node>
     <node id="pkg:goals"><data key="label">goals</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/goals", "files": 6, "kind": "service"}</data></node>
-    <node id="pkg:groups"><data key="label">groups</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/groups", "files": 16, "kind": "service"}</data></node>
+    <node id="pkg:groups"><data key="label">groups</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/groups", "files": 17, "kind": "service"}</data></node>
     <node id="pkg:healthcheck"><data key="label">healthcheck</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/healthcheck", "files": 7, "kind": "service"}</data></node>
     <node id="pkg:imports"><data key="label">imports</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/imports", "files": 3, "kind": "service"}</data></node>
     <node id="pkg:insights"><data key="label">insights</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/insights", "files": 7, "kind": "service"}</data></node>
@@ -3044,6 +3050,15 @@
     <node id="policy:group_members.app_members_select"><data key="label">app_members_select on group_members</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261104000005_social.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_members", "via": "statement"}</data></node>
     <node id="policy:group_members.app_members_update"><data key="label">app_members_update on group_members</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261104000005_social.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_members", "via": "statement"}</data></node>
     <node id="policy:group_members.worker_all"><data key="label">worker_all on group_members</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000005_social.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "group_members", "via": "helper apply_worker_rls"}</data></node>
+    <node id="policy:group_split_preset_members.app_manager_delete"><data key="label">app_manager_delete on group_split_preset_members</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_split_preset_members", "via": "statement"}</data></node>
+    <node id="policy:group_split_preset_members.app_manager_insert"><data key="label">app_manager_insert on group_split_preset_members</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_split_preset_members", "via": "statement"}</data></node>
+    <node id="policy:group_split_preset_members.app_member_read"><data key="label">app_member_read on group_split_preset_members</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_split_preset_members", "via": "statement"}</data></node>
+    <node id="policy:group_split_preset_members.worker_all"><data key="label">worker_all on group_split_preset_members</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "group_split_preset_members", "via": "statement"}</data></node>
+    <node id="policy:group_split_presets.app_manager_delete"><data key="label">app_manager_delete on group_split_presets</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_split_presets", "via": "statement"}</data></node>
+    <node id="policy:group_split_presets.app_manager_update"><data key="label">app_manager_update on group_split_presets</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_split_presets", "via": "statement"}</data></node>
+    <node id="policy:group_split_presets.app_member_insert"><data key="label">app_member_insert on group_split_presets</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_split_presets", "via": "statement"}</data></node>
+    <node id="policy:group_split_presets.app_member_read"><data key="label">app_member_read on group_split_presets</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_app"], "table": "group_split_presets", "via": "statement"}</data></node>
+    <node id="policy:group_split_presets.worker_all"><data key="label">worker_all on group_split_presets</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261222000083_group_split_presets.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "group_split_presets", "via": "statement"}</data></node>
     <node id="policy:groups.app_groups_insert"><data key="label">app_groups_insert on groups</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261104000005_social.sql", "mode": "permissive", "roles": ["montra_app"], "table": "groups", "via": "statement"}</data></node>
     <node id="policy:groups.app_groups_select"><data key="label">app_groups_select on groups</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261104000005_social.sql", "mode": "permissive", "roles": ["montra_app"], "table": "groups", "via": "statement"}</data></node>
     <node id="policy:groups.app_groups_update"><data key="label">app_groups_update on groups</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261104000005_social.sql", "mode": "permissive", "roles": ["montra_app"], "table": "groups", "via": "statement"}</data></node>
@@ -4385,6 +4400,7 @@
     <node id="step:feature-3.18/06"><data key="label">Settlements. `POST /groups/{id}/settlements` (with `Idempotency-Key`; `state: paid` by default, or `proposed`). Actions with `version`: `mark-paid` (payer), …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.18", "order": 6}</data></node>
     <node id="step:feature-3.18/07"><data key="label">Recurring shared bills. `POST /groups/{id}/recurring-expenses` (with `Idempotency-Key`) stores a schedule, amount, split template and `auto_add`. …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.18", "order": 7}</data></node>
     <node id="step:feature-3.18/08"><data key="label">Reports. `GET /groups/{id}/reports` (totals by category, member and month, plus a trip summary); `GET /groups/{id}/export` returns CSV.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.18", "order": 8}</data></node>
+    <node id="step:feature-3.18/09"><data key="label">Saved splits. `POST /groups/{id}/split-presets` (with `Idempotency-Key`) saves a name, `split_method` (`percentage` or `shares`) and each person's value. …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.18", "order": 9}</data></node>
     <node id="step:feature-3.19/01"><data key="label">`POST /communities` (name, URL name `slug`, description, rules, topics, visibility). `GET /communities` lists them; `GET /communities/{ref}` accepts an ID …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.19", "order": 1}</data></node>
     <node id="step:feature-3.19/02"><data key="label">Membership. `POST /communities/{id}/join` joins a public community or asks to join a private one (the worker notifies moderators with …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.19", "order": 2}</data></node>
     <node id="step:feature-3.19/03"><data key="label">Invitations. `POST /communities/{id}/invitations` (link or username; the token and `share_url` are shown once). `POST /community-invitations/preview` and …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.19", "order": 3}</data></node>
@@ -4813,6 +4829,8 @@
     <node id="table:group_invitations"><data key="label">group_invitations</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true, "rls_helpers": ["worker"]}</data></node>
     <node id="table:group_join_requests"><data key="label">group_join_requests</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true, "rls_helpers": ["worker"]}</data></node>
     <node id="table:group_members"><data key="label">group_members</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true, "rls_helpers": ["worker"]}</data></node>
+    <node id="table:group_split_preset_members"><data key="label">group_split_preset_members</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
+    <node id="table:group_split_presets"><data key="label">group_split_presets</data><data key="ntype">table</data><data key="nprops">{"policy_count": 5, "rls_enabled": true}</data></node>
     <node id="table:groups"><data key="label">groups</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true, "rls_helpers": ["worker"]}</data></node>
     <node id="table:health_check_activity"><data key="label">health_check_activity</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
     <node id="table:health_check_essential_categories"><data key="label">health_check_essential_categories</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
@@ -5280,6 +5298,7 @@
     <node id="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileRandomized"><data key="label">TestPairwiseDebtsReconcileRandomized</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/settlement/settlement_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileWithBalances"><data key="label">TestPairwiseDebtsReconcileWithBalances</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/settlement/settlement_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/settlement/settlement_test.go::TestSimplifyDeterministic"><data key="label">TestSimplifyDeterministic</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/settlement/settlement_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/split/formatbp_test.go::TestFormatBP"><data key="label">TestFormatBP</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/split/formatbp_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/split/split_test.go::FuzzByWeights"><data key="label">FuzzByWeights</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/split/split_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/split/split_test.go::TestByWeights"><data key="label">TestByWeights</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/split/split_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/split/split_test.go::TestEqual"><data key="label">TestEqual</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/split/split_test.go", "kind": "go_unit"}</data></node>
@@ -5647,6 +5666,8 @@
     <node id="test:backend/tests/api/google_test.go::TestGoogleLinkRequiredAndLinking"><data key="label">TestGoogleLinkRequiredAndLinking</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/google_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/google_test.go::TestGoogleSignInOffUnlessConfigured"><data key="label">TestGoogleSignInOffUnlessConfigured</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/google_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/google_test.go::TestGoogleSignUpAndSignIn"><data key="label">TestGoogleSignUpAndSignIn</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/google_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap"><data key="label">TestGroupSplitPresetCap</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/group_split_presets_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets"><data key="label">TestGroupSplitPresets</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/group_split_presets_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/groups_fixes_test.go::TestGroupConflictCodesLinksAndContract"><data key="label">TestGroupConflictCodesLinksAndContract</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/groups_fixes_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/groups_fixes_test.go::TestGroupExpensePagesFiltersAndForeignCurrency"><data key="label">TestGroupExpensePagesFiltersAndForeignCurrency</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/groups_fixes_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/groups_fixes_test.go::TestGroupJoinApprovalPreviewAndInvitations"><data key="label">TestGroupJoinApprovalPreviewAndInvitations</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/groups_fixes_test.go", "kind": "go_api"}</data></node>
@@ -6362,8 +6383,10 @@
     <node id="test:web/src/features/analytics/filters.test.ts"><data key="label">filters.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/analytics/filters.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/analytics/pages/AnalyticsPage.test.tsx"><data key="label">AnalyticsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 22, "file": "web/src/features/analytics/pages/AnalyticsPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/analytics/pages/PaymentMethods.test.tsx"><data key="label">PaymentMethods.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/analytics/pages/PaymentMethods.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/analytics/pages/SpendingCalendar.test.tsx"><data key="label">SpendingCalendar.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 1, "file": "web/src/features/analytics/pages/SpendingCalendar.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/analytics/pages/UnexplainedCash.test.tsx"><data key="label">UnexplainedCash.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/analytics/pages/UnexplainedCash.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/analytics/reimbursementView.test.ts"><data key="label">reimbursementView.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 3, "file": "web/src/features/analytics/reimbursementView.test.ts", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/analytics/spendingCalendar.test.ts"><data key="label">spendingCalendar.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/analytics/spendingCalendar.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/analytics/views/ReimbursementView.test.tsx"><data key="label">ReimbursementView.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/analytics/views/ReimbursementView.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/auth/fragmentToken.test.ts"><data key="label">fragmentToken.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 2, "file": "web/src/features/auth/fragmentToken.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/auth/pages/GoogleCallbackPage.test.tsx"><data key="label">GoogleCallbackPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/auth/pages/GoogleCallbackPage.test.tsx", "kind": "web_unit"}</data></node>
@@ -6451,11 +6474,12 @@
     <node id="test:web/src/features/group-money/pages/GroupBalancesPage.test.tsx"><data key="label">GroupBalancesPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 9, "file": "web/src/features/group-money/pages/GroupBalancesPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/group-money/pages/GroupExpenseDetailPage.test.tsx"><data key="label">GroupExpenseDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/group-money/pages/GroupExpenseDetailPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/group-money/pages/GroupExpenseForms.kitty.test.tsx"><data key="label">GroupExpenseForms.kitty.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/group-money/pages/GroupExpenseForms.kitty.test.tsx", "kind": "web_unit"}</data></node>
-    <node id="test:web/src/features/group-money/pages/GroupExpenseForms.test.tsx"><data key="label">GroupExpenseForms.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 15, "file": "web/src/features/group-money/pages/GroupExpenseForms.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/group-money/pages/GroupExpenseForms.test.tsx"><data key="label">GroupExpenseForms.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 17, "file": "web/src/features/group-money/pages/GroupExpenseForms.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/group-money/pages/GroupExpensesPage.test.tsx"><data key="label">GroupExpensesPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/group-money/pages/GroupExpensesPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/group-money/pages/GroupRecurringPage.test.tsx"><data key="label">GroupRecurringPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/group-money/pages/GroupRecurringPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/group-money/pages/GroupReportsPage.test.tsx"><data key="label">GroupReportsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/group-money/pages/GroupReportsPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/group-money/pages/SettlementDetailPage.test.tsx"><data key="label">SettlementDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 11, "file": "web/src/features/group-money/pages/SettlementDetailPage.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/group-money/splitPresets.test.ts"><data key="label">splitPresets.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 3, "file": "web/src/features/group-money/splitPresets.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/groups/activity.kitty.test.ts"><data key="label">activity.kitty.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/features/groups/activity.kitty.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/groups/activity.splitwise.test.ts"><data key="label">activity.splitwise.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 2, "file": "web/src/features/groups/activity.splitwise.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/groups/helpers.test.ts"><data key="label">helpers.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 14, "file": "web/src/features/groups/helpers.test.ts", "kind": "web_unit"}</data></node>
@@ -6530,9 +6554,11 @@
     <node id="test:web/src/features/notifications/pages/UnsubscribePage.test.tsx"><data key="label">UnsubscribePage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/features/notifications/pages/UnsubscribePage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/onboarding/pages/OnboardingPage.test.tsx"><data key="label">OnboardingPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 9, "file": "web/src/features/onboarding/pages/OnboardingPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/payment-methods/pages/PaymentMethodsPage.test.tsx"><data key="label">PaymentMethodsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/payment-methods/pages/PaymentMethodsPage.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/planning/calendarExport.test.ts"><data key="label">calendarExport.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/planning/calendarExport.test.ts", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/planning/ics.test.ts"><data key="label">ics.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/features/planning/ics.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/planning/pages/BillDetailPage.test.tsx"><data key="label">BillDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 13, "file": "web/src/features/planning/pages/BillDetailPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/planning/pages/BillsPages.test.tsx"><data key="label">BillsPages.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 13, "file": "web/src/features/planning/pages/BillsPages.test.tsx", "kind": "web_unit"}</data></node>
-    <node id="test:web/src/features/planning/pages/PlanningCalendarPage.test.tsx"><data key="label">PlanningCalendarPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/planning/pages/PlanningCalendarPage.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/planning/pages/PlanningCalendarPage.test.tsx"><data key="label">PlanningCalendarPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/features/planning/pages/PlanningCalendarPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/planning/pages/RecurringPages.test.tsx"><data key="label">RecurringPages.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 11, "file": "web/src/features/planning/pages/RecurringPages.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/planning/pages/RecurringRuleDetailPage.test.tsx"><data key="label">RecurringRuleDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 13, "file": "web/src/features/planning/pages/RecurringRuleDetailPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/planning/patches.test.ts"><data key="label">patches.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 16, "file": "web/src/features/planning/patches.test.ts", "kind": "web_unit"}</data></node>
@@ -6648,6 +6674,7 @@
     <node id="test:web/src/shared/i18n/catalogCoverage.test.ts"><data key="label">catalogCoverage.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 2, "file": "web/src/shared/i18n/catalogCoverage.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/shared/i18n/catalogs.test.ts"><data key="label">catalogs.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 2, "file": "web/src/shared/i18n/catalogs.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/shared/i18n/translate.test.ts"><data key="label">translate.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/shared/i18n/translate.test.ts", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/shared/privacy/amountsHidden.test.tsx"><data key="label">amountsHidden.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/shared/privacy/amountsHidden.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/shared/utils/shareUrl.test.ts"><data key="label">shareUrl.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 2, "file": "web/src/shared/utils/shareUrl.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/shared/validation/password.test.ts"><data key="label">password.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/shared/validation/password.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/tests/a11y/communityMedia.a11y.test.tsx"><data key="label">communityMedia.a11y.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 3, "file": "web/src/tests/a11y/communityMedia.a11y.test.tsx", "kind": "web_unit"}</data></node>
@@ -6658,11 +6685,11 @@
     <node id="test:web/src/tests/a11y/social.a11y.test.tsx"><data key="label">social.a11y.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 9, "file": "web/src/tests/a11y/social.a11y.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/tests/a11y/virtualLists.a11y.test.tsx"><data key="label">virtualLists.a11y.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/tests/a11y/virtualLists.a11y.test.tsx", "kind": "web_unit"}</data></node>
     <node id="web:_app"><data key="label">web app shell</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/app", "files": 23}</data></node>
-    <node id="web:_shared"><data key="label">web shared</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src (shared, i18n, root files)", "files": 362}</data></node>
+    <node id="web:_shared"><data key="label">web shared</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src (shared, i18n, root files)", "files": 364}</data></node>
     <node id="web:account"><data key="label">account</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/account", "files": 1}</data></node>
     <node id="web:accounts"><data key="label">accounts</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/accounts", "files": 14}</data></node>
     <node id="web:admin"><data key="label">admin</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/admin", "files": 12}</data></node>
-    <node id="web:analytics"><data key="label">analytics</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/analytics", "files": 33}</data></node>
+    <node id="web:analytics"><data key="label">analytics</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/analytics", "files": 35}</data></node>
     <node id="web:auth"><data key="label">auth</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/auth", "files": 20}</data></node>
     <node id="web:automation"><data key="label">automation</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/automation", "files": 23}</data></node>
     <node id="web:budgets"><data key="label">budgets</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/budgets", "files": 25}</data></node>
@@ -6677,7 +6704,7 @@
     <node id="web:fx"><data key="label">fx</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/fx", "files": 11}</data></node>
     <node id="web:gift-register"><data key="label">gift-register</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/gift-register", "files": 48}</data></node>
     <node id="web:goals"><data key="label">goals</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/goals", "files": 25}</data></node>
-    <node id="web:group-money"><data key="label">group-money</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/group-money", "files": 39}</data></node>
+    <node id="web:group-money"><data key="label">group-money</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/group-money", "files": 41}</data></node>
     <node id="web:groups"><data key="label">groups</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/groups", "files": 33}</data></node>
     <node id="web:health-check"><data key="label">health-check</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/health-check", "files": 11}</data></node>
     <node id="web:imports"><data key="label">imports</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/imports", "files": 25}</data></node>
@@ -6694,7 +6721,7 @@
     <node id="web:notifications"><data key="label">notifications</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/notifications", "files": 18}</data></node>
     <node id="web:onboarding"><data key="label">onboarding</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/onboarding", "files": 16}</data></node>
     <node id="web:payment-methods"><data key="label">payment-methods</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/payment-methods", "files": 3}</data></node>
-    <node id="web:planning"><data key="label">planning</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/planning", "files": 27}</data></node>
+    <node id="web:planning"><data key="label">planning</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/planning", "files": 30}</data></node>
     <node id="web:price-book"><data key="label">price-book</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/price-book", "files": 39}</data></node>
     <node id="web:privacy"><data key="label">privacy</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/privacy", "files": 15}</data></node>
     <node id="web:quick-add"><data key="label">quick-add</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/quick-add", "files": 15}</data></node>
@@ -7297,6 +7324,7 @@
     <edge source="ci:ci/backend" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileRandomized"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileWithBalances"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/settlement/settlement_test.go::TestSimplifyDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/split/formatbp_test.go::TestFormatBP"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/split/split_test.go::FuzzByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/split/split_test.go::TestByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/split/split_test.go::TestEqual"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -7664,6 +7692,8 @@
     <edge source="ci:ci/backend" target="test:backend/tests/api/google_test.go::TestGoogleLinkRequiredAndLinking"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/google_test.go::TestGoogleSignInOffUnlessConfigured"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/google_test.go::TestGoogleSignUpAndSignIn"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/groups_fixes_test.go::TestGroupConflictCodesLinksAndContract"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/groups_fixes_test.go::TestGroupExpensePagesFiltersAndForeignCurrency"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/groups_fixes_test.go::TestGroupJoinApprovalPreviewAndInvitations"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8294,8 +8324,10 @@
     <edge source="ci:ci/web" target="test:web/src/features/analytics/filters.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/analytics/pages/AnalyticsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/analytics/pages/PaymentMethods.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/analytics/pages/SpendingCalendar.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/analytics/pages/UnexplainedCash.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/analytics/reimbursementView.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/analytics/spendingCalendar.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/analytics/views/ReimbursementView.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/auth/fragmentToken.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/auth/pages/GoogleCallbackPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8388,6 +8420,7 @@
     <edge source="ci:ci/web" target="test:web/src/features/group-money/pages/GroupRecurringPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/group-money/pages/GroupReportsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/group-money/pages/SettlementDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/group-money/splitPresets.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/groups/activity.kitty.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/groups/activity.splitwise.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/groups/helpers.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8462,6 +8495,8 @@
     <edge source="ci:ci/web" target="test:web/src/features/notifications/pages/UnsubscribePage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/onboarding/pages/OnboardingPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/payment-methods/pages/PaymentMethodsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/planning/calendarExport.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/planning/ics.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/planning/pages/BillDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/planning/pages/BillsPages.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/planning/pages/PlanningCalendarPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8580,6 +8615,7 @@
     <edge source="ci:ci/web" target="test:web/src/shared/i18n/catalogCoverage.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/shared/i18n/catalogs.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/shared/i18n/translate.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/shared/privacy/amountsHidden.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/shared/utils/shareUrl.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/shared/validation/password.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/tests/a11y/communityMedia.a11y.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -9754,6 +9790,9 @@
     <edge source="flow:feature-3.18" target="op:groups-settlements-record"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="op:groups-settlements-unlink"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="op:groups-settlements-void"><data key="etype">calls</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.18" target="op:groups-split-presets-delete"><data key="etype">calls</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.18" target="op:groups-split-presets-list"><data key="etype">calls</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.18" target="op:groups-split-presets-update"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="event:group_expense.changed"><data key="etype">emits</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="event:group_expense.created"><data key="etype">emits</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="event:group_expense.deleted"><data key="etype">emits</data><data key="eprops">{}</data></edge>
@@ -9767,6 +9806,7 @@
     <edge source="flow:feature-3.18" target="step:feature-3.18/06"><data key="etype">has_step</data><data key="eprops">{"order": 6}</data></edge>
     <edge source="flow:feature-3.18" target="step:feature-3.18/07"><data key="etype">has_step</data><data key="eprops">{"order": 7}</data></edge>
     <edge source="flow:feature-3.18" target="step:feature-3.18/08"><data key="etype">has_step</data><data key="eprops">{"order": 8}</data></edge>
+    <edge source="flow:feature-3.18" target="step:feature-3.18/09"><data key="etype">has_step</data><data key="eprops">{"order": 9}</data></edge>
     <edge source="flow:feature-3.18" target="table:group_disputes"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="table:group_expense_comments"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="table:group_expense_item_shares"><data key="etype">involves</data><data key="eprops">{}</data></edge>
@@ -9775,6 +9815,8 @@
     <edge source="flow:feature-3.18" target="table:group_expense_revisions"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="table:group_expense_shares"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="table:group_expenses"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.18" target="table:group_split_preset_members"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.18" target="table:group_split_presets"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="table:recurring_occurrences"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="table:recurring_rules"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.18" target="table:settlements"><data key="etype">involves</data><data key="eprops">{}</data></edge>
@@ -11890,6 +11932,7 @@
     <edge source="make:fuzz" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileRandomized"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileWithBalances"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/settlement/settlement_test.go::TestSimplifyDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/split/formatbp_test.go::TestFormatBP"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/split/split_test.go::FuzzByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/split/split_test.go::TestByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/split/split_test.go::TestEqual"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -12430,6 +12473,7 @@
     <edge source="make:test-backend" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileRandomized"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileWithBalances"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/settlement/settlement_test.go::TestSimplifyDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/split/formatbp_test.go::TestFormatBP"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/split/split_test.go::FuzzByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/split/split_test.go::TestByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/split/split_test.go::TestEqual"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -12942,6 +12986,7 @@
     <edge source="make:test-integration" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileRandomized"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileWithBalances"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/settlement/settlement_test.go::TestSimplifyDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/split/formatbp_test.go::TestFormatBP"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/split/split_test.go::FuzzByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/split/split_test.go::TestByWeights"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/split/split_test.go::TestEqual"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13309,6 +13354,8 @@
     <edge source="make:test-integration" target="test:backend/tests/api/google_test.go::TestGoogleLinkRequiredAndLinking"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/google_test.go::TestGoogleSignInOffUnlessConfigured"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/google_test.go::TestGoogleSignUpAndSignIn"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/groups_fixes_test.go::TestGroupConflictCodesLinksAndContract"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/groups_fixes_test.go::TestGroupExpensePagesFiltersAndForeignCurrency"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/groups_fixes_test.go::TestGroupJoinApprovalPreviewAndInvitations"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13706,8 +13753,10 @@
     <edge source="make:web-test" target="test:web/src/features/analytics/filters.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/analytics/pages/AnalyticsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/analytics/pages/PaymentMethods.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/analytics/pages/SpendingCalendar.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/analytics/pages/UnexplainedCash.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/analytics/reimbursementView.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/analytics/spendingCalendar.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/analytics/views/ReimbursementView.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/auth/fragmentToken.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/auth/pages/GoogleCallbackPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13800,6 +13849,7 @@
     <edge source="make:web-test" target="test:web/src/features/group-money/pages/GroupRecurringPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/group-money/pages/GroupReportsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/group-money/pages/SettlementDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/group-money/splitPresets.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/groups/activity.kitty.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/groups/activity.splitwise.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/groups/helpers.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13874,6 +13924,8 @@
     <edge source="make:web-test" target="test:web/src/features/notifications/pages/UnsubscribePage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/onboarding/pages/OnboardingPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/payment-methods/pages/PaymentMethodsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/planning/calendarExport.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/planning/ics.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/planning/pages/BillDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/planning/pages/BillsPages.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/planning/pages/PlanningCalendarPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13992,6 +14044,7 @@
     <edge source="make:web-test" target="test:web/src/shared/i18n/catalogCoverage.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/shared/i18n/catalogs.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/shared/i18n/translate.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/shared/privacy/amountsHidden.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/shared/utils/shareUrl.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/shared/validation/password.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/tests/a11y/communityMedia.a11y.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -15215,6 +15268,16 @@
     <edge source="migration:20261119000082_weekly_review" target="policy:weekly_reviews.app_owner_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261119000082_weekly_review" target="policy:weekly_reviews.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261119000082_weekly_review" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_preset_members.app_manager_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_preset_members.app_manager_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_preset_members.app_member_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_preset_members.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_presets.app_manager_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_presets.app_manager_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_presets.app_member_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_presets.app_member_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_presets.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000083_group_split_presets" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_app" target="app:mobile"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_core" target="op:analytics-events-record"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="mobile:_core" target="op:auth-email-resend"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
@@ -17692,6 +17755,18 @@
     <edge source="op:groups-settlements-void" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:groups-settlements-void" target="pkg:groups"><data key="etype">implemented_in</data><data key="eprops">{"match": "prefix"}</data></edge>
     <edge source="op:groups-settlements-void" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-create" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-create" target="pkg:groups"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:groups-split-presets-create" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-delete" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-delete" target="pkg:groups"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:groups-split-presets-delete" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-list" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-list" target="pkg:groups"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:groups-split-presets-list" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-update" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:groups-split-presets-update" target="pkg:groups"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:groups-split-presets-update" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="op:groups-transfer-ownership" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:groups-transfer-ownership" target="pkg:groups"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
     <edge source="op:groups-transfer-ownership" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -20463,7 +20538,7 @@
     <edge source="pkg:groups" target="fn:montra.group_invitation_preview"><data key="etype">calls</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:groups" target="fn:montra.group_role"><data key="etype">calls</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:groups" target="fn:montra.is_blocked_between"><data key="etype">calls</data><data key="eprops">{"literals": 3}</data></edge>
-    <edge source="pkg:groups" target="fn:montra.minimal_profile"><data key="etype">calls</data><data key="eprops">{"literals": 3}</data></edge>
+    <edge source="pkg:groups" target="fn:montra.minimal_profile"><data key="etype">calls</data><data key="eprops">{"literals": 4}</data></edge>
     <edge source="pkg:groups" target="fn:montra.splitwise_batch_change"><data key="etype">calls</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:groups" target="fn:montra.user_is_active"><data key="etype">calls</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:groups" target="pkg:apitypes"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
@@ -20521,6 +20596,8 @@
     <edge source="pkg:groups" target="err:occurrence_already_handled"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
     <edge source="pkg:groups" target="err:payer_only"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:groups" target="err:payers_total_mismatch"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:groups" target="err:percentages_must_total_100"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:groups" target="err:record_limit_reached"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:groups" target="err:recurring_member_inactive"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:groups" target="err:recurring_template_invalid"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:groups" target="err:settlement_already_recorded"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
@@ -20548,7 +20625,9 @@
     <edge source="pkg:groups" target="table:group_expenses"><data key="etype">reads</data><data key="eprops">{"literals": 22}</data></edge>
     <edge source="pkg:groups" target="table:group_invitations"><data key="etype">reads</data><data key="eprops">{"literals": 4}</data></edge>
     <edge source="pkg:groups" target="table:group_join_requests"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
-    <edge source="pkg:groups" target="table:group_members"><data key="etype">reads</data><data key="eprops">{"literals": 25}</data></edge>
+    <edge source="pkg:groups" target="table:group_members"><data key="etype">reads</data><data key="eprops">{"literals": 27}</data></edge>
+    <edge source="pkg:groups" target="table:group_split_preset_members"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:groups" target="table:group_split_presets"><data key="etype">reads</data><data key="eprops">{"literals": 4}</data></edge>
     <edge source="pkg:groups" target="table:groups"><data key="etype">reads</data><data key="eprops">{"literals": 6}</data></edge>
     <edge source="pkg:groups" target="table:kitties"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:groups" target="table:kitty_expenses"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
@@ -20610,6 +20689,8 @@
     <edge source="pkg:groups" target="table:group_invitations"><data key="etype">writes</data><data key="eprops">{"insert": 2, "update": 4}</data></edge>
     <edge source="pkg:groups" target="table:group_join_requests"><data key="etype">writes</data><data key="eprops">{"insert": 2, "update": 1}</data></edge>
     <edge source="pkg:groups" target="table:group_members"><data key="etype">writes</data><data key="eprops">{"insert": 3, "update": 5}</data></edge>
+    <edge source="pkg:groups" target="table:group_split_preset_members"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1}</data></edge>
+    <edge source="pkg:groups" target="table:group_split_presets"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1, "update": 1}</data></edge>
     <edge source="pkg:groups" target="table:groups"><data key="etype">writes</data><data key="eprops">{"insert": 1, "update": 4}</data></edge>
     <edge source="pkg:groups" target="table:recurring_occurrences"><data key="etype">writes</data><data key="eprops">{"update": 1}</data></edge>
     <edge source="pkg:groups" target="table:settlements"><data key="etype">writes</data><data key="eprops">{"insert": 3, "update": 5}</data></edge>
@@ -21595,6 +21676,8 @@
     <edge source="pkg:privacy" target="table:group_expense_payers"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:group_expense_shares"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:group_members"><data key="etype">reads</data><data key="eprops">{"literals": 9}</data></edge>
+    <edge source="pkg:privacy" target="table:group_split_preset_members"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:group_split_presets"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:groups"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:privacy" target="table:health_check_activity"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:health_check_essential_categories"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
@@ -23232,6 +23315,33 @@
     <edge source="policy:group_members.app_members_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:group_members.app_members_update" target="fn:montra.is_group_admin"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:group_members.worker_all" target="table:group_members"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_delete" target="table:group_split_preset_members"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_delete" target="table:group_split_presets"><data key="etype">reads</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_delete" target="fn:montra.is_group_admin"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_delete" target="fn:montra.is_group_member"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_insert" target="table:group_split_preset_members"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_insert" target="table:group_split_presets"><data key="etype">reads</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_insert" target="fn:montra.is_group_admin"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_manager_insert" target="fn:montra.is_group_member"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_member_read" target="table:group_split_preset_members"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.app_member_read" target="fn:montra.is_group_member"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_preset_members.worker_all" target="table:group_split_preset_members"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_delete" target="table:group_split_presets"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_delete" target="fn:montra.is_group_admin"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_delete" target="fn:montra.is_group_member"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_update" target="table:group_split_presets"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_update" target="fn:montra.is_group_admin"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_manager_update" target="fn:montra.is_group_member"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_member_insert" target="table:group_split_presets"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_member_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_member_insert" target="fn:montra.is_group_member"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_member_read" target="table:group_split_presets"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.app_member_read" target="fn:montra.is_group_member"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:group_split_presets.worker_all" target="table:group_split_presets"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:groups.app_groups_insert" target="table:groups"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:groups.app_groups_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:groups.app_groups_select" target="table:groups"><data key="etype">protects</data><data key="eprops">{}</data></edge>
@@ -29262,6 +29372,8 @@
     <edge source="step:feature-3.18/07" target="job:recurring.generate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.18/08" target="op:groups-export"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.18/08" target="op:groups-reports"><data key="etype">calls</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.18/08" target="step:feature-3.18/09"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.18/09" target="op:groups-split-presets-create"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.19/01" target="op:communities-archive"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.19/01" target="op:communities-create"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.19/01" target="op:communities-get"><data key="etype">calls</data><data key="eprops">{}</data></edge>
@@ -31014,6 +31126,13 @@
     <edge source="table:group_members" target="fn:montra.add_touch_trigger"><data key="etype">uses</data><data key="eprops">{"via": "call"}</data></edge>
     <edge source="table:group_members" target="fn:montra.apply_worker_rls"><data key="etype">uses</data><data key="eprops">{"via": "call"}</data></edge>
     <edge source="table:group_members" target="fn:montra.group_members_guard"><data key="etype">uses</data><data key="eprops">{"via": "trigger group_members_guard"}</data></edge>
+    <edge source="table:group_split_preset_members" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{"via": "groups"}</data></edge>
+    <edge source="table:group_split_preset_members" target="migration:20261222000083_group_split_presets"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:group_split_preset_members" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="table:group_split_presets" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{"via": "groups"}</data></edge>
+    <edge source="table:group_split_presets" target="migration:20261222000083_group_split_presets"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:group_split_presets" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="table:group_split_presets" target="fn:montra.touch_updated_at"><data key="etype">uses</data><data key="eprops">{"via": "trigger touch_updated_at"}</data></edge>
     <edge source="table:groups" target="feature:groups"><data key="etype">belongs_to</data><data key="eprops">{"via": "groups"}</data></edge>
     <edge source="table:groups" target="migration:20261104000005_social"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
     <edge source="table:groups" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -32310,6 +32429,8 @@
     <edge source="test:backend/internal/domain/settlement/settlement_test.go::TestPairwiseDebtsReconcileWithBalances" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/settlement/settlement_test.go::TestSimplifyDeterministic" target="pkg:domain/settlement"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/settlement/settlement_test.go::TestSimplifyDeterministic" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/split/formatbp_test.go::TestFormatBP" target="pkg:domain/split"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/split/formatbp_test.go::TestFormatBP" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/split/split_test.go::FuzzByWeights" target="pkg:domain/split"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/split/split_test.go::FuzzByWeights" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/split/split_test.go::TestByWeights" target="pkg:domain/split"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -34949,6 +35070,16 @@
     <edge source="test:backend/tests/api/google_test.go::TestGoogleSignUpAndSignIn" target="op:me-identities-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/google_test.go::TestGoogleSignUpAndSignIn" target="op:me-identities-unlink"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/google_test.go::TestGoogleSignUpAndSignIn" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresetCap" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/group_split_presets_test.go::TestGroupSplitPresets" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/api/groups_fixes_test.go::TestGroupConflictCodesLinksAndContract" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/groups_fixes_test.go::TestGroupConflictCodesLinksAndContract" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/groups_fixes_test.go::TestGroupConflictCodesLinksAndContract" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
@@ -42361,10 +42492,14 @@
     <edge source="test:web/src/features/analytics/pages/AnalyticsPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/pages/PaymentMethods.test.tsx" target="web:analytics"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/pages/PaymentMethods.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/analytics/pages/SpendingCalendar.test.tsx" target="web:analytics"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/analytics/pages/SpendingCalendar.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/pages/UnexplainedCash.test.tsx" target="web:analytics"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/pages/UnexplainedCash.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/reimbursementView.test.ts" target="web:analytics"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/reimbursementView.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/analytics/spendingCalendar.test.ts" target="web:analytics"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/analytics/spendingCalendar.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/views/ReimbursementView.test.tsx" target="web:analytics"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/analytics/views/ReimbursementView.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/auth/fragmentToken.test.ts" target="web:auth"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -42549,6 +42684,8 @@
     <edge source="test:web/src/features/group-money/pages/GroupReportsPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/group-money/pages/SettlementDetailPage.test.tsx" target="web:group-money"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/group-money/pages/SettlementDetailPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/group-money/splitPresets.test.ts" target="web:group-money"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/group-money/splitPresets.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/groups/activity.kitty.test.ts" target="web:groups"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/groups/activity.kitty.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/groups/activity.splitwise.test.ts" target="web:groups"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -42697,6 +42834,10 @@
     <edge source="test:web/src/features/onboarding/pages/OnboardingPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/payment-methods/pages/PaymentMethodsPage.test.tsx" target="web:payment-methods"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/payment-methods/pages/PaymentMethodsPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/planning/calendarExport.test.ts" target="web:planning"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/planning/calendarExport.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/planning/ics.test.ts" target="web:planning"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/planning/ics.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/planning/pages/BillDetailPage.test.tsx" target="web:planning"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/planning/pages/BillDetailPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/planning/pages/BillsPages.test.tsx" target="web:planning"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -42936,6 +43077,8 @@
     <edge source="test:web/src/shared/i18n/catalogs.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/shared/i18n/translate.test.ts" target="web:_shared"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/shared/i18n/translate.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/shared/privacy/amountsHidden.test.tsx" target="web:_shared"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/shared/privacy/amountsHidden.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/shared/utils/shareUrl.test.ts" target="web:_shared"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/shared/utils/shareUrl.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/shared/validation/password.test.ts" target="web:_shared"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -43343,6 +43486,10 @@
     <edge source="web:group-money" target="op:groups-settlements-record"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:group-money" target="op:groups-settlements-unlink"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:group-money" target="op:groups-settlements-void"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:group-money" target="op:groups-split-presets-create"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:group-money" target="op:groups-split-presets-delete"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:group-money" target="op:groups-split-presets-list"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:group-money" target="op:groups-split-presets-update"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:group-money" target="op:kitties-get"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:group-money" target="op:lend-borrow-group-conversions-create"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:group-money" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>

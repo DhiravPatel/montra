@@ -1,3 +1,4 @@
+import { amountsHidden, HIDDEN_DIGITS } from '@/shared/privacy/amountsHidden';
 /**
  * Axis helpers for charts. Values are integer minor units used only for
  * geometry (bar lengths, line positions); every number a person reads comes
@@ -38,8 +39,9 @@ export function barPercent(value: number, max: number): string {
   return `${Math.max(1, (value / max) * 100).toFixed(2)}%`;
 }
 
-/** Compact currency for axis ticks only ("₹2.5K"), from minor units. */
+/** Compact currency for axis ticks only ("₹2.5K"), from minor units; masked like formatMoney. */
 export function formatAxisMoney(minor: number, currency: string, exponent: number, locale: string) {
+  if (amountsHidden()) return HIDDEN_DIGITS;
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,

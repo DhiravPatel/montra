@@ -15,13 +15,23 @@ interface MoneyTextProps extends FormatMoneyOptions {
 
 /** Displays an exact API money value in the user's locale. */
 export function MoneyText({ money, emphasis = 'none', className, ...options }: MoneyTextProps) {
-  const { formatLocale } = useI18n();
+  const { formatLocale, amountsHidden, t } = useI18n();
   const signDisplay = options.signDisplay ?? (emphasis === 'signed' ? 'exceptZero' : 'auto');
   let text: string;
   try {
     text = formatMoney(money.amount, money.currency, formatLocale, { ...options, signDisplay });
   } catch {
     text = `${money.amount} ${money.currency}`; // never hide a value because formatting failed
+  }
+  if (amountsHidden && !options.reveal) {
+    // No exact value, sign or direction color while hidden; screen readers
+    // hear "Amount hidden", not a row of dots.
+    return (
+      <span className={cx('tabular-nums break-words', className)}>
+        <span aria-hidden="true">{text}</span>
+        <span className="sr-only">{t('amounts.hiddenValue')}</span>
+      </span>
+    );
   }
   const sign = amountSign(money.amount);
   return (

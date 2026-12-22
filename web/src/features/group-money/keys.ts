@@ -33,6 +33,7 @@ export const groupMoneyKeys = {
   settlement: (groupId: string, settlementId: string) =>
     [...base, groupId, 'settlement', settlementId] as const,
   recurring: (groupId: string) => [...base, groupId, 'recurring'] as const,
+  splitPresets: (groupId: string) => [...base, groupId, 'split-presets'] as const,
   report: (groupId: string, from: string, to: string) =>
     [...base, groupId, 'report', { from, to }] as const,
   /** A rate lookup for a foreign-currency expense (no amounts of other people). */

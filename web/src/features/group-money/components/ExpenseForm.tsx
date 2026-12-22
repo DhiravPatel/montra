@@ -46,6 +46,7 @@ import { type ConversionState, ForeignCurrencyFields } from './ForeignCurrencyFi
 import { KittyShortfallDialog } from './KittyShortfallDialog';
 import { PayerFields } from './PayerFields';
 import { SplitFields } from './SplitFields';
+import { SplitPresetBar } from './SplitPresetBar';
 
 interface ExpenseFormProps {
   group: GroupDetail;
@@ -491,6 +492,7 @@ function ExpenseFormFields({
           <PayerAccountField currency={groupCurrency} error={errors.payerAccountId?.message} />
         ) : null}
 
+        <SplitPresetBar groupId={group.id} canSave />
         <SplitFields
           people={people}
           total={total}

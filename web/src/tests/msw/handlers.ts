@@ -163,6 +163,11 @@ export const handlers = [
     if (!testBackend.user) return unauthenticated();
     return HttpResponse.json(envelope([]));
   }),
+  // Saved splits: none yet (the group expense form reads these).
+  http.get(`${API}/groups/:id/split-presets`, () => {
+    if (!testBackend.user) return unauthenticated();
+    return HttpResponse.json(envelope([]));
+  }),
   http.get(`${API}/kitties`, () => {
     if (!testBackend.user) return unauthenticated();
     return HttpResponse.json(envelope([]));

@@ -155,6 +155,78 @@ describe('PlanningCalendarPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('exports the coming months as an .ics file without amounts unless asked', async () => {
+    const ranges: string[] = [];
+    useReport();
+    server.use(
+      http.get(`${API}/calendar`, ({ request }) => {
+        const query = new URL(request.url).searchParams;
+        ranges.push(`${query.get('from') ?? ''}..${query.get('to') ?? ''}`);
+        return HttpResponse.json(
+          envelope(
+            query.get('from') === '2026-11-05'
+              ? [
+                  makeCalendarItem({
+                    date: '2026-11-10',
+                    title: 'Rent; flat 4',
+                    amount: money('15000.00'),
+                  }),
+                  makeCalendarItem({
+                    date: '2026-11-12',
+                    status: 'paid',
+                    title: 'Water',
+                    entity_id: GOAL_ID,
+                  }),
+                ]
+              : [],
+          ),
+        );
+      }),
+    );
+    const blobs: Blob[] = [];
+    const create = vi.fn((blob: Blob) => {
+      blobs.push(blob);
+      return 'blob:calendar';
+    });
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() }));
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => undefined);
+    const user = userEvent.setup();
+    renderRoute('/planning', { user: signedIn() });
+    await findPageHeading('Upcoming');
+
+    await user.click(screen.getByRole('button', { name: 'Export to calendar' }));
+    let dialog = await screen.findByRole('dialog', { name: 'Export to your calendar' });
+    expect(within(dialog).getByRole('radio', { name: 'Next 3 months' })).toBeChecked();
+    expect(within(dialog).getByRole('checkbox', { name: 'Include amounts' })).not.toBeChecked();
+    await user.click(within(dialog).getByRole('button', { name: 'Download .ics' }));
+
+    expect(await screen.findByText(/Downloaded 1 date/)).toBeInTheDocument();
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(blobs[0]?.type).toBe('text/calendar;charset=utf-8');
+    let ics = await blobs[0]!.text();
+    expect(ics).toContain('DTSTART;VALUE=DATE:20261110');
+    expect(ics).toContain('SUMMARY:Bill: Rent\\; flat 4\r\n');
+    expect(ics).not.toContain('Water');
+    expect(ics).not.toContain('15,000');
+    expect(ranges).toContain('2026-11-05..2027-02-02');
+
+    await user.click(screen.getByRole('button', { name: 'Export to calendar' }));
+    dialog = await screen.findByRole('dialog', { name: 'Export to your calendar' });
+    await user.click(within(dialog).getByRole('radio', { name: 'Next 12 months' }));
+    await user.click(within(dialog).getByRole('checkbox', { name: 'Include amounts' }));
+    await user.click(within(dialog).getByRole('button', { name: 'Download .ics' }));
+    await vi.waitFor(() => {
+      expect(blobs).toHaveLength(2);
+    });
+    ics = await blobs[1]!.text();
+    expect(ics).toContain('(₹15\\,000.00)');
+    expect(ranges.filter((range) => range.startsWith('2027-')).length).toBe(3);
+    click.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
   it('shows Things I own dates linking to the item', async () => {
     const owned = 'e5e5e5e5-0000-4000-8000-000000000001';
     useReport();

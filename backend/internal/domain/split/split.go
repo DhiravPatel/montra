@@ -6,6 +6,7 @@ package split
 
 import (
 	"errors"
+	"fmt"
 	"math/big"
 	"sort"
 	"strings"
@@ -199,4 +200,14 @@ func Itemized(total int64, participants int, items []Item) ([]int64, error) {
 		subtotals[i] += extraAlloc[i]
 	}
 	return subtotals, nil
+}
+
+// FormatBP formats basis points as a percent with two decimals (3333 →
+// "33.33"), the inverse of ParsePercent.
+func FormatBP(bp int64) string {
+	sign := ""
+	if bp < 0 {
+		sign, bp = "-", -bp
+	}
+	return fmt.Sprintf("%s%d.%02d", sign, bp/100, bp%100)
 }

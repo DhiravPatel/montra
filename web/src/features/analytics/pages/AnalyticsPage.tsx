@@ -24,9 +24,10 @@ import { CompareView } from '../views/CompareView';
 import { MerchantsView } from '../views/MerchantsView';
 import { PaymentMethodsView } from '../views/PaymentMethodsView';
 import { PlansView } from '../views/PlansView';
+import { SpendingCalendarView } from '../views/SpendingCalendarView';
 
 const periodViews: Readonly<
-  Record<Exclude<AnalyticsView, 'plans'>, (props: ViewProps) => JSX.Element>
+  Record<Exclude<AnalyticsView, 'plans' | 'spending-calendar'>, (props: ViewProps) => JSX.Element>
 > = {
   'cash-flow': CashFlowView,
   categories: CategoriesView,
@@ -63,6 +64,8 @@ export function AnalyticsPage() {
   let content;
   if (filters.view === 'plans') {
     content = <PlansView />;
+  } else if (filters.view === 'spending-calendar') {
+    content = <SpendingCalendarView />;
   } else if (PERIOD_VIEWS.has(filters.view) && !ready) {
     content = (
       <Alert tone="info" title={t('analytics.chooseDates')}>

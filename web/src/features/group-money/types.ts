@@ -69,6 +69,9 @@ export type SettlementMethod = Settlement['method'];
 export type SettlementAction = 'confirm' | 'dispute' | 'mark-paid' | 'record' | 'unlink' | 'void';
 
 export type GroupRecurring = Schemas['GroupRecurringDTO'];
+export type SplitPreset = Schemas['SplitPresetDTO'];
+export type SplitPresetInput = Schemas['SplitPresetInput'];
+export type SplitPresetUpdate = Schemas['SplitPresetUpdate'];
 export type GroupRecurringInput = Schemas['GroupRecurringInput'];
 export type GroupRecurringUpdate = Schemas['GroupRecurringUpdate'];
 export type RecurringSplitMethod = NonNullable<GroupRecurringInput['split_method']>;

@@ -14,6 +14,12 @@ export interface I18nContextValue {
   /** Translates a message containing `<tag>text</tag>` markup into React nodes. */
   rich: (key: MessageKey, tags: RichTags, params?: TranslateParams) => ReactNode[];
   setLanguage: (lang: Language) => void;
+  /**
+   * "Hide amounts" on this device. Part of the context so every component
+   * that formats money (they all read formatLocale from here) re-renders
+   * when it is switched.
+   */
+  amountsHidden: boolean;
 }
 
 export const I18nContext = createContext<I18nContextValue | null>(null);

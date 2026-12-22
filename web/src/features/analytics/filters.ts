@@ -17,6 +17,7 @@ export const ANALYTICS_VIEWS = [
   'payment-methods',
   'compare',
   'accounts',
+  'spending-calendar',
   'plans',
 ] as const;
 

@@ -1368,6 +1368,18 @@ real payment or recording it. See everything on one planning calendar.
 `/planning/recurring/:ruleId`, `/planning/recurring/:ruleId/edit`. Files:
 `web/src/features/planning/pages/*`.
 
+**Export to calendar.** "Export to calendar" on `/planning` downloads an
+`.ics` file (RFC 5545) for the next 30 days, 3 months or 12 months, made in
+the browser from `GET /calendar` (asked in windows of at most 93 days).
+Each date becomes a free all-day event titled "Kind: title" in the app
+language. Amounts are left out unless "Include amounts" is ticked, because
+phone calendars often show titles on the lock screen. Paid, posted and
+skipped dates are left out. Every event has a stable UID (kind, record and
+occurrence or date), so importing a later export updates events instead of
+duplicating them. Nothing is stored or shared, and there is no subscription
+URL. Files: `web/src/features/planning/ics.ts`, `calendarExport.ts` and
+`components/CalendarExportDialog.tsx`. Web only so far.
+
 #### Mobile
 
 `/recurring`, `/recurring/new`, `/recurring/{id}`, `/recurring/{id}/edit`,
@@ -1798,6 +1810,19 @@ limited time.
 `/analytics`, `/reports`. Files:
 `web/src/features/analytics/pages/AnalyticsPage.tsx`,
 `web/src/features/reports/pages/ReportsPage.tsx`.
+
+**Spending calendar.** `/analytics?view=spending-calendar` (the "Calendar"
+tab) shows one month as a grid of weeks, starting on the `week_start`
+preference. Each day shows its net spending from
+`GET /analytics/expenses?granularity=day&from&to`, with a bar compared to
+the month's biggest day, and links to that day's spending transactions.
+No-spend days (zero or less up to today; refunds can push a day below zero)
+are tinted and ticked. Above the grid: the count of no-spend days so far,
+the longest no-spend streak and the biggest day. One currency at a time
+(base currency first, with a picker when there are several), never
+converted. `?month=YYYY-MM` keeps the month in the address. Future days
+are not links. No API change. Files: `web/src/features/analytics/spendingCalendar.ts`
+and `views/SpendingCalendarView.tsx`. Web only so far.
 
 #### Mobile
 
@@ -2272,7 +2297,9 @@ or items, with one or several payers and in a foreign currency if
 needed; comment on and dispute expenses; see who owes whom (original
 debts and a simplified set); record settlements and have the other person
 confirm them; record one's own part in a personal account; set up
-recurring shared bills; and see a group report or export the expenses.
+recurring shared bills; save a percentage or shares split under a name
+("Rent: 40/30/30") and reuse it on later expenses; and see a group report
+or export the expenses.
 
 #### How it works end to end
 
@@ -2316,6 +2343,14 @@ recurring shared bills; and see a group report or export the expenses.
    admins can skip one. `pause`, `resume`, `stop`; edits need `version`.
 8. **Reports.** `GET /groups/{id}/reports` (totals by category, member and
    month, plus a trip summary); `GET /groups/{id}/export` returns CSV.
+9. **Saved splits.** `POST /groups/{id}/split-presets` (with
+   `Idempotency-Key`) saves a name, `split_method` (`percentage` or
+   `shares`) and each person's value. Any member can save one and use
+   them all; its creator or a group admin renames it, changes it
+   (`PATCH`, with `version`) or deletes it (`DELETE ?version=`). A preset
+   only fills in the add-expense form, and the expense is validated and
+   split as usual. A percentage preset with someone who has left comes
+   back `usable: false` (`unusable_reason: member_left`).
 
 | Endpoint | Purpose |
 |---|---|
@@ -2328,6 +2363,7 @@ recurring shared bills; and see a group report or export the expenses.
 | `GET /groups/{id}/recurring-expenses`, `POST /groups/{id}/recurring-expenses`, `GET /groups/{id}/recurring-expenses/{ruleId}`, `PATCH /groups/{id}/recurring-expenses/{ruleId}` | Recurring shared bills |
 | `POST /groups/{id}/recurring-expenses/{ruleId}/pause`, `POST /groups/{id}/recurring-expenses/{ruleId}/resume`, `POST /groups/{id}/recurring-expenses/{ruleId}/stop`, `POST /groups/{id}/recurring-expenses/{ruleId}/occurrences/{occurrenceId}/add`, `POST /groups/{id}/recurring-expenses/{ruleId}/occurrences/{occurrenceId}/skip` | Recurring actions |
 | `GET /groups/{id}/reports`, `GET /groups/{id}/export` | Report and CSV |
+| `GET /groups/{id}/split-presets`, `POST /groups/{id}/split-presets`, `PATCH /groups/{id}/split-presets/{presetId}`, `DELETE /groups/{id}/split-presets/{presetId}` | Saved splits |
 
 #### Rules and safeguards
 
@@ -2344,6 +2380,11 @@ recurring shared bills; and see a group report or export the expenses.
   `recurring_member_inactive`; one already added or skipped answers 409
   `occurrence_already_handled`.
 - CSV exports are formula-safe.
+- Saved splits: at most 20 per group (`record_limit_reached`), names
+  1 to 60 characters and unique in the group regardless of case, percentages
+  must add up to exactly 100 (`percentages_must_total_100`), shares are
+  whole numbers from 1 to 1,000,000, and everyone in one must be a current
+  member. They are part of the creator's data export.
 
 #### Web
 
@@ -2352,7 +2393,10 @@ recurring shared bills; and see a group report or export the expenses.
 `/groups/:groupId/expenses/:expenseId/edit`, `/groups/:groupId/balances`,
 `/groups/:groupId/settlements/:settlementId`,
 `/groups/:groupId/recurring`, `/groups/:groupId/reports`. Files:
-`web/src/features/group-money/pages/*`.
+`web/src/features/group-money/pages/*`. The add and edit expense forms
+have a "Use a saved split" picker, a "Save this split" button for
+percentage and shares splits, and a "Manage saved splits" dialog
+(`components/SplitPresetBar.tsx`). Saved splits are web only so far.
 
 #### Mobile
 
@@ -2370,7 +2414,8 @@ recurring shared bills; and see a group report or export the expenses.
 `group_expense_items`, `group_expense_item_shares`,
 `group_expense_comments`, `group_expense_revisions`, `group_disputes`,
 `settlements`, `recurring_rules` and `recurring_occurrences` (shared
-bills), linked `transactions`.
+bills), `group_split_presets` and `group_split_preset_members` (saved
+splits; values stored as basis points or weights), linked `transactions`.
 
 #### Background work
 
@@ -3049,6 +3094,17 @@ theme, and accessibility (reduced motion, high contrast, text size).
 with `ProfileCard`, `AvatarCard`, `RegionPreferencesCard`,
 `AccessibilityCard`; `web/src/app/layouts/PreferencesMenu.tsx`;
 `web/src/shared/theme/displayPreferences.ts`.
+
+**Hide amounts** (web): the eye button in the sidebar and the small-screen
+header (a pressed toggle) hides every money figure on this device, for using
+Montra in public. `formatMoney` replaces the digits and the sign with a
+fixed `••••` (never the real length) and keeps the currency symbol; chart
+axis ticks are masked too; `MoneyText` drops its exact `value` attribute and
+direction colours and reads "Amount hidden" to screen readers. Inputs still
+show what is typed; nothing is sent to the server and exports are unchanged.
+It is kept per device in localStorage (`montra.hideAmounts`) and followed
+across tabs. Files: `web/src/shared/privacy/*`,
+`web/src/shared/formatting/money.ts`.
 
 #### Mobile
 

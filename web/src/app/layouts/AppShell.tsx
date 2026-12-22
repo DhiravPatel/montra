@@ -12,6 +12,7 @@ import { type NavSection, mobileMoreItemsFor, mobileTabs, navigationFor } from '
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { useCurrentUser } from '@/shared/auth/AuthContext';
 import { HeaderSearch } from '@/features/search/components/HeaderSearch';
+import { HideAmountsButton } from '@/shared/privacy/HideAmountsButton';
 import { PreferencesMenu } from './PreferencesMenu';
 import { UserMenu } from './UserMenu';
 
@@ -124,7 +125,10 @@ export function AppShell() {
         <aside className="sticky top-0 hidden h-dvh w-66 max-w-[40vw] shrink-0 flex-col border-e border-line bg-canvas md:flex">
           <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4 pb-3">
             <Logo to={paths.dashboard} />
-            <NotificationBell />
+            <div className="flex items-center gap-1">
+              <HideAmountsButton />
+              <NotificationBell />
+            </div>
           </div>
           <div className="px-4 pb-2 empty:hidden">
             <HeaderSearch />
@@ -151,6 +155,7 @@ export function AppShell() {
             {/* Wraps onto a second line with large text (no sideways scrolling). */}
             <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1">
               <HeaderSearch compact />
+              <HideAmountsButton />
               <NotificationBell compact />
               <PreferencesMenu />
               <UserMenu compact />

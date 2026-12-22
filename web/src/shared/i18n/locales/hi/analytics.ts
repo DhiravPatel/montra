@@ -309,6 +309,32 @@ const messages = {
     'नियोक्ताओं द्वारा दावों से लौटाए गए {amount} अब भी खर्च में गिने गए हैं।',
   'analytics.reimbursements.saveError':
     'हम यह सेटिंग सहेज नहीं सके। हमने इसे फिर से लोड किया है; दोबारा कोशिश करें।',
+  'analytics.view.spendingCalendar': 'कैलेंडर',
+  'analytics.spendingCalendar.loading': 'महीने का खर्च लोड हो रहा है…',
+  'analytics.spendingCalendar.error': 'खर्च कैलेंडर लोड नहीं हो सका।',
+  'analytics.spendingCalendar.currency': 'मुद्रा',
+  'analytics.spendingCalendar.noSpendDays': 'बिना खर्च के दिन',
+  'analytics.spendingCalendar.ofDays': {
+    one: 'अब तक के {count} दिन में से',
+    other: 'अब तक के {count} दिनों में से',
+  },
+  'analytics.spendingCalendar.longestRun': 'बिना खर्च की सबसे लंबी लड़ी',
+  'analytics.spendingCalendar.days': {
+    one: '{count} दिन',
+    other: '{count} दिन',
+  },
+  'analytics.spendingCalendar.biggestDay': 'सबसे ज़्यादा खर्च वाला दिन',
+  'analytics.spendingCalendar.empty.title': '{month} में अभी तक कोई खर्च नहीं',
+  'analytics.spendingCalendar.empty.body':
+    'अब तक हर दिन बिना खर्च का रहा। आप जो खर्च जोड़ेंगे, वह यहाँ दिन के हिसाब से दिखेगा।',
+  'analytics.spendingCalendar.caption': '{month} में दिन के हिसाब से खर्च ({currency})',
+  'analytics.spendingCalendar.dayNoSpend': '{date}: कोई खर्च नहीं',
+  'analytics.spendingCalendar.daySpent': '{date}: {amount} खर्च',
+  'analytics.spendingCalendar.legendNoSpend': 'बिना खर्च का दिन',
+  'analytics.spendingCalendar.legendBar': 'पट्टी: महीने के सबसे ज़्यादा खर्च वाले दिन से तुलना',
+  'analytics.spendingCalendar.previous': 'पिछला महीना',
+  'analytics.spendingCalendar.next': 'अगला महीना',
+  'analytics.spendingCalendar.thisMonth': 'यह महीना',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

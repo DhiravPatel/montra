@@ -208,6 +208,10 @@ const messages = {
   // Session check while the app starts
   'session.checking': 'आपका सत्र जाँचा जा रहा है…',
   'session.checkFailed': 'हम आपका सत्र जाँच नहीं सके',
+  // Hide amounts (per device)
+  'amounts.hide': 'राशियाँ छिपाएँ',
+  'amounts.hiddenHint': 'इस डिवाइस पर राशियाँ छिपी हैं। दिखाने के लिए चुनें।',
+  'amounts.hiddenValue': 'राशि छिपी है',
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

@@ -8,6 +8,10 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
+import {
+  amountsHidden as readAmountsHidden,
+  subscribeAmountsHidden,
+} from '@/shared/privacy/amountsHidden';
 import { writePreference } from '@/shared/utils/preferences';
 import {
   catalogVersion,
@@ -33,6 +37,11 @@ export function I18nProvider({ children, language }: I18nProviderProps) {
   const [lang, setLang] = useState<Language>(() => language ?? getCurrentLanguage());
   // A namespace arriving re-creates `t`, so text waiting for it re-renders.
   const version = useSyncExternalStore(subscribeCatalogs, catalogVersion, catalogVersion);
+  const amountsHidden = useSyncExternalStore(
+    subscribeAmountsHidden,
+    readAmountsHidden,
+    readAmountsHidden,
+  );
   const formatLocale = useMemo(() => resolveFormatLocale(lang, browserLocales()), [lang]);
   const dir = textDirection(lang);
   // A new catalog version must give a new translator, so text that was waiting re-renders.
@@ -79,8 +88,8 @@ export function I18nProvider({ children, language }: I18nProviderProps) {
   }, [lang, dir]);
 
   const value = useMemo<I18nContextValue>(
-    () => ({ lang, formatLocale, dir, t, rich, setLanguage }),
-    [lang, formatLocale, dir, t, rich, setLanguage],
+    () => ({ lang, formatLocale, dir, t, rich, setLanguage, amountsHidden }),
+    [lang, formatLocale, dir, t, rich, setLanguage, amountsHidden],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
