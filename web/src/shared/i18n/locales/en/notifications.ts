@@ -72,6 +72,7 @@ const messages = {
   'notifications.category.forecast': 'Cash-flow forecast',
   'notifications.category.tax_saver': 'Tax Saver',
   'notifications.category.insurance': 'Insurance',
+  'notifications.category.renewals': 'Renewals',
   'notifications.category.health_check': 'Health check',
   'notifications.category.weekly_review': 'Weekly review',
   'notifications.category.year_in_review': 'Year in Review',
@@ -121,6 +122,8 @@ const messages = {
     'A reminder in December and January to gather your investment proofs.',
   'notifications.categoryHelp.insurance':
     'Premiums due in 30, 7 and 1 days, a policy in its grace period, and a policy ending in 30 days. Never the insurer or an amount.',
+  'notifications.categoryHelp.renewals':
+    'A document expires soon (on your chosen lead time), in 7 days or today, or has expired. Never its name or number.',
   'notifications.categoryHelp.health_check':
     'When your monthly health check is ready (off until you turn it on in the health check settings). Never a figure.',
   'notifications.categoryHelp.weekly_review':

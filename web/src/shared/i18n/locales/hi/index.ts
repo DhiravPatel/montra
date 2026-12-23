@@ -65,6 +65,7 @@ import reauthMessages from './reauth';
 import receiptsMessages from './receipts';
 import reconciliationMessages from './reconciliation';
 import recurringMessages from './recurring';
+import renewalsMessages from './renewals';
 import reportsMessages from './reports';
 import savedFiltersMessages from './savedFilters';
 import scheduleMessages from './schedule';
@@ -149,6 +150,7 @@ export const hi = {
   ...receiptsMessages,
   ...reconciliationMessages,
   ...recurringMessages,
+  ...renewalsMessages,
   ...reportsMessages,
   ...savedFiltersMessages,
   ...scheduleMessages,

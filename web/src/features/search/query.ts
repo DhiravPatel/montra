@@ -33,6 +33,7 @@ export const SEARCH_SECTIONS = [
   'cards',
   'tax_entries',
   'policies',
+  'documents',
   'groups',
   'posts',
   'users',

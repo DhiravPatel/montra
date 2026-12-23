@@ -78,6 +78,7 @@ const TRANSLATED_PREFIXES = [
   // Wave 4.
   'shopping.',
   'insurance.',
+  'renewals.',
 ];
 
 describe('Hindi catalog coverage', () => {

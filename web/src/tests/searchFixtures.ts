@@ -58,6 +58,7 @@ export function emptyResults(
     loans: [],
     tax_entries: [],
     policies: [],
+    documents: [],
     cards: [],
     holdings: [],
   };

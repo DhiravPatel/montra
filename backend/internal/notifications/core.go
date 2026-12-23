@@ -27,7 +27,7 @@ const JobDeliver = "notifications.deliver"
 // Categories (must match the notifications.category check constraint).
 var Categories = []string{"budget", "bill", "subscription", "recurring", "goal", "group", "settlement", "trip", "community",
 	"challenge", "security", "import", "receipt", "export", "account", "insight", "system", "social", "think_twice", "lend_borrow", "gift_register", "ownership",
-	"kitty", "money_map", "automation", "loans", "claims", "investments", "cards", "tax_saver", "year_in_review", "forecast", "insurance", "shopping", "shopping_changes", "health_check", "weekly_review"}
+	"kitty", "money_map", "automation", "loans", "claims", "investments", "cards", "tax_saver", "year_in_review", "forecast", "insurance", "shopping", "shopping_changes", "health_check", "weekly_review", "renewals"}
 
 // alwaysOn categories cannot be fully disabled (security-critical, spec §4.17).
 var alwaysOn = map[string]bool{"security": true, "account": true}

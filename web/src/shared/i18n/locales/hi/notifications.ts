@@ -73,6 +73,7 @@ const messages = {
   'notifications.category.forecast': 'नक़दी प्रवाह पूर्वानुमान',
   'notifications.category.tax_saver': 'टैक्स सेवर',
   'notifications.category.insurance': 'बीमा',
+  'notifications.category.renewals': 'नवीनीकरण',
   'notifications.category.health_check': 'सेहत जाँच',
   'notifications.category.weekly_review': 'साप्ताहिक समीक्षा',
   'notifications.category.year_in_review': 'साल की झलक',
@@ -120,6 +121,8 @@ const messages = {
   'notifications.categoryHelp.tax_saver': 'दिसंबर और जनवरी में निवेश के प्रमाण जुटाने की याद।',
   'notifications.categoryHelp.insurance':
     '30, 7 और 1 दिन में देय प्रीमियम, ग्रेस अवधि में पॉलिसी, और 30 दिन में समाप्त होने वाली पॉलिसी। बीमाकर्ता या रक़म कभी नहीं।',
+  'notifications.categoryHelp.renewals':
+    'किसी दस्तावेज़ की मियाद जल्द (आपके चुने समय पर), 7 दिन में या आज ख़त्म हो रही है, या ख़त्म हो चुकी है। उसका नाम या नंबर कभी नहीं।',
   'notifications.categoryHelp.health_check':
     'जब आपकी मासिक सेहत जाँच तैयार हो (जब तक आप सेहत जाँच सेटिंग में चालू न करें, बंद)। कभी कोई आँकड़ा नहीं।',
   'notifications.categoryHelp.weekly_review':

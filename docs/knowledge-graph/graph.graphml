@@ -407,6 +407,7 @@
     <node id="err:detection_evidence_missing"><data key="label">detection_evidence_missing</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "The supporting transactions no longer exist; dismiss this detection.", "top_code": "CONFLICT"}</data></node>
     <node id="err:direction_mismatch"><data key="label">direction_mismatch</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Statement rows and transactions must have the same direction.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:document_already_attached"><data key="label">document_already_attached</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This file is already attached.", "top_code": "CONFLICT"}</data></node>
+    <node id="err:document_archived"><data key="label">document_archived</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Restore this document before renewing it.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:document_not_ready"><data key="label">document_not_ready</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This file is not ready yet. Finish the upload, then attach it.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:duplicate_image"><data key="label">duplicate_image</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Each image can be added once.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:duplicate_item"><data key="label">duplicate_item</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Each transaction can appear once.", "top_code": "VALIDATION_ERROR"}</data></node>
@@ -869,6 +870,7 @@
     <node id="feature:productanalytics"><data key="label">Product analytics</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["PA"], "tags": ["Product analytics"]}</data></node>
     <node id="feature:quickadd"><data key="label">Quick Add (transaction templates, pinned favourites, one-tap use, suggestions)</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["QADD"], "tags": ["Quick Add"]}</data></node>
     <node id="feature:receipts"><data key="label">Receipts &amp; files</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["RCPT", "STOR"], "tags": ["Receipts", "Files"]}</data></node>
+    <node id="feature:renewals"><data key="label">Renewals and Documents (expiry dates, reminders, last 4 characters only)</data><data key="ntype">feature</data><data key="nprops">{"tags": ["Renewals"]}</data></node>
     <node id="feature:search"><data key="label">Search</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["SRCH"], "tags": ["Search"]}</data></node>
     <node id="feature:shopping"><data key="label">Shopping Lists (Price Book estimates, shared with friends or a group, ticks, one recorded purchase)</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["SHOP"], "tags": ["Shopping lists"]}</data></node>
     <node id="feature:social"><data key="label">Friends &amp; social graph</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["FRND", "SOC"], "tags": ["Social"]}</data></node>
@@ -928,6 +930,7 @@
     <node id="flow:feature-3.52"><data key="label">§3.52 Shopping Lists</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.52", "status": "implemented", "steps": 7}</data></node>
     <node id="flow:feature-3.53"><data key="label">§3.53 Money Health Check</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.53", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:feature-3.54"><data key="label">§3.54 Weekly Review</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.54", "status": "implemented", "steps": 6}</data></node>
+    <node id="flow:feature-3.55"><data key="label">§3.55 Renewals and Documents</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.55", "status": "implemented", "steps": 3}</data></node>
     <node id="flow:feature-3.6"><data key="label">§3.6 Categories, merchants, tags and rules</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.6", "status": "implemented", "steps": 5}</data></node>
     <node id="flow:feature-3.7"><data key="label">§3.7 Budgets and alerts</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.7", "status": "implemented", "steps": 8}</data></node>
     <node id="flow:feature-3.8"><data key="label">§3.8 Recurring rules, bills and the calendar</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.8", "status": "implemented", "steps": 6}</data></node>
@@ -1145,6 +1148,7 @@
     <node id="job:receipts.extract"><data key="label">receipts.extract</data><data key="ntype">job</data><data key="nprops">{"concurrency": "2", "schedule": "on demand", "timeout": "2m0s"}</data></node>
     <node id="job:reconciliation.candidates"><data key="label">reconciliation.candidates</data><data key="ntype">job</data><data key="nprops">{"concurrency": "2", "schedule": "1h0m0s", "timeout": "10m0s"}</data></node>
     <node id="job:recurring.generate"><data key="label">recurring.generate</data><data key="ntype">job</data><data key="nprops">{"concurrency": "1", "schedule": "15m0s", "timeout": "10m0s"}</data></node>
+    <node id="job:renewals.reminders"><data key="label">renewals.reminders</data><data key="ntype">job</data><data key="nprops">{"concurrency": "1", "schedule": "1h0m0s", "timeout": "5m0s"}</data></node>
     <node id="job:reports.generate"><data key="label">reports.generate</data><data key="ntype">job</data><data key="nprops">{"concurrency": "2", "schedule": "on demand", "timeout": "10m0s"}</data></node>
     <node id="job:reports.schedules"><data key="label">reports.schedules</data><data key="ntype">job</data><data key="nprops">{"concurrency": "1", "schedule": "1h0m0s", "timeout": "5m0s"}</data></node>
     <node id="job:search.index"><data key="label">search.index</data><data key="ntype">job</data><data key="nprops">{"concurrency": "1", "schedule": "1h0m0s", "timeout": "10m0s"}</data></node>
@@ -1272,6 +1276,7 @@
     <node id="migration:20261119000081_health_check"><data key="label">20261119000081_health_check.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261119000081_health_check.sql"}</data></node>
     <node id="migration:20261119000082_weekly_review"><data key="label">20261119000082_weekly_review.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261119000082_weekly_review.sql"}</data></node>
     <node id="migration:20261222000083_group_split_presets"><data key="label">20261222000083_group_split_presets.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261222000083_group_split_presets.sql"}</data></node>
+    <node id="migration:20261222000084_renewal_documents"><data key="label">20261222000084_renewal_documents.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261222000084_renewal_documents.sql"}</data></node>
     <node id="mobile:_app"><data key="label">mobile app shell</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/app", "files": 51}</data></node>
     <node id="mobile:_core"><data key="label">mobile core</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib (core, l10n, main)", "files": 84}</data></node>
     <node id="mobile:accounts"><data key="label">accounts</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/features/accounts", "files": 9}</data></node>
@@ -2459,6 +2464,14 @@
     <node id="op:recurring-skip-next"><data key="label">POST /recurring-rules/{id}/skip-next</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/recurring-rules/{id}/skip-next", "rate_policy": "write", "summary": "Skip the next occurrence", "tag": "Recurring &amp; bills"}</data></node>
     <node id="op:recurring-stop"><data key="label">POST /recurring-rules/{id}/stop</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/recurring-rules/{id}/stop", "rate_policy": "write", "summary": "stop a recurring rule", "tag": "Recurring &amp; bills"}</data></node>
     <node id="op:recurring-update"><data key="label">PATCH /recurring-rules/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "PATCH", "path": "/recurring-rules/{id}", "rate_policy": "write", "summary": "Edit this and future occurrences (only the fields sent change)", "tag": "Recurring &amp; bills"}</data></node>
+    <node id="op:renewals-archive"><data key="label">POST /renewals/{id}/archive</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/renewals/{id}/archive", "summary": "Archive a document you no longer hold (versioned)", "tag": "Renewals"}</data></node>
+    <node id="op:renewals-create"><data key="label">POST /renewals</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/renewals", "summary": "Track a document's expiry date (idempotent)", "tag": "Renewals"}</data></node>
+    <node id="op:renewals-delete"><data key="label">DELETE /renewals/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "DELETE", "path": "/renewals/{id}", "summary": "Delete a document and its reminder history (versioned)", "tag": "Renewals"}</data></node>
+    <node id="op:renewals-get"><data key="label">GET /renewals/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/renewals/{id}", "summary": "One document", "tag": "Renewals"}</data></node>
+    <node id="op:renewals-list"><data key="label">GET /renewals</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/renewals", "summary": "Your documents and their expiry dates, soonest first", "tag": "Renewals"}</data></node>
+    <node id="op:renewals-renew"><data key="label">POST /renewals/{id}/renew</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/renewals/{id}/renew", "summary": "Record a renewal: the new expiry date (versioned)", "tag": "Renewals"}</data></node>
+    <node id="op:renewals-restore"><data key="label">POST /renewals/{id}/restore</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/renewals/{id}/restore", "summary": "Restore an archived document (versioned)", "tag": "Renewals"}</data></node>
+    <node id="op:renewals-update"><data key="label">PATCH /renewals/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "PATCH", "path": "/renewals/{id}", "summary": "Change a document (versioned)", "tag": "Renewals"}</data></node>
     <node id="op:reports-create"><data key="label">POST /reports</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/reports", "rate_policy": "write", "summary": "Generate a report or export (runs in the background)", "tag": "Reports"}</data></node>
     <node id="op:reports-delete"><data key="label">DELETE /reports/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "DELETE", "path": "/reports/{id}", "rate_policy": "write", "summary": "Delete a report and its file", "tag": "Reports"}</data></node>
     <node id="op:reports-download"><data key="label">GET /reports/{id}/download</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "GET", "path": "/reports/{id}/download", "rate_policy": "default", "summary": "Short-lived signed download link for a completed report", "tag": "Reports"}</data></node>
@@ -2622,7 +2635,7 @@
     <node id="pkg:ai/llm"><data key="label">ai/llm</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/ai/llm", "files": 3, "kind": "service"}</data></node>
     <node id="pkg:analytics"><data key="label">analytics</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/analytics", "files": 11, "kind": "service"}</data></node>
     <node id="pkg:apitypes"><data key="label">apitypes</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/apitypes", "files": 1, "kind": "service"}</data></node>
-    <node id="pkg:app"><data key="label">app</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/app", "files": 24, "kind": "service"}</data></node>
+    <node id="pkg:app"><data key="label">app</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/app", "files": 25, "kind": "service"}</data></node>
     <node id="pkg:auth"><data key="label">auth</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/auth", "files": 13, "kind": "service"}</data></node>
     <node id="pkg:auth/oidctest"><data key="label">auth/oidctest</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/auth/oidctest", "files": 1, "kind": "service"}</data></node>
     <node id="pkg:auth/passkeytest"><data key="label">auth/passkeytest</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/auth/passkeytest", "files": 1, "kind": "service"}</data></node>
@@ -2725,6 +2738,7 @@
     <node id="pkg:receipts"><data key="label">receipts</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/receipts", "files": 5, "kind": "service"}</data></node>
     <node id="pkg:reconciliation"><data key="label">reconciliation</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/reconciliation", "files": 4, "kind": "service"}</data></node>
     <node id="pkg:recurring"><data key="label">recurring</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/recurring", "files": 8, "kind": "service"}</data></node>
+    <node id="pkg:renewals"><data key="label">renewals</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/renewals", "files": 4, "kind": "service"}</data></node>
     <node id="pkg:reports"><data key="label">reports</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/reports", "files": 3, "kind": "service"}</data></node>
     <node id="pkg:reports/render"><data key="label">reports/render</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/reports/render", "files": 6, "kind": "service"}</data></node>
     <node id="pkg:search"><data key="label">search</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/search", "files": 3, "kind": "service"}</data></node>
@@ -3484,6 +3498,13 @@
     <node id="policy:reimbursement_settings.app_owner_read"><data key="label">app_owner_read on reimbursement_settings</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261118000059_reimbursement_claims.sql", "mode": "permissive", "roles": ["montra_app"], "table": "reimbursement_settings", "via": "statement"}</data></node>
     <node id="policy:reimbursement_settings.app_owner_update"><data key="label">app_owner_update on reimbursement_settings</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261118000059_reimbursement_claims.sql", "mode": "permissive", "roles": ["montra_app"], "table": "reimbursement_settings", "via": "statement"}</data></node>
     <node id="policy:reimbursement_settings.worker_all"><data key="label">worker_all on reimbursement_settings</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261118000059_reimbursement_claims.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "reimbursement_settings", "via": "statement"}</data></node>
+    <node id="policy:renewal_documents.app_owner_delete"><data key="label">app_owner_delete on renewal_documents</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261222000084_renewal_documents.sql", "mode": "permissive", "roles": ["montra_app"], "table": "renewal_documents", "via": "statement"}</data></node>
+    <node id="policy:renewal_documents.app_owner_insert"><data key="label">app_owner_insert on renewal_documents</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261222000084_renewal_documents.sql", "mode": "permissive", "roles": ["montra_app"], "table": "renewal_documents", "via": "statement"}</data></node>
+    <node id="policy:renewal_documents.app_owner_read"><data key="label">app_owner_read on renewal_documents</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261222000084_renewal_documents.sql", "mode": "permissive", "roles": ["montra_app"], "table": "renewal_documents", "via": "statement"}</data></node>
+    <node id="policy:renewal_documents.app_owner_update"><data key="label">app_owner_update on renewal_documents</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261222000084_renewal_documents.sql", "mode": "permissive", "roles": ["montra_app"], "table": "renewal_documents", "via": "statement"}</data></node>
+    <node id="policy:renewal_documents.worker_all"><data key="label">worker_all on renewal_documents</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261222000084_renewal_documents.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "renewal_documents", "via": "statement"}</data></node>
+    <node id="policy:renewal_reminders.app_owner_read"><data key="label">app_owner_read on renewal_reminders</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261222000084_renewal_documents.sql", "mode": "permissive", "roles": ["montra_app"], "table": "renewal_reminders", "via": "statement"}</data></node>
+    <node id="policy:renewal_reminders.worker_all"><data key="label">worker_all on renewal_reminders</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261222000084_renewal_documents.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "renewal_reminders", "via": "statement"}</data></node>
     <node id="policy:reports.app_reports_delete"><data key="label">app_reports_delete on reports</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261104000025_reports_fx_fixes.sql", "mode": "permissive", "roles": ["montra_app"], "table": "reports", "via": "guarded statement"}</data></node>
     <node id="policy:reports.app_reports_insert"><data key="label">app_reports_insert on reports</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261104000007_platform.sql", "mode": "permissive", "roles": ["montra_app"], "table": "reports", "via": "statement"}</data></node>
     <node id="policy:reports.app_reports_select"><data key="label">app_reports_select on reports</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261104000007_platform.sql", "mode": "permissive", "roles": ["montra_app"], "table": "reports", "via": "statement"}</data></node>
@@ -4642,6 +4663,9 @@
     <node id="step:feature-3.54/04"><data key="label">`GET /weekly-review/history` (cursor-paged, newest week first), `GET /weekly-review/history/{id}` (snapshot, note and that week's numbers computed now), …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.54", "order": 4}</data></node>
     <node id="step:feature-3.54/05"><data key="label">`GET /weekly-review/summary` feeds the dashboard widget and the Home card (`open_tasks` and the streak).</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.54", "order": 5}</data></node>
     <node id="step:feature-3.54/06"><data key="label">`GET`/`PUT /weekly-review/settings` (versioned): reminder on or off, weekday, `HH:MM` on a quarter hour. `weekly_review.reminders` (every 15 minutes) sends …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.54", "order": 6}</data></node>
+    <node id="step:feature-3.55/01"><data key="label">Days left and state are computed per request from today in the person's time zone (`internal/renewals/rules.go`).</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.55", "order": 1}</data></node>
+    <node id="step:feature-3.55/02"><data key="label">`renewals.reminders` (hourly) sends at most one notification per window and expiry date: when the reminder window opens, 7 days before, and on or after the …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.55", "order": 2}</data></node>
+    <node id="step:feature-3.55/03"><data key="label">The calendar source in `internal/app/renewals_wiring.go` adds one entry per current document (`expected`, or `overdue` once past).</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.55", "order": 3}</data></node>
     <node id="step:feature-3.6/01"><data key="label">Categories. Every new user starts with starter categories (with `system_key` for localization). `GET /categories`, `POST /categories`, `GET …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 1}</data></node>
     <node id="step:feature-3.6/02"><data key="label">Merging. `POST /categories/merge` (with a preview mode) and `POST /merchants/merge/preview` then `POST /merchants/merge` move every reference: transactions, …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 2}</data></node>
     <node id="step:feature-3.6/03"><data key="label">Merchants. `GET /merchants` (active unless `status` says otherwise, cursor-paged), `GET /merchants/{id}` with spending history, `PATCH /merchants/{id}`, …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 3}</data></node>
@@ -4961,6 +4985,8 @@
     <node id="table:reimbursement_claims"><data key="label">reimbursement_claims</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
     <node id="table:reimbursement_payers"><data key="label">reimbursement_payers</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
     <node id="table:reimbursement_settings"><data key="label">reimbursement_settings</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
+    <node id="table:renewal_documents"><data key="label">renewal_documents</data><data key="ntype">table</data><data key="nprops">{"policy_count": 5, "rls_enabled": true}</data></node>
+    <node id="table:renewal_reminders"><data key="label">renewal_reminders</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true}</data></node>
     <node id="table:reports"><data key="label">reports</data><data key="ntype">table</data><data key="nprops">{"policy_count": 5, "rls_enabled": true, "rls_helpers": ["worker"]}</data></node>
     <node id="table:saved_filters"><data key="label">saved_filters</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
     <node id="table:scheduled_reports"><data key="label">scheduled_reports</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
@@ -5492,6 +5518,10 @@
     <node id="test:backend/internal/reconciliation/candidates_test.go::TestMatchKindIsDeterministic"><data key="label">TestMatchKindIsDeterministic</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/reconciliation/candidates_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/reconciliation/candidates_test.go::TestOutboxRoutesCoverRecordChanges"><data key="label">TestOutboxRoutesCoverRecordChanges</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/reconciliation/candidates_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/reconciliation/candidates_test.go::TestStoredScopeAndParams"><data key="label">TestStoredScopeAndParams</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/reconciliation/candidates_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/renewals/rules_test.go::TestDueReminderWindows"><data key="label">TestDueReminderWindows</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/renewals/rules_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/renewals/rules_test.go::TestLooksLikeNumber"><data key="label">TestLooksLikeNumber</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/renewals/rules_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/renewals/rules_test.go::TestReminderTitleNeverNamesTheDocument"><data key="label">TestReminderTitleNeverNamesTheDocument</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/renewals/rules_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/renewals/rules_test.go::TestState"><data key="label">TestState</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/renewals/rules_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/reports/render/pdf_images_test.go::TestPDFImagesAndAttachments"><data key="label">TestPDFImagesAndAttachments</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/reports/render/pdf_images_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/reports/render/render_test.go::TestCSVIsFormulaSafeAndComplete"><data key="label">TestCSVIsFormulaSafeAndComplete</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/reports/render/render_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/reports/render/render_test.go::TestJSON"><data key="label">TestJSON</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/reports/render/render_test.go", "kind": "go_unit"}</data></node>
@@ -5888,6 +5918,8 @@
     <node id="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimReminderSentOnce"><data key="label">TestReimbursementClaimReminderSentOnce</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/reimbursement_claims_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsCapsExportAndDeletion"><data key="label">TestReimbursementClaimsCapsExportAndDeletion</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/reimbursement_claims_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsLifecycleAndNetSpending"><data key="label">TestReimbursementClaimsLifecycleAndNetSpending</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/reimbursement_claims_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion"><data key="label">TestRenewalDocumentCapExportAndDeletion</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/renewals_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle"><data key="label">TestRenewalDocumentLifecycle</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/renewals_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/reports_fx_fixes_test.go::TestAnalyticsComparisonsBreakdownsAndDisclosures"><data key="label">TestAnalyticsComparisonsBreakdownsAndDisclosures</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/reports_fx_fixes_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/reports_fx_fixes_test.go::TestIncomeAndExpenseReportsKeepToTheirTypes"><data key="label">TestIncomeAndExpenseReportsKeepToTheirTypes</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/reports_fx_fixes_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/reports_fx_fixes_test.go::TestManualRateDateUsesTheUsersZone"><data key="label">TestManualRateDateUsesTheUsersZone</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/reports_fx_fixes_test.go", "kind": "go_api"}</data></node>
@@ -6014,6 +6046,7 @@
     <node id="test:backend/tests/rls/price_book_test.go::TestPriceBookIsOwnerOnly"><data key="label">TestPriceBookIsOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/price_book_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly"><data key="label">TestQuickAddIsOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/quick_add_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly"><data key="label">TestReimbursementClaimsAreOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/reimbursement_claims_test.go", "kind": "go_rls"}</data></node>
+    <node id="test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly"><data key="label">TestRenewalDocumentsAreOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/renewals_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/rls_test.go::TestAppendOnlyTables"><data key="label">TestAppendOnlyTables</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/rls_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/rls_test.go::TestBlockListHelperAndOwnBlockRows"><data key="label">TestBlockListHelperAndOwnBlockRows</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/rls_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/rls_test.go::TestCommunityAndGroupGuards"><data key="label">TestCommunityAndGroupGuards</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/rls_test.go", "kind": "go_rls"}</data></node>
@@ -6579,6 +6612,8 @@
     <node id="test:web/src/features/receipts/pages/ReceiptsPage.test.tsx"><data key="label">ReceiptsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 16, "file": "web/src/features/receipts/pages/ReceiptsPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/reconciliation/errors.test.ts"><data key="label">errors.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 3, "file": "web/src/features/reconciliation/errors.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/reconciliation/pages/ReconciliationPage.test.tsx"><data key="label">ReconciliationPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 14, "file": "web/src/features/reconciliation/pages/ReconciliationPage.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/renewals/form.test.ts"><data key="label">form.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/features/renewals/form.test.ts", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/renewals/pages/RenewalsPages.test.tsx"><data key="label">RenewalsPages.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/features/renewals/pages/RenewalsPages.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/reports/download.test.ts"><data key="label">download.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 3, "file": "web/src/features/reports/download.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/reports/pages/ReportsPage.test.tsx"><data key="label">ReportsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 16, "file": "web/src/features/reports/pages/ReportsPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/reports/polling.test.ts"><data key="label">polling.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/features/reports/polling.test.ts", "kind": "web_unit"}</data></node>
@@ -6685,7 +6720,7 @@
     <node id="test:web/src/tests/a11y/social.a11y.test.tsx"><data key="label">social.a11y.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 9, "file": "web/src/tests/a11y/social.a11y.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/tests/a11y/virtualLists.a11y.test.tsx"><data key="label">virtualLists.a11y.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/tests/a11y/virtualLists.a11y.test.tsx", "kind": "web_unit"}</data></node>
     <node id="web:_app"><data key="label">web app shell</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/app", "files": 23}</data></node>
-    <node id="web:_shared"><data key="label">web shared</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src (shared, i18n, root files)", "files": 364}</data></node>
+    <node id="web:_shared"><data key="label">web shared</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src (shared, i18n, root files)", "files": 366}</data></node>
     <node id="web:account"><data key="label">account</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/account", "files": 1}</data></node>
     <node id="web:accounts"><data key="label">accounts</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/accounts", "files": 14}</data></node>
     <node id="web:admin"><data key="label">admin</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/admin", "files": 12}</data></node>
@@ -6727,6 +6762,7 @@
     <node id="web:quick-add"><data key="label">quick-add</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/quick-add", "files": 15}</data></node>
     <node id="web:receipts"><data key="label">receipts</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/receipts", "files": 21}</data></node>
     <node id="web:reconciliation"><data key="label">reconciliation</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/reconciliation", "files": 12}</data></node>
+    <node id="web:renewals"><data key="label">renewals</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/renewals", "files": 14}</data></node>
     <node id="web:reports"><data key="label">reports</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/reports", "files": 13}</data></node>
     <node id="web:search"><data key="label">search</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/search", "files": 12}</data></node>
     <node id="web:settings"><data key="label">settings</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/settings", "files": 19}</data></node>
@@ -6894,6 +6930,10 @@
     <node id="webroute:/receipts"><data key="label">/receipts</data><data key="ntype">web_route</data><data key="nprops">{"page": "ReceiptsPage", "paths_const": "receipts", "requires_auth": true}</data></node>
     <node id="webroute:/receipts/:receiptId"><data key="label">/receipts/:receiptId</data><data key="ntype">web_route</data><data key="nprops">{"page": "ReceiptDetailPage", "requires_auth": true}</data></node>
     <node id="webroute:/recurring/:ruleId"><data key="label">/recurring/:ruleId</data><data key="ntype">web_route</data><data key="nprops">{"legacy_redirect": true, "requires_auth": true}</data></node>
+    <node id="webroute:/renewals"><data key="label">/renewals</data><data key="ntype">web_route</data><data key="nprops">{"page": "RenewalsPage", "paths_const": "renewals", "requires_auth": true}</data></node>
+    <node id="webroute:/renewals/:documentId"><data key="label">/renewals/:documentId</data><data key="ntype">web_route</data><data key="nprops">{"page": "RenewalPage", "requires_auth": true}</data></node>
+    <node id="webroute:/renewals/:documentId/edit"><data key="label">/renewals/:documentId/edit</data><data key="ntype">web_route</data><data key="nprops">{"page": "RenewalEditPage", "requires_auth": true}</data></node>
+    <node id="webroute:/renewals/new"><data key="label">/renewals/new</data><data key="ntype">web_route</data><data key="nprops">{"page": "RenewalNewPage", "paths_const": "renewalsNew", "requires_auth": true}</data></node>
     <node id="webroute:/reports"><data key="label">/reports</data><data key="ntype">web_route</data><data key="nprops">{"page": "ReportsPage", "paths_const": "reports", "requires_auth": true}</data></node>
     <node id="webroute:/reports/:reportId"><data key="label">/reports/:reportId</data><data key="ntype">web_route</data><data key="nprops">{"legacy_redirect": true, "requires_auth": true}</data></node>
     <node id="webroute:/reset-password"><data key="label">/reset-password</data><data key="ntype">web_route</data><data key="nprops">{"page": "ResetPasswordPage", "paths_const": "resetPassword", "requires_auth": false}</data></node>
@@ -7518,6 +7558,10 @@
     <edge source="ci:ci/backend" target="test:backend/internal/reconciliation/candidates_test.go::TestMatchKindIsDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/reconciliation/candidates_test.go::TestOutboxRoutesCoverRecordChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/reconciliation/candidates_test.go::TestStoredScopeAndParams"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/renewals/rules_test.go::TestDueReminderWindows"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/renewals/rules_test.go::TestLooksLikeNumber"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/renewals/rules_test.go::TestReminderTitleNeverNamesTheDocument"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/renewals/rules_test.go::TestState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/reports/render/pdf_images_test.go::TestPDFImagesAndAttachments"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/reports/render/render_test.go::TestCSVIsFormulaSafeAndComplete"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/reports/render/render_test.go::TestJSON"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -7914,6 +7958,8 @@
     <edge source="ci:ci/backend" target="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimReminderSentOnce"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsCapsExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsLifecycleAndNetSpending"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/reports_fx_fixes_test.go::TestAnalyticsComparisonsBreakdownsAndDisclosures"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/reports_fx_fixes_test.go::TestIncomeAndExpenseReportsKeepToTheirTypes"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/reports_fx_fixes_test.go::TestManualRateDateUsesTheUsersZone"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8040,6 +8086,7 @@
     <edge source="ci:ci/backend" target="test:backend/tests/rls/price_book_test.go::TestPriceBookIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/rls_test.go::TestAppendOnlyTables"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/rls_test.go::TestBlockListHelperAndOwnBlockRows"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/rls_test.go::TestCommunityAndGroupGuards"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8520,6 +8567,8 @@
     <edge source="ci:ci/web" target="test:web/src/features/receipts/pages/ReceiptsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/reconciliation/errors.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/reconciliation/pages/ReconciliationPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/renewals/form.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/renewals/pages/RenewalsPages.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/reports/download.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/reports/pages/ReportsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/reports/polling.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -9492,6 +9541,8 @@
     <edge source="feature:receipts" target="pkg:platform/storage"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:receipts" target="pkg:receipts"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:receipts" target="web:receipts"><data key="etype">includes</data><data key="eprops">{}</data></edge>
+    <edge source="feature:renewals" target="pkg:renewals"><data key="etype">includes</data><data key="eprops">{}</data></edge>
+    <edge source="feature:renewals" target="web:renewals"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:search" target="mobile:search"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:search" target="pkg:search"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:search" target="web:search"><data key="etype">includes</data><data key="eprops">{}</data></edge>
@@ -10618,6 +10669,12 @@
     <edge source="flow:feature-3.54" target="step:feature-3.54/04"><data key="etype">has_step</data><data key="eprops">{"order": 4}</data></edge>
     <edge source="flow:feature-3.54" target="step:feature-3.54/05"><data key="etype">has_step</data><data key="eprops">{"order": 5}</data></edge>
     <edge source="flow:feature-3.54" target="step:feature-3.54/06"><data key="etype">has_step</data><data key="eprops">{"order": 6}</data></edge>
+    <edge source="flow:feature-3.55" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.55" target="step:feature-3.55/01"><data key="etype">has_step</data><data key="eprops">{"order": 1}</data></edge>
+    <edge source="flow:feature-3.55" target="step:feature-3.55/02"><data key="etype">has_step</data><data key="eprops">{"order": 2}</data></edge>
+    <edge source="flow:feature-3.55" target="step:feature-3.55/03"><data key="etype">has_step</data><data key="eprops">{"order": 3}</data></edge>
+    <edge source="flow:feature-3.55" target="table:renewal_documents"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.55" target="table:renewal_reminders"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.6" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.6" target="step:feature-3.6/01"><data key="etype">has_step</data><data key="eprops">{"order": 1}</data></edge>
     <edge source="flow:feature-3.6" target="step:feature-3.6/02"><data key="etype">has_step</data><data key="eprops">{"order": 2}</data></edge>
@@ -11484,6 +11541,8 @@
     <edge source="job:recurring.generate" target="notif:recurring/recurring_due_soon"><data key="etype">sends</data><data key="eprops">{}</data></edge>
     <edge source="job:recurring.generate" target="notif:recurring/recurring_overdue"><data key="etype">sends</data><data key="eprops">{}</data></edge>
     <edge source="job:recurring.generate" target="notif:recurring/recurring_post_failed"><data key="etype">sends</data><data key="eprops">{}</data></edge>
+    <edge source="job:renewals.reminders" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="job:renewals.reminders" target="pkg:renewals"><data key="etype">handled_in</data><data key="eprops">{}</data></edge>
     <edge source="job:reports.generate" target="feature:analytics"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="job:reports.generate" target="pkg:reports"><data key="etype">handled_in</data><data key="eprops">{}</data></edge>
     <edge source="job:reports.generate" target="notif:export/report_ready"><data key="etype">sends</data><data key="eprops">{}</data></edge>
@@ -12126,6 +12185,10 @@
     <edge source="make:fuzz" target="test:backend/internal/reconciliation/candidates_test.go::TestMatchKindIsDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/reconciliation/candidates_test.go::TestOutboxRoutesCoverRecordChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/reconciliation/candidates_test.go::TestStoredScopeAndParams"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/renewals/rules_test.go::TestDueReminderWindows"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/renewals/rules_test.go::TestLooksLikeNumber"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/renewals/rules_test.go::TestReminderTitleNeverNamesTheDocument"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/renewals/rules_test.go::TestState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/reports/render/pdf_images_test.go::TestPDFImagesAndAttachments"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/reports/render/render_test.go::TestCSVIsFormulaSafeAndComplete"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/reports/render/render_test.go::TestJSON"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -12667,6 +12730,10 @@
     <edge source="make:test-backend" target="test:backend/internal/reconciliation/candidates_test.go::TestMatchKindIsDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/reconciliation/candidates_test.go::TestOutboxRoutesCoverRecordChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/reconciliation/candidates_test.go::TestStoredScopeAndParams"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/renewals/rules_test.go::TestDueReminderWindows"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/renewals/rules_test.go::TestLooksLikeNumber"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/renewals/rules_test.go::TestReminderTitleNeverNamesTheDocument"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/renewals/rules_test.go::TestState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/reports/render/pdf_images_test.go::TestPDFImagesAndAttachments"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/reports/render/render_test.go::TestCSVIsFormulaSafeAndComplete"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/reports/render/render_test.go::TestJSON"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13180,6 +13247,10 @@
     <edge source="make:test-integration" target="test:backend/internal/reconciliation/candidates_test.go::TestMatchKindIsDeterministic"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/reconciliation/candidates_test.go::TestOutboxRoutesCoverRecordChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/reconciliation/candidates_test.go::TestStoredScopeAndParams"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/renewals/rules_test.go::TestDueReminderWindows"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/renewals/rules_test.go::TestLooksLikeNumber"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/renewals/rules_test.go::TestReminderTitleNeverNamesTheDocument"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/renewals/rules_test.go::TestState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/reports/render/pdf_images_test.go::TestPDFImagesAndAttachments"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/reports/render/render_test.go::TestCSVIsFormulaSafeAndComplete"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/reports/render/render_test.go::TestJSON"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13576,6 +13647,8 @@
     <edge source="make:test-integration" target="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimReminderSentOnce"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsCapsExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsLifecycleAndNetSpending"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/reports_fx_fixes_test.go::TestAnalyticsComparisonsBreakdownsAndDisclosures"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/reports_fx_fixes_test.go::TestIncomeAndExpenseReportsKeepToTheirTypes"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/reports_fx_fixes_test.go::TestManualRateDateUsesTheUsersZone"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13702,6 +13775,7 @@
     <edge source="make:test-integration" target="test:backend/tests/rls/price_book_test.go::TestPriceBookIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/rls_test.go::TestAppendOnlyTables"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/rls_test.go::TestBlockListHelperAndOwnBlockRows"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/rls_test.go::TestCommunityAndGroupGuards"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13949,6 +14023,8 @@
     <edge source="make:web-test" target="test:web/src/features/receipts/pages/ReceiptsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/reconciliation/errors.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/reconciliation/pages/ReconciliationPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/renewals/form.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/renewals/pages/RenewalsPages.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/reports/download.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/reports/pages/ReportsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/reports/polling.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -15278,6 +15354,14 @@
     <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_presets.app_member_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261222000083_group_split_presets" target="policy:group_split_presets.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261222000083_group_split_presets" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_documents.app_owner_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_documents.app_owner_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_documents.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_documents.app_owner_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_documents.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_reminders.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_reminders.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261222000084_renewal_documents" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_app" target="app:mobile"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_core" target="op:analytics-events-record"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="mobile:_core" target="op:auth-email-resend"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
@@ -18871,6 +18955,30 @@
     <edge source="op:recurring-update" target="feature:planning"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:recurring-update" target="pkg:recurring"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
     <edge source="op:recurring-update" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-archive" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-archive" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-archive" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-create" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-create" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-create" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-delete" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-delete" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-delete" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-get" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-get" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-get" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-list" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-list" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-list" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-renew" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-renew" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-renew" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-restore" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-restore" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-restore" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-update" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:renewals-update" target="pkg:renewals"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:renewals-update" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="op:reports-create" target="feature:analytics"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:reports-create" target="pkg:reports"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
     <edge source="op:reports-create" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -19498,6 +19606,7 @@
     <edge source="pkg:app" target="pkg:receipts"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:reconciliation"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:recurring"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:app" target="pkg:renewals"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:reports"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:search"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:shopping"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
@@ -21776,6 +21885,8 @@
     <edge source="pkg:privacy" target="table:reimbursement_claims"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:reimbursement_payers"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:reimbursement_settings"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:renewal_documents"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:renewal_reminders"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:reports"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:saved_filters"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:search_history"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
@@ -21927,6 +22038,8 @@
     <edge source="pkg:privacy" target="table:reimbursement_claims"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:reimbursement_payers"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:reimbursement_settings"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:renewal_documents"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:renewal_reminders"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:reports"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:saved_filters"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:scheduled_reports"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
@@ -22160,6 +22273,29 @@
     <edge source="pkg:recurring" target="table:recurring_occurrences"><data key="etype">writes</data><data key="eprops">{"delete": 3, "insert": 1, "update": 14}</data></edge>
     <edge source="pkg:recurring" target="table:recurring_rules"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1, "update": 6}</data></edge>
     <edge source="pkg:recurring" target="table:transactions"><data key="etype">writes</data><data key="eprops">{"update": 1}</data></edge>
+    <edge source="pkg:renewals" target="pkg:domain/moneymap"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:domain/textsafe"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:finance"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:notifications"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/apperr"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/audit"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/caps"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/database"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/httpx"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/idempotency"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/identity"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/jobs"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="pkg:platform/ratelimit"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:renewals" target="err:DOMAIN_RULE_VIOLATION"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:renewals" target="err:NOT_FOUND"><data key="etype">raises</data><data key="eprops">{"http_status": [404]}</data></edge>
+    <edge source="pkg:renewals" target="err:VERSION_CONFLICT"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
+    <edge source="pkg:renewals" target="err:document_archived"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:renewals" target="table:renewal_documents"><data key="etype">reads</data><data key="eprops">{"literals": 3}</data></edge>
+    <edge source="pkg:renewals" target="table:user_preferences"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:renewals" target="table:users"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:renewals" target="table:renewal_documents"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1, "update": 1}</data></edge>
+    <edge source="pkg:renewals" target="table:renewal_reminders"><data key="etype">writes</data><data key="eprops">{"insert": 1}</data></edge>
     <edge source="pkg:reports" target="pkg:analytics"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:reports" target="pkg:apitypes"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:reports" target="pkg:budgets"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
@@ -22230,6 +22366,7 @@
     <edge source="pkg:search" target="table:recurring_rules"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:search" target="table:reimbursement_claims"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:search" target="table:reimbursement_payers"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:search" target="table:renewal_documents"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:search" target="table:search_history"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:search" target="table:search_index_state"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:search" target="table:subscriptions"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
@@ -24100,6 +24237,18 @@
     <edge source="policy:reimbursement_settings.app_owner_update" target="table:reimbursement_settings"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:reimbursement_settings.app_owner_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:reimbursement_settings.worker_all" target="table:reimbursement_settings"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_delete" target="table:renewal_documents"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_insert" target="table:renewal_documents"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_read" target="table:renewal_documents"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_update" target="table:renewal_documents"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.app_owner_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_documents.worker_all" target="table:renewal_documents"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_reminders.app_owner_read" target="table:renewal_reminders"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_reminders.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:renewal_reminders.worker_all" target="table:renewal_reminders"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:reports.app_reports_delete" target="table:reports"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:reports.app_reports_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:reports.app_reports_insert" target="table:reports"><data key="etype">protects</data><data key="eprops">{}</data></edge>
@@ -30090,6 +30239,12 @@
     <edge source="step:feature-3.54/05" target="step:feature-3.54/06"><data key="etype">next</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.54/06" target="op:weekly-review-settings-update"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.54/06" target="job:weekly_review.reminders"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.55/01" target="pkg:renewals"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.55/01" target="step:feature-3.55/02"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.55/02" target="table:renewal_reminders"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.55/02" target="step:feature-3.55/03"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.55/02" target="job:renewals.reminders"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.55/03" target="pkg:app"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-archive"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-create"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-delete"><data key="etype">calls</data><data key="eprops">{}</data></edge>
@@ -31630,6 +31785,13 @@
     <edge source="table:reimbursement_settings" target="migration:20261118000059_reimbursement_claims"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
     <edge source="table:reimbursement_settings" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="table:reimbursement_settings" target="fn:montra.touch_updated_at"><data key="etype">uses</data><data key="eprops">{"via": "trigger touch_updated_at"}</data></edge>
+    <edge source="table:renewal_documents" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{"via": "renewals"}</data></edge>
+    <edge source="table:renewal_documents" target="migration:20261222000084_renewal_documents"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:renewal_documents" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="table:renewal_documents" target="fn:montra.touch_updated_at"><data key="etype">uses</data><data key="eprops">{"via": "trigger touch_updated_at"}</data></edge>
+    <edge source="table:renewal_reminders" target="feature:renewals"><data key="etype">belongs_to</data><data key="eprops">{"via": "renewals"}</data></edge>
+    <edge source="table:renewal_reminders" target="migration:20261222000084_renewal_documents"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:renewal_reminders" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="table:reports" target="feature:analytics"><data key="etype">belongs_to</data><data key="eprops">{"via": "reports"}</data></edge>
     <edge source="table:reports" target="migration:20261104000007_platform"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
     <edge source="table:reports" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -32817,6 +32979,14 @@
     <edge source="test:backend/internal/reconciliation/candidates_test.go::TestOutboxRoutesCoverRecordChanges" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/reconciliation/candidates_test.go::TestStoredScopeAndParams" target="pkg:reconciliation"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/reconciliation/candidates_test.go::TestStoredScopeAndParams" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestDueReminderWindows" target="pkg:renewals"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestDueReminderWindows" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestLooksLikeNumber" target="pkg:renewals"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestLooksLikeNumber" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestReminderTitleNeverNamesTheDocument" target="pkg:renewals"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestReminderTitleNeverNamesTheDocument" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestState" target="pkg:renewals"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/renewals/rules_test.go::TestState" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/reports/render/pdf_images_test.go::TestPDFImagesAndAttachments" target="pkg:reports/render"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/reports/render/pdf_images_test.go::TestPDFImagesAndAttachments" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/reports/render/render_test.go::TestCSVIsFormulaSafeAndComplete" target="pkg:reports/render"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -38837,6 +39007,36 @@
     <edge source="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsLifecycleAndNetSpending" target="op:transactions-refund"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsLifecycleAndNetSpending" target="op:transactions-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimsLifecycleAndNetSpending" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:auth-reauthenticate"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:limits-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:me-export-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:me-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="op:renewals-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentCapExportAndDeletion" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:calendar"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:me-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:notifications-list"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-archive"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-delete"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-renew"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-restore"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:renewals-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="op:search"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/renewals_test.go::TestRenewalDocumentLifecycle" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/api/reports_fx_fixes_test.go::TestAnalyticsComparisonsBreakdownsAndDisclosures" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/reports_fx_fixes_test.go::TestAnalyticsComparisonsBreakdownsAndDisclosures" target="op:analytics-cash-flow"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/reports_fx_fixes_test.go::TestAnalyticsComparisonsBreakdownsAndDisclosures" target="op:analytics-categories"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
@@ -40870,6 +41070,9 @@
     <edge source="test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly" target="table:reimbursement_settings"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly" target="table:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly" target="table:renewal_documents"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly" target="table:renewal_reminders"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/rls_test.go::TestAppendOnlyTables" target="table:account_ledger_entries"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/rls_test.go::TestAppendOnlyTables" target="table:audit_events"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/rls_test.go::TestAppendOnlyTables" target="table:financial_accounts"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -42885,6 +43088,10 @@
     <edge source="test:web/src/features/reconciliation/pages/ReconciliationPage.test.tsx" target="web:imports"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/reconciliation/pages/ReconciliationPage.test.tsx" target="web:reconciliation"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/reconciliation/pages/ReconciliationPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/renewals/form.test.ts" target="web:renewals"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/renewals/form.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/renewals/pages/RenewalsPages.test.tsx" target="web:renewals"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/renewals/pages/RenewalsPages.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/reports/download.test.ts" target="web:reports"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/reports/download.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/reports/pages/ReportsPage.test.tsx" target="web:reports"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -43872,6 +44079,15 @@
     <edge source="web:reconciliation" target="op:reconciliation-match-delete"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:reconciliation" target="op:reconciliation-matches"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:reconciliation" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="web:renewals" target="op:renewals-archive"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="op:renewals-create"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="op:renewals-delete"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="op:renewals-get"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="op:renewals-list"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="op:renewals-renew"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="op:renewals-restore"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="op:renewals-update"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:renewals" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="web:reports" target="op:files-download"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:reports" target="op:limits-get"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:reports" target="op:reports-create"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
@@ -44275,6 +44491,10 @@
     <edge source="webroute:/receipts" target="web:receipts"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/receipts/:receiptId" target="web:receipts"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/recurring/:ruleId" target="webroute:/planning/recurring/:ruleId"><data key="etype">redirects_to</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/renewals" target="web:renewals"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/renewals/:documentId" target="web:renewals"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/renewals/:documentId/edit" target="web:renewals"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/renewals/new" target="web:renewals"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/reports" target="web:reports"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/reports/:reportId" target="webroute:/reports"><data key="etype">redirects_to</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/reset-password" target="web:auth"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>

@@ -37,6 +37,7 @@ const messages = {
   'calendar.kind.premium_due': 'बीमा प्रीमियम देय',
   'calendar.kind.policy_ends': 'बीमा पॉलिसी समाप्त',
   'calendar.kind.low_balance': 'आगे कम बैलेंस',
+  'calendar.kind.document_expires': 'दस्तावेज़ की मियाद ख़त्म',
   'calendar.kind.deposit_maturity': 'जमा की परिपक्वता',
   'calendar.status.projected': 'अनुमानित',
   'calendar.status.expected': 'अपेक्षित',

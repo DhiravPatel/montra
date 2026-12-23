@@ -12,6 +12,7 @@ import {
   paths,
   policyPath,
   recurringPath,
+  renewalPath,
   subscriptionPath,
   thinkTwiceItemPath,
 } from '@/shared/config/paths';
@@ -119,6 +120,8 @@ export function calendarItemPath(item: CalendarItem): string | null {
       return cardPath(item.entity_id);
     case 'insurance_policy':
       return policyPath(item.entity_id);
+    case 'renewal_document':
+      return renewalPath(item.entity_id);
     case 'account':
       // Low balance ahead (Cash-flow Forecast): the forecast shows the projected days.
       return paths.forecast;

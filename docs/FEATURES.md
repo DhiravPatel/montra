@@ -6694,6 +6694,106 @@ screens (`mobile/lib/core/widgets/filter_notice.dart`). Tests:
 `web/src/features/dashboard/widgets/WeeklyReviewWidget.test.tsx`,
 `web/e2e/weekly-review.spec.ts`, `mobile/test/features/weekly_review`.
 
+### 3.55 Renewals and Documents
+
+#### What a person can do
+
+Under **Money → Renewals** (`/renewals`) a person keeps the expiry dates of
+the documents and memberships they must renew, and gets a reminder in time.
+They can:
+
+- add a document: kind (passport, driving licence, vehicle registration,
+  PUC, rent agreement, membership, visa, ID card, other), a label ("Car
+  PUC"), an optional holder ("Me", "Dad"), an optional **last four**
+  characters of its number, issue date, expiry date, how early to be
+  reminded (7, 15, 30, 60, 90 or 180 days; 30 by default), reminders on or
+  off, where or how to renew it and private notes;
+- see the list sorted by expiry with each document's state — **valid**,
+  **due soon** (inside its reminder window), **expired** or **archived** —
+  and the days left, plus a count of documents that need attention;
+- **renew** a document: enter the new expiry date (after the current one);
+  the old reminders stop and `last_renewed_on` becomes today;
+- edit, **archive** (no reminders, out of the current list), restore and
+  delete a document;
+- see expiries on the **planning calendar** (kind `document_expires`), find
+  documents in **search** (scope `documents`, by label or holder) and open
+  them from the reminder notification.
+
+Montra never stores the document itself or its full number: no file upload,
+and at most the last four characters of the number.
+
+#### How it works end to end
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/renewals?show=current\|archived\|all` | List, soonest expiry first, with `days_left` and `state` |
+| POST | `/renewals` | Create (Idempotency-Key) |
+| GET | `/renewals/{id}` | One document |
+| PATCH | `/renewals/{id}` | Edit (versioned; `""` clears an optional field) |
+| DELETE | `/renewals/{id}?version=` | Delete (versioned) |
+| POST | `/renewals/{id}/renew` | New expiry date (versioned) |
+| POST | `/renewals/{id}/archive` | Archive (versioned) |
+| POST | `/renewals/{id}/restore` | Restore (versioned) |
+
+1. Days left and state are computed per request from today in the person's
+   time zone (`internal/renewals/rules.go`).
+2. `renewals.reminders` (hourly) sends at most one notification per window
+   and expiry date: when the reminder window opens, 7 days before, and on
+   or after the expiry date (up to 7 days late). Markers in
+   `renewal_reminders` (one row per document, window and expiry date) make
+   each window fire once; renewing moves the expiry date and so starts
+   fresh windows.
+3. The calendar source in `internal/app/renewals_wiring.go` adds one entry
+   per current document (`expected`, or `overdue` once past).
+
+#### Rules and safeguards
+
+- Labels and holder names that look like a full document number (a
+  passport-style number, a grouped 12-digit number or any word with six or
+  more digits) are refused with `masked_only`; the number field takes at
+  most four letters or digits (`masked_only` otherwise). Notes and the
+  renewal note are cleaned like every free text (`contains_secret`).
+- Notifications never name the document: "A document expires in N days.",
+  "A document expires tomorrow.", "A document expires today." or "A
+  document has expired.", linking to `/renewals/{id}` (category
+  `renewals`, which the person can mute).
+- The issue date must not be after the expiry date; a renewal date must be
+  after the current expiry; an archived document cannot be renewed
+  (`document_archived`). Edits and deletes are versioned
+  (`version_conflict`).
+- At most 300 documents per person (`record_limit_reached`, shown on
+  **Settings → Limits**).
+- Owner-only RLS; another person's document answers 404. Documents and
+  reminder markers are in the data export and removed with the account.
+
+#### Web
+
+`web/src/features/renewals`: list (current and archived), new, detail
+(renew, archive or restore, delete) and edit pages; search results,
+calendar entries and notification links open the detail page.
+
+#### Mobile
+
+Not yet available (planned).
+
+#### Data
+
+`renewal_documents`, `renewal_reminders` (migration
+`20261222000084_renewal_documents.sql`).
+
+#### Where it lives
+
+Backend `internal/renewals`, `internal/app/renewals_wiring.go`; web
+`web/src/features/renewals`. Tests: `backend/internal/renewals`
+(unit), `backend/tests/api/renewals_test.go`,
+`backend/tests/rls/renewals_test.go`,
+`web/src/features/renewals/**/*.test.ts(x)`.
+
+#### Limits and not yet available
+
+No file or photo storage, no full document numbers, no sharing a document
+with family members, no mobile screens yet.
+
 ## 4. Quality and operations
 
 ### Test layers

@@ -184,6 +184,7 @@ const messages = {
   'nav.investments': 'Investments',
   'nav.taxSaver': 'Tax Saver',
   'nav.insurance': 'Insurance',
+  'nav.renewals': 'Renewals',
   'nav.moneyMap': 'Money Map',
   'nav.gifts': 'Gift register',
   'nav.categories': 'Categories',

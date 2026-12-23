@@ -169,6 +169,7 @@ const messages = {
   'nav.investments': 'निवेश',
   'nav.taxSaver': 'टैक्स सेवर',
   'nav.insurance': 'बीमा',
+  'nav.renewals': 'नवीनीकरण',
   'nav.moneyMap': 'मनी मैप',
   'nav.gifts': 'उपहार रजिस्टर',
   'nav.categories': 'श्रेणियाँ',

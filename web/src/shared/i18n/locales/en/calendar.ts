@@ -37,6 +37,7 @@ const messages = {
   'calendar.kind.premium_due': 'Insurance premium due',
   'calendar.kind.policy_ends': 'Insurance policy ends',
   'calendar.kind.low_balance': 'Low balance ahead',
+  'calendar.kind.document_expires': 'Document expires',
   'calendar.kind.deposit_maturity': 'Deposit matures',
   'calendar.status.projected': 'Estimated',
   'calendar.status.expected': 'Expected',

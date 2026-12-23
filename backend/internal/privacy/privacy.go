@@ -340,6 +340,10 @@ var exportSections = []struct{ name, sql string }{
 	{"insurance_cover_targets", `select to_jsonb(t) from insurance_cover_targets t where user_id = $1`},
 	{"insurance_settings", `select to_jsonb(s) from insurance_settings s where user_id = $1`},
 	{"insurance_reminders", `select to_jsonb(r) from insurance_reminders r where user_id = $1`},
+	// Renewals and Documents: your documents (labels and at most the last 4 characters of the number) and the sent
+	// reminder markers.
+	{"renewal_documents", `select to_jsonb(d) from renewal_documents d where user_id = $1`},
+	{"renewal_reminders", `select to_jsonb(r) from renewal_reminders r where user_id = $1`},
 	// Cash-flow Forecast: your settings (horizon, pending, alerts), per-account options (spending account, buffer, default
 	// account), planned items (done and removed ones included), and the low-balance alert markers.
 	{"forecast_settings", `select to_jsonb(s) from forecast_settings s where user_id = $1`},
@@ -986,6 +990,9 @@ func (s *Service) deleteAccount(ctx context.Context, requestID uuid.UUID) error 
 			`delete from insurance_cover_targets where user_id = $1`,
 			`delete from insurance_settings where user_id = $1`,
 			`delete from insurance_reminders where user_id = $1`,
+			// Renewals and Documents is private: documents go, with their reminder markers.
+			`delete from renewal_reminders where user_id = $1`,
+			`delete from renewal_documents where user_id = $1`,
 			// The Cash-flow Forecast is private: planned items, per-account options, settings and alert markers. Before
 			// transactions and accounts, which planned items and options link to.
 			`delete from forecast_planned_items where user_id = $1`,

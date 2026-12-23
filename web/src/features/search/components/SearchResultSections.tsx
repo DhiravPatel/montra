@@ -30,6 +30,7 @@ import {
   giftFamilyPath,
   holdingPath,
   policyPath,
+  renewalPath,
   transactionPath,
   withQuery,
 } from '@/shared/config/paths';
@@ -66,6 +67,7 @@ import type {
   OwnedItemHit,
   TrackedProductHit,
   HoldingHit,
+  DocumentHit,
   PolicyHit,
   PostHit,
   SearchResults,
@@ -77,6 +79,7 @@ import type {
 } from '../types';
 import { holdingTypeLabel, statusLabel as holdingStatusLabel } from '@/features/investments/labels';
 import { policyKindLabel, policyStatusLook } from '@/features/insurance/labels';
+import { kindLabel as documentKindLabel } from '@/features/renewals/labels';
 import { Highlight } from './Highlight';
 
 const rowClasses = 'flex min-h-11 items-center gap-3 rounded-md px-2 py-2.5 hover:bg-surface-muted';
@@ -310,6 +313,26 @@ function PolicyRow({ hit, query }: { hit: PolicyHit; query: string }) {
   );
 }
 
+/** A Renewals and Documents document found by label or holder (archived ones included). */
+function DocumentRow({ hit, query }: { hit: DocumentHit; query: string }) {
+  const { t, formatLocale } = useI18n();
+  const details = [
+    t(documentKindLabel[hit.kind]),
+    hit.holder_label,
+    t('search.documentExpires', { date: formatLocalDate(hit.expires_on, formatLocale) }),
+    hit.archived ? t('search.kind.document.archived') : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Link to={renewalPath(hit.id)} className={rowClasses}>
+      <RowIcon name={sectionIcon.documents} />
+      <RowText title={<Highlight text={hit.label} query={query} />} details={details} />
+      <Icon name="chevron-right" className="text-fg-muted" />
+    </Link>
+  );
+}
+
 /** An Investments holding found by label or institution (ended ones included). */
 function HoldingRow({ hit, query }: { hit: HoldingHit; query: string }) {
   const { t } = useI18n();
@@ -416,6 +439,11 @@ function sectionRows(section: SearchSection, results: SearchResults, query: stri
       return results.policies.map((hit) => ({
         key: hit.id,
         node: <PolicyRow hit={hit} query={query} />,
+      }));
+    case 'documents':
+      return results.documents.map((hit) => ({
+        key: hit.id,
+        node: <DocumentRow hit={hit} query={query} />,
       }));
     case 'tax_entries':
       return results.tax_entries.map((hit) => ({

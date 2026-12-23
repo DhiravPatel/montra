@@ -15,6 +15,7 @@ export type CardHit = Schemas['CardHit'];
 export type ClaimHit = Schemas['ClaimHit'];
 export type TaxEntryHit = Schemas['TaxEntryHit'];
 export type PolicyHit = Schemas['PolicyHit'];
+export type DocumentHit = Schemas['RenewalDocumentHit'];
 export type PostHit = Schemas['PostHit'];
 export type UserHit = Schemas['UserHit'];
 export type RecentSearch = Schemas['RecentDTO'];
@@ -41,6 +42,7 @@ export type NamedSection = Exclude<
   | 'cards'
   | 'tax_entries'
   | 'policies'
+  | 'documents'
 >;
 
 /** One search request as this client sends it. */

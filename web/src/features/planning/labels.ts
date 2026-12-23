@@ -201,6 +201,7 @@ export const calendarKindLook: Readonly<
   premium_due: { label: 'calendar.kind.premium_due', icon: 'shield' },
   policy_ends: { label: 'calendar.kind.policy_ends', icon: 'shield' },
   low_balance: { label: 'calendar.kind.low_balance', icon: 'alert-triangle' },
+  document_expires: { label: 'calendar.kind.document_expires', icon: 'file-text' },
 };
 
 type CalendarStatus = CalendarItem['status'];

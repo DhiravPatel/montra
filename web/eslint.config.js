@@ -99,8 +99,9 @@ const allowedFeatureImports = {
   reconciliation: ['imports/api', 'imports/reasons', 'imports/types'],
   reports: ['analytics/components/Blocks'],
   // Search's holdings section names the holding type and status like Investments,
-  // and its policies section the policy kind and status like Insurance.
-  search: ['investments/labels', 'insurance/labels'],
+  // its policies section the policy kind and status like Insurance, and its documents section the
+  // document kind like Renewals.
+  search: ['investments/labels', 'insurance/labels', 'renewals/labels'],
   settings: [
     'onboarding/countries',
     'onboarding/regionOptions',

@@ -142,6 +142,9 @@ export const paths = Object.freeze({
   /** Insurance Tracker (WAVE4 §2): policies, premiums and renewals, cover on record, claims. */
   insurance: '/insurance',
   insuranceNew: '/insurance/new',
+  /** Renewals and Documents (FEATURES §3.55): expiry dates and reminders, labels and last 4 characters only. */
+  renewals: '/renewals',
+  renewalsNew: '/renewals/new',
   /** Year in Review (WAVE3 §8): monthly and yearly recaps with a privacy-safe share card. */
   yearInReview: '/year-in-review',
   /** Money Map & Trusted Contact (PENDING_FEATURE §8): your map, and people who trust you. */
@@ -227,6 +230,8 @@ export const holdingPath = (id: string) =>
   `${paths.investments}/holdings/${encodeURIComponent(id)}`;
 export const policyPath = (id: string) => `${paths.insurance}/policies/${encodeURIComponent(id)}`;
 export const policyEditPath = (id: string) => `${policyPath(id)}/edit`;
+export const renewalPath = (id: string) => `${paths.renewals}/${encodeURIComponent(id)}`;
+export const renewalEditPath = (id: string) => `${renewalPath(id)}/edit`;
 export const shoppingListPath = (id: string) => `${paths.shopping}/${encodeURIComponent(id)}`;
 /**
  * Where a list is finished. The add-expense and group add-expense forms

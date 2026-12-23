@@ -67,6 +67,7 @@ import (
 	"montra/backend/internal/receipts"
 	"montra/backend/internal/reconciliation"
 	"montra/backend/internal/recurring"
+	"montra/backend/internal/renewals"
 	"montra/backend/internal/reports"
 	"montra/backend/internal/search"
 	"montra/backend/internal/shopping"
@@ -158,6 +159,8 @@ type Services struct {
 	Investments *investments.Service
 	// Insurance is the Insurance Tracker (§3.50, ADR-070).
 	Insurance *insurance.Service
+	// Renewals is Renewals and Documents (§3.55).
+	Renewals *renewals.Service
 	// Cards is Credit Card Manager (§3.44, ADR-061).
 	Cards *cards.Service
 	// TaxSaver is the Tax Saver Tracker (India) (§3.47, ADR-064).
@@ -294,6 +297,7 @@ func NewServices(d Deps) (*Services, error) {
 	wireClaims(s)
 	wireInvestments(s, d)
 	wireInsurance(s, d)
+	wireRenewals(s, d)
 	wireTaxSaver(s, d)
 	s.Cards = &cards.Service{DB: d.DB, Finance: s.Finance}
 	wireCards(s)
@@ -356,6 +360,7 @@ func RegisterRoutes(api huma.API, s *Services) {
 	s.Claims.Routes(api)
 	s.Investments.Routes(api)
 	s.Insurance.Routes(api)
+	s.Renewals.Routes(api)
 	s.Cards.Routes(api)
 	s.TaxSaver.Routes(api)
 	s.YearReview.Routes(api)
@@ -477,6 +482,7 @@ func RegisterJobs(reg *jobs.Registry, s *Services, sender email.Sender) {
 	s.Claims.RegisterJobs(reg)
 	s.Investments.RegisterJobs(reg)
 	s.Insurance.RegisterJobs(reg)
+	s.Renewals.RegisterJobs(reg)
 	s.Cards.RegisterJobs(reg)
 	s.TaxSaver.RegisterJobs(reg)
 	s.YearReview.RegisterJobs(reg)
@@ -520,6 +526,7 @@ func Periodic() []jobs.Periodic {
 		{Name: "claims.reminders", Every: time.Hour, JobType: claims.JobReminders, Priority: 150},
 		{Name: "investments.reminders", Every: time.Hour, JobType: investments.JobReminders, Priority: 150},
 		{Name: "insurance.reminders", Every: time.Hour, JobType: insurance.JobReminders, Priority: 150},
+		{Name: "renewals.reminders", Every: time.Hour, JobType: renewals.JobReminders, Priority: 150},
 		{Name: "cards.reminders", Every: time.Hour, JobType: cards.JobReminders, Priority: 150},
 		{Name: "tax_saver.reminders", Every: time.Hour, JobType: taxsaver.JobReminders, Priority: 160},
 		{Name: "year_review.notify", Every: time.Hour, JobType: yearreview.JobNotify, Priority: 165},

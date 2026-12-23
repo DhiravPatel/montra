@@ -64,6 +64,7 @@ export const navigationSections: readonly NavSection[] = [
       { id: 'investments', to: paths.investments, labelKey: 'nav.investments', icon: 'line-chart' },
       { id: 'tax-saver', to: paths.taxSaver, labelKey: 'nav.taxSaver', icon: 'shield-check' },
       { id: 'insurance', to: paths.insurance, labelKey: 'nav.insurance', icon: 'shield' },
+      { id: 'renewals', to: paths.renewals, labelKey: 'nav.renewals', icon: 'file-text' },
       { id: 'gifts', to: paths.gifts, labelKey: 'nav.gifts', icon: 'gift' },
     ],
   },

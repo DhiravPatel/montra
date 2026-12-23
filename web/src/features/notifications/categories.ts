@@ -32,6 +32,7 @@ export const NOTIFICATION_CATEGORIES = [
   'forecast',
   'tax_saver',
   'insurance',
+  'renewals',
   'health_check',
   'weekly_review',
   'year_in_review',
@@ -184,6 +185,11 @@ export const categoryInfo: Readonly<Record<NotificationCategory, CategoryInfo>> 
     description: 'notifications.categoryHelp.insurance',
     icon: 'shield',
   },
+  renewals: {
+    label: 'notifications.category.renewals',
+    description: 'notifications.categoryHelp.renewals',
+    icon: 'file-text',
+  },
   health_check: {
     label: 'notifications.category.health_check',
     description: 'notifications.categoryHelp.health_check',
@@ -276,6 +282,7 @@ export const categorySections: readonly {
       'forecast',
       'tax_saver',
       'insurance',
+      'renewals',
       'health_check',
       'weekly_review',
       'year_in_review',

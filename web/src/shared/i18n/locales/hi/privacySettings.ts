@@ -256,6 +256,9 @@ const messages = {
   'privacySettings.limits.policies': 'बीमा पॉलिसियाँ',
   'privacySettings.limits.policiesHelp':
     'आपकी रखी बीमा पॉलिसियाँ (खत्म हुई पॉलिसियाँ भी, जब तक आप उन्हें हटा न दें)।',
+  'privacySettings.limits.renewalDocuments': 'नवीनीकरण दस्तावेज़',
+  'privacySettings.limits.renewalDocumentsHelp':
+    'नवीनीकरण और दस्तावेज़, संग्रहीत भी, जब तक आप उन्हें हटाते नहीं।',
   'privacySettings.limits.trackedProducts': 'प्राइस बुक प्रोडक्ट',
   'privacySettings.limits.trackedProductsHelp':
     'मेरी प्राइस बुक में आपके ट्रैक किए प्रोडक्ट, संग्रहित भी।',

@@ -43,6 +43,14 @@ Ideas and order in `docs/FEATURE_IDEAS.md`.
   change. Web only so far.
 - Tests: the Lend & Borrow new-loan tests now pin "today", so their
   promise and due-back dates stay in the future.
+- **Renewals and Documents** (FEATURES.md §3.55, 2026-12-22): track expiry
+  dates of passports, licences, PUC, vehicle registration, rent agreements,
+  memberships and more, with reminders when the chosen window opens, 7 days
+  before and on expiry (`renewals.reminders`, hourly; texts never name the
+  document). Renew, archive, restore; expiries on the planning calendar and
+  in search (scope `documents`). Only labels and at most the last four
+  characters of a number; no file upload. Up to 300 per person. Migration
+  `20261222000084_renewal_documents.sql`. API and web; mobile to do.
 
 ## Wave 4 — in progress (from 2026-11-21)
 

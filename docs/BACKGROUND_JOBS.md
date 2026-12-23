@@ -124,6 +124,7 @@ The same test fails if a periodic job has no handler.
 | `receipts.extract` | on demand | 2m0s | 2 |
 | `reconciliation.candidates` | 1h0m0s | 10m0s | 2 |
 | `recurring.generate` | 15m0s | 10m0s | 1 |
+| `renewals.reminders` | 1h0m0s | 5m0s | 1 |
 | `reports.generate` | on demand | 10m0s | 2 |
 | `reports.schedules` | 1h0m0s | 5m0s | 1 |
 | `search.index` | 1h0m0s | 10m0s | 1 |
@@ -554,6 +555,29 @@ repeated runs never send it twice, and a paid premium is never reminded
 about. Each kind can be turned off in `insurance_settings` (premium due, in
 grace, policy ends; all on by default) on top of the notification category
 preferences. Times come from the service clock (`Now`).
+
+## Renewals and Documents jobs
+
+### `renewals.reminders` — document expiry reminders (hourly)
+
+Walks documents that are not archived, have reminders on and belong to
+active users, whose expiry date is between 8 days ago and 181 days ahead in
+the person's own calendar, with a keyset cursor on (expiry date, id). For
+each it picks at most one window:
+
+- `expires_soon` when the days left are within the document's own reminder
+  window (7, 15, 30, 60, 90 or 180 days): "A document expires in N days.";
+- `expires_7` when 7 or fewer days are left: "A document expires in N
+  days.", "A document expires tomorrow." or "A document expires today.";
+- `expired` from the expiry date until 7 days after it: "A document has
+  expired."
+
+Category `renewals`, deep link `/renewals/{id}`, body "Open Renewals to see
+which one and note where to renew it."; the texts carry no label, holder or
+number. A reminder is sent only when its row in `renewal_reminders`
+(document, window, expiry date) is inserted, so repeated runs never send it
+twice; renewing moves the expiry date and so opens fresh windows. Times come
+from the service clock (`Now`).
 
 ## Cash-flow Forecast jobs
 

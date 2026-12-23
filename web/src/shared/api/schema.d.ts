@@ -11824,6 +11824,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/renewals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your documents and their expiry dates, soonest first
+         * @description state is computed on your own calendar: due_soon within remind_days_before of the expiry date, expired after it.
+         */
+        get: operations["renewals-list"];
+        put?: never;
+        /**
+         * Track a document's expiry date (idempotent)
+         * @description Reminders come remind_days_before days ahead (default 30), 7 days ahead and on the expiry day. 300 documents per person, archived ones included (422 record_limit_reached). Labels only: 422 masked_only for a document number in the label or holder (6 or more digits in a word, a passport number) or a reference longer than 4 characters; contains_secret for card or account numbers, PINs or OTPs.
+         */
+        post: operations["renewals-create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/renewals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One document
+         * @description Your own document. Documents that are not yours answer 404.
+         */
+        get: operations["renewals-get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a document and its reminder history (versioned)
+         * @description 409 VERSION_CONFLICT on a stale version. Documents that are not yours answer 404.
+         */
+        delete: operations["renewals-delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a document (versioned)
+         * @description Absent fields keep their value; "" clears an optional text or the issue date. Labels only: 422 masked_only for a document number in the label or holder (6 or more digits in a word, a passport number) or a reference longer than 4 characters; contains_secret for card or account numbers, PINs or OTPs. 409 VERSION_CONFLICT on a stale version. Documents that are not yours answer 404.
+         */
+        patch: operations["renewals-update"];
+        trace?: never;
+    };
+    "/renewals/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Archive a document you no longer hold (versioned)
+         * @description No reminders and not on the calendar until restored. 409 VERSION_CONFLICT on a stale version. Documents that are not yours answer 404.
+         */
+        post: operations["renewals-archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/renewals/{id}/renew": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a renewal: the new expiry date (versioned)
+         * @description The new date must be after the current one; the reminders start again for it. An archived document answers 422 document_archived. 409 VERSION_CONFLICT on a stale version. Documents that are not yours answer 404.
+         */
+        post: operations["renewals-renew"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/renewals/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore an archived document (versioned)
+         * @description 409 VERSION_CONFLICT on a stale version. Documents that are not yours answer 404.
+         */
+        post: operations["renewals-restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/reports": {
         parameters: {
             query?: never;
@@ -15468,14 +15580,14 @@ export interface components {
             date: string;
             entity_id: string;
             /** @enum {string} */
-            entity_type: "recurring_rule" | "bill" | "group_recurring_expense" | "subscription" | "goal" | "wishlist_item" | "iou" | "item_loan" | "gift_event" | "owned_item" | "money_map" | "loan" | "holding" | "credit_card" | "insurance_policy" | "account";
+            entity_type: "recurring_rule" | "bill" | "group_recurring_expense" | "subscription" | "goal" | "wishlist_item" | "iou" | "item_loan" | "gift_event" | "owned_item" | "money_map" | "loan" | "holding" | "credit_card" | "insurance_policy" | "account" | "renewal_document";
             /** @description Shared expenses of one of your groups */
             group_id?: string;
             /**
-             * @description A trial whose first charge falls on its end date is one trial_end item carrying that charge's amount; iou_promise is a Lend & Borrow promise date (amount: what remains), item_due_back a lent item's due-back date; gift_event a Gift Register event (amount: the planned amount until a gift given is recorded, then status paid); warranty_end, return_window_end and service_due are Things I Own dates (warranty or extended warranty last day, last day to return, service due by date); money_map_review is when your Money Map is due for its six-monthly review; emi_due is a Loans & EMI Planner installment (amount: what is still due; status paid, overdue, skipped in a moratorium, or scheduled); deposit_maturity is an Investments FD, RD or PPF maturity date (amount: the maturity figure as per the bank when entered, else as per the terms; status expected, or paid once the payout or renewal is recorded); card_statement is a Credit Card Manager statement date (status expected, or posted once the statement is recorded) and card_due its payment due date (amount: what is left of the recorded statement; status paid once the minimum is met, overdue, scheduled, or expected without a recorded statement); low_balance is the first day of a stretch on which the Cash-flow Forecast projects one of your accounts under its buffer (title: the account's name; no amount; status expected)
+             * @description A trial whose first charge falls on its end date is one trial_end item carrying that charge's amount; iou_promise is a Lend & Borrow promise date (amount: what remains), item_due_back a lent item's due-back date; gift_event a Gift Register event (amount: the planned amount until a gift given is recorded, then status paid); warranty_end, return_window_end and service_due are Things I Own dates (warranty or extended warranty last day, last day to return, service due by date); money_map_review is when your Money Map is due for its six-monthly review; emi_due is a Loans & EMI Planner installment (amount: what is still due; status paid, overdue, skipped in a moratorium, or scheduled); deposit_maturity is an Investments FD, RD or PPF maturity date (amount: the maturity figure as per the bank when entered, else as per the terms; status expected, or paid once the payout or renewal is recorded); card_statement is a Credit Card Manager statement date (status expected, or posted once the statement is recorded) and card_due its payment due date (amount: what is left of the recorded statement; status paid once the minimum is met, overdue, scheduled, or expected without a recorded statement); low_balance is the first day of a stretch on which the Cash-flow Forecast projects one of your accounts under its buffer (title: the account's name; no amount; status expected); document_expires is a Renewals and Documents expiry date (title: the document's label; no amount; status expected, or overdue once it has passed)
              * @enum {string}
              */
-            kind: "recurring" | "bill" | "group_expense" | "subscription_renewal" | "trial_end" | "goal_target" | "think_twice_decision" | "iou_promise" | "item_due_back" | "gift_event" | "warranty_end" | "return_window_end" | "service_due" | "money_map_review" | "emi_due" | "deposit_maturity" | "card_due" | "card_statement" | "premium_due" | "policy_ends" | "low_balance";
+            kind: "recurring" | "bill" | "group_expense" | "subscription_renewal" | "trial_end" | "goal_target" | "think_twice_decision" | "iou_promise" | "item_due_back" | "gift_event" | "warranty_end" | "return_window_end" | "service_due" | "money_map_review" | "emi_due" | "deposit_maturity" | "card_due" | "card_statement" | "premium_due" | "policy_ends" | "low_balance" | "document_expires";
             occurrence_id?: string;
             /**
              * @description iou_promise: who the loan is with, as Lend & Borrow's person.party_kind. title is their name only when named; otherwise it is empty and the client shows its own words for a deleted member or a Montra member whose name you may not see
@@ -19401,6 +19513,10 @@ export interface components {
             data: components["schemas"]["ReimbursableExpenseDTO"][];
             meta: components["schemas"]["Meta"];
         };
+        EnvelopeListRenewalDocument: {
+            data: components["schemas"]["RenewalDocument"][];
+            meta: components["schemas"]["Meta"];
+        };
         EnvelopeListReportDTO: {
             data: components["schemas"]["ReportDTO"][];
             meta: components["schemas"]["Meta"];
@@ -19787,6 +19903,10 @@ export interface components {
         };
         EnvelopeReimbursableMarkResult: {
             data: components["schemas"]["ReimbursableMarkResult"];
+            meta: components["schemas"]["Meta"];
+        };
+        EnvelopeRenewalDocument: {
+            data: components["schemas"]["RenewalDocument"];
             meta: components["schemas"]["Meta"];
         };
         EnvelopeReportDTO: {
@@ -25588,6 +25708,11 @@ export interface components {
             max_reimbursement_payers: number;
             /**
              * Format: int64
+             * @description Renewals and Documents (archived ones included until deleted)
+             */
+            max_renewal_documents: number;
+            /**
+             * Format: int64
              * @description Items on one shopping list
              */
             max_shopping_list_items: number;
@@ -30636,6 +30761,111 @@ export interface components {
         ReimbursableUnmarkInput: {
             transaction_ids: string[];
         };
+        RenewalDocument: {
+            archived: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: int64
+             * @description Days from your today to the expiry date; negative once it has passed
+             */
+            days_left: number;
+            expires_on: string;
+            /** @description Whose document it is (a label) */
+            holder_label?: string;
+            id: string;
+            issued_on?: string;
+            /** @enum {string} */
+            kind: "passport" | "driving_licence" | "vehicle_registration" | "puc" | "rent_agreement" | "membership" | "visa" | "id_card" | "other";
+            label: string;
+            /** @description The day Renew last moved the expiry date */
+            last_renewed_on?: string;
+            notes?: string;
+            /** @description At most the last 4 characters of the document number; never the number */
+            ref_last4?: string;
+            /**
+             * Format: int64
+             * @enum {integer}
+             */
+            remind_days_before: 7 | 15 | 30 | 60 | 90 | 180;
+            reminders_on: boolean;
+            /** @description Where or how to renew it */
+            renewal_note?: string;
+            /**
+             * @description due_soon: within remind_days_before of the expiry date
+             * @enum {string}
+             */
+            state: "valid" | "due_soon" | "expired" | "archived";
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: int32 */
+            version: number;
+        };
+        RenewalDocumentHit: {
+            archived: boolean;
+            expires_on: string;
+            holder_label?: string;
+            id: string;
+            /** @enum {string} */
+            kind: "passport" | "driving_licence" | "vehicle_registration" | "puc" | "rent_agreement" | "membership" | "visa" | "id_card" | "other";
+            label: string;
+        };
+        RenewalDocumentInput: {
+            /** Format: date */
+            expires_on: string;
+            holder_label?: string;
+            /** Format: date */
+            issued_on?: string;
+            /** @enum {string} */
+            kind: "passport" | "driving_licence" | "vehicle_registration" | "puc" | "rent_agreement" | "membership" | "visa" | "id_card" | "other";
+            /** @description A name such as "Asha's passport"; never the document number */
+            label: string;
+            notes?: string;
+            /** @description Up to the last 4 letters or digits of the number */
+            ref_last4?: string;
+            /**
+             * Format: int64
+             * @description Default 30
+             * @enum {integer}
+             */
+            remind_days_before?: 7 | 15 | 30 | 60 | 90 | 180;
+            /** @description Default true */
+            reminders_on?: boolean;
+            renewal_note?: string;
+        };
+        RenewalDocumentPatch: {
+            /** Format: date */
+            expires_on?: string;
+            holder_label?: string;
+            /** @description YYYY-MM-DD, or "" to clear */
+            issued_on?: string;
+            /** @enum {string} */
+            kind?: "passport" | "driving_licence" | "vehicle_registration" | "puc" | "rent_agreement" | "membership" | "visa" | "id_card" | "other";
+            label?: string;
+            notes?: string;
+            ref_last4?: string;
+            /**
+             * Format: int64
+             * @enum {integer}
+             */
+            remind_days_before?: 7 | 15 | 30 | 60 | 90 | 180;
+            reminders_on?: boolean;
+            renewal_note?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        RenewalRenewInput: {
+            /** Format: date */
+            expires_on: string;
+            /** Format: date */
+            issued_on?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        RenewalVersionInput: {
+            /** Format: int32 */
+            version: number;
+        };
         ReportDTO: {
             /** Format: date-time */
             completed_at?: string;
@@ -30726,6 +30956,8 @@ export interface components {
             categories: components["schemas"]["NamedHit"][];
             /** @description Your Reimbursement Claims by title, payer or reference (cancelled ones included) */
             claims: components["schemas"]["ClaimHit"][];
+            /** @description Your Renewals and Documents by label or holder (archived ones included); never by a document number */
+            documents: components["schemas"]["RenewalDocumentHit"][];
             /** @description Gift Register events in registers you own or co-edit (title or host family); kind is the event type */
             gift_events: components["schemas"]["NamedHit"][];
             /** @description Gift Register family cards in registers you own or co-edit that are not archived (name, city or a member's name); kind is the relation, when set */
@@ -125818,6 +126050,982 @@ export interface operations {
             };
         };
     };
+    "renewals-list": {
+        parameters: {
+            query?: {
+                /** @description current (default): not archived; archived; or all */
+                show?: "current" | "archived" | "all" | "";
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeListRenewalDocument"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "renewals-create": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Client-generated unique key; retries return the original result */
+                "Idempotency-Key": string;
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenewalDocumentInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    "Idempotent-Replayed"?: string;
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeRenewalDocument"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "renewals-get": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeRenewalDocument"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "renewals-delete": {
+        parameters: {
+            query: {
+                version: number;
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeEmpty"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "renewals-update": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenewalDocumentPatch"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeRenewalDocument"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "renewals-archive": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenewalVersionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeRenewalDocument"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "renewals-renew": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenewalRenewInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeRenewalDocument"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "renewals-restore": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenewalVersionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeRenewalDocument"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     "reports-list": {
         parameters: {
             query?: never;
@@ -127354,7 +128562,7 @@ export interface operations {
                 /** @description At least 2 characters */
                 q?: string;
                 /** @description Default all */
-                scope?: "all" | "transactions" | "merchants" | "accounts" | "groups" | "posts" | "users" | "goals" | "categories" | "bills" | "subscriptions" | "recurring_rules" | "budgets" | "wishlist_items" | "ious" | "gift_families" | "gift_events" | "owned_items" | "tracked_products" | "loans" | "claims" | "holdings" | "cards" | "tax_entries" | "policies" | "";
+                scope?: "all" | "transactions" | "merchants" | "accounts" | "groups" | "posts" | "users" | "goals" | "categories" | "bills" | "subscriptions" | "recurring_rules" | "budgets" | "wishlist_items" | "ious" | "gift_families" | "gift_events" | "owned_items" | "tracked_products" | "loans" | "claims" | "holdings" | "cards" | "tax_entries" | "policies" | "documents" | "";
                 /** @description Results per section */
                 limit?: number;
                 /** @description Remember in recent searches (default false: send save=true when the person submits the search, not while typing) */

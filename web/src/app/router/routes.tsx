@@ -663,6 +663,22 @@ export const routes: RouteObject[] = [
                 lazy: page('@/features/insurance/pages/PolicyEditPage', 'PolicyEditPage'),
               },
               {
+                path: 'renewals',
+                lazy: page('@/features/renewals/pages/RenewalsPage', 'RenewalsPage'),
+              },
+              {
+                path: 'renewals/new',
+                lazy: page('@/features/renewals/pages/RenewalNewPage', 'RenewalNewPage'),
+              },
+              {
+                path: 'renewals/:documentId',
+                lazy: page('@/features/renewals/pages/RenewalPage', 'RenewalPage'),
+              },
+              {
+                path: 'renewals/:documentId/edit',
+                lazy: page('@/features/renewals/pages/RenewalEditPage', 'RenewalEditPage'),
+              },
+              {
                 path: 'tax-saver',
                 handle: wide,
                 lazy: page('@/features/tax-saver/pages/TaxSaverPage', 'TaxSaverPage'),

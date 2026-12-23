@@ -2570,7 +2570,7 @@ fallback.
 
 <!-- BEGIN GENERATED: error codes (scripts/docs/gen_error_codes.py) -->
 
-### 422 `DOMAIN_RULE_VIOLATION` (310 codes)
+### 422 `DOMAIN_RULE_VIOLATION` (311 codes)
 
 | Code | Example message |
 |---|---|
@@ -2663,6 +2663,7 @@ fallback.
 | `deposit_terms_invalid` | These deposit terms are out of range. |
 | `deposit_total_mismatch` | The deposit must add up to the cash you counted. |
 | `direction_mismatch` | Statement rows and transactions must have the same direction. |
+| `document_archived` | Restore this document before renewing it. |
 | `document_not_ready` | This file is not ready yet. Finish the upload, then attach it. |
 | `edit_pending_directly` | Edit the loan directly until it is confirmed. |
 | `emi_below_interest` | Keeping this EMI would never repay the loan: it does not cover the month's interest. Choose to change the EMI instead. |

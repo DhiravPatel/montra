@@ -33,7 +33,7 @@ type Service struct {
 
 // Scopes lists the searchable sections.
 var Scopes = []string{"transactions", "merchants", "accounts", "groups", "posts", "users", "goals", "categories", "bills", "subscriptions",
-	"recurring_rules", "budgets", "wishlist_items", "ious", "gift_families", "gift_events", "owned_items", "tracked_products", "loans", "claims", "holdings", "cards", "tax_entries", "policies"}
+	"recurring_rules", "budgets", "wishlist_items", "ious", "gift_families", "gift_events", "owned_items", "tracked_products", "loans", "claims", "holdings", "cards", "tax_entries", "policies", "documents"}
 
 // historyKeep is how many recent searches are kept per user.
 const historyKeep = 20
@@ -78,33 +78,34 @@ type UserHit struct {
 // Results groups hits by section; sections outside the requested scope
 // are empty.
 type Results struct {
-	Query           string              `json:"query"`
-	Scope           string              `json:"scope"`
-	Sort            string              `json:"sort" enum:"relevance,name,recent"`
-	Transactions    []TransactionHit    `json:"transactions"`
-	Merchants       []NamedHit          `json:"merchants"`
-	Accounts        []NamedHit          `json:"accounts"`
-	Groups          []NamedHit          `json:"groups"`
-	Posts           []PostHit           `json:"posts"`
-	Users           []UserHit           `json:"users"`
-	Goals           []NamedHit          `json:"goals"`
-	Categories      []NamedHit          `json:"categories" doc:"Your active categories"`
-	Bills           []NamedHit          `json:"bills" doc:"Your bills that are not archived (name or provider)"`
-	Subscriptions   []NamedHit          `json:"subscriptions" doc:"Your subscriptions that are not cancelled (name or plan)"`
-	RecurringRules  []NamedHit          `json:"recurring_rules" doc:"Your recurring income, expenses and transfers that have not ended"`
-	Budgets         []NamedHit          `json:"budgets" doc:"Your budgets that are not archived"`
-	WishlistItems   []NamedHit          `json:"wishlist_items" doc:"Your Think Twice items that are not removed (name or shop); kind is the status"`
-	IOUs            []IOUHit            `json:"ious" doc:"Lend & Borrow IOUs you can see, matched on the other person's name"`
-	GiftFamilies    []NamedHit          `json:"gift_families" doc:"Gift Register family cards in registers you own or co-edit that are not archived (name, city or a member's name); kind is the relation, when set"`
-	GiftEvents      []NamedHit          `json:"gift_events" doc:"Gift Register events in registers you own or co-edit (title or host family); kind is the event type"`
-	OwnedItems      []OwnedItemHit      `json:"owned_items" doc:"Your Things I Own items (name, model or serial number), those that ended their life included"`
-	TrackedProducts []TrackedProductHit `json:"tracked_products" doc:"Your My Price Book products (name or group), archived ones included"`
-	Holdings        []HoldingHit        `json:"holdings" doc:"Your Investments holdings (label or institution), ended ones included; archived ones left out"`
-	Loans           []LoanHit           `json:"loans" doc:"Your Loans & EMI Planner loans by lender label (closed and archived ones included)"`
-	Claims          []ClaimHit          `json:"claims" doc:"Your Reimbursement Claims by title, payer or reference (cancelled ones included)"`
-	Cards           []CardHit           `json:"cards" doc:"Your Credit Card Manager cards by label (account name or bank label; archived ones included)"`
-	TaxEntries      []TaxEntryHit       `json:"tax_entries" doc:"Your Tax Saver entries by description (removed ones included)"`
-	Policies        []PolicyHit         `json:"policies" doc:"Your Insurance Tracker policies by label or insurer label (ended ones included); never by a policy number"`
+	Query           string               `json:"query"`
+	Scope           string               `json:"scope"`
+	Sort            string               `json:"sort" enum:"relevance,name,recent"`
+	Transactions    []TransactionHit     `json:"transactions"`
+	Merchants       []NamedHit           `json:"merchants"`
+	Accounts        []NamedHit           `json:"accounts"`
+	Groups          []NamedHit           `json:"groups"`
+	Posts           []PostHit            `json:"posts"`
+	Users           []UserHit            `json:"users"`
+	Goals           []NamedHit           `json:"goals"`
+	Categories      []NamedHit           `json:"categories" doc:"Your active categories"`
+	Bills           []NamedHit           `json:"bills" doc:"Your bills that are not archived (name or provider)"`
+	Subscriptions   []NamedHit           `json:"subscriptions" doc:"Your subscriptions that are not cancelled (name or plan)"`
+	RecurringRules  []NamedHit           `json:"recurring_rules" doc:"Your recurring income, expenses and transfers that have not ended"`
+	Budgets         []NamedHit           `json:"budgets" doc:"Your budgets that are not archived"`
+	WishlistItems   []NamedHit           `json:"wishlist_items" doc:"Your Think Twice items that are not removed (name or shop); kind is the status"`
+	IOUs            []IOUHit             `json:"ious" doc:"Lend & Borrow IOUs you can see, matched on the other person's name"`
+	GiftFamilies    []NamedHit           `json:"gift_families" doc:"Gift Register family cards in registers you own or co-edit that are not archived (name, city or a member's name); kind is the relation, when set"`
+	GiftEvents      []NamedHit           `json:"gift_events" doc:"Gift Register events in registers you own or co-edit (title or host family); kind is the event type"`
+	OwnedItems      []OwnedItemHit       `json:"owned_items" doc:"Your Things I Own items (name, model or serial number), those that ended their life included"`
+	TrackedProducts []TrackedProductHit  `json:"tracked_products" doc:"Your My Price Book products (name or group), archived ones included"`
+	Holdings        []HoldingHit         `json:"holdings" doc:"Your Investments holdings (label or institution), ended ones included; archived ones left out"`
+	Loans           []LoanHit            `json:"loans" doc:"Your Loans & EMI Planner loans by lender label (closed and archived ones included)"`
+	Claims          []ClaimHit           `json:"claims" doc:"Your Reimbursement Claims by title, payer or reference (cancelled ones included)"`
+	Cards           []CardHit            `json:"cards" doc:"Your Credit Card Manager cards by label (account name or bank label; archived ones included)"`
+	TaxEntries      []TaxEntryHit        `json:"tax_entries" doc:"Your Tax Saver entries by description (removed ones included)"`
+	Policies        []PolicyHit          `json:"policies" doc:"Your Insurance Tracker policies by label or insurer label (ended ones included); never by a policy number"`
+	Documents       []RenewalDocumentHit `json:"documents" doc:"Your Renewals and Documents by label or holder (archived ones included); never by a document number"`
 }
 
 // TaxEntryHit is a Tax Saver entry, found by its description.
@@ -138,6 +139,17 @@ type LoanHit struct {
 	LenderLabel string    `json:"lender_label"`
 	LoanType    string    `json:"loan_type" enum:"home,car,two_wheeler,education,personal,gold,consumer_durable,no_cost_emi,loan_against_property,other"`
 	State       string    `json:"state" enum:"active,closed,archived"`
+}
+
+// RenewalDocumentHit is a Renewals and Documents document, found by its label or
+// holder label.
+type RenewalDocumentHit struct {
+	ID        uuid.UUID `json:"id"`
+	Label     string    `json:"label"`
+	Holder    *string   `json:"holder_label,omitempty"`
+	Kind      string    `json:"kind" enum:"passport,driving_licence,vehicle_registration,puc,rent_agreement,membership,visa,id_card,other"`
+	ExpiresOn string    `json:"expires_on"`
+	Archived  bool      `json:"archived"`
 }
 
 // PolicyHit is an Insurance Tracker policy, found by its label or insurer
@@ -190,7 +202,7 @@ type IOUHit struct {
 // Input is a search request.
 type Input struct {
 	Q     string `query:"q" minLength:"2" maxLength:"100" doc:"At least 2 characters"`
-	Scope string `query:"scope" enum:"all,transactions,merchants,accounts,groups,posts,users,goals,categories,bills,subscriptions,recurring_rules,budgets,wishlist_items,ious,gift_families,gift_events,owned_items,tracked_products,loans,claims,holdings,cards,tax_entries,policies," doc:"Default all"`
+	Scope string `query:"scope" enum:"all,transactions,merchants,accounts,groups,posts,users,goals,categories,bills,subscriptions,recurring_rules,budgets,wishlist_items,ious,gift_families,gift_events,owned_items,tracked_products,loans,claims,holdings,cards,tax_entries,policies,documents," doc:"Default all"`
 	Limit int    `query:"limit" minimum:"1" maximum:"20" default:"5" doc:"Results per section"`
 	Save  bool   `query:"save" doc:"Remember in recent searches (default false: send save=true when the person submits the search, not while typing)"`
 	Sort  string `query:"sort" enum:"relevance,name,recent," doc:"relevance (default): names starting with the query first, then by name; transactions and posts newest first. name: alphabetical everywhere. recent: newest first everywhere (names by creation)"`
@@ -252,7 +264,7 @@ func (s *Service) Search(ctx context.Context, in Input) (*Results, error) {
 		Groups: []NamedHit{}, Posts: []PostHit{}, Users: []UserHit{}, Goals: []NamedHit{}, Categories: []NamedHit{}, Bills: []NamedHit{},
 		Subscriptions: []NamedHit{}, RecurringRules: []NamedHit{}, Budgets: []NamedHit{}, WishlistItems: []NamedHit{}, IOUs: []IOUHit{},
 		GiftFamilies: []NamedHit{}, GiftEvents: []NamedHit{}, OwnedItems: []OwnedItemHit{}, TrackedProducts: []TrackedProductHit{}, Loans: []LoanHit{},
-		Claims: []ClaimHit{}, Holdings: []HoldingHit{}, Cards: []CardHit{}, TaxEntries: []TaxEntryHit{}, Policies: []PolicyHit{}}
+		Claims: []ClaimHit{}, Holdings: []HoldingHit{}, Cards: []CardHit{}, TaxEntries: []TaxEntryHit{}, Policies: []PolicyHit{}, Documents: []RenewalDocumentHit{}}
 	txOrder, postOrder := "t.local_date desc, t.created_at desc", "p.created_at desc"
 	if sort == "name" {
 		txOrder, postOrder = "coalesce(m.name, t.description, ''), t.local_date desc", "p.title, p.created_at desc"
@@ -495,6 +507,27 @@ func (s *Service) Search(ctx context.Context, in Input) (*Results, error) {
 					return err
 				}
 				out.Policies = append(out.Policies, h)
+			}
+			rows.Close()
+			if err := rows.Err(); err != nil {
+				return err
+			}
+		}
+		if want("documents") {
+			// Renewals and Documents: the caller's documents by label or holder (private; RLS).
+			rows, err := tx.Query(ctx, `select id, label, holder_label, kind, to_char(expires_on, 'YYYY-MM-DD'), archived_at is not null
+				from renewal_documents where user_id = $1 and (label ilike $2 escape '\' or holder_label ilike $2 escape '\')
+				order by `+order(sort, "label", "created_at", "$4")+` limit $3`, args(sort, prefix, uid, pat, limit)...)
+			if err != nil {
+				return err
+			}
+			for rows.Next() {
+				var h RenewalDocumentHit
+				if err := rows.Scan(&h.ID, &h.Label, &h.Holder, &h.Kind, &h.ExpiresOn, &h.Archived); err != nil {
+					rows.Close()
+					return err
+				}
+				out.Documents = append(out.Documents, h)
 			}
 			rows.Close()
 			if err := rows.Err(); err != nil {

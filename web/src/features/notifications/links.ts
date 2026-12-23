@@ -19,6 +19,7 @@ import {
   groupSettingsPath,
   holdingPath,
   policyPath,
+  renewalPath,
   claimPath,
   groupSplitwiseImportPath,
   importPath,
@@ -100,6 +101,8 @@ const categoryHome: Readonly<Record<string, string>> = {
   // "Time to gather your investment proofs." (tax_saver_proofs_reminder): the deep link carries no IDs.
   tax_saver: paths.taxSaver,
   insurance: paths.insurance,
+  // "A document expires in 30 days." and the like: Renewals (the entity link opens the document).
+  renewals: paths.renewals,
   // "Your monthly health check is ready.": the health check.
   health_check: paths.healthCheck,
   // "Your weekly review is ready" (review_ready): this week's review.
@@ -197,6 +200,9 @@ export function notificationLink(notification: AppNotification): string | null {
     case 'insurance_policy':
       // Premium due in 30, 7 and 1 days, in grace, policy ends in 30 days: the policy.
       return id ? policyPath(id) : paths.insurance;
+    case 'renewal_document':
+      // A document expires soon, in 7 days or today, or has expired: the document.
+      return id ? renewalPath(id) : paths.renewals;
     case 'health_check_snapshot':
       // "Your monthly health check is ready.": the health check (the snapshot is in each measure's history).
       return paths.healthCheck;

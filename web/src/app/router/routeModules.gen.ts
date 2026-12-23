@@ -650,6 +650,22 @@ export const routeModules = {
     load: () => import('@/features/insurance/pages/PolicyEditPage'),
     messages: ['finance', 'insurance'],
   },
+  '@/features/renewals/pages/RenewalsPage': {
+    load: () => import('@/features/renewals/pages/RenewalsPage'),
+    messages: ['renewals'],
+  },
+  '@/features/renewals/pages/RenewalNewPage': {
+    load: () => import('@/features/renewals/pages/RenewalNewPage'),
+    messages: ['finance', 'renewals'],
+  },
+  '@/features/renewals/pages/RenewalPage': {
+    load: () => import('@/features/renewals/pages/RenewalPage'),
+    messages: ['finance', 'renewals'],
+  },
+  '@/features/renewals/pages/RenewalEditPage': {
+    load: () => import('@/features/renewals/pages/RenewalEditPage'),
+    messages: ['finance', 'renewals'],
+  },
   '@/features/tax-saver/pages/TaxSaverPage': {
     load: () => import('@/features/tax-saver/pages/TaxSaverPage'),
     messages: ['finance', 'taxSaver'],
@@ -975,6 +991,7 @@ export const routeModules = {
       'insurance',
       'investments',
       'recurring',
+      'renewals',
       'savedFilters',
       'search',
       'subscriptions',

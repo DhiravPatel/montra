@@ -574,6 +574,20 @@ linters:
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
+        feature-renewals:
+          list-mode: lax
+          files:
+            - "**/internal/renewals/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature renewals may import only shared packages, finance and notifications (ARCH-004; the calendar reads it through a hook wired in internal/app; search and privacy read it directly; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/notifications
+            - montra/backend/internal/platform
+            - montra/backend/internal/renewals
         feature-investments:
           list-mode: lax
           files:

@@ -403,6 +403,13 @@ DOMAINS = {
         mobile=["insurance"],
         reqs=["INS"],
     ),
+    "renewals": dict(
+        area="Money",
+        label="Renewals and Documents (expiry dates, reminders, last 4 characters only)",
+        packages=["renewals"], tags=["Renewals"], web=["renewals"],
+        mobile=[],
+        reqs=[],
+    ),
     "healthcheck": dict(
         area="Money",
         label="Money Health Check (eight measures with formulas, bands, thresholds, monthly and on-demand snapshots)",

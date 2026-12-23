@@ -122,51 +122,51 @@ IDs are stable and namespaced: `<prefix><natural key>`.
 
 <!-- BEGIN GENERATED: knowledge graph counts (scripts/docs/gen_knowledge_graph.py) -->
 
-**6958 nodes, 37391 edges.**
+**6998 nodes, 37571 edges.**
 
 | Node type | Count | Edge type | Count |
 |---|---|---|---|
 | `app` | 7 | `alters` | 104 |
-| `ci_job` | 10 | `belongs_to` | 2041 |
-| `config` | 115 | `calls` | 2922 |
+| `ci_job` | 10 | `belongs_to` | 2053 |
+| `config` | 115 | `calls` | 2930 |
 | `decision` | 73 | `checks` | 45 |
 | `doc` | 35 | `configured_by` | 36 |
-| `error_code` | 545 | `configures` | 149 |
-| `event` | 42 | `covers` | 9495 |
-| `feature` | 46 | `created_in` | 283 |
-| `flow` | 79 | `defined_in` | 145 |
-| `job` | 91 | `defines` | 1026 |
-| `make_target` | 37 | `depends_on` | 1317 |
-| `migration` | 72 | `documented_in` | 73 |
+| `error_code` | 546 | `configures` | 149 |
+| `event` | 42 | `covers` | 9531 |
+| `feature` | 47 | `created_in` | 285 |
+| `flow` | 80 | `defined_in` | 145 |
+| `job` | 92 | `defines` | 1033 |
+| `make_target` | 37 | `depends_on` | 1331 |
+| `migration` | 73 | `documented_in` | 73 |
 | `mobile_feature` | 57 | `emits` | 118 |
 | `mobile_route` | 302 | `enqueues` | 24 |
-| `notification_type` | 68 | `handled_by` | 513 |
-| `operation` | 918 | `handled_in` | 91 |
-| `package` | 125 | `has_step` | 402 |
-| `policy` | 912 | `implemented_in` | 916 |
-| `provider` | 10 | `includes` | 249 |
+| `notification_type` | 68 | `handled_by` | 517 |
+| `operation` | 926 | `handled_in` | 92 |
+| `package` | 126 | `has_step` | 405 |
+| `policy` | 919 | `implemented_in` | 924 |
+| `provider` | 10 | `includes` | 251 |
 | `requirement` | 671 | `integrates` | 12 |
-| `sql_function` | 114 | `involves` | 377 |
-| `step` | 402 | `links_to` | 196 |
-| `table` | 283 | `located_in` | 1401 |
-| `test` | 1664 | `mirrors` | 8 |
-| `web_feature` | 57 | `next` | 323 |
-| `web_route` | 221 | `opens` | 67 |
-| `workflow` | 2 | `part_of` | 3364 |
-|  |  | `protects` | 912 |
-|  |  | `raises` | 826 |
-|  |  | `reads` | 1041 |
+| `sql_function` | 114 | `involves` | 382 |
+| `step` | 405 | `links_to` | 196 |
+| `table` | 285 | `located_in` | 1401 |
+| `test` | 1673 | `mirrors` | 8 |
+| `web_feature` | 58 | `next` | 325 |
+| `web_route` | 225 | `opens` | 67 |
+| `workflow` | 2 | `part_of` | 3386 |
+|  |  | `protects` | 919 |
+|  |  | `raises` | 830 |
+|  |  | `reads` | 1047 |
 |  |  | `redefines` | 21 |
 |  |  | `redirects_to` | 10 |
 |  |  | `references` | 213 |
-|  |  | `runs` | 4329 |
+|  |  | `runs` | 4356 |
 |  |  | `sends` | 163 |
 |  |  | `shown_on` | 471 |
 |  |  | `triggers` | 35 |
-|  |  | `uses` | 967 |
+|  |  | `uses` | 973 |
 |  |  | `verified_by` | 2029 |
 |  |  | `verifies` | 65 |
-|  |  | `writes` | 612 |
+|  |  | `writes` | 616 |
 
 <!-- END GENERATED: knowledge graph counts -->
 
@@ -212,6 +212,7 @@ flowchart LR
     planning["Recurring, bills & calendar<br/>22 ops"]
     pricebook["My Price Book (prices paid, personal inflation, fuel mileage)<br/>22 ops"]
     quickadd["Quick Add (transaction templates, pinned favourites, one-tap use, suggestions)<br/>12 ops"]
+    renewals["Renewals and Documents (expiry dates, reminders, last 4 characters only)<br/>8 ops"]
     subscriptions["Subscriptions<br/>19 ops"]
     taxsaver["Tax Saver Tracker (India) (deductions per FY against limits, proofs, rent receipts)<br/>20 ops"]
     thinktwice["Think Twice (cooling-off wishlist)<br/>29 ops"]
@@ -314,6 +315,8 @@ flowchart LR
   privacy --> support
   quickadd --> ledger
   receipts -->|writes| ledger
+  renewals --> ledger
+  renewals --> moneymap
   search -->|writes| ledger
   shopping --> ledger
   shopping --> pricebook
@@ -335,7 +338,7 @@ flowchart LR
   yearreview --> ledger
 ```
 
-Arrows: the source domain's Go packages import the target's packages (plain), write SQL into tables the target owns (`writes`), or emit outbox events that trigger the target's jobs (`events`). Not drawn: arrows into the shared domains (`identity` is used by 44 domains; `notifications` is used by 36 domains; `fx` is used by 23 domains; every domain uses `platform`), `platform`'s own wiring (`cmd/*`, `app`), and `privacy` deleting rows in every domain.
+Arrows: the source domain's Go packages import the target's packages (plain), write SQL into tables the target owns (`writes`), or emit outbox events that trigger the target's jobs (`events`). Not drawn: arrows into the shared domains (`identity` is used by 45 domains; `notifications` is used by 37 domains; `fx` is used by 23 domains; every domain uses `platform`), `platform`'s own wiring (`cmd/*`, `app`), and `privacy` deleting rows in every domain.
 
 <!-- END GENERATED: knowledge graph overview -->
 
@@ -381,6 +384,7 @@ Arrows: the source domain's Go packages import the target's packages (plain), wr
 | **Product analytics** (`productanalytics`) | `productanalytics` | 1 | 1 | 0 | – | – | 1: V1 |
 | **Quick Add (transaction templates, pinned favourites, one-tap use, suggestions)** (`quickadd`) | `quickadd` | 12 | 3 | 0 | quick-add | quick_add | 13: T13 |
 | **Receipts & files** (`receipts`) | `files`, `platform/filescan`, `platform/filescan/clamdtest`, `platform/storage`, `receipts` | 19 | 6 | 5 | receipts | receipts | 16: V4 T11 I1 |
+| **Renewals and Documents (expiry dates, reminders, last 4 characters only)** (`renewals`) | `renewals` | 8 | 2 | 1 | renewals | – | 0: – |
 | **Search** (`search`) | `search` | 3 | 2 | 1 | search | search | 3: T3 |
 | **Shopping Lists (Price Book estimates, shared with friends or a group, ticks, one recorded purchase)** (`shopping`) | `shopping` | 19 | 4 | 2 | shopping | shopping | 19: T18 |
 | **Friends & social graph** (`social`) | `domain/contact`, `social` | 15 | 5 | 1 | social | people, social | 5: V1 T4 |
@@ -483,6 +487,7 @@ to the flow itself. Journey 22 (AI question) is marked `deferred`.
 | quickadd | `feature-3.51` §3.51 Quick Add | implemented | 6 | 16 | 0 | 0 | 0 | 0 |
 | receipts | `feature-3.10` §3.10 Receipts | implemented | 7 | 11 | 6 | 2 | 0 | 0 |
 | receipts | `journey-11` Journey 11: Upload and review a receipt | implemented | 4 | 9 | 7 | 1 | 1 | 2 |
+| renewals | `feature-3.55` §3.55 Renewals and Documents | implemented | 3 | 0 | 2 | 1 | 0 | 0 |
 | search | `feature-3.25` §3.25 Search | implemented | 3 | 3 | 1 | 1 | 0 | 0 |
 | shopping | `feature-3.52` §3.52 Shopping Lists | implemented | 7 | 15 | 4 | 2 | 0 | 0 |
 | social | `feature-3.16` §3.16 Friends and social | implemented | 5 | 13 | 6 | 1 | 0 | 0 |
@@ -736,9 +741,9 @@ Answers at generation time (the same questions, computed by the generator):
 
 - Tables `pkg:budgets` touches (13): `budget_alerts`, `budget_allocations`, `budget_members`, `budget_period_snapshots`, `budgets`, `categories`, `group_expense_shares`, `group_expenses`, `group_members`, `groups`, `profiles`, `transactions`, `user_preferences`
   - of which it writes (5): `budget_alerts`, `budget_allocations`, `budget_members`, `budget_period_snapshots`, `budgets`
-- Operations with no web or mobile caller: **20** of 918 (web calls 893, mobile calls 876, both 871). By tag: AI 12, Files 1, Gift Register 1, Health check 1, Insights 1, Integrations 1, Receipts 1, Reimbursement Claims 2
+- Operations with no web or mobile caller: **20** of 926 (web calls 901, mobile calls 876, both 871). By tag: AI 12, Files 1, Gift Register 1, Health check 1, Insights 1, Integrations 1, Receipts 1, Reimbursement Claims 2
 - Requirements of `feature:groups` not VERIFIED (12): `req:BAL-002` TESTED, `req:GRP-001` TESTED, `req:GRP-002` TESTED, `req:GRP-004` TESTED, `req:GRP-006` TESTED, `req:HH-001` TESTED, `req:HH-002` TESTED, `req:SETL-003` IMPLEMENTED, `req:SPLT-001` TESTED, `req:SPLT-004` TESTED, `req:SPLT-005` TESTED, `req:TRIP-001` TESTED
-- Operations with no backend API test: **115** of 918 (803 covered by `backend/tests/api`): `automation-runs-list`, `claims-approve`, `claims-close`, `claims-payers-create`, `claims-payers-list`, `claims-submit`, `files-download-variant`, `forecast-get`, `gift-envelopes-get`, `gift-events-create`, `gift-events-list`, `gift-families-archive`, `gift-families-unarchive`, `gift-register-suggestion`, `gift-register-upcoming`, `gift-seasons-create`, `gift-seasons-delete`, `gift-seasons-get`, `gift-seasons-list`, `group-splitwise-imports-confirm`, `group-splitwise-imports-discard`, `groups-split-presets-create`, `groups-split-presets-delete`, `groups-split-presets-list`, `groups-split-presets-update`, `health-check-settings-update`, `kitties-accept-holding`, `kitties-approve-treat`, `kitties-cancel`, `kitties-cash-counts-create`, `kitties-close`, `kitties-contributions-confirm`, `kitties-contributions-dispute`, `kitties-contributions-void`, `kitties-decline-holding`, `kitties-decline-treat`, `kitties-handovers-cancel`, `kitties-handovers-create`, `kitties-handovers-decline`, `kitties-holder-account`, `kitties-members-add`, `kitties-settlements-confirm`, `kitties-settlements-dispute`, `kitties-settlements-move`, `kitties-settlements-report`, `kitties-settlements-waive`, `kitties-start`, `kitties-start-spending`, `kitties-top-ups-create`, `kitties-top-ups-preview`, `kitties-update`, `lend-borrow-ious-decline`, `lend-borrow-ious-declined-transfer`, `lend-borrow-ious-forgive`, `lend-borrow-ious-keep-private`, `lend-borrow-ious-proposals-accept`, `lend-borrow-ious-proposals-create`, `lend-borrow-ious-proposals-reject`, `lend-borrow-ious-proposals-withdraw`, `lend-borrow-ious-remind`, `lend-borrow-ious-send`, `lend-borrow-items-proposals-create`, `lend-borrow-items-proposals-reject`, `lend-borrow-items-proposals-withdraw`, `lend-borrow-repayments-reject`, `owned-items-back`, `owned-items-claim-open`, `owned-items-coverage-add`, `owned-items-coverage-remove`, `owned-items-coverage-update`, `owned-items-document-add`, `owned-items-document-remove`, `owned-items-end`, `owned-items-repair`, `owned-items-schedule-add`, `owned-items-schedule-remove`, `owned-items-schedule-update`, `owned-items-service-add`, `owned-items-service-void`, `owned-items-usage-remove`, `quick-add-suggestions-dismiss`, `quick-add-templates-list`, `shopping-group-share`, `shopping-group-unshare`, `shopping-items-create`, `shopping-items-delete`, `shopping-items-tick`, `shopping-items-update`, `shopping-lists-archive`, `shopping-lists-create`, `shopping-lists-delete`, `shopping-lists-finish`, `shopping-lists-get`, `shopping-lists-list`, `shopping-lists-reopen`, `shopping-lists-restore`, `shopping-lists-start`, `shopping-lists-update`, `shopping-members-add`, `shopping-members-remove`, `shopping-suggestions`, `tax-saver-entries-get`, `tax-saver-proofs-detach`, `think-twice-reopen`, `think-twice-unlink`, `weekly-review-finish`, `weekly-review-get`, `weekly-review-history`, `weekly-review-history-get`, `weekly-review-note-update`, `weekly-review-settings-get`, `weekly-review-settings-update`, `weekly-review-summary`, `weekly-review-task-skip`, `weekly-review-task-unskip`
+- Operations with no backend API test: **115** of 926 (811 covered by `backend/tests/api`): `automation-runs-list`, `claims-approve`, `claims-close`, `claims-payers-create`, `claims-payers-list`, `claims-submit`, `files-download-variant`, `forecast-get`, `gift-envelopes-get`, `gift-events-create`, `gift-events-list`, `gift-families-archive`, `gift-families-unarchive`, `gift-register-suggestion`, `gift-register-upcoming`, `gift-seasons-create`, `gift-seasons-delete`, `gift-seasons-get`, `gift-seasons-list`, `group-splitwise-imports-confirm`, `group-splitwise-imports-discard`, `groups-split-presets-create`, `groups-split-presets-delete`, `groups-split-presets-list`, `groups-split-presets-update`, `health-check-settings-update`, `kitties-accept-holding`, `kitties-approve-treat`, `kitties-cancel`, `kitties-cash-counts-create`, `kitties-close`, `kitties-contributions-confirm`, `kitties-contributions-dispute`, `kitties-contributions-void`, `kitties-decline-holding`, `kitties-decline-treat`, `kitties-handovers-cancel`, `kitties-handovers-create`, `kitties-handovers-decline`, `kitties-holder-account`, `kitties-members-add`, `kitties-settlements-confirm`, `kitties-settlements-dispute`, `kitties-settlements-move`, `kitties-settlements-report`, `kitties-settlements-waive`, `kitties-start`, `kitties-start-spending`, `kitties-top-ups-create`, `kitties-top-ups-preview`, `kitties-update`, `lend-borrow-ious-decline`, `lend-borrow-ious-declined-transfer`, `lend-borrow-ious-forgive`, `lend-borrow-ious-keep-private`, `lend-borrow-ious-proposals-accept`, `lend-borrow-ious-proposals-create`, `lend-borrow-ious-proposals-reject`, `lend-borrow-ious-proposals-withdraw`, `lend-borrow-ious-remind`, `lend-borrow-ious-send`, `lend-borrow-items-proposals-create`, `lend-borrow-items-proposals-reject`, `lend-borrow-items-proposals-withdraw`, `lend-borrow-repayments-reject`, `owned-items-back`, `owned-items-claim-open`, `owned-items-coverage-add`, `owned-items-coverage-remove`, `owned-items-coverage-update`, `owned-items-document-add`, `owned-items-document-remove`, `owned-items-end`, `owned-items-repair`, `owned-items-schedule-add`, `owned-items-schedule-remove`, `owned-items-schedule-update`, `owned-items-service-add`, `owned-items-service-void`, `owned-items-usage-remove`, `quick-add-suggestions-dismiss`, `quick-add-templates-list`, `shopping-group-share`, `shopping-group-unshare`, `shopping-items-create`, `shopping-items-delete`, `shopping-items-tick`, `shopping-items-update`, `shopping-lists-archive`, `shopping-lists-create`, `shopping-lists-delete`, `shopping-lists-finish`, `shopping-lists-get`, `shopping-lists-list`, `shopping-lists-reopen`, `shopping-lists-restore`, `shopping-lists-start`, `shopping-lists-update`, `shopping-members-add`, `shopping-members-remove`, `shopping-suggestions`, `tax-saver-entries-get`, `tax-saver-proofs-detach`, `think-twice-reopen`, `think-twice-unlink`, `weekly-review-finish`, `weekly-review-get`, `weekly-review-history`, `weekly-review-history-get`, `weekly-review-note-update`, `weekly-review-settings-get`, `weekly-review-settings-update`, `weekly-review-summary`, `weekly-review-task-skip`, `weekly-review-task-unskip`
 - `event:transaction.created` is emitted by `pkg:finance` and triggers `job:budgets.evaluate` (handled in `pkg:budgets`; sends `notif:budget/budget_*`)
 - Policies protecting `table:transactions`: `policy:transactions.app_owner_all`, `policy:transactions.app_transactions_group_read`, `policy:transactions.worker_all`; they use `fn:montra.current_user_id`, `fn:montra.is_group_member`
 - `provider:appwrite` (needs_owner_credentials) is configured by `APPWRITE_API_KEY`, `APPWRITE_BUCKET_EXPORTS`, `APPWRITE_BUCKET_GROUP`, `APPWRITE_BUCKET_PRIVATE`, `APPWRITE_BUCKET_PUBLIC_MEDIA`, `APPWRITE_BUCKET_TEMP`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`, `APPWRITE_TIMEOUT`, `STORAGE_PROVIDER`

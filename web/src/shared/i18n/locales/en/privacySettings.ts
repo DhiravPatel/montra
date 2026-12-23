@@ -253,6 +253,9 @@ const messages = {
   'privacySettings.limits.policies': 'Insurance policies',
   'privacySettings.limits.policiesHelp':
     'Insurance Tracker policies you keep (ended ones count until you delete them).',
+  'privacySettings.limits.renewalDocuments': 'Renewal documents',
+  'privacySettings.limits.renewalDocumentsHelp':
+    'Renewals and Documents, archived ones included until you delete them.',
   'privacySettings.limits.trackedProducts': 'Price Book products',
   'privacySettings.limits.trackedProductsHelp':
     'Products you track in My Price Book, archived ones included.',
