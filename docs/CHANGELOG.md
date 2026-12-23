@@ -51,6 +51,15 @@ Ideas and order in `docs/FEATURE_IDEAS.md`.
   in search (scope `documents`). Only labels and at most the last four
   characters of a number; no file upload. Up to 300 per person. Migration
   `20261222000084_renewal_documents.sql`. API and web; mobile to do.
+- **Household Help and Daily Hisaab** (FEATURES.md §3.56, 2026-12-23):
+  attendance and salary for a maid, cook or driver (monthly or per day;
+  paid leaves and optional deductions, extra days, raises from a date) and
+  the daily log for milk, newspaper, tiffin and water (quantity × rate,
+  skipped days). Mark only the days that differ; each month shows its sum
+  line by line, with bonuses, deductions, payments and advances adjusted.
+  Payments and advances can record or link a transaction. Up to 50 per
+  person. Migration `20261223000085_household_hisaab.sql`. API and web;
+  mobile to do.
 
 ## Wave 4 — in progress (from 2026-11-21)
 

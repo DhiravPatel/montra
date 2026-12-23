@@ -185,6 +185,7 @@ const messages = {
   'nav.taxSaver': 'Tax Saver',
   'nav.insurance': 'Insurance',
   'nav.renewals': 'Renewals',
+  'nav.hisaab': 'Household hisaab',
   'nav.moneyMap': 'Money Map',
   'nav.gifts': 'Gift register',
   'nav.categories': 'Categories',

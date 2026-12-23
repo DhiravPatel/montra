@@ -666,6 +666,22 @@ export const routeModules = {
     load: () => import('@/features/renewals/pages/RenewalEditPage'),
     messages: ['finance', 'renewals'],
   },
+  '@/features/hisaab/pages/HisaabPage': {
+    load: () => import('@/features/hisaab/pages/HisaabPage'),
+    messages: ['finance', 'hisaab'],
+  },
+  '@/features/hisaab/pages/HisaabNewPage': {
+    load: () => import('@/features/hisaab/pages/HisaabNewPage'),
+    messages: ['finance', 'hisaab'],
+  },
+  '@/features/hisaab/pages/HisaabItemPage': {
+    load: () => import('@/features/hisaab/pages/HisaabItemPage'),
+    messages: ['finance', 'hisaab'],
+  },
+  '@/features/hisaab/pages/HisaabEditPage': {
+    load: () => import('@/features/hisaab/pages/HisaabEditPage'),
+    messages: ['finance', 'hisaab'],
+  },
   '@/features/tax-saver/pages/TaxSaverPage': {
     load: () => import('@/features/tax-saver/pages/TaxSaverPage'),
     messages: ['finance', 'taxSaver'],

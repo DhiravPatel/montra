@@ -38,6 +38,7 @@ import groupsMessages from './groups';
 import healthCheckMessages from './healthCheck';
 import helpContentMessages from './helpContent';
 import helpGuidesMessages from './helpGuides';
+import hisaabMessages from './hisaab';
 import importsMessages from './imports';
 import insightsMessages from './insights';
 import insuranceMessages from './insurance';
@@ -123,6 +124,7 @@ export const hi = {
   ...healthCheckMessages,
   ...helpContentMessages,
   ...helpGuidesMessages,
+  ...hisaabMessages,
   ...importsMessages,
   ...insightsMessages,
   ...insuranceMessages,

@@ -278,11 +278,13 @@
     <node id="err:VERSION_CONFLICT"><data key="label">VERSION_CONFLICT</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "top"}</data></node>
     <node id="err:account_already_linked"><data key="label">account_already_linked</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This loan is already recorded in one of your accounts.", "top_code": "CONFLICT"}</data></node>
     <node id="err:account_inactive"><data key="label">account_inactive</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This account is archived or closed. Restore it to add transactions.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
-    <node id="err:account_not_eligible"><data key="label">account_not_eligible</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose an account in the policy's currency that is not closed.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:account_not_eligible"><data key="label">account_not_eligible</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose an account in the item's currency that is not closed.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:account_not_liability"><data key="label">account_not_liability</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose a loan or credit card account: a loan belongs to a liability account.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:account_restricted"><data key="label">account_restricted</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Your account cannot take part in communities right now.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:accounts_inactive"><data key="label">accounts_inactive</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Both accounts must be active.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:action_unavailable"><data key="label">action_unavailable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Group proposals are not available here.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:advance_exceeds_outstanding"><data key="label">advance_exceeds_outstanding</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This is more than the advance still to recover.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:advance_in_use"><data key="label">advance_in_use</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Payments already recovered this advance. Remove those payments first.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:already_answered"><data key="label">already_answered</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "You already answered.", "top_code": "CONFLICT"}</data></node>
     <node id="err:already_carried_over"><data key="label">already_carried_over</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This list's unticked items were already carried to a new list.", "top_code": "CONFLICT"}</data></node>
     <node id="err:already_contact"><data key="label">already_contact</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This person is already one of your trusted contacts.", "top_code": "CONFLICT"}</data></node>
@@ -437,7 +439,7 @@
     <node id="err:expense_already_recorded"><data key="label">expense_already_recorded</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This expense is already recorded in your account.", "top_code": "CONFLICT"}</data></node>
     <node id="err:expense_deleted"><data key="label">expense_deleted</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This expense was deleted.", "top_code": "CONFLICT"}</data></node>
     <node id="err:expense_in_claim"><data key="label">expense_in_claim</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This expense is already in a claim. An expense can be in only one open claim.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
-    <node id="err:expense_unavailable"><data key="label">expense_unavailable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Recording the expense is not available right now. Link an existing transaction instead.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:expense_unavailable"><data key="label">expense_unavailable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Recording the expense is not available right now.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:family_has_gifts"><data key="label">family_has_gifts</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This family has gifts recorded. Archive the card instead.", "top_code": "CONFLICT"}</data></node>
     <node id="err:field_not_allowed"><data key="label">field_not_allowed</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This section does not use this field.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:file_in_use"><data key="label">file_in_use</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This file is already a page of another receipt.", "top_code": "CONFLICT"}</data></node>
@@ -486,6 +488,7 @@
     <node id="err:invalid_pair"><data key="label">invalid_pair</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose one pending and one posted transaction in the same direction.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:invalid_parent"><data key="label">invalid_parent</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Reply to a comment on this post.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:invalid_phone"><data key="label">invalid_phone</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Enter a phone number with + and the country code, 10 digits, a short helpline number or a toll-free 1800 number.", "top_code": "VALIDATION_ERROR"}</data></node>
+    <node id="err:invalid_quantity"><data key="label">invalid_quantity</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Enter a quantity above 0 and up to 1000, with at most 2 decimals.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:invalid_status_transition"><data key="label">invalid_status_transition</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "A budget cannot move from ", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:invalid_topic"><data key="label">invalid_topic</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Topics are short words (letters, digits, spaces, hyphens); topic ", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:invalid_type"><data key="label">invalid_type</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Credit cards and loans go in Loans and liabilities; other accounts go in Accounts.", "top_code": "VALIDATION_ERROR"}</data></node>
@@ -501,6 +504,7 @@
     <node id="err:iou_not_pending"><data key="label">iou_not_pending</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This loan is not waiting for confirmation.", "top_code": "CONFLICT"}</data></node>
     <node id="err:iou_not_shared"><data key="label">iou_not_shared</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Only shared loans take proposals; edit a private record directly.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:iou_read_only"><data key="label">iou_read_only</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This record is read-only now; its history stays visible.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:item_archived"><data key="label">item_archived</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Restore this first to change its days or money.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:item_ended"><data key="label">item_ended</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This item's life has ended, so it cannot be changed. Its history is kept.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:item_loan_acknowledged"><data key="label">item_loan_acknowledged</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This was already answered.", "top_code": "CONFLICT"}</data></node>
     <node id="err:item_loan_closed"><data key="label">item_loan_closed</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This item loan is already closed.", "top_code": "CONFLICT"}</data></node>
@@ -538,6 +542,7 @@
     <node id="err:kitty_state"><data key="label">kitty_state</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This kitty can't do that in its current state.", "top_code": "CONFLICT"}</data></node>
     <node id="err:kitty_treat_answered"><data key="label">kitty_treat_answered</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "You already answered this treat.", "top_code": "CONFLICT"}</data></node>
     <node id="err:kitty_treat_pending"><data key="label">kitty_treat_pending</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Every member answers the treat first; you can move what you owe or are owed after that.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:last_rate"><data key="label">last_rate</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Keep at least one rate. Change it instead.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:last_sign_in_method"><data key="label">last_sign_in_method</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "Google is the only way to sign in to this account. Set a password or add a passkey first.", "top_code": "CONFLICT"}</data></node>
     <node id="err:leaderboard_opt_in_required"><data key="label">leaderboard_opt_in_required</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Join the challenge and choose to appear on the leaderboard to see it.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:lender_row_invalid"><data key="label">lender_row_invalid</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "A row of the lender's table does not add up: installment = interest + principal, numbers in order and dates increasing.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
@@ -567,6 +572,7 @@
     <node id="err:merge_target_must_be_top_level"><data key="label">merge_target_must_be_top_level</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "A category with subcategories can only be merged into a top-level category.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:moderators_only"><data key="label">moderators_only</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Only moderators can mark a post as verified guidance.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:money_map_not_started"><data key="label">money_map_not_started</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Start your Money Map first.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:month_out_of_range"><data key="label">month_out_of_range</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose a month from a year before the start date to next month.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:moratorium_past_end"><data key="label">moratorium_past_end</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Keeping the end date leaves no installment after this moratorium. Choose to extend the tenure instead.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:must_be_future"><data key="label">must_be_future</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "The closing time must be in the future.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:name_taken"><data key="label">name_taken</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "A category with this name already exists at this level.", "top_code": "CONFLICT"}</data></node>
@@ -606,6 +612,7 @@
     <node id="err:one_default_account_per_currency"><data key="label">one_default_account_per_currency</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose one default account per currency.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:original_not_refundable"><data key="label">original_not_refundable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Only active expenses can be refunded or reimbursed.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:original_voided"><data key="label">original_voided</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Restore the original transaction first.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:outside_dates"><data key="label">outside_dates</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This day is outside the start date and the last day.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:own_content"><data key="label">own_content</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Ask another moderator to act on your own content or account.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:owned_item_not_available"><data key="label">owned_item_not_available</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This item cannot be lent now (it is ", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:owner_cannot_leave"><data key="label">owner_cannot_leave</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This is your own register. Remove your co-editor instead.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
@@ -733,6 +740,7 @@
     <node id="err:splitwise_rate_required"><data key="label">splitwise_rate_required</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Enter a rate for each currency other than the group's.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:splitwise_rows_already_imported"><data key="label">splitwise_rows_already_imported</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "Some of these rows were imported meanwhile; open the import again.", "top_code": "CONFLICT"}</data></node>
     <node id="err:splitwise_totals_mismatch"><data key="label">splitwise_totals_mismatch</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "The rebuilt balances don't match the file's Total balance row, so nothing was imported.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:status_not_allowed"><data key="label">status_not_allowed</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This mark does not fit this day.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:storage_quota_exceeded"><data key="label">storage_quota_exceeded</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This upload would exceed your … MB storage allowance. Delete files you no longer need first.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:subscription_inactive"><data key="label">subscription_inactive</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Reactivate the subscription before recording new payments.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:subscription_not_cancelled"><data key="label">subscription_not_cancelled</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Only a cancelled subscription has a cancellation date.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
@@ -753,7 +761,9 @@
     <node id="err:tenure_limit_exceeded"><data key="label">tenure_limit_exceeded</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "At this EMI the loan would run past 600 installments. Choose to change the EMI instead.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:terms_need_acceptance"><data key="label">terms_need_acceptance</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "The other person must accept changes to a confirmed loan; propose the change instead.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:timeout"><data key="label">timeout</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "top_code": "DUPLICATE"}</data></node>
+    <node id="err:too_far_ahead"><data key="label">too_far_ahead</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "You can mark days up to two months ahead.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:too_few"><data key="label">too_few</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Give at least two options.", "top_code": "VALIDATION_ERROR"}</data></node>
+    <node id="err:too_large"><data key="label">too_large</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This amount is too large.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:too_many"><data key="label">too_many</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Add up to ", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:too_many_claims"><data key="label">too_many_claims</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "An item can keep up to 50 claims.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:too_many_documents"><data key="label">too_many_documents</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "An item can keep up to 60 documents and photos.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
@@ -761,7 +771,7 @@
     <node id="err:transaction_already_linked"><data key="label">transaction_already_linked</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This transaction is already recorded as money lent, borrowed or repaid.", "top_code": "CONFLICT"}</data></node>
     <node id="err:transaction_already_matched"><data key="label">transaction_already_matched</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "A transaction is already matched or reconciled.", "top_code": "CONFLICT"}</data></node>
     <node id="err:transaction_already_used"><data key="label">transaction_already_used</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This transaction already backs another Tax Saver entry.", "top_code": "CONFLICT"}</data></node>
-    <node id="err:transaction_mismatch"><data key="label">transaction_mismatch</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction cannot pay the premium (it must be your posted expense in the policy's currency).", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:transaction_mismatch"><data key="label">transaction_mismatch</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction cannot be linked (it must be your posted expense in the item's currency).", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transaction_not_active"><data key="label">transaction_not_active</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction was deleted or is no longer an expense, so it cannot be added to a group.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transaction_not_eligible"><data key="label">transaction_not_eligible</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose a posted transaction (not voided or deleted).", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transaction_not_usable"><data key="label">transaction_not_usable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction cannot back a Tax Saver entry.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
@@ -849,6 +859,7 @@
     <node id="feature:goals"><data key="label">Goals &amp; savings</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["GOAL", "SAV"], "tags": ["Goals"]}</data></node>
     <node id="feature:groups"><data key="label">Groups, splits &amp; settlements</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["GRP", "SPLT", "BAL", "SETL", "TRIP", "HH"], "tags": ["Groups"]}</data></node>
     <node id="feature:healthcheck"><data key="label">Money Health Check (eight measures with formulas, bands, thresholds, monthly and on-demand snapshots)</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["HLTH"], "tags": ["Health check"]}</data></node>
+    <node id="feature:hisaab"><data key="label">Household Help and Daily Hisaab (attendance, salary, advances, daily supplies)</data><data key="ntype">feature</data><data key="nprops">{"tags": ["Hisaab"]}</data></node>
     <node id="feature:identity"><data key="label">Identity, auth &amp; profile</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["AUTH", "SET"], "tags": ["Auth", "Account security", "Profile &amp; preferences"]}</data></node>
     <node id="feature:imports"><data key="label">Imports &amp; reconciliation</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["IMP", "RECON"], "tags": ["Imports", "Reconciliation"]}</data></node>
     <node id="feature:insights"><data key="label">Insights &amp; AI</data><data key="ntype">feature</data><data key="nprops">{"req_prefixes": ["AI", "ANOM"], "tags": ["AI", "Insights"]}</data></node>
@@ -931,6 +942,7 @@
     <node id="flow:feature-3.53"><data key="label">§3.53 Money Health Check</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.53", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:feature-3.54"><data key="label">§3.54 Weekly Review</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.54", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:feature-3.55"><data key="label">§3.55 Renewals and Documents</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.55", "status": "implemented", "steps": 3}</data></node>
+    <node id="flow:feature-3.56"><data key="label">§3.56 Household Help and Daily Hisaab</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.56", "status": "implemented", "steps": 5}</data></node>
     <node id="flow:feature-3.6"><data key="label">§3.6 Categories, merchants, tags and rules</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.6", "status": "implemented", "steps": 5}</data></node>
     <node id="flow:feature-3.7"><data key="label">§3.7 Budgets and alerts</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.7", "status": "implemented", "steps": 8}</data></node>
     <node id="flow:feature-3.8"><data key="label">§3.8 Recurring rules, bills and the calendar</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.8", "status": "implemented", "steps": 6}</data></node>
@@ -1277,6 +1289,7 @@
     <node id="migration:20261119000082_weekly_review"><data key="label">20261119000082_weekly_review.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261119000082_weekly_review.sql"}</data></node>
     <node id="migration:20261222000083_group_split_presets"><data key="label">20261222000083_group_split_presets.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261222000083_group_split_presets.sql"}</data></node>
     <node id="migration:20261222000084_renewal_documents"><data key="label">20261222000084_renewal_documents.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261222000084_renewal_documents.sql"}</data></node>
+    <node id="migration:20261223000085_household_hisaab"><data key="label">20261223000085_household_hisaab.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261223000085_household_hisaab.sql"}</data></node>
     <node id="mobile:_app"><data key="label">mobile app shell</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/app", "files": 51}</data></node>
     <node id="mobile:_core"><data key="label">mobile core</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib (core, l10n, main)", "files": 84}</data></node>
     <node id="mobile:accounts"><data key="label">accounts</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/features/accounts", "files": 9}</data></node>
@@ -2106,6 +2119,21 @@
     <node id="op:health-check-snapshots-get"><data key="label">GET /health-check/snapshots/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "GET", "path": "/health-check/snapshots/{id}", "rate_policy": "default", "summary": "One saved snapshot", "tag": "Health check"}</data></node>
     <node id="op:health-check-snapshots-list"><data key="label">GET /health-check/snapshots</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "GET", "path": "/health-check/snapshots", "rate_policy": "default", "summary": "Your saved snapshots", "tag": "Health check"}</data></node>
     <node id="op:health-check-summary"><data key="label">GET /health-check/summary</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "GET", "path": "/health-check/summary", "rate_policy": "default", "summary": "The health check headline for the dashboard widget", "tag": "Health check"}</data></node>
+    <node id="op:hisaab-archive"><data key="label">POST /hisaab/{id}/archive</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/hisaab/{id}/archive", "summary": "Archive a helper or supply no longer in use (versioned)", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-candidates"><data key="label">GET /hisaab/{id}/payment-candidates</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/hisaab/{id}/payment-candidates", "summary": "Transactions that could be a payment or an advance", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-create"><data key="label">POST /hisaab</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/hisaab", "summary": "Add a helper or a daily supply (idempotent)", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-day-set"><data key="label">PUT /hisaab/{id}/days/{date}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "PUT", "path": "/hisaab/{id}/days/{date}", "summary": "Mark a day, or put it back to usual; returns its month", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-delete"><data key="label">DELETE /hisaab/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "DELETE", "path": "/hisaab/{id}", "summary": "Delete a helper or supply with its days, rates and money (versioned)", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-entries"><data key="label">GET /hisaab/{id}/entries</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/hisaab/{id}/entries", "summary": "An item's money entries, newest first", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-entry-add"><data key="label">POST /hisaab/{id}/entries</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/hisaab/{id}/entries", "summary": "Add an advance, bonus, deduction or payment (idempotent)", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-entry-delete"><data key="label">DELETE /hisaab/{id}/entries/{entry_id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "DELETE", "path": "/hisaab/{id}/entries/{entry_id}", "summary": "Remove a money entry", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-get"><data key="label">GET /hisaab/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/hisaab/{id}", "summary": "One helper or supply", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-list"><data key="label">GET /hisaab</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/hisaab", "summary": "Your helpers and daily supplies", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-month"><data key="label">GET /hisaab/{id}/months/{month}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "GET", "path": "/hisaab/{id}/months/{month}", "summary": "A month: every day, the sum line by line, the money and the balance", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-rate-delete"><data key="label">DELETE /hisaab/{id}/rates/{rate_id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "DELETE", "path": "/hisaab/{id}/rates/{rate_id}", "summary": "Remove a rate (versioned on the item)", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-rate-set"><data key="label">POST /hisaab/{id}/rates</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/hisaab/{id}/rates", "summary": "Set the rate from a date: a raise or a new price (versioned)", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-restore"><data key="label">POST /hisaab/{id}/restore</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "POST", "path": "/hisaab/{id}/restore", "summary": "Restore an archived helper or supply (versioned)", "tag": "Hisaab"}</data></node>
+    <node id="op:hisaab-update"><data key="label">PATCH /hisaab/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "PATCH", "path": "/hisaab/{id}", "summary": "Change a helper or supply (versioned)", "tag": "Hisaab"}</data></node>
     <node id="op:imports-cancel"><data key="label">POST /imports/{id}/cancel</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/imports/{id}/cancel", "rate_policy": "write", "summary": "Cancel (processing stops between rows)", "tag": "Imports"}</data></node>
     <node id="op:imports-confirm"><data key="label">POST /imports/{id}/confirm</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/imports/{id}/confirm", "rate_policy": "write", "summary": "Confirm and import the ready rows (runs in the background)", "tag": "Imports"}</data></node>
     <node id="op:imports-create"><data key="label">POST /imports</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/imports", "rate_policy": "write", "summary": "Start importing an uploaded statement (parsing runs in the background)", "tag": "Imports"}</data></node>
@@ -2664,6 +2692,7 @@
     <node id="pkg:domain/forecast"><data key="label">domain/forecast</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/forecast", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:domain/giftcalc"><data key="label">domain/giftcalc</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/giftcalc", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:domain/healthcalc"><data key="label">domain/healthcalc</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/healthcalc", "files": 1, "kind": "domain"}</data></node>
+    <node id="pkg:domain/hisaabcalc"><data key="label">domain/hisaabcalc</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/hisaabcalc", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:domain/inscalc"><data key="label">domain/inscalc</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/inscalc", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:domain/invcalc"><data key="label">domain/invcalc</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/invcalc", "files": 4, "kind": "domain"}</data></node>
     <node id="pkg:domain/iou"><data key="label">domain/iou</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/iou", "files": 1, "kind": "domain"}</data></node>
@@ -2698,6 +2727,7 @@
     <node id="pkg:goals"><data key="label">goals</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/goals", "files": 6, "kind": "service"}</data></node>
     <node id="pkg:groups"><data key="label">groups</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/groups", "files": 17, "kind": "service"}</data></node>
     <node id="pkg:healthcheck"><data key="label">healthcheck</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/healthcheck", "files": 7, "kind": "service"}</data></node>
+    <node id="pkg:hisaab"><data key="label">hisaab</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/hisaab", "files": 4, "kind": "service"}</data></node>
     <node id="pkg:imports"><data key="label">imports</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/imports", "files": 3, "kind": "service"}</data></node>
     <node id="pkg:insights"><data key="label">insights</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/insights", "files": 7, "kind": "service"}</data></node>
     <node id="pkg:insurance"><data key="label">insurance</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/insurance", "files": 9, "kind": "service"}</data></node>
@@ -3096,6 +3126,25 @@
     <node id="policy:health_check_snapshots.app_owner_insert"><data key="label">app_owner_insert on health_check_snapshots</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261119000081_health_check.sql", "mode": "permissive", "roles": ["montra_app"], "table": "health_check_snapshots", "via": "statement"}</data></node>
     <node id="policy:health_check_snapshots.app_owner_read"><data key="label">app_owner_read on health_check_snapshots</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261119000081_health_check.sql", "mode": "permissive", "roles": ["montra_app"], "table": "health_check_snapshots", "via": "statement"}</data></node>
     <node id="policy:health_check_snapshots.worker_all"><data key="label">worker_all on health_check_snapshots</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261119000081_health_check.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "health_check_snapshots", "via": "statement"}</data></node>
+    <node id="policy:hisaab_days.app_owner_delete"><data key="label">app_owner_delete on hisaab_days</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_days", "via": "statement"}</data></node>
+    <node id="policy:hisaab_days.app_owner_insert"><data key="label">app_owner_insert on hisaab_days</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_days", "via": "statement"}</data></node>
+    <node id="policy:hisaab_days.app_owner_read"><data key="label">app_owner_read on hisaab_days</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_days", "via": "statement"}</data></node>
+    <node id="policy:hisaab_days.app_owner_update"><data key="label">app_owner_update on hisaab_days</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_days", "via": "statement"}</data></node>
+    <node id="policy:hisaab_days.worker_all"><data key="label">worker_all on hisaab_days</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "hisaab_days", "via": "statement"}</data></node>
+    <node id="policy:hisaab_entries.app_owner_delete"><data key="label">app_owner_delete on hisaab_entries</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_entries", "via": "statement"}</data></node>
+    <node id="policy:hisaab_entries.app_owner_insert"><data key="label">app_owner_insert on hisaab_entries</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_entries", "via": "statement"}</data></node>
+    <node id="policy:hisaab_entries.app_owner_read"><data key="label">app_owner_read on hisaab_entries</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_entries", "via": "statement"}</data></node>
+    <node id="policy:hisaab_entries.worker_all"><data key="label">worker_all on hisaab_entries</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "hisaab_entries", "via": "statement"}</data></node>
+    <node id="policy:hisaab_items.app_owner_delete"><data key="label">app_owner_delete on hisaab_items</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_items", "via": "statement"}</data></node>
+    <node id="policy:hisaab_items.app_owner_insert"><data key="label">app_owner_insert on hisaab_items</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_items", "via": "statement"}</data></node>
+    <node id="policy:hisaab_items.app_owner_read"><data key="label">app_owner_read on hisaab_items</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_items", "via": "statement"}</data></node>
+    <node id="policy:hisaab_items.app_owner_update"><data key="label">app_owner_update on hisaab_items</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_items", "via": "statement"}</data></node>
+    <node id="policy:hisaab_items.worker_all"><data key="label">worker_all on hisaab_items</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "hisaab_items", "via": "statement"}</data></node>
+    <node id="policy:hisaab_rates.app_owner_delete"><data key="label">app_owner_delete on hisaab_rates</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_rates", "via": "statement"}</data></node>
+    <node id="policy:hisaab_rates.app_owner_insert"><data key="label">app_owner_insert on hisaab_rates</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_rates", "via": "statement"}</data></node>
+    <node id="policy:hisaab_rates.app_owner_read"><data key="label">app_owner_read on hisaab_rates</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_rates", "via": "statement"}</data></node>
+    <node id="policy:hisaab_rates.app_owner_update"><data key="label">app_owner_update on hisaab_rates</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_app"], "table": "hisaab_rates", "via": "statement"}</data></node>
+    <node id="policy:hisaab_rates.worker_all"><data key="label">worker_all on hisaab_rates</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261223000085_household_hisaab.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "hisaab_rates", "via": "statement"}</data></node>
     <node id="policy:idempotency_keys.app_owner_all"><data key="label">app_owner_all on idempotency_keys</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000001_foundation.sql", "mode": "permissive", "roles": ["montra_app"], "table": "idempotency_keys", "via": "helper apply_owner_rls"}</data></node>
     <node id="policy:idempotency_keys.worker_all"><data key="label">worker_all on idempotency_keys</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000001_foundation.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "idempotency_keys", "via": "helper apply_owner_rls"}</data></node>
     <node id="policy:import_batches.app_owner_all"><data key="label">app_owner_all on import_batches</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000004_files_imports.sql", "mode": "permissive", "roles": ["montra_app"], "table": "import_batches", "via": "helper apply_owner_rls"}</data></node>
@@ -4666,6 +4715,11 @@
     <node id="step:feature-3.55/01"><data key="label">Days left and state are computed per request from today in the person's time zone (`internal/renewals/rules.go`).</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.55", "order": 1}</data></node>
     <node id="step:feature-3.55/02"><data key="label">`renewals.reminders` (hourly) sends at most one notification per window and expiry date: when the reminder window opens, 7 days before, and on or after the …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.55", "order": 2}</data></node>
     <node id="step:feature-3.55/03"><data key="label">The calendar source in `internal/app/renewals_wiring.go` adds one entry per current document (`expected`, or `overdue` once past).</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.55", "order": 3}</data></node>
+    <node id="step:feature-3.56/01"><data key="label">The month is computed on every request by `internal/domain/hisaabcalc` from the item, its rates and the stored marks; nothing derived is stored.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 1}</data></node>
+    <node id="step:feature-3.56/02"><data key="label">Monthly salary: each working day within the item's dates is worth the salary in force that day ÷ the month's working days (so a full month pays exactly the …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 2}</data></node>
+    <node id="step:feature-3.56/03"><data key="label">Per day: days worked × the day rate (a half day ½, paid leave 1).</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 3}</data></node>
+    <node id="step:feature-3.56/04"><data key="label">Supply: the quantity delivered each day × the price in force that day.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 4}</data></node>
+    <node id="step:feature-3.56/05"><data key="label">Each line is rounded once (half up, in minor units) and the total is the sum of the lines, so the sum shown always adds up. Due = lines + bonuses − …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 5}</data></node>
     <node id="step:feature-3.6/01"><data key="label">Categories. Every new user starts with starter categories (with `system_key` for localization). `GET /categories`, `POST /categories`, `GET …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 1}</data></node>
     <node id="step:feature-3.6/02"><data key="label">Merging. `POST /categories/merge` (with a preview mode) and `POST /merchants/merge/preview` then `POST /merchants/merge` move every reference: transactions, …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 2}</data></node>
     <node id="step:feature-3.6/03"><data key="label">Merchants. `GET /merchants` (active unless `status` says otherwise, cursor-paged), `GET /merchants/{id}` with spending history, `PATCH /merchants/{id}`, …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 3}</data></node>
@@ -4861,6 +4915,10 @@
     <node id="table:health_check_liquid_accounts"><data key="label">health_check_liquid_accounts</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
     <node id="table:health_check_settings"><data key="label">health_check_settings</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
     <node id="table:health_check_snapshots"><data key="label">health_check_snapshots</data><data key="ntype">table</data><data key="nprops">{"policy_count": 3, "rls_enabled": true}</data></node>
+    <node id="table:hisaab_days"><data key="label">hisaab_days</data><data key="ntype">table</data><data key="nprops">{"policy_count": 5, "rls_enabled": true}</data></node>
+    <node id="table:hisaab_entries"><data key="label">hisaab_entries</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
+    <node id="table:hisaab_items"><data key="label">hisaab_items</data><data key="ntype">table</data><data key="nprops">{"policy_count": 5, "rls_enabled": true}</data></node>
+    <node id="table:hisaab_rates"><data key="label">hisaab_rates</data><data key="ntype">table</data><data key="nprops">{"policy_count": 5, "rls_enabled": true}</data></node>
     <node id="table:idempotency_keys"><data key="label">idempotency_keys</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
     <node id="table:import_batches"><data key="label">import_batches</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
     <node id="table:import_rows"><data key="label">import_rows</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
@@ -5169,6 +5227,18 @@
     <node id="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate"><data key="label">TestRecordsUpToDate</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/healthcalc/healthcalc_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples"><data key="label">TestSavingsRateWorkedExamples</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/healthcalc/healthcalc_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate"><data key="label">TestValidate</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/healthcalc/healthcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked"><data key="label">TestAbsencesAreNotDeductedUnlessAsked</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder"><data key="label">TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid"><data key="label">TestExtraDayOnAnOffDayIsPaid</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary"><data key="label">TestFullMonthPaysTheWholeSalary</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed"><data key="label">TestMarkAllowed</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored"><data key="label">TestMarkThatNoLongerFitsIsIgnored</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated"><data key="label">TestPartMonthAndRaiseAreProrated</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked"><data key="label">TestPerDayHelperIsPaidForDaysWorked</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities"><data key="label">TestQuantities</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd"><data key="label">TestStoppedItemCountsOnlyUntilItsEnd</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges"><data key="label">TestSupplyQuantityTimesRateWithSkipsAndChanges</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
+    <node id="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask"><data key="label">TestWeekdayMask</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/hisaabcalc/hisaabcalc_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState"><data key="label">TestCoverState</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/inscalc/inscalc_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween"><data key="label">TestDaysBetween</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/inscalc/inscalc_test.go", "kind": "go_unit"}</data></node>
     <node id="test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium"><data key="label">TestEndDateAndSinglePremium</data><data key="ntype">test</data><data key="nprops">{"file": "backend/internal/domain/inscalc/inscalc_test.go", "kind": "go_unit"}</data></node>
@@ -5726,6 +5796,9 @@
     <node id="test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion"><data key="label">TestHealthCheckExportAndDeletion</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/health_check_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly"><data key="label">TestHealthCheckSnapshotsOnceADayAndMonthly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/health_check_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure"><data key="label">TestHealthCheckWorkedExampleEveryMeasure</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/health_check_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion"><data key="label">TestHisaabCapExportAndDeletion</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/hisaab_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply"><data key="label">TestHisaabDailySupply</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/hisaab_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy"><data key="label">TestHisaabHelperMonthMoneyAndPrivacy</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/hisaab_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails"><data key="label">TestPDFStatementImportAIFallbackOnlyWhenTextFails</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_pdf_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportFailuresNeverReachAI"><data key="label">TestPDFStatementImportFailuresNeverReachAI</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_pdf_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportOtherLayouts"><data key="label">TestPDFStatementImportOtherLayouts</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/imports_pdf_test.go", "kind": "go_api"}</data></node>
@@ -6035,6 +6108,7 @@
     <node id="test:backend/tests/rls/gift_register_test.go::TestGiftRegisterInvitationsAndLeave"><data key="label">TestGiftRegisterInvitationsAndLeave</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/gift_register_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/gift_register_test.go::TestGiftRegisterIsOwnerAndCoEditorOnly"><data key="label">TestGiftRegisterIsOwnerAndCoEditorOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/gift_register_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly"><data key="label">TestHealthCheckIsOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/health_check_test.go", "kind": "go_rls"}</data></node>
+    <node id="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly"><data key="label">TestHisaabIsOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/hisaab_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly"><data key="label">TestInsuranceIsOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/insurance_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly"><data key="label">TestInvestmentsAreOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/investments_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/kitty_test.go::TestKittyVisibility"><data key="label">TestKittyVisibility</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/kitty_test.go", "kind": "go_rls"}</data></node>
@@ -6524,6 +6598,8 @@
     <node id="test:web/src/features/health-check/pages/HealthCheckPage.test.tsx"><data key="label">HealthCheckPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 8, "file": "web/src/features/health-check/pages/HealthCheckPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx"><data key="label">HealthMeasurePage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 3, "file": "web/src/features/health-check/pages/HealthMeasurePage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx"><data key="label">HealthSettingsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/health-check/pages/HealthSettingsPage.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/hisaab/form.test.ts"><data key="label">form.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/hisaab/form.test.ts", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/hisaab/pages/HisaabPages.test.tsx"><data key="label">HisaabPages.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/features/hisaab/pages/HisaabPages.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/imports/pages/ImportCreatePage.test.tsx"><data key="label">ImportCreatePage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 18, "file": "web/src/features/imports/pages/ImportCreatePage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/imports/pages/ImportDetailPage.test.tsx"><data key="label">ImportDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/imports/pages/ImportDetailPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/imports/pages/ImportsPage.test.tsx"><data key="label">ImportsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/features/imports/pages/ImportsPage.test.tsx", "kind": "web_unit"}</data></node>
@@ -6720,7 +6796,7 @@
     <node id="test:web/src/tests/a11y/social.a11y.test.tsx"><data key="label">social.a11y.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 9, "file": "web/src/tests/a11y/social.a11y.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/tests/a11y/virtualLists.a11y.test.tsx"><data key="label">virtualLists.a11y.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/tests/a11y/virtualLists.a11y.test.tsx", "kind": "web_unit"}</data></node>
     <node id="web:_app"><data key="label">web app shell</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/app", "files": 23}</data></node>
-    <node id="web:_shared"><data key="label">web shared</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src (shared, i18n, root files)", "files": 366}</data></node>
+    <node id="web:_shared"><data key="label">web shared</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src (shared, i18n, root files)", "files": 368}</data></node>
     <node id="web:account"><data key="label">account</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/account", "files": 1}</data></node>
     <node id="web:accounts"><data key="label">accounts</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/accounts", "files": 14}</data></node>
     <node id="web:admin"><data key="label">admin</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/admin", "files": 12}</data></node>
@@ -6742,6 +6818,7 @@
     <node id="web:group-money"><data key="label">group-money</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/group-money", "files": 41}</data></node>
     <node id="web:groups"><data key="label">groups</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/groups", "files": 33}</data></node>
     <node id="web:health-check"><data key="label">health-check</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/health-check", "files": 11}</data></node>
+    <node id="web:hisaab"><data key="label">hisaab</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/hisaab", "files": 21}</data></node>
     <node id="web:imports"><data key="label">imports</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/imports", "files": 25}</data></node>
     <node id="web:insights"><data key="label">insights</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/insights", "files": 17}</data></node>
     <node id="web:insurance"><data key="label">insurance</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/insurance", "files": 26}</data></node>
@@ -6874,6 +6951,10 @@
     <node id="webroute:/help/guides"><data key="label">/help/guides</data><data key="ntype">web_route</data><data key="nprops">{"page": "GuidesPage", "requires_auth": true}</data></node>
     <node id="webroute:/help/guides/:guideId"><data key="label">/help/guides/:guideId</data><data key="ntype">web_route</data><data key="nprops">{"page": "GuidePage", "requires_auth": true}</data></node>
     <node id="webroute:/help/requests/:requestId"><data key="label">/help/requests/:requestId</data><data key="ntype">web_route</data><data key="nprops">{"page": "SupportRequestPage", "requires_auth": true}</data></node>
+    <node id="webroute:/hisaab"><data key="label">/hisaab</data><data key="ntype">web_route</data><data key="nprops">{"page": "HisaabPage", "paths_const": "hisaab", "requires_auth": true}</data></node>
+    <node id="webroute:/hisaab/:itemId"><data key="label">/hisaab/:itemId</data><data key="ntype">web_route</data><data key="nprops">{"page": "HisaabItemPage", "requires_auth": true}</data></node>
+    <node id="webroute:/hisaab/:itemId/edit"><data key="label">/hisaab/:itemId/edit</data><data key="ntype">web_route</data><data key="nprops">{"page": "HisaabEditPage", "requires_auth": true}</data></node>
+    <node id="webroute:/hisaab/new"><data key="label">/hisaab/new</data><data key="ntype">web_route</data><data key="nprops">{"page": "HisaabNewPage", "paths_const": "hisaabNew", "requires_auth": true}</data></node>
     <node id="webroute:/imports"><data key="label">/imports</data><data key="ntype">web_route</data><data key="nprops">{"page": "ImportsPage", "paths_const": "imports", "requires_auth": true}</data></node>
     <node id="webroute:/imports/:importId"><data key="label">/imports/:importId</data><data key="ntype">web_route</data><data key="nprops">{"page": "ImportDetailPage", "requires_auth": true}</data></node>
     <node id="webroute:/imports/new"><data key="label">/imports/new</data><data key="ntype">web_route</data><data key="nprops">{"page": "ImportCreatePage", "paths_const": "importNew", "requires_auth": true}</data></node>
@@ -7209,6 +7290,18 @@
     <edge source="ci:ci/backend" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -7766,6 +7859,9 @@
     <edge source="ci:ci/backend" target="test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportFailuresNeverReachAI"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportOtherLayouts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8075,6 +8171,7 @@
     <edge source="ci:ci/backend" target="test:backend/tests/rls/gift_register_test.go::TestGiftRegisterInvitationsAndLeave"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/gift_register_test.go::TestGiftRegisterIsOwnerAndCoEditorOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/kitty_test.go::TestKittyVisibility"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8479,6 +8576,8 @@
     <edge source="ci:ci/web" target="test:web/src/features/health-check/pages/HealthCheckPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/hisaab/form.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/hisaab/pages/HisaabPages.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/imports/pages/ImportCreatePage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/imports/pages/ImportDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/imports/pages/ImportsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -9404,6 +9503,9 @@
     <edge source="feature:healthcheck" target="pkg:domain/healthcalc"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:healthcheck" target="pkg:healthcheck"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:healthcheck" target="web:health-check"><data key="etype">includes</data><data key="eprops">{}</data></edge>
+    <edge source="feature:hisaab" target="pkg:domain/hisaabcalc"><data key="etype">includes</data><data key="eprops">{}</data></edge>
+    <edge source="feature:hisaab" target="pkg:hisaab"><data key="etype">includes</data><data key="eprops">{}</data></edge>
+    <edge source="feature:hisaab" target="web:hisaab"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:identity" target="mobile:auth"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:identity" target="mobile:onboarding"><data key="etype">includes</data><data key="eprops">{}</data></edge>
     <edge source="feature:identity" target="mobile:settings"><data key="etype">includes</data><data key="eprops">{}</data></edge>
@@ -10675,6 +10777,16 @@
     <edge source="flow:feature-3.55" target="step:feature-3.55/03"><data key="etype">has_step</data><data key="eprops">{"order": 3}</data></edge>
     <edge source="flow:feature-3.55" target="table:renewal_documents"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.55" target="table:renewal_reminders"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.56" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.56" target="step:feature-3.56/01"><data key="etype">has_step</data><data key="eprops">{"order": 1}</data></edge>
+    <edge source="flow:feature-3.56" target="step:feature-3.56/02"><data key="etype">has_step</data><data key="eprops">{"order": 2}</data></edge>
+    <edge source="flow:feature-3.56" target="step:feature-3.56/03"><data key="etype">has_step</data><data key="eprops">{"order": 3}</data></edge>
+    <edge source="flow:feature-3.56" target="step:feature-3.56/04"><data key="etype">has_step</data><data key="eprops">{"order": 4}</data></edge>
+    <edge source="flow:feature-3.56" target="step:feature-3.56/05"><data key="etype">has_step</data><data key="eprops">{"order": 5}</data></edge>
+    <edge source="flow:feature-3.56" target="table:hisaab_days"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.56" target="table:hisaab_entries"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.56" target="table:hisaab_items"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.56" target="table:hisaab_rates"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.6" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.6" target="step:feature-3.6/01"><data key="etype">has_step</data><data key="eprops">{"order": 1}</data></edge>
     <edge source="flow:feature-3.6" target="step:feature-3.6/02"><data key="etype">has_step</data><data key="eprops">{"order": 2}</data></edge>
@@ -11836,6 +11948,18 @@
     <edge source="make:fuzz" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:fuzz" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:fuzz" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -12381,6 +12505,18 @@
     <edge source="make:test-backend" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-backend" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-backend" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -12898,6 +13034,18 @@
     <edge source="make:test-integration" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13455,6 +13603,9 @@
     <edge source="make:test-integration" target="test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportFailuresNeverReachAI"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportOtherLayouts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13764,6 +13915,7 @@
     <edge source="make:test-integration" target="test:backend/tests/rls/gift_register_test.go::TestGiftRegisterInvitationsAndLeave"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/gift_register_test.go::TestGiftRegisterIsOwnerAndCoEditorOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/kitty_test.go::TestKittyVisibility"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13935,6 +14087,8 @@
     <edge source="make:web-test" target="test:web/src/features/health-check/pages/HealthCheckPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/hisaab/form.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/hisaab/pages/HisaabPages.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/imports/pages/ImportCreatePage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/imports/pages/ImportDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/imports/pages/ImportsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -15362,6 +15516,26 @@
     <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_reminders.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261222000084_renewal_documents" target="policy:renewal_reminders.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261222000084_renewal_documents" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_days.app_owner_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_days.app_owner_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_days.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_days.app_owner_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_days.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_entries.app_owner_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_entries.app_owner_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_entries.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_entries.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_items.app_owner_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_items.app_owner_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_items.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_items.app_owner_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_items.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_rates.app_owner_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_rates.app_owner_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_rates.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_rates.app_owner_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_rates.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000085_household_hisaab" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_app" target="app:mobile"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_core" target="op:analytics-events-record"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="mobile:_core" target="op:auth-email-resend"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
@@ -17881,6 +18055,51 @@
     <edge source="op:health-check-summary" target="feature:healthcheck"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:health-check-summary" target="pkg:healthcheck"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
     <edge source="op:health-check-summary" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-archive" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-archive" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-archive" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-candidates" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-candidates" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-candidates" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-create" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-create" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-create" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-day-set" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-day-set" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-day-set" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-delete" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-delete" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-delete" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-entries" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-entries" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-entries" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-entry-add" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-entry-add" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-entry-add" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-entry-delete" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-entry-delete" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-entry-delete" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-get" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-get" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-get" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-list" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-list" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-list" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-month" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-month" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-month" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-rate-delete" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-rate-delete" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-rate-delete" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-rate-set" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-rate-set" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-rate-set" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-restore" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-restore" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-restore" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-update" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:hisaab-update" target="pkg:hisaab"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:hisaab-update" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="op:imports-cancel" target="feature:imports"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:imports-cancel" target="pkg:imports"><data key="etype">implemented_in</data><data key="eprops">{"match": "prefix"}</data></edge>
     <edge source="op:imports-cancel" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -19573,6 +19792,7 @@
     <edge source="pkg:app" target="pkg:goals"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:groups"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:healthcheck"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:app" target="pkg:hisaab"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:imports"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:insights"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:app" target="pkg:insurance"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
@@ -20211,6 +20431,7 @@
     <edge source="pkg:domain/giftcalc" target="pkg:domain/money"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:domain/giftcalc" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="pkg:domain/healthcalc" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:domain/hisaabcalc" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="pkg:domain/inscalc" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="pkg:domain/invcalc" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="pkg:domain/iou" target="pkg:domain/money"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
@@ -20836,6 +21057,50 @@
     <edge source="pkg:healthcheck" target="table:health_check_liquid_accounts"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1}</data></edge>
     <edge source="pkg:healthcheck" target="table:health_check_settings"><data key="etype">writes</data><data key="eprops">{"insert": 1, "update": 1}</data></edge>
     <edge source="pkg:healthcheck" target="table:health_check_snapshots"><data key="etype">writes</data><data key="eprops">{"insert": 1}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:apitypes"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:domain/hisaabcalc"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:domain/money"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:domain/moneymap"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:domain/textsafe"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:finance"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/apperr"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/audit"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/caps"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/database"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/httpx"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/idempotency"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/identity"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="pkg:platform/ratelimit"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="pkg:hisaab" target="err:CONFLICT"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
+    <edge source="pkg:hisaab" target="err:DOMAIN_RULE_VIOLATION"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:NOT_FOUND"><data key="etype">raises</data><data key="eprops">{"http_status": [404]}</data></edge>
+    <edge source="pkg:hisaab" target="err:VERSION_CONFLICT"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
+    <edge source="pkg:hisaab" target="err:account_not_eligible"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:advance_exceeds_outstanding"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:advance_in_use"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:expense_unavailable"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:invalid_quantity"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:item_archived"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:last_rate"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:month_out_of_range"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:outside_dates"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:status_not_allowed"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:too_far_ahead"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:too_large"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="err:transaction_already_linked"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
+    <edge source="pkg:hisaab" target="err:transaction_mismatch"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:hisaab" target="table:financial_accounts"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_days"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_entries"><data key="etype">reads</data><data key="eprops">{"literals": 6}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_items"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_rates"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:hisaab" target="table:merchants"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:hisaab" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_days"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_entries"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_items"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1, "update": 1}</data></edge>
+    <edge source="pkg:hisaab" target="table:hisaab_rates"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 2}</data></edge>
     <edge source="pkg:imports" target="pkg:apitypes"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:imports" target="pkg:domain/money"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
     <edge source="pkg:imports" target="pkg:domain/reconcile"><data key="etype">depends_on</data><data key="eprops">{}</data></edge>
@@ -21793,6 +22058,10 @@
     <edge source="pkg:privacy" target="table:health_check_liquid_accounts"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:health_check_settings"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:health_check_snapshots"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_days"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_entries"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_items"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_rates"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:import_batches"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:import_rows"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:insights"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
@@ -21978,6 +22247,10 @@
     <edge source="pkg:privacy" target="table:health_check_liquid_accounts"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:health_check_settings"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:health_check_snapshots"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_days"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_entries"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_items"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:hisaab_rates"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:import_batches"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:insight_mutes"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:insights"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
@@ -23522,6 +23795,41 @@
     <edge source="policy:health_check_snapshots.app_owner_read" target="table:health_check_snapshots"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:health_check_snapshots.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:health_check_snapshots.worker_all" target="table:health_check_snapshots"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_delete" target="table:hisaab_days"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_insert" target="table:hisaab_days"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_read" target="table:hisaab_days"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_update" target="table:hisaab_days"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.app_owner_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_days.worker_all" target="table:hisaab_days"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.app_owner_delete" target="table:hisaab_entries"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.app_owner_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.app_owner_insert" target="table:hisaab_entries"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.app_owner_insert" target="table:transactions"><data key="etype">reads</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.app_owner_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.app_owner_read" target="table:hisaab_entries"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_entries.worker_all" target="table:hisaab_entries"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_delete" target="table:hisaab_items"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_insert" target="table:hisaab_items"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_read" target="table:hisaab_items"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_update" target="table:hisaab_items"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.app_owner_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_items.worker_all" target="table:hisaab_items"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_delete" target="table:hisaab_rates"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_insert" target="table:hisaab_rates"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_read" target="table:hisaab_rates"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_update" target="table:hisaab_rates"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.app_owner_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:hisaab_rates.worker_all" target="table:hisaab_rates"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:idempotency_keys.app_owner_all" target="table:idempotency_keys"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:idempotency_keys.app_owner_all" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:idempotency_keys.worker_all" target="table:idempotency_keys"><data key="etype">protects</data><data key="eprops">{}</data></edge>
@@ -30245,6 +30553,11 @@
     <edge source="step:feature-3.55/02" target="step:feature-3.55/03"><data key="etype">next</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.55/02" target="job:renewals.reminders"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.55/03" target="pkg:app"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.56/01" target="pkg:domain/hisaabcalc"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.56/01" target="step:feature-3.56/02"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.56/02" target="step:feature-3.56/03"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.56/03" target="step:feature-3.56/04"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.56/04" target="step:feature-3.56/05"><data key="etype">next</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-archive"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-create"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-delete"><data key="etype">calls</data><data key="eprops">{}</data></edge>
@@ -31310,6 +31623,19 @@
     <edge source="table:health_check_snapshots" target="migration:20261119000081_health_check"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
     <edge source="table:health_check_snapshots" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="table:health_check_snapshots" target="fn:montra.health_check_snapshots_immutable"><data key="etype">uses</data><data key="eprops">{"via": "trigger health_check_snapshots_immutable"}</data></edge>
+    <edge source="table:hisaab_days" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{"via": "hisaab"}</data></edge>
+    <edge source="table:hisaab_days" target="migration:20261223000085_household_hisaab"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:hisaab_days" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="table:hisaab_entries" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{"via": "hisaab"}</data></edge>
+    <edge source="table:hisaab_entries" target="migration:20261223000085_household_hisaab"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:hisaab_entries" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="table:hisaab_items" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{"via": "hisaab"}</data></edge>
+    <edge source="table:hisaab_items" target="migration:20261223000085_household_hisaab"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:hisaab_items" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="table:hisaab_items" target="fn:montra.touch_updated_at"><data key="etype">uses</data><data key="eprops">{"via": "trigger touch_updated_at"}</data></edge>
+    <edge source="table:hisaab_rates" target="feature:hisaab"><data key="etype">belongs_to</data><data key="eprops">{"via": "hisaab"}</data></edge>
+    <edge source="table:hisaab_rates" target="migration:20261223000085_household_hisaab"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:hisaab_rates" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="table:idempotency_keys" target="feature:platform"><data key="etype">belongs_to</data><data key="eprops">{"via": "platform/idempotency"}</data></edge>
     <edge source="table:idempotency_keys" target="migration:20261104000001_foundation"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
     <edge source="table:idempotency_keys" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -32281,6 +32607,30 @@
     <edge source="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate" target="pkg:domain/healthcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask" target="pkg:domain/hisaabcalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState" target="pkg:domain/inscalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween" target="pkg:domain/inscalc"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -35755,6 +36105,64 @@
     <edge source="test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure" target="op:transactions-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure" target="op:transactions-transfer"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:auth-reauthenticate"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:hisaab-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:hisaab-day-set"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:hisaab-entry-add"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:limits-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:me-export-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="op:me-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:hisaab-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:hisaab-day-set"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:hisaab-entry-add"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:hisaab-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:hisaab-month"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:hisaab-rate-delete"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:hisaab-rate-set"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="op:me-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:auth-reauthenticate"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:files-access"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-archive"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-candidates"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-day-set"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-delete"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-entries"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-entry-add"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-entry-delete"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-month"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-rate-delete"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-rate-set"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-restore"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:hisaab-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:limits-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:me-deletion-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:me-export-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:me-export-request"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:me-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:me-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:transactions-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="op:transactions-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails" target="op:ai-preferences-update"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
@@ -40958,6 +41366,11 @@
     <edge source="test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly" target="table:health_check_settings"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly" target="table:health_check_snapshots"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly" target="table:hisaab_days"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly" target="table:hisaab_entries"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly" target="table:hisaab_items"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly" target="table:hisaab_rates"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly" target="table:files"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly" target="table:financial_accounts"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly" target="table:insurance_claim_documents"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -42911,6 +43324,10 @@
     <edge source="test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx" target="web:health-check"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/hisaab/form.test.ts" target="web:hisaab"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/hisaab/form.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/hisaab/pages/HisaabPages.test.tsx" target="web:hisaab"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/hisaab/pages/HisaabPages.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/imports/pages/ImportCreatePage.test.tsx" target="web:imports"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/imports/pages/ImportCreatePage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/imports/pages/ImportDetailPage.test.tsx" target="web:imports"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -43734,6 +44151,21 @@
     <edge source="web:health-check" target="op:health-check-snapshots-list"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:health-check" target="op:health-check-summary"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:health-check" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-archive"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-candidates"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-create"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-day-set"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-delete"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-entry-add"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-entry-delete"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-get"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-list"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-month"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-rate-delete"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-rate-set"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-restore"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="op:hisaab-update"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:hisaab" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="web:imports" target="op:imports-cancel"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:imports" target="op:imports-confirm"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:imports" target="op:imports-create"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
@@ -44435,6 +44867,10 @@
     <edge source="webroute:/help/guides" target="web:support"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/help/guides/:guideId" target="web:support"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/help/requests/:requestId" target="web:support"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/hisaab" target="web:hisaab"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/hisaab/:itemId" target="web:hisaab"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/hisaab/:itemId/edit" target="web:hisaab"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
+    <edge source="webroute:/hisaab/new" target="web:hisaab"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/imports" target="web:imports"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/imports/:importId" target="web:imports"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>
     <edge source="webroute:/imports/new" target="web:imports"><data key="etype">handled_by</data><data key="eprops">{}</data></edge>

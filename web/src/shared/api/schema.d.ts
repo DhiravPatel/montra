@@ -6004,6 +6004,242 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/hisaab": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your helpers and daily supplies
+         * @description Helpers first, then supplies, by name; each with today and this month's due, settled and balance (days ahead count as usual).
+         */
+        get: operations["hisaab-list"];
+        put?: never;
+        /**
+         * Add a helper or a daily supply (idempotent)
+         * @description rate is the monthly salary, day rate or price per unit, in force from start_on. 50 items per person, archived ones included (422 record_limit_reached). Text with card or account numbers, PINs or OTPs answers 422 contains_secret.
+         */
+        post: operations["hisaab-create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One helper or supply
+         * @description Your own item. Items that are not yours answer 404.
+         */
+        get: operations["hisaab-get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a helper or supply with its days, rates and money (versioned)
+         * @description Linked transactions are not touched. 409 VERSION_CONFLICT on a stale version. Items that are not yours answer 404.
+         */
+        delete: operations["hisaab-delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a helper or supply (versioned)
+         * @description Absent fields keep their value; "" clears end_on or notes. Kind, currency and pay basis never change. Months are computed again with the new settings. 409 VERSION_CONFLICT on a stale version. Items that are not yours answer 404.
+         */
+        patch: operations["hisaab-update"];
+        trace?: never;
+    };
+    "/hisaab/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Archive a helper or supply no longer in use (versioned)
+         * @description Its months stay readable; days and money cannot change until restored. 409 VERSION_CONFLICT on a stale version. Items that are not yours answer 404.
+         */
+        post: operations["hisaab-archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/days/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Mark a day, or put it back to usual; returns its month
+         * @description Within the item's dates (422 outside_dates) and up to 62 days ahead (422 too_far_ahead). A mark that does not fit the day answers 422 status_not_allowed. Setting the same mark again changes nothing. An archived item answers 422 item_archived. Items that are not yours answer 404.
+         */
+        put: operations["hisaab-day-set"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An item's money entries, newest first
+         * @description Pages with a cursor: pass meta.next_cursor as cursor while meta.has_more is true. Items that are not yours answer 404.
+         */
+        get: operations["hisaab-entries"];
+        put?: never;
+        /**
+         * Add an advance, bonus, deduction or payment (idempotent)
+         * @description A payment or an advance can link your posted expense (409 transaction_already_linked; 422 transaction_mismatch) or record the expense now. A payment may recover part of the outstanding advance (422 advance_exceeds_outstanding). 5000 entries per item. An archived item answers 422 item_archived. Items that are not yours answer 404.
+         */
+        post: operations["hisaab-entry-add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/entries/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a money entry
+         * @description An advance that payments recovered answers 422 advance_in_use. A linked transaction is not touched. An archived item answers 422 item_archived. Items that are not yours answer 404.
+         */
+        delete: operations["hisaab-entry-delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/months/{month}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A month: every day, the sum line by line, the money and the balance
+         * @description A working day with no mark is present; a delivery day is delivered at the usual quantity. A monthly salary is divided by the month's working days; each line is rounded once and the total is the sum of the lines. Months from a year before the start date to next month (422 month_out_of_range). Items that are not yours answer 404.
+         */
+        get: operations["hisaab-month"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/payment-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Transactions that could be a payment or an advance
+         * @description Your posted expenses in the item's currency within 15 days of on that no entry links: exact amounts first (at most 20). Items that are not yours answer 404.
+         */
+        get: operations["hisaab-candidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set the rate from a date: a raise or a new price (versioned)
+         * @description Each day uses the latest rate starting on or before it; the same date replaces that rate. 120 rates per item. 409 VERSION_CONFLICT on a stale version. Items that are not yours answer 404.
+         */
+        post: operations["hisaab-rate-set"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/rates/{rate_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a rate (versioned on the item)
+         * @description The last rate stays (422 last_rate). 409 VERSION_CONFLICT on a stale version. Items that are not yours answer 404.
+         */
+        delete: operations["hisaab-rate-delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hisaab/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore an archived helper or supply (versioned)
+         * @description 409 VERSION_CONFLICT on a stale version. Items that are not yours answer 404.
+         */
+        post: operations["hisaab-restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/imports": {
         parameters: {
             query?: never;
@@ -19033,6 +19269,18 @@ export interface components {
             data: components["schemas"]["HealthSnapshot"];
             meta: components["schemas"]["Meta"];
         };
+        EnvelopeHisaabEntry: {
+            data: components["schemas"]["HisaabEntry"];
+            meta: components["schemas"]["Meta"];
+        };
+        EnvelopeHisaabItem: {
+            data: components["schemas"]["HisaabItem"];
+            meta: components["schemas"]["Meta"];
+        };
+        EnvelopeHisaabMonth: {
+            data: components["schemas"]["HisaabMonth"];
+            meta: components["schemas"]["Meta"];
+        };
         EnvelopeHoldingDetailDTO: {
             data: components["schemas"]["HoldingDetailDTO"];
             meta: components["schemas"]["Meta"];
@@ -19327,6 +19575,18 @@ export interface components {
         };
         EnvelopeListHealthSnapshotListItem: {
             data: components["schemas"]["HealthSnapshotListItem"][];
+            meta: components["schemas"]["Meta"];
+        };
+        EnvelopeListHisaabCandidate: {
+            data: components["schemas"]["HisaabCandidate"][];
+            meta: components["schemas"]["Meta"];
+        };
+        EnvelopeListHisaabEntry: {
+            data: components["schemas"]["HisaabEntry"][];
+            meta: components["schemas"]["Meta"];
+        };
+        EnvelopeListHisaabItem: {
+            data: components["schemas"]["HisaabItem"][];
             meta: components["schemas"]["Meta"];
         };
         EnvelopeListHoldingDTO: {
@@ -22571,6 +22831,295 @@ export interface components {
             records_up_to_date?: components["schemas"]["RecordsThresholdInput"];
             savings_rate?: components["schemas"]["RatioThresholdInput"];
         };
+        HisaabCandidate: {
+            account_name: string;
+            amount: components["schemas"]["Money"];
+            description?: string;
+            exact_amount: boolean;
+            local_date: string;
+            merchant_name?: string;
+            transaction_id: string;
+        };
+        HisaabDay: {
+            date: string;
+            future: boolean;
+            /** @description Between the start date and the last day */
+            in_range: boolean;
+            /** @description Set by you; otherwise the usual for the day */
+            marked: boolean;
+            /** @description Supplies: the quantity delivered */
+            quantity?: string;
+            /** @description A working or delivery day within the dates */
+            scheduled: boolean;
+            /**
+             * @description none: outside the dates; off: not a working or delivery day
+             * @enum {string}
+             */
+            status: "present" | "absent" | "half_day" | "paid_leave" | "delivered" | "skipped" | "off" | "none";
+        };
+        HisaabDayInput: {
+            /** @description Supplies, delivered: the quantity (default: the usual quantity) */
+            quantity?: string;
+            /**
+             * @description Helpers: present, absent, half_day, paid_leave (absent and paid_leave on working days only; present or half_day on an off day is an extra day). Supplies: delivered or skipped. usual: back to the default for the day
+             * @enum {string}
+             */
+            status: "usual" | "present" | "absent" | "half_day" | "paid_leave" | "delivered" | "skipped";
+        };
+        HisaabEntry: {
+            /** @description Payments: the part of an advance adjusted against the month */
+            advance_recovered: components["schemas"]["Money"];
+            amount: components["schemas"]["Money"];
+            /** Format: date-time */
+            created_at: string;
+            id: string;
+            /** @enum {string} */
+            kind: "advance" | "bonus" | "deduction" | "payment";
+            /** @description YYYY-MM the entry counts for */
+            month: string;
+            note?: string;
+            on_date: string;
+            /** @description The linked transaction (yours), if any */
+            transaction_id?: string;
+        };
+        HisaabEntryInput: {
+            /** @description Payments: the part of the outstanding advance to adjust against the month (422 advance_exceeds_outstanding beyond it) */
+            advance_recovered?: string;
+            /** @description Required unless a transaction is linked (then it is the transaction's amount) or a payment only recovers an advance */
+            amount?: string;
+            /** @description Advances and payments: record the expense now and link it */
+            expense?: components["schemas"]["HisaabExpenseInput"];
+            /** @enum {string} */
+            kind: "advance" | "bonus" | "deduction" | "payment";
+            /** @description YYYY-MM the entry counts for (default: the month of on_date; an advance always counts in its own month) */
+            month?: string;
+            note?: string;
+            /** @description YYYY-MM-DD, not in the future (default today, or the linked transaction's date) */
+            on_date?: string;
+            /** @description Advances and payments: your posted expense in the item's currency that pays no other entry */
+            transaction_id?: string;
+        };
+        HisaabExpenseInput: {
+            /** @description One of your accounts in the item's currency that is not closed */
+            account_id: string;
+            category_id?: string;
+            /** @description Default: "Salary: <label>", "Advance: <label>" or the label */
+            description?: string;
+        };
+        HisaabItem: {
+            /** @description Advances given minus what payments recovered */
+            advance_outstanding: components["schemas"]["Money"];
+            archived: boolean;
+            /** Format: date-time */
+            created_at: string;
+            currency: string;
+            /** @description The rate in force today */
+            current_rate: components["schemas"]["Money"];
+            deduct_absences: boolean;
+            /** @description A supply's usual daily quantity */
+            default_quantity?: string;
+            end_on?: string;
+            id: string;
+            /** @enum {string} */
+            kind: "helper" | "supply";
+            label: string;
+            notes?: string;
+            /** Format: int64 */
+            paid_leaves_per_month: number;
+            /** @enum {string} */
+            pay_basis: "monthly" | "per_day" | "per_unit";
+            /** @description Oldest first */
+            rates: components["schemas"]["HisaabRate"][];
+            /** @enum {string} */
+            role: "maid" | "cook" | "driver" | "nanny" | "cleaner" | "gardener" | "security" | "elder_care" | "milk" | "newspaper" | "tiffin" | "water" | "flowers" | "laundry" | "other";
+            start_on: string;
+            this_month: components["schemas"]["HisaabMonthSummary"];
+            today?: components["schemas"]["HisaabToday"];
+            /** @enum {string} */
+            unit?: "litre" | "packet" | "piece" | "can" | "meal" | "kg" | "other";
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: int32 */
+            version: number;
+            /** @description ISO weekdays (1 = Monday … 7 = Sunday) */
+            work_days: number[];
+        };
+        HisaabItemInput: {
+            currency: string;
+            /** @description Monthly helpers: deduct absences beyond the paid leaves (default false) */
+            deduct_absences?: boolean;
+            /** @description Supplies only (required): the usual daily quantity, up to 2 decimals, at most 1000 */
+            default_quantity?: string;
+            /** @description YYYY-MM-DD: the last day that counts */
+            end_on?: string;
+            /** @enum {string} */
+            kind: "helper" | "supply";
+            /** @description Your name for them, such as "Sunita (cook)" or "Milk" */
+            label: string;
+            notes?: string;
+            /**
+             * Format: int64
+             * @description Monthly helpers: absences not deducted each month (default 0)
+             */
+            paid_leaves_per_month?: number;
+            /**
+             * @description helper: monthly (default) or per_day; supply: per_unit. Cannot change later
+             * @enum {string}
+             */
+            pay_basis?: "monthly" | "per_day" | "per_unit" | "";
+            /** @description Monthly salary, day rate, or price per unit */
+            rate: string;
+            /**
+             * @description helper: maid, cook, driver, nanny, cleaner, gardener, security, elder_care, other; supply: milk, newspaper, tiffin, water, flowers, laundry, other
+             * @enum {string}
+             */
+            role: "maid" | "cook" | "driver" | "nanny" | "cleaner" | "gardener" | "security" | "elder_care" | "milk" | "newspaper" | "tiffin" | "water" | "flowers" | "laundry" | "other";
+            /** @description YYYY-MM-DD (default today) */
+            start_on?: string;
+            /**
+             * @description Supplies only (required)
+             * @enum {string}
+             */
+            unit?: "litre" | "packet" | "piece" | "can" | "meal" | "kg" | "other" | "";
+            /** @description ISO weekdays; default Monday to Saturday for a helper, every day for a supply */
+            work_days?: number[];
+        };
+        HisaabItemPatch: {
+            deduct_absences?: boolean;
+            default_quantity?: string;
+            /** @description YYYY-MM-DD, or "" to clear */
+            end_on?: string;
+            label?: string;
+            notes?: string;
+            /** Format: int64 */
+            paid_leaves_per_month?: number;
+            /** @enum {string} */
+            role?: "maid" | "cook" | "driver" | "nanny" | "cleaner" | "gardener" | "security" | "elder_care" | "milk" | "newspaper" | "tiffin" | "water" | "flowers" | "laundry" | "other";
+            /** Format: date */
+            start_on?: string;
+            /** @enum {string} */
+            unit?: "litre" | "packet" | "piece" | "can" | "meal" | "kg" | "other";
+            /** Format: int32 */
+            version: number;
+            work_days?: number[];
+        };
+        HisaabLine: {
+            amount: components["schemas"]["Money"];
+            /** @enum {string} */
+            code: "salary" | "extra_days" | "absence_deduction" | "day_pay" | "supply";
+            /** @description Days (halves as .5) or the quantity of the supply */
+            quantity: string;
+            /** @description Monthly salary, day rate or price per unit */
+            rate: components["schemas"]["Money"];
+            /** @description Taken away from the total */
+            subtract: boolean;
+            /**
+             * Format: int64
+             * @description salary, extra_days, absence_deduction: the month's working days the salary is divided by
+             */
+            working_days?: number;
+        };
+        HisaabMonth: {
+            /** Format: int64 */
+            absent_days: number;
+            /** @description All advances given minus all recovered, as of now */
+            advance_outstanding: components["schemas"]["Money"];
+            /** @description Advance adjusted against this month */
+            advance_recovered: components["schemas"]["Money"];
+            /** @description due − paid − advance_recovered; negative when you paid more */
+            balance: components["schemas"]["Money"];
+            /** @enum {string} */
+            balance_state: "to_pay" | "settled" | "overpaid";
+            bonuses: components["schemas"]["Money"];
+            currency: string;
+            days: components["schemas"]["HisaabDay"][];
+            deduct_absences: boolean;
+            deductions: components["schemas"]["Money"];
+            /** Format: int64 */
+            delivered_days: number;
+            /** @description earned + bonuses − deductions */
+            due: components["schemas"]["Money"];
+            /** @description The sum of the lines */
+            earned: components["schemas"]["Money"];
+            /** @description Money entries for this month, by date */
+            entries: components["schemas"]["HisaabEntry"][];
+            /** @description Monthly helpers: days worked on an off day */
+            extra_days: string;
+            /** Format: int64 */
+            half_days: number;
+            item_id: string;
+            /** @enum {string} */
+            kind: "helper" | "supply";
+            lines: components["schemas"]["HisaabLine"][];
+            /** @description YYYY-MM */
+            month: string;
+            paid: components["schemas"]["Money"];
+            /** Format: int64 */
+            paid_leave_days: number;
+            /** Format: int64 */
+            paid_leaves_per_month: number;
+            /** @enum {string} */
+            pay_basis: "monthly" | "per_day" | "per_unit";
+            /** @description The month is not over: days ahead count as usual */
+            projected: boolean;
+            /**
+             * Format: int64
+             * @description Helpers: working days within the dates
+             */
+            scheduled_days: number;
+            /** Format: int64 */
+            skipped_days: number;
+            total_quantity: string;
+            /** @description Monthly helpers with deductions: absences beyond the paid leaves */
+            unpaid_days: string;
+            /** @description Helpers: days worked (paid leave not included; halves as .5) */
+            worked_days: string;
+            /**
+             * Format: int64
+             * @description Working or delivery days in the whole month
+             */
+            working_days: number;
+        };
+        HisaabMonthSummary: {
+            /** @description due − settled; negative when you paid more */
+            balance: components["schemas"]["Money"];
+            /** @enum {string} */
+            balance_state: "to_pay" | "settled" | "overpaid";
+            /** @description Earned (or cost) plus bonuses minus deductions, for the whole month */
+            due: components["schemas"]["Money"];
+            /** @description YYYY-MM */
+            month: string;
+            /** @description The month is not over: days ahead count as usual */
+            projected: boolean;
+            /** @description Paid for the month plus the advance adjusted against it */
+            settled: components["schemas"]["Money"];
+        };
+        HisaabRate: {
+            amount: components["schemas"]["Money"];
+            effective_from: string;
+            id: string;
+        };
+        HisaabRateInput: {
+            amount: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: int32 */
+            version: number;
+        };
+        HisaabToday: {
+            date: string;
+            /** @description Set by you; otherwise the usual for the day */
+            marked: boolean;
+            quantity?: string;
+            /** @description A working or delivery day */
+            scheduled: boolean;
+            /** @enum {string} */
+            status: "present" | "absent" | "half_day" | "paid_leave" | "delivered" | "skipped" | "off";
+        };
+        HisaabVersionInput: {
+            /** Format: int32 */
+            version: number;
+        };
         HoldingAccountRef: {
             account_type: string;
             id: string;
@@ -25621,6 +26170,11 @@ export interface components {
              * @description Gift Register gifts per register
              */
             max_gifts: number;
+            /**
+             * Format: int64
+             * @description Household Help and Daily Hisaab helpers and supplies (archived ones included until deleted)
+             */
+            max_hisaab_items: number;
             /**
              * Format: int64
              * @description Investments holdings that are not archived
@@ -82727,6 +83281,1830 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-list": {
+        parameters: {
+            query?: {
+                /** @description current (default): not archived; archived; or all */
+                show?: "current" | "archived" | "all" | "";
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeListHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-create": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Client-generated unique key; retries return the original result */
+                "Idempotency-Key": string;
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HisaabItemInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    "Idempotent-Replayed"?: string;
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-get": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-delete": {
+        parameters: {
+            query: {
+                version: number;
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeEmpty"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-update": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HisaabItemPatch"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-archive": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HisaabVersionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-day-set": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+                /** @description YYYY-MM-DD */
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HisaabDayInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabMonth"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-entries": {
+        parameters: {
+            query?: {
+                /** @description Only this kind */
+                kind?: "advance" | "bonus" | "deduction" | "payment" | "";
+                /** @description meta.next_cursor of the previous page */
+                cursor?: string;
+                limit?: number;
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeListHisaabEntry"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-entry-add": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Client-generated unique key; retries return the original result */
+                "Idempotency-Key": string;
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HisaabEntryInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    "Idempotent-Replayed"?: string;
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabEntry"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-entry-delete": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeEmpty"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-month": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path: {
+                id: string;
+                /** @description YYYY-MM */
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabMonth"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-candidates": {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DD (default today): transactions within 15 days of it */
+                on?: string;
+                /** @description Exact amounts first */
+                amount?: string;
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeListHisaabCandidate"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-rate-set": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HisaabRateInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-rate-delete": {
+        parameters: {
+            query: {
+                version: number;
+            };
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+                rate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    "Retry-After": components["headers"]["RetryAfter"];
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "hisaab-restore": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Client kind. web uses HttpOnly cookies; android/ios receive tokens in the response body. */
+                "X-Montra-Client"?: components["parameters"]["MontraClient"];
+                /** @description Client application version (diagnostics and compatibility). */
+                "X-Client-Version"?: components["parameters"]["ClientVersion"];
+                /** @description Required for cookie-authenticated (web) unsafe requests: `csrf_token` from the auth response or the `montra_csrf` cookie. */
+                "X-CSRF-Token"?: components["parameters"]["CSRFToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HisaabVersionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvelopeHisaabItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": components["headers"]["RequestID"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     "X-Request-ID": components["headers"]["RequestID"];
                     [name: string]: unknown;

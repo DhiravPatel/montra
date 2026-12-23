@@ -258,6 +258,11 @@ export function LimitsPage() {
               meaning={t('privacySettings.limits.renewalDocumentsHelp')}
             />
             <LimitRow
+              label={t('privacySettings.limits.hisaabItems')}
+              value={number(data.max_hisaab_items)}
+              meaning={t('privacySettings.limits.hisaabItemsHelp')}
+            />
+            <LimitRow
               label={t('privacySettings.limits.trackedProducts')}
               value={number(data.max_tracked_products)}
               meaning={t('privacySettings.limits.trackedProductsHelp')}

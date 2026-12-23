@@ -170,6 +170,7 @@ const messages = {
   'nav.taxSaver': 'टैक्स सेवर',
   'nav.insurance': 'बीमा',
   'nav.renewals': 'नवीनीकरण',
+  'nav.hisaab': 'घर का हिसाब',
   'nav.moneyMap': 'मनी मैप',
   'nav.gifts': 'उपहार रजिस्टर',
   'nav.categories': 'श्रेणियाँ',

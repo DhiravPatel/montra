@@ -256,6 +256,9 @@ const messages = {
   'privacySettings.limits.renewalDocuments': 'Renewal documents',
   'privacySettings.limits.renewalDocumentsHelp':
     'Renewals and Documents, archived ones included until you delete them.',
+  'privacySettings.limits.hisaabItems': 'Household helpers and supplies',
+  'privacySettings.limits.hisaabItemsHelp':
+    'Household hisaab helpers and daily supplies, archived ones included until you delete them.',
   'privacySettings.limits.trackedProducts': 'Price Book products',
   'privacySettings.limits.trackedProductsHelp':
     'Products you track in My Price Book, archived ones included.',

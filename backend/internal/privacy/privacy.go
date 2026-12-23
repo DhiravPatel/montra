@@ -344,6 +344,12 @@ var exportSections = []struct{ name, sql string }{
 	// reminder markers.
 	{"renewal_documents", `select to_jsonb(d) from renewal_documents d where user_id = $1`},
 	{"renewal_reminders", `select to_jsonb(r) from renewal_reminders r where user_id = $1`},
+	// Household Help and Daily Hisaab: your helpers and daily supplies, their rates, the days you marked and the money
+	// entries (advances, bonuses, deductions, payments).
+	{"hisaab_items", `select to_jsonb(i) from hisaab_items i where user_id = $1`},
+	{"hisaab_rates", `select to_jsonb(r) from hisaab_rates r where user_id = $1`},
+	{"hisaab_days", `select to_jsonb(d) from hisaab_days d where user_id = $1`},
+	{"hisaab_entries", `select to_jsonb(e) from hisaab_entries e where user_id = $1`},
 	// Cash-flow Forecast: your settings (horizon, pending, alerts), per-account options (spending account, buffer, default
 	// account), planned items (done and removed ones included), and the low-balance alert markers.
 	{"forecast_settings", `select to_jsonb(s) from forecast_settings s where user_id = $1`},
@@ -993,6 +999,11 @@ func (s *Service) deleteAccount(ctx context.Context, requestID uuid.UUID) error 
 			// Renewals and Documents is private: documents go, with their reminder markers.
 			`delete from renewal_reminders where user_id = $1`,
 			`delete from renewal_documents where user_id = $1`,
+			// Household Help and Daily Hisaab is private. Entries first: they link transactions.
+			`delete from hisaab_entries where user_id = $1`,
+			`delete from hisaab_days where user_id = $1`,
+			`delete from hisaab_rates where user_id = $1`,
+			`delete from hisaab_items where user_id = $1`,
 			// The Cash-flow Forecast is private: planned items, per-account options, settings and alert markers. Before
 			// transactions and accounts, which planned items and options link to.
 			`delete from forecast_planned_items where user_id = $1`,

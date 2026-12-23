@@ -2570,16 +2570,18 @@ fallback.
 
 <!-- BEGIN GENERATED: error codes (scripts/docs/gen_error_codes.py) -->
 
-### 422 `DOMAIN_RULE_VIOLATION` (311 codes)
+### 422 `DOMAIN_RULE_VIOLATION` (315 codes)
 
 | Code | Example message |
 |---|---|
 | `account_inactive` | This account is archived or closed. Restore it to add transactions. |
-| `account_not_eligible` | Choose an account in the policy's currency that is not closed. |
+| `account_not_eligible` | Choose an account in the item's currency that is not closed. |
 | `account_not_liability` | Choose a loan or credit card account: a loan belongs to a liability account. |
 | `account_restricted` | Your account cannot take part in communities right now. |
 | `accounts_inactive` | Both accounts must be active. |
 | `action_unavailable` | Group proposals are not available here. |
+| `advance_exceeds_outstanding` | This is more than the advance still to recover. |
+| `advance_in_use` | Payments already recovered this advance. Remove those payments first. |
 | `already_deleted` | The author already deleted this. |
 | `always_on_category` | Security and account emails cannot be turned off. |
 | `amount_below_refunds` | The amount cannot be lower than the refunds already recorded … |
@@ -2683,7 +2685,7 @@ fallback.
 | `event_not_supported` | This change cannot be recorded on this loan: the lender's schedule or the no-cost offer decides it. |
 | `events_overlap` | This overlaps another change on the loan. |
 | `expense_in_claim` | This expense is already in a claim. An expense can be in only one open claim. |
-| `expense_unavailable` | Recording the expense is not available right now. Link an existing transaction instead. |
+| `expense_unavailable` | Recording the expense is not available right now. |
 | `file_not_attachable` | This file cannot be attached to a transaction. |
 | `file_not_ready` | Finish uploading the file before attaching it. |
 | `fuel_fill_required` | This fuel is linked to a vehicle: record it as a fill-up with the litres and odometer reading so mileage counts it. |
@@ -2713,6 +2715,7 @@ fallback.
 | `invitation_only` | This community is invitation only. |
 | `iou_not_shared` | Only shared loans take proposals; edit a private record directly. |
 | `iou_read_only` | This record is read-only now; its history stays visible. |
+| `item_archived` | Restore this first to change its days or money. |
 | `item_ended` | This item's life has ended, so it cannot be changed. Its history is kept. |
 | `item_loan_not_shared` | Only shared item loans take proposals; edit a private record directly. |
 | `item_on_loan` | This item is lent through Lend & Borrow. Record it returned there first. |
@@ -2738,6 +2741,7 @@ fallback.
 | `kitty_rollover_holder` | Roll over only into a kitty with the same holder: the leftover stays with them. Hand one kitty over first, or return the leftover. |
 | `kitty_rollover_target` | Roll over into another open kitty of this group. |
 | `kitty_treat_pending` | Every member answers the treat first; you can move what you owe or are owed after that. |
+| `last_rate` | Keep at least one rate. Change it instead. |
 | `leaderboard_opt_in_required` | Join the challenge and choose to appear on the leaderboard to see it. |
 | `lender_row_invalid` | A row of the lender's table does not add up: installment = interest + principal, numbers in order and dates increasing. |
 | `lending_link_amount_mismatch` | The transaction must have exactly the loan's amount and currency. |
@@ -2862,7 +2866,7 @@ fallback.
 | `too_many_claims` | An item can keep up to 50 claims. |
 | `too_many_documents` | An item can keep up to 60 documents and photos. |
 | `too_many_schedules` | An item can have up to 10 service schedules. |
-| `transaction_mismatch` | This transaction cannot pay the premium (it must be your posted expense in the policy's currency). |
+| `transaction_mismatch` | This transaction cannot be linked (it must be your posted expense in the item's currency). |
 | `transaction_not_active` | This transaction was deleted or is no longer an expense, so it cannot be added to a group. |
 | `transaction_not_eligible` | Choose a posted transaction (not voided or deleted). |
 | `transaction_not_usable` | This transaction cannot back a Tax Saver entry. |

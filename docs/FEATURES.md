@@ -6794,6 +6794,125 @@ Backend `internal/renewals`, `internal/app/renewals_wiring.go`; web
 No file or photo storage, no full document numbers, no sharing a document
 with family members, no mobile screens yet.
 
+### 3.56 Household Help and Daily Hisaab
+
+#### What a person can do
+
+Under **Money → Household hisaab** (`/hisaab`) a person keeps the everyday
+accounts of their home. They can:
+
+- add a **helper** (maid, cook, driver, nanny, cleaner, gardener, security
+  guard, elder care, other) paid a **monthly salary** or **per day**, with
+  their working days (Monday to Saturday by default), and optionally deduct
+  absences beyond a number of **paid leaves** a month (off by default);
+- add a **daily supply** (milk, newspaper, tiffin, water cans, flowers,
+  ironing, other) with its unit, usual daily quantity, delivery days (every
+  day by default) and price per unit;
+- mark **only the days that were different**: absent, half day, paid leave
+  or an extra day on a day off for a helper; skipped or a different quantity
+  for a supply. Every other working or delivery day counts as usual. Today
+  can be marked in one tap from the list;
+- see each **month** as a calendar and as a **sum, line by line** — "26
+  days × ₹6,000 ÷ 27 working days", "unpaid absences", "46 L × ₹60" — then
+  bonuses and deductions, what was paid, the advance adjusted and the
+  **balance** (to pay, settled or paid more). A month that is not over
+  counts the days ahead as usual and says so;
+- record a **payment** for a month, give an **advance**, add a **bonus**
+  (such as a festival bonus) or a **deduction**. A payment can adjust part
+  of the outstanding advance. A payment or advance can stay a note, be
+  **recorded as an expense** from an account now, or **link a transaction**
+  already recorded (posted expenses in the same currency within 15 days,
+  exact amounts first);
+- set a **new rate from a date** (a raise, a new milk price): earlier days
+  keep the rate they had;
+- edit, archive (read-only, out of the list), restore and delete.
+
+#### How it works end to end
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/hisaab?show=current\|archived\|all` | Helpers then supplies, with today and this month's due, settled and balance |
+| POST | `/hisaab` | Add (Idempotency-Key), with its first rate from the start date |
+| GET | `/hisaab/{id}` | One item with its rates and the advance outstanding |
+| PATCH | `/hisaab/{id}` | Edit (versioned); kind, currency and pay basis never change |
+| DELETE | `/hisaab/{id}?version=` | Delete with its days, rates and money (versioned) |
+| POST | `/hisaab/{id}/rates` | Set the rate from a date (versioned on the item) |
+| DELETE | `/hisaab/{id}/rates/{rate_id}?version=` | Remove a rate; the last one stays |
+| GET | `/hisaab/{id}/months/{YYYY-MM}` | The month: every day, the lines, the money and the balance |
+| PUT | `/hisaab/{id}/days/{date}` | Mark a day, or `usual` to clear it; returns the month |
+| POST | `/hisaab/{id}/entries` | Add an advance, bonus, deduction or payment (Idempotency-Key) |
+| GET | `/hisaab/{id}/entries` | Money entries, newest first (cursor-paged) |
+| DELETE | `/hisaab/{id}/entries/{entry_id}` | Remove a money entry |
+| GET | `/hisaab/{id}/payment-candidates` | Transactions that could be linked |
+| POST | `/hisaab/{id}/archive`, `/restore` | Archive or restore (versioned) |
+
+1. The month is computed on every request by `internal/domain/hisaabcalc`
+   from the item, its rates and the stored marks; nothing derived is stored.
+2. **Monthly salary**: each working day within the item's dates is worth
+   the salary in force that day ÷ the month's working days (so a full
+   month pays exactly the salary, a part month and a raise are prorated).
+   An extra day on a day off adds one such day. With deductions on,
+   absences (a half day counts ½) beyond the paid leaves, taken in date
+   order, are taken off at the same day value. Paid leave is never deducted.
+3. **Per day**: days worked × the day rate (a half day ½, paid leave 1).
+4. **Supply**: the quantity delivered each day × the price in force that
+   day.
+5. Each line is rounded once (half up, in minor units) and the total is the
+   sum of the lines, so the sum shown always adds up. Due = lines + bonuses
+   − deductions; balance = due − paid − advance adjusted.
+
+#### Rules and safeguards
+
+- A day can be marked within the item's dates (`outside_dates`) and up to
+  62 days ahead (`too_far_ahead`); absent and paid leave only on a working
+  day (`status_not_allowed`). A mark equal to the usual is not stored. Marks
+  that stop fitting after the working days change are ignored.
+- Entries are never edited (delete and add again). An advance cannot be
+  adjusted beyond what is outstanding (`advance_exceeds_outstanding`), and
+  an advance that a payment adjusted cannot be removed first
+  (`advance_in_use`). A linked transaction must be the person's own posted
+  expense in the item's currency, for the entry's amount
+  (`transaction_mismatch`), and links at most one entry
+  (`transaction_already_linked`). Removing an entry or an item never
+  changes a transaction.
+- An archived item is read-only (`item_archived`); every month stays
+  readable.
+- Months from a year before the start date to next month
+  (`month_out_of_range`).
+- Labels and notes are cleaned (`contains_secret`). At most 50 items per
+  person (`record_limit_reached`, shown on **Settings → Limits**), 120
+  rates and 5,000 money entries per item.
+- Owner-only RLS; anyone else gets 404. Items, rates, day marks and money
+  entries are in the data export and removed with the account.
+
+#### Web
+
+`web/src/features/hisaab`: the list (helpers and supplies, still to pay
+this month per currency, today's one-tap marks), new and edit pages, and
+the item page (month picker, calendar with a dialog per day, the sum, the
+money with its dialogs, rates).
+
+#### Mobile
+
+Not yet available (planned).
+
+#### Data
+
+`hisaab_items`, `hisaab_rates`, `hisaab_days`, `hisaab_entries` (migration
+`20261223000085_household_hisaab.sql`).
+
+#### Where it lives
+
+Backend `internal/hisaab`, `internal/domain/hisaabcalc`; web
+`web/src/features/hisaab`. Tests: `backend/internal/domain/hisaabcalc`
+(unit), `backend/tests/api/hisaab_test.go`,
+`backend/tests/rls/hisaab_test.go`, `web/src/features/hisaab/**/*.test.ts(x)`.
+
+#### Limits and not yet available
+
+No reminders, no shared household view, no salary slips, no mobile screens
+yet.
+
 ## 4. Quality and operations
 
 ### Test layers

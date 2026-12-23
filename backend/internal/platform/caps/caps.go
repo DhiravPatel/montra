@@ -31,6 +31,7 @@ const (
 	OpenPlannedItems   = 200  // Cash-flow Forecast planned items that are still open (done and removed ones do not count)
 	Policies           = 200  // Insurance Tracker policies (ended ones included until deleted)
 	RenewalDocuments   = 300  // Renewals and Documents (archived ones included until deleted)
+	HisaabItems        = 50   // Household Help and Daily Hisaab helpers and supplies (archived ones included until deleted)
 )
 
 // Caps on Investments records kept as history, per holding (voided ones

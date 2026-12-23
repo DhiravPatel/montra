@@ -574,6 +574,19 @@ linters:
             - montra/backend/internal/notifications
             - montra/backend/internal/platform
             - montra/backend/internal/store
+        feature-hisaab:
+          list-mode: lax
+          files:
+            - "**/internal/hisaab/**"
+          deny:
+            - pkg: montra/backend/internal/
+              desc: "feature hisaab may import only shared packages and finance (ARCH-004; privacy reads it directly; add new edges deliberately in backend/.golangci.yml)"
+          allow:
+            - montra/backend/internal/apitypes
+            - montra/backend/internal/domain
+            - montra/backend/internal/finance
+            - montra/backend/internal/platform
+            - montra/backend/internal/hisaab
         feature-renewals:
           list-mode: lax
           files:

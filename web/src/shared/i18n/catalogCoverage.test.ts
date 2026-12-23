@@ -79,6 +79,7 @@ const TRANSLATED_PREFIXES = [
   'shopping.',
   'insurance.',
   'renewals.',
+  'hisaab.',
 ];
 
 describe('Hindi catalog coverage', () => {

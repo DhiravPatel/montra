@@ -145,6 +145,9 @@ export const paths = Object.freeze({
   /** Renewals and Documents (FEATURES §3.55): expiry dates and reminders, labels and last 4 characters only. */
   renewals: '/renewals',
   renewalsNew: '/renewals/new',
+  /** Household Help and Daily Hisaab (§3.56): helpers' attendance and salary, daily supplies. */
+  hisaab: '/hisaab',
+  hisaabNew: '/hisaab/new',
   /** Year in Review (WAVE3 §8): monthly and yearly recaps with a privacy-safe share card. */
   yearInReview: '/year-in-review',
   /** Money Map & Trusted Contact (PENDING_FEATURE §8): your map, and people who trust you. */
@@ -231,6 +234,8 @@ export const holdingPath = (id: string) =>
 export const policyPath = (id: string) => `${paths.insurance}/policies/${encodeURIComponent(id)}`;
 export const policyEditPath = (id: string) => `${policyPath(id)}/edit`;
 export const renewalPath = (id: string) => `${paths.renewals}/${encodeURIComponent(id)}`;
+export const hisaabItemPath = (id: string) => `${paths.hisaab}/${encodeURIComponent(id)}`;
+export const hisaabEditPath = (id: string) => `${hisaabItemPath(id)}/edit`;
 export const renewalEditPath = (id: string) => `${renewalPath(id)}/edit`;
 export const shoppingListPath = (id: string) => `${paths.shopping}/${encodeURIComponent(id)}`;
 /**

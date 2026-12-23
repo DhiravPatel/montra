@@ -54,7 +54,8 @@
   "3.52": "shopping",
   "3.53": "healthcheck",
   "3.54": "weeklyreview",
-  "3.55": "renewals"
+  "3.55": "renewals",
+  "3.56": "hisaab"
  },
  "providers": [
   {

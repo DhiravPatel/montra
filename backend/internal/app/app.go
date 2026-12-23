@@ -35,6 +35,7 @@ import (
 	"montra/backend/internal/goals"
 	"montra/backend/internal/groups"
 	"montra/backend/internal/healthcheck"
+	"montra/backend/internal/hisaab"
 	"montra/backend/internal/imports"
 	"montra/backend/internal/insights"
 	"montra/backend/internal/insurance"
@@ -161,6 +162,8 @@ type Services struct {
 	Insurance *insurance.Service
 	// Renewals is Renewals and Documents (§3.55).
 	Renewals *renewals.Service
+	// Hisaab is Household Help and Daily Hisaab (§3.56).
+	Hisaab *hisaab.Service
 	// Cards is Credit Card Manager (§3.44, ADR-061).
 	Cards *cards.Service
 	// TaxSaver is the Tax Saver Tracker (India) (§3.47, ADR-064).
@@ -298,6 +301,8 @@ func NewServices(d Deps) (*Services, error) {
 	wireInvestments(s, d)
 	wireInsurance(s, d)
 	wireRenewals(s, d)
+	// Household Help and Daily Hisaab: payments and advances can record or link a transaction; nothing reads it back.
+	s.Hisaab = &hisaab.Service{DB: d.DB, Finance: s.Finance}
 	wireTaxSaver(s, d)
 	s.Cards = &cards.Service{DB: d.DB, Finance: s.Finance}
 	wireCards(s)
@@ -361,6 +366,7 @@ func RegisterRoutes(api huma.API, s *Services) {
 	s.Investments.Routes(api)
 	s.Insurance.Routes(api)
 	s.Renewals.Routes(api)
+	s.Hisaab.Routes(api)
 	s.Cards.Routes(api)
 	s.TaxSaver.Routes(api)
 	s.YearReview.Routes(api)

@@ -54,6 +54,7 @@ type Limits struct {
 	MaxCards              int         `json:"max_cards" doc:"Credit Card Manager cards that are not archived"`
 	MaxPolicies           int         `json:"max_policies" doc:"Insurance Tracker policies (ended ones included until deleted)"`
 	MaxRenewalDocuments   int         `json:"max_renewal_documents" doc:"Renewals and Documents (archived ones included until deleted)"`
+	MaxHisaabItems        int         `json:"max_hisaab_items" doc:"Household Help and Daily Hisaab helpers and supplies (archived ones included until deleted)"`
 	MaxOpenPlannedItems   int         `json:"max_open_planned_items" doc:"Cash-flow Forecast planned items that are still open"`
 	MaxGifts              int         `json:"max_gifts" doc:"Gift Register gifts per register"`
 	MaxGiftFamilies       int         `json:"max_gift_families" doc:"Gift Register family and person cards per register"`
@@ -91,7 +92,7 @@ func (s *Service) Get(ctx context.Context) (*Limits, error) {
 		StorageQuotaBytes: s.Cfg.Storage.UserQuotaBytes, MaxUploadBytes: s.Cfg.Storage.MaxUploadBytes, ImportMaxRows: statement.DefaultLimits.MaxRows,
 		MaxOpenRecurringRules: caps.OpenRecurringRules, MaxOpenBills: caps.OpenBills,
 		MaxOpenSubscriptions: caps.OpenSubscriptions, MaxOpenGoals: caps.OpenGoals, MaxOpenWishlistItems: caps.OpenWishlistItems,
-		MaxOpenIOUs: caps.OpenIOUs, MaxOpenItemLoans: caps.OpenItemLoans, MaxOwnedItems: caps.OwnedItems, MaxActiveLoans: caps.ActiveLoans, MaxHoldings: caps.Holdings, MaxCards: caps.Cards, MaxPolicies: caps.Policies, MaxRenewalDocuments: caps.RenewalDocuments, MaxOpenPlannedItems: caps.OpenPlannedItems,
+		MaxOpenIOUs: caps.OpenIOUs, MaxOpenItemLoans: caps.OpenItemLoans, MaxOwnedItems: caps.OwnedItems, MaxActiveLoans: caps.ActiveLoans, MaxHoldings: caps.Holdings, MaxCards: caps.Cards, MaxPolicies: caps.Policies, MaxRenewalDocuments: caps.RenewalDocuments, MaxHisaabItems: caps.HisaabItems, MaxOpenPlannedItems: caps.OpenPlannedItems,
 		MaxGifts: caps.GiftRecords, MaxGiftFamilies: caps.GiftFamilies, MaxTrackedProducts: caps.TrackedProducts, MaxPricePoints: caps.PricePoints,
 		SupportRequestsPerDay: support.DailyCap, DeletionGraceDays: int(s.Cfg.Product.Retention.DeletionGrace / (24 * time.Hour)),
 		ExportDownloadDays: int(s.Cfg.Product.Retention.ExportFiles / (24 * time.Hour)),

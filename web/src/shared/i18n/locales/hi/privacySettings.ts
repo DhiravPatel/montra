@@ -259,6 +259,9 @@ const messages = {
   'privacySettings.limits.renewalDocuments': 'नवीनीकरण दस्तावेज़',
   'privacySettings.limits.renewalDocumentsHelp':
     'नवीनीकरण और दस्तावेज़, संग्रहीत भी, जब तक आप उन्हें हटाते नहीं।',
+  'privacySettings.limits.hisaabItems': 'घरेलू मददगार और सप्लाई',
+  'privacySettings.limits.hisaabItemsHelp':
+    'घर के हिसाब के मददगार और रोज़ की सप्लाई, संग्रहीत भी, जब तक आप उन्हें हटाते नहीं।',
   'privacySettings.limits.trackedProducts': 'प्राइस बुक प्रोडक्ट',
   'privacySettings.limits.trackedProductsHelp':
     'मेरी प्राइस बुक में आपके ट्रैक किए प्रोडक्ट, संग्रहित भी।',

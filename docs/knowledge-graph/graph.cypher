@@ -295,11 +295,13 @@ UNWIND [
   {`id`: 'err:VERSION_CONFLICT', `props`: {`http_status`: [409], `kind`: 'top', `label`: 'VERSION_CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:account_already_linked', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'account_already_linked', `message`: 'This loan is already recorded in one of your accounts.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:account_inactive', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'account_inactive', `message`: 'This account is archived or closed. Restore it to add transactions.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
-  {`id`: 'err:account_not_eligible', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'account_not_eligible', `message`: 'Choose an account in the policy\'s currency that is not closed.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:account_not_eligible', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'account_not_eligible', `message`: 'Choose an account in the item\'s currency that is not closed.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:account_not_liability', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'account_not_liability', `message`: 'Choose a loan or credit card account: a loan belongs to a liability account.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:account_restricted', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'account_restricted', `message`: 'Your account cannot take part in communities right now.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:accounts_inactive', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'accounts_inactive', `message`: 'Both accounts must be active.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:action_unavailable', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'action_unavailable', `message`: 'Group proposals are not available here.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:advance_exceeds_outstanding', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'advance_exceeds_outstanding', `message`: 'This is more than the advance still to recover.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:advance_in_use', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'advance_in_use', `message`: 'Payments already recovered this advance. Remove those payments first.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:already_answered', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'already_answered', `message`: 'You already answered.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:already_carried_over', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'already_carried_over', `message`: 'This list\'s unticked items were already carried to a new list.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:already_contact', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'already_contact', `message`: 'This person is already one of your trusted contacts.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
@@ -454,7 +456,7 @@ UNWIND [
   {`id`: 'err:expense_already_recorded', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'expense_already_recorded', `message`: 'This expense is already recorded in your account.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:expense_deleted', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'expense_deleted', `message`: 'This expense was deleted.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:expense_in_claim', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'expense_in_claim', `message`: 'This expense is already in a claim. An expense can be in only one open claim.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
-  {`id`: 'err:expense_unavailable', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'expense_unavailable', `message`: 'Recording the expense is not available right now. Link an existing transaction instead.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:expense_unavailable', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'expense_unavailable', `message`: 'Recording the expense is not available right now.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:family_has_gifts', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'family_has_gifts', `message`: 'This family has gifts recorded. Archive the card instead.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:field_not_allowed', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'field_not_allowed', `message`: 'This section does not use this field.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:file_in_use', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'file_in_use', `message`: 'This file is already a page of another receipt.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
@@ -503,25 +505,27 @@ UNWIND [
   {`id`: 'err:invalid_pair', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invalid_pair', `message`: 'Choose one pending and one posted transaction in the same direction.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:invalid_parent', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invalid_parent', `message`: 'Reply to a comment on this post.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:invalid_phone', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invalid_phone', `message`: 'Enter a phone number with + and the country code, 10 digits, a short helpline number or a toll-free 1800 number.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
+  {`id`: 'err:invalid_quantity', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invalid_quantity', `message`: 'Enter a quantity above 0 and up to 1000, with at most 2 decimals.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:invalid_status_transition', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invalid_status_transition', `message`: 'A budget cannot move from ', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:invalid_topic', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invalid_topic', `message`: 'Topics are short words (letters, digits, spaces, hyphens); topic ', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:invalid_type', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invalid_type', `message`: 'Credit cards and loans go in Loans and liabilities; other accounts go in Accounts.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:inventory_too_large', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'inventory_too_large', `message`: 'The inventory is too large for a PDF. Export CSV instead.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:invitation_inactive', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'invitation_inactive', `message`: 'This invitation is no longer active.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:invitation_not_pending', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'invitation_not_pending', `message`: 'This invitation was already answered or withdrawn.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
-  {`id`: 'err:invitation_only', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invitation_only', `message`: 'This community is invitation only.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
-  {`id`: 'err:invitation_used', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'invitation_used', `message`: 'This invitation was already ', `top_code`: 'CONFLICT', `type`: 'error_code'}},
-  {`id`: 'err:iou_not_confirmed', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'iou_not_confirmed', `message`: 'Confirm the loan before recording it in your account.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
-  {`id`: 'err:iou_not_declined', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'iou_not_declined', `message`: 'Only a declined loan\'s transfer is resolved here.', `top_code`: 'CONFLICT', `type`: 'error_code'}}
+  {`id`: 'err:invitation_only', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'invitation_only', `message`: 'This community is invitation only.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}}
 ] AS row
 MERGE (n:Entity {id: row.id})
 SET n:ErrorCode, n += row.props;
 UNWIND [
+  {`id`: 'err:invitation_used', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'invitation_used', `message`: 'This invitation was already ', `top_code`: 'CONFLICT', `type`: 'error_code'}},
+  {`id`: 'err:iou_not_confirmed', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'iou_not_confirmed', `message`: 'Confirm the loan before recording it in your account.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
+  {`id`: 'err:iou_not_declined', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'iou_not_declined', `message`: 'Only a declined loan\'s transfer is resolved here.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:iou_not_draft', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'iou_not_draft', `message`: 'Only a draft can be sent.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:iou_not_open', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'iou_not_open', `message`: 'This loan is no longer open.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:iou_not_pending', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'iou_not_pending', `message`: 'This loan is not waiting for confirmation.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:iou_not_shared', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'iou_not_shared', `message`: 'Only shared loans take proposals; edit a private record directly.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:iou_read_only', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'iou_read_only', `message`: 'This record is read-only now; its history stays visible.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:item_archived', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'item_archived', `message`: 'Restore this first to change its days or money.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:item_ended', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'item_ended', `message`: 'This item\'s life has ended, so it cannot be changed. Its history is kept.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:item_loan_acknowledged', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'item_loan_acknowledged', `message`: 'This was already answered.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:item_loan_closed', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'item_loan_closed', `message`: 'This item loan is already closed.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
@@ -559,6 +563,7 @@ UNWIND [
   {`id`: 'err:kitty_state', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'kitty_state', `message`: 'This kitty can\'t do that in its current state.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:kitty_treat_answered', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'kitty_treat_answered', `message`: 'You already answered this treat.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:kitty_treat_pending', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'kitty_treat_pending', `message`: 'Every member answers the treat first; you can move what you owe or are owed after that.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:last_rate', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'last_rate', `message`: 'Keep at least one rate. Change it instead.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:last_sign_in_method', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'last_sign_in_method', `message`: 'Google is the only way to sign in to this account. Set a password or add a passkey first.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:leaderboard_opt_in_required', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'leaderboard_opt_in_required', `message`: 'Join the challenge and choose to appear on the leaderboard to see it.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:lender_row_invalid', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'lender_row_invalid', `message`: 'A row of the lender\'s table does not add up: installment = interest + principal, numbers in order and dates increasing.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
@@ -588,6 +593,7 @@ UNWIND [
   {`id`: 'err:merge_target_must_be_top_level', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'merge_target_must_be_top_level', `message`: 'A category with subcategories can only be merged into a top-level category.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:moderators_only', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'moderators_only', `message`: 'Only moderators can mark a post as verified guidance.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:money_map_not_started', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'money_map_not_started', `message`: 'Start your Money Map first.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:month_out_of_range', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'month_out_of_range', `message`: 'Choose a month from a year before the start date to next month.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:moratorium_past_end', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'moratorium_past_end', `message`: 'Keeping the end date leaves no installment after this moratorium. Choose to extend the tenure instead.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:must_be_future', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'must_be_future', `message`: 'The closing time must be in the future.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:name_taken', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'name_taken', `message`: 'A category with this name already exists at this level.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
@@ -627,6 +633,7 @@ UNWIND [
   {`id`: 'err:one_default_account_per_currency', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'one_default_account_per_currency', `message`: 'Choose one default account per currency.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:original_not_refundable', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'original_not_refundable', `message`: 'Only active expenses can be refunded or reimbursed.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:original_voided', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'original_voided', `message`: 'Restore the original transaction first.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:outside_dates', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'outside_dates', `message`: 'This day is outside the start date and the last day.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:own_content', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'own_content', `message`: 'Ask another moderator to act on your own content or account.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:owned_item_not_available', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'owned_item_not_available', `message`: 'This item cannot be lent now (it is ', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:owner_cannot_leave', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'owner_cannot_leave', `message`: 'This is your own register. Remove your co-editor instead.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
@@ -754,11 +761,16 @@ UNWIND [
   {`id`: 'err:splitwise_rate_required', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'splitwise_rate_required', `message`: 'Enter a rate for each currency other than the group\'s.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:splitwise_rows_already_imported', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'splitwise_rows_already_imported', `message`: 'Some of these rows were imported meanwhile; open the import again.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:splitwise_totals_mismatch', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'splitwise_totals_mismatch', `message`: 'The rebuilt balances don\'t match the file\'s Total balance row, so nothing was imported.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:status_not_allowed', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'status_not_allowed', `message`: 'This mark does not fit this day.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:storage_quota_exceeded', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'storage_quota_exceeded', `message`: 'This upload would exceed your … MB storage allowance. Delete files you no longer need first.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:subscription_inactive', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'subscription_inactive', `message`: 'Reactivate the subscription before recording new payments.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:subscription_not_cancelled', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'subscription_not_cancelled', `message`: 'Only a cancelled subscription has a cancellation date.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:suggestion_not_pending', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'suggestion_not_pending', `message`: 'This proposal was already confirmed, dismissed or undone.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
-  {`id`: 'err:sums_differ', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'sums_differ', `message`: 'The statement side (', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:sums_differ', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'sums_differ', `message`: 'The statement side (', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:ErrorCode, n += row.props;
+UNWIND [
   {`id`: 'err:sync_running', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'sync_running', `message`: 'A sync is already running.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:task_nothing_to_do', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'task_nothing_to_do', `message`: 'This task has nothing to do this week.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:tax_amount_too_large', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tax_amount_too_large', `message`: 'These amounts are too large to add up.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
@@ -766,11 +778,7 @@ UNWIND [
   {`id`: 'err:tax_pack_too_large', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tax_pack_too_large', `message`: 'The proofs are too large for one proof pack (40 MB). Export it without proofs.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:tax_year_empty', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tax_year_empty', `message`: 'Add an entry or confirm a source before exporting a proof pack.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:tax_year_locked', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tax_year_locked', `message`: 'This financial year is locked. Unlock it to change its entries.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
-  {`id`: 'err:tax_year_not_locked', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tax_year_not_locked', `message`: 'This financial year is not locked.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:ErrorCode, n += row.props;
-UNWIND [
+  {`id`: 'err:tax_year_not_locked', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tax_year_not_locked', `message`: 'This financial year is not locked.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:tax_year_not_supported', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tax_year_not_supported', `message`: 'Montra has no limits table for this financial year yet.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:template_amount_required', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'template_amount_required', `message`: 'Enter the amount to use this template.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:template_needs_fixing', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'template_needs_fixing', `message`: 'This template points at something that is archived or deleted. Edit it, or open the full form.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
@@ -778,7 +786,9 @@ UNWIND [
   {`id`: 'err:tenure_limit_exceeded', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'tenure_limit_exceeded', `message`: 'At this EMI the loan would run past 600 installments. Choose to change the EMI instead.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:terms_need_acceptance', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'terms_need_acceptance', `message`: 'The other person must accept changes to a confirmed loan; propose the change instead.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:timeout', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'timeout', `top_code`: 'DUPLICATE', `type`: 'error_code'}},
+  {`id`: 'err:too_far_ahead', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'too_far_ahead', `message`: 'You can mark days up to two months ahead.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:too_few', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'too_few', `message`: 'Give at least two options.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
+  {`id`: 'err:too_large', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'too_large', `message`: 'This amount is too large.', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:too_many', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'too_many', `message`: 'Add up to ', `top_code`: 'VALIDATION_ERROR', `type`: 'error_code'}},
   {`id`: 'err:too_many_claims', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'too_many_claims', `message`: 'An item can keep up to 50 claims.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:too_many_documents', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'too_many_documents', `message`: 'An item can keep up to 60 documents and photos.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
@@ -786,7 +796,7 @@ UNWIND [
   {`id`: 'err:transaction_already_linked', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'transaction_already_linked', `message`: 'This transaction is already recorded as money lent, borrowed or repaid.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:transaction_already_matched', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'transaction_already_matched', `message`: 'A transaction is already matched or reconciled.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
   {`id`: 'err:transaction_already_used', `props`: {`http_status`: [409], `kind`: 'detail', `label`: 'transaction_already_used', `message`: 'This transaction already backs another Tax Saver entry.', `top_code`: 'CONFLICT', `type`: 'error_code'}},
-  {`id`: 'err:transaction_mismatch', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'transaction_mismatch', `message`: 'This transaction cannot pay the premium (it must be your posted expense in the policy\'s currency).', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
+  {`id`: 'err:transaction_mismatch', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'transaction_mismatch', `message`: 'This transaction cannot be linked (it must be your posted expense in the item\'s currency).', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:transaction_not_active', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'transaction_not_active', `message`: 'This transaction was deleted or is no longer an expense, so it cannot be added to a group.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:transaction_not_eligible', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'transaction_not_eligible', `message`: 'Choose a posted transaction (not voided or deleted).', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
   {`id`: 'err:transaction_not_usable', `props`: {`http_status`: [422], `kind`: 'detail', `label`: 'transaction_not_usable', `message`: 'This transaction cannot back a Tax Saver entry.', `top_code`: 'DOMAIN_RULE_VIOLATION', `type`: 'error_code'}},
@@ -882,6 +892,7 @@ UNWIND [
   {`id`: 'feature:goals', `props`: {`label`: 'Goals & savings', `req_prefixes`: ['GOAL', 'SAV'], `tags`: ['Goals'], `type`: 'feature'}},
   {`id`: 'feature:groups', `props`: {`label`: 'Groups, splits & settlements', `req_prefixes`: ['GRP', 'SPLT', 'BAL', 'SETL', 'TRIP', 'HH'], `tags`: ['Groups'], `type`: 'feature'}},
   {`id`: 'feature:healthcheck', `props`: {`label`: 'Money Health Check (eight measures with formulas, bands, thresholds, monthly and on-demand snapshots)', `req_prefixes`: ['HLTH'], `tags`: ['Health check'], `type`: 'feature'}},
+  {`id`: 'feature:hisaab', `props`: {`label`: 'Household Help and Daily Hisaab (attendance, salary, advances, daily supplies)', `tags`: ['Hisaab'], `type`: 'feature'}},
   {`id`: 'feature:identity', `props`: {`label`: 'Identity, auth & profile', `req_prefixes`: ['AUTH', 'SET'], `tags`: ['Auth', 'Account security', 'Profile & preferences'], `type`: 'feature'}},
   {`id`: 'feature:imports', `props`: {`label`: 'Imports & reconciliation', `req_prefixes`: ['IMP', 'RECON'], `tags`: ['Imports', 'Reconciliation'], `type`: 'feature'}},
   {`id`: 'feature:insights', `props`: {`label`: 'Insights & AI', `req_prefixes`: ['AI', 'ANOM'], `tags`: ['AI', 'Insights'], `type`: 'feature'}},
@@ -968,6 +979,7 @@ UNWIND [
   {`id`: 'flow:feature-3.53', `props`: {`label`: '§3.53 Money Health Check', `source`: 'docs/FEATURES.md §3.53', `status`: 'implemented', `steps`: 6, `type`: 'flow'}},
   {`id`: 'flow:feature-3.54', `props`: {`label`: '§3.54 Weekly Review', `source`: 'docs/FEATURES.md §3.54', `status`: 'implemented', `steps`: 6, `type`: 'flow'}},
   {`id`: 'flow:feature-3.55', `props`: {`label`: '§3.55 Renewals and Documents', `source`: 'docs/FEATURES.md §3.55', `status`: 'implemented', `steps`: 3, `type`: 'flow'}},
+  {`id`: 'flow:feature-3.56', `props`: {`label`: '§3.56 Household Help and Daily Hisaab', `source`: 'docs/FEATURES.md §3.56', `status`: 'implemented', `steps`: 5, `type`: 'flow'}},
   {`id`: 'flow:feature-3.6', `props`: {`label`: '§3.6 Categories, merchants, tags and rules', `source`: 'docs/FEATURES.md §3.6', `status`: 'implemented', `steps`: 5, `type`: 'flow'}},
   {`id`: 'flow:feature-3.7', `props`: {`label`: '§3.7 Budgets and alerts', `source`: 'docs/FEATURES.md §3.7', `status`: 'implemented', `steps`: 8, `type`: 'flow'}},
   {`id`: 'flow:feature-3.8', `props`: {`label`: '§3.8 Recurring rules, bills and the calendar', `source`: 'docs/FEATURES.md §3.8', `status`: 'implemented', `steps`: 6, `type`: 'flow'}},
@@ -1211,7 +1223,8 @@ UNWIND [
   {`id`: 'migration:20261119000081_health_check', `props`: {`file`: 'supabase/migrations/20261119000081_health_check.sql', `label`: '20261119000081_health_check.sql', `type`: 'migration'}},
   {`id`: 'migration:20261119000082_weekly_review', `props`: {`file`: 'supabase/migrations/20261119000082_weekly_review.sql', `label`: '20261119000082_weekly_review.sql', `type`: 'migration'}},
   {`id`: 'migration:20261222000083_group_split_presets', `props`: {`file`: 'supabase/migrations/20261222000083_group_split_presets.sql', `label`: '20261222000083_group_split_presets.sql', `type`: 'migration'}},
-  {`id`: 'migration:20261222000084_renewal_documents', `props`: {`file`: 'supabase/migrations/20261222000084_renewal_documents.sql', `label`: '20261222000084_renewal_documents.sql', `type`: 'migration'}}
+  {`id`: 'migration:20261222000084_renewal_documents', `props`: {`file`: 'supabase/migrations/20261222000084_renewal_documents.sql', `label`: '20261222000084_renewal_documents.sql', `type`: 'migration'}},
+  {`id`: 'migration:20261223000085_household_hisaab', `props`: {`file`: 'supabase/migrations/20261223000085_household_hisaab.sql', `label`: '20261223000085_household_hisaab.sql', `type`: 'migration'}}
 ] AS row
 MERGE (n:Entity {id: row.id})
 SET n:Migration, n += row.props;
@@ -2065,6 +2078,21 @@ UNWIND [
   {`id`: 'op:health-check-snapshots-get', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /health-check/snapshots/{id}', `method`: 'GET', `path`: '/health-check/snapshots/{id}', `rate_policy`: 'default', `summary`: 'One saved snapshot', `tag`: 'Health check', `type`: 'operation'}},
   {`id`: 'op:health-check-snapshots-list', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /health-check/snapshots', `method`: 'GET', `path`: '/health-check/snapshots', `rate_policy`: 'default', `summary`: 'Your saved snapshots', `tag`: 'Health check', `type`: 'operation'}},
   {`id`: 'op:health-check-summary', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /health-check/summary', `method`: 'GET', `path`: '/health-check/summary', `rate_policy`: 'default', `summary`: 'The health check headline for the dashboard widget', `tag`: 'Health check', `type`: 'operation'}},
+  {`id`: 'op:hisaab-archive', `props`: {`auth_required`: true, `label`: 'POST /hisaab/{id}/archive', `method`: 'POST', `path`: '/hisaab/{id}/archive', `summary`: 'Archive a helper or supply no longer in use (versioned)', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-candidates', `props`: {`auth_required`: true, `label`: 'GET /hisaab/{id}/payment-candidates', `method`: 'GET', `path`: '/hisaab/{id}/payment-candidates', `summary`: 'Transactions that could be a payment or an advance', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-create', `props`: {`auth_required`: true, `label`: 'POST /hisaab', `method`: 'POST', `path`: '/hisaab', `summary`: 'Add a helper or a daily supply (idempotent)', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-day-set', `props`: {`auth_required`: true, `label`: 'PUT /hisaab/{id}/days/{date}', `method`: 'PUT', `path`: '/hisaab/{id}/days/{date}', `summary`: 'Mark a day, or put it back to usual; returns its month', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-delete', `props`: {`auth_required`: true, `label`: 'DELETE /hisaab/{id}', `method`: 'DELETE', `path`: '/hisaab/{id}', `summary`: 'Delete a helper or supply with its days, rates and money (versioned)', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-entries', `props`: {`auth_required`: true, `label`: 'GET /hisaab/{id}/entries', `method`: 'GET', `path`: '/hisaab/{id}/entries', `summary`: 'An item\'s money entries, newest first', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-entry-add', `props`: {`auth_required`: true, `label`: 'POST /hisaab/{id}/entries', `method`: 'POST', `path`: '/hisaab/{id}/entries', `summary`: 'Add an advance, bonus, deduction or payment (idempotent)', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-entry-delete', `props`: {`auth_required`: true, `label`: 'DELETE /hisaab/{id}/entries/{entry_id}', `method`: 'DELETE', `path`: '/hisaab/{id}/entries/{entry_id}', `summary`: 'Remove a money entry', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-get', `props`: {`auth_required`: true, `label`: 'GET /hisaab/{id}', `method`: 'GET', `path`: '/hisaab/{id}', `summary`: 'One helper or supply', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-list', `props`: {`auth_required`: true, `label`: 'GET /hisaab', `method`: 'GET', `path`: '/hisaab', `summary`: 'Your helpers and daily supplies', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-month', `props`: {`auth_required`: true, `label`: 'GET /hisaab/{id}/months/{month}', `method`: 'GET', `path`: '/hisaab/{id}/months/{month}', `summary`: 'A month: every day, the sum line by line, the money and the balance', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-rate-delete', `props`: {`auth_required`: true, `label`: 'DELETE /hisaab/{id}/rates/{rate_id}', `method`: 'DELETE', `path`: '/hisaab/{id}/rates/{rate_id}', `summary`: 'Remove a rate (versioned on the item)', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-rate-set', `props`: {`auth_required`: true, `label`: 'POST /hisaab/{id}/rates', `method`: 'POST', `path`: '/hisaab/{id}/rates', `summary`: 'Set the rate from a date: a raise or a new price (versioned)', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-restore', `props`: {`auth_required`: true, `label`: 'POST /hisaab/{id}/restore', `method`: 'POST', `path`: '/hisaab/{id}/restore', `summary`: 'Restore an archived helper or supply (versioned)', `tag`: 'Hisaab', `type`: 'operation'}},
+  {`id`: 'op:hisaab-update', `props`: {`auth_required`: true, `label`: 'PATCH /hisaab/{id}', `method`: 'PATCH', `path`: '/hisaab/{id}', `summary`: 'Change a helper or supply (versioned)', `tag`: 'Hisaab', `type`: 'operation'}},
   {`id`: 'op:imports-cancel', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /imports/{id}/cancel', `method`: 'POST', `path`: '/imports/{id}/cancel', `rate_policy`: 'write', `summary`: 'Cancel (processing stops between rows)', `tag`: 'Imports', `type`: 'operation'}},
   {`id`: 'op:imports-confirm', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /imports/{id}/confirm', `method`: 'POST', `path`: '/imports/{id}/confirm', `rate_policy`: 'write', `summary`: 'Confirm and import the ready rows (runs in the background)', `tag`: 'Imports', `type`: 'operation'}},
   {`id`: 'op:imports-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /imports', `method`: 'POST', `path`: '/imports', `rate_policy`: 'write', `summary`: 'Start importing an uploaded statement (parsing runs in the background)', `tag`: 'Imports', `type`: 'operation'}},
@@ -2147,7 +2175,11 @@ UNWIND [
   {`id`: 'op:kitties-handovers-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /kitties/{id}/handovers', `method`: 'POST', `path`: '/kitties/{id}/handovers', `rate_policy`: 'write', `summary`: 'Hand the kitty over to another member (holder) (idempotent)', `tag`: 'Kitty', `type`: 'operation'}},
   {`id`: 'op:kitties-handovers-decline', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /kitties/{id}/handovers/{handoverId}/decline', `method`: 'POST', `path`: '/kitties/{id}/handovers/{handoverId}/decline', `rate_policy`: 'write', `summary`: 'Decline a handover (new holder)', `tag`: 'Kitty', `type`: 'operation'}},
   {`id`: 'op:kitties-held', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /kitties/held', `method`: 'GET', `path`: '/kitties/held', `rate_policy`: 'default', `summary`: 'Money you hold for others', `tag`: 'Kitty', `type`: 'operation'}},
-  {`id`: 'op:kitties-holder-account', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'PUT /kitties/{id}/holder-account', `method`: 'PUT', `path`: '/kitties/{id}/holder-account', `rate_policy`: 'write', `summary`: 'Choose the account where you keep the kitty\'s money (holder)', `tag`: 'Kitty', `type`: 'operation'}},
+  {`id`: 'op:kitties-holder-account', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'PUT /kitties/{id}/holder-account', `method`: 'PUT', `path`: '/kitties/{id}/holder-account', `rate_policy`: 'write', `summary`: 'Choose the account where you keep the kitty\'s money (holder)', `tag`: 'Kitty', `type`: 'operation'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Operation, n += row.props;
+UNWIND [
   {`id`: 'op:kitties-members-add', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /kitties/{id}/members', `method`: 'POST', `path`: '/kitties/{id}/members', `rate_policy`: 'write', `summary`: 'Add a group member to a kitty', `tag`: 'Kitty', `type`: 'operation'}},
   {`id`: 'op:kitties-mine', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /kitties', `method`: 'GET', `path`: '/kitties', `rate_policy`: 'default', `summary`: 'Your open kitties across groups', `tag`: 'Kitty', `type`: 'operation'}},
   {`id`: 'op:kitties-move-position', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /kitties/{id}/move-position', `method`: 'POST', `path`: '/kitties/{id}/move-position', `rate_policy`: 'write', `summary`: 'Move your position into group balances', `tag`: 'Kitty', `type`: 'operation'}},
@@ -2162,11 +2194,7 @@ UNWIND [
   {`id`: 'op:kitties-top-ups-preview', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /kitties/{id}/top-ups/preview', `method`: 'POST', `path`: '/kitties/{id}/top-ups/preview', `rate_policy`: 'write', `summary`: 'Preview each member\'s share of a top-up (kitty members, holder or admins)', `tag`: 'Kitty', `type`: 'operation'}},
   {`id`: 'op:kitties-update', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'PATCH /kitties/{id}', `method`: 'PATCH', `path`: '/kitties/{id}', `rate_policy`: 'write', `summary`: 'Edit a kitty (versioned)', `tag`: 'Kitty', `type`: 'operation'}},
   {`id`: 'op:legal-versions', `props`: {`auth_required`: false, `authz_session`: 'public', `label`: 'GET /legal', `method`: 'GET', `path`: '/legal', `rate_policy`: 'default', `summary`: 'Current terms and privacy policy versions (accepted at sign-up) and the current version of every consent type', `tag`: 'Reference', `type`: 'operation'}},
-  {`id`: 'op:lend-borrow-group-conversions-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /lend-borrow/group-conversions', `method`: 'POST', `path`: '/lend-borrow/group-conversions', `rate_policy`: 'write', `summary`: 'Move a pair\'s group balance to Lend & Borrow (idempotent)', `tag`: 'Lend & Borrow', `type`: 'operation'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Operation, n += row.props;
-UNWIND [
+  {`id`: 'op:lend-borrow-group-conversions-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /lend-borrow/group-conversions', `method`: 'POST', `path`: '/lend-borrow/group-conversions', `rate_policy`: 'write', `summary`: 'Move a pair\'s group balance to Lend & Borrow (idempotent)', `tag`: 'Lend & Borrow', `type`: 'operation'}},
   {`id`: 'op:lend-borrow-ious-confirm', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /lend-borrow/ious/{id}/confirm', `method`: 'POST', `path`: '/lend-borrow/ious/{id}/confirm', `rate_policy`: 'write', `summary`: 'Confirm a loan recorded with you', `tag`: 'Lend & Borrow', `type`: 'operation'}},
   {`id`: 'op:lend-borrow-ious-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /lend-borrow/ious', `method`: 'POST', `path`: '/lend-borrow/ious', `rate_policy`: 'write', `summary`: 'Record money lent or borrowed (idempotent)', `tag`: 'Lend & Borrow', `type`: 'operation'}},
   {`id`: 'op:lend-borrow-ious-decline', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /lend-borrow/ious/{id}/decline', `method`: 'POST', `path`: '/lend-borrow/ious/{id}/decline', `rate_policy`: 'write', `summary`: 'Decline a loan recorded with you', `tag`: 'Lend & Borrow', `type`: 'operation'}},
@@ -2401,7 +2429,11 @@ UNWIND [
   {`id`: 'op:quick-add-templates-pin', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /quick-add/templates/{id}/pin', `method`: 'POST', `path`: '/quick-add/templates/{id}/pin', `rate_policy`: 'write', `summary`: 'Pin a template as a favourite (versioned)', `tag`: 'Quick Add', `type`: 'operation'}},
   {`id`: 'op:quick-add-templates-unpin', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /quick-add/templates/{id}/unpin', `method`: 'POST', `path`: '/quick-add/templates/{id}/unpin', `rate_policy`: 'write', `summary`: 'Unpin a favourite (versioned)', `tag`: 'Quick Add', `type`: 'operation'}},
   {`id`: 'op:quick-add-templates-update', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'PATCH /quick-add/templates/{id}', `method`: 'PATCH', `path`: '/quick-add/templates/{id}', `rate_policy`: 'write', `summary`: 'Edit a template (versioned)', `tag`: 'Quick Add', `type`: 'operation'}},
-  {`id`: 'op:quick-add-templates-use', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /quick-add/templates/{id}/use', `method`: 'POST', `path`: '/quick-add/templates/{id}/use', `rate_policy`: 'write', `summary`: 'Record the template\'s transaction dated today (idempotent)', `tag`: 'Quick Add', `type`: 'operation'}},
+  {`id`: 'op:quick-add-templates-use', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /quick-add/templates/{id}/use', `method`: 'POST', `path`: '/quick-add/templates/{id}/use', `rate_policy`: 'write', `summary`: 'Record the template\'s transaction dated today (idempotent)', `tag`: 'Quick Add', `type`: 'operation'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Operation, n += row.props;
+UNWIND [
   {`id`: 'op:receipts-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /receipts', `method`: 'POST', `path`: '/receipts', `rate_policy`: 'write', `summary`: 'Add a receipt from uploaded pages (entered manually unless read_automatically is true)', `tag`: 'Receipts', `type`: 'operation'}},
   {`id`: 'op:receipts-create-transaction', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /receipts/{id}/create-transaction', `method`: 'POST', `path`: '/receipts/{id}/create-transaction', `rate_policy`: 'write', `summary`: 'Record the purchase from the reviewed values', `tag`: 'Receipts', `type`: 'operation'}},
   {`id`: 'op:receipts-discard', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /receipts/{id}/discard', `method`: 'POST', `path`: '/receipts/{id}/discard', `rate_policy`: 'write', `summary`: 'Remove from the inbox (files are kept until deleted)', `tag`: 'Receipts', `type`: 'operation'}},
@@ -2416,11 +2448,7 @@ UNWIND [
   {`id`: 'op:reconciliation-candidates', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /reconciliation/candidates', `method`: 'GET', `path`: '/reconciliation/candidates', `rate_policy`: 'default', `summary`: 'Suggested matches with confidence and reasons (confirm each)', `tag`: 'Reconciliation', `type`: 'operation'}},
   {`id`: 'op:reconciliation-match-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /reconciliation/matches', `method`: 'POST', `path`: '/reconciliation/matches', `rate_policy`: 'write', `summary`: 'Confirm a match (pending and manual duplicates are voided; undo restores them)', `tag`: 'Reconciliation', `type`: 'operation'}},
   {`id`: 'op:reconciliation-match-delete', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'DELETE /reconciliation/matches/{id}', `method`: 'DELETE', `path`: '/reconciliation/matches/{id}', `rate_policy`: 'write', `summary`: 'Unmatch (restores voided records and row states)', `tag`: 'Reconciliation', `type`: 'operation'}},
-  {`id`: 'op:reconciliation-matches', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /reconciliation/matches', `method`: 'GET', `path`: '/reconciliation/matches', `rate_policy`: 'default', `summary`: 'Matches for an account', `tag`: 'Reconciliation', `type`: 'operation'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Operation, n += row.props;
-UNWIND [
+  {`id`: 'op:reconciliation-matches', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /reconciliation/matches', `method`: 'GET', `path`: '/reconciliation/matches', `rate_policy`: 'default', `summary`: 'Matches for an account', `tag`: 'Reconciliation', `type`: 'operation'}},
   {`id`: 'op:recurring-create', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'POST /recurring-rules', `method`: 'POST', `path`: '/recurring-rules', `rate_policy`: 'write', `summary`: 'Create a recurring income, expense or transfer', `tag`: 'Recurring & bills', `type`: 'operation'}},
   {`id`: 'op:recurring-delete', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'DELETE /recurring-rules/{id}', `method`: 'DELETE', `path`: '/recurring-rules/{id}', `rate_policy`: 'write', `summary`: 'Delete an unused rule, or end one that has history', `tag`: 'Recurring & bills', `type`: 'operation'}},
   {`id`: 'op:recurring-get', `props`: {`auth_required`: true, `authz_session`: 'required', `label`: 'GET /recurring-rules/{id}', `method`: 'GET', `path`: '/recurring-rules/{id}', `rate_policy`: 'default', `summary`: 'Get a rule with occurrence history', `tag`: 'Recurring & bills', `type`: 'operation'}},
@@ -2635,6 +2663,7 @@ UNWIND [
   {`id`: 'pkg:domain/forecast', `props`: {`dir`: 'backend/internal/domain/forecast', `files`: 1, `kind`: 'domain', `label`: 'domain/forecast', `type`: 'package'}},
   {`id`: 'pkg:domain/giftcalc', `props`: {`dir`: 'backend/internal/domain/giftcalc', `files`: 1, `kind`: 'domain', `label`: 'domain/giftcalc', `type`: 'package'}},
   {`id`: 'pkg:domain/healthcalc', `props`: {`dir`: 'backend/internal/domain/healthcalc', `files`: 1, `kind`: 'domain', `label`: 'domain/healthcalc', `type`: 'package'}},
+  {`id`: 'pkg:domain/hisaabcalc', `props`: {`dir`: 'backend/internal/domain/hisaabcalc', `files`: 1, `kind`: 'domain', `label`: 'domain/hisaabcalc', `type`: 'package'}},
   {`id`: 'pkg:domain/inscalc', `props`: {`dir`: 'backend/internal/domain/inscalc', `files`: 1, `kind`: 'domain', `label`: 'domain/inscalc', `type`: 'package'}},
   {`id`: 'pkg:domain/invcalc', `props`: {`dir`: 'backend/internal/domain/invcalc', `files`: 4, `kind`: 'domain', `label`: 'domain/invcalc', `type`: 'package'}},
   {`id`: 'pkg:domain/iou', `props`: {`dir`: 'backend/internal/domain/iou', `files`: 1, `kind`: 'domain', `label`: 'domain/iou', `type`: 'package'}},
@@ -2669,6 +2698,7 @@ UNWIND [
   {`id`: 'pkg:goals', `props`: {`dir`: 'backend/internal/goals', `files`: 6, `kind`: 'service', `label`: 'goals', `type`: 'package'}},
   {`id`: 'pkg:groups', `props`: {`dir`: 'backend/internal/groups', `files`: 17, `kind`: 'service', `label`: 'groups', `type`: 'package'}},
   {`id`: 'pkg:healthcheck', `props`: {`dir`: 'backend/internal/healthcheck', `files`: 7, `kind`: 'service', `label`: 'healthcheck', `type`: 'package'}},
+  {`id`: 'pkg:hisaab', `props`: {`dir`: 'backend/internal/hisaab', `files`: 4, `kind`: 'service', `label`: 'hisaab', `type`: 'package'}},
   {`id`: 'pkg:imports', `props`: {`dir`: 'backend/internal/imports', `files`: 3, `kind`: 'service', `label`: 'imports', `type`: 'package'}},
   {`id`: 'pkg:insights', `props`: {`dir`: 'backend/internal/insights', `files`: 7, `kind`: 'service', `label`: 'insights', `type`: 'package'}},
   {`id`: 'pkg:insurance', `props`: {`dir`: 'backend/internal/insurance', `files`: 9, `kind`: 'service', `label`: 'insurance', `type`: 'package'}},
@@ -3075,6 +3105,25 @@ UNWIND [
   {`id`: 'policy:health_check_snapshots.app_owner_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261119000081_health_check.sql', `label`: 'app_owner_insert on health_check_snapshots', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'health_check_snapshots', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:health_check_snapshots.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261119000081_health_check.sql', `label`: 'app_owner_read on health_check_snapshots', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'health_check_snapshots', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:health_check_snapshots.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261119000081_health_check.sql', `label`: 'worker_all on health_check_snapshots', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'health_check_snapshots', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_days.app_owner_delete', `props`: {`active`: true, `command`: 'delete', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_delete on hisaab_days', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_days', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_days.app_owner_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_insert on hisaab_days', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_days', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_days.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_read on hisaab_days', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_days', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_days.app_owner_update', `props`: {`active`: true, `command`: 'update', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_update on hisaab_days', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_days', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_days.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'worker_all on hisaab_days', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'hisaab_days', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_entries.app_owner_delete', `props`: {`active`: true, `command`: 'delete', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_delete on hisaab_entries', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_entries', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_entries.app_owner_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_insert on hisaab_entries', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_entries', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_entries.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_read on hisaab_entries', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_entries', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_entries.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'worker_all on hisaab_entries', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'hisaab_entries', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_items.app_owner_delete', `props`: {`active`: true, `command`: 'delete', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_delete on hisaab_items', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_items', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_items.app_owner_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_insert on hisaab_items', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_items', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_items.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_read on hisaab_items', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_items', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_items.app_owner_update', `props`: {`active`: true, `command`: 'update', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_update on hisaab_items', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_items', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_items.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'worker_all on hisaab_items', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'hisaab_items', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_rates.app_owner_delete', `props`: {`active`: true, `command`: 'delete', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_delete on hisaab_rates', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_rates', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_rates.app_owner_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_insert on hisaab_rates', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_rates', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_rates.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_read on hisaab_rates', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_rates', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_rates.app_owner_update', `props`: {`active`: true, `command`: 'update', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'app_owner_update on hisaab_rates', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'hisaab_rates', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:hisaab_rates.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261223000085_household_hisaab.sql', `label`: 'worker_all on hisaab_rates', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'hisaab_rates', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:idempotency_keys.app_owner_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261104000001_foundation.sql', `label`: 'app_owner_all on idempotency_keys', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'idempotency_keys', `type`: 'policy', `via`: 'helper apply_owner_rls'}},
   {`id`: 'policy:idempotency_keys.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261104000001_foundation.sql', `label`: 'worker_all on idempotency_keys', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'idempotency_keys', `type`: 'policy', `via`: 'helper apply_owner_rls'}},
   {`id`: 'policy:import_batches.app_owner_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261104000004_files_imports.sql', `label`: 'app_owner_all on import_batches', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'import_batches', `type`: 'policy', `via`: 'helper apply_owner_rls'}},
@@ -3215,7 +3264,11 @@ UNWIND [
   {`id`: 'policy:kitty_handovers.app_kitty_child_update', `props`: {`active`: true, `command`: 'update', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_kitty_child_update on kitty_handovers', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_handovers', `type`: 'policy', `via`: 'loop'}},
   {`id`: 'policy:kitty_handovers.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'worker_all on kitty_handovers', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'kitty_handovers', `type`: 'policy', `via`: 'loop'}},
   {`id`: 'policy:kitty_holder_accounts.app_owner_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_owner_all on kitty_holder_accounts', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_holder_accounts', `type`: 'policy', `via`: 'statement'}},
-  {`id`: 'policy:kitty_holder_accounts.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'worker_all on kitty_holder_accounts', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'kitty_holder_accounts', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:kitty_holder_accounts.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'worker_all on kitty_holder_accounts', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'kitty_holder_accounts', `type`: 'policy', `via`: 'statement'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Policy, n += row.props;
+UNWIND [
   {`id`: 'policy:kitty_members.app_kitty_child_delete', `props`: {`active`: true, `command`: 'delete', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_kitty_child_delete on kitty_members', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_members', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:kitty_members.app_kitty_child_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_kitty_child_insert on kitty_members', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_members', `type`: 'policy', `via`: 'loop'}},
   {`id`: 'policy:kitty_members.app_kitty_child_select', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_kitty_child_select on kitty_members', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_members', `type`: 'policy', `via`: 'loop'}},
@@ -3234,11 +3287,7 @@ UNWIND [
   {`id`: 'policy:kitty_top_up_requests.app_kitty_child_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_kitty_child_insert on kitty_top_up_requests', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_top_up_requests', `type`: 'policy', `via`: 'loop'}},
   {`id`: 'policy:kitty_top_up_requests.app_kitty_child_select', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_kitty_child_select on kitty_top_up_requests', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_top_up_requests', `type`: 'policy', `via`: 'loop'}},
   {`id`: 'policy:kitty_top_up_requests.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'worker_all on kitty_top_up_requests', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'kitty_top_up_requests', `type`: 'policy', `via`: 'loop'}},
-  {`id`: 'policy:kitty_transaction_links.app_owner_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_owner_all on kitty_transaction_links', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_transaction_links', `type`: 'policy', `via`: 'statement'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Policy, n += row.props;
-UNWIND [
+  {`id`: 'policy:kitty_transaction_links.app_owner_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'app_owner_all on kitty_transaction_links', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'kitty_transaction_links', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:kitty_transaction_links.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000045_kitty.sql', `label`: 'worker_all on kitty_transaction_links', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'kitty_transaction_links', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:lend_borrow_events.app_lb_event_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261118000043_lend_borrow.sql', `label`: 'app_lb_event_insert on lend_borrow_events', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'lend_borrow_events', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:lend_borrow_events.app_lb_event_select', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261118000043_lend_borrow.sql', `label`: 'app_lb_event_select on lend_borrow_events', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'lend_borrow_events', `type`: 'policy', `via`: 'statement'}},
@@ -3469,7 +3518,11 @@ UNWIND [
   {`id`: 'policy:reimbursement_claim_payments.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'worker_all on reimbursement_claim_payments', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'reimbursement_claim_payments', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:reimbursement_claim_reminders.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'app_owner_read on reimbursement_claim_reminders', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reimbursement_claim_reminders', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:reimbursement_claim_reminders.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'worker_all on reimbursement_claim_reminders', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'reimbursement_claim_reminders', `type`: 'policy', `via`: 'statement'}},
-  {`id`: 'policy:reimbursement_claims.app_owner_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'app_owner_insert on reimbursement_claims', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reimbursement_claims', `type`: 'policy', `via`: 'statement'}},
+  {`id`: 'policy:reimbursement_claims.app_owner_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'app_owner_insert on reimbursement_claims', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reimbursement_claims', `type`: 'policy', `via`: 'statement'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Policy, n += row.props;
+UNWIND [
   {`id`: 'policy:reimbursement_claims.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'app_owner_read on reimbursement_claims', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reimbursement_claims', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:reimbursement_claims.app_owner_update', `props`: {`active`: true, `command`: 'update', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'app_owner_update on reimbursement_claims', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reimbursement_claims', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:reimbursement_claims.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261118000059_reimbursement_claims.sql', `label`: 'worker_all on reimbursement_claims', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'reimbursement_claims', `type`: 'policy', `via`: 'statement'}},
@@ -3488,11 +3541,7 @@ UNWIND [
   {`id`: 'policy:renewal_documents.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261222000084_renewal_documents.sql', `label`: 'worker_all on renewal_documents', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'renewal_documents', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:renewal_reminders.app_owner_read', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261222000084_renewal_documents.sql', `label`: 'app_owner_read on renewal_reminders', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'renewal_reminders', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:renewal_reminders.worker_all', `props`: {`active`: true, `command`: 'all', `defined_in`: '20261222000084_renewal_documents.sql', `label`: 'worker_all on renewal_reminders', `mode`: 'permissive', `roles`: ['montra_worker'], `table`: 'renewal_reminders', `type`: 'policy', `via`: 'statement'}},
-  {`id`: 'policy:reports.app_reports_delete', `props`: {`active`: true, `command`: 'delete', `defined_in`: '20261104000025_reports_fx_fixes.sql', `label`: 'app_reports_delete on reports', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reports', `type`: 'policy', `via`: 'guarded statement'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Policy, n += row.props;
-UNWIND [
+  {`id`: 'policy:reports.app_reports_delete', `props`: {`active`: true, `command`: 'delete', `defined_in`: '20261104000025_reports_fx_fixes.sql', `label`: 'app_reports_delete on reports', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reports', `type`: 'policy', `via`: 'guarded statement'}},
   {`id`: 'policy:reports.app_reports_insert', `props`: {`active`: true, `command`: 'insert', `defined_in`: '20261104000007_platform.sql', `label`: 'app_reports_insert on reports', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reports', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:reports.app_reports_select', `props`: {`active`: true, `command`: 'select', `defined_in`: '20261104000007_platform.sql', `label`: 'app_reports_select on reports', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reports', `type`: 'policy', `via`: 'statement'}},
   {`id`: 'policy:reports.app_reports_update', `props`: {`active`: true, `command`: 'update', `defined_in`: '20261104000007_platform.sql', `label`: 'app_reports_update on reports', `mode`: 'permissive', `roles`: ['montra_app'], `table`: 'reports', `type`: 'policy', `via`: 'statement'}},
@@ -4795,6 +4844,11 @@ UNWIND [
   {`id`: 'step:feature-3.55/01', `props`: {`flow`: 'flow:feature-3.55', `label`: 'Days left and state are computed per request from today in the person\'s time zone (`internal/renewals/rules.go`).', `order`: 1, `type`: 'step'}},
   {`id`: 'step:feature-3.55/02', `props`: {`flow`: 'flow:feature-3.55', `label`: '`renewals.reminders` (hourly) sends at most one notification per window and expiry date: when the reminder window opens, 7 days before, and on or after the …', `order`: 2, `type`: 'step'}},
   {`id`: 'step:feature-3.55/03', `props`: {`flow`: 'flow:feature-3.55', `label`: 'The calendar source in `internal/app/renewals_wiring.go` adds one entry per current document (`expected`, or `overdue` once past).', `order`: 3, `type`: 'step'}},
+  {`id`: 'step:feature-3.56/01', `props`: {`flow`: 'flow:feature-3.56', `label`: 'The month is computed on every request by `internal/domain/hisaabcalc` from the item, its rates and the stored marks; nothing derived is stored.', `order`: 1, `type`: 'step'}},
+  {`id`: 'step:feature-3.56/02', `props`: {`flow`: 'flow:feature-3.56', `label`: 'Monthly salary: each working day within the item\'s dates is worth the salary in force that day ÷ the month\'s working days (so a full month pays exactly the …', `order`: 2, `type`: 'step'}},
+  {`id`: 'step:feature-3.56/03', `props`: {`flow`: 'flow:feature-3.56', `label`: 'Per day: days worked × the day rate (a half day ½, paid leave 1).', `order`: 3, `type`: 'step'}},
+  {`id`: 'step:feature-3.56/04', `props`: {`flow`: 'flow:feature-3.56', `label`: 'Supply: the quantity delivered each day × the price in force that day.', `order`: 4, `type`: 'step'}},
+  {`id`: 'step:feature-3.56/05', `props`: {`flow`: 'flow:feature-3.56', `label`: 'Each line is rounded once (half up, in minor units) and the total is the sum of the lines, so the sum shown always adds up. Due = lines + bonuses − …', `order`: 5, `type`: 'step'}},
   {`id`: 'step:feature-3.6/01', `props`: {`flow`: 'flow:feature-3.6', `label`: 'Categories. Every new user starts with starter categories (with `system_key` for localization). `GET /categories`, `POST /categories`, `GET …', `order`: 1, `type`: 'step'}},
   {`id`: 'step:feature-3.6/02', `props`: {`flow`: 'flow:feature-3.6', `label`: 'Merging. `POST /categories/merge` (with a preview mode) and `POST /merchants/merge/preview` then `POST /merchants/merge` move every reference: transactions, …', `order`: 2, `type`: 'step'}},
   {`id`: 'step:feature-3.6/03', `props`: {`flow`: 'flow:feature-3.6', `label`: 'Merchants. `GET /merchants` (active unless `status` says otherwise, cursor-paged), `GET /merchants/{id}` with spending history, `PATCH /merchants/{id}`, …', `order`: 3, `type`: 'step'}},
@@ -4994,6 +5048,10 @@ UNWIND [
   {`id`: 'table:health_check_liquid_accounts', `props`: {`label`: 'health_check_liquid_accounts', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
   {`id`: 'table:health_check_settings', `props`: {`label`: 'health_check_settings', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
   {`id`: 'table:health_check_snapshots', `props`: {`label`: 'health_check_snapshots', `policy_count`: 3, `rls_enabled`: true, `type`: 'table'}},
+  {`id`: 'table:hisaab_days', `props`: {`label`: 'hisaab_days', `policy_count`: 5, `rls_enabled`: true, `type`: 'table'}},
+  {`id`: 'table:hisaab_entries', `props`: {`label`: 'hisaab_entries', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
+  {`id`: 'table:hisaab_items', `props`: {`label`: 'hisaab_items', `policy_count`: 5, `rls_enabled`: true, `type`: 'table'}},
+  {`id`: 'table:hisaab_rates', `props`: {`label`: 'hisaab_rates', `policy_count`: 5, `rls_enabled`: true, `type`: 'table'}},
   {`id`: 'table:idempotency_keys', `props`: {`label`: 'idempotency_keys', `policy_count`: 2, `rls_enabled`: true, `rls_helpers`: ['owner(user_id)'], `type`: 'table'}},
   {`id`: 'table:import_batches', `props`: {`label`: 'import_batches', `policy_count`: 2, `rls_enabled`: true, `rls_helpers`: ['owner(user_id)'], `type`: 'table'}},
   {`id`: 'table:import_rows', `props`: {`label`: 'import_rows', `policy_count`: 2, `rls_enabled`: true, `rls_helpers`: ['owner(user_id)'], `type`: 'table'}},
@@ -5139,15 +5197,15 @@ UNWIND [
   {`id`: 'table:subscriptions', `props`: {`label`: 'subscriptions', `policy_count`: 4, `rls_enabled`: true, `rls_helpers`: ['worker'], `type`: 'table'}},
   {`id`: 'table:support_messages', `props`: {`label`: 'support_messages', `policy_count`: 3, `rls_enabled`: true, `type`: 'table'}},
   {`id`: 'table:support_requests', `props`: {`label`: 'support_requests', `policy_count`: 4, `rls_enabled`: true, `rls_helpers`: ['worker'], `type`: 'table'}},
-  {`id`: 'table:tags', `props`: {`label`: 'tags', `policy_count`: 2, `rls_enabled`: true, `rls_helpers`: ['owner(user_id)'], `type`: 'table'}},
-  {`id`: 'table:tax_saver_documents', `props`: {`label`: 'tax_saver_documents', `policy_count`: 3, `rls_enabled`: true, `type`: 'table'}},
-  {`id`: 'table:tax_saver_entries', `props`: {`label`: 'tax_saver_entries', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
-  {`id`: 'table:tax_saver_entry_proofs', `props`: {`label`: 'tax_saver_entry_proofs', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
-  {`id`: 'table:tax_saver_reminders', `props`: {`label`: 'tax_saver_reminders', `policy_count`: 2, `rls_enabled`: true, `type`: 'table'}}
+  {`id`: 'table:tags', `props`: {`label`: 'tags', `policy_count`: 2, `rls_enabled`: true, `rls_helpers`: ['owner(user_id)'], `type`: 'table'}}
 ] AS row
 MERGE (n:Entity {id: row.id})
 SET n:Table, n += row.props;
 UNWIND [
+  {`id`: 'table:tax_saver_documents', `props`: {`label`: 'tax_saver_documents', `policy_count`: 3, `rls_enabled`: true, `type`: 'table'}},
+  {`id`: 'table:tax_saver_entries', `props`: {`label`: 'tax_saver_entries', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
+  {`id`: 'table:tax_saver_entry_proofs', `props`: {`label`: 'tax_saver_entry_proofs', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
+  {`id`: 'table:tax_saver_reminders', `props`: {`label`: 'tax_saver_reminders', `policy_count`: 2, `rls_enabled`: true, `type`: 'table'}},
   {`id`: 'table:tax_saver_settings', `props`: {`label`: 'tax_saver_settings', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
   {`id`: 'table:tax_saver_sources', `props`: {`label`: 'tax_saver_sources', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
   {`id`: 'table:tax_saver_years', `props`: {`label`: 'tax_saver_years', `policy_count`: 4, `rls_enabled`: true, `type`: 'table'}},
@@ -5310,6 +5368,18 @@ UNWIND [
   {`id`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate', `props`: {`file`: 'backend/internal/domain/healthcalc/healthcalc_test.go', `kind`: 'go_unit', `label`: 'TestRecordsUpToDate', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples', `props`: {`file`: 'backend/internal/domain/healthcalc/healthcalc_test.go', `kind`: 'go_unit', `label`: 'TestSavingsRateWorkedExamples', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate', `props`: {`file`: 'backend/internal/domain/healthcalc/healthcalc_test.go', `kind`: 'go_unit', `label`: 'TestValidate', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestAbsencesAreNotDeductedUnlessAsked', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestExtraDayOnAnOffDayIsPaid', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestFullMonthPaysTheWholeSalary', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestMarkAllowed', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestMarkThatNoLongerFitsIsIgnored', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestPartMonthAndRaiseAreProrated', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestPerDayHelperIsPaidForDaysWorked', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestQuantities', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestStoppedItemCountsOnlyUntilItsEnd', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestSupplyQuantityTimesRateWithSkipsAndChanges', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask', `props`: {`file`: 'backend/internal/domain/hisaabcalc/hisaabcalc_test.go', `kind`: 'go_unit', `label`: 'TestWeekdayMask', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState', `props`: {`file`: 'backend/internal/domain/inscalc/inscalc_test.go', `kind`: 'go_unit', `label`: 'TestCoverState', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween', `props`: {`file`: 'backend/internal/domain/inscalc/inscalc_test.go', `kind`: 'go_unit', `label`: 'TestDaysBetween', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium', `props`: {`file`: 'backend/internal/domain/inscalc/inscalc_test.go', `kind`: 'go_unit', `label`: 'TestEndDateAndSinglePremium', `type`: 'test'}},
@@ -5424,7 +5494,11 @@ UNWIND [
   {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestInflationBasketWeightsAndCoverage', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestInflationBasketWeightsAndCoverage', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestMedian', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestMedian', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestMileageFullToFullWithPartialFills', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestMileageFullToFullWithPartialFills', `type`: 'test'}},
-  {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestOdometerOrder', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestOdometerOrder', `type`: 'test'}},
+  {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestOdometerOrder', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestOdometerOrder', `type`: 'test'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Test, n += row.props;
+UNWIND [
   {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestParseQuantity', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestParseQuantity', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestPerUnitExactAndRounding', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestPerUnitExactAndRounding', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/pricecalc/pricecalc_test.go::TestShrinkflation', `props`: {`file`: 'backend/internal/domain/pricecalc/pricecalc_test.go', `kind`: 'go_unit', `label`: 'TestShrinkflation', `type`: 'test'}},
@@ -5436,11 +5510,7 @@ UNWIND [
   {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestLeapYears', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestLeapYears', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestNoSpendDaysAndStreak', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestNoSpendDaysAndStreak', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestNoSpendTimeZones', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestNoSpendTimeZones', `type`: 'test'}},
-  {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestNotificationsDue', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestNotificationsDue', `type`: 'test'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Test, n += row.props;
-UNWIND [
+  {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestNotificationsDue', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestNotificationsDue', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestNotificationsDueInLocalTime', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestNotificationsDueInLocalTime', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestParseKeysAndBounds', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestParseKeysAndBounds', `type`: 'test'}},
   {`id`: 'test:backend/internal/domain/recap/recap_test.go::TestPeriodsAndFeatured', `props`: {`file`: 'backend/internal/domain/recap/recap_test.go', `kind`: 'go_unit', `label`: 'TestPeriodsAndFeatured', `type`: 'test'}},
@@ -5678,7 +5748,11 @@ UNWIND [
   {`id`: 'test:backend/internal/reports/render/unicode_test.go::TestPDFFontSubset', `props`: {`file`: 'backend/internal/reports/render/unicode_test.go', `kind`: 'go_unit', `label`: 'TestPDFFontSubset', `type`: 'test'}},
   {`id`: 'test:backend/internal/reports/render/unicode_test.go::TestPDFHindiRoundTrip', `props`: {`file`: 'backend/internal/reports/render/unicode_test.go', `kind`: 'go_unit', `label`: 'TestPDFHindiRoundTrip', `type`: 'test'}},
   {`id`: 'test:backend/internal/reports/render/unicode_test.go::TestShapingDevanagari', `props`: {`file`: 'backend/internal/reports/render/unicode_test.go', `kind`: 'go_unit', `label`: 'TestShapingDevanagari', `type`: 'test'}},
-  {`id`: 'test:backend/internal/reports/render/widths_test.go::TestPDFSectionWidths', `props`: {`file`: 'backend/internal/reports/render/widths_test.go', `kind`: 'go_unit', `label`: 'TestPDFSectionWidths', `type`: 'test'}},
+  {`id`: 'test:backend/internal/reports/render/widths_test.go::TestPDFSectionWidths', `props`: {`file`: 'backend/internal/reports/render/widths_test.go', `kind`: 'go_unit', `label`: 'TestPDFSectionWidths', `type`: 'test'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Test, n += row.props;
+UNWIND [
   {`id`: 'test:backend/internal/reports/reports_test.go::TestCashFlowSectionsShowOnlyTheirSide', `props`: {`file`: 'backend/internal/reports/reports_test.go', `kind`: 'go_unit', `label`: 'TestCashFlowSectionsShowOnlyTheirSide', `type`: 'test'}},
   {`id`: 'test:backend/internal/reports/reports_test.go::TestCategorySectionKinds', `props`: {`file`: 'backend/internal/reports/reports_test.go', `kind`: 'go_unit', `label`: 'TestCategorySectionKinds', `type`: 'test'}},
   {`id`: 'test:backend/internal/reports/reports_test.go::TestCheckTypesKeepsIncomeAndExpenseReportsApart', `props`: {`file`: 'backend/internal/reports/reports_test.go', `kind`: 'go_unit', `label`: 'TestCheckTypesKeepsIncomeAndExpenseReportsApart', `type`: 'test'}},
@@ -5690,11 +5764,7 @@ UNWIND [
   {`id`: 'test:backend/internal/reports/unexplained_test.go::TestReportsShowUnexplainedCashAsItsOwnLine', `props`: {`file`: 'backend/internal/reports/unexplained_test.go', `kind`: 'go_unit', `label`: 'TestReportsShowUnexplainedCashAsItsOwnLine', `type`: 'test'}},
   {`id`: 'test:backend/internal/reports/unexplained_test.go::TestUnexplainedSectionIsOutsideTheCategories', `props`: {`file`: 'backend/internal/reports/unexplained_test.go', `kind`: 'go_unit', `label`: 'TestUnexplainedSectionIsOutsideTheCategories', `type`: 'test'}},
   {`id`: 'test:backend/internal/search/index_test.go::TestTSQuery', `props`: {`file`: 'backend/internal/search/index_test.go', `kind`: 'go_unit', `label`: 'TestTSQuery', `type`: 'test'}},
-  {`id`: 'test:backend/internal/seed/seed_test.go::TestCheckEnvAllowsOnlyDevelopmentAndTest', `props`: {`file`: 'backend/internal/seed/seed_test.go', `kind`: 'go_unit', `label`: 'TestCheckEnvAllowsOnlyDevelopmentAndTest', `type`: 'test'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Test, n += row.props;
-UNWIND [
+  {`id`: 'test:backend/internal/seed/seed_test.go::TestCheckEnvAllowsOnlyDevelopmentAndTest', `props`: {`file`: 'backend/internal/seed/seed_test.go', `kind`: 'go_unit', `label`: 'TestCheckEnvAllowsOnlyDevelopmentAndTest', `type`: 'test'}},
   {`id`: 'test:backend/internal/seed/seed_test.go::TestDemoDataIsFixedAndUnique', `props`: {`file`: 'backend/internal/seed/seed_test.go', `kind`: 'go_unit', `label`: 'TestDemoDataIsFixedAndUnique', `type`: 'test'}},
   {`id`: 'test:backend/internal/shopping/estimates_test.go::TestComputeFromStoredDetail', `props`: {`file`: 'backend/internal/shopping/estimates_test.go', `kind`: 'go_unit', `label`: 'TestComputeFromStoredDetail', `type`: 'test'}},
   {`id`: 'test:backend/internal/shopping/estimates_test.go::TestSnapshotOf', `props`: {`file`: 'backend/internal/shopping/estimates_test.go', `kind`: 'go_unit', `label`: 'TestSnapshotOf', `type`: 'test'}},
@@ -5875,6 +5945,9 @@ UNWIND [
   {`id`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion', `props`: {`file`: 'backend/tests/api/health_check_test.go', `kind`: 'go_api', `label`: 'TestHealthCheckExportAndDeletion', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `props`: {`file`: 'backend/tests/api/health_check_test.go', `kind`: 'go_api', `label`: 'TestHealthCheckSnapshotsOnceADayAndMonthly', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure', `props`: {`file`: 'backend/tests/api/health_check_test.go', `kind`: 'go_api', `label`: 'TestHealthCheckWorkedExampleEveryMeasure', `type`: 'test'}},
+  {`id`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `props`: {`file`: 'backend/tests/api/hisaab_test.go', `kind`: 'go_api', `label`: 'TestHisaabCapExportAndDeletion', `type`: 'test'}},
+  {`id`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `props`: {`file`: 'backend/tests/api/hisaab_test.go', `kind`: 'go_api', `label`: 'TestHisaabDailySupply', `type`: 'test'}},
+  {`id`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `props`: {`file`: 'backend/tests/api/hisaab_test.go', `kind`: 'go_api', `label`: 'TestHisaabHelperMonthMoneyAndPrivacy', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails', `props`: {`file`: 'backend/tests/api/imports_pdf_test.go', `kind`: 'go_api', `label`: 'TestPDFStatementImportAIFallbackOnlyWhenTextFails', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportFailuresNeverReachAI', `props`: {`file`: 'backend/tests/api/imports_pdf_test.go', `kind`: 'go_api', `label`: 'TestPDFStatementImportFailuresNeverReachAI', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportOtherLayouts', `props`: {`file`: 'backend/tests/api/imports_pdf_test.go', `kind`: 'go_api', `label`: 'TestPDFStatementImportOtherLayouts', `type`: 'test'}},
@@ -5929,7 +6002,11 @@ UNWIND [
   {`id`: 'test:backend/tests/api/jobs_round10_test.go::TestAnalyticsRollupsMatchLiveSeries', `props`: {`file`: 'backend/tests/api/jobs_round10_test.go', `kind`: 'go_api', `label`: 'TestAnalyticsRollupsMatchLiveSeries', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/jobs_round10_test.go::TestPreviewJobRendersVariantsThroughUploadAndAccess', `props`: {`file`: 'backend/tests/api/jobs_round10_test.go', `kind`: 'go_api', `label`: 'TestPreviewJobRendersVariantsThroughUploadAndAccess', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/jobs_round10_test.go::TestSearchIndexJobKeepsStoredDocuments', `props`: {`file`: 'backend/tests/api/jobs_round10_test.go', `kind`: 'go_api', `label`: 'TestSearchIndexJobKeepsStoredDocuments', `type`: 'test'}},
-  {`id`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittyDonateDeclineAndRuleChange', `props`: {`file`: 'backend/tests/api/kitty_fixes_test.go', `kind`: 'go_api', `label`: 'TestKittyDonateDeclineAndRuleChange', `type`: 'test'}},
+  {`id`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittyDonateDeclineAndRuleChange', `props`: {`file`: 'backend/tests/api/kitty_fixes_test.go', `kind`: 'go_api', `label`: 'TestKittyDonateDeclineAndRuleChange', `type`: 'test'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Test, n += row.props;
+UNWIND [
   {`id`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittyHolderReplacementWhileClosing', `props`: {`file`: 'backend/tests/api/kitty_fixes_test.go', `kind`: 'go_api', `label`: 'TestKittyHolderReplacementWhileClosing', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittyHoldingVoidCountReasons', `props`: {`file`: 'backend/tests/api/kitty_fixes_test.go', `kind`: 'go_api', `label`: 'TestKittyHoldingVoidCountReasons', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittyLowBalanceLevelsAndExpenseNotices', `props`: {`file`: 'backend/tests/api/kitty_fixes_test.go', `kind`: 'go_api', `label`: 'TestKittyLowBalanceLevelsAndExpenseNotices', `type`: 'test'}},
@@ -5944,11 +6021,7 @@ UNWIND [
   {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowDeclinedLoanTransfer', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowDeclinedLoanTransfer', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowDeletionDuringGroupMove', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowDeletionDuringGroupMove', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowExactRemainingPerStep', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowExactRemainingPerStep', `type`: 'test'}},
-  {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowKittyPositionToGroupToIOU', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowKittyPositionToGroupToIOU', `type`: 'test'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Test, n += row.props;
-UNWIND [
+  {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowKittyPositionToGroupToIOU', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowKittyPositionToGroupToIOU', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowLinkExistingTransactionsAndBudgets', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowLinkExistingTransactionsAndBudgets', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowNothingWaitsAcrossABlock', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowNothingWaitsAcrossABlock', `type`: 'test'}},
   {`id`: 'test:backend/tests/api/lend_borrow_fixes_test.go::TestLendBorrowOpenItemLoanCapAndConfirmCap', `props`: {`file`: 'backend/tests/api/lend_borrow_fixes_test.go', `kind`: 'go_api', `label`: 'TestLendBorrowOpenItemLoanCapAndConfirmCap', `type`: 'test'}},
@@ -6183,11 +6256,16 @@ UNWIND [
   {`id`: 'test:backend/tests/rls/automation_test.go::TestAutomationTablesAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/automation_test.go', `kind`: 'go_rls', `label`: 'TestAutomationTablesAreOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/cash_drawer_test.go::TestCashDrawerTablesAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/cash_drawer_test.go', `kind`: 'go_rls', `label`: 'TestCashDrawerTablesAreOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/community_media_test.go::TestCommunityMediaFollowsPostVisibility', `props`: {`file`: 'backend/tests/rls/community_media_test.go', `kind`: 'go_rls', `label`: 'TestCommunityMediaFollowsPostVisibility', `type`: 'test'}},
-  {`id`: 'test:backend/tests/rls/credit_cards_test.go::TestCreditCardsAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/credit_cards_test.go', `kind`: 'go_rls', `label`: 'TestCreditCardsAreOwnerOnly', `type`: 'test'}},
+  {`id`: 'test:backend/tests/rls/credit_cards_test.go::TestCreditCardsAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/credit_cards_test.go', `kind`: 'go_rls', `label`: 'TestCreditCardsAreOwnerOnly', `type`: 'test'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Test, n += row.props;
+UNWIND [
   {`id`: 'test:backend/tests/rls/forecast_test.go::TestForecastIsOwnerOnly', `props`: {`file`: 'backend/tests/rls/forecast_test.go', `kind`: 'go_rls', `label`: 'TestForecastIsOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterInvitationsAndLeave', `props`: {`file`: 'backend/tests/rls/gift_register_test.go', `kind`: 'go_rls', `label`: 'TestGiftRegisterInvitationsAndLeave', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterIsOwnerAndCoEditorOnly', `props`: {`file`: 'backend/tests/rls/gift_register_test.go', `kind`: 'go_rls', `label`: 'TestGiftRegisterIsOwnerAndCoEditorOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly', `props`: {`file`: 'backend/tests/rls/health_check_test.go', `kind`: 'go_rls', `label`: 'TestHealthCheckIsOwnerOnly', `type`: 'test'}},
+  {`id`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly', `props`: {`file`: 'backend/tests/rls/hisaab_test.go', `kind`: 'go_rls', `label`: 'TestHisaabIsOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly', `props`: {`file`: 'backend/tests/rls/insurance_test.go', `kind`: 'go_rls', `label`: 'TestInsuranceIsOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/investments_test.go', `kind`: 'go_rls', `label`: 'TestInvestmentsAreOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `props`: {`file`: 'backend/tests/rls/kitty_test.go', `kind`: 'go_rls', `label`: 'TestKittyVisibility', `type`: 'test'}},
@@ -6198,11 +6276,7 @@ UNWIND [
   {`id`: 'test:backend/tests/rls/money_map_test.go::TestMoneyMapNarrowFunctionsDoNotOverReturn', `props`: {`file`: 'backend/tests/rls/money_map_test.go', `kind`: 'go_rls', `label`: 'TestMoneyMapNarrowFunctionsDoNotOverReturn', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/price_book_test.go::TestPriceBookIsOwnerOnly', `props`: {`file`: 'backend/tests/rls/price_book_test.go', `kind`: 'go_rls', `label`: 'TestPriceBookIsOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly', `props`: {`file`: 'backend/tests/rls/quick_add_test.go', `kind`: 'go_rls', `label`: 'TestQuickAddIsOwnerOnly', `type`: 'test'}},
-  {`id`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/reimbursement_claims_test.go', `kind`: 'go_rls', `label`: 'TestReimbursementClaimsAreOwnerOnly', `type`: 'test'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Test, n += row.props;
-UNWIND [
+  {`id`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/reimbursement_claims_test.go', `kind`: 'go_rls', `label`: 'TestReimbursementClaimsAreOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly', `props`: {`file`: 'backend/tests/rls/renewals_test.go', `kind`: 'go_rls', `label`: 'TestRenewalDocumentsAreOwnerOnly', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/rls_test.go::TestAppendOnlyTables', `props`: {`file`: 'backend/tests/rls/rls_test.go', `kind`: 'go_rls', `label`: 'TestAppendOnlyTables', `type`: 'test'}},
   {`id`: 'test:backend/tests/rls/rls_test.go::TestBlockListHelperAndOwnBlockRows', `props`: {`file`: 'backend/tests/rls/rls_test.go', `kind`: 'go_rls', `label`: 'TestBlockListHelperAndOwnBlockRows', `type`: 'test'}},
@@ -6436,7 +6510,11 @@ UNWIND [
   {`id`: 'test:mobile/test/features/tax_saver/tax_saver_screens_test.dart', `props`: {`cases`: 40, `file`: 'mobile/test/features/tax_saver/tax_saver_screens_test.dart', `kind`: 'mobile_unit', `label`: 'tax_saver_screens_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/things_i_own/things_i_own_accessories_test.dart', `props`: {`cases`: 13, `file`: 'mobile/test/features/things_i_own/things_i_own_accessories_test.dart', `kind`: 'mobile_unit', `label`: 'things_i_own_accessories_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/things_i_own/things_i_own_api_test.dart', `props`: {`cases`: 10, `file`: 'mobile/test/features/things_i_own/things_i_own_api_test.dart', `kind`: 'mobile_unit', `label`: 'things_i_own_api_test.dart', `type`: 'test'}},
-  {`id`: 'test:mobile/test/features/things_i_own/things_i_own_domain_test.dart', `props`: {`cases`: 7, `file`: 'mobile/test/features/things_i_own/things_i_own_domain_test.dart', `kind`: 'mobile_unit', `label`: 'things_i_own_domain_test.dart', `type`: 'test'}},
+  {`id`: 'test:mobile/test/features/things_i_own/things_i_own_domain_test.dart', `props`: {`cases`: 7, `file`: 'mobile/test/features/things_i_own/things_i_own_domain_test.dart', `kind`: 'mobile_unit', `label`: 'things_i_own_domain_test.dart', `type`: 'test'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Test, n += row.props;
+UNWIND [
   {`id`: 'test:mobile/test/features/things_i_own/things_i_own_screens_test.dart', `props`: {`cases`: 31, `file`: 'mobile/test/features/things_i_own/things_i_own_screens_test.dart', `kind`: 'mobile_unit', `label`: 'things_i_own_screens_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/think_twice/share_target_test.dart', `props`: {`cases`: 8, `file`: 'mobile/test/features/think_twice/share_target_test.dart', `kind`: 'mobile_unit', `label`: 'share_target_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/think_twice/things_i_own_link_test.dart', `props`: {`cases`: 3, `file`: 'mobile/test/features/think_twice/things_i_own_link_test.dart', `kind`: 'mobile_unit', `label`: 'things_i_own_link_test.dart', `type`: 'test'}},
@@ -6452,11 +6530,7 @@ UNWIND [
   {`id`: 'test:mobile/test/features/transactions/track_item_test.dart', `props`: {`cases`: 4, `file`: 'mobile/test/features/transactions/track_item_test.dart', `kind`: 'mobile_unit', `label`: 'track_item_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/transactions/transaction_filter_test.dart', `props`: {`cases`: 7, `file`: 'mobile/test/features/transactions/transaction_filter_test.dart', `kind`: 'mobile_unit', `label`: 'transaction_filter_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/transactions/transaction_types_test.dart', `props`: {`cases`: 8, `file`: 'mobile/test/features/transactions/transaction_types_test.dart', `kind`: 'mobile_unit', `label`: 'transaction_types_test.dart', `type`: 'test'}},
-  {`id`: 'test:mobile/test/features/transactions/transactions_list_controller_test.dart', `props`: {`cases`: 3, `file`: 'mobile/test/features/transactions/transactions_list_controller_test.dart', `kind`: 'mobile_unit', `label`: 'transactions_list_controller_test.dart', `type`: 'test'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Test, n += row.props;
-UNWIND [
+  {`id`: 'test:mobile/test/features/transactions/transactions_list_controller_test.dart', `props`: {`cases`: 3, `file`: 'mobile/test/features/transactions/transactions_list_controller_test.dart', `kind`: 'mobile_unit', `label`: 'transactions_list_controller_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/transactions/transactions_screens_test.dart', `props`: {`cases`: 17, `file`: 'mobile/test/features/transactions/transactions_screens_test.dart', `kind`: 'mobile_unit', `label`: 'transactions_screens_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/transactions/transfer_conversion_screens_test.dart', `props`: {`cases`: 9, `file`: 'mobile/test/features/transactions/transfer_conversion_screens_test.dart', `kind`: 'mobile_unit', `label`: 'transfer_conversion_screens_test.dart', `type`: 'test'}},
   {`id`: 'test:mobile/test/features/transactions/transfer_conversion_test.dart', `props`: {`cases`: 7, `file`: 'mobile/test/features/transactions/transfer_conversion_test.dart', `kind`: 'mobile_unit', `label`: 'transfer_conversion_test.dart', `type`: 'test'}},
@@ -6685,10 +6759,16 @@ UNWIND [
   {`id`: 'test:web/src/features/health-check/pages/HealthCheckPage.test.tsx', `props`: {`cases`: 8, `file`: 'web/src/features/health-check/pages/HealthCheckPage.test.tsx', `kind`: 'web_unit', `label`: 'HealthCheckPage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx', `props`: {`cases`: 3, `file`: 'web/src/features/health-check/pages/HealthMeasurePage.test.tsx', `kind`: 'web_unit', `label`: 'HealthMeasurePage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx', `props`: {`cases`: 6, `file`: 'web/src/features/health-check/pages/HealthSettingsPage.test.tsx', `kind`: 'web_unit', `label`: 'HealthSettingsPage.test.tsx', `type`: 'test'}},
+  {`id`: 'test:web/src/features/hisaab/form.test.ts', `props`: {`cases`: 5, `file`: 'web/src/features/hisaab/form.test.ts', `kind`: 'web_unit', `label`: 'form.test.ts', `type`: 'test'}},
+  {`id`: 'test:web/src/features/hisaab/pages/HisaabPages.test.tsx', `props`: {`cases`: 7, `file`: 'web/src/features/hisaab/pages/HisaabPages.test.tsx', `kind`: 'web_unit', `label`: 'HisaabPages.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/imports/pages/ImportCreatePage.test.tsx', `props`: {`cases`: 18, `file`: 'web/src/features/imports/pages/ImportCreatePage.test.tsx', `kind`: 'web_unit', `label`: 'ImportCreatePage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/imports/pages/ImportDetailPage.test.tsx', `props`: {`cases`: 10, `file`: 'web/src/features/imports/pages/ImportDetailPage.test.tsx', `kind`: 'web_unit', `label`: 'ImportDetailPage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/imports/pages/ImportsPage.test.tsx', `props`: {`cases`: 7, `file`: 'web/src/features/imports/pages/ImportsPage.test.tsx', `kind`: 'web_unit', `label`: 'ImportsPage.test.tsx', `type`: 'test'}},
-  {`id`: 'test:web/src/features/imports/reasons.test.ts', `props`: {`cases`: 3, `file`: 'web/src/features/imports/reasons.test.ts', `kind`: 'web_unit', `label`: 'reasons.test.ts', `type`: 'test'}},
+  {`id`: 'test:web/src/features/imports/reasons.test.ts', `props`: {`cases`: 3, `file`: 'web/src/features/imports/reasons.test.ts', `kind`: 'web_unit', `label`: 'reasons.test.ts', `type`: 'test'}}
+] AS row
+MERGE (n:Entity {id: row.id})
+SET n:Test, n += row.props;
+UNWIND [
   {`id`: 'test:web/src/features/insights/evidence.test.ts', `props`: {`cases`: 7, `file`: 'web/src/features/insights/evidence.test.ts', `kind`: 'web_unit', `label`: 'evidence.test.ts', `type`: 'test'}},
   {`id`: 'test:web/src/features/insights/pages/InsightsPage.test.tsx', `props`: {`cases`: 20, `file`: 'web/src/features/insights/pages/InsightsPage.test.tsx', `kind`: 'web_unit', `label`: 'InsightsPage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/insights/pages/InsightsSavings.test.tsx', `props`: {`cases`: 2, `file`: 'web/src/features/insights/pages/InsightsSavings.test.tsx', `kind`: 'web_unit', `label`: 'InsightsSavings.test.tsx', `type`: 'test'}},
@@ -6706,11 +6786,7 @@ UNWIND [
   {`id`: 'test:web/src/features/kitty/pages/KittiesPage.test.tsx', `props`: {`cases`: 3, `file`: 'web/src/features/kitty/pages/KittiesPage.test.tsx', `kind`: 'web_unit', `label`: 'KittiesPage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/kitty/pages/KittyClosePage.test.tsx', `props`: {`cases`: 7, `file`: 'web/src/features/kitty/pages/KittyClosePage.test.tsx', `kind`: 'web_unit', `label`: 'KittyClosePage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/kitty/pages/KittyCreatePage.test.tsx', `props`: {`cases`: 2, `file`: 'web/src/features/kitty/pages/KittyCreatePage.test.tsx', `kind`: 'web_unit', `label`: 'KittyCreatePage.test.tsx', `type`: 'test'}},
-  {`id`: 'test:web/src/features/kitty/pages/KittyDetailPage.test.tsx', `props`: {`cases`: 17, `file`: 'web/src/features/kitty/pages/KittyDetailPage.test.tsx', `kind`: 'web_unit', `label`: 'KittyDetailPage.test.tsx', `type`: 'test'}}
-] AS row
-MERGE (n:Entity {id: row.id})
-SET n:Test, n += row.props;
-UNWIND [
+  {`id`: 'test:web/src/features/kitty/pages/KittyDetailPage.test.tsx', `props`: {`cases`: 17, `file`: 'web/src/features/kitty/pages/KittyDetailPage.test.tsx', `kind`: 'web_unit', `label`: 'KittyDetailPage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/lend-borrow/errors.test.ts', `props`: {`cases`: 2, `file`: 'web/src/features/lend-borrow/errors.test.ts', `kind`: 'web_unit', `label`: 'errors.test.ts', `type`: 'test'}},
   {`id`: 'test:web/src/features/lend-borrow/pages/IouDetailPage.test.tsx', `props`: {`cases`: 19, `file`: 'web/src/features/lend-borrow/pages/IouDetailPage.test.tsx', `kind`: 'web_unit', `label`: 'IouDetailPage.test.tsx', `type`: 'test'}},
   {`id`: 'test:web/src/features/lend-borrow/pages/ItemDetailPage.test.tsx', `props`: {`cases`: 10, `file`: 'web/src/features/lend-borrow/pages/ItemDetailPage.test.tsx', `kind`: 'web_unit', `label`: 'ItemDetailPage.test.tsx', `type`: 'test'}},
@@ -6889,7 +6965,7 @@ MERGE (n:Entity {id: row.id})
 SET n:Test, n += row.props;
 UNWIND [
   {`id`: 'web:_app', `props`: {`dir`: 'web/src/app', `files`: 23, `label`: 'web app shell', `type`: 'web_feature'}},
-  {`id`: 'web:_shared', `props`: {`dir`: 'web/src (shared, i18n, root files)', `files`: 366, `label`: 'web shared', `type`: 'web_feature'}},
+  {`id`: 'web:_shared', `props`: {`dir`: 'web/src (shared, i18n, root files)', `files`: 368, `label`: 'web shared', `type`: 'web_feature'}},
   {`id`: 'web:account', `props`: {`dir`: 'web/src/features/account', `files`: 1, `label`: 'account', `type`: 'web_feature'}},
   {`id`: 'web:accounts', `props`: {`dir`: 'web/src/features/accounts', `files`: 14, `label`: 'accounts', `type`: 'web_feature'}},
   {`id`: 'web:admin', `props`: {`dir`: 'web/src/features/admin', `files`: 12, `label`: 'admin', `type`: 'web_feature'}},
@@ -6911,6 +6987,7 @@ UNWIND [
   {`id`: 'web:group-money', `props`: {`dir`: 'web/src/features/group-money', `files`: 41, `label`: 'group-money', `type`: 'web_feature'}},
   {`id`: 'web:groups', `props`: {`dir`: 'web/src/features/groups', `files`: 33, `label`: 'groups', `type`: 'web_feature'}},
   {`id`: 'web:health-check', `props`: {`dir`: 'web/src/features/health-check', `files`: 11, `label`: 'health-check', `type`: 'web_feature'}},
+  {`id`: 'web:hisaab', `props`: {`dir`: 'web/src/features/hisaab', `files`: 21, `label`: 'hisaab', `type`: 'web_feature'}},
   {`id`: 'web:imports', `props`: {`dir`: 'web/src/features/imports', `files`: 25, `label`: 'imports', `type`: 'web_feature'}},
   {`id`: 'web:insights', `props`: {`dir`: 'web/src/features/insights', `files`: 17, `label`: 'insights', `type`: 'web_feature'}},
   {`id`: 'web:insurance', `props`: {`dir`: 'web/src/features/insurance', `files`: 26, `label`: 'insurance', `type`: 'web_feature'}},
@@ -7047,6 +7124,10 @@ UNWIND [
   {`id`: 'webroute:/help/guides', `props`: {`label`: '/help/guides', `page`: 'GuidesPage', `requires_auth`: true, `type`: 'web_route'}},
   {`id`: 'webroute:/help/guides/:guideId', `props`: {`label`: '/help/guides/:guideId', `page`: 'GuidePage', `requires_auth`: true, `type`: 'web_route'}},
   {`id`: 'webroute:/help/requests/:requestId', `props`: {`label`: '/help/requests/:requestId', `page`: 'SupportRequestPage', `requires_auth`: true, `type`: 'web_route'}},
+  {`id`: 'webroute:/hisaab', `props`: {`label`: '/hisaab', `page`: 'HisaabPage', `paths_const`: 'hisaab', `requires_auth`: true, `type`: 'web_route'}},
+  {`id`: 'webroute:/hisaab/:itemId', `props`: {`label`: '/hisaab/:itemId', `page`: 'HisaabItemPage', `requires_auth`: true, `type`: 'web_route'}},
+  {`id`: 'webroute:/hisaab/:itemId/edit', `props`: {`label`: '/hisaab/:itemId/edit', `page`: 'HisaabEditPage', `requires_auth`: true, `type`: 'web_route'}},
+  {`id`: 'webroute:/hisaab/new', `props`: {`label`: '/hisaab/new', `page`: 'HisaabNewPage', `paths_const`: 'hisaabNew', `requires_auth`: true, `type`: 'web_route'}},
   {`id`: 'webroute:/imports', `props`: {`label`: '/imports', `page`: 'ImportsPage', `paths_const`: 'imports', `requires_auth`: true, `type`: 'web_route'}},
   {`id`: 'webroute:/imports/:importId', `props`: {`label`: '/imports/:importId', `page`: 'ImportDetailPage', `requires_auth`: true, `type`: 'web_route'}},
   {`id`: 'webroute:/imports/new', `props`: {`label`: '/imports/new', `page`: 'ImportCreatePage', `paths_const`: 'importNew', `requires_auth`: true, `type`: 'web_route'}},
@@ -7344,6 +7425,7 @@ UNWIND [
   {`props`: {}, `s`: 'flow:feature-3.53', `t`: 'feature:healthcheck'},
   {`props`: {}, `s`: 'flow:feature-3.54', `t`: 'feature:weeklyreview'},
   {`props`: {}, `s`: 'flow:feature-3.55', `t`: 'feature:renewals'},
+  {`props`: {}, `s`: 'flow:feature-3.56', `t`: 'feature:hisaab'},
   {`props`: {}, `s`: 'flow:feature-3.6', `t`: 'feature:ledger'},
   {`props`: {}, `s`: 'flow:feature-3.7', `t`: 'feature:budgets'},
   {`props`: {}, `s`: 'flow:feature-3.8', `t`: 'feature:planning'},
@@ -7792,13 +7874,13 @@ UNWIND [
   {`props`: {}, `s`: 'op:goals-resume', `t`: 'feature:goals'},
   {`props`: {}, `s`: 'op:goals-update', `t`: 'feature:goals'},
   {`props`: {}, `s`: 'op:group-invitations-accept', `t`: 'feature:groups'},
-  {`props`: {}, `s`: 'op:group-invitations-accept-link', `t`: 'feature:groups'},
-  {`props`: {}, `s`: 'op:group-invitations-decline', `t`: 'feature:groups'}
+  {`props`: {}, `s`: 'op:group-invitations-accept-link', `t`: 'feature:groups'}
 ] AS row
 MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
 MERGE (a)-[r:BELONGS_TO]->(b)
 SET r += row.props;
 UNWIND [
+  {`props`: {}, `s`: 'op:group-invitations-decline', `t`: 'feature:groups'},
   {`props`: {}, `s`: 'op:group-invitations-mine', `t`: 'feature:groups'},
   {`props`: {}, `s`: 'op:group-invitations-preview', `t`: 'feature:groups'},
   {`props`: {}, `s`: 'op:group-kitties-create', `t`: 'feature:kitty'},
@@ -7873,6 +7955,21 @@ UNWIND [
   {`props`: {}, `s`: 'op:health-check-snapshots-get', `t`: 'feature:healthcheck'},
   {`props`: {}, `s`: 'op:health-check-snapshots-list', `t`: 'feature:healthcheck'},
   {`props`: {}, `s`: 'op:health-check-summary', `t`: 'feature:healthcheck'},
+  {`props`: {}, `s`: 'op:hisaab-archive', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-candidates', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-create', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-day-set', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-delete', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-entries', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-entry-add', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-entry-delete', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-get', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-list', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-month', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-rate-delete', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-rate-set', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-restore', `t`: 'feature:hisaab'},
+  {`props`: {}, `s`: 'op:hisaab-update', `t`: 'feature:hisaab'},
   {`props`: {}, `s`: 'op:imports-cancel', `t`: 'feature:imports'},
   {`props`: {}, `s`: 'op:imports-confirm', `t`: 'feature:imports'},
   {`props`: {}, `s`: 'op:imports-create', `t`: 'feature:imports'},
@@ -8282,7 +8379,12 @@ UNWIND [
   {`props`: {}, `s`: 'op:subscriptions-detection-dismiss', `t`: 'feature:subscriptions'},
   {`props`: {}, `s`: 'op:subscriptions-detections', `t`: 'feature:subscriptions'},
   {`props`: {}, `s`: 'op:subscriptions-detections-refresh', `t`: 'feature:subscriptions'},
-  {`props`: {}, `s`: 'op:subscriptions-get', `t`: 'feature:subscriptions'},
+  {`props`: {}, `s`: 'op:subscriptions-get', `t`: 'feature:subscriptions'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:BELONGS_TO]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'op:subscriptions-list', `t`: 'feature:subscriptions'},
   {`props`: {}, `s`: 'op:subscriptions-pause', `t`: 'feature:subscriptions'},
   {`props`: {}, `s`: 'op:subscriptions-payment-candidates', `t`: 'feature:subscriptions'},
@@ -8298,12 +8400,7 @@ UNWIND [
   {`props`: {}, `s`: 'op:support-queue-update', `t`: 'feature:support'},
   {`props`: {}, `s`: 'op:support-requests-create', `t`: 'feature:support'},
   {`props`: {}, `s`: 'op:support-requests-get', `t`: 'feature:support'},
-  {`props`: {}, `s`: 'op:support-requests-list', `t`: 'feature:support'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:BELONGS_TO]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'op:support-requests-list', `t`: 'feature:support'},
   {`props`: {}, `s`: 'op:support-requests-messages', `t`: 'feature:support'},
   {`props`: {}, `s`: 'op:support-requests-messages-create', `t`: 'feature:support'},
   {`props`: {}, `s`: 'op:tags-create', `t`: 'feature:ledger'},
@@ -8787,7 +8884,12 @@ UNWIND [
   {`props`: {}, `s`: 'req:LEND-005', `t`: 'feature:lendborrow'},
   {`props`: {}, `s`: 'req:LEND-006', `t`: 'feature:lendborrow'},
   {`props`: {}, `s`: 'req:LEND-007', `t`: 'feature:lendborrow'},
-  {`props`: {}, `s`: 'req:LEND-008', `t`: 'feature:lendborrow'},
+  {`props`: {}, `s`: 'req:LEND-008', `t`: 'feature:lendborrow'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:BELONGS_TO]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'req:LOAN-001', `t`: 'feature:loans'},
   {`props`: {}, `s`: 'req:LOAN-002', `t`: 'feature:loans'},
   {`props`: {}, `s`: 'req:LOAN-003', `t`: 'feature:loans'},
@@ -8803,12 +8905,7 @@ UNWIND [
   {`props`: {}, `s`: 'req:MAP-004', `t`: 'feature:moneymap'},
   {`props`: {}, `s`: 'req:MAP-005', `t`: 'feature:moneymap'},
   {`props`: {}, `s`: 'req:MAP-006', `t`: 'feature:moneymap'},
-  {`props`: {}, `s`: 'req:MAP-007', `t`: 'feature:moneymap'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:BELONGS_TO]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'req:MAP-007', `t`: 'feature:moneymap'},
   {`props`: {}, `s`: 'req:MER-001', `t`: 'feature:ledger'},
   {`props`: {}, `s`: 'req:MER-002', `t`: 'feature:ledger'},
   {`props`: {}, `s`: 'req:MOB-001', `t`: 'feature:platform'},
@@ -9177,6 +9274,10 @@ UNWIND [
   {`props`: {`via`: 'healthcheck'}, `s`: 'table:health_check_liquid_accounts', `t`: 'feature:healthcheck'},
   {`props`: {`via`: 'healthcheck'}, `s`: 'table:health_check_settings', `t`: 'feature:healthcheck'},
   {`props`: {`via`: 'healthcheck'}, `s`: 'table:health_check_snapshots', `t`: 'feature:healthcheck'},
+  {`props`: {`via`: 'hisaab'}, `s`: 'table:hisaab_days', `t`: 'feature:hisaab'},
+  {`props`: {`via`: 'hisaab'}, `s`: 'table:hisaab_entries', `t`: 'feature:hisaab'},
+  {`props`: {`via`: 'hisaab'}, `s`: 'table:hisaab_items', `t`: 'feature:hisaab'},
+  {`props`: {`via`: 'hisaab'}, `s`: 'table:hisaab_rates', `t`: 'feature:hisaab'},
   {`props`: {`via`: 'platform/idempotency'}, `s`: 'table:idempotency_keys', `t`: 'feature:platform'},
   {`props`: {`via`: 'imports'}, `s`: 'table:import_batches', `t`: 'feature:imports'},
   {`props`: {`via`: 'imports'}, `s`: 'table:import_rows', `t`: 'feature:imports'},
@@ -9288,7 +9389,12 @@ UNWIND [
   {`props`: {`via`: 'receipts'}, `s`: 'table:receipts', `t`: 'feature:receipts'},
   {`props`: {`via`: 'reconciliation'}, `s`: 'table:reconciliation_candidate_sets', `t`: 'feature:imports'},
   {`props`: {`via`: 'reconciliation'}, `s`: 'table:reconciliation_candidates', `t`: 'feature:imports'},
-  {`props`: {`via`: 'reconciliation'}, `s`: 'table:reconciliation_match_items', `t`: 'feature:imports'},
+  {`props`: {`via`: 'reconciliation'}, `s`: 'table:reconciliation_match_items', `t`: 'feature:imports'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:BELONGS_TO]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`via`: 'reconciliation'}, `s`: 'table:reconciliation_matches', `t`: 'feature:imports'},
   {`props`: {`via`: 'recurring'}, `s`: 'table:recurring_occurrences', `t`: 'feature:planning'},
   {`props`: {`via`: 'recurring'}, `s`: 'table:recurring_rules', `t`: 'feature:planning'},
@@ -9308,12 +9414,7 @@ UNWIND [
   {`props`: {`via`: 'reports'}, `s`: 'table:scheduled_reports', `t`: 'feature:analytics'},
   {`props`: {`via`: 'search'}, `s`: 'table:search_history', `t`: 'feature:search'},
   {`props`: {`via`: 'search'}, `s`: 'table:search_index_state', `t`: 'feature:search'},
-  {`props`: {`via`: 'platform/audit'}, `s`: 'table:security_events', `t`: 'feature:platform'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:BELONGS_TO]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`via`: 'platform/audit'}, `s`: 'table:security_events', `t`: 'feature:platform'},
   {`props`: {`via`: 'groups'}, `s`: 'table:settlements', `t`: 'feature:groups'},
   {`props`: {`via`: 'shopping'}, `s`: 'table:shopping_list_change_notices', `t`: 'feature:shopping'},
   {`props`: {`via`: 'shopping'}, `s`: 'table:shopping_list_items', `t`: 'feature:shopping'},
@@ -11753,6 +11854,20 @@ UNWIND [
   {`props`: {`sites`: 1}, `s`: 'web:health-check', `t`: 'op:health-check-snapshots-create'},
   {`props`: {`sites`: 1}, `s`: 'web:health-check', `t`: 'op:health-check-snapshots-list'},
   {`props`: {`sites`: 1}, `s`: 'web:health-check', `t`: 'op:health-check-summary'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-archive'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-candidates'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-create'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-day-set'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-delete'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-entry-add'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-entry-delete'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-get'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-list'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-month'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-rate-delete'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-rate-set'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-restore'},
+  {`props`: {`sites`: 1}, `s`: 'web:hisaab', `t`: 'op:hisaab-update'},
   {`props`: {`sites`: 1}, `s`: 'web:imports', `t`: 'op:imports-cancel'},
   {`props`: {`sites`: 1}, `s`: 'web:imports', `t`: 'op:imports-confirm'},
   {`props`: {`sites`: 1}, `s`: 'web:imports', `t`: 'op:imports-create'},
@@ -11877,7 +11992,12 @@ UNWIND [
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-ious-proposals-reject'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-ious-proposals-withdraw'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-ious-remind'},
-  {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-ious-send'},
+  {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-ious-send'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:CALLS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-ious-update'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-items-acknowledge'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-items-close'},
@@ -11891,12 +12011,7 @@ UNWIND [
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-items-proposals-reject'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-items-proposals-withdraw'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-items-return'},
-  {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-items-update'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:CALLS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-items-update'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-person'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-repayments-confirm'},
   {`props`: {`sites`: 1}, `s`: 'web:lend-borrow', `t`: 'op:lend-borrow-repayments-create'},
@@ -12700,6 +12815,18 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate', `t`: 'pkg:domain/healthcalc'},
   {`props`: {}, `s`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples', `t`: 'pkg:domain/healthcalc'},
   {`props`: {}, `s`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate', `t`: 'pkg:domain/healthcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask', `t`: 'pkg:domain/hisaabcalc'},
   {`props`: {}, `s`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState', `t`: 'pkg:domain/inscalc'},
   {`props`: {}, `s`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween', `t`: 'pkg:domain/inscalc'},
   {`props`: {}, `s`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium', `t`: 'pkg:domain/inscalc'},
@@ -13064,7 +13191,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/reports/render/unicode_test.go::TestPDFFontSubset', `t`: 'pkg:reports/render'},
   {`props`: {}, `s`: 'test:backend/internal/reports/render/unicode_test.go::TestPDFHindiRoundTrip', `t`: 'pkg:reports/render'},
   {`props`: {}, `s`: 'test:backend/internal/reports/render/unicode_test.go::TestShapingDevanagari', `t`: 'pkg:reports/render'},
-  {`props`: {}, `s`: 'test:backend/internal/reports/render/widths_test.go::TestPDFSectionWidths', `t`: 'pkg:reports/render'},
+  {`props`: {}, `s`: 'test:backend/internal/reports/render/widths_test.go::TestPDFSectionWidths', `t`: 'pkg:reports/render'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/reports/reports_test.go::TestCashFlowSectionsShowOnlyTheirSide', `t`: 'pkg:reports'},
   {`props`: {}, `s`: 'test:backend/internal/reports/reports_test.go::TestCategorySectionKinds', `t`: 'pkg:reports'},
   {`props`: {}, `s`: 'test:backend/internal/reports/reports_test.go::TestCheckTypesKeepsIncomeAndExpenseReportsApart', `t`: 'pkg:reports'},
@@ -13076,12 +13208,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/reports/unexplained_test.go::TestReportsShowUnexplainedCashAsItsOwnLine', `t`: 'pkg:reports'},
   {`props`: {}, `s`: 'test:backend/internal/reports/unexplained_test.go::TestUnexplainedSectionIsOutsideTheCategories', `t`: 'pkg:reports'},
   {`props`: {}, `s`: 'test:backend/internal/search/index_test.go::TestTSQuery', `t`: 'pkg:search'},
-  {`props`: {}, `s`: 'test:backend/internal/seed/seed_test.go::TestCheckEnvAllowsOnlyDevelopmentAndTest', `t`: 'pkg:seed'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:backend/internal/seed/seed_test.go::TestCheckEnvAllowsOnlyDevelopmentAndTest', `t`: 'pkg:seed'},
   {`props`: {}, `s`: 'test:backend/internal/seed/seed_test.go::TestDemoDataIsFixedAndUnique', `t`: 'pkg:seed'},
   {`props`: {}, `s`: 'test:backend/internal/shopping/estimates_test.go::TestComputeFromStoredDetail', `t`: 'pkg:shopping'},
   {`props`: {}, `s`: 'test:backend/internal/shopping/estimates_test.go::TestSnapshotOf', `t`: 'pkg:shopping'},
@@ -13569,7 +13696,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:accounts-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:analytics-cash-flow'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:auth-email-verify'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:auth-login'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:auth-login'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:auth-register'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:cash-counts-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal', `t`: 'op:cash-counts-get'},
@@ -13581,12 +13713,7 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:auth-register'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:cash-counts-create'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:cash-counts-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:cash-counts-resolve'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:cash-denominations-update'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes', `t`: 'op:cash-drawer-deposit'},
@@ -14074,7 +14201,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:auth-register'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:contacts-discovery-status'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:contacts-discovery-status'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:contacts-match'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:friend-requests-send'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryConsentMatchingBlocksAndWithdrawal', `t`: 'op:me-consents-grant'},
@@ -14086,12 +14218,7 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:auth-login'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:auth-reauthenticate'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:auth-register'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:auth-register'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:contacts-discovery-status'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:contacts-match'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/contact_discovery_test.go::TestContactDiscoveryExportDeletionAndFeatureOff', `t`: 'op:files-access'},
@@ -14579,7 +14706,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityArchiveRestoreAndOwnershipTransfer', `t`: 'op:me-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityArchiveRestoreAndOwnershipTransfer', `t`: 'op:me-update'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityArchiveRestoreAndOwnershipTransfer', `t`: 'op:posts-comments-create'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityArchiveRestoreAndOwnershipTransfer', `t`: 'op:posts-get'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityArchiveRestoreAndOwnershipTransfer', `t`: 'op:posts-get'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:auth-register'},
@@ -14591,12 +14723,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:communities-members-reject'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:communities-members-role'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:communities-posts-list'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:friend-requests-accept'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:friend-requests-accept'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:friend-requests-decline'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:friend-requests-list'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline', `t`: 'op:friend-requests-send'},
@@ -15084,7 +15211,12 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterReciprocitySuggestionAndMarkGiven', `t`: 'op:me-export-get'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterReciprocitySuggestionAndMarkGiven', `t`: 'op:me-export-request'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterReciprocitySuggestionAndMarkGiven', `t`: 'op:me-get'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterReciprocitySuggestionAndMarkGiven', `t`: 'op:notifications-list'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterReciprocitySuggestionAndMarkGiven', `t`: 'op:notifications-list'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterReciprocitySuggestionAndMarkGiven', `t`: 'op:transactions-list'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:auth-login'},
@@ -15096,12 +15228,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:gift-events-mark-given'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:gift-register-co-editor-remove'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:gift-register-co-editor-set'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:gift-register-invitation-accept'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:gift-register-invitation-accept'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:gift-seasons-update'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:me-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/gift_register_test.go::TestGiftRegisterSeasonBudgetAlerts', `t`: 'op:notifications-list'},
@@ -15589,7 +15716,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion', `t`: 'op:me-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion', `t`: 'op:me-update'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:accounts-create'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:auth-email-verify'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:auth-email-verify'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:auth-login'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:auth-reauthenticate'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:auth-register'},
@@ -15601,12 +15733,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:health-check-snapshots-get'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:health-check-snapshots-list'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:me-deletion-request'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:me-export-get'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:me-export-get'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:me-export-request'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:me-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'op:me-update'},
@@ -15630,6 +15757,61 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure', `t`: 'op:me-update'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure', `t`: 'op:transactions-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure', `t`: 'op:transactions-transfer'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:auth-email-verify'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:auth-login'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:auth-reauthenticate'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:auth-register'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:files-access'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:hisaab-create'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:hisaab-day-set'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:hisaab-entry-add'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:limits-get'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:me-deletion-request'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:me-export-get'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:me-export-request'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:me-get'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'op:me-update'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:auth-email-verify'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:auth-login'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:auth-register'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:hisaab-create'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:hisaab-day-set'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:hisaab-entry-add'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:hisaab-list'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:hisaab-month'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:hisaab-rate-delete'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:hisaab-rate-set'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:me-get'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'op:me-update'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:accounts-create'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:auth-email-verify'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:auth-login'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:auth-reauthenticate'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:auth-register'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:files-access'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-archive'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-candidates'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-create'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-day-set'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-delete'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-entries'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-entry-add'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-entry-delete'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-get'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-list'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-month'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-rate-delete'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-rate-set'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-restore'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:hisaab-update'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:limits-get'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:me-deletion-request'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:me-export-get'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:me-export-request'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:me-get'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:me-update'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:transactions-create'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'op:transactions-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails', `t`: 'op:accounts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails', `t`: 'op:ai-preferences-update'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails', `t`: 'op:auth-email-verify'},
@@ -16039,7 +16221,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceCoverTargetsAndPremiumsPerYear', `t`: 'op:transactions-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceCoverTargetsAndPremiumsPerYear', `t`: 'op:transactions-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceExportAndDeletion', `t`: 'op:accounts-create'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceExportAndDeletion', `t`: 'op:auth-email-verify'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceExportAndDeletion', `t`: 'op:auth-email-verify'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceExportAndDeletion', `t`: 'op:auth-login'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceExportAndDeletion', `t`: 'op:auth-reauthenticate'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsuranceExportAndDeletion', `t`: 'op:auth-register'},
@@ -16106,12 +16293,7 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePoliciesInMoneyMap', `t`: 'op:transactions-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePremiumStatusPayAndVoid', `t`: 'op:accounts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePremiumStatusPayAndVoid', `t`: 'op:accounts-get'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePremiumStatusPayAndVoid', `t`: 'op:auth-email-verify'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePremiumStatusPayAndVoid', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePremiumStatusPayAndVoid', `t`: 'op:auth-login'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePremiumStatusPayAndVoid', `t`: 'op:auth-reauthenticate'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/insurance_test.go::TestInsurancePremiumStatusPayAndVoid', `t`: 'op:auth-register'},
@@ -16544,7 +16726,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/jobs_round10_test.go::TestSearchIndexJobKeepsStoredDocuments', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/jobs_round10_test.go::TestSearchIndexJobKeepsStoredDocuments', `t`: 'op:auth-register'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/jobs_round10_test.go::TestSearchIndexJobKeepsStoredDocuments', `t`: 'op:merchants-update'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/jobs_round10_test.go::TestSearchIndexJobKeepsStoredDocuments', `t`: 'op:search'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/jobs_round10_test.go::TestSearchIndexJobKeepsStoredDocuments', `t`: 'op:search'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/jobs_round10_test.go::TestSearchIndexJobKeepsStoredDocuments', `t`: 'op:transactions-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittyDonateDeclineAndRuleChange', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittyDonateDeclineAndRuleChange', `t`: 'op:auth-login'},
@@ -16611,12 +16798,7 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittySettlementsWithDeletedCounterparty', `t`: 'op:groups-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittySettlementsWithDeletedCounterparty', `t`: 'op:groups-expenses-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittySettlementsWithDeletedCounterparty', `t`: 'op:groups-invitations-create'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittySettlementsWithDeletedCounterparty', `t`: 'op:kitties-get'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittySettlementsWithDeletedCounterparty', `t`: 'op:kitties-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittySettlementsWithDeletedCounterparty', `t`: 'op:me-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_fixes_test.go::TestKittySettlementsWithDeletedCounterparty', `t`: 'op:notifications-list'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/kitty_test.go::TestKittyExportAndDeletion', `t`: 'op:auth-email-verify'},
@@ -17049,7 +17231,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:auth-register'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:friend-requests-accept'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:friend-requests-send'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:friend-requests-send'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:loans-archive'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:loans-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_money_map_test.go::TestLoanInMoneyMapLiabilities', `t`: 'op:loans-get'},
@@ -17116,12 +17303,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanLenderScheduleNoCostAndPlanner', `t`: 'op:loans-planner'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanLenderScheduleNoCostAndPlanner', `t`: 'op:loans-planner-preset-save'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanLenderScheduleNoCostAndPlanner', `t`: 'op:loans-planner-simulate'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanLenderScheduleNoCostAndPlanner', `t`: 'op:loans-schedule'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanLenderScheduleNoCostAndPlanner', `t`: 'op:loans-schedule'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanLenderScheduleNoCostAndPlanner', `t`: 'op:loans-use-formula'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanPrepaymentAndRateChangePreviewEqualApplied', `t`: 'op:accounts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/loans_test.go::TestLoanPrepaymentAndRateChangePreviewEqualApplied', `t`: 'op:auth-email-verify'},
@@ -17554,7 +17736,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:auth-register'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:friend-requests-accept'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:friend-requests-send'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:me-get'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:me-get'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:money-map-contacts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:money-map-get'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/money_map_test.go::TestMoneyMapTwoContactMode', `t`: 'op:money-map-release-settings-update'},
@@ -17621,12 +17808,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/notifications_test.go::TestWebPushEncryptedDeliveryRetriesAndGoneEndpoints', `t`: 'op:notifications-preferences-update'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/notifications_test.go::TestWebPushEncryptedDeliveryRetriesAndGoneEndpoints', `t`: 'op:notifications-unsubscribe'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/notifications_test.go::TestWebPushEncryptedDeliveryRetriesAndGoneEndpoints', `t`: 'op:push-endpoints-register'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/organize_test.go::TestOrganizeCategoriesGetDeleteCodesTypedMergeAndColors', `t`: 'op:accounts-create'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/organize_test.go::TestOrganizeCategoriesGetDeleteCodesTypedMergeAndColors', `t`: 'op:accounts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/organize_test.go::TestOrganizeCategoriesGetDeleteCodesTypedMergeAndColors', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/organize_test.go::TestOrganizeCategoriesGetDeleteCodesTypedMergeAndColors', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/organize_test.go::TestOrganizeCategoriesGetDeleteCodesTypedMergeAndColors', `t`: 'op:auth-register'},
@@ -18059,7 +18241,12 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageCountsCorrectedLitres', `t`: 'op:price-book-fuel-fills-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageCountsCorrectedLitres', `t`: 'op:price-book-points-update'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageCountsCorrectedLitres', `t`: 'op:price-book-products-create'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageCountsCorrectedLitres', `t`: 'op:price-book-vehicle-fuel'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageCountsCorrectedLitres', `t`: 'op:price-book-vehicle-fuel'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageFeedsThingsIOwn', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageFeedsThingsIOwn', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookFuelMileageFeedsThingsIOwn', `t`: 'op:auth-register'},
@@ -18126,12 +18313,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:price-book-settings-update'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:price-book-snapshots-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:price-book-snapshots-list'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:price-book-vehicle-fuel'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:price-book-vehicle-fuel'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:price-book-vehicles'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:receipts-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/price_book_test.go::TestPriceBookInflation', `t`: 'op:receipts-get'},
@@ -18564,7 +18746,12 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:automation-suggestions-confirm'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:categories-list'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:claims-create'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:claims-get'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:claims-get'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:claims-packs-access'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:claims-packs-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewEditPaths', `t`: 'op:claims-settings-get'},
@@ -18631,12 +18818,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewTransitionsAndRaces', `t`: 'op:claims-payments-remove'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewTransitionsAndRaces', `t`: 'op:claims-update'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewTransitionsAndRaces', `t`: 'op:communities-posts-create'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewTransitionsAndRaces', `t`: 'op:transactions-create'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_review_test.go::TestReimbursementClaimsReviewTransitionsAndRaces', `t`: 'op:transactions-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimPackOnlyTickedParts', `t`: 'op:accounts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimPackOnlyTickedParts', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/reimbursement_claims_test.go::TestReimbursementClaimPackOnlyTickedParts', `t`: 'op:auth-login'},
@@ -19069,7 +19251,12 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:me-get'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:me-preferences-update'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:me-update'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:payment-methods-create'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:payment-methods-create'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:payment-methods-delete'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:transactions-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/round8_test.go::TestAnalyticsPaymentMethodDistribution', `t`: 'op:transactions-delete'},
@@ -19136,12 +19323,7 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingCapsLifecycleAndBudget', `t`: 'op:auth-register'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingCapsLifecycleAndBudget', `t`: 'op:categories-list'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingCapsLifecycleAndBudget', `t`: 'op:me-get'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingCapsLifecycleAndBudget', `t`: 'op:transactions-create'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingCapsLifecycleAndBudget', `t`: 'op:transactions-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions', `t`: 'op:accounts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions', `t`: 'op:accounts-get'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/shopping_test.go::TestShoppingConcurrentTicksAndVersions', `t`: 'op:auth-email-verify'},
@@ -19574,7 +19756,12 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-entries-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-entries-list'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-entries-remove'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-entries-update'},
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-entries-update'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-proof-pack-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-proofs-attach'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverInvestmentContributions', `t`: 'op:tax-saver-rent-receipts-create'},
@@ -19641,12 +19828,7 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:auth-reauthenticate'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:auth-register'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:categories-list'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:communities-posts-create'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:communities-posts-create'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:dashboard-widgets-get'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:files-access'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/tax_saver_test.go::TestTaxSaverTotalsLoansAndLock', `t`: 'op:files-complete'},
@@ -20079,7 +20261,12 @@ UNWIND [
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceRulesWaitsAndOwnership', `t`: 'op:think-twice-wait'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceRulesWaitsAndOwnership', `t`: 'op:think-twice-wait-preview'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind', `t`: 'op:accounts-create'},
-  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind', `t`: 'op:auth-email-verify'},
+  {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind', `t`: 'op:auth-email-verify'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind', `t`: 'op:auth-login'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind', `t`: 'op:auth-register'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind', `t`: 'op:categories-list'},
@@ -20146,12 +20333,7 @@ UNWIND [
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionLeavesOutClaimedExpenses', `t`: 'op:transactions-get'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionLeavesOutClaimedExpenses', `t`: 'op:transactions-transfer-counterparts'},
   {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionLeavesOutClaimedExpenses', `t`: 'op:transfers-convert'},
-  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs', `t`: 'op:accounts-archive'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`direct`: true}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs', `t`: 'op:accounts-archive'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs', `t`: 'op:accounts-create'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs', `t`: 'op:auth-email-verify'},
   {`props`: {`direct`: false}, `s`: 'test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs', `t`: 'op:auth-login'},
@@ -20561,6 +20743,10 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly', `t`: 'table:health_check_liquid_accounts'},
   {`props`: {}, `s`: 'test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly', `t`: 'table:health_check_settings'},
   {`props`: {}, `s`: 'test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly', `t`: 'table:health_check_snapshots'},
+  {`props`: {}, `s`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly', `t`: 'table:hisaab_days'},
+  {`props`: {}, `s`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly', `t`: 'table:hisaab_entries'},
+  {`props`: {}, `s`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly', `t`: 'table:hisaab_items'},
+  {`props`: {}, `s`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly', `t`: 'table:hisaab_rates'},
   {`props`: {}, `s`: 'test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly', `t`: 'table:files'},
   {`props`: {}, `s`: 'test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly', `t`: 'table:financial_accounts'},
   {`props`: {}, `s`: 'test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly', `t`: 'table:insurance_claim_documents'},
@@ -20580,7 +20766,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly', `t`: 'table:investment_values'},
   {`props`: {}, `s`: 'test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly', `t`: 'table:net_worth_snapshots'},
   {`props`: {}, `s`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `t`: 'table:financial_accounts'},
-  {`props`: {}, `s`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `t`: 'table:group_members'},
+  {`props`: {}, `s`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `t`: 'table:group_members'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `t`: 'table:groups'},
   {`props`: {}, `s`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `t`: 'table:kitties'},
   {`props`: {}, `s`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `t`: 'table:kitty_contributions'},
@@ -20651,12 +20842,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly', `t`: 'table:quick_add_settings'},
   {`props`: {}, `s`: 'test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly', `t`: 'table:quick_add_suggestion_dismissals'},
   {`props`: {}, `s`: 'test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly', `t`: 'table:quick_add_templates'},
-  {`props`: {}, `s`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly', `t`: 'table:financial_accounts'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly', `t`: 'table:financial_accounts'},
   {`props`: {}, `s`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly', `t`: 'table:reimbursable_expenses'},
   {`props`: {}, `s`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly', `t`: 'table:reimbursement_claim_events'},
   {`props`: {}, `s`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly', `t`: 'table:reimbursement_claim_items'},
@@ -21085,7 +21271,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/card_fee_emi_screens_test.dart', `t`: 'mobile:accounts'},
   {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/card_fee_emi_screens_test.dart', `t`: 'mobile:credit_cards'},
   {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/card_fee_emi_screens_test.dart', `t`: 'mobile:loans'},
-  {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/card_fee_emi_screens_test.dart', `t`: 'mobile:transactions'},
+  {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/card_fee_emi_screens_test.dart', `t`: 'mobile:transactions'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/credit_cards_domain_test.dart', `t`: 'mobile:_app'},
   {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/credit_cards_domain_test.dart', `t`: 'mobile:_core'},
   {`props`: {}, `s`: 'test:mobile/test/features/credit_cards/credit_cards_domain_test.dart', `t`: 'mobile:calendar'},
@@ -21156,12 +21347,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:mobile/test/features/gift_register/gift_register_domain_test.dart', `t`: 'mobile:notifications'},
   {`props`: {}, `s`: 'test:mobile/test/features/gift_register/gift_register_screens_test.dart', `t`: 'mobile:_app'},
   {`props`: {}, `s`: 'test:mobile/test/features/gift_register/gift_register_screens_test.dart', `t`: 'mobile:_core'},
-  {`props`: {}, `s`: 'test:mobile/test/features/gift_register/gift_register_screens_test.dart', `t`: 'mobile:gift_register'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:mobile/test/features/gift_register/gift_register_screens_test.dart', `t`: 'mobile:gift_register'},
   {`props`: {}, `s`: 'test:mobile/test/features/goals/goals_domain_test.dart', `t`: 'mobile:_app'},
   {`props`: {}, `s`: 'test:mobile/test/features/goals/goals_domain_test.dart', `t`: 'mobile:_core'},
   {`props`: {}, `s`: 'test:mobile/test/features/goals/goals_domain_test.dart', `t`: 'mobile:goals'},
@@ -21590,7 +21776,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_gaps_test.dart', `t`: 'mobile:goals'},
   {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_gaps_test.dart', `t`: 'mobile:labels'},
   {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_gaps_test.dart', `t`: 'mobile:people'},
-  {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_gaps_test.dart', `t`: 'mobile:think_twice'},
+  {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_gaps_test.dart', `t`: 'mobile:think_twice'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_screens_test.dart', `t`: 'mobile:_core'},
   {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_screens_test.dart', `t`: 'mobile:labels'},
   {`props`: {}, `s`: 'test:mobile/test/features/think_twice/think_twice_screens_test.dart', `t`: 'mobile:think_twice'},
@@ -21661,12 +21852,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:mobile/test/features/transactions/transfer_conversion_test.dart', `t`: 'mobile:_core'},
   {`props`: {}, `s`: 'test:mobile/test/features/transactions/transfer_conversion_test.dart', `t`: 'mobile:transactions'},
   {`props`: {}, `s`: 'test:mobile/test/features/weekly_review/review_history_test.dart', `t`: 'mobile:_app'},
-  {`props`: {}, `s`: 'test:mobile/test/features/weekly_review/review_history_test.dart', `t`: 'mobile:_core'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:mobile/test/features/weekly_review/review_history_test.dart', `t`: 'mobile:_core'},
   {`props`: {}, `s`: 'test:mobile/test/features/weekly_review/review_history_test.dart', `t`: 'mobile:weekly_review'},
   {`props`: {}, `s`: 'test:mobile/test/features/weekly_review/review_links_test.dart', `t`: 'mobile:_core'},
   {`props`: {}, `s`: 'test:mobile/test/features/weekly_review/review_links_test.dart', `t`: 'mobile:weekly_review'},
@@ -22000,6 +22186,8 @@ UNWIND [
   {`props`: {}, `s`: 'test:web/src/features/health-check/pages/HealthCheckPage.test.tsx', `t`: 'web:health-check'},
   {`props`: {}, `s`: 'test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx', `t`: 'web:health-check'},
   {`props`: {}, `s`: 'test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx', `t`: 'web:health-check'},
+  {`props`: {}, `s`: 'test:web/src/features/hisaab/form.test.ts', `t`: 'web:hisaab'},
+  {`props`: {}, `s`: 'test:web/src/features/hisaab/pages/HisaabPages.test.tsx', `t`: 'web:hisaab'},
   {`props`: {}, `s`: 'test:web/src/features/imports/pages/ImportCreatePage.test.tsx', `t`: 'web:imports'},
   {`props`: {}, `s`: 'test:web/src/features/imports/pages/ImportDetailPage.test.tsx', `t`: 'web:imports'},
   {`props`: {}, `s`: 'test:web/src/features/imports/pages/ImportsPage.test.tsx', `t`: 'web:imports'},
@@ -22093,7 +22281,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:web/src/features/renewals/pages/RenewalsPages.test.tsx', `t`: 'web:renewals'},
   {`props`: {}, `s`: 'test:web/src/features/reports/download.test.ts', `t`: 'web:reports'},
   {`props`: {}, `s`: 'test:web/src/features/reports/pages/ReportsPage.test.tsx', `t`: 'web:reports'},
-  {`props`: {}, `s`: 'test:web/src/features/reports/polling.test.ts', `t`: 'web:reports'},
+  {`props`: {}, `s`: 'test:web/src/features/reports/polling.test.ts', `t`: 'web:reports'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:COVERS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:web/src/features/search/components/HeaderSearch.test.tsx', `t`: 'web:search'},
   {`props`: {}, `s`: 'test:web/src/features/search/pages/SearchPage.test.tsx', `t`: 'web:search'},
   {`props`: {}, `s`: 'test:web/src/features/search/query.test.ts', `t`: 'web:search'},
@@ -22166,12 +22359,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:web/src/features/year-in-review/pages/RecapPage.test.tsx', `t`: 'web:year-in-review'},
   {`props`: {}, `s`: 'test:web/src/features/year-in-review/pages/YearInReviewPage.test.tsx', `t`: 'web:year-in-review'},
   {`props`: {}, `s`: 'test:web/src/shared/analytics/featureUsage.test.ts', `t`: 'web:_shared'},
-  {`props`: {}, `s`: 'test:web/src/shared/analytics/productAnalytics.test.ts', `t`: 'web:_shared'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:COVERS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:web/src/shared/analytics/productAnalytics.test.ts', `t`: 'web:_shared'},
   {`props`: {}, `s`: 'test:web/src/shared/api/client.test.ts', `t`: 'web:_shared'},
   {`props`: {}, `s`: 'test:web/src/shared/auth/webauthn.test.ts', `t`: 'web:_shared'},
   {`props`: {}, `s`: 'test:web/src/shared/components/Button.test.tsx', `t`: 'web:_shared'},
@@ -22308,6 +22496,10 @@ UNWIND [
   {`props`: {}, `s`: 'table:health_check_liquid_accounts', `t`: 'migration:20261119000081_health_check'},
   {`props`: {}, `s`: 'table:health_check_settings', `t`: 'migration:20261119000081_health_check'},
   {`props`: {}, `s`: 'table:health_check_snapshots', `t`: 'migration:20261119000081_health_check'},
+  {`props`: {}, `s`: 'table:hisaab_days', `t`: 'migration:20261223000085_household_hisaab'},
+  {`props`: {}, `s`: 'table:hisaab_entries', `t`: 'migration:20261223000085_household_hisaab'},
+  {`props`: {}, `s`: 'table:hisaab_items', `t`: 'migration:20261223000085_household_hisaab'},
+  {`props`: {}, `s`: 'table:hisaab_rates', `t`: 'migration:20261223000085_household_hisaab'},
   {`props`: {}, `s`: 'table:idempotency_keys', `t`: 'migration:20261104000001_foundation'},
   {`props`: {}, `s`: 'table:import_batches', `t`: 'migration:20261104000004_files_imports'},
   {`props`: {}, `s`: 'table:import_rows', `t`: 'migration:20261104000004_files_imports'},
@@ -23690,7 +23882,26 @@ UNWIND [
   {`props`: {}, `s`: 'migration:20261222000084_renewal_documents', `t`: 'policy:renewal_documents.app_owner_update'},
   {`props`: {}, `s`: 'migration:20261222000084_renewal_documents', `t`: 'policy:renewal_documents.worker_all'},
   {`props`: {}, `s`: 'migration:20261222000084_renewal_documents', `t`: 'policy:renewal_reminders.app_owner_read'},
-  {`props`: {}, `s`: 'migration:20261222000084_renewal_documents', `t`: 'policy:renewal_reminders.worker_all'}
+  {`props`: {}, `s`: 'migration:20261222000084_renewal_documents', `t`: 'policy:renewal_reminders.worker_all'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_days.app_owner_delete'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_days.app_owner_insert'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_days.app_owner_read'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_days.app_owner_update'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_days.worker_all'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_entries.app_owner_delete'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_entries.app_owner_insert'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_entries.app_owner_read'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_entries.worker_all'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_items.app_owner_delete'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_items.app_owner_insert'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_items.app_owner_read'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_items.app_owner_update'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_items.worker_all'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_rates.app_owner_delete'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_rates.app_owner_insert'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_rates.app_owner_read'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_rates.app_owner_update'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'policy:hisaab_rates.worker_all'}
 ] AS row
 MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
 MERGE (a)-[r:DEFINES]->(b)
@@ -23784,6 +23995,7 @@ UNWIND [
   {`props`: {}, `s`: 'pkg:app', `t`: 'pkg:goals'},
   {`props`: {}, `s`: 'pkg:app', `t`: 'pkg:groups'},
   {`props`: {}, `s`: 'pkg:app', `t`: 'pkg:healthcheck'},
+  {`props`: {}, `s`: 'pkg:app', `t`: 'pkg:hisaab'},
   {`props`: {}, `s`: 'pkg:app', `t`: 'pkg:imports'},
   {`props`: {}, `s`: 'pkg:app', `t`: 'pkg:insights'},
   {`props`: {}, `s`: 'pkg:app', `t`: 'pkg:insurance'},
@@ -24136,6 +24348,20 @@ UNWIND [
   {`props`: {}, `s`: 'pkg:healthcheck', `t`: 'pkg:platform/identity'},
   {`props`: {}, `s`: 'pkg:healthcheck', `t`: 'pkg:platform/jobs'},
   {`props`: {}, `s`: 'pkg:healthcheck', `t`: 'pkg:platform/ratelimit'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:apitypes'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:domain/money'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:domain/moneymap'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:domain/textsafe'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:finance'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/apperr'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/audit'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/caps'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/database'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/httpx'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/idempotency'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/identity'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'pkg:platform/ratelimit'},
   {`props`: {}, `s`: 'pkg:imports', `t`: 'pkg:apitypes'},
   {`props`: {}, `s`: 'pkg:imports', `t`: 'pkg:domain/money'},
   {`props`: {}, `s`: 'pkg:imports', `t`: 'pkg:domain/reconcile'},
@@ -24180,7 +24406,12 @@ UNWIND [
   {`props`: {}, `s`: 'pkg:insurance', `t`: 'pkg:platform/database'},
   {`props`: {}, `s`: 'pkg:insurance', `t`: 'pkg:platform/httpx'},
   {`props`: {}, `s`: 'pkg:insurance', `t`: 'pkg:platform/idempotency'},
-  {`props`: {}, `s`: 'pkg:insurance', `t`: 'pkg:platform/identity'},
+  {`props`: {}, `s`: 'pkg:insurance', `t`: 'pkg:platform/identity'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:DEPENDS_ON]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'pkg:insurance', `t`: 'pkg:platform/jobs'},
   {`props`: {}, `s`: 'pkg:insurance', `t`: 'pkg:platform/ratelimit'},
   {`props`: {}, `s`: 'pkg:integrations', `t`: 'pkg:finance'},
@@ -24195,12 +24426,7 @@ UNWIND [
   {`props`: {}, `s`: 'pkg:integrations', `t`: 'pkg:platform/jobs'},
   {`props`: {}, `s`: 'pkg:integrations', `t`: 'pkg:platform/ratelimit'},
   {`props`: {}, `s`: 'pkg:investments', `t`: 'pkg:apitypes'},
-  {`props`: {}, `s`: 'pkg:investments', `t`: 'pkg:domain/currency'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:DEPENDS_ON]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'pkg:investments', `t`: 'pkg:domain/currency'},
   {`props`: {}, `s`: 'pkg:investments', `t`: 'pkg:domain/invcalc'},
   {`props`: {}, `s`: 'pkg:investments', `t`: 'pkg:domain/money'},
   {`props`: {}, `s`: 'pkg:investments', `t`: 'pkg:domain/textsafe'},
@@ -24685,7 +24911,12 @@ UNWIND [
   {`props`: {}, `s`: 'req:AUTHZ-013', `t`: 'feature:platform'},
   {`props`: {}, `s`: 'req:AUTO-001', `t`: 'adr:ADR-058'},
   {`props`: {}, `s`: 'req:AUTO-001', `t`: 'feature:ledger'},
-  {`props`: {}, `s`: 'req:AUTO-002', `t`: 'feature:imports'},
+  {`props`: {}, `s`: 'req:AUTO-002', `t`: 'feature:imports'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:DEPENDS_ON]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'req:AUTO-002', `t`: 'feature:ledger'},
   {`props`: {}, `s`: 'req:AUTO-002', `t`: 'feature:planning'},
   {`props`: {}, `s`: 'req:AUTO-003', `t`: 'feature:platform'},
@@ -24700,12 +24931,7 @@ UNWIND [
   {`props`: {}, `s`: 'req:BAL-001', `t`: 'pkg:domain/settlement'},
   {`props`: {}, `s`: 'req:BUD-003', `t`: 'pkg:domain/budgetcalc'},
   {`props`: {}, `s`: 'req:BUD-005', `t`: 'adr:ADR-023'},
-  {`props`: {}, `s`: 'req:BUD-006', `t`: 'feature:notifications'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:DEPENDS_ON]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'req:BUD-006', `t`: 'feature:notifications'},
   {`props`: {}, `s`: 'req:BUD-006', `t`: 'feature:platform'},
   {`props`: {}, `s`: 'req:CALC-001', `t`: 'feature:fx'},
   {`props`: {}, `s`: 'req:CARD-001', `t`: 'adr:ADR-061'},
@@ -25665,6 +25891,10 @@ UNWIND [
   {`props`: {}, `s`: 'webroute:/help/guides', `t`: 'web:support'},
   {`props`: {}, `s`: 'webroute:/help/guides/:guideId', `t`: 'web:support'},
   {`props`: {}, `s`: 'webroute:/help/requests/:requestId', `t`: 'web:support'},
+  {`props`: {}, `s`: 'webroute:/hisaab', `t`: 'web:hisaab'},
+  {`props`: {}, `s`: 'webroute:/hisaab/:itemId', `t`: 'web:hisaab'},
+  {`props`: {}, `s`: 'webroute:/hisaab/:itemId/edit', `t`: 'web:hisaab'},
+  {`props`: {}, `s`: 'webroute:/hisaab/new', `t`: 'web:hisaab'},
   {`props`: {}, `s`: 'webroute:/imports', `t`: 'web:imports'},
   {`props`: {}, `s`: 'webroute:/imports/:importId', `t`: 'web:imports'},
   {`props`: {}, `s`: 'webroute:/imports/new', `t`: 'web:imports'},
@@ -25767,16 +25997,16 @@ UNWIND [
   {`props`: {}, `s`: 'webroute:/things-i-own/inventory', `t`: 'web:things-i-own'},
   {`props`: {}, `s`: 'webroute:/things-i-own/items/:itemId', `t`: 'web:things-i-own'},
   {`props`: {}, `s`: 'webroute:/things-i-own/items/:itemId/claim', `t`: 'web:things-i-own'},
-  {`props`: {}, `s`: 'webroute:/things-i-own/items/:itemId/edit', `t`: 'web:things-i-own'},
-  {`props`: {}, `s`: 'webroute:/things-i-own/new', `t`: 'web:things-i-own'},
-  {`props`: {}, `s`: 'webroute:/things-i-own/settings', `t`: 'web:things-i-own'},
-  {`props`: {}, `s`: 'webroute:/think-twice', `t`: 'web:think-twice'},
-  {`props`: {}, `s`: 'webroute:/think-twice/buddy', `t`: 'web:think-twice'}
+  {`props`: {}, `s`: 'webroute:/things-i-own/items/:itemId/edit', `t`: 'web:things-i-own'}
 ] AS row
 MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
 MERGE (a)-[r:HANDLED_BY]->(b)
 SET r += row.props;
 UNWIND [
+  {`props`: {}, `s`: 'webroute:/things-i-own/new', `t`: 'web:things-i-own'},
+  {`props`: {}, `s`: 'webroute:/things-i-own/settings', `t`: 'web:things-i-own'},
+  {`props`: {}, `s`: 'webroute:/think-twice', `t`: 'web:think-twice'},
+  {`props`: {}, `s`: 'webroute:/think-twice/buddy', `t`: 'web:think-twice'},
   {`props`: {}, `s`: 'webroute:/think-twice/buddy/:requestId', `t`: 'web:think-twice'},
   {`props`: {}, `s`: 'webroute:/think-twice/items/:itemId', `t`: 'web:think-twice'},
   {`props`: {}, `s`: 'webroute:/think-twice/items/:itemId/decide', `t`: 'web:think-twice'},
@@ -26206,6 +26436,11 @@ UNWIND [
   {`props`: {`order`: 1}, `s`: 'flow:feature-3.55', `t`: 'step:feature-3.55/01'},
   {`props`: {`order`: 2}, `s`: 'flow:feature-3.55', `t`: 'step:feature-3.55/02'},
   {`props`: {`order`: 3}, `s`: 'flow:feature-3.55', `t`: 'step:feature-3.55/03'},
+  {`props`: {`order`: 1}, `s`: 'flow:feature-3.56', `t`: 'step:feature-3.56/01'},
+  {`props`: {`order`: 2}, `s`: 'flow:feature-3.56', `t`: 'step:feature-3.56/02'},
+  {`props`: {`order`: 3}, `s`: 'flow:feature-3.56', `t`: 'step:feature-3.56/03'},
+  {`props`: {`order`: 4}, `s`: 'flow:feature-3.56', `t`: 'step:feature-3.56/04'},
+  {`props`: {`order`: 5}, `s`: 'flow:feature-3.56', `t`: 'step:feature-3.56/05'},
   {`props`: {`order`: 1}, `s`: 'flow:feature-3.6', `t`: 'step:feature-3.6/01'},
   {`props`: {`order`: 2}, `s`: 'flow:feature-3.6', `t`: 'step:feature-3.6/02'},
   {`props`: {`order`: 3}, `s`: 'flow:feature-3.6', `t`: 'step:feature-3.6/03'},
@@ -26706,6 +26941,21 @@ UNWIND [
   {`props`: {`match`: 'exact'}, `s`: 'op:health-check-snapshots-get', `t`: 'pkg:healthcheck'},
   {`props`: {`match`: 'exact'}, `s`: 'op:health-check-snapshots-list', `t`: 'pkg:healthcheck'},
   {`props`: {`match`: 'exact'}, `s`: 'op:health-check-summary', `t`: 'pkg:healthcheck'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-archive', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-candidates', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-create', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-day-set', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-delete', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-entries', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-entry-add', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-entry-delete', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-get', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-list', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-month', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-rate-delete', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-rate-set', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-restore', `t`: 'pkg:hisaab'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:hisaab-update', `t`: 'pkg:hisaab'},
   {`props`: {`match`: 'prefix'}, `s`: 'op:imports-cancel', `t`: 'pkg:imports'},
   {`props`: {`match`: 'exact'}, `s`: 'op:imports-confirm', `t`: 'pkg:imports'},
   {`props`: {`match`: 'exact'}, `s`: 'op:imports-create', `t`: 'pkg:imports'},
@@ -26790,7 +27040,12 @@ UNWIND [
   {`props`: {`match`: 'exact'}, `s`: 'op:kitties-held', `t`: 'pkg:kitty'},
   {`props`: {`match`: 'exact'}, `s`: 'op:kitties-holder-account', `t`: 'pkg:kitty'},
   {`props`: {`match`: 'exact'}, `s`: 'op:kitties-members-add', `t`: 'pkg:kitty'},
-  {`props`: {`match`: 'exact'}, `s`: 'op:kitties-mine', `t`: 'pkg:kitty'},
+  {`props`: {`match`: 'exact'}, `s`: 'op:kitties-mine', `t`: 'pkg:kitty'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:IMPLEMENTED_IN]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`match`: 'exact'}, `s`: 'op:kitties-move-position', `t`: 'pkg:kitty'},
   {`props`: {`match`: 'prefix'}, `s`: 'op:kitties-settlements-confirm', `t`: 'pkg:kitty'},
   {`props`: {`match`: 'prefix'}, `s`: 'op:kitties-settlements-dispute', `t`: 'pkg:kitty'},
@@ -26805,12 +27060,7 @@ UNWIND [
   {`props`: {`match`: 'exact'}, `s`: 'op:legal-versions', `t`: 'pkg:users'},
   {`props`: {`match`: 'exact'}, `s`: 'op:lend-borrow-group-conversions-create', `t`: 'pkg:lendborrow'},
   {`props`: {`match`: 'exact'}, `s`: 'op:lend-borrow-ious-confirm', `t`: 'pkg:lendborrow'},
-  {`props`: {`match`: 'exact'}, `s`: 'op:lend-borrow-ious-create', `t`: 'pkg:lendborrow'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:IMPLEMENTED_IN]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`match`: 'exact'}, `s`: 'op:lend-borrow-ious-create', `t`: 'pkg:lendborrow'},
   {`props`: {`match`: 'exact'}, `s`: 'op:lend-borrow-ious-decline', `t`: 'pkg:lendborrow'},
   {`props`: {`match`: 'exact'}, `s`: 'op:lend-borrow-ious-declined-transfer', `t`: 'pkg:lendborrow'},
   {`props`: {`match`: 'exact'}, `s`: 'op:lend-borrow-ious-forgive', `t`: 'pkg:lendborrow'},
@@ -27304,6 +27554,9 @@ UNWIND [
   {`props`: {}, `s`: 'feature:healthcheck', `t`: 'pkg:domain/healthcalc'},
   {`props`: {}, `s`: 'feature:healthcheck', `t`: 'pkg:healthcheck'},
   {`props`: {}, `s`: 'feature:healthcheck', `t`: 'web:health-check'},
+  {`props`: {}, `s`: 'feature:hisaab', `t`: 'pkg:domain/hisaabcalc'},
+  {`props`: {}, `s`: 'feature:hisaab', `t`: 'pkg:hisaab'},
+  {`props`: {}, `s`: 'feature:hisaab', `t`: 'web:hisaab'},
   {`props`: {}, `s`: 'feature:identity', `t`: 'mobile:auth'},
   {`props`: {}, `s`: 'feature:identity', `t`: 'mobile:onboarding'},
   {`props`: {}, `s`: 'feature:identity', `t`: 'mobile:settings'},
@@ -27801,6 +28054,10 @@ UNWIND [
   {`props`: {}, `s`: 'flow:feature-3.53', `t`: 'table:health_check_snapshots'},
   {`props`: {}, `s`: 'flow:feature-3.55', `t`: 'table:renewal_documents'},
   {`props`: {}, `s`: 'flow:feature-3.55', `t`: 'table:renewal_reminders'},
+  {`props`: {}, `s`: 'flow:feature-3.56', `t`: 'table:hisaab_days'},
+  {`props`: {}, `s`: 'flow:feature-3.56', `t`: 'table:hisaab_entries'},
+  {`props`: {}, `s`: 'flow:feature-3.56', `t`: 'table:hisaab_items'},
+  {`props`: {}, `s`: 'flow:feature-3.56', `t`: 'table:hisaab_rates'},
   {`props`: {}, `s`: 'flow:feature-3.6', `t`: 'table:categories'},
   {`props`: {}, `s`: 'flow:feature-3.6', `t`: 'table:category_rules'},
   {`props`: {}, `s`: 'flow:feature-3.6', `t`: 'table:merchant_aliases'},
@@ -27891,6 +28148,7 @@ UNWIND [
   {`props`: {}, `s`: 'step:feature-3.55/01', `t`: 'pkg:renewals'},
   {`props`: {}, `s`: 'step:feature-3.55/02', `t`: 'table:renewal_reminders'},
   {`props`: {}, `s`: 'step:feature-3.55/03', `t`: 'pkg:app'},
+  {`props`: {}, `s`: 'step:feature-3.56/01', `t`: 'pkg:domain/hisaabcalc'},
   {`props`: {}, `s`: 'step:feature-3.7/03', `t`: 'table:budget_alerts'},
   {`props`: {}, `s`: 'step:feature-3.7/03', `t`: 'table:budget_period_snapshots'},
   {`props`: {}, `s`: 'step:feature-3.8/02', `t`: 'table:recurring_occurrences'},
@@ -29790,6 +30048,10 @@ UNWIND [
   {`props`: {}, `s`: 'step:feature-3.54/05', `t`: 'step:feature-3.54/06'},
   {`props`: {}, `s`: 'step:feature-3.55/01', `t`: 'step:feature-3.55/02'},
   {`props`: {}, `s`: 'step:feature-3.55/02', `t`: 'step:feature-3.55/03'},
+  {`props`: {}, `s`: 'step:feature-3.56/01', `t`: 'step:feature-3.56/02'},
+  {`props`: {}, `s`: 'step:feature-3.56/02', `t`: 'step:feature-3.56/03'},
+  {`props`: {}, `s`: 'step:feature-3.56/03', `t`: 'step:feature-3.56/04'},
+  {`props`: {}, `s`: 'step:feature-3.56/04', `t`: 'step:feature-3.56/05'},
   {`props`: {}, `s`: 'step:feature-3.6/01', `t`: 'step:feature-3.6/02'},
   {`props`: {}, `s`: 'step:feature-3.6/02', `t`: 'step:feature-3.6/03'},
   {`props`: {}, `s`: 'step:feature-3.6/03', `t`: 'step:feature-3.6/04'},
@@ -30191,6 +30453,7 @@ UNWIND [
   {`props`: {}, `s`: 'migration:20261119000082_weekly_review', `t`: 'app:database'},
   {`props`: {}, `s`: 'migration:20261222000083_group_split_presets', `t`: 'app:database'},
   {`props`: {}, `s`: 'migration:20261222000084_renewal_documents', `t`: 'app:database'},
+  {`props`: {}, `s`: 'migration:20261223000085_household_hisaab', `t`: 'app:database'},
   {`props`: {}, `s`: 'mobile:_app', `t`: 'app:mobile'},
   {`props`: {}, `s`: 'mobile:_core', `t`: 'app:mobile'},
   {`props`: {}, `s`: 'mobile:accounts', `t`: 'app:mobile'},
@@ -30430,13 +30693,13 @@ UNWIND [
   {`props`: {}, `s`: 'op:claims-payers-create', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:claims-payers-list', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:claims-payers-update', `t`: 'app:contract'},
-  {`props`: {}, `s`: 'op:claims-payment-candidates', `t`: 'app:contract'},
-  {`props`: {}, `s`: 'op:claims-payments-create', `t`: 'app:contract'}
+  {`props`: {}, `s`: 'op:claims-payment-candidates', `t`: 'app:contract'}
 ] AS row
 MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
 MERGE (a)-[r:PART_OF]->(b)
 SET r += row.props;
 UNWIND [
+  {`props`: {}, `s`: 'op:claims-payments-create', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:claims-payments-remove', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:claims-reimbursables-list', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:claims-reimbursables-mark', `t`: 'app:contract'},
@@ -30655,6 +30918,21 @@ UNWIND [
   {`props`: {}, `s`: 'op:health-check-snapshots-get', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:health-check-snapshots-list', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:health-check-summary', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-archive', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-candidates', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-create', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-day-set', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-delete', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-entries', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-entry-add', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-entry-delete', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-get', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-list', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-month', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-rate-delete', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-rate-set', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-restore', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:hisaab-update', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:imports-cancel', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:imports-confirm', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:imports-create', `t`: 'app:contract'},
@@ -30920,7 +31198,12 @@ UNWIND [
   {`props`: {}, `s`: 'op:owned-items-inventory', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:owned-items-inventory-export', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:owned-items-inventory-export-access', `t`: 'app:contract'},
-  {`props`: {}, `s`: 'op:owned-items-list', `t`: 'app:contract'},
+  {`props`: {}, `s`: 'op:owned-items-list', `t`: 'app:contract'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:PART_OF]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'op:owned-items-prefill', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:owned-items-reading-add', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:owned-items-repair', `t`: 'app:contract'},
@@ -30936,12 +31219,7 @@ UNWIND [
   {`props`: {}, `s`: 'op:owned-items-track-prompt', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:owned-items-track-prompt-dismiss', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:owned-items-update', `t`: 'app:contract'},
-  {`props`: {}, `s`: 'op:owned-items-usage-remove', `t`: 'app:contract'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:PART_OF]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'op:owned-items-usage-remove', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:payment-methods-create', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:payment-methods-delete', `t`: 'app:contract'},
   {`props`: {}, `s`: 'op:payment-methods-get', `t`: 'app:contract'},
@@ -31218,6 +31496,7 @@ UNWIND [
   {`props`: {}, `s`: 'pkg:domain/forecast', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:domain/giftcalc', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:domain/healthcalc', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'pkg:domain/hisaabcalc', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:domain/inscalc', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:domain/invcalc', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:domain/iou', `t`: 'app:backend'},
@@ -31252,6 +31531,7 @@ UNWIND [
   {`props`: {}, `s`: 'pkg:goals', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:groups', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:healthcheck', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'pkg:hisaab', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:imports', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:insights', `t`: 'app:backend'},
   {`props`: {}, `s`: 'pkg:insurance', `t`: 'app:backend'},
@@ -31410,6 +31690,10 @@ UNWIND [
   {`props`: {}, `s`: 'table:health_check_liquid_accounts', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:health_check_settings', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:health_check_snapshots', `t`: 'app:database'},
+  {`props`: {}, `s`: 'table:hisaab_days', `t`: 'app:database'},
+  {`props`: {}, `s`: 'table:hisaab_entries', `t`: 'app:database'},
+  {`props`: {}, `s`: 'table:hisaab_items', `t`: 'app:database'},
+  {`props`: {}, `s`: 'table:hisaab_rates', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:idempotency_keys', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:import_batches', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:import_rows', `t`: 'app:database'},
@@ -31419,7 +31703,12 @@ UNWIND [
   {`props`: {}, `s`: 'table:insurance_claim_documents', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:insurance_claims', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:insurance_cover_targets', `t`: 'app:database'},
-  {`props`: {}, `s`: 'table:insurance_policies', `t`: 'app:database'},
+  {`props`: {}, `s`: 'table:insurance_policies', `t`: 'app:database'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:PART_OF]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'table:insurance_policy_documents', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:insurance_policy_terms', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:insurance_premium_payments', `t`: 'app:database'},
@@ -31441,12 +31730,7 @@ UNWIND [
   {`props`: {}, `s`: 'table:item_loan_change_proposals', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:item_loans', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:job_attempts', `t`: 'app:database'},
-  {`props`: {}, `s`: 'table:jobs', `t`: 'app:database'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:PART_OF]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'table:jobs', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:kitties', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:kitty_cash_counts', `t`: 'app:database'},
   {`props`: {}, `s`: 'table:kitty_close_approvals', `t`: 'app:database'},
@@ -31723,6 +32007,18 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium', `t`: 'app:backend'},
@@ -31912,7 +32208,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::FuzzParseAmount', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::FuzzParseCSV', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::FuzzParseXLSXAndOFX', `t`: 'app:backend'},
-  {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::TestAmountParsing', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::TestAmountParsing', `t`: 'app:backend'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:PART_OF]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::TestBalanceMismatchAndDescendingOrder', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::TestBankCSVWithPreambleDebitCreditAndBalances', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/statement/statement_test.go::TestEncodings', `t`: 'app:backend'},
@@ -31946,12 +32247,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/internal/domain/textsafe/textsafe_test.go::TestSecret', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/transfer/convert_test.go::TestCheckPair', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/transfer/convert_test.go::TestCounterparts', `t`: 'app:backend'},
-  {`props`: {}, `s`: 'test:backend/internal/domain/transfer/convert_test.go::TestIneligibility', `t`: 'app:backend'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:PART_OF]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:backend/internal/domain/transfer/convert_test.go::TestIneligibility', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/transfer/convert_test.go::TestScoreExplainsPairs', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/transfer/convert_test.go::TestSuggest', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/internal/domain/transfer/convert_test.go::TestSuggestTieBreaksDeterministically', `t`: 'app:backend'},
@@ -32285,6 +32581,9 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportFailuresNeverReachAI', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportOtherLayouts', `t`: 'app:backend'},
@@ -32414,7 +32713,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/api/passkeys_test.go::TestPasskeyReauthentication', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/passkeys_test.go::TestPasskeyRegistrationAndSignIn', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/passkeys_test.go::TestPasskeySignInSatisfiesMFA', `t`: 'app:backend'},
-  {`props`: {}, `s`: 'test:backend/tests/api/pdf_unicode_test.go::TestMoneyMapPDFHindiCopy', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/tests/api/pdf_unicode_test.go::TestMoneyMapPDFHindiCopy', `t`: 'app:backend'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:PART_OF]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/api/pdf_unicode_test.go::TestReportPDFHindi', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/pdf_unicode_test.go::TestTaxSaverRentReceiptPDFHindi', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/planning_fixes_test.go::TestBillPartialUpdateLifecycleAndIdempotentCreate', `t`: 'app:backend'},
@@ -32451,12 +32755,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/api/product_analytics_test.go::TestProductAnalyticsCountersTableHasNoUserColumn', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/product_analytics_test.go::TestProductAnalyticsCountsOnlyWhileOptedIn', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/product_analytics_test.go::TestProductAnalyticsDailyCapAndRateLimit', `t`: 'app:backend'},
-  {`props`: {}, `s`: 'test:backend/tests/api/product_analytics_test.go::TestProductAnalyticsRefusesAnythingOutsideTheAllowlist', `t`: 'app:backend'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:PART_OF]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:backend/tests/api/product_analytics_test.go::TestProductAnalyticsRefusesAnythingOutsideTheAllowlist', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/product_analytics_test.go::TestProductAnalyticsRetention', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/product_analytics_test.go::TestProductAnalyticsStaffViewIsAdminOnlyAndSuppressesSmallCounts', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/api/push_fcm_test.go::TestFCMDeliveryThroughTheWorker', `t`: 'app:backend'},
@@ -32599,6 +32898,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterInvitationsAndLeave', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterIsOwnerAndCoEditorOnly', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly', `t`: 'app:backend'},
+  {`props`: {}, `s`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly', `t`: 'app:backend'},
   {`props`: {}, `s`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility', `t`: 'app:backend'},
@@ -32918,7 +33218,12 @@ UNWIND [
   {`props`: {}, `s`: 'test:web/e2e/money-journeys.spec.ts::another person cannot see or change my records (journey 25)', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/money-journeys.spec.ts::income is recorded and an edit is saved with its history (journeys 4 and 5)', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/money-journeys.spec.ts::spending past a budget threshold raises an alert (journey 8)', `t`: 'app:web'},
-  {`props`: {}, `s`: 'test:web/e2e/money-map.spec.ts::a contact downloads the watermarked PDF as a file', `t`: 'app:web'},
+  {`props`: {}, `s`: 'test:web/e2e/money-map.spec.ts::a contact downloads the watermarked PDF as a file', `t`: 'app:web'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:PART_OF]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'test:web/e2e/money-map.spec.ts::a released map shows when, who downloaded it, and Revoke at 200 % text', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/money-map.spec.ts::build a map, name a contact, share now, the contact views it, revoke', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/money-map.spec.ts::denying a request asks for the password and the code, then retries', `t`: 'app:web'},
@@ -32956,12 +33261,7 @@ UNWIND [
   {`props`: {}, `s`: 'test:web/e2e/splitwise-import.spec.ts::an unreadable file and an unmatched name are explained; members read only; non-members get not found', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/splitwise-import.spec.ts::import a Splitwise export with matching totals, see the balances, then undo it', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/tax-saver.spec.ts::confirm a pulled home loan, add a premium with a proof, make rent receipts and a proof pack', `t`: 'app:web'},
-  {`props`: {}, `s`: 'test:web/e2e/things-i-own.spec.ts::give an item away and record it as a gift given in the Gift register', `t`: 'app:web'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:PART_OF]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'test:web/e2e/things-i-own.spec.ts::give an item away and record it as a gift given in the Gift register', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/things-i-own.spec.ts::track items by hand and from an expense, service, use, claim pack, sell and export', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/think-twice.spec.ts::add with a live wait, ask a friend, buy now anyway, skip into Kept and read the stats', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/e2e/weekly-review.spec.ts::tasks link to their screens, tick themselves, skip, finish with a note and read it back', `t`: 'app:web'},
@@ -33093,6 +33393,8 @@ UNWIND [
   {`props`: {}, `s`: 'test:web/src/features/health-check/pages/HealthCheckPage.test.tsx', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx', `t`: 'app:web'},
+  {`props`: {}, `s`: 'test:web/src/features/hisaab/form.test.ts', `t`: 'app:web'},
+  {`props`: {}, `s`: 'test:web/src/features/hisaab/pages/HisaabPages.test.tsx', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/src/features/imports/pages/ImportCreatePage.test.tsx', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/src/features/imports/pages/ImportDetailPage.test.tsx', `t`: 'app:web'},
   {`props`: {}, `s`: 'test:web/src/features/imports/pages/ImportsPage.test.tsx', `t`: 'app:web'},
@@ -33311,6 +33613,7 @@ UNWIND [
   {`props`: {}, `s`: 'web:group-money', `t`: 'app:web'},
   {`props`: {}, `s`: 'web:groups', `t`: 'app:web'},
   {`props`: {}, `s`: 'web:health-check', `t`: 'app:web'},
+  {`props`: {}, `s`: 'web:hisaab', `t`: 'app:web'},
   {`props`: {}, `s`: 'web:imports', `t`: 'app:web'},
   {`props`: {}, `s`: 'web:insights', `t`: 'app:web'},
   {`props`: {}, `s`: 'web:insurance', `t`: 'app:web'},
@@ -33693,6 +33996,25 @@ UNWIND [
   {`props`: {}, `s`: 'policy:health_check_snapshots.app_owner_insert', `t`: 'table:health_check_snapshots'},
   {`props`: {}, `s`: 'policy:health_check_snapshots.app_owner_read', `t`: 'table:health_check_snapshots'},
   {`props`: {}, `s`: 'policy:health_check_snapshots.worker_all', `t`: 'table:health_check_snapshots'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_delete', `t`: 'table:hisaab_days'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_insert', `t`: 'table:hisaab_days'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_read', `t`: 'table:hisaab_days'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_update', `t`: 'table:hisaab_days'},
+  {`props`: {}, `s`: 'policy:hisaab_days.worker_all', `t`: 'table:hisaab_days'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.app_owner_delete', `t`: 'table:hisaab_entries'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.app_owner_insert', `t`: 'table:hisaab_entries'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.app_owner_read', `t`: 'table:hisaab_entries'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.worker_all', `t`: 'table:hisaab_entries'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_delete', `t`: 'table:hisaab_items'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_insert', `t`: 'table:hisaab_items'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_read', `t`: 'table:hisaab_items'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_update', `t`: 'table:hisaab_items'},
+  {`props`: {}, `s`: 'policy:hisaab_items.worker_all', `t`: 'table:hisaab_items'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_delete', `t`: 'table:hisaab_rates'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_insert', `t`: 'table:hisaab_rates'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_read', `t`: 'table:hisaab_rates'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_update', `t`: 'table:hisaab_rates'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.worker_all', `t`: 'table:hisaab_rates'},
   {`props`: {}, `s`: 'policy:idempotency_keys.app_owner_all', `t`: 'table:idempotency_keys'},
   {`props`: {}, `s`: 'policy:idempotency_keys.worker_all', `t`: 'table:idempotency_keys'},
   {`props`: {}, `s`: 'policy:import_batches.app_owner_all', `t`: 'table:import_batches'},
@@ -33833,7 +34155,12 @@ UNWIND [
   {`props`: {}, `s`: 'policy:kitty_handovers.app_kitty_child_update', `t`: 'table:kitty_handovers'},
   {`props`: {}, `s`: 'policy:kitty_handovers.worker_all', `t`: 'table:kitty_handovers'},
   {`props`: {}, `s`: 'policy:kitty_holder_accounts.app_owner_all', `t`: 'table:kitty_holder_accounts'},
-  {`props`: {}, `s`: 'policy:kitty_holder_accounts.worker_all', `t`: 'table:kitty_holder_accounts'},
+  {`props`: {}, `s`: 'policy:kitty_holder_accounts.worker_all', `t`: 'table:kitty_holder_accounts'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:PROTECTS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'policy:kitty_members.app_kitty_child_delete', `t`: 'table:kitty_members'},
   {`props`: {}, `s`: 'policy:kitty_members.app_kitty_child_insert', `t`: 'table:kitty_members'},
   {`props`: {}, `s`: 'policy:kitty_members.app_kitty_child_select', `t`: 'table:kitty_members'},
@@ -33852,12 +34179,7 @@ UNWIND [
   {`props`: {}, `s`: 'policy:kitty_top_up_requests.app_kitty_child_insert', `t`: 'table:kitty_top_up_requests'},
   {`props`: {}, `s`: 'policy:kitty_top_up_requests.app_kitty_child_select', `t`: 'table:kitty_top_up_requests'},
   {`props`: {}, `s`: 'policy:kitty_top_up_requests.worker_all', `t`: 'table:kitty_top_up_requests'},
-  {`props`: {}, `s`: 'policy:kitty_transaction_links.app_owner_all', `t`: 'table:kitty_transaction_links'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:PROTECTS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'policy:kitty_transaction_links.app_owner_all', `t`: 'table:kitty_transaction_links'},
   {`props`: {}, `s`: 'policy:kitty_transaction_links.worker_all', `t`: 'table:kitty_transaction_links'},
   {`props`: {}, `s`: 'policy:lend_borrow_events.app_lb_event_insert', `t`: 'table:lend_borrow_events'},
   {`props`: {}, `s`: 'policy:lend_borrow_events.app_lb_event_select', `t`: 'table:lend_borrow_events'},
@@ -34632,6 +34954,24 @@ UNWIND [
   {`props`: {`http_status`: [409]}, `s`: 'pkg:healthcheck', `t`: 'err:VERSION_CONFLICT'},
   {`props`: {`http_status`: [409]}, `s`: 'pkg:healthcheck', `t`: 'err:health_snapshot_saved_today'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:healthcheck', `t`: 'err:liability_not_liquid'},
+  {`props`: {`http_status`: [409]}, `s`: 'pkg:hisaab', `t`: 'err:CONFLICT'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:DOMAIN_RULE_VIOLATION'},
+  {`props`: {`http_status`: [404]}, `s`: 'pkg:hisaab', `t`: 'err:NOT_FOUND'},
+  {`props`: {`http_status`: [409]}, `s`: 'pkg:hisaab', `t`: 'err:VERSION_CONFLICT'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:account_not_eligible'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:advance_exceeds_outstanding'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:advance_in_use'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:expense_unavailable'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:invalid_quantity'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:item_archived'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:last_rate'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:month_out_of_range'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:outside_dates'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:status_not_allowed'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:too_far_ahead'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:too_large'},
+  {`props`: {`http_status`: [409]}, `s`: 'pkg:hisaab', `t`: 'err:transaction_already_linked'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:hisaab', `t`: 'err:transaction_mismatch'},
   {`props`: {`http_status`: [409]}, `s`: 'pkg:imports', `t`: 'err:CONFLICT'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:imports', `t`: 'err:DOMAIN_RULE_VIOLATION'},
   {`props`: {`http_status`: [404]}, `s`: 'pkg:imports', `t`: 'err:NOT_FOUND'},
@@ -34763,7 +35103,12 @@ UNWIND [
   {`props`: {`http_status`: [409]}, `s`: 'pkg:lendborrow', `t`: 'err:proposal_pending'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:lendborrow', `t`: 'err:reminder_too_soon'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:lendborrow', `t`: 'err:reminders_muted'},
-  {`props`: {`http_status`: [422]}, `s`: 'pkg:lendborrow', `t`: 'err:repayment_exceeds_remaining'},
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:lendborrow', `t`: 'err:repayment_exceeds_remaining'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RAISES]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`http_status`: [409]}, `s`: 'pkg:lendborrow', `t`: 'err:repayment_not_confirmed'},
   {`props`: {`http_status`: [409]}, `s`: 'pkg:lendborrow', `t`: 'err:repayment_not_reported'},
   {`props`: {`http_status`: [409]}, `s`: 'pkg:lendborrow', `t`: 'err:repayment_rejected'},
@@ -34781,12 +35126,7 @@ UNWIND [
   {`props`: {`http_status`: [422]}, `s`: 'pkg:loans', `t`: 'err:event_already_voided'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:loans', `t`: 'err:event_not_planned'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:loans', `t`: 'err:event_not_supported'},
-  {`props`: {`http_status`: [422]}, `s`: 'pkg:loans', `t`: 'err:events_overlap'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RAISES]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`http_status`: [422]}, `s`: 'pkg:loans', `t`: 'err:events_overlap'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:loans', `t`: 'err:installment_already_covered'},
   {`props`: {`http_status`: [409]}, `s`: 'pkg:loans', `t`: 'err:installment_link_exists'},
   {`props`: {`http_status`: [422]}, `s`: 'pkg:loans', `t`: 'err:installment_not_payable'},
@@ -35532,6 +35872,13 @@ UNWIND [
   {`props`: {`literals`: 2}, `s`: 'pkg:healthcheck', `t`: 'table:health_check_snapshots'},
   {`props`: {`literals`: 1}, `s`: 'pkg:healthcheck', `t`: 'table:user_preferences'},
   {`props`: {`literals`: 1}, `s`: 'pkg:healthcheck', `t`: 'table:users'},
+  {`props`: {`literals`: 2}, `s`: 'pkg:hisaab', `t`: 'table:financial_accounts'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_days'},
+  {`props`: {`literals`: 6}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_entries'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_items'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_rates'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:hisaab', `t`: 'table:merchants'},
+  {`props`: {`literals`: 2}, `s`: 'pkg:hisaab', `t`: 'table:transactions'},
   {`props`: {`literals`: 1}, `s`: 'pkg:imports', `t`: 'table:categories'},
   {`props`: {`literals`: 1}, `s`: 'pkg:imports', `t`: 'table:financial_accounts'},
   {`props`: {`literals`: 5}, `s`: 'pkg:imports', `t`: 'table:import_batches'},
@@ -35614,19 +35961,19 @@ UNWIND [
   {`props`: {`literals`: 2}, `s`: 'pkg:lendborrow', `t`: 'table:users'},
   {`props`: {`literals`: 2}, `s`: 'pkg:loans', `t`: 'table:account_ledger_entries'},
   {`props`: {`literals`: 5}, `s`: 'pkg:loans', `t`: 'table:financial_accounts'},
-  {`props`: {`literals`: 1}, `s`: 'pkg:loans', `t`: 'table:loan_events'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:loans', `t`: 'table:loan_events'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:READS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`literals`: 5}, `s`: 'pkg:loans', `t`: 'table:loan_installment_links'},
   {`props`: {`literals`: 3}, `s`: 'pkg:loans', `t`: 'table:loan_installments'},
   {`props`: {`literals`: 1}, `s`: 'pkg:loans', `t`: 'table:loan_lender_rows'},
   {`props`: {`literals`: 1}, `s`: 'pkg:loans', `t`: 'table:loan_planner_presets'},
   {`props`: {`literals`: 1}, `s`: 'pkg:loans', `t`: 'table:loan_reminders'},
   {`props`: {`literals`: 1}, `s`: 'pkg:loans', `t`: 'table:loan_timeline'},
-  {`props`: {`literals`: 3}, `s`: 'pkg:loans', `t`: 'table:loans'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:READS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {`literals`: 3}, `s`: 'pkg:loans', `t`: 'table:loans'},
   {`props`: {`literals`: 3}, `s`: 'pkg:loans', `t`: 'table:merchants'},
   {`props`: {`literals`: 4}, `s`: 'pkg:loans', `t`: 'table:transactions'},
   {`props`: {`literals`: 1}, `s`: 'pkg:loans', `t`: 'table:user_preferences'},
@@ -35773,6 +36120,10 @@ UNWIND [
   {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:health_check_liquid_accounts'},
   {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:health_check_settings'},
   {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:health_check_snapshots'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_days'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_entries'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_items'},
+  {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_rates'},
   {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:import_batches'},
   {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:import_rows'},
   {`props`: {`literals`: 1}, `s`: 'pkg:privacy', `t`: 'table:insights'},
@@ -36090,6 +36441,7 @@ UNWIND [
   {`props`: {}, `s`: 'policy:group_split_preset_members.app_manager_insert', `t`: 'table:group_split_presets'},
   {`props`: {}, `s`: 'policy:health_check_essential_categories.app_owner_insert', `t`: 'table:categories'},
   {`props`: {}, `s`: 'policy:health_check_liquid_accounts.app_owner_insert', `t`: 'table:financial_accounts'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.app_owner_insert', `t`: 'table:transactions'},
   {`props`: {}, `s`: 'policy:insurance_claim_documents.app_owner_insert', `t`: 'table:files'},
   {`props`: {}, `s`: 'policy:insurance_claims.app_owner_insert', `t`: 'table:transactions'},
   {`props`: {}, `s`: 'policy:insurance_claims.app_owner_update', `t`: 'table:transactions'},
@@ -36114,7 +36466,12 @@ UNWIND [
   {`props`: {}, `s`: 'policy:lend_borrow_events.app_lb_event_select', `t`: 'table:item_loans'},
   {`props`: {}, `s`: 'policy:lend_borrow_notes.app_lb_note_insert', `t`: 'table:ious'},
   {`props`: {}, `s`: 'policy:lend_borrow_notes.app_lb_note_insert', `t`: 'table:item_loans'},
-  {`props`: {}, `s`: 'policy:money_map_snapshots.app_owner_insert', `t`: 'table:money_map_contacts'},
+  {`props`: {}, `s`: 'policy:money_map_snapshots.app_owner_insert', `t`: 'table:money_map_contacts'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:READS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'policy:money_map_snapshots.app_owner_update', `t`: 'table:money_map_contacts'},
   {`props`: {}, `s`: 'policy:price_book_fuel_fills.app_owner_insert', `t`: 'table:price_book_points'},
   {`props`: {}, `s`: 'policy:quick_add_templates.app_owner_insert', `t`: 'table:financial_accounts'},
@@ -36126,12 +36483,7 @@ UNWIND [
   {`props`: {}, `s`: 'policy:reimbursement_claim_payments.app_owner_insert', `t`: 'table:transactions'},
   {`props`: {}, `s`: 'policy:subscription_payments.app_owner_all', `t`: 'table:subscriptions'},
   {`props`: {}, `s`: 'policy:subscription_payments.app_owner_all', `t`: 'table:transactions'},
-  {`props`: {}, `s`: 'policy:support_messages.app_support_messages_insert', `t`: 'table:support_requests'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:READS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'policy:support_messages.app_support_messages_insert', `t`: 'table:support_requests'},
   {`props`: {}, `s`: 'policy:support_messages.app_support_messages_select', `t`: 'table:support_requests'},
   {`props`: {}, `s`: 'policy:tax_saver_entries.app_owner_insert', `t`: 'table:transactions'},
   {`props`: {}, `s`: 'policy:tax_saver_entry_proofs.app_owner_insert', `t`: 'table:files'},
@@ -36566,6 +36918,18 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium'},
@@ -36930,7 +37294,12 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/render/unicode_test.go::TestPDFFontSubset'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/render/unicode_test.go::TestPDFHindiRoundTrip'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/render/unicode_test.go::TestShapingDevanagari'},
-  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/render/widths_test.go::TestPDFSectionWidths'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/render/widths_test.go::TestPDFSectionWidths'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/reports_test.go::TestCashFlowSectionsShowOnlyTheirSide'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/reports_test.go::TestCategorySectionKinds'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/reports_test.go::TestCheckTypesKeepsIncomeAndExpenseReportsApart'},
@@ -36942,12 +37311,7 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/unexplained_test.go::TestReportsShowUnexplainedCashAsItsOwnLine'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/reports/unexplained_test.go::TestUnexplainedSectionIsOutsideTheCategories'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/search/index_test.go::TestTSQuery'},
-  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/seed/seed_test.go::TestCheckEnvAllowsOnlyDevelopmentAndTest'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/seed/seed_test.go::TestCheckEnvAllowsOnlyDevelopmentAndTest'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/seed/seed_test.go::TestDemoDataIsFixedAndUnique'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/shopping/estimates_test.go::TestComputeFromStoredDetail'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/internal/shopping/estimates_test.go::TestSnapshotOf'},
@@ -37128,6 +37492,9 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportFailuresNeverReachAI'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportOtherLayouts'},
@@ -37432,11 +37799,17 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/automation_test.go::TestAutomationTablesAreOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/cash_drawer_test.go::TestCashDrawerTablesAreOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/community_media_test.go::TestCommunityMediaFollowsPostVisibility'},
-  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/credit_cards_test.go::TestCreditCardsAreOwnerOnly'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/credit_cards_test.go::TestCreditCardsAreOwnerOnly'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/forecast_test.go::TestForecastIsOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterInvitationsAndLeave'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterIsOwnerAndCoEditorOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly'},
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility'},
@@ -37447,12 +37820,7 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/money_map_test.go::TestMoneyMapNarrowFunctionsDoNotOverReturn'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/price_book_test.go::TestPriceBookIsOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/quick_add_test.go::TestQuickAddIsOwnerOnly'},
-  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/reimbursement_claims_test.go::TestReimbursementClaimsAreOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/renewals_test.go::TestRenewalDocumentsAreOwnerOnly'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/rls_test.go::TestAppendOnlyTables'},
   {`props`: {}, `s`: 'ci:ci/backend', `t`: 'test:backend/tests/rls/rls_test.go::TestBlockListHelperAndOwnBlockRows'},
@@ -37834,6 +38202,8 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/health-check/pages/HealthCheckPage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx'},
+  {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/hisaab/form.test.ts'},
+  {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/hisaab/pages/HisaabPages.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/imports/pages/ImportCreatePage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/imports/pages/ImportDetailPage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/imports/pages/ImportsPage.test.tsx'},
@@ -37934,7 +38304,12 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/settings/components/PasskeysCard.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/settings/components/SessionsCard.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/settings/pages/ProfileSettingsPage.test.tsx'},
-  {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/settings/profileValues.test.ts'},
+  {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/settings/profileValues.test.ts'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/shopping/pages/Shopping.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/social/contacts.test.ts'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/social/pages/FriendsPage.contacts.test.tsx'},
@@ -37952,12 +38327,7 @@ UNWIND [
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/subscriptions/pages/SubscriptionsPage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/support/pages/ContactPage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/support/pages/GuidePages.test.tsx'},
-  {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/support/pages/HelpPage.test.tsx'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/support/pages/HelpPage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/support/pages/SupportQueuePage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/support/pages/SupportRequestPage.test.tsx'},
   {`props`: {}, `s`: 'ci:ci/web', `t`: 'test:web/src/features/support/secrets.test.ts'},
@@ -38439,7 +38809,12 @@ UNWIND [
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestCoverOnRecord'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestCushionNotEnoughDataExactlyWhenAnInputIsMissing'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestCushionWorkedExamples'},
-  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestDebtLoadWorkedExamples'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestDebtLoadWorkedExamples'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestDefaultsAreTheSpecRulesOfThumb'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestFloorCeilAgainstBigRat'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestHeadlineCountsOnlyShownMeasures'},
@@ -38447,6 +38822,18 @@ UNWIND [
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges'},
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium'},
@@ -38457,12 +38844,7 @@ UNWIND [
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestMonthEndQuarterlyAndHalfYearly'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestPayingAdvancesNextDue'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestReinstate'},
-  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestSinglePremiumAndFullyPaidTerm'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestSinglePremiumAndFullyPaidTerm'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestTermEndedAndRenewalDefaults'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/invcalc/invcalc_test.go::TestAllocationSharesAddUpExactly'},
   {`props`: {}, `s`: 'make:fuzz', `t`: 'test:backend/internal/domain/invcalc/invcalc_test.go::TestDecimalsRatesAndUnits'},
@@ -38932,7 +39314,12 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/currency/currency_test.go::TestRetiredCurrencies'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/currency/currency_test.go::TestUnknownAndMalformedCodes'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/forecast/forecast_test.go::FuzzProjections'},
-  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/forecast/forecast_test.go::TestAverageAndPeriods'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/forecast/forecast_test.go::TestAverageAndPeriods'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/forecast/forecast_test.go::TestBudgetProjection'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/forecast/forecast_test.go::TestCalendarHelpers'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/forecast/forecast_test.go::TestGoalProjection'},
@@ -38962,15 +39349,22 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestDefaultsAreTheSpecRulesOfThumb'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestFloorCeilAgainstBigRat'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestHeadlineCountsOnlyShownMeasures'},
-  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestMonthsStringAndParse'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestMonthsStringAndParse'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges'},
+  {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween'},
   {`props`: {}, `s`: 'make:test-backend', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium'},
@@ -39425,7 +39819,12 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestDeterministic'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestExclusionsAndDuplicates'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestInputErrors'},
-  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestLastDayIsInsideHorizon'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestLastDayIsInsideHorizon'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestLowDaysAndStretches'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestOverdueCountsToday'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/cashflow/cashflow_test.go::TestProjectDailyBalances'},
@@ -39467,12 +39866,7 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/giftcalc/giftcalc_test.go::TestNoHistoryFallsBackToTheRelationTableOrToNoSuggestion'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/giftcalc/giftcalc_test.go::TestReciprocityStaysPerCurrency'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/giftcalc/giftcalc_test.go::TestRelationTableRule'},
-  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/giftcalc/giftcalc_test.go::TestRuleValidation'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/giftcalc/giftcalc_test.go::TestRuleValidation'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/giftcalc/giftcalc_test.go::TestSeasonUsage'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/giftcalc/giftcalc_test.go::TestShagunRounding'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestBandBoundaries'},
@@ -39490,6 +39884,18 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestRecordsUpToDate'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestSavingsRateWorkedExamples'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/healthcalc/healthcalc_test.go::TestValidate'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesAreNotDeductedUnlessAsked'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestAbsencesBeyondPaidLeavesAreDeductedInDateOrder'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestExtraDayOnAnOffDayIsPaid'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestFullMonthPaysTheWholeSalary'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkAllowed'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestMarkThatNoLongerFitsIsIgnored'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPartMonthAndRaiseAreProrated'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestPerDayHelperIsPaidForDaysWorked'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestQuantities'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestStoppedItemCountsOnlyUntilItsEnd'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestSupplyQuantityTimesRateWithSkipsAndChanges'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/hisaabcalc/hisaabcalc_test.go::TestWeekdayMask'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestCoverState'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestDaysBetween'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/internal/domain/inscalc/inscalc_test.go::TestEndDateAndSinglePremium'},
@@ -39918,7 +40324,12 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cards_loans_integration_test.go::TestCardEMIPlannerCountsOnce'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cards_loans_integration_test.go::TestCardInterestInYearInReview'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerArchiveVersionAndResetAudit'},
-  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerDenominationPrefsLock'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerDenominationPrefsLock'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerEnvelopeResetOrderingAndIsolation'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerResolveForgottenATMWithdrawal'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/cash_drawer_fixes_test.go::TestCashDrawerSystemTransactionsCarryDescriptionCodes'},
@@ -39972,12 +40383,7 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_notifications_test.go::TestCoverageWebhookReceive'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_notifications_test.go::TestNotificationCursorPagingMatchesUnpagedList'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_planning_test.go::TestCoverageGoalsListAndAchieve'},
-  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_planning_test.go::TestCoverageSubscriptionCancellationReactivateAndVerify'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_planning_test.go::TestCoverageSubscriptionCancellationReactivateAndVerify'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommentEditDeleteAndReactions'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityArchiveRestoreAndOwnershipTransfer'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/coverage_social_test.go::TestCoverageCommunityJoinRequestRejectAndFriendDecline'},
@@ -40052,6 +40458,9 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckExportAndDeletion'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckSnapshotsOnceADayAndMonthly'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/health_check_test.go::TestHealthCheckWorkedExampleEveryMeasure'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/hisaab_test.go::TestHisaabCapExportAndDeletion'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/hisaab_test.go::TestHisaabDailySupply'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/hisaab_test.go::TestHisaabHelperMonthMoneyAndPrivacy'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportAIFallbackOnlyWhenTextFails'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportFailuresNeverReachAI'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/api/imports_pdf_test.go::TestPDFStatementImportOtherLayouts'},
@@ -40361,6 +40770,7 @@ UNWIND [
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterInvitationsAndLeave'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/rls/gift_register_test.go::TestGiftRegisterIsOwnerAndCoEditorOnly'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/rls/health_check_test.go::TestHealthCheckIsOwnerOnly'},
+  {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/rls/hisaab_test.go::TestHisaabIsOwnerOnly'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/rls/insurance_test.go::TestInsuranceIsOwnerOnly'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/rls/investments_test.go::TestInvestmentsAreOwnerOnly'},
   {`props`: {}, `s`: 'make:test-integration', `t`: 'test:backend/tests/rls/kitty_test.go::TestKittyVisibility'},
@@ -40419,7 +40829,12 @@ UNWIND [
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/analytics/views/ReimbursementView.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/auth/fragmentToken.test.ts'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/auth/pages/GoogleCallbackPage.test.tsx'},
-  {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/auth/pages/ResetPasswordPage.test.tsx'},
+  {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/auth/pages/ResetPasswordPage.test.tsx'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:RUNS]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/auth/pages/SignInPage.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/auth/pages/SignUpPage.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/auth/pages/VerifyEmailPage.test.tsx'},
@@ -40477,12 +40892,7 @@ UNWIND [
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/dashboard/widgets/NetWorthWidget.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/dashboard/widgets/OwnershipWidget.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/dashboard/widgets/SafeToSpendWidget.test.tsx'},
-  {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/dashboard/widgets/TaxSaverWidget.test.tsx'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:RUNS]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/dashboard/widgets/TaxSaverWidget.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/dashboard/widgets/ThinkTwiceWidget.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/dashboard/widgets/WeeklyReviewWidget.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/forecast/pages/ForecastPage.test.tsx'},
@@ -40525,6 +40935,8 @@ UNWIND [
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/health-check/pages/HealthCheckPage.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/health-check/pages/HealthMeasurePage.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/health-check/pages/HealthSettingsPage.test.tsx'},
+  {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/hisaab/form.test.ts'},
+  {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/hisaab/pages/HisaabPages.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/imports/pages/ImportCreatePage.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/imports/pages/ImportDetailPage.test.tsx'},
   {`props`: {}, `s`: 'make:web-test', `t`: 'test:web/src/features/imports/pages/ImportsPage.test.tsx'},
@@ -41819,6 +42231,21 @@ UNWIND [
   {`props`: {}, `s`: 'policy:health_check_settings.app_owner_update', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:health_check_snapshots.app_owner_insert', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:health_check_snapshots.app_owner_read', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_delete', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_insert', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_read', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_days.app_owner_update', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.app_owner_delete', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.app_owner_insert', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_entries.app_owner_read', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_delete', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_insert', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_read', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_items.app_owner_update', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_delete', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_insert', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_read', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:hisaab_rates.app_owner_update', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:idempotency_keys.app_owner_all', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:import_batches.app_owner_all', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:import_rows.app_owner_all', `t`: 'fn:montra.current_user_id'},
@@ -42012,7 +42439,12 @@ UNWIND [
   {`props`: {}, `s`: 'policy:owned_item_usage.app_owner_all', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:owned_items.app_owner_insert', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:owned_items.app_owner_read', `t`: 'fn:montra.current_user_id'},
-  {`props`: {}, `s`: 'policy:owned_items.app_owner_update', `t`: 'fn:montra.current_user_id'},
+  {`props`: {}, `s`: 'policy:owned_items.app_owner_update', `t`: 'fn:montra.current_user_id'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:USES]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {}, `s`: 'policy:ownership_settings.app_owner_insert', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:ownership_settings.app_owner_read', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:ownership_settings.app_owner_update', `t`: 'fn:montra.current_user_id'},
@@ -42027,12 +42459,7 @@ UNWIND [
   {`props`: {}, `s`: 'policy:price_book_fuel_fills.app_owner_delete', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:price_book_fuel_fills.app_owner_insert', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:price_book_fuel_fills.app_owner_read', `t`: 'fn:montra.current_user_id'},
-  {`props`: {}, `s`: 'policy:price_book_fuel_fills.app_owner_update', `t`: 'fn:montra.current_user_id'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:USES]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'policy:price_book_fuel_fills.app_owner_update', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:price_book_inflation_snapshots.app_owner_insert', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:price_book_inflation_snapshots.app_owner_read', `t`: 'fn:montra.current_user_id'},
   {`props`: {}, `s`: 'policy:price_book_points.app_owner_delete', `t`: 'fn:montra.current_user_id'},
@@ -42336,6 +42763,7 @@ UNWIND [
   {`props`: {`via`: 'call'}, `s`: 'table:groups', `t`: 'fn:montra.apply_worker_rls'},
   {`props`: {`via`: 'trigger touch_updated_at'}, `s`: 'table:health_check_settings', `t`: 'fn:montra.touch_updated_at'},
   {`props`: {`via`: 'trigger health_check_snapshots_immutable'}, `s`: 'table:health_check_snapshots', `t`: 'fn:montra.health_check_snapshots_immutable'},
+  {`props`: {`via`: 'trigger touch_updated_at'}, `s`: 'table:hisaab_items', `t`: 'fn:montra.touch_updated_at'},
   {`props`: {`via`: 'call'}, `s`: 'table:idempotency_keys', `t`: 'fn:montra.apply_owner_rls'},
   {`props`: {`via`: 'call'}, `s`: 'table:import_batches', `t`: 'fn:montra.add_touch_trigger'},
   {`props`: {`via`: 'call'}, `s`: 'table:import_batches', `t`: 'fn:montra.apply_owner_rls'},
@@ -44804,6 +45232,10 @@ UNWIND [
   {`props`: {`delete`: 1, `insert`: 1}, `s`: 'pkg:healthcheck', `t`: 'table:health_check_liquid_accounts'},
   {`props`: {`insert`: 1, `update`: 1}, `s`: 'pkg:healthcheck', `t`: 'table:health_check_settings'},
   {`props`: {`insert`: 1}, `s`: 'pkg:healthcheck', `t`: 'table:health_check_snapshots'},
+  {`props`: {`delete`: 1, `insert`: 1}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_days'},
+  {`props`: {`delete`: 1, `insert`: 1}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_entries'},
+  {`props`: {`delete`: 1, `insert`: 1, `update`: 1}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_items'},
+  {`props`: {`delete`: 1, `insert`: 2}, `s`: 'pkg:hisaab', `t`: 'table:hisaab_rates'},
   {`props`: {`update`: 1}, `s`: 'pkg:imports', `t`: 'table:financial_accounts'},
   {`props`: {`insert`: 1, `update`: 14}, `s`: 'pkg:imports', `t`: 'table:import_batches'},
   {`props`: {`delete`: 1, `insert`: 1, `update`: 9}, `s`: 'pkg:imports', `t`: 'table:import_rows'},
@@ -44957,6 +45389,10 @@ UNWIND [
   {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:health_check_liquid_accounts'},
   {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:health_check_settings'},
   {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:health_check_snapshots'},
+  {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_days'},
+  {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_entries'},
+  {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_items'},
+  {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:hisaab_rates'},
   {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:import_batches'},
   {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:insight_mutes'},
   {`props`: {`delete`: 1}, `s`: 'pkg:privacy', `t`: 'table:insights'},
@@ -45126,7 +45562,12 @@ UNWIND [
   {`props`: {`insert`: 1, `update`: 4}, `s`: 'pkg:thinktwice', `t`: 'table:wishlist_purchase_matches'},
   {`props`: {`insert`: 1, `update`: 3}, `s`: 'pkg:thinktwice', `t`: 'table:wishlist_settings'},
   {`props`: {`delete`: 1, `insert`: 2}, `s`: 'pkg:thinktwice', `t`: 'table:wishlist_wait_tiers'},
-  {`props`: {`update`: 1}, `s`: 'pkg:users', `t`: 'table:money_maps'},
+  {`props`: {`update`: 1}, `s`: 'pkg:users', `t`: 'table:money_maps'}
+] AS row
+MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
+MERGE (a)-[r:WRITES]->(b)
+SET r += row.props;
+UNWIND [
   {`props`: {`update`: 1}, `s`: 'pkg:users', `t`: 'table:profiles'},
   {`props`: {`update`: 1}, `s`: 'pkg:users', `t`: 'table:user_preferences'},
   {`props`: {`delete`: 1, `insert`: 1, `update`: 2}, `s`: 'pkg:weeklyreview', `t`: 'table:weekly_review_settings'},
@@ -45134,12 +45575,7 @@ UNWIND [
   {`props`: {`delete`: 1, `insert`: 1, `update`: 1}, `s`: 'pkg:weeklyreview', `t`: 'table:weekly_reviews'},
   {`props`: {`insert`: 1}, `s`: 'pkg:yearreview', `t`: 'table:year_review_notifications'},
   {`props`: {`insert`: 1}, `s`: 'pkg:yearreview', `t`: 'table:year_review_settings'},
-  {`props`: {}, `s`: 'step:journey-01/01', `t`: 'table:auth_tokens'}
-] AS row
-MATCH (a:Entity {id: row.s}), (b:Entity {id: row.t})
-MERGE (a)-[r:WRITES]->(b)
-SET r += row.props;
-UNWIND [
+  {`props`: {}, `s`: 'step:journey-01/01', `t`: 'table:auth_tokens'},
   {`props`: {}, `s`: 'step:journey-01/01', `t`: 'table:profiles'},
   {`props`: {}, `s`: 'step:journey-01/01', `t`: 'table:user_consents'},
   {`props`: {}, `s`: 'step:journey-01/01', `t`: 'table:user_credentials'},

@@ -679,6 +679,22 @@ export const routes: RouteObject[] = [
                 lazy: page('@/features/renewals/pages/RenewalEditPage', 'RenewalEditPage'),
               },
               {
+                path: 'hisaab',
+                lazy: page('@/features/hisaab/pages/HisaabPage', 'HisaabPage'),
+              },
+              {
+                path: 'hisaab/new',
+                lazy: page('@/features/hisaab/pages/HisaabNewPage', 'HisaabNewPage'),
+              },
+              {
+                path: 'hisaab/:itemId',
+                lazy: page('@/features/hisaab/pages/HisaabItemPage', 'HisaabItemPage'),
+              },
+              {
+                path: 'hisaab/:itemId/edit',
+                lazy: page('@/features/hisaab/pages/HisaabEditPage', 'HisaabEditPage'),
+              },
+              {
                 path: 'tax-saver',
                 handle: wide,
                 lazy: page('@/features/tax-saver/pages/TaxSaverPage', 'TaxSaverPage'),

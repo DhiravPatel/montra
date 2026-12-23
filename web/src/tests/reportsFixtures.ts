@@ -144,6 +144,7 @@ export function makeLimits(overrides: Partial<Limits> = {}): Limits {
     max_open_planned_items: 200,
     max_policies: 200,
     max_renewal_documents: 300,
+    max_hisaab_items: 50,
     max_open_claims: 200,
     max_reimbursement_payers: 200,
     max_tracked_products: 500,

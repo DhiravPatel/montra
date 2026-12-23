@@ -410,6 +410,13 @@ DOMAINS = {
         mobile=[],
         reqs=[],
     ),
+    "hisaab": dict(
+        area="Money",
+        label="Household Help and Daily Hisaab (attendance, salary, advances, daily supplies)",
+        packages=["hisaab", "domain/hisaabcalc"], tags=["Hisaab"], web=["hisaab"],
+        mobile=[],
+        reqs=[],
+    ),
     "healthcheck": dict(
         area="Money",
         label="Money Health Check (eight measures with formulas, bands, thresholds, monthly and on-demand snapshots)",
