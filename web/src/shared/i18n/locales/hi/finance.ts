@@ -137,6 +137,11 @@ const messages = {
   'finance.rule.group_linked': 'यह किसी समूह रिकॉर्ड से जुड़ा है। इसे समूह से बदलें।',
   'finance.rule.has_linked_refunds': 'पहले इसके रिफ़ंड या प्रतिपूर्ति हटाएँ।',
   'finance.rule.claim_linked': 'यह एक प्रतिपूर्ति दावे का हिस्सा है। पहले इसे दावे से हटाएँ।',
+  'finance.rule.transaction_split':
+    'यह लेन-देन श्रेणियों में बँटा है। पहले बँटवारा बदलें या हटाएँ।',
+  'finance.rule.split_not_allowed': 'केवल खर्च और आय को श्रेणियों में बाँटा जा सकता है।',
+  'finance.rule.not_split': 'यह लेन-देन बँटा हुआ नहीं है।',
+  'finance.split.listLabel': '{category} और अन्य (बँटा हुआ)',
   'finance.rule.invalid_status_transition':
     'यह {from} से {to} में नहीं बदल सकता। हो सकता है इसकी स्थिति कहीं और बदली गई हो, इसलिए हमने नया संस्करण लोड कर दिया है।',
   'finance.rule.invalid_status_transition_generic':

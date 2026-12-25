@@ -8,6 +8,7 @@ package analytics
 import (
 	"context"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -158,6 +159,20 @@ type scope struct {
 	window Window
 	f      Filter // the filter the scope was built from (rollup eligibility)
 	net    bool   // net-of-reimbursements view (ADR-060)
+	lines  bool   // rows are category lines (a category filter is set): see from()
+	catIdx int    // index in where of the category condition (lines only)
+	catTx  string // the same condition for whole transactions (txClause)
+}
+
+// from is the scope's FROM item, aliased t. With a category filter it is
+// the category lines (finance.SQLCategoryLines), so a split transaction
+// counts only the lines in the chosen categories; otherwise the
+// transactions themselves. Count distinct t.id to count transactions.
+func (sc *scope) from() string {
+	if sc.lines {
+		return finance.SQLCategoryLines + ` t`
+	}
+	return `transactions t`
 }
 
 // refund is the scope's contra-spending expression: refunds and plain
@@ -276,6 +291,8 @@ func (s *Service) newScope(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f Filt
 	}
 	if len(f.CategoryIDs) > 0 {
 		p := sc.arg(f.CategoryIDs)
+		sc.lines = true // each split line is matched (and counted) on its own
+		sc.catIdx, sc.catTx = len(sc.where), finance.SQLCategoryMatch("t", finance.SQLCategorySet(p))
 		sc.where = append(sc.where, "(t.category_id = any("+p+") or t.category_id in (select id from categories where parent_id = any("+p+")))")
 	}
 	if f.Currency != "" {
@@ -298,6 +315,18 @@ func (s *Service) newScope(ctx context.Context, tx pgx.Tx, uid uuid.UUID, f Filt
 }
 
 func (sc *scope) clause() string { return strings.Join(sc.where, " and ") }
+
+// txClause is clause() for queries over whole transactions ("from
+// transactions t"): a split transaction matches when any of its lines is
+// in a chosen category.
+func (sc *scope) txClause() string {
+	if !sc.lines {
+		return sc.clause()
+	}
+	w := slices.Clone(sc.where)
+	w[sc.catIdx] = sc.catTx
+	return strings.Join(w, " and ")
+}
 
 // argsWith returns the scope's arguments followed by extra ones and the
 // placeholders of the extras. A scope is shared by several queries, so its
@@ -349,9 +378,9 @@ func totalsFrom(cur string, inc, exp, ref, n int64) CashFlowTotals {
 
 func (s *Service) cashFlow(ctx context.Context, tx pgx.Tx, sc *scope) ([]CashFlowTotals, error) {
 	rows, err := tx.Query(ctx, `select t.currency, coalesce(sum(`+sqlIncome+`),0)::bigint, coalesce(sum(`+sqlExpense+`),0)::bigint,
-		coalesce(sum(`+sc.refund()+`),0)::bigint, count(*) filter (where `+sqlCounted+`), coalesce(sum(`+sqlUnexplained+`),0)::bigint,
+		coalesce(sum(`+sc.refund()+`),0)::bigint, count(distinct t.id) filter (where `+sqlCounted+`), coalesce(sum(`+sqlUnexplained+`),0)::bigint,
 		coalesce(sum(`+sqlClaimReimbursed+`),0)::bigint
-		from transactions t join financial_accounts a on a.id = t.account_id where `+sc.clause()+` group by t.currency order by t.currency`, sc.args...)
+		from `+sc.from()+` join financial_accounts a on a.id = t.account_id where `+sc.clause()+` group by t.currency order by t.currency`, sc.args...)
 	if err != nil {
 		return nil, err
 	}
@@ -438,7 +467,7 @@ func (s *Service) liveSeries(ctx context.Context, tx pgx.Tx, sc *scope, granular
 			select `+bucketExpr(granularity, "t.local_date", ws)+` as bucket, t.currency,
 				coalesce(sum(`+sqlIncome+`),0)::bigint as inc, coalesce(sum(`+sqlExpense+`) - sum(`+sc.refund()+`),0)::bigint as exp,
 				coalesce(sum(`+sqlUnexplained+`),0)::bigint as unx
-			from transactions t join financial_accounts a on a.id = t.account_id where `+sc.clause()+` group by 1, 2),
+			from `+sc.from()+` join financial_accounts a on a.id = t.account_id where `+sc.clause()+` group by 1, 2),
 		b as (select generate_series(`+bucketExpr(granularity, from, ws)+`, `+bucketExpr(granularity, to, ws)+`,
 			interval '1 `+granularity+`')::date as bucket),
 		c as (select distinct currency from v)
@@ -503,8 +532,8 @@ func (s *Service) categories(ctx context.Context, tx pgx.Tx, sc *scope, rollup b
 	}
 	args, ph := sc.argsWith(types, limit)
 	rows, err := tx.Query(ctx, `with base as (
-		select `+key+` as cid, t.currency, sum(`+measure+`)::bigint as amt, count(*) as n
-		from transactions t join financial_accounts a on a.id = t.account_id left join categories c on c.id = t.category_id
+		select `+key+` as cid, t.currency, sum(`+measure+`)::bigint as amt, count(distinct t.id) as n
+		from `+finance.SQLCategoryLines+` t join financial_accounts a on a.id = t.account_id left join categories c on c.id = t.category_id
 		where `+sc.clause()+` and `+sqlType+` = any(`+ph[0]+`::text[]) group by 1, 2),
 		ranked as (
 		select b.cid, coalesce(c.name, 'Uncategorized') as name, case when b.cid is null then 'uncategorized' else c.system_key end as system_key,
@@ -561,7 +590,7 @@ func unexplainedMoney(minor int64, cur string) *apitypes.Money {
 
 // unexplained is the window's unexplained cash per currency (non-zero).
 func (s *Service) unexplained(ctx context.Context, tx pgx.Tx, sc *scope) ([]apitypes.Money, error) {
-	rows, err := tx.Query(ctx, `select t.currency, sum(`+sqlUnexplained+`)::bigint from transactions t join financial_accounts a on a.id = t.account_id
+	rows, err := tx.Query(ctx, `select t.currency, sum(`+sqlUnexplained+`)::bigint from `+sc.from()+` join financial_accounts a on a.id = t.account_id
 		where `+sc.clause()+` and t.type = 'adjustment' group by 1 having sum(`+sqlUnexplained+`) <> 0 order by 1`, sc.args...)
 	if err != nil {
 		return nil, err
@@ -589,8 +618,8 @@ type MerchantSlice struct {
 func (s *Service) merchants(ctx context.Context, tx pgx.Tx, sc *scope, limit int) ([]MerchantSlice, error) {
 	args, ph := sc.argsWith(ExpenseTypes(), limit)
 	rows, err := tx.Query(ctx, `with m as (
-		select t.merchant_id, coalesce(mc.name, 'Unknown merchant') as name, t.currency, sum(`+sqlExpense+` - `+sc.refund()+`)::bigint as net, count(*) as n
-		from transactions t join financial_accounts a on a.id = t.account_id left join merchants mc on mc.id = t.merchant_id
+		select t.merchant_id, coalesce(mc.name, 'Unknown merchant') as name, t.currency, sum(`+sqlExpense+` - `+sc.refund()+`)::bigint as net, count(distinct t.id) as n
+		from `+sc.from()+` join financial_accounts a on a.id = t.account_id left join merchants mc on mc.id = t.merchant_id
 		where `+sc.clause()+` and `+sqlType+` = any(`+ph[0]+`::text[]) and t.merchant_id is not null
 		group by 1, 2, 3),
 		ranked as (select m.*, row_number() over (partition by m.currency order by m.net desc, m.name, m.merchant_id) as rn from m where m.net > 0)
@@ -665,12 +694,12 @@ type Coverage struct {
 
 func (s *Service) coverage(ctx context.Context, tx pgx.Tx, sc *scope) (*Coverage, error) {
 	var c Coverage
-	err := tx.QueryRow(ctx, `select count(*), min(t.local_date)::text, max(t.local_date)::text,
+	err := tx.QueryRow(ctx, `select count(distinct t.id), min(t.local_date)::text, max(t.local_date)::text,
 		count(*) filter (where t.category_id is null and t.type in ('expense','income')),
 		(select count(*) from transactions p where p.user_id = $1 and p.status = 'pending' and p.deleted_at is null),
 		(select max(last_import_at) from financial_accounts where user_id = $1),
 		exists (select 1 from financial_accounts where user_id = $1 and balance_source = 'provider')
-		from transactions t join financial_accounts a on a.id = t.account_id where `+sc.clause(), sc.args...).
+		from `+sc.from()+` join financial_accounts a on a.id = t.account_id where `+sc.clause(), sc.args...).
 		Scan(&c.TransactionCount, &c.EarliestTransaction, &c.LatestTransaction, &c.UncategorizedCount, &c.PendingCount, &c.LastImportAt, &c.ProviderSyncedSource)
 	return &c, err
 }
@@ -922,12 +951,16 @@ func (s *Service) TransactionRows(ctx context.Context, f Filter, limit int, fn f
 			return err
 		}
 		win = sc.window
-		rows, err := tx.Query(ctx, `select t.local_date::text, a.name, t.type, t.direction, t.amount_minor, t.currency, coalesce(c.name, ''),
+		// A split transaction is one row; its category lists every line's
+		// category in order.
+		rows, err := tx.Query(ctx, `select t.local_date::text, a.name, t.type, t.direction, t.amount_minor, t.currency,
+			case when t.is_split then coalesce((select string_agg(sc.name, '; ' order by sx.position) from transaction_splits sx
+				join categories sc on sc.id = sx.category_id where sx.transaction_id = t.id), '') else coalesce(c.name, '') end,
 			coalesce(m.name, ''), coalesce(t.description, ''),
 			coalesce((select string_agg(tg.name, ', ' order by tg.name) from transaction_tags tt join tags tg on tg.id = tt.tag_id
 				where tt.transaction_id = t.id), ''), t.status, t.source, t.original_amount_minor, coalesce(t.original_currency, ''), coalesce(t.fx_rate::text, '')
 			from transactions t join financial_accounts a on a.id = t.account_id left join categories c on c.id = t.category_id
-			left join merchants m on m.id = t.merchant_id where `+sc.clause()+` order by t.local_date, t.created_at limit `+fmt.Sprint(limit+1), sc.args...)
+			left join merchants m on m.id = t.merchant_id where `+sc.txClause()+` order by t.local_date, t.created_at limit `+fmt.Sprint(limit+1), sc.args...)
 		if err != nil {
 			return err
 		}

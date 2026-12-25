@@ -81,6 +81,8 @@ interface TransactionFormProps {
   secondaryAction?: ReactNode;
   /** Accounts that exist but cannot receive new entries are still shown when already chosen. */
   lockedAccount?: Account | null;
+  /** Split across categories (edit): amount and category change through the split instead. */
+  split?: boolean;
 }
 
 function statusOptions(current: string | undefined): EntryStatus[] {
@@ -125,6 +127,7 @@ function TransactionFormInner({
   submitLabel,
   secondaryAction,
   lockedAccount,
+  split = false,
 }: TransactionFormProps) {
   const { t, formatLocale } = useI18n();
   const accounts = useAccounts();
@@ -403,8 +406,8 @@ function TransactionFormInner({
         <MoneyField
           label={t('transactions.form.amount')}
           currency={currency}
-          disabled={metadataOnly}
-          help={t('transactions.form.amountHelp')}
+          disabled={metadataOnly || split}
+          help={split ? t('transactions.split.lockedHelp') : t('transactions.form.amountHelp')}
           error={errors.amount?.message}
           {...form.register('amount')}
         />
@@ -422,8 +425,14 @@ function TransactionFormInner({
           optional
           placeholder={t('transactions.form.categoryNone')}
           options={categoryChoices}
-          disabled={metadataOnly}
-          help={mode === 'create' ? t('transactions.form.categoryHelp') : undefined}
+          disabled={metadataOnly || split}
+          help={
+            split
+              ? t('transactions.split.lockedHelp')
+              : mode === 'create'
+                ? t('transactions.form.categoryHelp')
+                : undefined
+          }
           error={errors.categoryId?.message}
           {...form.register('categoryId')}
         />

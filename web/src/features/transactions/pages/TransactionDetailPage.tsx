@@ -55,6 +55,7 @@ import { SaveAsTemplateButton } from '@/features/quick-add/components/SaveAsTemp
 import { canSaveAsTemplate } from '@/features/quick-add/text';
 import { DuplicateHints } from '../components/DuplicateHints';
 import { RefundDialog } from '../components/RefundDialog';
+import { SplitCard } from '../components/SplitCard';
 import { TrackItemCard } from '../components/TrackItemCard';
 import { TransferSection } from '../components/TransferSection';
 import { readCreatedState } from '../duplicates';
@@ -109,9 +110,11 @@ function DetailsCard({ transaction }: { transaction: Transaction }) {
           <TextLink to={accountPath(transaction.account_id)}>{transaction.account_name}</TextLink>
         </Fact>
         <Fact label={t('transactions.form.category')}>
-          {transaction.category
-            ? categoryRefName(transaction.category, byId, t)
-            : t('categories.uncategorized')}
+          {transaction.is_split
+            ? t('transactions.split.detailValue', { count: transaction.splits?.length ?? 0 })
+            : transaction.category
+              ? categoryRefName(transaction.category, byId, t)
+              : t('categories.uncategorized')}
         </Fact>
         {transaction.merchant ? (
           <Fact label={t('finance.merchant.label')}>{transaction.merchant.name}</Fact>
@@ -490,6 +493,7 @@ export function TransactionDetailPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <AmountCard transaction={transaction} />
+          <SplitCard transaction={transaction} />
           {isTransfer ? <TransferSection transaction={transaction} /> : null}
           <DetailsCard transaction={transaction} />
         </div>

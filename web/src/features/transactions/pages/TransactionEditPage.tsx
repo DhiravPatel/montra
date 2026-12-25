@@ -97,6 +97,7 @@ export function TransactionEditPage() {
           initialValues={transactionToValues(transaction, formatLocale)}
           currentStatus={transaction.status}
           lockedAccount={currentAccount}
+          split={transaction.is_split === true}
           submitLabel={t('transactions.edit.submit')}
           secondaryAction={
             <ButtonLink to={transactionPath(transaction.id)} variant="ghost">

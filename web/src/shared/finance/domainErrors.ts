@@ -19,6 +19,9 @@ const simpleCodes: Readonly<Record<string, MessageKey>> = {
   not_reimbursable: 'finance.rule.not_reimbursable',
   expense_in_claim: 'finance.rule.expense_in_claim',
   payer_archived: 'finance.rule.payer_archived',
+  transaction_split: 'finance.rule.transaction_split',
+  split_not_allowed: 'finance.rule.split_not_allowed',
+  not_split: 'finance.rule.not_split',
 };
 
 /** Lifecycle statuses named by `invalid_status_transition` (from / to). */

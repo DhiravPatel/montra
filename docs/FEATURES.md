@@ -6913,6 +6913,111 @@ Backend `internal/hisaab`, `internal/domain/hisaabcalc`; web
 No reminders, no shared household view, no salary slips, no mobile screens
 yet.
 
+### 3.57 Split Transactions
+
+#### What a person can do
+
+On a transaction's page, under **Categories**, a person can divide one
+expense or income across several categories: a ₹3,000 supermarket bill
+becomes groceries ₹2,000, clothes ₹700 and medicine ₹300. They can:
+
+- split an own expense or income into **2 to 20 parts**, each with its own
+  category, amount and an optional note. The editor starts with the whole
+  amount on the current category and shows what is **left to assign** (or
+  how much the parts are over) as they type;
+- **edit** the parts later, or **remove the split**: the whole amount goes
+  back to the category of the largest part;
+- see split transactions in lists as "Groceries and more (split)" and on
+  the details as "Split across 3 categories";
+- **duplicate** a split transaction: the copy has the same parts.
+
+#### How it works end to end
+
+| Method | Path | What it does |
+|---|---|---|
+| PUT | `/transactions/{id}/splits` | Set (or replace) the parts; body `{version, lines: [{category_id, amount, note?}]}`; returns the transaction |
+| DELETE | `/transactions/{id}/splits?version=` | Remove the split; returns the transaction |
+| GET | `/transactions/{id}` | `is_split` and `splits` (the parts in order) |
+| GET | `/transactions` | `is_split` on each row; `category_id=` matches any part |
+
+1. The parts are stored in `transaction_splits`. The transaction keeps one
+   `category_id`, set to the **largest part's category** (the first part on
+   a tie), and `is_split = true`. Readers that need one category per
+   transaction (rules, display, the Cash Drawer envelope, ownership
+   prompts) keep working unchanged.
+2. **Category totals expand the parts** through `finance.SQLCategoryLines`,
+   a FROM item with the columns of `transactions` in which a split
+   transaction appears once per part, with that part's category and amount
+   (claim and foreign amounts in proportion). It is used by
+   `/analytics/categories` and the dashboard, compare, weekly numbers, year
+   in review and report category sections; budgets (spend and drill-down);
+   and insights (category spikes, unusual amounts, seasonality, savings
+   rules).
+3. With a **category filter**, analytics (cash flow, series, merchants,
+   payment methods, spend days) read the parts, so a split transaction
+   counts only its parts in the chosen categories; transaction counts count
+   distinct transactions. Without a filter, totals are unchanged (the parts
+   add up to the amount).
+4. **Lists and exports stay one row per transaction**: a category filter
+   matches when any part matches, and the CSV/report export lists every
+   part's category ("Groceries; Shopping; Healthcare").
+5. A refund of a split expense takes the largest part's category like any
+   other refund.
+
+#### Rules and safeguards
+
+- Only the owner's expenses and income, not voided (`split_not_allowed`,
+  `transaction_voided`); versioned on the transaction (409 on a stale
+  version).
+- 2 to 20 parts (`split_line_count`), each a different active category of
+  the right kind (`duplicate_category`), positive amounts that add up to
+  the transaction amount exactly (`split_total_mismatch`, params `total`,
+  `lines_total`). Notes up to 200 characters.
+- While split, the amount and category cannot be edited directly
+  (`transaction_split`); bulk category changes and Automation Rules leave a
+  split transaction's categories alone; category rules skip it; and it
+  cannot be converted into a transfer (`transaction_split`) or suggested as
+  one. Removing a split that does not exist answers `not_split`.
+- A **deferred constraint trigger** checks at commit that a split
+  transaction is an expense or income with 2-20 parts adding up to its
+  amount, and that an unsplit one has no parts, whoever writes.
+- Merging categories moves parts too; a category used by a part cannot be
+  deleted (it counts as used).
+- RLS: parts are readable with their transaction (owner, and members of a
+  group the account is shared with) and written only by the owner, with a
+  composite foreign key to the owner's transaction. Included in the data
+  export (`transaction_splits`) and removed with the account.
+
+#### Web
+
+`web/src/features/transactions`: `SplitCard` on the transaction page,
+`SplitDialog` (the editor, exact minor-unit arithmetic in `split.ts`), the
+edit form locks amount and category for a split transaction, and the list
+row shows "(split)".
+
+#### Mobile
+
+Not yet available (planned).
+
+#### Data
+
+`transaction_splits` and `transactions.is_split` (migration
+`20261223000086_transaction_splits.sql`).
+
+#### Where it lives
+
+Backend `internal/finance/splits.go` (service, `SQLCategoryLines`,
+`SQLCategoryMatch`) and the readers named above. Tests:
+`backend/tests/api/transaction_splits_test.go`,
+`backend/tests/rls/transaction_splits_test.go`,
+`web/src/features/transactions/split.test.ts`,
+`web/src/features/transactions/pages/TransactionSplit.test.tsx`.
+
+#### Limits and not yet available
+
+No splitting while adding a transaction (split after saving), no split
+of receipt line items yet (planned next), no mobile screens yet.
+
 ## 4. Quality and operations
 
 ### Test layers

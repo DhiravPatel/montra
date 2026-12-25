@@ -94,6 +94,9 @@ type TransactionDTO struct {
 	Reimbursable    *ReimbursableRef `json:"reimbursable,omitempty" doc:"Set when you marked this expense reimbursable (Reimbursement Claims)"`
 	ClaimReimbursed *apitypes.Money  `json:"claim_reimbursed,omitempty" doc:"What employers paid back of this expense through reimbursement claims (absent when nothing)"`
 	ClaimSettled    *apitypes.Money  `json:"claim_settled,omitempty" doc:"An incoming reimbursement paying reimbursement claims: the part that settles them (never income or spending); the rest of it is other income"`
+	// Split transactions (§3.57).
+	IsSplit bool           `json:"is_split,omitempty" doc:"Divided across categories; category is then the largest line's category"`
+	Splits  []SplitLineDTO `json:"splits,omitempty" doc:"The split lines in order (GET /transactions/{id} only; lists show is_split)"`
 }
 
 // ReimbursableRef is an expense's reimbursable mark (Reimbursement Claims).
@@ -119,7 +122,7 @@ const txSelect = `select t.id, t.account_id, a.name, t.type, t.direction, t.stat
 	t.version, t.created_at, t.updated_at, t.deleted_at, t.user_id,
 	coalesce((select ge.group_id from group_expenses ge where ge.id = t.group_expense_id),
 	   (select st.group_id from settlements st where st.id = t.settlement_id)),
-	` + reimbursableSelect + `, t.claim_reimbursed_minor, t.claim_settled_minor, t.description_code
+	` + reimbursableSelect + `, t.claim_reimbursed_minor, t.claim_settled_minor, t.description_code, t.is_split
 	from transactions t join financial_accounts a on a.id = t.account_id
 	left join categories c on c.id = t.category_id left join merchants mer on mer.id = t.merchant_id`
 
@@ -141,7 +144,7 @@ func scanTx(r pgx.Row, me uuid.UUID) (*TransactionDTO, error) {
 		&catID, &catName, &catIcon, &catColor, &catParent, &catKey, &merID, &merName, &t.PaymentMethodID, &t.Description, &t.Notes, &t.LocationText,
 		&t.OriginalTransactionID, &t.TransferID, &t.RecurringRuleID, &t.GroupExpenseID, &t.SettlementID, &t.ReceiptID,
 		&share, &t.Source, &t.ExternalID, &t.ReconciliationState, &t.IsCorrection, &refunded, &t.AttachmentCount, &tagsJSON,
-		&t.Version, &t.CreatedAt, &t.UpdatedAt, &t.DeletedAt, &owner, &t.GroupID, &reimbJSON, &claimReimbursed, &claimSettled, &t.DescriptionCode); err != nil {
+		&t.Version, &t.CreatedAt, &t.UpdatedAt, &t.DeletedAt, &owner, &t.GroupID, &reimbJSON, &claimReimbursed, &claimSettled, &t.DescriptionCode, &t.IsSplit); err != nil {
 		return nil, err
 	}
 	t.Amount = m(amount, cur)
@@ -180,6 +183,9 @@ func getTx(ctx context.Context, q pgx.Tx, id, me uuid.UUID) (*TransactionDTO, er
 	t, err := scanTx(q.QueryRow(ctx, txSelect+` where t.id = $1 and (t.user_id = $2 or `+sharedTxVisible+`)`, id, me), me)
 	if database.IsNoRows(err) {
 		return nil, apperr.NotFound("transaction")
+	}
+	if err == nil && t.IsSplit {
+		t.Splits, err = loadSplits(ctx, q, t.ID, t.Amount.Currency)
 	}
 	return t, err
 }

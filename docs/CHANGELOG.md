@@ -60,6 +60,15 @@ Ideas and order in `docs/FEATURE_IDEAS.md`.
   Payments and advances can record or link a transaction. Up to 50 per
   person. Migration `20261223000085_household_hisaab.sql`. API and web;
   mobile to do.
+- **Split transactions** (FEATURES.md §3.57, 2026-12-23): divide one
+  expense or income across 2-20 categories (a supermarket bill into
+  groceries, clothes and medicine). Category totals, budgets, insights and
+  category-filtered analytics count each part in its own category; lists
+  and exports stay one row per transaction. The transaction keeps the
+  largest part's category; direct category and amount edits, rules and
+  transfer conversion leave a split alone. Deferred trigger keeps parts
+  adding up. Migration `20261223000086_transaction_splits.sql`. API and
+  web; mobile to do.
 
 ## Wave 4 — in progress (from 2026-11-21)
 

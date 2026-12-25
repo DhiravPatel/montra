@@ -55,7 +55,8 @@
   "3.53": "healthcheck",
   "3.54": "weeklyreview",
   "3.55": "renewals",
-  "3.56": "hisaab"
+  "3.56": "hisaab",
+  "3.57": "ledger"
  },
  "providers": [
   {

@@ -187,10 +187,11 @@ func unusualAmounts(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 	rows, err := tx.Query(ctx, `with recent as (
 			select t.id, t.amount_minor, t.currency, t.category_id, t.local_date, coalesce(m.name, nullif(t.description, ''), 'A transaction') label, c.name cat
 			from transactions t left join merchants m on m.id = t.merchant_id join categories c on c.id = t.category_id
-			where t.user_id = $1 and t.type = 'expense' and t.status = 'posted' and t.deleted_at is null and t.local_date between $2::date - 6 and $2::date),
+			where t.user_id = $1 and t.type = 'expense' and t.status = 'posted' and t.deleted_at is null and not t.is_split
+			and t.local_date between $2::date - 6 and $2::date),
 		base as (
 			select r.id, percentile_cont(0.5) within group (order by h.amount_minor) med, percentile_cont(0.95) within group (order by h.amount_minor) p95, count(*) n
-			from recent r join transactions h on h.user_id = $1 and h.category_id = r.category_id and h.currency = r.currency and h.type = 'expense'
+			from recent r join `+finance.SQLCategoryLines+` h on h.user_id = $1 and h.category_id = r.category_id and h.currency = r.currency and h.type = 'expense'
 				and h.status = 'posted' and h.deleted_at is null and h.local_date between r.local_date - 187 and r.local_date - 1 and h.id <> r.id
 			group by r.id)
 		select r.id, r.amount_minor, r.currency, r.category_id, r.local_date, r.label, r.cat, b.med::bigint, b.p95::bigint, b.n::int
@@ -259,7 +260,7 @@ func categorySpikes(ctx context.Context, tx pgx.Tx, uid uuid.UUID, today time.Ti
 	start := time.Date(today.Year(), today.Month(), 1, 0, 0, 0, 0, time.UTC)
 	rows, err := tx.Query(ctx, `with monthly as (
 			select t.category_id, t.currency, date_trunc('month', t.local_date)::date m, sum(`+expenseExpr+`) s
-			from transactions t where t.user_id = $1 and t.status = 'posted' and t.deleted_at is null and t.category_id is not null
+			from `+finance.SQLCategoryLines+` t where t.user_id = $1 and t.status = 'posted' and t.deleted_at is null and t.category_id is not null
 			and t.local_date between ($2::date - interval '3 months')::date and $3::date group by 1, 2, 3),
 		hist as (select category_id, currency, sum(s) / 3 avg_m, count(*) filter (where s > 0) months from monthly where m < $2::date group by 1, 2),
 		cur as (select category_id, currency, s from monthly where m = $2::date)

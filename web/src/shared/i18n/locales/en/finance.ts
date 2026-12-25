@@ -137,6 +137,11 @@ const messages = {
   'finance.rule.has_linked_refunds': 'Delete its refunds or reimbursements first.',
   'finance.rule.claim_linked':
     'It is part of a reimbursement claim. Remove it from the claim first.',
+  'finance.rule.transaction_split':
+    'This transaction is split across categories. Change or remove the split first.',
+  'finance.rule.split_not_allowed': 'Only expenses and income can be split across categories.',
+  'finance.rule.not_split': 'This transaction isn’t split.',
+  'finance.split.listLabel': '{category} and more (split)',
   'finance.rule.invalid_status_transition':
     'This can’t change from {from} to {to}. Its status may have changed somewhere else, so we’ve loaded the latest version.',
   'finance.rule.invalid_status_transition_generic':

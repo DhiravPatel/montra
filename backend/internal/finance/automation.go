@@ -216,7 +216,8 @@ func (s *Service) ApplyAutomationInTx(ctx context.Context, tx pgx.Tx, uid, id uu
 		}
 		return nil
 	}
-	if e.SetCategory {
+	// A split transaction keeps its categories: a rule never collapses a split.
+	if e.SetCategory && !t.IsSplit {
 		if err := owned("categories", e.CategoryID); err != nil {
 			return err
 		}

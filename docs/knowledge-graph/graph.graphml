@@ -411,6 +411,7 @@
     <node id="err:document_already_attached"><data key="label">document_already_attached</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This file is already attached.", "top_code": "CONFLICT"}</data></node>
     <node id="err:document_archived"><data key="label">document_archived</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Restore this document before renewing it.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:document_not_ready"><data key="label">document_not_ready</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This file is not ready yet. Finish the upload, then attach it.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:duplicate_category"><data key="label">duplicate_category</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Each line needs a different category.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:duplicate_image"><data key="label">duplicate_image</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Each image can be added once.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:duplicate_item"><data key="label">duplicate_item</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Each transaction can appear once.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:duplicate_option"><data key="label">duplicate_option</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Poll options must be different.", "top_code": "VALIDATION_ERROR"}</data></node>
@@ -600,6 +601,7 @@
     <node id="err:not_reimbursable"><data key="label">not_reimbursable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Only your posted expenses can be marked reimbursable or claimed.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:not_released"><data key="label">not_released</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Your Money Map is not released.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:not_requestable"><data key="label">not_requestable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "You can't request access now.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:not_split"><data key="label">not_split</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction is not split.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:not_your_product"><data key="label">not_your_product</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "A price is added only for an item linked to a product in your own Price Book.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:nothing_remaining"><data key="label">nothing_remaining</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "Nothing remains to forgive.", "top_code": "CONFLICT"}</data></node>
     <node id="err:nothing_shared"><data key="label">nothing_shared</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Nothing is shared with this contact.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
@@ -725,7 +727,10 @@
     <node id="err:slug_taken"><data key="label">slug_taken</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "top_code": "CONFLICT"}</data></node>
     <node id="err:snapshot_exists"><data key="label">snapshot_exists</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "You already saved My inflation in this currency today.", "top_code": "CONFLICT"}</data></node>
     <node id="err:source_not_available"><data key="label">source_not_available</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This record is archived, closed, cancelled or ended, so it cannot be added.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:split_line_count"><data key="label">split_line_count</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Split into … to … lines.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:split_mismatch"><data key="label">split_mismatch</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "The split does not add up: ", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:split_not_allowed"><data key="label">split_not_allowed</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Only expenses and income can be split across categories.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:split_total_mismatch"><data key="label">split_total_mismatch</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "The lines must add up to the transaction amount.", "top_code": "VALIDATION_ERROR"}</data></node>
     <node id="err:splitwise_file_already_imported"><data key="label">splitwise_file_already_imported</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "This file was already imported into the group; nothing new to import.", "top_code": "CONFLICT"}</data></node>
     <node id="err:splitwise_file_invalid"><data key="label">splitwise_file_invalid</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This file can't be imported: ", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:splitwise_import_changed"><data key="label">splitwise_import_changed</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [409], "kind": "detail", "message": "A member changed an imported record, so this import can no longer be undone. Edit or delete the records one by one instead.", "top_code": "CONFLICT"}</data></node>
@@ -775,6 +780,7 @@
     <node id="err:transaction_not_active"><data key="label">transaction_not_active</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction was deleted or is no longer an expense, so it cannot be added to a group.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transaction_not_eligible"><data key="label">transaction_not_eligible</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Choose a posted transaction (not voided or deleted).", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transaction_not_usable"><data key="label">transaction_not_usable</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction cannot back a Tax Saver entry.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
+    <node id="err:transaction_split"><data key="label">transaction_split</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transaction is split across categories. Change or remove the split first.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transaction_voided"><data key="label">transaction_voided</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Restore this transaction before editing it.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transfer_missing_destination"><data key="label">transfer_missing_destination</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "This transfer has no destination account.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
     <node id="err:transfer_needs_two_accounts"><data key="label">transfer_needs_two_accounts</data><data key="ntype">error_code</data><data key="nprops">{"http_status": [422], "kind": "detail", "message": "Recurring transfers need two different accounts.", "top_code": "DOMAIN_RULE_VIOLATION"}</data></node>
@@ -943,6 +949,7 @@
     <node id="flow:feature-3.54"><data key="label">§3.54 Weekly Review</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.54", "status": "implemented", "steps": 6}</data></node>
     <node id="flow:feature-3.55"><data key="label">§3.55 Renewals and Documents</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.55", "status": "implemented", "steps": 3}</data></node>
     <node id="flow:feature-3.56"><data key="label">§3.56 Household Help and Daily Hisaab</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.56", "status": "implemented", "steps": 5}</data></node>
+    <node id="flow:feature-3.57"><data key="label">§3.57 Split Transactions</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.57", "status": "implemented", "steps": 5}</data></node>
     <node id="flow:feature-3.6"><data key="label">§3.6 Categories, merchants, tags and rules</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.6", "status": "implemented", "steps": 5}</data></node>
     <node id="flow:feature-3.7"><data key="label">§3.7 Budgets and alerts</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.7", "status": "implemented", "steps": 8}</data></node>
     <node id="flow:feature-3.8"><data key="label">§3.8 Recurring rules, bills and the calendar</data><data key="ntype">flow</data><data key="nprops">{"source": "docs/FEATURES.md §3.8", "status": "implemented", "steps": 6}</data></node>
@@ -1008,6 +1015,7 @@
     <node id="fn:montra.categories_check_parent"><data key="label">montra.categories_check_parent</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000003_finance_core.sql", "language": "plpgsql", "returns": "trigger", "security_definer": false, "volatility": "volatile"}</data></node>
     <node id="fn:montra.challenge_participant_count"><data key="label">montra.challenge_participant_count</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000014_communities.sql", "execute_roles": ["montra_app"], "language": "sql", "returns": "integer", "security_definer": true, "volatility": "stable"}</data></node>
     <node id="fn:montra.challenge_participant_profile"><data key="label">montra.challenge_participant_profile</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000014_communities.sql", "execute_roles": ["montra_app"], "language": "sql", "returns": "table (display_name text, username text, avatar_file_id uuid)", "security_definer": true, "volatility": "stable"}</data></node>
+    <node id="fn:montra.check_transaction_split"><data key="label">montra.check_transaction_split</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261223000086_transaction_splits.sql", "language": "plpgsql", "returns": "void", "security_definer": false, "volatility": "volatile"}</data></node>
     <node id="fn:montra.community_content_guard"><data key="label">montra.community_content_guard</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000014_communities.sql", "language": "plpgsql", "returns": "trigger", "security_definer": true, "volatility": "volatile"}</data></node>
     <node id="fn:montra.community_invitation_by_token"><data key="label">montra.community_invitation_by_token</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000005_social.sql", "execute_roles": ["montra_app"], "language": "sql", "returns": "table (invitation_id uuid, community_id uuid, community_name text, expires_at timestamptz, used_at timestamptz, revoked_at timestamptz)", "security_definer": true, "volatility": "stable"}</data></node>
     <node id="fn:montra.community_invitation_preview"><data key="label">montra.community_invitation_preview</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000027_community_moderation_fixes.sql", "execute_roles": ["montra_app"], "language": "sql", "returns": "table (invitation_id uuid, community_id uuid, community_name text, community_slug text, community_status text, member_count integer, expires_at timestamptz, used_at timestamptz, revoked_at timestamptz, declined_at timestamptz, invited_by uuid, inviter_display_name text, inviter_username text, inviter_blocked boolean, my_status text)", "security_definer": true, "volatility": "stable"}</data></node>
@@ -1079,6 +1087,7 @@
     <node id="fn:montra.support_contact_window"><data key="label">montra.support_contact_window</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000026_notifications_privacy_fixes.sql", "execute_roles": ["montra_app", "montra_worker"], "language": "sql", "returns": "table (recent integer, oldest timestamptz)", "security_definer": true, "volatility": "stable"}</data></node>
     <node id="fn:montra.touch_updated_at"><data key="label">montra.touch_updated_at</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000001_foundation.sql", "language": "plpgsql", "returns": "trigger", "security_definer": false, "volatility": "volatile"}</data></node>
     <node id="fn:montra.transaction_search_document"><data key="label">montra.transaction_search_document</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261114000039_file_variants_rollups.sql", "execute_roles": ["montra_app", "montra_worker"], "language": "sql", "returns": "tsvector", "security_definer": true, "volatility": "stable"}</data></node>
+    <node id="fn:montra.transaction_splits_check_trigger"><data key="label">montra.transaction_splits_check_trigger</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261223000086_transaction_splits.sql", "language": "plpgsql", "returns": "trigger", "security_definer": false, "volatility": "volatile"}</data></node>
     <node id="fn:montra.transactions_claim_link_guard"><data key="label">montra.transactions_claim_link_guard</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261118000059_reimbursement_claims.sql", "language": "plpgsql", "returns": "trigger", "security_definer": true, "volatility": "volatile"}</data></node>
     <node id="fn:montra.transactions_search_document_trigger"><data key="label">montra.transactions_search_document_trigger</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261114000039_file_variants_rollups.sql", "language": "plpgsql", "returns": "trigger", "security_definer": false, "volatility": "volatile"}</data></node>
     <node id="fn:montra.user_is_active"><data key="label">montra.user_is_active</data><data key="ntype">sql_function</data><data key="nprops">{"defined_in": "20261104000013_social_groups.sql", "execute_roles": ["montra_app"], "language": "sql", "returns": "boolean", "security_definer": true, "volatility": "stable"}</data></node>
@@ -1290,6 +1299,7 @@
     <node id="migration:20261222000083_group_split_presets"><data key="label">20261222000083_group_split_presets.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261222000083_group_split_presets.sql"}</data></node>
     <node id="migration:20261222000084_renewal_documents"><data key="label">20261222000084_renewal_documents.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261222000084_renewal_documents.sql"}</data></node>
     <node id="migration:20261223000085_household_hisaab"><data key="label">20261223000085_household_hisaab.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261223000085_household_hisaab.sql"}</data></node>
+    <node id="migration:20261223000086_transaction_splits"><data key="label">20261223000086_transaction_splits.sql</data><data key="ntype">migration</data><data key="nprops">{"file": "supabase/migrations/20261223000086_transaction_splits.sql"}</data></node>
     <node id="mobile:_app"><data key="label">mobile app shell</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/app", "files": 51}</data></node>
     <node id="mobile:_core"><data key="label">mobile core</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib (core, l10n, main)", "files": 84}</data></node>
     <node id="mobile:accounts"><data key="label">accounts</data><data key="ntype">mobile_feature</data><data key="nprops">{"dir": "mobile/lib/features/accounts", "files": 9}</data></node>
@@ -2630,6 +2640,8 @@
     <node id="op:transactions-refund"><data key="label">POST /transactions/{id}/refunds</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/transactions/{id}/refunds", "rate_policy": "write", "summary": "Record a partial or full refund/reimbursement (capped at the original)", "tag": "Transactions"}</data></node>
     <node id="op:transactions-restore"><data key="label">POST /transactions/{id}/restore</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/transactions/{id}/restore", "rate_policy": "write", "summary": "Restore a deleted transaction", "tag": "Transactions"}</data></node>
     <node id="op:transactions-search"><data key="label">GET /transactions/search</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "GET", "path": "/transactions/search", "rate_policy": "default", "summary": "Search transactions (same filters as list)", "tag": "Transactions"}</data></node>
+    <node id="op:transactions-splits-clear"><data key="label">DELETE /transactions/{id}/splits</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "DELETE", "path": "/transactions/{id}/splits", "summary": "Remove a transaction's split (it keeps the largest line's category)", "tag": "Transactions"}</data></node>
+    <node id="op:transactions-splits-set"><data key="label">PUT /transactions/{id}/splits</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "method": "PUT", "path": "/transactions/{id}/splits", "summary": "Split an expense or income across categories (replaces existing lines; version required)", "tag": "Transactions"}</data></node>
     <node id="op:transactions-transfer"><data key="label">POST /transactions/transfers</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "POST", "path": "/transactions/transfers", "rate_policy": "write", "summary": "Transfer between your accounts (paired legs, optional fee and FX)", "tag": "Transactions"}</data></node>
     <node id="op:transactions-transfer-counterparts"><data key="label">GET /transactions/{id}/transfer-counterparts</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "GET", "path": "/transactions/{id}/transfer-counterparts", "rate_policy": "default", "summary": "Transactions this expense or income could be converted into a transfer with", "tag": "Transactions"}</data></node>
     <node id="op:transactions-update"><data key="label">PATCH /transactions/{id}</data><data key="ntype">operation</data><data key="nprops">{"auth_required": true, "authz_session": "required", "method": "PATCH", "path": "/transactions/{id}", "rate_policy": "write", "summary": "Edit a transaction (version required)", "tag": "Transactions"}</data></node>
@@ -2720,7 +2732,7 @@
     <node id="pkg:domain/wishlist"><data key="label">domain/wishlist</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/domain/wishlist", "files": 1, "kind": "domain"}</data></node>
     <node id="pkg:fairuse"><data key="label">fairuse</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/fairuse", "files": 1, "kind": "service"}</data></node>
     <node id="pkg:files"><data key="label">files</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/files", "files": 6, "kind": "service"}</data></node>
-    <node id="pkg:finance"><data key="label">finance</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/finance", "files": 20, "kind": "service"}</data></node>
+    <node id="pkg:finance"><data key="label">finance</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/finance", "files": 21, "kind": "service"}</data></node>
     <node id="pkg:forecast"><data key="label">forecast</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/forecast", "files": 8, "kind": "service"}</data></node>
     <node id="pkg:fx"><data key="label">fx</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/fx", "files": 2, "kind": "service"}</data></node>
     <node id="pkg:giftregister"><data key="label">giftregister</data><data key="ntype">package</data><data key="nprops">{"dir": "backend/internal/giftregister", "files": 12, "kind": "service"}</data></node>
@@ -3642,6 +3654,11 @@
     <node id="policy:transaction_attachments.worker_all"><data key="label">worker_all on transaction_attachments</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000004_files_imports.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "transaction_attachments", "via": "helper apply_owner_rls"}</data></node>
     <node id="policy:transaction_audit_events.app_owner_all"><data key="label">app_owner_all on transaction_audit_events</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000003_finance_core.sql", "mode": "permissive", "roles": ["montra_app"], "table": "transaction_audit_events", "via": "helper apply_owner_rls"}</data></node>
     <node id="policy:transaction_audit_events.worker_all"><data key="label">worker_all on transaction_audit_events</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000003_finance_core.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "transaction_audit_events", "via": "helper apply_owner_rls"}</data></node>
+    <node id="policy:transaction_splits.app_owner_delete"><data key="label">app_owner_delete on transaction_splits</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "delete", "defined_in": "20261223000086_transaction_splits.sql", "mode": "permissive", "roles": ["montra_app"], "table": "transaction_splits", "via": "statement"}</data></node>
+    <node id="policy:transaction_splits.app_owner_insert"><data key="label">app_owner_insert on transaction_splits</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "insert", "defined_in": "20261223000086_transaction_splits.sql", "mode": "permissive", "roles": ["montra_app"], "table": "transaction_splits", "via": "statement"}</data></node>
+    <node id="policy:transaction_splits.app_owner_read"><data key="label">app_owner_read on transaction_splits</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "select", "defined_in": "20261223000086_transaction_splits.sql", "mode": "permissive", "roles": ["montra_app"], "table": "transaction_splits", "via": "statement"}</data></node>
+    <node id="policy:transaction_splits.app_owner_update"><data key="label">app_owner_update on transaction_splits</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "update", "defined_in": "20261223000086_transaction_splits.sql", "mode": "permissive", "roles": ["montra_app"], "table": "transaction_splits", "via": "statement"}</data></node>
+    <node id="policy:transaction_splits.worker_all"><data key="label">worker_all on transaction_splits</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261223000086_transaction_splits.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "transaction_splits", "via": "statement"}</data></node>
     <node id="policy:transaction_tags.app_owner_all"><data key="label">app_owner_all on transaction_tags</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000003_finance_core.sql", "mode": "permissive", "roles": ["montra_app"], "table": "transaction_tags", "via": "helper apply_owner_rls"}</data></node>
     <node id="policy:transaction_tags.worker_all"><data key="label">worker_all on transaction_tags</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000003_finance_core.sql", "mode": "permissive", "roles": ["montra_worker"], "table": "transaction_tags", "via": "helper apply_owner_rls"}</data></node>
     <node id="policy:transactions.app_owner_all"><data key="label">app_owner_all on transactions</data><data key="ntype">policy</data><data key="nprops">{"active": true, "command": "all", "defined_in": "20261104000003_finance_core.sql", "mode": "permissive", "roles": ["montra_app"], "table": "transactions", "via": "helper apply_owner_rls"}</data></node>
@@ -4720,6 +4737,11 @@
     <node id="step:feature-3.56/03"><data key="label">Per day: days worked × the day rate (a half day ½, paid leave 1).</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 3}</data></node>
     <node id="step:feature-3.56/04"><data key="label">Supply: the quantity delivered each day × the price in force that day.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 4}</data></node>
     <node id="step:feature-3.56/05"><data key="label">Each line is rounded once (half up, in minor units) and the total is the sum of the lines, so the sum shown always adds up. Due = lines + bonuses − …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.56", "order": 5}</data></node>
+    <node id="step:feature-3.57/01"><data key="label">The parts are stored in `transaction_splits`. The transaction keeps one `category_id`, set to the largest part's category (the first part on a tie), and …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.57", "order": 1}</data></node>
+    <node id="step:feature-3.57/02"><data key="label">Category totals expand the parts through `finance.SQLCategoryLines`, a FROM item with the columns of `transactions` in which a split transaction appears …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.57", "order": 2}</data></node>
+    <node id="step:feature-3.57/03"><data key="label">With a category filter, analytics (cash flow, series, merchants, payment methods, spend days) read the parts, so a split transaction counts only its parts …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.57", "order": 3}</data></node>
+    <node id="step:feature-3.57/04"><data key="label">Lists and exports stay one row per transaction: a category filter matches when any part matches, and the CSV/report export lists every part's category …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.57", "order": 4}</data></node>
+    <node id="step:feature-3.57/05"><data key="label">A refund of a split expense takes the largest part's category like any other refund.</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.57", "order": 5}</data></node>
     <node id="step:feature-3.6/01"><data key="label">Categories. Every new user starts with starter categories (with `system_key` for localization). `GET /categories`, `POST /categories`, `GET …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 1}</data></node>
     <node id="step:feature-3.6/02"><data key="label">Merging. `POST /categories/merge` (with a preview mode) and `POST /merchants/merge/preview` then `POST /merchants/merge` move every reference: transactions, …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 2}</data></node>
     <node id="step:feature-3.6/03"><data key="label">Merchants. `GET /merchants` (active unless `status` says otherwise, cursor-paged), `GET /merchants/{id}` with spending history, `PATCH /merchants/{id}`, …</data><data key="ntype">step</data><data key="nprops">{"flow": "flow:feature-3.6", "order": 3}</data></node>
@@ -5074,6 +5096,7 @@
     <node id="table:tax_saver_years"><data key="label">tax_saver_years</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
     <node id="table:transaction_attachments"><data key="label">transaction_attachments</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
     <node id="table:transaction_audit_events"><data key="label">transaction_audit_events</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
+    <node id="table:transaction_splits"><data key="label">transaction_splits</data><data key="ntype">table</data><data key="nprops">{"policy_count": 5, "rls_enabled": true}</data></node>
     <node id="table:transaction_tags"><data key="label">transaction_tags</data><data key="ntype">table</data><data key="nprops">{"policy_count": 2, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
     <node id="table:transactions"><data key="label">transactions</data><data key="ntype">table</data><data key="nprops">{"policy_count": 3, "rls_enabled": true, "rls_helpers": ["owner(user_id)"]}</data></node>
     <node id="table:transfer_conversions"><data key="label">transfer_conversions</data><data key="ntype">table</data><data key="nprops">{"policy_count": 4, "rls_enabled": true}</data></node>
@@ -6076,6 +6099,7 @@
     <node id="test:backend/tests/api/think_twice_test.go::TestThinkTwiceRulesWaitsAndOwnership"><data key="label">TestThinkTwiceRulesWaitsAndOwnership</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/think_twice_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind"><data key="label">TestThinkTwiceShareDecisionAndPartyKind</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/think_twice_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/tracing_test.go::TestTracingRedactsRealRequests"><data key="label">TestTracingRedactsRealRequests</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/tracing_test.go", "kind": "go_api"}</data></node>
+    <node id="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd"><data key="label">TestTransactionSplitsEndToEnd</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/transaction_splits_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionFromImportedStatements"><data key="label">TestTransferConversionFromImportedStatements</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/transfer_conversion_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionLeavesOutClaimedExpenses"><data key="label">TestTransferConversionLeavesOutClaimedExpenses</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/transfer_conversion_test.go", "kind": "go_api"}</data></node>
     <node id="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs"><data key="label">TestTransferConversionRefusesIneligiblePairs</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/api/transfer_conversion_test.go", "kind": "go_api"}</data></node>
@@ -6141,6 +6165,7 @@
     <node id="test:backend/tests/rls/things_i_own_test.go::TestThingsIOwnIsOwnerOnly"><data key="label">TestThingsIOwnIsOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/things_i_own_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceCategoryWaitsMatchesAndSharedDecision"><data key="label">TestThinkTwiceCategoryWaitsMatchesAndSharedDecision</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/think_twice_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceIsOwnerOnlyAndTheBuddyPathIsNarrow"><data key="label">TestThinkTwiceIsOwnerOnlyAndTheBuddyPathIsNarrow</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/think_twice_test.go", "kind": "go_rls"}</data></node>
+    <node id="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent"><data key="label">TestTransactionSplitsAreOwnerOnlyAndConsistent</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/transaction_splits_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/transfer_conversion_test.go::TestTransferConversionTablesAreOwnerOnly"><data key="label">TestTransferConversionTablesAreOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/transfer_conversion_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/weekly_review_test.go::TestWeeklyReviewIsOwnerOnly"><data key="label">TestWeeklyReviewIsOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/weekly_review_test.go", "kind": "go_rls"}</data></node>
     <node id="test:backend/tests/rls/year_in_review_test.go::TestYearReviewTablesAreOwnerOnly"><data key="label">TestYearReviewTablesAreOwnerOnly</data><data key="ntype">test</data><data key="nprops">{"file": "backend/tests/rls/year_in_review_test.go", "kind": "go_rls"}</data></node>
@@ -6753,8 +6778,10 @@
     <node id="test:web/src/features/transactions/pages/TransactionDetailPage.test.tsx"><data key="label">TransactionDetailPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 13, "file": "web/src/features/transactions/pages/TransactionDetailPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/transactions/pages/TransactionEnvelope.test.tsx"><data key="label">TransactionEnvelope.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 7, "file": "web/src/features/transactions/pages/TransactionEnvelope.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/transactions/pages/TransactionForms.test.tsx"><data key="label">TransactionForms.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/transactions/pages/TransactionForms.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/transactions/pages/TransactionSplit.test.tsx"><data key="label">TransactionSplit.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/transactions/pages/TransactionSplit.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/transactions/pages/TransactionsPage.test.tsx"><data key="label">TransactionsPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/transactions/pages/TransactionsPage.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/transactions/pages/TransferConversion.test.tsx"><data key="label">TransferConversion.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 10, "file": "web/src/features/transactions/pages/TransferConversion.test.tsx", "kind": "web_unit"}</data></node>
+    <node id="test:web/src/features/transactions/split.test.ts"><data key="label">split.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/transactions/split.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/transactions/transactionTypes.test.ts"><data key="label">transactionTypes.test.ts</data><data key="ntype">test</data><data key="nprops">{"cases": 5, "file": "web/src/features/transactions/transactionTypes.test.ts", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/weekly-review/pages/LinkedScreens.test.tsx"><data key="label">LinkedScreens.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 6, "file": "web/src/features/weekly-review/pages/LinkedScreens.test.tsx", "kind": "web_unit"}</data></node>
     <node id="test:web/src/features/weekly-review/pages/ReviewHistoryPage.test.tsx"><data key="label">ReviewHistoryPage.test.tsx</data><data key="ntype">test</data><data key="nprops">{"cases": 4, "file": "web/src/features/weekly-review/pages/ReviewHistoryPage.test.tsx", "kind": "web_unit"}</data></node>
@@ -6851,7 +6878,7 @@
     <node id="web:tax-saver"><data key="label">tax-saver</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/tax-saver", "files": 30}</data></node>
     <node id="web:things-i-own"><data key="label">things-i-own</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/things-i-own", "files": 42}</data></node>
     <node id="web:think-twice"><data key="label">think-twice</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/think-twice", "files": 38}</data></node>
-    <node id="web:transactions"><data key="label">transactions</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/transactions", "files": 28}</data></node>
+    <node id="web:transactions"><data key="label">transactions</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/transactions", "files": 31}</data></node>
     <node id="web:weekly-review"><data key="label">weekly-review</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/weekly-review", "files": 13}</data></node>
     <node id="web:year-in-review"><data key="label">year-in-review</data><data key="ntype">web_feature</data><data key="nprops">{"dir": "web/src/features/year-in-review", "files": 16}</data></node>
     <node id="webroute:/"><data key="label">/</data><data key="ntype">web_route</data><data key="nprops">{"page": "LandingPage", "paths_const": "landing", "requires_auth": false}</data></node>
@@ -8139,6 +8166,7 @@
     <edge source="ci:ci/backend" target="test:backend/tests/api/think_twice_test.go::TestThinkTwiceRulesWaitsAndOwnership"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/tracing_test.go::TestTracingRedactsRealRequests"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionFromImportedStatements"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionLeavesOutClaimedExpenses"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8204,6 +8232,7 @@
     <edge source="ci:ci/backend" target="test:backend/tests/rls/things_i_own_test.go::TestThingsIOwnIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceCategoryWaitsMatchesAndSharedDecision"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceIsOwnerOnlyAndTheBuddyPathIsNarrow"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/backend" target="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/transfer_conversion_test.go::TestTransferConversionTablesAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/weekly_review_test.go::TestWeeklyReviewIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/backend" target="test:backend/tests/rls/year_in_review_test.go::TestYearReviewTablesAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -8731,8 +8760,10 @@
     <edge source="ci:ci/web" target="test:web/src/features/transactions/pages/TransactionDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/transactions/pages/TransactionEnvelope.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/transactions/pages/TransactionForms.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/transactions/pages/TransactionSplit.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/transactions/pages/TransactionsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/transactions/pages/TransferConversion.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="ci:ci/web" target="test:web/src/features/transactions/split.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/transactions/transactionTypes.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/weekly-review/pages/LinkedScreens.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="ci:ci/web" target="test:web/src/features/weekly-review/pages/ReviewHistoryPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -10787,6 +10818,13 @@
     <edge source="flow:feature-3.56" target="table:hisaab_entries"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.56" target="table:hisaab_items"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.56" target="table:hisaab_rates"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.57" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="flow:feature-3.57" target="step:feature-3.57/01"><data key="etype">has_step</data><data key="eprops">{"order": 1}</data></edge>
+    <edge source="flow:feature-3.57" target="step:feature-3.57/02"><data key="etype">has_step</data><data key="eprops">{"order": 2}</data></edge>
+    <edge source="flow:feature-3.57" target="step:feature-3.57/03"><data key="etype">has_step</data><data key="eprops">{"order": 3}</data></edge>
+    <edge source="flow:feature-3.57" target="step:feature-3.57/04"><data key="etype">has_step</data><data key="eprops">{"order": 4}</data></edge>
+    <edge source="flow:feature-3.57" target="step:feature-3.57/05"><data key="etype">has_step</data><data key="eprops">{"order": 5}</data></edge>
+    <edge source="flow:feature-3.57" target="table:transaction_splits"><data key="etype">involves</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.6" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="flow:feature-3.6" target="step:feature-3.6/01"><data key="etype">has_step</data><data key="eprops">{"order": 1}</data></edge>
     <edge source="flow:feature-3.6" target="step:feature-3.6/02"><data key="etype">has_step</data><data key="eprops">{"order": 2}</data></edge>
@@ -11153,6 +11191,9 @@
     <edge source="fn:montra.challenge_participant_profile" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.challenge_participant_profile" target="table:challenge_participants"><data key="etype">reads</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.challenge_participant_profile" target="table:profiles"><data key="etype">reads</data><data key="eprops">{}</data></edge>
+    <edge source="fn:montra.check_transaction_split" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="fn:montra.check_transaction_split" target="table:transaction_splits"><data key="etype">reads</data><data key="eprops">{}</data></edge>
+    <edge source="fn:montra.check_transaction_split" target="table:transactions"><data key="etype">reads</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.community_content_guard" target="fn:montra.current_user_id"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.community_content_guard" target="fn:montra.is_community_moderator"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.community_content_guard" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -11424,6 +11465,8 @@
     <edge source="fn:montra.touch_updated_at" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.transaction_search_document" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.transaction_search_document" target="table:merchants"><data key="etype">reads</data><data key="eprops">{}</data></edge>
+    <edge source="fn:montra.transaction_splits_check_trigger" target="fn:montra.check_transaction_split"><data key="etype">calls</data><data key="eprops">{}</data></edge>
+    <edge source="fn:montra.transaction_splits_check_trigger" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.transactions_claim_link_guard" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.transactions_claim_link_guard" target="table:reimbursement_claim_items"><data key="etype">reads</data><data key="eprops">{}</data></edge>
     <edge source="fn:montra.transactions_claim_link_guard" target="table:reimbursement_claim_payments"><data key="etype">reads</data><data key="eprops">{}</data></edge>
@@ -13883,6 +13926,7 @@
     <edge source="make:test-integration" target="test:backend/tests/api/think_twice_test.go::TestThinkTwiceRulesWaitsAndOwnership"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/think_twice_test.go::TestThinkTwiceShareDecisionAndPartyKind"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/tracing_test.go::TestTracingRedactsRealRequests"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionFromImportedStatements"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionLeavesOutClaimedExpenses"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionRefusesIneligiblePairs"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -13948,6 +13992,7 @@
     <edge source="make:test-integration" target="test:backend/tests/rls/things_i_own_test.go::TestThingsIOwnIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceCategoryWaitsMatchesAndSharedDecision"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceIsOwnerOnlyAndTheBuddyPathIsNarrow"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:test-integration" target="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/transfer_conversion_test.go::TestTransferConversionTablesAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/weekly_review_test.go::TestWeeklyReviewIsOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:test-integration" target="test:backend/tests/rls/year_in_review_test.go::TestYearReviewTablesAreOwnerOnly"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -14242,8 +14287,10 @@
     <edge source="make:web-test" target="test:web/src/features/transactions/pages/TransactionDetailPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/transactions/pages/TransactionEnvelope.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/transactions/pages/TransactionForms.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/transactions/pages/TransactionSplit.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/transactions/pages/TransactionsPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/transactions/pages/TransferConversion.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
+    <edge source="make:web-test" target="test:web/src/features/transactions/split.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/transactions/transactionTypes.test.ts"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/weekly-review/pages/LinkedScreens.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
     <edge source="make:web-test" target="test:web/src/features/weekly-review/pages/ReviewHistoryPage.test.tsx"><data key="etype">runs</data><data key="eprops">{}</data></edge>
@@ -15536,6 +15583,15 @@
     <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_rates.app_owner_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261223000085_household_hisaab" target="policy:hisaab_rates.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
     <edge source="migration:20261223000085_household_hisaab" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="table:transactions"><data key="etype">alters</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="fn:montra.check_transaction_split"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="fn:montra.transaction_splits_check_trigger"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="policy:transaction_splits.app_owner_delete"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="policy:transaction_splits.app_owner_insert"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="policy:transaction_splits.app_owner_read"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="policy:transaction_splits.app_owner_update"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="policy:transaction_splits.worker_all"><data key="etype">defines</data><data key="eprops">{}</data></edge>
+    <edge source="migration:20261223000086_transaction_splits" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_app" target="app:mobile"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="mobile:_core" target="op:analytics-events-record"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="mobile:_core" target="op:auth-email-resend"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
@@ -19588,6 +19644,12 @@
     <edge source="op:transactions-search" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:transactions-search" target="pkg:finance"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
     <edge source="op:transactions-search" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:transactions-splits-clear" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:transactions-splits-clear" target="pkg:finance"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:transactions-splits-clear" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="op:transactions-splits-set" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
+    <edge source="op:transactions-splits-set" target="pkg:finance"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
+    <edge source="op:transactions-splits-set" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="op:transactions-transfer" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{}</data></edge>
     <edge source="op:transactions-transfer" target="pkg:finance"><data key="etype">implemented_in</data><data key="eprops">{"match": "exact"}</data></edge>
     <edge source="op:transactions-transfer" target="app:contract"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -19749,7 +19811,7 @@
     <edge source="pkg:analytics" target="table:cash_count_transactions"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:analytics" target="table:categories"><data key="etype">reads</data><data key="eprops">{"literals": 3}</data></edge>
     <edge source="pkg:analytics" target="table:dashboard_widgets"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
-    <edge source="pkg:analytics" target="table:financial_accounts"><data key="etype">reads</data><data key="eprops">{"literals": 4}</data></edge>
+    <edge source="pkg:analytics" target="table:financial_accounts"><data key="etype">reads</data><data key="eprops">{"literals": 3}</data></edge>
     <edge source="pkg:analytics" target="table:merchants"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:analytics" target="table:payment_methods"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:analytics" target="table:recurring_occurrences"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
@@ -19757,8 +19819,9 @@
     <edge source="pkg:analytics" target="table:subscriptions"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:analytics" target="table:tags"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:analytics" target="table:transaction_audit_events"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:analytics" target="table:transaction_splits"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:analytics" target="table:transaction_tags"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
-    <edge source="pkg:analytics" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 7}</data></edge>
+    <edge source="pkg:analytics" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 6}</data></edge>
     <edge source="pkg:analytics" target="table:users"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:analytics" target="table:analytics_daily"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1}</data></edge>
     <edge source="pkg:analytics" target="table:analytics_rollup_state"><data key="etype">writes</data><data key="eprops">{"insert": 1}</data></edge>
@@ -20031,7 +20094,7 @@
     <edge source="pkg:budgets" target="table:group_members"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:budgets" target="table:groups"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:budgets" target="table:profiles"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
-    <edge source="pkg:budgets" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
+    <edge source="pkg:budgets" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:budgets" target="table:user_preferences"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:budgets" target="notif:budget/budget_*"><data key="etype">sends</data><data key="eprops">{}</data></edge>
     <edge source="pkg:budgets" target="table:budget_alerts"><data key="etype">writes</data><data key="eprops">{"insert": 1, "update": 2}</data></edge>
@@ -20558,6 +20621,7 @@
     <edge source="pkg:finance" target="err:claim_linked"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:currency_locked"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:currency_mismatch"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:finance" target="err:duplicate_category"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:file_not_attachable"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:file_not_ready"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:group_linked"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
@@ -20571,6 +20635,7 @@
     <edge source="pkg:finance" target="err:merge_target_must_be_top_level"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:name_taken"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
     <edge source="pkg:finance" target="err:not_group_record"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:finance" target="err:not_split"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:original_not_refundable"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:original_voided"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:parent_category_archived"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
@@ -20579,7 +20644,11 @@
     <edge source="pkg:finance" target="err:rule_category_unavailable"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:same_account"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:share_household_only"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:finance" target="err:split_line_count"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:finance" target="err:split_not_allowed"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
+    <edge source="pkg:finance" target="err:split_total_mismatch"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:transaction_already_linked"><data key="etype">raises</data><data key="eprops">{"http_status": [409]}</data></edge>
+    <edge source="pkg:finance" target="err:transaction_split"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:transaction_voided"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:transfer_not_converted"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
     <edge source="pkg:finance" target="err:transfer_pair_amount_mismatch"><data key="etype">raises</data><data key="eprops">{"http_status": [422]}</data></edge>
@@ -20593,7 +20662,7 @@
     <edge source="pkg:finance" target="table:budgets"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:finance" target="table:cash_counts"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:finance" target="table:cash_envelope_assignments"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
-    <edge source="pkg:finance" target="table:categories"><data key="etype">reads</data><data key="eprops">{"literals": 13}</data></edge>
+    <edge source="pkg:finance" target="table:categories"><data key="etype">reads</data><data key="eprops">{"literals": 16}</data></edge>
     <edge source="pkg:finance" target="table:category_rules"><data key="etype">reads</data><data key="eprops">{"literals": 5}</data></edge>
     <edge source="pkg:finance" target="table:files"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:finance" target="table:financial_accounts"><data key="etype">reads</data><data key="eprops">{"literals": 21}</data></edge>
@@ -20628,8 +20697,9 @@
     <edge source="pkg:finance" target="table:tags"><data key="etype">reads</data><data key="eprops">{"literals": 6}</data></edge>
     <edge source="pkg:finance" target="table:transaction_attachments"><data key="etype">reads</data><data key="eprops">{"literals": 4}</data></edge>
     <edge source="pkg:finance" target="table:transaction_audit_events"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:finance" target="table:transaction_splits"><data key="etype">reads</data><data key="eprops">{"literals": 9}</data></edge>
     <edge source="pkg:finance" target="table:transaction_tags"><data key="etype">reads</data><data key="eprops">{"literals": 3}</data></edge>
-    <edge source="pkg:finance" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 35}</data></edge>
+    <edge source="pkg:finance" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 37}</data></edge>
     <edge source="pkg:finance" target="table:transfer_conversions"><data key="etype">reads</data><data key="eprops">{"literals": 3}</data></edge>
     <edge source="pkg:finance" target="table:transfer_pair_dismissals"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:finance" target="table:transfers"><data key="etype">reads</data><data key="eprops">{"literals": 5}</data></edge>
@@ -20654,8 +20724,9 @@
     <edge source="pkg:finance" target="table:tags"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 2, "update": 1}</data></edge>
     <edge source="pkg:finance" target="table:transaction_attachments"><data key="etype">writes</data><data key="eprops">{"delete": 1, "insert": 1}</data></edge>
     <edge source="pkg:finance" target="table:transaction_audit_events"><data key="etype">writes</data><data key="eprops">{"insert": 2}</data></edge>
+    <edge source="pkg:finance" target="table:transaction_splits"><data key="etype">writes</data><data key="eprops">{"delete": 3, "insert": 2, "update": 1}</data></edge>
     <edge source="pkg:finance" target="table:transaction_tags"><data key="etype">writes</data><data key="eprops">{"delete": 3, "insert": 2}</data></edge>
-    <edge source="pkg:finance" target="table:transactions"><data key="etype">writes</data><data key="eprops">{"insert": 7, "update": 18}</data></edge>
+    <edge source="pkg:finance" target="table:transactions"><data key="etype">writes</data><data key="eprops">{"insert": 7, "update": 22}</data></edge>
     <edge source="pkg:finance" target="table:transfer_conversions"><data key="etype">writes</data><data key="eprops">{"insert": 1, "update": 1}</data></edge>
     <edge source="pkg:finance" target="table:transfer_pair_dismissals"><data key="etype">writes</data><data key="eprops">{"insert": 1}</data></edge>
     <edge source="pkg:finance" target="table:transfers"><data key="etype">writes</data><data key="eprops">{"insert": 2, "update": 2}</data></edge>
@@ -21167,7 +21238,7 @@
     <edge source="pkg:insights" target="table:recurring_rules"><data key="etype">reads</data><data key="eprops">{"literals": 3}</data></edge>
     <edge source="pkg:insights" target="table:subscription_events"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:insights" target="table:subscriptions"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
-    <edge source="pkg:insights" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 12}</data></edge>
+    <edge source="pkg:insights" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 9}</data></edge>
     <edge source="pkg:insights" target="table:users"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:insights" target="notif:insight/insight_new"><data key="etype">sends</data><data key="eprops">{}</data></edge>
     <edge source="pkg:insights" target="table:insight_feedback"><data key="etype">writes</data><data key="eprops">{"insert": 1}</data></edge>
@@ -22174,6 +22245,7 @@
     <edge source="pkg:privacy" target="table:tax_saver_sources"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:tax_saver_years"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:transaction_audit_events"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:transaction_splits"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:transaction_tags"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
     <edge source="pkg:privacy" target="table:transactions"><data key="etype">reads</data><data key="eprops">{"literals": 2}</data></edge>
     <edge source="pkg:privacy" target="table:transfer_conversions"><data key="etype">reads</data><data key="eprops">{"literals": 1}</data></edge>
@@ -22328,6 +22400,7 @@
     <edge source="pkg:privacy" target="table:tax_saver_settings"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:tax_saver_sources"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:tax_saver_years"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
+    <edge source="pkg:privacy" target="table:transaction_splits"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:transactions"><data key="etype">writes</data><data key="eprops">{"delete": 1, "update": 1}</data></edge>
     <edge source="pkg:privacy" target="table:transfers"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
     <edge source="pkg:privacy" target="table:user_blocks"><data key="etype">writes</data><data key="eprops">{"delete": 1}</data></edge>
@@ -24724,6 +24797,16 @@
     <edge source="policy:transaction_audit_events.app_owner_all" target="table:transaction_audit_events"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:transaction_audit_events.app_owner_all" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:transaction_audit_events.worker_all" target="table:transaction_audit_events"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_delete" target="table:transaction_splits"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_delete" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_insert" target="table:transaction_splits"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_insert" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_read" target="table:transaction_splits"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_read" target="table:transactions"><data key="etype">reads</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_read" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_update" target="table:transaction_splits"><data key="etype">protects</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.app_owner_update" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
+    <edge source="policy:transaction_splits.worker_all" target="table:transaction_splits"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:transaction_tags.app_owner_all" target="table:transaction_tags"><data key="etype">protects</data><data key="eprops">{}</data></edge>
     <edge source="policy:transaction_tags.app_owner_all" target="fn:montra.current_user_id"><data key="etype">uses</data><data key="eprops">{}</data></edge>
     <edge source="policy:transaction_tags.worker_all" target="table:transaction_tags"><data key="etype">protects</data><data key="eprops">{}</data></edge>
@@ -30558,6 +30641,12 @@
     <edge source="step:feature-3.56/02" target="step:feature-3.56/03"><data key="etype">next</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.56/03" target="step:feature-3.56/04"><data key="etype">next</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.56/04" target="step:feature-3.56/05"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.57/01" target="table:transaction_splits"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.57/01" target="step:feature-3.57/02"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.57/02" target="table:transactions"><data key="etype">involves</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.57/02" target="step:feature-3.57/03"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.57/03" target="step:feature-3.57/04"><data key="etype">next</data><data key="eprops">{}</data></edge>
+    <edge source="step:feature-3.57/04" target="step:feature-3.57/05"><data key="etype">next</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-archive"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-create"><data key="etype">calls</data><data key="eprops">{}</data></edge>
     <edge source="step:feature-3.6/01" target="op:categories-delete"><data key="etype">calls</data><data key="eprops">{}</data></edge>
@@ -32238,6 +32327,10 @@
     <edge source="table:transaction_audit_events" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="table:transaction_audit_events" target="fn:montra.apply_owner_rls"><data key="etype">uses</data><data key="eprops">{"via": "call"}</data></edge>
     <edge source="table:transaction_audit_events" target="fn:montra.make_append_only"><data key="etype">uses</data><data key="eprops">{"via": "call"}</data></edge>
+    <edge source="table:transaction_splits" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{"via": "finance"}</data></edge>
+    <edge source="table:transaction_splits" target="migration:20261223000086_transaction_splits"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
+    <edge source="table:transaction_splits" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="table:transaction_splits" target="fn:montra.transaction_splits_check_trigger"><data key="etype">uses</data><data key="eprops">{"via": "trigger transaction_splits_consistent"}</data></edge>
     <edge source="table:transaction_tags" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{"via": "finance"}</data></edge>
     <edge source="table:transaction_tags" target="migration:20261104000003_finance_core"><data key="etype">created_in</data><data key="eprops">{}</data></edge>
     <edge source="table:transaction_tags" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
@@ -32247,6 +32340,7 @@
     <edge source="table:transactions" target="app:database"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="table:transactions" target="fn:montra.add_touch_trigger"><data key="etype">uses</data><data key="eprops">{"via": "call"}</data></edge>
     <edge source="table:transactions" target="fn:montra.apply_owner_rls"><data key="etype">uses</data><data key="eprops">{"via": "call"}</data></edge>
+    <edge source="table:transactions" target="fn:montra.transaction_splits_check_trigger"><data key="etype">uses</data><data key="eprops">{"via": "trigger transaction_splits_consistent"}</data></edge>
     <edge source="table:transactions" target="fn:montra.transactions_claim_link_guard"><data key="etype">uses</data><data key="eprops">{"via": "trigger transactions_claim_link_guard"}</data></edge>
     <edge source="table:transactions" target="fn:montra.transactions_search_document_trigger"><data key="etype">uses</data><data key="eprops">{"via": "trigger transactions_search_document"}</data></edge>
     <edge source="table:transfer_conversions" target="feature:ledger"><data key="etype">belongs_to</data><data key="eprops">{"via": "finance"}</data></edge>
@@ -40889,6 +40983,26 @@
     <edge source="test:backend/tests/api/tracing_test.go::TestTracingRedactsRealRequests" target="op:files-upload-intent"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/tracing_test.go::TestTracingRedactsRealRequests" target="op:transactions-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
     <edge source="test:backend/tests/api/tracing_test.go::TestTracingRedactsRealRequests" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:analytics-cash-flow"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:auth-email-verify"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:auth-login"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:auth-register"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:budgets-create"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:budgets-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:budgets-transactions"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:categories-delete"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:categories-list"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-bulk-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-duplicate"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-get"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-list"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-refund"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-splits-clear"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-splits-set"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="op:transactions-update"><data key="etype">covers</data><data key="eprops">{"direct": true}</data></edge>
+    <edge source="test:backend/tests/api/transaction_splits_test.go::TestTransactionSplitsEndToEnd" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionFromImportedStatements" target="op:accounts-create"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionFromImportedStatements" target="op:accounts-get"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
     <edge source="test:backend/tests/api/transfer_conversion_test.go::TestTransferConversionFromImportedStatements" target="op:analytics-cash-flow"><data key="etype">covers</data><data key="eprops">{"direct": false}</data></edge>
@@ -41681,6 +41795,11 @@
     <edge source="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceIsOwnerOnlyAndTheBuddyPathIsNarrow" target="table:wishlist_settings"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceIsOwnerOnlyAndTheBuddyPathIsNarrow" target="table:wishlist_wait_tiers"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/think_twice_test.go::TestThinkTwiceIsOwnerOnlyAndTheBuddyPathIsNarrow" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent" target="table:categories"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent" target="table:financial_accounts"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent" target="table:transaction_splits"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent" target="table:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:backend/tests/rls/transaction_splits_test.go::TestTransactionSplitsAreOwnerOnlyAndConsistent" target="app:backend"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/transfer_conversion_test.go::TestTransferConversionTablesAreOwnerOnly" target="table:financial_accounts"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/transfer_conversion_test.go::TestTransferConversionTablesAreOwnerOnly" target="table:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:backend/tests/rls/transfer_conversion_test.go::TestTransferConversionTablesAreOwnerOnly" target="table:transfer_conversions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -43637,10 +43756,14 @@
     <edge source="test:web/src/features/transactions/pages/TransactionEnvelope.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/pages/TransactionForms.test.tsx" target="web:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/pages/TransactionForms.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/transactions/pages/TransactionSplit.test.tsx" target="web:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/transactions/pages/TransactionSplit.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/pages/TransactionsPage.test.tsx" target="web:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/pages/TransactionsPage.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/pages/TransferConversion.test.tsx" target="web:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/pages/TransferConversion.test.tsx" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/transactions/split.test.ts" target="web:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
+    <edge source="test:web/src/features/transactions/split.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/transactionTypes.test.ts" target="web:transactions"><data key="etype">covers</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/transactions/transactionTypes.test.ts" target="app:web"><data key="etype">part_of</data><data key="eprops">{}</data></edge>
     <edge source="test:web/src/features/weekly-review/pages/LinkedScreens.test.tsx" target="web:weekly-review"><data key="etype">covers</data><data key="eprops">{}</data></edge>
@@ -44744,6 +44867,8 @@
     <edge source="web:transactions" target="op:transactions-refund"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:transactions" target="op:transactions-restore"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:transactions" target="op:transactions-search"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:transactions" target="op:transactions-splits-clear"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
+    <edge source="web:transactions" target="op:transactions-splits-set"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:transactions" target="op:transactions-transfer"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:transactions" target="op:transactions-transfer-counterparts"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>
     <edge source="web:transactions" target="op:transactions-update"><data key="etype">calls</data><data key="eprops">{"sites": 1}</data></edge>

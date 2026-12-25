@@ -198,6 +198,7 @@ var exportSections = []struct{ name, sql string }{
 	{"merchant_aliases", `select to_jsonb(m) from merchant_aliases m where user_id = $1`},
 	{"transactions", `select to_jsonb(t) from transactions t where user_id = $1`},
 	{"transaction_tags", `select to_jsonb(t) from transaction_tags t where user_id = $1`},
+	{"transaction_splits", `select to_jsonb(s) from transaction_splits s where user_id = $1 order by transaction_id, position`},
 	{"transfers", `select to_jsonb(t) from transfers t where user_id = $1`},
 	{"transfer_conversions", `select to_jsonb(c) from transfer_conversions c where user_id = $1`},
 	{"transfer_pair_dismissals", `select to_jsonb(d) from transfer_pair_dismissals d where user_id = $1`},
@@ -1131,6 +1132,8 @@ func (s *Service) deleteAccount(ctx context.Context, requestID uuid.UUID) error 
 			`delete from recurring_rules where user_id = $1`,
 			`delete from transfers where user_id = $1`,
 			`update financial_accounts set opening_transaction_id = null where user_id = $1`,
+			// Split lines go with their transactions (they reference categories, deleted later).
+			`delete from transaction_splits where user_id = $1`,
 			`delete from transactions where user_id = $1`,
 			`delete from category_rules where user_id = $1`,
 			`delete from merchant_aliases where user_id = $1`,

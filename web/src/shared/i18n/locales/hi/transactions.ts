@@ -491,6 +491,49 @@ const messages = {
   'transactions.bulk.newPayer': 'नए भुगतानकर्ता का नाम',
   'transactions.bulk.marked': '{count} प्रतिपूर्ति योग्य चिह्नित।',
   'transactions.bulk.unmarked': '{count} प्रतिपूर्ति चिह्न हटाए गए।',
+  // Split transactions (§3.57)
+  'transactions.split.cardTitle': 'श्रेणियाँ',
+  'transactions.split.emptyBody':
+    'एक बिल, कई श्रेणियाँ? इसे बाँटें, जैसे सुपरमार्केट का बिल किराना, कपड़े और दवा में।',
+  'transactions.split.action': 'श्रेणियों में बाँटें',
+  'transactions.split.title': 'श्रेणियों में बाँटें',
+  'transactions.split.editTitle': 'बँटवारा बदलें',
+  'transactions.split.description':
+    'हर हिस्से को उसकी अपनी श्रेणी दें। सभी हिस्सों का जोड़ पूरी राशि के बराबर होना चाहिए।',
+  'transactions.split.linesLabel': 'बँटवारे के हिस्से',
+  'transactions.split.lineLabel': 'हिस्सा {number}',
+  'transactions.split.category': 'हिस्सा {number} की श्रेणी',
+  'transactions.split.categoryPlaceholder': 'श्रेणी चुनें',
+  'transactions.split.amount': 'हिस्सा {number} की राशि',
+  'transactions.split.note': 'हिस्सा {number} का नोट',
+  'transactions.split.removeLine': 'हिस्सा {number} हटाएँ',
+  'transactions.split.addLine': 'एक हिस्सा जोड़ें',
+  'transactions.split.remaining': 'बाँटना बाकी:',
+  'transactions.split.over': 'इतना ज़्यादा:',
+  'transactions.split.allAssigned': 'पूरी राशि बँट गई है।',
+  'transactions.split.remainingUnknown': 'बाकी राशि देखने के लिए राशियाँ जाँचें।',
+  'transactions.split.categoryRequired': 'एक श्रेणी चुनें।',
+  'transactions.split.duplicateCategory': 'हर हिस्से की श्रेणी अलग होनी चाहिए।',
+  'transactions.split.mustAddUp': 'सभी हिस्सों का जोड़ पूरी राशि के बराबर होना चाहिए।',
+  'transactions.split.submit': 'बँटवारा सहेजें',
+  'transactions.split.saved': 'बँटवारा सहेजा गया',
+  'transactions.split.conflict':
+    'यह लेन-देन कहीं और बदल गया है। हमने नया संस्करण लोड कर दिया है; कृपया फिर से कोशिश करें।',
+  'transactions.split.notAllowed': 'इस लेन-देन को बाँटा नहीं जा सकता।',
+  'transactions.split.primaryHelp':
+    'बजट, रिपोर्ट और श्रेणी के कुल योग हर हिस्से को उसकी अपनी श्रेणी में गिनते हैं।',
+  'transactions.split.edit': 'बँटवारा बदलें',
+  'transactions.split.clear': 'बँटवारा हटाएँ',
+  'transactions.split.clearTitle': 'बँटवारा हटाएँ?',
+  'transactions.split.clearBody':
+    'पूरी राशि एक ही श्रेणी में लौट जाएगी: जिसका हिस्सा सबसे बड़ा है। आप इसे बाद में बदल सकते हैं।',
+  'transactions.split.cleared': 'बँटवारा हटाया गया',
+  'transactions.split.lockedHelp':
+    'यह श्रेणियों में बँटा है। राशि और श्रेणियाँ लेन-देन के पेज पर बँटवारे से बदलें।',
+  'transactions.split.detailValue': {
+    one: '{count} श्रेणी में बँटा',
+    other: '{count} श्रेणियों में बँटा',
+  },
 } as const satisfies NamespaceTranslation<typeof en>;
 
 export default messages;

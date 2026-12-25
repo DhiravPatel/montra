@@ -337,6 +337,30 @@ func (s *Service) Routes(api huma.API) {
 			}
 			return httpx.OK(ctx, *t), nil
 		})
+	httpx.Protected(api, write(httpx.Op("transactions-splits-set", http.MethodPut, "/transactions/{id}/splits",
+		"Split an expense or income across categories (replaces existing lines; version required)", tt)),
+		func(ctx context.Context, in *struct {
+			IDPath
+			Body SplitInput
+		}) (*httpx.Response[TransactionDTO], error) {
+			t, err := s.SetSplits(ctx, in.ID, in.Body)
+			if err != nil {
+				return nil, err
+			}
+			return httpx.OK(ctx, *t), nil
+		})
+	httpx.Protected(api, write(httpx.Op("transactions-splits-clear", http.MethodDelete, "/transactions/{id}/splits",
+		"Remove a transaction's split (it keeps the largest line's category)", tt)),
+		func(ctx context.Context, in *struct {
+			IDPath
+			Version int32 `query:"version" required:"true" minimum:"1" doc:"The transaction's current version"`
+		}) (*httpx.Response[TransactionDTO], error) {
+			t, err := s.ClearSplits(ctx, in.ID, in.Version)
+			if err != nil {
+				return nil, err
+			}
+			return httpx.OK(ctx, *t), nil
+		})
 	httpx.Protected(api, httpx.Created(write(httpx.Op("transactions-duplicate", http.MethodPost, "/transactions/{id}/duplicate", "Duplicate a transaction", tt))),
 		func(ctx context.Context, in *struct {
 			IDPath

@@ -33,7 +33,11 @@ export function TransactionListItem({
   const voided = transaction.status === 'voided';
   const typeShown = transaction.type !== 'expense' && transaction.type !== 'income';
   const category = transaction.category
-    ? categoryRefName(transaction.category, categories, t)
+    ? transaction.is_split
+      ? t('finance.split.listLabel', {
+          category: categoryRefName(transaction.category, categories, t),
+        })
+      : categoryRefName(transaction.category, categories, t)
     : transaction.type === 'expense' || transaction.type === 'income'
       ? t('categories.uncategorized')
       : null;

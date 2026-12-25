@@ -202,7 +202,7 @@ func sameMonthEarlierYears(ctx context.Context, tx pgx.Tx, uid uuid.UUID, cur st
 	for y := 1; y <= seasonalMaxYears; y++ {
 		months = append(months, month.AddDate(-y, 0, 0))
 	}
-	rows, err := tx.Query(ctx, `select date_trunc('month', t.local_date)::date, sum(`+expenseExpr+`)::bigint from transactions t
+	rows, err := tx.Query(ctx, `select date_trunc('month', t.local_date)::date, sum(`+expenseExpr+`)::bigint from `+finance.SQLCategoryLines+` t
 		where t.user_id = $1 and t.currency = $2 and t.status = 'posted' and t.deleted_at is null and ($3::uuid is null or t.category_id = $3)
 		and date_trunc('month', t.local_date)::date = any($4::date[]) group by 1`, uid, cur, category, months)
 	if err != nil {
@@ -226,7 +226,7 @@ func sameMonthEarlierYears(ctx context.Context, tx pgx.Tx, uid uuid.UUID, cur st
 func earlierCategoryExpenses(ctx context.Context, tx pgx.Tx, uid, category uuid.UUID, cur string, date time.Time) ([]priorTxn, error) {
 	from := date.AddDate(-seasonalMaxYears, 0, -seasonalWindowDays)
 	to := date.AddDate(-1, 0, seasonalWindowDays)
-	rows, err := tx.Query(ctx, `select id, local_date, amount_minor from transactions where user_id = $1 and category_id = $2 and currency = $3
+	rows, err := tx.Query(ctx, `select id, local_date, amount_minor from `+finance.SQLCategoryLines+` t where user_id = $1 and category_id = $2 and currency = $3
 		and type = 'expense' and status = 'posted' and deleted_at is null and local_date between $4 and $5 order by local_date, id`, uid, category, cur, from, to)
 	if err != nil {
 		return nil, err

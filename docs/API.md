@@ -1351,6 +1351,28 @@ Bookkeeping only: nothing here moves money or initiates a payment
   `changes.type {from, to}`, `changes.category_id`, `transfer_id`,
   `conversion_id` and `counterpart_transaction_id`.
 
+## Split transactions notes
+
+- **`PUT /transactions/{id}/splits`** (`version`, `lines`: 2–20 of
+  `{category_id, amount, note?}`) divides your own expense or income across
+  categories, replacing any parts it has, and returns the transaction with
+  `is_split: true`, `splits` (the parts in order) and `category` set to the
+  largest part's category. Field codes on 422 `VALIDATION_ERROR`:
+  `split_line_count` on `body.lines` (params `min`, `max`),
+  `duplicate_category` on `body.lines[i].category_id`, and
+  `split_total_mismatch` on `body.lines` (params `total`, `lines_total`)
+  when the parts do not add up to the amount exactly. Other transaction
+  types answer 422 `split_not_allowed`; a stale `version` 409
+  `VERSION_CONFLICT`; someone else's transaction 404.
+- **`DELETE /transactions/{id}/splits?version=`** removes the split (the
+  transaction keeps the largest part's category); 422 `not_split` when it
+  is not split.
+- While split, `PATCH /transactions/{id}` refuses a new amount or category
+  with 422 `transaction_split`, and so does converting it into a transfer;
+  bulk category changes and rules leave it unchanged. Lists carry
+  `is_split`; `category_id=` matches any part. Category analytics, budgets
+  and insights count each part in its own category.
+
 ## Think Twice notes
 
 The cooling-off wishlist (tag `Think Twice`, docs/FEATURES.md §3.32).
@@ -2570,7 +2592,7 @@ fallback.
 
 <!-- BEGIN GENERATED: error codes (scripts/docs/gen_error_codes.py) -->
 
-### 422 `DOMAIN_RULE_VIOLATION` (315 codes)
+### 422 `DOMAIN_RULE_VIOLATION` (318 codes)
 
 | Code | Example message |
 |---|---|
@@ -2781,6 +2803,7 @@ fallback.
 | `not_reimbursable` | Only your posted expenses can be marked reimbursable or claimed. |
 | `not_released` | Your Money Map is not released. |
 | `not_requestable` | You can't request access now. |
+| `not_split` | This transaction is not split. |
 | `nothing_shared` | Nothing is shared with this contact. |
 | `nothing_to_deposit` | No cash was counted. |
 | `odometer_out_of_order` | Odometer readings must increase with the date: check this reading against your other fill-ups. |
@@ -2842,6 +2865,7 @@ fallback.
 | `shorter_wait_needs_confirmation` | This is shorter than your cooling-off rule. Confirm to wait less. |
 | `source_not_available` | This record is archived, closed, cancelled or ended, so it cannot be added. |
 | `split_mismatch` | The split does not add up: … |
+| `split_not_allowed` | Only expenses and income can be split across categories. |
 | `splitwise_file_invalid` | This file can't be imported: … |
 | `splitwise_members_unmapped` | Map every Splitwise name to a group member first; invite anyone who isn't a member yet. |
 | `splitwise_nothing_to_import` | Every row of this file was already imported or skipped. |
@@ -2870,6 +2894,7 @@ fallback.
 | `transaction_not_active` | This transaction was deleted or is no longer an expense, so it cannot be added to a group. |
 | `transaction_not_eligible` | Choose a posted transaction (not voided or deleted). |
 | `transaction_not_usable` | This transaction cannot back a Tax Saver entry. |
+| `transaction_split` | This transaction is split across categories. Change or remove the split first. |
 | `transaction_voided` | Restore this transaction before editing it. |
 | `transfer_missing_destination` | This transfer has no destination account. |
 | `transfer_needs_two_accounts` | Recurring transfers need two different accounts. |

@@ -496,6 +496,49 @@ const messages = {
   'transactions.bulk.newPayer': 'New payer name',
   'transactions.bulk.marked': '{count} marked reimbursable.',
   'transactions.bulk.unmarked': '{count} reimbursable marks removed.',
+  // Split transactions (§3.57)
+  'transactions.split.cardTitle': 'Categories',
+  'transactions.split.emptyBody':
+    'One bill, several categories? Split it, for example a supermarket bill into groceries, clothes and medicine.',
+  'transactions.split.action': 'Split across categories',
+  'transactions.split.title': 'Split across categories',
+  'transactions.split.editTitle': 'Edit split',
+  'transactions.split.description':
+    'Give each part its own category. The parts must add up to the full amount.',
+  'transactions.split.linesLabel': 'Split parts',
+  'transactions.split.lineLabel': 'Part {number}',
+  'transactions.split.category': 'Category for part {number}',
+  'transactions.split.categoryPlaceholder': 'Choose a category',
+  'transactions.split.amount': 'Amount for part {number}',
+  'transactions.split.note': 'Note for part {number}',
+  'transactions.split.removeLine': 'Remove part {number}',
+  'transactions.split.addLine': 'Add a part',
+  'transactions.split.remaining': 'Left to assign:',
+  'transactions.split.over': 'Over by',
+  'transactions.split.allAssigned': 'All of it is assigned.',
+  'transactions.split.remainingUnknown': 'Check the amounts to see what’s left.',
+  'transactions.split.categoryRequired': 'Choose a category.',
+  'transactions.split.duplicateCategory': 'Each part needs a different category.',
+  'transactions.split.mustAddUp': 'The parts must add up to the full amount.',
+  'transactions.split.submit': 'Save split',
+  'transactions.split.saved': 'Split saved',
+  'transactions.split.conflict':
+    'This transaction changed somewhere else. We’ve loaded the latest version; please try again.',
+  'transactions.split.notAllowed': 'This transaction can’t be split.',
+  'transactions.split.primaryHelp':
+    'Budgets, reports and category totals count each part in its own category.',
+  'transactions.split.edit': 'Edit split',
+  'transactions.split.clear': 'Remove split',
+  'transactions.split.clearTitle': 'Remove the split?',
+  'transactions.split.clearBody':
+    'The whole amount goes back to one category: the one with the largest part. You can change it afterwards.',
+  'transactions.split.cleared': 'Split removed',
+  'transactions.split.lockedHelp':
+    'This is split across categories. Change the amount and categories from the split on the transaction page.',
+  'transactions.split.detailValue': {
+    one: 'Split across {count} category',
+    other: 'Split across {count} categories',
+  },
 } as const satisfies Record<string, Message>;
 
 export default messages;

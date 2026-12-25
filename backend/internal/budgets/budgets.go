@@ -230,8 +230,8 @@ func (s *Service) spend(ctx context.Context, tx pgx.Tx, b *budgetRow, r period.R
 	expense, refund, where, args := personalFilter(b, from, to, alloc)
 	counts := "((" + expense + ") <> 0 or (" + refund + ") <> 0)" // refunds that do not restore, and unshared group records, are not counted
 	err = tx.QueryRow(ctx, `select coalesce(sum(`+expense+` - `+refund+`) filter (where t.currency = $4), 0)::bigint,
-		count(*) filter (where t.currency = $4 and `+counts+`), count(*) filter (where t.currency <> $4 and `+counts+`)
-		from transactions t where `+strings.Join(where, " and "), args...).Scan(&spent, &count, &other)
+		count(distinct t.id) filter (where t.currency = $4 and `+counts+`), count(distinct t.id) filter (where t.currency <> $4 and `+counts+`)
+		from `+finance.SQLCategoryLines+` t where `+strings.Join(where, " and "), args...).Scan(&spent, &count, &other)
 	if spent < 0 {
 		spent = 0 // refunds restore a budget fully but never beyond its limit
 	}
@@ -240,8 +240,10 @@ func (s *Service) spend(ctx context.Context, tx pgx.Tx, b *budgetRow, r period.R
 
 // personalFilter is the selection of a personal budget's counted
 // transactions in [from, to] (both the spend total and the drill-down use
-// it, so the list always matches the total). args[3] is the budget
-// currency; the caller restricts or splits by it.
+// it, so the list always matches the total). It reads
+// finance.SQLCategoryLines aliased t, so a split transaction counts only
+// its lines in the budget's categories. args[3] is the budget currency;
+// the caller restricts or splits by it.
 func personalFilter(b *budgetRow, from, to string, alloc *AllocationDTO) (expense, refund string, where []string, args []any) {
 	refund = "0"
 	if b.RefundsRestore {
@@ -1239,7 +1241,7 @@ func (s *Service) Transactions(ctx context.Context, fin *finance.Service, id uui
 		}
 		r := b.periodFor(at)
 		expense, refund, where, args := personalFilter(b, finance.LocalDateString(r.Start), finance.LocalDateString(r.End), nil)
-		rows, err := tx.Query(ctx, `select t.id from transactions t where `+strings.Join(where, " and ")+
+		rows, err := tx.Query(ctx, `select distinct t.id from `+finance.SQLCategoryLines+` t where `+strings.Join(where, " and ")+
 			` and t.currency = $4 and ((`+expense+`) <> 0 or (`+refund+`) <> 0)`, args...)
 		if err != nil {
 			return err

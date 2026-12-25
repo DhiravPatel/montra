@@ -106,7 +106,7 @@ func (s *Service) WeekNumbersInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID,
 // scope (ties: the latest, then the ID).
 func (s *Service) weekLargest(ctx context.Context, tx pgx.Tx, sc *scope) (map[string]WeekLargest, error) {
 	rows, err := tx.Query(ctx, `select distinct on (t.currency) t.currency, t.id, t.local_date, t.description, mer.name, c.name, (`+sqlExpense+`)::bigint
-		from transactions t join financial_accounts a on a.id = t.account_id left join merchants mer on mer.id = t.merchant_id
+		from `+sc.from()+` join financial_accounts a on a.id = t.account_id left join merchants mer on mer.id = t.merchant_id
 		left join categories c on c.id = t.category_id
 		where `+sc.clause()+` and t.type in ('expense','group_expense') and (`+sqlExpense+`) > 0
 		order by t.currency, (`+sqlExpense+`) desc, t.local_date desc, t.id`, sc.args...)

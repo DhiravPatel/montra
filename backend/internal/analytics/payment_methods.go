@@ -55,8 +55,8 @@ type PaymentMethodReport struct {
 func (s *Service) paymentMethods(ctx context.Context, tx pgx.Tx, sc *scope) ([]PaymentMethodSlice, error) {
 	args, ph := sc.argsWith(ExpenseTypes(), maxPaymentMethodsPerCurrency)
 	rows, err := tx.Query(ctx, `with base as (
-		select pm.id as pmid, t.currency, sum(`+sqlExpense+` - `+sc.refund()+`)::bigint as amt, count(*) as n
-		from transactions t join financial_accounts a on a.id = t.account_id
+		select pm.id as pmid, t.currency, sum(`+sqlExpense+` - `+sc.refund()+`)::bigint as amt, count(distinct t.id) as n
+		from `+sc.from()+` join financial_accounts a on a.id = t.account_id
 		left join transactions o on o.id = t.original_transaction_id and t.type in ('refund','reimbursement')
 		left join payment_methods pm on pm.id = coalesce(t.payment_method_id, o.payment_method_id)
 		where `+sc.clause()+` and `+sqlType+` = any(`+ph[0]+`::text[]) group by 1, 2),

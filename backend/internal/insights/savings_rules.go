@@ -143,7 +143,7 @@ type catCur struct {
 // months [from, to] (first days), optionally only some categories.
 func categoryMonths(ctx context.Context, tx pgx.Tx, uid uuid.UUID, from, to time.Time, only []uuid.UUID) ([]catCur, map[catCur]monthTotals, error) {
 	rows, err := tx.Query(ctx, `select t.category_id, t.currency, c.name, to_char(date_trunc('month', t.local_date), 'YYYY-MM'), sum(`+expenseExpr+`)::bigint
-		from transactions t join categories c on c.id = t.category_id
+		from `+finance.SQLCategoryLines+` t join categories c on c.id = t.category_id
 		where t.user_id = $1 and t.status = 'posted' and t.deleted_at is null and t.category_id is not null
 		and t.local_date >= $2::date and t.local_date < ($3::date + interval '1 month')::date
 		and ($4::uuid[] is null or t.category_id = any($4))
@@ -173,7 +173,7 @@ func categoryMonths(ctx context.Context, tx pgx.Tx, uid uuid.UUID, from, to time
 // monthTransactions cites the largest expenses of a category and currency
 // in a range of days.
 func monthTransactions(ctx context.Context, tx pgx.Tx, uid, cat uuid.UUID, cur string, from, to time.Time) ([]string, int, error) {
-	rows, err := tx.Query(ctx, `select id from transactions where user_id = $1 and category_id = $2 and currency = $3 and type = 'expense'
+	rows, err := tx.Query(ctx, `select id from `+finance.SQLCategoryLines+` t where user_id = $1 and category_id = $2 and currency = $3 and type = 'expense'
 		and status = 'posted' and deleted_at is null and local_date between $4 and $5 order by amount_minor desc, local_date desc, id`, uid, cat, cur, from, to)
 	if err != nil {
 		return nil, 0, err

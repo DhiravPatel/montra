@@ -308,7 +308,7 @@ func transferSuggestionsInTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, acco
 			from transactions t join financial_accounts a on a.id = t.account_id
 			where t.user_id = $1 and a.user_id = $1 and a.status = 'active' and t.deleted_at is null and t.status = 'posted'
 			  and t.type in ('expense','income') and t.transfer_id is null and t.group_expense_id is null
-			  and t.settlement_id is null and t.recurring_rule_id is null and not `+claimLinkedSQL+`)
+			  and t.settlement_id is null and t.recurring_rule_id is null and not t.is_split and not `+claimLinkedSQL+`)
 		select distinct x.id from (
 			select o.id as oid, i.id as iid from c o join c i on o.direction = 'outflow' and i.direction = 'inflow'
 			  and i.currency = o.currency and i.amount_minor = o.amount_minor and i.account_id <> o.account_id
@@ -414,7 +414,7 @@ func (s *Service) TransferCounterparts(ctx context.Context, id uuid.UUID) ([]Tra
 			return refuseClaimLinked(ctx, tx, me.id)
 		}
 		others, err := loadConvRows(ctx, tx, `t.user_id = $1 and t.id <> $2 and t.type = $3 and t.currency = $4 and t.amount_minor = $5
-			and t.account_id <> $6 and t.deleted_at is null and t.local_date between $7::date - $8::int and $7::date + $8::int
+			and t.account_id <> $6 and t.deleted_at is null and not t.is_split and t.local_date between $7::date - $8::int and $7::date + $8::int
 			order by t.local_date desc, t.id limit 200`,
 			uid, id, wantType, me.leg.Currency, me.leg.AmountMinor, me.account, me.leg.Date, transfer.ConvertMaxDaysApart)
 		if err != nil {
@@ -487,6 +487,10 @@ func (s *Service) convert(ctx context.Context, tx pgx.Tx, uid uuid.UUID, in Conv
 	}
 	if locked[in.FromTransactionID].Version != in.FromVersion || locked[in.ToTransactionID].Version != in.ToVersion {
 		return TransferConversionDTO{}, apperr.VersionConflict()
+	}
+	// A transfer has no categories: remove the split first.
+	if locked[in.FromTransactionID].IsSplit || locked[in.ToTransactionID].IsSplit {
+		return TransferConversionDTO{}, errTransactionSplit()
 	}
 	rows, err := loadConvRows(ctx, tx, `t.id = any($1) and t.user_id = $2`, []uuid.UUID{in.FromTransactionID, in.ToTransactionID}, uid)
 	if err != nil {

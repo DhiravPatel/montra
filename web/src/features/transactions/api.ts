@@ -11,6 +11,7 @@ import type {
   CreateResult,
   DismissTransferPairInput,
   RefundInput,
+  SplitInput,
   Transaction,
   TransactionInput,
   TransactionListQuery,
@@ -74,6 +75,14 @@ export const transactionsApi = {
         params: { path: { id }, header: idempotent(key) },
         body,
       }),
+    ),
+  /** Splits an expense or income across categories (replaces any lines it has). */
+  setSplits: (id: string, body: SplitInput): Promise<Transaction> =>
+    apiData(api.PUT('/transactions/{id}/splits', { params: { path: { id } }, body })),
+  /** Removes the split; the transaction keeps the largest line's category. */
+  clearSplits: (id: string, version: number): Promise<Transaction> =>
+    apiData(
+      api.DELETE('/transactions/{id}/splits', { params: { path: { id }, query: { version } } }),
     ),
   audit: (id: string, signal?: AbortSignal): Promise<AuditEvent[]> =>
     apiData(

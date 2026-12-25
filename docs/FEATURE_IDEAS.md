@@ -128,3 +128,4 @@ two plus screens · **L** = a full feature area.
 | 1 | App lock | Not needed (on device) | Not planned (mobile only) | To do: needs Flutter |
 | 2 | Renewals and Documents | Done | Done | To do: needs Flutter |
 | 2 | Household Help and Daily Hisaab | Done | Done | To do: needs Flutter |
+| 3 | Split transactions | Done | Done | To do: needs Flutter |

@@ -357,7 +357,8 @@ func (a MergeAffected) params() map[string]string {
 func categoryRefs(ctx context.Context, tx pgx.Tx, ids []uuid.UUID) (MergeAffected, error) {
 	var a MergeAffected
 	err := tx.QueryRow(ctx, `select
-		(select count(*) from transactions where category_id = any($1)),
+		(select count(*) from transactions t where t.category_id = any($1)
+		   or (t.is_split and exists (select 1 from transaction_splits s where s.transaction_id = t.id and s.category_id = any($1)))),
 		(select count(*) from categories where parent_id = any($1) and status <> 'merged'),
 		(select count(*) from category_rules where set_category_id = any($1)),
 		(select count(*) from budget_allocations where category_id = any($1)),
@@ -465,6 +466,10 @@ func (s *Service) MergeCategories(ctx context.Context, in MergeInput) (*MergeRes
 		}
 		for _, q := range []string{
 			`update transactions set category_id = $2, version = version + 1 where category_id = any($1)`,
+			// Split lines follow too (a split whose primary moved was bumped above).
+			`update transactions set version = version + 1 where is_split and category_id <> $2
+				and id in (select transaction_id from transaction_splits where category_id = any($1))`,
+			`update transaction_splits set category_id = $2 where category_id = any($1)`,
 			`update budget_allocations set category_id = $2 where category_id = any($1)`,
 			`update category_rules set set_category_id = $2, version = version + 1 where set_category_id = any($1)`,
 			`update merchants set default_category_id = $2, version = version + 1 where default_category_id = any($1)`,
@@ -834,7 +839,7 @@ func runRule(ctx context.Context, tx pgx.Tx, uid uuid.UUID, rule Rule, auditInfo
 	rows, err := tx.Query(ctx, `select t.id, coalesce(t.description, ''), coalesce(m.name, ''), t.amount_minor, t.currency, t.account_id, t.type,
 		t.version from transactions t left join merchants m on m.id = t.merchant_id
 		where t.user_id = $1 and t.deleted_at is null and t.type in ('expense','income') and t.local_date > current_date - 365
-		and ($2::boolean = false or t.category_id is null) order by t.local_date desc limit 5000`, uid, onlyUncategorized)
+		and not t.is_split and ($2::boolean = false or t.category_id is null) order by t.local_date desc limit 5000`, uid, onlyUncategorized)
 	if err != nil {
 		return err
 	}

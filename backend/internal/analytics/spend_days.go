@@ -40,7 +40,7 @@ func (s *Service) SpendDays(ctx context.Context, f Filter) (*SpendDaysReport, er
 			return err
 		}
 		out.Window = sc.window
-		rows, err := tx.Query(ctx, `select distinct t.local_date::text from transactions t join financial_accounts a on a.id = t.account_id
+		rows, err := tx.Query(ctx, `select distinct t.local_date::text from `+sc.from()+` join financial_accounts a on a.id = t.account_id
 			where `+sc.clause()+` and (`+sqlExpense+`) > 0 order by 1`, sc.args...)
 		if err != nil {
 			return err

@@ -39,16 +39,20 @@ type lockedTx struct {
 	OriginalCurrency       *string
 	IsCorrection           bool
 	Version                int32
+	IsSplit                bool
+	splitLines             int // number of split lines (audit)
 }
 
 func lockTx(ctx context.Context, tx pgx.Tx, id, uid uuid.UUID) (*lockedTx, error) {
 	var t lockedTx
 	err := tx.QueryRow(ctx, `select id, account_id, type, direction, status, amount_minor, currency, local_date, occurred_at, timezone,
 		category_id, merchant_id, payment_method_id, description, notes, location_text, original_transaction_id, transfer_id,
-		original_amount_minor, original_currency, is_correction, version
+		original_amount_minor, original_currency, is_correction, version, is_split,
+		(select count(*) from transaction_splits s where s.transaction_id = transactions.id)::int
 		from transactions where id = $1 and user_id = $2 for update`, id, uid).Scan(&t.ID, &t.AccountID, &t.Type, &t.Direction, &t.Status,
 		&t.Amount, &t.Currency, &t.LocalDate, &t.OccurredAt, &t.Timezone, &t.CategoryID, &t.MerchantID, &t.PaymentMethodID,
-		&t.Description, &t.Notes, &t.Location, &t.OriginalTxID, &t.TransferID, &t.OriginalAmount, &t.OriginalCurrency, &t.IsCorrection, &t.Version)
+		&t.Description, &t.Notes, &t.Location, &t.OriginalTxID, &t.TransferID, &t.OriginalAmount, &t.OriginalCurrency, &t.IsCorrection, &t.Version,
+		&t.IsSplit, &t.splitLines)
 	if database.IsNoRows(err) {
 		return nil, apperr.NotFound("transaction")
 	}
@@ -112,6 +116,9 @@ func (s *Service) UpdateTransaction(ctx context.Context, id uuid.UUID, p Transac
 		if metadataOnlyTypes[old.Type] && (financial || p.CategoryID != nil || p.ClearCategory) {
 			return apperr.Rule("limited_edit", "Only the description, notes, merchant and tags of this transaction can be edited here.", nil)
 		}
+		if old.IsSplit && (p.ClearCategory || (p.CategoryID != nil && (old.CategoryID == nil || *p.CategoryID != *old.CategoryID))) {
+			return errTransactionSplit()
+		}
 		u, err := LoadUser(ctx, tx, uid)
 		if err != nil {
 			return err
@@ -138,6 +145,9 @@ func (s *Service) UpdateTransaction(ctx context.Context, id uuid.UUID, p Transac
 		if p.Amount != nil {
 			if nt.Amount, err = ParseAmount("body.amount", *p.Amount, old.Currency); err != nil {
 				return err
+			}
+			if old.IsSplit && nt.Amount != old.Amount {
+				return errTransactionSplit()
 			}
 		}
 		if p.IsCorrection != nil {
@@ -540,6 +550,22 @@ func (s *Service) DuplicateTransaction(ctx context.Context, id uuid.UUID, key, l
 		_ = s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
 			return txAudit(ctx, tx, uid, res.Transaction.ID, "user", "duplicated", 1, map[string]any{"source_transaction_id": id})
 		})
+		if src.IsSplit {
+			// The copy gets the same lines (best effort, like the audit
+			// note: the copy itself already exists).
+			if cerr := s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
+				if err := copySplits(ctx, tx, uid, id, res.Transaction.ID); err != nil {
+					return err
+				}
+				t, err := getTx(ctx, tx, res.Transaction.ID, uid)
+				if err == nil {
+					res.Transaction = *t
+				}
+				return err
+			}); cerr != nil {
+				return res, replayed, database.MapError(cerr)
+			}
+		}
 	}
 	return res, replayed, err
 }
@@ -629,9 +655,10 @@ func (s *Service) BulkUpdate(ctx context.Context, in BulkUpdateInput) (*BulkResu
 			}
 			d := diff{}
 			newCat := t.CategoryID
-			if in.ClearCategory {
+			// A split transaction keeps its categories (edit the split instead).
+			if in.ClearCategory && !t.IsSplit {
 				newCat = nil
-			} else if in.CategoryID != nil && !metadataOnlyTypes[t.Type] {
+			} else if in.CategoryID != nil && !metadataOnlyTypes[t.Type] && !t.IsSplit {
 				if err := validateCategoryFor(ctx, tx, uid, *in.CategoryID, t.Type); err != nil {
 					return err
 				}

@@ -237,7 +237,7 @@ func (s *Service) applyFilter(ctx context.Context, tx pgx.Tx, b *qb, f ListFilte
 		p := b.arg(f.CategoryIDs)
 		ids := "(select unnest(" + p + "::uuid[]) union select merged_into_id from categories where id = any(" + p +
 			") and status = 'merged' and merged_into_id is not null)"
-		b.add("(t.category_id in " + ids + " or t.category_id in (select id from categories where parent_id in " + ids + "))")
+		b.add(SQLCategoryMatch("t", ids))
 	}
 	if f.Uncategorized {
 		b.add("t.category_id is null")
